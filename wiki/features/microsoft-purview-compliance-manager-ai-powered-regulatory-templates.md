@@ -5,7 +5,7 @@ roadmapId: 523209
 topic: "governance"
 products: ["Microsoft Purview"]
 summary: "Compliance Manager is planned to turn regulation PDFs into templates of controls and actions for assessments. Roadmap status is In development; Learn already documents PDF upload. No admin action is stated as required."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -66,7 +66,7 @@ controls:
     note: "None documented at the time of writing (November 2026); roles are the available limit."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-05"
 roadmapModified: "2026-08-26T22:50:58"
 changes:
   - date: "2026-11-22"
@@ -79,6 +79,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-05"
+  lastSeen: "2026-12-05"
 version: 2
 verification:
   status: "verified-with-gaps"

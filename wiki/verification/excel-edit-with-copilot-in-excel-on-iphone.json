@@ -2,31 +2,37 @@
   "slug": "excel-edit-with-copilot-in-excel-on-iphone",
   "roadmapId": 577177,
   "title": "Excel on iPhone: Edit with Copilot changes workbooks through chat and keeps working when users leave the app",
-  "status": "verified-with-gaps",
-  "date": "2026-12-04",
+  "status": "held",
+  "date": "2026-12-05",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 47,
-    "confirmed": 46,
-    "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 0,
-    "major": 0,
-    "minor": 5
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "1 blocking finding (claim 49)"
+    ]
   },
-  "summary": "The roadmap facts, licence requirement and documented controls are supported. Minor corrections should acknowledge the alternative E7 entitlement, qualify the privacy-control statement, complete the Cloud Policy route and cite version history.",
+  "counts": {
+    "claims": 49,
+    "confirmed": 46,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 1,
+    "minor": 6
+  },
+  "summary": "Hold: the briefing says no rollout mechanism is published, although Microsoft's release notes describe how Copilot features roll out within tenants. The licensing paragraph also needs to acknowledge the newer E7 and standalone purchase routes alongside the service description's add-on wording.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; Scope; rationales",
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
       "type": "record",
       "claim": "Edit with Copilot edits and transforms Excel workbooks on iPhone using natural-language requests.",
       "status": "supported",
@@ -39,10 +45,10 @@
       "n": 2,
       "where": "title; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "record",
-      "claim": "Copilot can continue a task after the user moves away from the app.",
+      "claim": "Copilot can continue working on the task when the user moves away from the app.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Copilot can continue working on your task even when you move away from the app, so you can come back when the work is ready.",
+      "quote": "Copilot can continue working on your task even when you move away from the app",
       "severity": null,
       "fix": null
     },
@@ -50,18 +56,40 @@
       "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "Chat mode remains available for questions and insights without changing the workbook.",
+      "claim": "The user can return when the work is ready.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Chat mode also remains available when you want to ask questions and get insights without making changes to your workbook.",
+      "quote": "so you can come back when the work is ready.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Chat mode remains available for questions and insights.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Chat mode also remains available when you want to ask questions and get insights",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Chat mode does not make changes to the workbook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "without making changes to your workbook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -69,7 +97,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -80,7 +108,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is October CY2026.",
@@ -91,10 +119,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists iOS as the platform.",
+      "claim": "The record lists iOS as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"iOS\"]",
@@ -102,10 +130,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -113,7 +141,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -124,32 +152,98 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: roadmapModified",
+      "n": 12,
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-11-26T00:16:54.",
+      "claim": "The product is Excel.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-26T00:16:54\"",
+      "quote": "\"products\": [\"Excel\"], \"title\": \"Excel: Edit with Copilot in Excel on iPhone\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not describe Edit with Copilot in Excel on iPhone at the time of writing.",
+      "n": 13,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether Edit with Copilot is on for licensed iPhone users on arrival.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Excel iPhone Edit with Copilot default policy licensing background save permissions; Edit with Copilot iPhone rollout license. Opened Copilot release notes and searched for 577177 and Edit with Copilot paired with iPhone/iOS; no matching entry.",
+      "quote": "Searched: \"Edit with Copilot\" \"iPhone\" \"default\"; Edit with Copilot Excel iPhone default licensing rollout background admin disable setting. Read roadmap, Copilot release notes, service description and iOS privacy preferences; none states this feature's default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
+      "where": "front matter: licensing.notes; summary; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description lists Edit with Copilot in Word, Excel, PowerPoint and OneNote as a Premium feature requiring a Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... ^2^ ... Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft's service description calls Microsoft 365 Copilot an add-on plan with specific licensing prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
+      "severity": "minor",
+      "fix": "Keep the attribution to the service description, but add: 'The licensing options page also says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible plans, and that Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users still need licences for the Microsoft 365 apps and services where they use it.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. That page now gives additional entitlement routes rather than only prerequisites."
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Open questions",
+      "type": "absence",
+      "claim": "An iPhone-specific licensing statement for Edit with Copilot is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Edit with Copilot\" \"iPhone\" licence eligibility; Edit with Copilot Excel iOS license. Read service description, licensing options, Copilot overview and release notes; no iPhone-specific entitlement statement appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The service description does not name platforms for its Edit with Copilot row.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: platform and iPhone in the service description's Edit with Copilot row and footnote 2. The table gives Commercial/Worldwide, GCC, GCCH and DoD columns and a licence footnote, not platform names.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No separate charge or meter for Edit with Copilot is published in the service description.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Edit with Copilot\" \"iPhone\" \"meter\" pricing. Read the service description and returned Copilot pay-as-you-go meter excerpt; neither names a separate Edit with Copilot meter. Other returned meters cover Copilot Studio, Chat agents or SharePoint agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe Edit with Copilot in Excel on iPhone.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edit with Copilot Excel iPhone site:learn.microsoft.com/copilot; Edit with Copilot Excel iOS license. Read current release notes and search excerpts; Edit with Copilot entries name Windows, Web and Mac, not this iPhone feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The release notes identify Edit with Copilot in Excel as formerly Agent Mode.",
+      "claim": "The release notes call Edit with Copilot in Excel formerly Agent Mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Edit with Copilot in Excel to enhance your productivity (formerly Agent Mode)",
@@ -157,10 +251,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 21,
       "where": "What's changing",
       "type": "availability",
-      "claim": "The release notes describe Edit with Copilot in Excel on Windows, Web and Mac.",
+      "claim": "That release-notes entry covers Windows, Web and Mac.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Edit with Copilot in Excel to enhance your productivity (formerly Agent Mode) [Windows, Web, Mac]",
@@ -168,10 +262,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The release notes describe a new option for editing Excel workbooks through chat.",
+      "claim": "The release notes describe a new Copilot in Excel option that edits the workbook through chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "A new option is available in Copilot in Excel that enables you to edit your workbook through chat.",
@@ -179,107 +273,206 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: defaultState; Why it matters; Open questions",
-      "type": "default",
-      "claim": "Microsoft has not stated whether Edit with Copilot is available to licensed iPhone users on arrival without an admin step.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edit with Copilot iPhone default; Excel iPhone Copilot default license. Read roadmap, service description, privacy preferences and release notes; no iPhone Edit with Copilot default or activation step found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source states that this item changes existing Excel behaviour for users without the licence.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Excel iPhone Copilot default license; Edit with Copilot iPhone rollout license. Read roadmap, Copilot overview, service description and release notes; found no statement of changed existing behaviour for unlicensed iPhone users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "summary; front matter: licensing; Cost and licensing; Scope; rationales",
-      "type": "licensing",
-      "claim": "The service description classifies Edit with Copilot in Word, Excel, PowerPoint and OneNote as a Premium feature requiring a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... ^2^ Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot is an add-on plan with licensing prerequisites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
-      "severity": "minor",
-      "fix": "Retain the attributed service-description statement, but add: 'The licensing options page also says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible plans.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, which explicitly lists both routes."
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.notes; Open questions",
-      "type": "absence",
-      "claim": "No licence requirement specific to Edit with Copilot on iPhone is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edit with Copilot iPhone rollout license; Excel iPhone Copilot default license. Read service description, licensing options, Copilot overview and release notes; found the general Edit with Copilot requirement but no iPhone-specific licensing statement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The service description's Edit with Copilot row does not name platforms.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "| Feature | Commercial/Worldwide | GCC | GCCH | DoD |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The service description publishes no separate Edit with Copilot charge or meter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edit with Copilot Excel charge meter price. Read the full Copilot service description and its feature table and licensing footnotes; it gives the licence requirement but no separate charge or meter for Edit with Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0].note; Governance controls",
-      "type": "licensing",
-      "claim": "Removing the Microsoft 365 Copilot licence removes Premium entitlement, not only Edit with Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience ... Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 23,
-      "where": "controls[1].governs; controls[1].note; Risk assessment; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "Disabling connected experiences that analyse content makes Copilot unavailable in Excel, OneNote, Outlook, PowerPoint and Word on iOS.",
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No change to sign-in or permissions is documented for this item.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "If you turn off connected experiences that analyze your content ... Microsoft Copilot features won't be available ... Excel ... OneNote ... Outlook ... PowerPoint ... Word. This applies to ... the most current version ... on Windows, Mac, iOS, or Android devices.",
-      "severity": "minor",
-      "fix": "Qualify the policy's reach with the source's version condition: 'In the most current versions of Excel, OneNote, Outlook, PowerPoint and Word on iOS, turning off connected experiences that analyse content makes Copilot features unavailable.'"
+      "source": null,
+      "quote": "Searched: \"Edit with Copilot\" \"iPhone\" sign-in permissions background saved. Read roadmap, Copilot privacy page, overview and release notes; none describes a sign-in or permissions change for this item.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 24,
-      "where": "Scope",
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described where this iPhone task runs while the user is away.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Edit with Copilot\" \"iPhone\" sign-in permissions background saved; Edit with Copilot Excel iPhone PowerShell Graph policy disable background save. Read roadmap and release notes; cloud execution results concern Cowork or Code, not this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described how changes are saved while the iPhone user is away.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Edit with Copilot\" \"iPhone\" sign-in permissions background saved; Edit with Copilot Excel iPhone PowerShell Graph policy disable background save. Read roadmap and release notes; no save timing or save mechanism for this feature appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source says this item changes existing Excel behaviour for users without the Copilot licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edit with Copilot Excel iOS license; \"Edit with Copilot\" \"iPhone\" licence eligibility. Read roadmap, service description, licensing options and overview; none attributes a change for unlicensed Excel users to this item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot reads the content of the workbook the iPhone user has open.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Copilot in Excel\" \"open workbook\" content reads. Read Copilot overview, privacy page and release notes; these describe file grounding and Excel analysis generally, but do not state this iPhone feature's open-workbook read mechanism.",
+      "severity": "major",
+      "fix": "Replace 'Copilot reads and changes the content of the workbook the user has open' with 'The roadmap says Copilot edits and transforms Excel workbooks on the phone using natural language.' The roadmap supports editing but does not specify the read mechanism."
+    },
+    {
+      "n": 28,
+      "where": "controls[1].governs; controls[1].note; Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Turning off connected experiences that analyse content makes Copilot unavailable in Excel, OneNote, Outlook, PowerPoint and Word on iOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Microsoft Copilot features won't be available ... Excel ... OneNote ... Outlook ... PowerPoint ... Word ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
+      "severity": "minor",
+      "fix": "Qualify the policy statements and row note: 'In the most current versions of Excel, OneNote, Outlook, PowerPoint and Word on iOS, turning off connected experiences that analyse content makes Copilot features unavailable.'"
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; Governance controls",
+      "type": "licensing",
+      "claim": "Removing the Microsoft 365 Copilot licence removes Premium entitlement beyond Edit with Copilot alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Individual licence assignment is under Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. ... Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Cloud Policy reaches the analysing-content setting through Customization > Policy Management > Policy configurations > Create > Configure Settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Start with the basics page ... On the Choose the scope page ... On the Configure Settings page, select the policies",
+      "severity": "minor",
+      "fix": "Use 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. The iOS privacy preferences page supplies the final setting label and remains an appropriate docs link; the Cloud Policy overview is already cited."
+    },
+    {
+      "n": 33,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "MDM app configuration key OfficeExperiencesAnalyzingContentPreference set to FALSE disables analysing-content experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences",
+      "quote": "Key | OfficeExperiencesAnalyzingContentPreference ... Data Type | Boolean ... TRUE (enabled) FALSE (disabled)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Privacy settings for Outlook on iOS must be configured through Cloud Policy, not the MDM preference.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences",
+      "quote": "Privacy settings for Outlook for iOS and OneDrive for iOS can only be configured by using Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Copilot audit filtering is under Microsoft Purview portal > Solutions > Audit > Search > Workloads > Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
+      "quote": "Select Solutions > Audit. ... In Search > Workloads, select AIApp and Copilot. Select Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog -StartDate <date> -EndDate <date> -Operations CopilotInteraction searches for Copilot interaction records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+      "quote": "The StartDate parameter specifies the start date of the date range. ... The EndDate parameter specifies the end date of the date range. ... The Operations parameter filters the log entries by operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; Scope: Audit search role",
+      "type": "role",
+      "claim": "Audit Reader is one role that can search audit logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
+      "quote": "Sign in to the Microsoft Purview portal with a role that can search audit logs, like Audit Reader. Other roles can also search the audit logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].note; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "CopilotInteraction is the audit operation for user interactions with Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "For user interactions with Copilot or Cowork, this property contains CopilotInteraction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Copilot interactions in Excel are recorded in Microsoft Purview Audit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "If your organization enables auditing, you don't need to take extra steps to configure auditing support for Copilot and AI applications. ... Excel | Copilot in Microsoft Excel.",
+      "severity": "minor",
+      "fix": "Qualify the sentence: 'When tenant auditing is enabled, Copilot interactions are recorded in Microsoft Purview Audit under the CopilotInteraction operation.'"
+    },
+    {
+      "n": 40,
+      "where": "controls[3].ui; controls[3].api; controls[3].note; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No tenant UI or API switch specific to Edit with Copilot in Excel on iPhone is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edit with Copilot Excel iPhone PowerShell Graph policy disable background save; Excel Edit with Copilot turn off policy Microsoft Graph PowerShell. Read iOS privacy preferences, Cloud Policy overview, Copilot overview and search results; no feature-only iPhone switch appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Platforms",
       "type": "availability",
       "claim": "Excel is among the iOS apps with Microsoft's most recent privacy controls.",
       "status": "supported",
@@ -289,21 +482,21 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "Outlook on iOS privacy settings can be configured only through Cloud Policy, not the MDM preference.",
+      "n": 42,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The service description lists Edit with Copilot in Word, Excel, PowerPoint and OneNote as not currently available in GCC, GCCH and DoD.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences",
-      "quote": "Privacy settings for Outlook for iOS and OneDrive for iOS can only be configured by using Cloud Policy.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... Commercial/Worldwide: Yes; GCC: Not currently available; GCCH: Not currently available; DoD: Not currently available",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 43,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "An MDM server can send the iOS preferences when installing the Office app.",
+      "claim": "An MDM server can send iOS privacy preferences when the Office app is installed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences",
       "quote": "These new preference settings can also be set at the device level by a Mobile Device Management (MDM) server when the Office application is installed.",
@@ -311,21 +504,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Governance controls; Governance guidance: Before rollout",
+      "n": 44,
+      "where": "Governance controls; Governance guidance",
       "type": "applicability",
-      "claim": "Cloud Policy supports the iOS policy Allow the use of connected experiences in Office that analyze content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences",
-      "quote": "You can also use Cloud Policy and these four policy settings: ... Allow the use of connected experiences in Office that analyze content",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Cloud Policy configurations can target all users or specific groups.",
+      "claim": "Cloud Policy can target all users or specific groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
@@ -333,10 +515,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 45,
       "where": "Governance controls",
       "type": "default",
-      "claim": "Connected experiences that analyse content are available when the iOS preference is unset.",
+      "claim": "Connected experiences that analyse content are available if the iOS preference is not set.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences",
       "quote": "If you don't set this preference, connected experiences that analyze content are available to users.",
@@ -344,7 +526,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 46,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Subscribed work or school users cannot themselves turn off connected experiences that analyse content.",
@@ -355,202 +537,48 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "User licences are managed at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "Users > Active users ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId, and empty RemoveLicenses assigns the selected licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The connected-experiences setting is reached through Customization > Policy Management > Policy configurations > Create > Configure Settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies",
-      "severity": "minor",
-      "fix": "Use 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. The omitted pages concern fields and targeting, not a wrong route. Keep the existing iOS docs link, which supplies the setting's final label."
-    },
-    {
-      "n": 34,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "The MDM configuration key OfficeExperiencesAnalyzingContentPreference set to FALSE disables connected experiences that analyse content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences",
-      "quote": "Preference setting for connected experiences that analyze your content ... Key: OfficeExperiencesAnalyzingContentPreference ... Data Type: Boolean ... TRUE (enabled) FALSE (disabled)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Change & support; controls[2].governs",
-      "type": "behaviour",
-      "claim": "Microsoft Purview Audit records user interactions with Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "The system automatically generates audit logs when a user interacts with Copilot, Cowork, or an AI application.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[2].note; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "CopilotInteraction is the operation used for user interactions with Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "For user interactions with Copilot or Cowork, this property contains CopilotInteraction.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[2].note; Scope",
-      "type": "role",
-      "claim": "Audit Reader is a role that can search audit logs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
-      "quote": "Sign in to the Microsoft Purview portal with a role that can search audit logs, like Audit Reader. Other roles can also search the audit logs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Copilot audit records can be searched at Microsoft Purview portal > Solutions > Audit > Search > Workloads > Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
-      "quote": "Select Solutions > Audit. ... In Search > Workloads, select AIApp and Copilot. Select Search.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Search-UnifiedAuditLog -StartDate <date> -EndDate <date> -Operations CopilotInteraction searches for Copilot interaction events.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
-      "quote": "Search-UnifiedAuditLog -EndDate <ExDateTime> -StartDate <ExDateTime> ... [-Operations <String[]>] ... The Operations parameter filters the log entries by operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[3].ui; controls[3].api; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "No separate UI or API switch is documented for Edit with Copilot in Excel on iPhone alone.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edit with Copilot Excel iPhone admin disable switch; Edit with Copilot iPhone policy PowerShell API. Read iOS privacy preferences, Cloud Policy overview, Copilot overview and release notes; found broad Copilot/privacy controls but no feature-only switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "No change to sign-in or permissions is documented for this item.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edit with Copilot Excel iPhone sign-in permissions. Read roadmap, privacy documentation, Copilot overview and release notes; no item-specific sign-in or permissions change found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described where the continuing iPhone task executes after the user leaves the app.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edit with Copilot iPhone background save permissions. Read roadmap and Copilot release notes; results about Cowork and Copilot Code concern different features, not Excel's continuing iPhone editing task.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described how or when workbook changes are saved while the iPhone user is away.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edit with Copilot iPhone background save permissions. Read roadmap and release notes; no iPhone background-save description found. Cowork's documented save behaviour is not evidence for this Excel feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Scope: Rollout",
-      "type": "absence",
-      "claim": "An iPhone-specific rollout mechanism is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edit with Copilot iPhone rollout license. Read roadmap and release notes and searched the latter for 577177 and Edit with Copilot paired with iPhone/iOS. General safe-deployment wording exists, but no iPhone-specific mechanism was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Scope: Clouds",
-      "type": "availability",
-      "claim": "The service description lists Edit with Copilot as not currently available in GCC, GCCH and DoD.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "| Edit with Copilot in Word, Excel, PowerPoint, and OneNote | Yes | Not currently available | Not currently available | Not currently available |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
+      "n": 47,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Workbook owners can use version history to review changes to shared Excel files.",
+      "claim": "Workbook owners can review version history to check changes to shared Excel files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/version-overview",
       "quote": "During a review of the version history within a Microsoft Office document, such as a Word or Excel file, versions can be compared to determine what the differences are.",
       "severity": "minor",
-      "fix": "Cite https://learn.microsoft.com/sharepoint/version-overview beside the version-history recommendation; it documents version history for files in SharePoint and OneDrive."
+      "fix": "Cite https://learn.microsoft.com/sharepoint/version-overview beside the version-history recommendation if retaining it; its documented context is files in SharePoint and OneDrive. Removing the recommendation also resolves this missing citation."
     },
     {
-      "n": 47,
+      "n": 48,
       "where": "Governance guidance: At rollout; Governance controls table",
       "type": "consistency",
-      "claim": "Every control the governance checklist tells readers to check is represented in the controls table.",
+      "claim": "Every control the governance checklist tells readers to check appears in the controls table.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Ask owners of shared finance and reporting workbooks to check version history after Copilot edits made on phones. The controls table lists licensing, connected experiences, audit search and the missing feature-only switch, but not version history.",
+      "quote": "Ask owners of shared finance and reporting workbooks to check version history after Copilot edits made on phones. The table contains licence assignment, connected experiences, audit search and a missing feature-only switch, but no version-history row.",
       "severity": "minor",
-      "fix": "The 'At rollout' version-history check has no corresponding controls-table row. Remove that checklist bullet if retaining the existing table."
+      "fix": "Remove the 'At rollout' checklist bullet asking owners to check version history; it has no corresponding controls-table row."
+    },
+    {
+      "n": 49,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "A rollout mechanism for iPhone is not published.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
+      "severity": "blocker",
+      "fix": "Replace 'A rollout mechanism for iPhone is not published' with 'Microsoft's Copilot release notes describe a safe deployment model that gradually rolls Copilot features out to a subset of users within a tenant before expanding across the organisation.' This reports the published general mechanism without inventing an iPhone-specific schedule."
     }
   ],
   "precheck": {
-    "at": "2026-12-04T07:56:52.329Z",
+    "at": "2026-12-05T02:09:52.286Z",
     "summary": {
       "links": 13,
-      "unreachable": 0,
+      "unreachable": 10,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 3,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -561,13 +589,13 @@
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
@@ -576,28 +604,28 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-copilot",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
@@ -606,18 +634,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -626,30 +654,35 @@
         "side": "ui",
         "governs": "Which users hold the Microsoft 365 Copilot licence the service description ties Edit with Copilot to",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Users",
           "Active users",
           "Licenses and Apps",
           "Licenses"
         ],
-        "missing": []
+        "missing": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which users hold the Microsoft 365 Copilot licence the service description ties Edit with Copilot to",
         "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-MgUserLicense",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether Copilot features are available in Office apps on iOS, Excel included (connected experiences)",
         "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Customization",
           "Policy Management",
@@ -663,7 +696,8 @@
           "Policy Management",
           "Policy configurations",
           "Create",
-          "Configure Settings"
+          "Configure Settings",
+          "Allow the use of connected experiences in Office that analyze content"
         ]
       },
       {
@@ -671,7 +705,7 @@
         "side": "api",
         "governs": "Whether Copilot features are available in Office apps on iOS, Excel included (connected experiences)",
         "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences",
-        "reachable": true,
+        "reachable": false,
         "token": "MDM app",
         "found": false
       },
@@ -680,7 +714,7 @@
         "side": "ui",
         "governs": "Searching audit records of Copilot interactions",
         "docs": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Solutions",
           "Audit",
@@ -688,16 +722,22 @@
           "Workloads",
           "Copilot"
         ],
-        "missing": []
+        "missing": [
+          "Solutions",
+          "Audit",
+          "Search",
+          "Workloads",
+          "Copilot"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Searching audit records of Copilot interactions",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
-        "reachable": true,
+        "reachable": false,
         "token": "Search-UnifiedAuditLog",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -707,6 +747,12 @@
       "date": "2026-12-04",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

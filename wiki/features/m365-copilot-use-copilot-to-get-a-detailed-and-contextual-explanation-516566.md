@@ -12,7 +12,7 @@ platforms: ["Web"]
 targetDate: "November CY2025"
 previewDate: null
 risk: "low"
-cost: "none"
+cost: "medium"
 impact: "medium"
 defaultState: "on"
 action: "prepare"
@@ -84,26 +84,30 @@ controls:
     note: "The Copilot settings page in the Microsoft 365 admin center lists no PowerPoint or Explain setting (December 2026)."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-05"
 roadmapModified: "2026-03-17T23:00:24"
 changes:
   - date: "2026-12-04"
     note: "New briefing: Explain in PowerPoint for the web, with licence, DLP label exclusion and the absence of an Explain-specific switch."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected: cost rating raised to medium for the Microsoft 365 Copilot add-on licence; removed the claim that tenants without a Copilot DLP policy have no label-based exclusion."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-04"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-05"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 47
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "c89bc21614f923198ef9fed3c7961b8d"
+  contradicted: 0
+  attempts: 0
+  hash: "7636bda8e4cf9a42f2d7b10573139632"
 ---
 
 ## What's changing
@@ -125,7 +129,7 @@ The explanations are AI-generated. Microsoft's Copilot privacy page says respons
 ## Risk assessment
 
 **Data exposure**
-- Explain works on the object the user selects in an open presentation. Microsoft's DLP page says that when a file open in PowerPoint has a sensitivity label covered by a DLP policy that prevents Copilot processing, the Copilot skills in the app are disabled. Tenants without such a policy have no label-based exclusion for Explain.
+- Explain works on the object the user selects in an open presentation. Microsoft's DLP page says that when a file open in PowerPoint has a sensitivity label covered by a DLP policy that prevents Copilot processing, the Copilot skills in the app are disabled.
 - Microsoft has not described whether Explain draws on anything beyond the presentation, such as web search or other files; see Open questions.
 
 **Security & identity**
@@ -197,15 +201,12 @@ The DLP policy is evaluated at file open, and updates can take up to four hours 
 
 <!-- rationale
 risk: Low. Explain explains content the user already has open, and Microsoft's DLP page says labelled files covered by a Copilot DLP policy have Copilot skills in PowerPoint disabled.
-cost: None. The Insider blog says the feature is available to PowerPoint users with a Microsoft 365 Copilot licence; Microsoft publishes no separate price or meter for Explain.
+cost: Medium. The published Explain availability names the Microsoft 365 Copilot add-on licence; web-specific licensing is not yet published.
 impact: Medium. Users with a Microsoft 365 Copilot licence who work in PowerPoint for the web see a new right-click option; other users and admins see no documented change.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / applicability: Tenants without a Copilot DLP label-exclusion policy have no label-based exclusion for Explain. | Found: When content is encrypted, whether by a sensitivity label or by Azure Rights Management without a label, the user must have both the VIEW and EXTRACT usage rights for Copilot to summarize or return the content. | Fix: Remove 'Tenants without such a policy have no label-based exclusion for Explain.' Sensitivity-label encryption can independently restrict Copilot, so absence of this DLP policy does not establish absence of label-based protection. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing#how-microsoft-copilot-works-with-sensitivity-labels-and-encryption
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The cost rating is none despite the briefing documenting add-on licensing and no web-specific entitlement. | Found: cost: "none" licensing: model: "add-on" The Microsoft 365 Insider blog's availability section states that the feature is available to PowerPoint users with a Microsoft 365 Copilot licence | Fix: Set cost to 'medium' under the standard's add-on-licence scale. Replace the cost rationale with 'Medium. The published Explain availability names the Microsoft 365 Copilot add-on licence; web-specific licensing is not yet published.' Do not infer no cost from the absence of an Explain-specific meter.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview route through Data Loss Prevention, Policies, Create policy, Custom, Custom policy and Locations reaches the Copilot policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: The path reaches location selection, not the label condition. Extend it to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'; retain the note naming the action 'Prevent Copilot and Cowork from processing content'. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[1].ui; rendered controls table / admin-path: The Purview path Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the location used for labelled-file exclusions. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the documented path and clarify its endpoint in controls[1].note: 'The path ends at location selection. Add a rule with Content contains > Sensitivity labels and choose the labels to exclude; set Prevent Copilot and Cowork from processing content.' The cited DLP page documents these condition and action labels. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

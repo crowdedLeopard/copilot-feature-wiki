@@ -98,15 +98,17 @@ changes:
     note: "Corrected the policy precedence note: Group Policy or MDM settings override the Edge management service by default, and EdgeManagementPolicyOverridesPlatformPolicy can reverse that. Removed the 'one click' wording."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "verified-with-gaps"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -200,4 +202,11 @@ CopilotAddressBarSuggestionsEnabled governs Copilot chat suggestions in the addr
 risk: Low. The nudge offers a summary the user still has to ask for, and Copilot's access to page content is already governed by the EdgeEntraCopilotPageContext policy, with DLP-protected pages excluded.
 cost: Low. Summaries run in Microsoft 365 Copilot Chat, which Microsoft describes as included with eligible Microsoft 365 licenses; the cost shown is admin and help-desk time. No price specific to the nudge is published.
 impact: Medium. Users browsing in Edge for Business with a work profile see a new prompt in the address bar; Microsoft has not stated whether it shows by default or how often.
+-->
+
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Group Policy exposes Administrative Templates > Microsoft Edge > Enable Copilot address bar suggestions. | Found: GP name: Enable Copilot address bar suggestions; GP path (Mandatory): Administrative Templates/Microsoft Edge | Fix: Prepend the scope selection and Policies node: 'User Configuration > Policies > Administrative Templates > Microsoft Edge > Enable Copilot address bar suggestions'. The full route is supported by https://learn.microsoft.com/deployedge/configure-microsoft-edge, already cited; Computer Configuration is also documented for device scope. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled
+- [supported, minor] Risk assessment: Change & support; Governance guidance: Before rollout / applicability: Starting in Edge 149, administrators use CopilotAddressBarSuggestionsEnabled instead of extension blocking to manage Copilot address bar suggestions. | Found: Copilot address bar suggestions were also tied to extension policy settings. Starting in Microsoft Edge version 149, admins can use the CopilotAddressBarSuggestionsEnabled policy to manage this behavior. | Fix: Add to the existing version-qualified paragraph: 'The troubleshooting article "Copilot icon doesn't appear in Microsoft Edge sidebar" still describes sidebar and extension blocking; the Edge 149 release notes say those policies no longer affect Copilot Chat.' Cite https://learn.microsoft.com/troubleshoot/microsoft-edge/experience/copilot-icon-missing-sidebar, whose Solution section still directs readers to HubsSidebarEnabled and ExtensionInstallBlocklist. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel
 -->

@@ -89,10 +89,12 @@ changes:
     note: "Corrected: replaced the no-data-access and no-autonomous-action assurances with what the roadmap describes, removed the claim that users can pin from the app today, and narrowed the taskbar-layout overwrite statement to 'can overwrite'."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "verified-with-gaps"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -193,4 +195,10 @@ With **Pin for all devices**, Microsoft says a user who unpins the app keeps tha
 risk: Low. The item adds a way to pin an app users already have to the Windows taskbar; the roadmap describes taskbar pinning and does not describe any new data access.
 cost: Low. The only cost the sources show is admin and communication time; no licence or meter for the in-app settings is published. The separate admin pinning policy applies only to users with an active Intune licence.
 impact: Low. The roadmap describes a taskbar-pinning setting; Microsoft has not stated that anything is pinned on arrival.
+-->
+
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.notes; controls[0].note; Cost and licensing; rationale: cost / licensing: The separate admin centre taskbar-pinning policy applies only to users with an active Intune licence. | Found: This setting applies only to users who have an active Intune license. | Fix: Keep the attribution to the Chat pinning page, but replace the unqualified per-user requirement wherever repeated with: 'Microsoft's pages differ: the Chat pinning page says the setting applies only to users with an active Intune licence, while the updated taskbar pinning page says the tenant must have at least one active Intune licence to configure it.' Cite https://learn.microsoft.com/copilot/implement/pin-copilot-taskbar alongside https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar. | Source: https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar
 -->

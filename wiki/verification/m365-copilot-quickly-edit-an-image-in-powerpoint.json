@@ -2,37 +2,31 @@
   "slug": "m365-copilot-quickly-edit-an-image-in-powerpoint",
   "roadmapId": 551187,
   "title": "PowerPoint for the web: edit images with Copilot, including higher resolution and background removal",
-  "status": "held",
-  "date": "2026-12-04",
-  "version": 2,
+  "status": "verified",
+  "date": "2026-12-05",
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 2,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-04",
-    "reasons": [
-      "1 blocking finding (claim 43)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 43,
-    "confirmed": 42,
+    "claims": 46,
+    "confirmed": 46,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 0
   },
-  "summary": "Hold: the briefing treats AI marking of edited images as undocumented, although Microsoft's cited watermark guidance answers it. Microsoft says images generated or altered with AI receive additional metadata, and users can enable visible watermarks.",
+  "summary": "The briefing matches the roadmap and Microsoft's documentation. The licence-assignment path and command are supported, and the page distinguishes general image-generation controls from an editor-specific switch and keeps the editor's unpublished licence tier explicit.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment",
+      "where": "What's changing; title; summary; Risk assessment; rationale: risk",
       "type": "record",
       "claim": "Copilot lets users edit images directly in PowerPoint without switching apps.",
       "status": "supported",
@@ -43,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Governance guidance",
+      "where": "What's changing; title; summary; Governance guidance",
       "type": "record",
-      "claim": "The image editor can improve image resolution.",
+      "claim": "The editor can improve image resolution.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "You can make edits like improving the resolution, removing the background, and more.",
@@ -54,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "title; summary; What's changing; Governance guidance",
+      "where": "What's changing; title; summary; Governance guidance",
       "type": "record",
-      "claim": "The image editor can remove backgrounds.",
+      "claim": "The editor can remove image backgrounds.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "You can make edits like improving the resolution, removing the background, and more.",
@@ -65,61 +59,6 @@
     },
     {
       "n": 4,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "The editor can move image elements with generative AI.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "You can now use PowerPoint's new AI-powered image editing capabilities to perform tasks such as improving image resolution, removing backgrounds, and moving image elements with generative AI-all directly within your presentation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The release notes name the capability Edit images in PowerPoint with Designer Editor.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Edit images in PowerPoint with Designer Editor",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "The release notes list Designer Editor for Windows, Web and Mac.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Edit images in PowerPoint with Designer Editor [Windows, Web, Mac]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "Users start editing by selecting an image on a slide and opening Designer Editor.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Select an image on a slide and open the Designer Editor to refine visuals directly in PowerPoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The Designer Editor release-notes entry does not cite a roadmap ID.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Designer Editor, 551187 and 508530 in the fetched Microsoft 365 Copilot release notes; read the Designer Editor entry and its surrounding text. The entry gives no roadmap ID.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
       "claim": "Roadmap item 551187 is Launched.",
@@ -130,40 +69,40 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The record lists General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: platforms; title; summary; What's changing; Scope",
+      "n": 6,
+      "where": "front matter: platforms; title; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "This roadmap item covers the Web platform.",
+      "claim": "Item 551187 covers the Web platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Web\" ]",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 7,
       "where": "front matter: clouds; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 8,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is February CY2026.",
@@ -174,10 +113,21 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-03-25T23:15:06.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-25T23:15:06\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record supplies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -185,18 +135,18 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 11,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "Roadmap item 508530 describes the same image-editing capability for Desktop.",
+      "claim": "Roadmap item 508530 describes the same image-editing feature for Desktop.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 508530; \"title\": \"Microsoft Copilot (Microsoft 365): Quickly edit an image in PowerPoint\"; \"platforms\": [ \"Desktop\" ]",
-      "severity": "minor",
-      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=508530 to sources as 'Microsoft 365 Roadmap 508530', kind 'roadmap', for the desktop record facts."
+      "quote": "\"id\": 508530; \"title\": \"Microsoft Copilot (Microsoft 365): Quickly edit an image in PowerPoint\"; \"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 16,
+      "n": 12,
       "where": "What's changing",
       "type": "record",
       "claim": "Desktop roadmap item 508530 is Launched.",
@@ -207,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 13,
       "where": "What's changing",
       "type": "record",
       "claim": "Desktop roadmap item 508530 has target December CY2025.",
@@ -218,142 +168,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The editor is user-opt-in: users choose to use it on an image.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Select an image on a slide and open the Designer Editor to refine visuals directly in PowerPoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[0]; summary; Why it matters; Governance controls",
-      "type": "absence",
-      "claim": "No tenant or per-user UI switch or automation specifically for the PowerPoint web image editor is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint image editor disable policy Graph PowerShell admin; Designer Editor policy disable administrator; PowerPoint image editor Graph; PowerPoint image editor PowerShell. Opened release notes, configure-copilot-admin-center, watermarks and Edit pictures; no editor-specific switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The surrounding Copilot in PowerPoint offering has mixed entitlement through Basic access and the Premium add-on experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.notes; controls[1].note; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Basic) users do not have the Copilot add-on licence but can use Copilot in PowerPoint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "You **don't** have the Microsoft 365 Copilot add-on license but **can** use Copilot in Word, Excel, PowerPoint, and OneNote.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "front matter: licensing.notes; controls[1]; Cost and licensing; Governance controls; rationale: cost",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Premium) users hold the add-on licence and get the full Copilot experience in PowerPoint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "You **have** the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Copilot Chat (Basic) users do not have access to Copilot in Word, Excel, PowerPoint and OneNote.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "You **don't** have the Microsoft 365 Copilot add-on license and **don't** have access to Copilot in Word, Excel, PowerPoint, and OneNote.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: licensing.notes; Risk assessment; Cost and licensing; Governance guidance",
-      "type": "licensing",
-      "claim": "Microsoft publishes fair use limits for features at each of the three Copilot licence levels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Some features are subject to **[fair use limits](https://support.microsoft.com/microsoft-365-copilot/limits-for-features-copilot-chat)**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "front matter: licensing.notes; controls[1].note; Cost and licensing; Scope; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published which Basic or Premium tier includes this image editor.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Designer Editor image editing license Basic Premium; PowerPoint Designer Editor license; Designer Editor license. Opened Copilot overview comparison, release-notes entry and linked Edit pictures page; none assigns the editor to Basic or Premium.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Neither the supplied roadmap item nor the Designer Editor release-notes entry names a licence.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: licence/license in the supplied roadmap description and Designer Editor entry of the fetched release notes. Read both descriptions; neither names a licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described where processing for this image edit takes place.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Designer Editor processing retention images privacy; PowerPoint image editing processing. Opened Copilot privacy, release notes and linked Edit pictures page; no location specific to image-editor processing stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described whether a copy of the image is retained after this edit.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint image editing license Basic Premium admin disable policy processing storage 508530; PowerPoint Designer Editor processing retention images privacy. Opened Copilot privacy and Edit pictures; general Copilot interaction storage is stated, but editor-image retention is not.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Data exposure",
+      "n": 14,
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The Copilot privacy page says personal data from connected experiences is not used to train large language models.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "Your personal data collected from the use of connected experiences in Microsoft 365 isn’t used to train large language models (LLMs), including those used by Microsoft Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Security & identity; Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The described editing workflow operates within the user's existing PowerPoint presentation.",
+      "claim": "The release notes describe an image editor included in PowerPoint called Designer Editor.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "PowerPoint now includes the Designer Editor for image editing, giving you a modern, intuitive way to refine images directly on your slides without leaving PowerPoint.",
@@ -361,10 +179,120 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Change & support; Scope; Governance guidance",
+      "n": 15,
+      "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "The release notes describe gradual rollout to a subset of tenant users before expansion.",
+      "claim": "The release notes list Designer Editor for Windows, Web and Mac.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "**Edit images in PowerPoint with Designer Editor** [Windows, Web, Mac]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Users start by selecting an image on a slide and opening Designer Editor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Select an image on a slide and open the Designer Editor to refine visuals directly in PowerPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; summary; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The editor can move image elements with generative AI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "You can now use PowerPoint's new AI-powered image editing capabilities to perform tasks such as improving image resolution, removing backgrounds, and moving image elements with generative AI-all directly within your presentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The Designer Editor release-notes entry does not cite a roadmap ID, so its identification with this item is qualified.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Edit images in PowerPoint with Designer Editor' in the fetched Copilot release notes; read the entry and surrounding text. The editor entry has no Roadmap ID; nearby entries identify their own IDs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0]; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No tenant or per-user admin switch specific to the PowerPoint web image editor is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint Designer Editor administrator control disable image editing Copilot; 'PowerPoint' 'image editor' 'policy'. Opened configure-copilot-admin-center, watermarks and Copilot privacy. Found general image-generation controls, not an editor-specific switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The capability is user-opt-in: an eligible user chooses to use the editor rather than an administrator first enabling it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint Designer Editor administrator control disable image editing Copilot. Read release-notes: 'Select an image on a slide and open the Designer Editor'; opened configure-copilot-admin-center and watermarks. No editor-specific admin-enablement prerequisite found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described where this image editor processes an edit.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'PowerPoint' 'image editor' 'data processing'; PowerPoint Designer Editor image editing data privacy processing retention. Opened release-notes and microsoft-365-copilot-privacy; no image-editor-specific processing location found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described whether a copy of the image is retained after this edit.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'PowerPoint' 'Designer Editor' 'retention'; 'Designer Editor' 'data' 'stored'. Opened release-notes and microsoft-365-copilot-privacy. General Copilot interaction storage is documented, but no editor-specific retained-image statement was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Copilot privacy page says personal data collected from connected experiences is not used to train LLMs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Your personal data collected from the use of connected experiences in Microsoft 365 isn't used to train large language models (LLMs), including those used by Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Security & identity; Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The described workflow edits the selected slide image inside the user's current PowerPoint presentation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "PowerPoint now includes the Designer Editor for image editing, giving you a modern, intuitive way to refine images directly on your slides without leaving PowerPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Change & support; Scope; Governance guidance; Cost and licensing",
+      "type": "behaviour",
+      "claim": "The release notes describe gradual rollout to a subset of users within a tenant before expanding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
@@ -372,10 +300,76 @@
       "fix": null
     },
     {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing; Risk assessment; Governance guidance",
+      "type": "licensing",
+      "claim": "Microsoft's comparison subjects features at each Copilot licence level to fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview#compare-microsoft-365-copilot-licenses",
+      "quote": "Some features are subject to **[fair use limits](https://support.microsoft.com/microsoft-365-copilot/limits-for-features-copilot-chat)**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Copilot Chat (Basic) users do not have the Copilot add-on or access to Copilot in Word, Excel, PowerPoint and OneNote.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview#compare-microsoft-365-copilot-licenses",
+      "quote": "You **don't** have the Microsoft 365 Copilot add-on license and **don't** have access to Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing; controls[1].note; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Basic) users lack the add-on but can use Copilot in Word, Excel, PowerPoint and OneNote.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview#compare-microsoft-365-copilot-licenses",
+      "quote": "You **don't** have the Microsoft 365 Copilot add-on license but **can** use Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; controls[1]; Cost and licensing; Governance controls; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Premium) denotes add-on holders with the full Copilot experience in those apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview#compare-microsoft-365-copilot-licenses",
+      "quote": "You **have** the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed model describes the documented Basic and add-on Premium entitlement routes for Copilot in PowerPoint, without assigning the editor to a tier.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "**Microsoft 365 Copilot (Basic)** refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; controls[1].note; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "The editor's inclusion in Basic versus Premium is not published, and neither its roadmap nor its release-notes entry names a licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'PowerPoint' 'image editor' 'license'; PowerPoint Designer Editor licensing Basic Premium subscription; 'PowerPoint' 'image editing' 'licensing'. Read roadmap, release-notes entry and copilot-overview comparison; no editor-specific licence tier found.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 32,
       "where": "Scope: Rollout",
       "type": "availability",
-      "claim": "The release-notes page covers generally available changes, including Current Channel for Microsoft 365 apps.",
+      "claim": "The Copilot release notes cover generally available changes, including Current Channel for Microsoft 365 apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "It includes changes that are generally available (Current Channel for Microsoft 365 apps) and specific to each platform.",
@@ -395,20 +389,42 @@
     },
     {
       "n": 34,
-      "where": "controls[1].ui",
+      "where": "Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Billing > Licenses > product > Assign licenses assigns product licences.",
+      "claim": "Direct licence assignments can be listed at Microsoft 365 admin center > Billing > Licenses > product.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the **Billing** > [Licenses] page.\n2. Select a product.\n3. On the product details page, select **Assign licenses**.",
+      "quote": "In the admin center, go to the **Billing** > [Licenses](https://go.microsoft.com/fwlink/p/?linkid=842264) page.\n2. Select a product.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "controls[1].api",
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Direct licence assignments appear as individual users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "If a license is assigned directly to a user, the user appears individually in the list of assignments for that product.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The licence-assignment control is Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the **Billing** > [Licenses](https://go.microsoft.com/fwlink/p/?linkid=842264) page.\n2. Select a product.\n3. On the product details page, select **Assign licenses**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence using Microsoft Graph PowerShell.",
+      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId, and empty RemoveLicenses assigns a product licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
       "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
@@ -416,21 +432,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Governance guidance: Before rollout, licence inventory",
-      "type": "admin-path",
-      "claim": "Billing > Licenses is the starting location for identifying Microsoft 365 Copilot licence holders.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "If a license is assigned directly to a user, the user appears individually in the list of assignments for that product.",
-      "severity": "minor",
-      "fix": "Replace the licence-inventory bullet with: 'List direct Microsoft 365 Copilot licence assignments at Microsoft 365 admin center > Billing > Licenses > product. Group-based assignments appear as groups rather than individual users.'"
-    },
-    {
-      "n": 37,
+      "n": 38,
       "where": "Governance controls: General controls",
       "type": "applicability",
-      "claim": "Control access to Designer Image Generation affects Designer and Designer-based image generation in Microsoft 365 apps including PowerPoint.",
+      "claim": "Control access to Designer Image Generation affects Designer and image-generation capabilities in Microsoft 365 apps such as PowerPoint that use Designer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
       "quote": "This policy affects Microsoft Designer and image generation capabilities in Microsoft 365 apps, such as Word and PowerPoint, that make use of Designer's capabilities.",
@@ -438,19 +443,30 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 39,
       "where": "Governance controls: General controls",
       "type": "behaviour",
-      "claim": "Enabling Control access to Designer Image Generation in Cloud Policy prevents AI image generation in Microsoft 365.",
+      "claim": "Enabling Control access to Designer Image Generation in Cloud Policy prevents image generation within that policy's scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
-      "quote": "If you don't want your users to be able to generate images by using AI in Microsoft 365, you can set the \"Control access to Designer Image Generation\" policy to **Enabled** in [Cloud Policy].",
+      "quote": "If you don't want your users to be able to generate images by using AI in Microsoft 365, you can set the \"Control access to Designer Image Generation\" policy to **Enabled** in [Cloud Policy]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Governance controls: Copilot image generation",
+      "n": 40,
+      "where": "Governance controls: General controls",
+      "type": "behaviour",
+      "claim": "The Copilot image generation setting allows or prevents supported image-generation experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "**Copilot image generation** | Allow or prevent supported image-generation experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls: General controls",
       "type": "admin-path",
       "claim": "Copilot image generation is at Microsoft 365 admin center > Copilot > Settings > Copilot actions > Copilot image generation.",
       "status": "supported",
@@ -460,32 +476,21 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Governance controls: Copilot image generation",
+      "n": 42,
+      "where": "Governance controls: General controls",
       "type": "applicability",
-      "claim": "Microsoft describes Copilot image generation as allowing or preventing supported image-generation experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-      "quote": "**Copilot image generation** | Allow or prevent supported image-generation experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Governance controls: connected experiences",
-      "type": "applicability",
-      "claim": "Turning off connected experiences that analyse content makes Copilot unavailable in PowerPoint on the devices the privacy page lists.",
+      "claim": "Turning off connected experiences that analyse content makes Copilot features unavailable in PowerPoint on the devices covered by the privacy page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Governance controls: connected experiences",
-      "type": "availability",
-      "claim": "The connected-experiences passage lists Windows, Mac, iOS and Android, not PowerPoint for the web.",
+      "n": 43,
+      "where": "Governance controls: General controls",
+      "type": "applicability",
+      "claim": "That connected-experiences passage lists Windows, Mac, iOS and Android rather than PowerPoint for the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
@@ -493,26 +498,48 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Open questions: AI-altered marking",
-      "type": "absence",
-      "claim": "Whether generatively edited images are marked as AI-altered in the file remains undocumented.",
-      "status": "contradicted",
+      "n": 44,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft adds metadata to images generated or altered by AI in Microsoft 365 even without visible watermarks.",
+      "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/watermarks",
       "quote": "Even if your users don't turn on watermarks for images, additional information is added to the metadata of images that your users generate or alter by using AI in Microsoft 365.",
-      "severity": "blocker",
-      "fix": "Remove the final Open questions bullet and replace it in Governance controls with: 'Microsoft adds additional metadata to images generated or altered by AI in Microsoft 365 even when users do not enable visible watermarks. Users can opt into visible watermarks for generated or altered images.' Cite https://learn.microsoft.com/copilot/manage/watermarks."
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Users can opt into visible watermarks for new AI-generated images and existing images altered using AI in Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "If your users decide to turn on watermarks for images, any new image they generate or existing images they alter by using AI in Microsoft 365 will have a visual watermark added.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Group-based licence assignments appear as group names rather than individual users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "If a license is assigned to a group, the group name appears in the list instead of individual users.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T22:05:04.999Z",
+    "at": "2026-12-05T02:09:47.922Z",
     "summary": {
-      "links": 8,
-      "unreachable": 0,
+      "links": 9,
+      "unreachable": 5,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -522,14 +549,19 @@
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=508530",
         "ok": true,
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": false,
+        "status": 429
+      },
+      {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-overview#compare-microsoft-365-copilot-licenses",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
@@ -543,18 +575,18 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/manage/watermarks",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -563,23 +595,28 @@
         "side": "ui",
         "governs": "Which users hold a Microsoft 365 Copilot licence (the Premium experience of Copilot in PowerPoint)",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Billing",
           "Licenses",
           "product",
           "Assign licenses"
         ],
-        "missing": []
+        "missing": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which users hold a Microsoft 365 Copilot licence (the Premium experience of Copilot in PowerPoint)",
         "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-MgUserLicense",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -589,6 +626,12 @@
       "date": "2026-12-04",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
+      "status": "held",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

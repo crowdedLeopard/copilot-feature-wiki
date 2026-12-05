@@ -5,7 +5,7 @@ roadmapId: 573168
 topic: "modern-work"
 products: ["Planner"]
 summary: "Microsoft's notice MC1539002 says Planner Agent in Copilot Chat gains task assignment, scheduled catch-up and Copilot memory from early December 2026, on by default for licensed users. No admin action is required; Microsoft's act-by date is 2026-12-04."
-status: "in-development"
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop","Teams and Surface Devices","Web"]
@@ -49,6 +49,9 @@ sources:
   - title: "Microsoft Planner usage report"
     url: "https://learn.microsoft.com/microsoft-365/admin/activity-reports/planner-activity"
     kind: "learn"
+  - title: "Security, privacy, and compliance in Microsoft Planner"
+    url: "https://learn.microsoft.com/planner/planner-security-privacy-compliance"
+    kind: "learn"
 videos: []
 related: ["planner-save-ai-generated-filters-in-planner-agent-chat"]
 controls:
@@ -76,9 +79,9 @@ controls:
     ui: null
     api:
       kind: "graph"
-      call: "PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization with Content-Type: application/json and body {\"isEnabledInOrganization\": false}"
+      call: "PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization"
       docs: "https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta"
-    note: "Beta API; People Administrator is the least privileged role. General Copilot memory control, on by default; the memory Learn page is preview."
+    note: "Beta API; People Administrator is the least privileged role. General Copilot memory control, on by default; memory Learn page is preview. The JSON request body sets isEnabledInOrganization to false to disable Enhanced personalization."
   - governs: "Planner Agent access in Planner (not Copilot Chat)"
     scope: "tenant"
     ui: null
@@ -94,8 +97,8 @@ controls:
     note: "Not documented at the time of writing. Users manage their own catch-up schedules."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-11-17"
-roadmapModified: "2026-10-14T23:01:02"
+updated: "2026-12-05"
+roadmapModified: "2026-12-04T23:16:25"
 changes:
   - date: "2026-11-16"
     note: "New briefing: Microsoft's notice MC1539002 sets rollout for early December 2026 with an act-by date of 2026-12-04, later than the roadmap's October CY2026 target."
@@ -111,19 +114,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
-version: 4
+  - date: "2026-12-05"
+    note: "Corrected after verification: the Enhanced personalization Graph call now gives the endpoint only, with the request-body property in the note; rollout wording reflects Microsoft's plan; an unsupported reporting step is removed; status now Launched."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
+version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
-  version: 4
+  date: "2026-12-05"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 103
-  confirmed: 102
+  claims: 99
+  confirmed: 99
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "ff545088fa72272f3e3b85c7e8a9053a"
+  hash: "ac1997cfdb7be5702c6ce9932e79588e"
 ---
 
 ## What's changing
@@ -134,11 +141,11 @@ Users can assign tasks to one or more people in shared basic plans, including se
 
 The notice says these improvements are enabled by default for users with access to Planner Agent, and that no recurring schedule is created automatically. Planner Agent supports personal tasks and shared basic plans, not premium plans, and cannot delete tasks or undo changes. It uses only content the signed-in user can already access. Users find it under Agents & Skills, can pin it, or can invoke it with @Planner Agent.
 
-The roadmap item (ID 573168) is In development with a target of October CY2026, release phase General Availability. The notice gives a later and more specific window: rollout begins in early December 2026 and is expected to complete in early December 2026, with Microsoft's end date 2027-01-08 and an act-by date of 2026-12-04. Microsoft Learn does not describe the task assignment or catch-up behaviour at the time of writing (November 2026), so that behaviour rests on the roadmap item and the notice.
+The roadmap item (ID 573168) is Launched with a target of October CY2026, release phase General Availability. The notice gives a later and more specific window: rollout begins in early December 2026 and is expected to complete in early December 2026, with Microsoft's end date 2027-01-08 and an act-by date of 2026-12-04. Microsoft Learn does not describe the task assignment or catch-up behaviour at the time of writing (November 2026), so that behaviour rests on the roadmap item and the notice.
 
 ## Why it matters
 
-This is a default-on change to an agent that can write to shared plans. Nothing needs configuring for it to arrive, so unless an administrator decides otherwise, every licensed user with access gets task assignment, scheduled catch-up that reads their recent emails, chats and meetings, and memory-based personalisation in early December 2026.
+This is a default-on change to an agent that can write to shared plans. No admin configuration is required for rollout; Microsoft plans to deliver task assignment, optional scheduled catch-up and memory-based personalisation to licensed users with Planner Agent access in early December 2026.
 
 The effect for a service owner is on support and data handling rather than licensing. Expect questions about wrongly assigned tasks (the agent cannot undo changes), about suggestions drawn from private mail appearing in shared plans, and about where Copilot memory is stored and whether retention policies reach it. The controls that exist are coarse: blocking or pinning the agent as a whole, and the tenant-level Enhanced personalization control for memory.
 
@@ -178,7 +185,7 @@ No price, meter or Copilot Credits rate for task assignment, scheduled catch-up 
 
 **Plans:** personal tasks and shared basic plans. Premium plans are not supported.
 
-**Rollout:** roadmap target October CY2026, status In development; the notice gives early December 2026 for both start and completion of Worldwide general availability.
+**Rollout:** roadmap target October CY2026, status Launched; the notice gives early December 2026 for both start and completion of Worldwide general availability.
 
 **Roles:** pinning the agent requires the AI Administrator role, per the notice. The least privileged Entra role for the Graph call that governs Enhanced personalization is People Administrator.
 
@@ -199,7 +206,6 @@ No price, meter or Copilot Credits rate for task assignment, scheduled catch-up 
 
 ### After rollout
 
-- Review Planner Agent use in the Microsoft 365 Copilot Agents report, because the Planner usage report does not cover it.
 - Collect support cases on wrongly assigned tasks or unexpected catch-up suggestions and decide whether to restrict availability.
 - Re-check Microsoft Learn for an admin setting that governs catch-up or assignment separately (fifth controls row).
 
@@ -212,7 +218,7 @@ No price, meter or Copilot Credits rate for task assignment, scheduled catch-up 
 <tbody>
 <tr><td data-label="Control"><strong>Availability of Planner Agent in Microsoft Copilot (tenant-wide block)</strong><br><small>Tenant</small><br><small class="controls__note">General agent control; Planner Agent entry not shown on Learn. API is beta, unsupported for production, needs Agent 365 licence and delegated CopilotPackages.ReadWrite.All; Planner applicability not established.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Planner Agent is pinned for users or groups</strong><br><small>Group</small><br><small class="controls__note">AI Administrator role, per the notice. Up to three admin-pinned agents; can take up to six hours to appear. Visibility only, not an access control.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › Registry › ellipsis menu › Manage pinned agents <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Copilot memory used by Planner Agent (Enhanced personalization)</strong><br><small>Tenant</small><br><small class="controls__note">Beta API; People Administrator is the least privileged role. General Copilot memory control, on by default; the memory Learn page is preview.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization with Content-Type: application/json and body {&quot;isEnabledInOrganization&quot;: false}</code> <a href="https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Copilot memory used by Planner Agent (Enhanced personalization)</strong><br><small>Tenant</small><br><small class="controls__note">Beta API; People Administrator is the least privileged role. General Copilot memory control, on by default; memory Learn page is preview. The JSON request body sets isEnabledInOrganization to false to disable Enhanced personalization.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization</code> <a href="https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Planner Agent access in Planner (not Copilot Chat)</strong><br><small>Tenant</small><br><small class="controls__note">Documented for Planner Agent in Planner; Microsoft has not confirmed it applies to Planner Agent in Copilot Chat. Changes can take up to 1 hour.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlannerConfiguration -AllowPlannerCopilot $true -PlannerCopilotAllowedGroupId &lt;security group id&gt;</code> <a href="https://learn.microsoft.com/planner/turn-off-planner-agent" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Switch for scheduled task catch-up or task assignment</strong><br><small>Tenant</small><br><small class="controls__note">Not documented at the time of writing. Users manage their own catch-up schedules.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -240,11 +246,9 @@ cost: Low. Microsoft's notice names an active Microsoft Copilot licence as the r
 impact: High. The additions change default behaviour for every user with a Microsoft Copilot licence and access to Planner Agent, and the notice says they are enabled by default; users notice new assignment, catch-up and memory behaviour in Copilot Chat.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Why it matters; Scope; Risk assessment: Change & support / date: The notice schedules Worldwide rollout to begin in early December 2026. | Found: General Availability (Worldwide): Rollout will begin in early December 2026 and is expected to complete by early December 2026. | Fix: In Why it matters, replace the sentence beginning 'Nothing needs configuring' with 'No admin configuration is required for rollout; Microsoft plans to deliver task assignment, optional scheduled catch-up and memory-based personalisation to licensed users with Planner Agent access in early December 2026.' The notice supplies a rollout plan, not a guarantee that every user receives it within that window.
-- [supported, minor] controls[2].api; controls[2].note; Governance controls / command: The beta PATCH call to enhancedpersonalization with Content-Type application/json and isEnabledInOrganization false disables Enhanced personalization. | Found: PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization ... Content-Type | application/json. Required. ... isEnabledInOrganization | Boolean | If true, enables the enhanced personalization control | Fix: Set controls[2].api.call and its rendered table call to 'PATCH https://graph.microsoft.com/beta/copilot/settings/people/enhancedpersonalization'. Add to controls[2].note and its rendered note: 'The JSON request body sets isEnabledInOrganization to false to disable Enhanced personalization.' The endpoint, header and printed property are correct; the standard keeps headers and request bodies out of the one-line call. | Source: https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta
-- [supported, minor] Risk assessment: Security & identity; rationale: risk / applicability: Existing Planner permissions bound the plan and task changes available to the signed-in user. | Found: Within Planner, each Plan is inside a container, and access to the plan is defined by the container. ... Generally, the members of a container can create, update, and delete the tasks in the plan. | Fix: Add 'Security, privacy, and compliance in Microsoft Planner' at https://learn.microsoft.com/planner/planner-security-privacy-compliance to sources. This supports the Planner permissions premise alongside the supplied notice's signed-in-user access boundary. | Source: https://learn.microsoft.com/planner/planner-security-privacy-compliance
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The reporting control the checklist tells administrators to review is represented in the controls table. | Found: Review Planner Agent use in the Microsoft 365 Copilot Agents report, because the Planner usage report does not cover it. The controls table lists availability, pinning, memory, Planner access and a catch-up/assignment switch, but no reporting control. | Fix: Remove the After rollout checklist bullet 'Review Planner Agent use in the Microsoft 365 Copilot Agents report, because the Planner usage report does not cover it.' Keep the supported reporting information in Risk assessment; do not add a control row.
+- [supported, minor] Scope: Roles; controls[2].note / role: People Administrator is the least privileged Entra role for the Enhanced personalization Graph operation. | Found: For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation. | Fix: In Scope and controls[2].note, say: 'For delegated access using work or school accounts, People Administrator is the least privileged Entra role supported for the Enhanced personalization update operation.' | Source: https://learn.microsoft.com/graph/api/enhancedpersonalizationsetting-update?view=graph-rest-beta
+- [supported, minor] controls[1].ui; Governance guidance / admin-path: Agent pinning is reached through Agents > All agents > Registry > ellipsis menu > Manage pinned agents. | Found: In the left navigation pane, select Agents > All Agents > Registry. In All agents, select the ellipse on the right to display a dropdown menu. Select Manage pinned agents. In the Pinned agents pane, you see agents Pinned by your org and agents Pinned by Microsoft. | Fix: The route reaches the correct pane but stops early. Extend it to 'Agents > All agents > Registry > ellipsis menu > Manage pinned agents > Pin agent > Select an agent to pin > agent > Choose who will have this agent pinned > Specific users or groups the agent is deployed to > users or groups' for group-scoped pinning, as documented at https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview
 -->

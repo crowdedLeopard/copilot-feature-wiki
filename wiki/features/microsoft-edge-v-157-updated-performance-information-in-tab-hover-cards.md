@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "high"
-defaultState: "on"
+defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "unknown"
@@ -80,26 +80,30 @@ controls:
     note: "Governs discarding itself, which its page says is on when not configured; the page does not describe the hover card."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-05"
 roadmapModified: "2026-11-11T00:51:09"
 changes:
   - date: "2026-12-04"
     note: "New briefing: Edge 157 tab hover card memory information, the ShowTabPreviewEnabled policy that governs it, and the auto discard policy."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected the default state to Not stated, since Microsoft has not stated the initial values of the two new settings, and reworded the impact rationale to match the ShowTabPreviewEnabled policy page."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-04"
-  version: 1
+  status: "verified"
+  date: "2026-12-05"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 48
-  confirmed: 46
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "a8584eb01c3ac66d16172079da60f642"
+  confirmed: 48
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "e9b938a9adce3c2c0c7082e5067a0b99"
 ---
 
 ## What's changing
@@ -116,7 +120,7 @@ The roadmap item lists the change as Launched, with a target of November CY2026,
 
 This is a small change with one governance wrinkle. Users now get two separate choices, but the policy page describes ShowTabPreviewEnabled as one Boolean that covers tab previews and memory usage together. A tenant that disabled tab previews, for example to stop tab content appearing during screen sharing, also hides the memory figures and high memory usage alerts. A tenant that forces previews on forces the memory information on too.
 
-If nobody acts, users on Edge 157 see the updated card, and where the policy is not configured each user decides what the card shows. Expect a few service desk questions about the memory figures and about tabs reloading after they have been discarded.
+Microsoft has not stated the initial values of the two new settings; where ShowTabPreviewEnabled is not configured, users choose whether previews and memory usage are shown. Expect a few service desk questions about the memory figures and about tabs reloading after they have been discarded.
 
 ## Risk assessment
 
@@ -192,13 +196,5 @@ The auto discard policy decides whether Edge discards inactive background tabs. 
 <!-- rationale
 risk: Low. The change is information shown on hover; the release note describes no new data access, and the existing ShowTabPreviewEnabled policy can force previews and memory usage on or off.
 cost: Low. Admin time to decide the policy and brief the service desk; Microsoft's Edge 157 release note and the policy page name no licence or charge for this feature, so licensing is not yet published.
-impact: High. Every user on Edge 157 who hovers over a tab sees the updated card, although the change is informational and needs no action from them.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters / default: The change is on by default, so users see the updated card if nobody acts. | Found: Searched: Microsoft Edge memory usage hover cards default on ShowTabPreviewEnabled ShowMemoryUsage policy. Opened Stable and Beta 157 notes and current ShowTabPreviewEnabled reference; they describe the update and user choice but do not state the new settings' initial values. | Fix: Set defaultState to "unknown". Replace "If nobody acts, users on Edge 157 see the updated card, and where the policy is not configured each user decides what the card shows." with "Microsoft has not stated the initial values of the two new settings; where ShowTabPreviewEnabled is not configured, users choose whether previews and memory usage are shown."
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] rationale: impact / behaviour: Every user on Edge 157 who hovers over a tab sees the updated card. | Found: If you disable this policy, tab previews and memory usage, including high memory usage alerts, aren't shown on hover, and users can't turn them on. | Fix: Replace the impact rationale with "High. The update changes an existing desktop browser surface; whether previews and memory usage are shown depends on ShowTabPreviewEnabled and the user's settings." | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/showtabpreviewenabled
+impact: High. The update changes an existing desktop browser surface; whether previews and memory usage are shown depends on ShowTabPreviewEnabled and the user's settings.
 -->

@@ -40,6 +40,12 @@ sources:
   - title: "Whether users can create and view Copilot Pages and Copilot Notebooks (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true"
     kind: "learn"
+  - title: "Microsoft 365 Copilot release notes (October 27, 2026)"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes#october-27,-2026"
+    kind: "learn"
+  - title: "Microsoft 365 Copilot release notes (September 23, 2026)"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes#september-23,-2026"
+    kind: "learn"
 videos: []
 related: ["copilot-notebooks","m365-app-add-references-to-your-copilot-notebooks-from-the-quick-access-section-in-search","m365-copilot-app-navigation-pane-update"]
 controls:
@@ -53,7 +59,7 @@ controls:
       kind: "graph"
       call: "POST /beta/admin/configurationManagement/configurationMonitors"
       docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true"
-    note: "Not configured = available. Preview API: body sets mode applyOnce, resource microsoft.copilot.copilotpagesnotebooks (0 or 1); tenant-level policy only; AI Administrator."
+    note: "Not configured = available. Users whose OneDrive creation is disabled cannot create Copilot Pages or Copilot Notebooks, regardless of this policy setting. Preview API; tenant-level policy only; AI Administrator."
   - governs: "Separate switch for adding Search results to a notebook"
     scope: "tenant"
     ui: null
@@ -61,33 +67,37 @@ controls:
     note: "Microsoft Learn documents no setting for this option alone at the time of writing (December 2026); the Notebooks policy above is the nearest control."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-05"
 roadmapModified: "2026-11-11T00:53:22"
 changes:
   - date: "2026-12-04"
     note: "New briefing: add Search results to a Copilot Notebook as references, launched, with the Copilot Notebooks policy as the nearest control."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 45 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected: removed an unsupported detail about not opening the notebook, added the OneDrive-creation qualification to the Notebooks policy default, and reworded the Autonomy & actions bullet to the roadmap's description."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 49 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-04"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-05"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 42
+  claims: 49
+  confirmed: 47
   unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "ce83529317e2eab0800d67269852d135"
+  contradicted: 0
+  attempts: 0
+  hash: "15f83836708a1aa87e0fa57f10dc78eb"
 ---
 
 ## What's changing
 
-Users can add a result from Search in the Microsoft 365 Copilot app to a Copilot Notebook as a reference, without first opening the notebook. A reference is an item a notebook keeps as context for the work done in it.
+Users can add a result from Search in the Microsoft 365 Copilot app to a Copilot Notebook as a reference. A reference is an item a notebook keeps as context for the work done in it.
 
-Microsoft Learn does not describe this option on its own yet, so what follows about its behaviour is the roadmap's description: "Users can quickly add a Search result as a reference to a Copilot Notebook within the M365 Copilot app." Microsoft Learn documents no admin setting for this option at the time of writing (December 2026). The Cloud Policy setting that governs Copilot Notebooks as a whole, **Create and view Copilot Pages and Copilot Notebooks**, makes Notebooks creation and integration available to users when it is left **Not configured**, so people who can use Copilot Notebooks can use the option when they choose to.
+Microsoft Learn does not describe this option on its own yet, so what follows about its behaviour is the roadmap's description: "Users can quickly add a Search result as a reference to a Copilot Notebook within the M365 Copilot app." Microsoft Learn documents no admin setting for this option at the time of writing (December 2026). The Cloud Policy setting that governs Copilot Notebooks as a whole, **Create and view Copilot Pages and Copilot Notebooks**, makes Notebooks creation and integration available to users when it is left **Not configured**, so people who can use Copilot Notebooks can use the option when they choose to. Users whose OneDrive creation is disabled cannot create Copilot Pages or Copilot Notebooks, regardless of this policy setting.
 
 The Admin policies page says files added to Notebooks remain available in OneDrive and SharePoint where they're stored.
 
@@ -109,7 +119,7 @@ If nobody acts, users who can use Copilot Notebooks have the option and use it w
 - No change: Microsoft Learn describes no new identity, permission or connection for this option.
 
 **Autonomy & actions**
-- No change: the user chooses each result to add; nothing is added without a person selecting it.
+- The roadmap describes a user adding a Search result as a notebook reference.
 
 **Change & support**
 - Expect questions from users about why colleagues can open files after a notebook is shared. Point them to how notebook sharing works rather than to this option.
@@ -152,7 +162,7 @@ If nobody acts, users who can use Copilot Notebooks have the option and use it w
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks</strong><br><small>Group</small><br><small class="controls__note">Not configured = available. Preview API: body sets mode applyOnce, resource microsoft.copilot.copilotpagesnotebooks (0 or 1); tenant-level policy only; AI Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&amp;preserve-view=true" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks</strong><br><small>Group</small><br><small class="controls__note">Not configured = available. Users whose OneDrive creation is disabled cannot create Copilot Pages or Copilot Notebooks, regardless of this policy setting. Preview API; tenant-level policy only; AI Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&amp;preserve-view=true" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for adding Search results to a notebook</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for this option alone at the time of writing (December 2026); the Notebooks policy above is the nearest control.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -173,15 +183,11 @@ cost: Low. It comes with the licence Copilot Notebooks already needs; Microsoft 
 impact: Low. Only people who use Copilot Notebooks notice a new way to add references from Search; nothing changes for other users.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: first paragraph / behaviour: This Search-result option adds a reference without first opening the notebook. | Found: Searched: '"510100"', '"Search result" "Copilot Notebook"', '"Copilot Notebooks" "without" "opening" Search'. Read roadmap and Learn release-note excerpts; the documented direct-add workflow is explicitly for companion item 510099, not this item. | Fix: Remove ', without first opening the notebook' from the opening sentence; the record establishes adding a Search result but does not describe that interaction detail.
-- [contradicted, blocker] controls[0].note; What's changing: Not configured; Governance controls table / default: Leaving the policy Not configured makes Notebooks creation and integration available without qualification. | Found: If your organization disabled the creation of OneDrive, regardless of the setting noted here, these people in your organization can't create Copilot Pages or Copilot Notebooks. | Fix: Add this qualification to the Not configured statement in What's changing and to the row note in both front matter and the rendered table: 'Users whose OneDrive creation is disabled cannot create Copilot Pages or Copilot Notebooks, regardless of this policy setting.' | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing is added by this option without a person selecting each result. | Found: Searched: '"Search result" "Copilot Notebook"', '"Copilot Notebooks" "Search results" "reference" -fabric -sentinel', '"510100"'. Read roadmap and release-note excerpts; the roadmap says users can add results, not that every addition requires individual selection. | Fix: Replace the Autonomy & actions bullet with: 'The roadmap describes a user adding a Search result as a notebook reference.'
+- [unsupported, major] Why it matters: a file a user finds in Search and adds in one step / behaviour: Adding a file from Search to a notebook takes one step. | Found: Searched: Copilot Notebooks add Search results references; 510100. Opened Copilot release notes. The roadmap says quickly, not one step; the documented context-menu and notebook-selection procedure belongs to Quick Access item 510099. | Fix: Replace 'A file a user finds in Search and adds in one step can therefore reach' with 'A file a user finds in Search and adds as a reference can therefore reach'.
+- [unsupported, major] Risk assessment: Security & identity: No change / behaviour: Security and identity are unchanged by this option. | Found: Searched: Copilot Notebooks Search results identity; Copilot Notebooks reference context files grounding search results permissions identity. Opened cpcn-requirements, cpcn-permission and release notes. No source establishes unchanged identity, permissions or connections for item 510100. | Fix: Remove 'No change: ' from the Security & identity bullet, retaining only 'Microsoft Learn describes no new identity, permission or connection for this option.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: definition of reference / behaviour: A notebook reference supplies context for work in the notebook. | Found: Users can add web content as a source when building notebook context for Copilot. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/release-notes#october-27,-2026 to sources for the explanation that references provide notebook context. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes#october-27,-2026
-- [supported, minor] controls[0].api; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the Notebooks policy using the described applyOnce resource. | Found: POST /admin/configurationManagement/configurationMonitors ... applies a desired-state baseline once in applyOnce mode. | Fix: Keep the call unchanged. Replace the API portion of the row note with: 'Preview API: body sets mode to applyOnce and baseline.resources[].resourceType to microsoft.copilot.copilotpagesnotebooks, with properties.value "0" to disable or "1" to enable; tenant-level policy only; AI Administrator.' The resource shape is at https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
-- [supported, minor] What's changing: companion item / behaviour: A companion feature adds references from the Quick Access section in Search. | Found: Roadmap ID: 510099 ... Users can now add references directly to their Copilot Notebooks from the Quick Access section in Search on the Microsoft Copilot app. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/release-notes#september-23,-2026 to sources for the factual description of the companion Quick Access feature. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes#september-23,-2026
-- [supported, minor] rationale: risk / behaviour: Adding references to Notebooks was already possible before this new Search shortcut. | Found: Previously, adding references required navigating through multiple menus within the notebook interface. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/release-notes#september-23,-2026 to sources for the historical fact that adding references within Notebooks was already possible. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes#september-23,-2026
+- [supported, minor] controls[0].api; Governance controls: rendered API and automation / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the Notebooks policy through Tenant Configuration Management. | Found: Create a new configurationMonitor object ... applies a desired-state baseline once in applyOnce mode. ... mode ... defaults to monitorOnly. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Keep the call. Append to controls[0].note and its rendered copy: 'Set mode to applyOnce; in baseline.resources, use resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1 and properties.value "0" to disable or "1" to enable.' The resource and values are documented at https://learn.microsoft.com/graph/utcm-copilot-resources#copilotpagesnotebooks-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
 -->

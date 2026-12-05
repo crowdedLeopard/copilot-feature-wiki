@@ -4,8 +4,8 @@ slug: "microsoft-teams-explicit-consent-for-recording-and-transcription-in-one-t
 roadmapId: 577543
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Teams will ask phone (PSTN) participants in one-to-one calls to press 1 or 2 before recording or transcription includes them, using the existing calling policy setting. No new setting; prepare users."
-status: "in-development"
+summary: "Where explicit consent is required, PSTN callers in one-to-one Teams calls will press 1 or 2 before recording or transcription includes them. No new setting; prepare users."
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Android","iOS","Mobile"]
@@ -17,8 +17,8 @@ impact: "low"
 defaultState: "on"
 action: "prepare"
 licensing:
-  model: "unknown"
-  notes: "Not yet published for this capability. Neither the roadmap item nor Microsoft's notice MC1530950 names a licence or meter."
+  model: "included"
+  notes: "The capability extends existing Teams Phone calling policies. Teams Phone licensing and a PSTN solution are required for Teams PSTN calling; feature-specific licensing or a meter for this keypad extension is not yet published."
 audiences: ["m365-admin","service-owner","compliance","change-adoption"]
 tags: ["teams","policy","privacy","transcripts","auditing","powershell","mobile","gcc","gcc-high","dod"]
 sources:
@@ -48,6 +48,9 @@ sources:
     kind: "learn"
   - title: "Search-UnifiedAuditLog"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog"
+    kind: "learn"
+  - title: "Teams Phone licensing"
+    url: "https://learn.microsoft.com/microsoftteams/teams-phone-licensing"
     kind: "learn"
 videos: []
 related: ["microsoft-teams-automatic-recording-indicator-for-call-queue-calls-on-mobile"]
@@ -103,8 +106,8 @@ controls:
     note: "The call-recording page directs admins to Added information about call participants, but the audit activities reference says calls that are recorded or transcribed are included in MeetingParticipantDetail."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-11-17"
-roadmapModified: "2026-11-17T18:36:41"
+updated: "2026-12-05"
+roadmapModified: "2026-12-04T23:17:43"
 changes:
   - date: "2026-11-16"
     note: "First briefing for this item, based on roadmap item 577543 and Message Center post MC1530950."
@@ -124,19 +127,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
-version: 5
+  - date: "2026-12-05"
+    note: "Status updated to Rolling out; licensing now cites the Teams Phone licensing page (Teams Phone and a PSTN solution required; feature-specific terms unpublished), and the summary names the explicit-consent condition."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 6
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-24"
-  version: 5
+  status: "held"
+  date: "2026-12-05"
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 64
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
-  hash: "394cd52356c9b29f41ca2292e4349be4"
+  contradicted: 2
+  attempts: 1
+  hash: "b8c57171b99018f885ba57e77a5a40eb"
 ---
 
 ## What's changing
@@ -145,7 +152,7 @@ Teams will let a person on the public switched telephone network (PSTN) consent 
 
 Microsoft's notice MC1530950 adds detail: the participant presses 1 to consent or 2 to decline, and the PSTN participant's audio is not included in the recording or transcript before consent is given. The capability uses the existing explicit consent setting in Teams calling policies and, according to the notice, introduces no new admin policy setting. The notice says that setting is disabled by default, and that compliance recording and the consent experience for meetings and group calls do not change.
 
-The roadmap item is In development, targeted for December CY2026, for General Availability. It lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, with Android, iOS and Mobile as platforms. The notice's rollout schedule lists General Availability (Worldwide) beginning in early December 2026, gives 30 June 2027 as Microsoft's end date and sets no act-by date.
+The roadmap item is Rolling out, targeted for December CY2026, for General Availability. It lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, with Android, iOS and Mobile as platforms. The notice's rollout schedule lists General Availability (Worldwide) beginning in early December 2026, gives 30 June 2027 as Microsoft's end date and sets no act-by date.
 
 Microsoft Learn does not describe the keypad prompt for one-to-one calls at the time of writing (November 2026). The Learn page on call recording describes a Yes or No prompt in the Teams client for call participants, and says the `-ExplicitRecordingConsent` parameter manages recording consent for Teams 1:1 VoIP and PSTN calls. The Learn page on meeting consent lists "PSTN endpoints in 1:1 calls" among endpoints that are auto consented, so the keypad behaviour above is the roadmap's and the notice's description of a planned change.
 
@@ -178,7 +185,7 @@ If the setting is off, which the notice says is its default, nothing is describe
 
 ## Cost and licensing
 
-No licence, meter or charge is named for this capability by the roadmap item or by MC1530950, and Microsoft has not published licensing for it at the time of writing (November 2026). Treat licensing as not yet published rather than as included.
+The capability extends existing Teams Phone calling policies. Teams Phone licensing and a PSTN solution are required for Teams PSTN calling; feature-specific licensing or a meter for this keypad extension is not yet published. Feature-specific terms remain unpublished; the existing Teams Phone entitlement is documented on the [Teams Phone licensing](https://learn.microsoft.com/microsoftteams/teams-phone-licensing) page.
 
 The notice describes the feature as using the existing explicit consent setting in Teams calling policies. The Learn page on calling policies describes that setting and names no licence for it. Indirect cost is admin time to review calling policies and the time to brief users and the help desk.
 
@@ -235,17 +242,17 @@ Cloud recording for calling and Transcription are separate existing settings. Th
 - When will the change reach GCC, GCC High and DoD, which the roadmap record lists while the notice's rollout schedule names only Worldwide? Watch the roadmap item and Message center.
 - Is the PSTN keypad consent choice recorded in the Purview audit log under the same filter as other call consent data?
 - Does the call queue limitation on explicit consent apply to this capability?
-- Will any licence apply? Watch Message center and the Teams Phone licensing pages.
+- Will Microsoft publish feature-specific licensing terms? Watch Message center and the Teams Phone licensing pages.
 
 <!-- rationale
 risk: Low. The existing explicit consent setting is disabled by default and Microsoft's notice says no new setting is added, so only tenants that already require consent see different behaviour on one-to-one PSTN calls.
-cost: Low. The only cost the sources show is admin and communication time; no licence or meter is named for this capability and its licensing is not yet published.
+cost: Low. The only cost the sources show is admin and communication time; no licence or meter is named for this capability and feature-specific licensing is not yet published.
 impact: Low. Only PSTN participants in one-to-one calls, and the Teams users who call them, in tenants whose calling policy already requires explicit consent, notice the change.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary / behaviour: Teams will ask PSTN participants in one-to-one calls to press 1 or 2 before recording or transcription includes them. | Found: PSTN participants in applicable one-to-one Teams calls where explicit consent for recording or transcription is required | Fix: Replace the summary with: "Where explicit consent is required, PSTN callers in one-to-one Teams calls will press 1 or 2 before recording or transcription includes them. No new setting; prepare users."
-- [supported, minor] front matter: licensing.model; Cost and licensing; Open questions; rationale: cost / licensing: Feature-specific licensing is not yet published, represented by licensing.model unknown. | Found: With PSTN access to your tenant and licensed users, Microsoft Teams Phone provides support for 1:1 calling and group calling between a Teams client--and any PSTN telephone number. | Fix: Set licensing.model to "included". Replace licensing.notes and the licensing paragraph with: "The capability extends existing Teams Phone calling policies. Teams Phone licensing and a PSTN solution are required for Teams PSTN calling; feature-specific licensing or a meter for this keypad extension is not yet published." Cite https://learn.microsoft.com/microsoftteams/teams-phone-licensing. Replace "Treat licensing as not yet published rather than as included" with "Feature-specific terms remain unpublished; the existing Teams Phone entitlement is documented." In the cost rationale replace "its licensing is not yet published" with "feature-specific licensing is not yet published". Replace "Will any licence apply?" with "Will Microsoft publish feature-specific licensing terms?" | Source: https://learn.microsoft.com/microsoftteams/teams-phone-licensing
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Autonomy & actions; Open questions / absence: Microsoft has not said whether the call queue limitation on explicit consent applies to this capability. | Found: Explicit consent is not supported for call queue calls. ... This parameter manages recording consent for Teams 1:1 VoIP and PSTN calls. | Fix: Remove 'it does not say whether that limit applies to this capability' from Risk assessment and remove 'Does the call queue limitation on explicit consent apply to this capability?' from Open questions. Retain 'Learn states that explicit consent is not supported for call queue calls.' The documented limitation is unqualified and the extension uses that same calling-policy consent control. | Source: https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions
+- [contradicted, blocker] Open questions: Which Teams admin roles can edit the calling policy setting? / absence: Which Teams administrator roles can edit the existing calling-policy setting remains an unpublished question. | Found: Teams Administrator ... Manage voice, including calling policies ... Teams Communications Administrator ... Manage voice, including calling policies ... Teams Telephony Administrator ... Manage voice and telephony, including calling policies | Fix: Remove the question 'Which Teams admin roles can edit the calling policy setting? Watch the Learn page Configure call recording, transcription, and captions in Teams.' Microsoft documents calling-policy management for Teams Administrator, Teams Communications Administrator and Teams Telephony Administrator at https://learn.microsoft.com/microsoftteams/using-admin-roles. | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
 -->

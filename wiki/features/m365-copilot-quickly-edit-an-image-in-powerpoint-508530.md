@@ -43,11 +43,20 @@ sources:
   - title: "Use preferences to manage privacy controls for Office for Mac"
     url: "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences"
     kind: "learn"
+  - title: "Overview of Cloud Policy service for Microsoft 365"
+    url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+    kind: "learn"
+  - title: "copilotPolicySetting resource type"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting"
+    kind: "learn"
   - title: "Whether Copilot features, the image editor among them, are available in PowerPoint on Windows (Group Policy Management)"
     url: "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls"
     kind: "learn"
   - title: "Whether users can generate images with AI in Microsoft 365 apps that use Designer (Microsoft 365 Apps admin center)"
-    url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+    url: "https://learn.microsoft.com/copilot/manage/watermarks#watermarks-for-images"
+    kind: "learn"
+  - title: "Whether users can generate images with AI in Microsoft 365 apps that use Designer (Microsoft Graph)"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update"
     kind: "learn"
   - title: "Whether presentations with a given sensitivity label are excluded from Microsoft 365 Copilot in PowerPoint (PowerShell)"
     url: "https://learn.microsoft.com/purview/sensitivity-labels-office-apps"
@@ -59,7 +68,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
     kind: "learn"
 videos: []
-related: ["m365-copilot-quickly-edit-an-image-in-powerpoint","powerpoint-create-and-edit-images-with-the-model-of-your-choice-559478","cloud-policy","sensitivity-labels","licensing"]
+related: ["powerpoint-create-and-edit-images-with-the-model-of-your-choice-559478","cloud-policy","sensitivity-labels","licensing"]
 controls:
   - governs: "Tenant or per-user switch for the image editor in PowerPoint desktop"
     scope: "tenant"
@@ -82,9 +91,12 @@ controls:
     ui:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Control access to Designer Image Generation"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
-    api: null
-    note: "Set to Enabled to prevent image generation. Microsoft has not said whether it covers the Designer Editor's edits. Cloud Policy needs the Office Apps admin role."
+      docs: "https://learn.microsoft.com/copilot/manage/watermarks#watermarks-for-images"
+    api:
+      kind: "graph"
+      call: "PATCH /beta/copilot/admin/policySettings/microsoft.copilot.imagegeneration"
+      docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update"
+    note: "Enabled prevents image generation; not stated whether it covers the Designer Editor's edits. Cloud Policy needs the Office Apps admin role. The preview API sets the value request-body property; tenant-level policies only."
   - governs: "Whether presentations with a given sensitivity label are excluded from Microsoft 365 Copilot in PowerPoint"
     scope: "other"
     ui: null
@@ -106,26 +118,30 @@ controls:
     note: "Whether the image editor needs this licence is not yet published; users without it can use Copilot in PowerPoint at the Basic level."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-05"
 roadmapModified: "2026-03-23T23:15:39"
 changes:
   - date: "2026-12-04"
     note: "New briefing for roadmap item 508530: the Copilot image editor in PowerPoint desktop, its licence levels, and the broader policies that reach it."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected the Designer Image Generation control: its path now cites the watermarks page, and its API side gives the preview Graph Copilot policy setting call. Removed the watermark rollout step and qualified the connected-experiences prerequisite."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-04"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-05"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 51
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "40b8cf950a9c5023c54f18ece32670b3"
+  contradicted: 0
+  attempts: 0
+  hash: "e6ef1b53bf2e407d95326f1ca5b8999e"
 ---
 
 ## What's changing
@@ -170,7 +186,7 @@ The release notes present the editor as part of PowerPoint, opened when a user s
 - **Platform:** PowerPoint desktop (this item). The web version is roadmap item 551187; the release notes list the editor for Windows, Web and Mac.
 - **Cloud:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it.
 - **Users:** people who have Copilot in PowerPoint; the licence tier that includes the editor is not yet published.
-- **Prerequisite:** connected experiences that analyze content must be allowed; Microsoft's privacy page says Copilot features are not available in PowerPoint on Windows, Mac, iOS or Android when they are turned off.
+- **Prerequisite:** connected experiences that analyze content must be allowed; Microsoft's privacy page says Copilot features are not available in PowerPoint on Windows, Mac, iOS or Android when they are turned off, when running the most current version of these apps.
 - **Admin roles:** Microsoft names AI Administrator as an appropriate role for Copilot settings in the Microsoft 365 admin center, and says creating Cloud Policy settings for Microsoft 365 apps requires the Office Apps admin role.
 
 ## Governance guidance
@@ -183,7 +199,6 @@ The release notes present the editor as part of PowerPoint, opened when a user s
 
 ### At rollout
 - Point users to the starting point the release notes give: select an image on a slide and open the Designer Editor.
-- Tell users who need altered images marked that they can turn on watermarks for AI-generated content in My Account.
 
 ### After rollout
 - Review whether the Control access to Designer Image Generation policy in Cloud Policy fits your stance on AI images, bearing in mind Microsoft has not said it covers the editor.
@@ -198,7 +213,7 @@ The release notes present the editor as part of PowerPoint, opened when a user s
 <tbody>
 <tr><td data-label="Control"><strong>Tenant or per-user switch for the image editor in PowerPoint desktop</strong><br><small>Tenant</small><br><small class="controls__note">No setting specific to the editor is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether Copilot features, the image editor among them, are available in PowerPoint on Windows</strong><br><small>User</small><br><small class="controls__note">Turns off all connected experiences that analyze content, not only Copilot. Registry values: 1=Enabled, 2=Disabled. The same policy setting is available in Cloud Policy.</small></td><td data-label="Admin UI"><strong>Group Policy Management</strong><br>User Configuration › Policies › Administrative Templates › Microsoft Office 2016 › Privacy › Trust Center › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>HKEY_CURRENT_USER\Software\Policies\Microsoft\office\16.0\common\privacy &quot;usercontentdisabled&quot;=dword:00000002</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether users can generate images with AI in Microsoft 365 apps that use Designer</strong><br><small>User</small><br><small class="controls__note">Set to Enabled to prevent image generation. Microsoft has not said whether it covers the Designer Editor's edits. Cloud Policy needs the Office Apps admin role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Control access to Designer Image Generation <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users can generate images with AI in Microsoft 365 apps that use Designer</strong><br><small>User</small><br><small class="controls__note">Enabled prevents image generation; not stated whether it covers the Designer Editor's edits. Cloud Policy needs the Office Apps admin role. The preview API sets the value request-body property; tenant-level policies only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Control access to Designer Image Generation <a href="https://learn.microsoft.com/copilot/manage/watermarks#watermarks-for-images" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/admin/policySettings/microsoft.copilot.imagegeneration</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether presentations with a given sensitivity label are excluded from Microsoft 365 Copilot in PowerPoint</strong><br><small class="controls__note">Microsoft states this configuration isn't available in the Microsoft Purview portal. It also stops other connected experiences that analyze content for labelled files.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;label GUID&gt; -AdvancedSettings @{BlockContentAnalysisServices=&quot;True&quot;}</code> <a href="https://learn.microsoft.com/purview/sensitivity-labels-office-apps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence (the Premium experience of Copilot in PowerPoint)</strong><br><small>User</small><br><small class="controls__note">Whether the image editor needs this licence is not yet published; users without it can use Copilot in PowerPoint at the Basic level.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -224,12 +239,10 @@ cost: Low. Copilot in PowerPoint comes with both the Microsoft 365 Copilot (Basi
 impact: Medium. People who build slides in PowerPoint desktop and have Copilot in PowerPoint see a new image editing option; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].ui / admin-path: The linked Cloud Policy overview documents the control-specific end of the path to Control access to Designer Image Generation. | Found: On the Configure Settings page, select the policies that you want to include in the policy configuration. You can search for the policy by name | Fix: Set controls[2].ui.docs to https://learn.microsoft.com/copilot/manage/watermarks#watermarks-for-images, which names this policy and its Enabled action. Retain the already-cited Cloud Policy overview as the source for reaching Policy Management and Configure Settings. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [contradicted, blocker] controls[2].api / absence: No API is documented for Control access to Designer Image Generation. | Found: microsoft.copilot.imagegeneration | Control access to Designer Image Generation | Fix: Replace controls[2].api null with kind 'graph', call 'PATCH /beta/copilot/admin/policySettings/microsoft.copilot.imagegeneration', docs 'https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update'. Add to the note: 'The preview API sets the value request-body property and supports tenant-level policies only, not user- or group-level policies.' Cite the resource page for the setting identifier. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Prerequisite / availability: The connected-experiences restriction applies to PowerPoint on Windows, Mac, iOS and Android. | Found: This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add 'when running the most current version of these apps' to the Scope prerequisite sentence, retaining its existing platform list. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist recommends enabling image watermarks, but the controls table has no watermark row. | Found: Tell users who need altered images marked that they can turn on watermarks for AI-generated content in My Account. / The controls table lists editor access, connected experiences, Designer generation, labels and licences, but no watermark control. | Fix: Remove the At rollout bullet beginning 'Tell users who need altered images marked'; that checklist step names a control absent from the table. Retain the independently supported watermark information in Risk assessment.
+- [supported, minor] What's changing; Scope: Platform / record: Roadmap item 551187 describes the matching image editor for PowerPoint for the web. | Found: 551187: "platforms": ["Web"]; "description": "Edit your images directly in PowerPoint with Copilot, no need to switch apps or interrupt your flow." | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=551187 to sources as the roadmap reference for the web item's platform, status and target.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Cloud Policy exposes Control access to Designer Image Generation through Customization > Policy Management > policy configuration > Choose the scope > Configure Settings. | Found: Select Customization from the left pane. Select Policy Management. Create a new policy configuration or edit an existing one. From the Choose the scope dropdown list ... In Configure Settings | Fix: Add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide to sources for the existing-policy route through Choose the scope and Configure Settings. Keep controls[2].ui.docs pointing to the watermarks page, which documents the final policy. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide#settings-management-in-cloud-policy
+- [supported, minor] controls[3].note; Governance controls: Sensitivity label exclusion / applicability: The sensitivity-label setting also blocks other connected experiences that analyze labelled content. | Found: On newer Windows clients and on all supported MacOS and mobile client versions, the setting affects all connected experiences that analyze content ... On older Windows versions ... the following subset of connected experiences are impacted | Fix: Add to controls[3].note: 'Client support varies: newer Windows and supported macOS/mobile versions block all content-analyzing connected experiences; older supported Windows versions block a documented subset.' Keep the existing source https://learn.microsoft.com/purview/sensitivity-labels-office-apps. | Source: https://learn.microsoft.com/purview/sensitivity-labels-office-apps
 -->

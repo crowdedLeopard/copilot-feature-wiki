@@ -37,6 +37,9 @@ sources:
   - title: "Set-CsTeamsEventsPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy"
     kind: "docs"
+  - title: "Manage apps in the Microsoft Teams admin center"
+    url: "https://learn.microsoft.com/microsoftteams/manage-apps"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 571390"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=571390"
     kind: "roadmap"
@@ -89,26 +92,30 @@ controls:
     note: "Default Everyone."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-05"
 roadmapModified: "2026-11-12T01:50:56"
 changes:
   - date: "2026-12-04"
     note: "New briefing: the Meet app becomes the Events app in GCC High and DoD, with the events policy settings that govern it."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected the cost rationale: an Attendee Capacity Pack can raise event capacity to 100,000 attendees, rather than being required; removed an unsupported claim that the app does nothing on its own; added the Manage apps page as a source."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-04"
-  version: 1
+  status: "verified"
+  date: "2026-12-05"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 47
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "3c0e3aabd5fdba58b7da9a29a452cca1"
+  claims: 51
+  confirmed: 51
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "a79000c27b39b5ab562bf438d014ec7a"
 ---
 
 ## What's changing
@@ -137,7 +144,7 @@ If nobody acts, the app arrives for all users, and whatever the events policies 
 - Attendance for events optimised for large audiences is a separate setting (**Who can attend events optimized for a large audience**), also **Everyone** by default. Both need setting; changing one leaves the other open.
 
 **Autonomy & actions**
-- No change: the app does nothing on its own. Organisers create events, and Learn says organiser settings work within the boundaries set by admin policies.
+- Organisers create events, and Learn says organiser settings work within the boundaries set by admin policies.
 
 **Change & support**
 - The rename and the single creation flow, which Learn says replaces preset configurations tied to specific event types, will generate questions from organisers used to choosing webinar or town hall. Brief the helpdesk before users see it.
@@ -200,15 +207,6 @@ These are the existing Teams events policy settings. Learn states that the exist
 
 <!-- rationale
 risk: Medium. Users can discover events across the organisation, and the events policy's attendance settings default to Everyone, so events can be opened to people outside the tenant unless the policy is changed.
-cost: Low. Microsoft's events licensing overview says eligible Teams licences include the foundational event features; the known cost is admin time and user communication. Larger audiences need an Attendee Capacity Pack add-on.
+cost: Low. Microsoft's events licensing overview says eligible Teams licences include the foundational event features; the known cost is admin time and user communication. An Attendee Capacity Pack add-on can increase event capacity to 100,000 attendees.
 impact: High. The Events app is preinstalled for all Teams users, so everyone sees the Meet app renamed and the new discovery view.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The app does nothing on its own. | Found: Searched: Teams Events app automatic autonomous create events actions. Read plan-events and set-up-events and reviewed search excerpts. They describe organiser creation and policy boundaries, not a blanket guarantee that the app does nothing on its own. | Fix: Remove 'No change: the app does nothing on its own.' Retain the following sentence about organisers creating events and settings remaining within admin policy boundaries.
-- [contradicted, blocker] rationale: cost / licensing: Larger audiences need an Attendee Capacity Pack add-on. | Found: Organizers with an active Teams Premium license purchased before April 1, 2026, can continue to host events for up to 100,000 attendees until their current Teams Premium term ends. | Fix: Replace 'Larger audiences need an Attendee Capacity Pack add-on.' with 'An Attendee Capacity Pack add-on can increase event capacity to 100,000 attendees.' This removes the unconditional purchase requirement while agreeing with https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: hiding or blocking other Teams apps / admin-path: Administrators can allow or block other Teams apps under Manage apps. | Found: Sign in to the Teams admin center and access Teams apps > Manage apps. 2. Select the app on the Manage apps page and select Allow or Block option. | Fix: Add https://learn.microsoft.com/microsoftteams/manage-apps to sources for the comparison with managing other Teams apps; do not extend that comparison into an unverified Events-specific procedure. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
 -->

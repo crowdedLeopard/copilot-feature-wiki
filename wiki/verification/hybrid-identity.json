@@ -1,0 +1,1275 @@
+{
+  "slug": "hybrid-identity",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Hybrid identity: how on-premises Active Directory accounts reach Microsoft Entra ID and sign in",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "6 blocking findings (claims 27, 28, 43, 71, 73, 74)"
+    ]
+  },
+  "counts": {
+    "claims": 92,
+    "confirmed": 85,
+    "unconfirmed": 1,
+    "contradicted": 6,
+    "blocker": 6,
+    "major": 0,
+    "minor": 6
+  },
+  "summary": "Hold: two automation calls create jobs or policies rather than set the controls the table promises, and the Cloud Sync threshold path ends at the enable checkbox instead of the threshold. The page also overstates when filtering changes take effect and confuses federated-domain validation with comparing on-premises and cloud account copies.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary",
+      "type": "behaviour",
+      "claim": "Hybrid identity provides a common identity for on-premises and cloud resources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/whatis-hybrid-identity",
+      "quote": "These solutions create a common user identity for authentication and authorization to all resources, regardless of location. We call this hybrid identity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What it is: definition",
+      "type": "applicability",
+      "claim": "The common identity can access Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/whatis-azure-ad-connect",
+      "quote": "Users can use a single identity to access on-premises applications and cloud services such as Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What it is: definition",
+      "type": "behaviour",
+      "claim": "Active Directory is the authority for accounts synchronised from on-premises.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-install-existing-tenant",
+      "quote": "the previously cloud-managed object is converted to on-premises managed. All attributes in Microsoft Entra ID with a value in on-premises AD are overwritten with the respective on-premises value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What it is: definition",
+      "type": "behaviour",
+      "claim": "Synchronisation creates users and groups in Microsoft Entra ID and keeps their information matching on-premises.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/whatis-azure-ad-connect",
+      "quote": "Responsible for creating users, groups, and other objects. And, making sure identity information for your on-premises users and groups is matching the cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What it is: Two parts",
+      "type": "behaviour",
+      "claim": "Microsoft documents Connect Sync and Cloud Sync as synchronization technologies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "These authentication methods apply independently of the synchronization technology used (Microsoft Entra Connect Sync or Cloud Sync).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is: Synchronisation",
+      "type": "behaviour",
+      "claim": "Microsoft Entra Connect is an on-premises application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/whatis-azure-ad-connect",
+      "quote": "Microsoft Entra Connect is an on-premises Microsoft application designed to meet and accomplish your hybrid identity goals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What it is: Synchronisation",
+      "type": "behaviour",
+      "claim": "The ADSync module installed with Connect provides PowerShell management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-feature-prevent-accidental-deletes",
+      "quote": "The default value of 500 objects can be changed with PowerShell using Enable-ADSyncExportDeletionThreshold, which is part of the AD Sync module installed with Microsoft Entra Connect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What it is: Synchronisation",
+      "type": "behaviour",
+      "claim": "Cloud Sync uses provisioning agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/what-is-cloud-sync",
+      "quote": "Cloud Sync uses the Microsoft Entra provisioning agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What it is: Synchronisation",
+      "type": "behaviour",
+      "claim": "All Cloud Sync synchronization configuration is stored and managed in Microsoft Entra ID through its admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/what-is-cloud-sync",
+      "quote": "All synchronization configuration is stored and managed in Microsoft Entra ID through the Microsoft Entra admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What it is: Synchronisation",
+      "type": "behaviour",
+      "claim": "Cloud Sync supports multiple active agents and automatic failover.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/what-is-cloud-sync",
+      "quote": "Cloud sync supports multiple active provisioning agents deployed across different servers, providing automatic failover without configuration changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What it is: Synchronisation",
+      "type": "behaviour",
+      "claim": "Cloud Sync can synchronise AD computer objects for Microsoft Entra hybrid join.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/what-is-cloud-sync",
+      "quote": "When device sync is enabled, Cloud Sync can synchronize Active Directory computer objects to Microsoft Entra ID so devices can become Microsoft Entra hybrid joined.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is: Sign-in method",
+      "type": "behaviour",
+      "claim": "The hybrid sign-in choices described are PHS, PTA and federation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "organizations can choose between password hash synchronization, Pass-through Authentication, and federation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is: sign-in table, PHS",
+      "type": "behaviour",
+      "claim": "With PHS Microsoft Entra ID validates credentials in the cloud against the stored hash.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "where Microsoft Entra ID validates credentials (comparing the provided password hash against the stored hash)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is: sign-in table, PHS",
+      "type": "behaviour",
+      "claim": "PHS synchronises password hashes from on-premises AD to Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/plan-connect-user-signin",
+      "quote": "With password hash synchronization, hashes of user passwords are synchronized from on-premises Active Directory to Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What it is: sign-in table, PTA",
+      "type": "behaviour",
+      "claim": "PTA uses agents on on-premises servers to validate passwords directly against AD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "using a software agent that runs on one or more on-premises servers. The servers validate the users directly with your on-premises Active Directory",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is: sign-in table, Federation",
+      "type": "behaviour",
+      "claim": "Federation hands authentication to a trusted system such as AD FS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/plan-connect-user-signin",
+      "quote": "Microsoft Entra ID will hand off the authentication process to a separate trusted authentication system, such as AD FS or a third-party federation system, to validate the user's sign-in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What it is: final paragraph",
+      "type": "behaviour",
+      "claim": "The authentication method is configured using Microsoft Entra Connect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "The authentication method you choose, is configured by using Microsoft Entra Connect, which also provisions users in the cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What it is: final paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft recommends PHS for most organisations seeking Microsoft 365, SaaS and Entra-based resource sign-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/plan-connect-user-signin",
+      "quote": "For most organizations that just want to enable user sign-in to Microsoft 365, SaaS applications, and other Microsoft Entra ID-based resources, we recommend the default password hash synchronization option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What it is: final paragraph; What to check",
+      "type": "behaviour",
+      "claim": "Microsoft recommends enabling PHS whichever authentication method is chosen.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "Use or enable password hash synchronization with whichever authentication method you choose",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What it is: final paragraph",
+      "type": "behaviour",
+      "claim": "Passwords are never sent to or stored in Microsoft Entra ID in clear text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/plan-connect-user-signin",
+      "quote": "The passwords are never sent to Microsoft Entra ID or stored in Microsoft Entra ID in clear text.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "PTA and federation rely on on-premises infrastructure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "Pass-through Authentication and federation rely on on-premises infrastructure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft describes attacked organisations with PHS already enabled recovering cloud access in hours by switching to PHS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "Organizations that previously also turned on password hash synchronization on top of federated or pass-through authentication changed their primary authentication method to then use password hash synchronization. They were back online in a matter of hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft describes attacked organisations without PHS taking weeks to restore infrastructure before cloud sign-in resumed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "it took them weeks to restore their on-premises identity infrastructure, before users were able to sign in to cloud-based apps again.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risks and limits: No automatic fallback",
+      "type": "behaviour",
+      "claim": "PTA does not automatically fail over to PHS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-pta-faq",
+      "quote": "Pass-through Authentication doesn't automatically failover to password hash synchronization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risks and limits: Filtering deletes",
+      "type": "behaviour",
+      "claim": "Previously synchronised objects filtered out of Connect Sync scope are deleted in Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-configure-filtering",
+      "quote": "any objects in Microsoft Entra ID that were previously synchronized but were then filtered are deleted in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters: second paragraph",
+      "type": "behaviour",
+      "claim": "Renaming a selected OU can put its child objects out of sync scope and cause cloud deletions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-feature-prevent-accidental-deletes",
+      "quote": "An OU is renamed so all its child objects become out of scope for synchronization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters: 'on the next sync'",
+      "type": "behaviour",
+      "claim": "A filter change or OU rename reaches Microsoft Entra ID on the next sync.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-feature-prevent-accidental-deletes",
+      "quote": "Domain/OU scoping filter and sync rule changes don't take effect until you run a full sync cycle: Start-ADSyncSyncCycle -PolicyType Initial.",
+      "severity": "blocker",
+      "fix": "Replace 'A filter change or an OU (organisational unit) rename reaches Microsoft Entra ID on the next sync and can delete cloud objects' with 'In Connect Sync, filtering changes can delete cloud objects after a full sync cycle; renaming a selected OU can put its child objects out of scope when a full import reevaluates scope.' See https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-configure-filtering."
+    },
+    {
+      "n": 28,
+      "where": "Why it matters: 'Features that compare the two copies'",
+      "type": "behaviour",
+      "claim": "Federated token validation is an example of comparing the on-premises and cloud copies of an account.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/entra/identity/users/strengthen-federated-sign-in-security",
+      "quote": "When validation is enforced, Microsoft Entra ID compares the federated account or trusted realm root domain with the root domain of the mapped Microsoft Entra account.",
+      "severity": "blocker",
+      "fix": "Remove 'Features that compare the two copies of an account fail where they disagree:' and retain the following sentence about federation realm and mapped user UPN root domains. These are federation-trust and cloud-account domains, not a comparison of the two directory account copies."
+    },
+    {
+      "n": 29,
+      "where": "Why it matters: federated token validation default",
+      "type": "default",
+      "claim": "The stricter federated-token validation default blocks sign-ins when federation realm and mapped user UPN root domains differ.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/users/strengthen-federated-sign-in-security",
+      "quote": "Microsoft uses a stricter default that blocks cross-domain sign-ins when the federation realm root domain and the mapped user UPN root domain don't match.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: Microsoft Entra Connect",
+      "type": "licensing",
+      "claim": "Microsoft's licensing page calls Connect free and included in an Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/licensing",
+      "quote": "Microsoft Entra Connect\n\nUsing this feature is free and included in your Azure subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Pass-through authentication",
+      "type": "cost",
+      "claim": "PTA is free.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-pta-faq",
+      "quote": "Pass-through Authentication is a free feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Pass-through authentication",
+      "type": "licensing",
+      "claim": "PTA does not require a paid edition of Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-pta-faq",
+      "quote": "You don't need any paid editions of Microsoft Entra ID to use it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Connect Health",
+      "type": "applicability",
+      "claim": "Connect Health monitors Connect Sync, AD FS and AD DS/domain controllers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/reference-connect-health-faq",
+      "quote": "Agent count is equivalent to the total number of agents that are registered across all monitored roles (AD FS, Microsoft Entra Connect, and/or AD DS).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: Connect Health",
+      "type": "licensing",
+      "claim": "Connect Health requires Microsoft Entra ID P1 licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/licensing",
+      "quote": "Microsoft Entra Connect Health\n\nUsing this feature requires Microsoft Entra ID P1 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Connect Health",
+      "type": "licensing",
+      "claim": "The first Connect Health agent requires at least one P1 or P2 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/reference-connect-health-faq",
+      "quote": "The first Connect Health Agent requires at least one Microsoft Entra P1 or P2 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Connect Health",
+      "type": "licensing",
+      "claim": "Each additional registered Connect Health agent requires 25 additional P1 or P2 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/reference-connect-health-faq",
+      "quote": "Each additional registered agent requires 25 more Microsoft Entra P1 or P2 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Connect Health",
+      "type": "licensing",
+      "claim": "Connect Health licences need not be assigned to particular users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/reference-connect-health-faq",
+      "quote": "Microsoft Entra Connect Health licensing doesn't require you to assign the license to specific users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "PTA requires one server per additional authentication agent beyond the provisioning system.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "What are the on-premises server requirements beyond the provisioning system: Microsoft Entra Connect? | None | One server for each additional authentication agent",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "The authentication comparison gives two or more AD FS servers for federation with AD FS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "Two or more AD FS serversTwo or more WAP servers in the perimeter/DMZ network",
+      "severity": "minor",
+      "fix": "Narrow the federation infrastructure clause to 'Microsoft's authentication-method comparison budgets for two or more AD FS servers and two or more Web Application Proxy servers in the perimeter network; its Connect user-sign-in deployment page also describes a new farm with one federation server and one proxy server.' Both cited pages were read and differ: https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn and https://learn.microsoft.com/entra/identity/hybrid/connect/plan-connect-user-signin."
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "The authentication comparison gives two or more WAP servers in the perimeter network for federation with AD FS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "Two or more AD FS serversTwo or more WAP servers in the perimeter/DMZ network",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: premium features",
+      "type": "applicability",
+      "claim": "The hybrid authentication guide says ID Protection requires PHS regardless of the chosen sign-in method.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "Some premium features of Microsoft Entra ID, like Microsoft Entra ID Protection and Microsoft Entra Domain Services, require password hash synchronization, no matter which authentication method you choose.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: premium features",
+      "type": "applicability",
+      "claim": "Microsoft Entra Domain Services requires PHS regardless of the chosen sign-in method.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "Microsoft Entra Domain Services requires password hash synchronization to provision users with their corporate credentials in the managed domain.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: 'the licence ... assumes PHS is on'",
+      "type": "licensing",
+      "claim": "The licences for ID Protection and Domain Services assume PHS is enabled.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: ID Protection password hash license prerequisite; read choose-ad-authn, fundamentals/licensing and ID Protection overview/FAQ excerpts. They describe technical prerequisites and licences separately, not a licence condition that assumes PHS is enabled.",
+      "severity": "blocker",
+      "fix": "Remove ', so the licence for those features assumes PHS is on'. Keep the preceding sourced technical requirement; do not turn it into a licensing condition."
+    },
+    {
+      "n": 44,
+      "where": "Risks and limits: Mass deletion",
+      "type": "default",
+      "claim": "Accidental-deletion prevention is enabled by default when installing either Connect Sync or Cloud Sync.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/accidental-deletes",
+      "quote": "When installing either cloud sync or Microsoft Entra Connect, this feature is enabled by default",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risks and limits: Mass deletion; controls[3].note",
+      "type": "behaviour",
+      "claim": "Both engines are documented as refusing exports with more than 500 deletes by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/accidental-deletes",
+      "quote": "When installing either cloud sync or Microsoft Entra Connect, this feature is enabled by default and configured to not allow an export with more than 500 deletes.",
+      "severity": "minor",
+      "fix": "Replace 'refusing an export with more than 500 deletes' with 'using a default deletion threshold of 500. The general prevention page says exports with more than 500 deletes are blocked; the Cloud Sync Graph configuration page says a threshold of 500 permits at most 499 deletes per job execution.' Both pages are already cited: https://learn.microsoft.com/entra/identity/hybrid/accidental-deletes and https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-inbound-synch-ms-graph."
+    },
+    {
+      "n": 46,
+      "where": "Risks and limits: Filtering deletes",
+      "type": "default",
+      "claim": "Connect Sync synchronises all users, contacts, groups and Windows 10 computers by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-install-roadmap",
+      "quote": "By default all users, contacts, groups, and Windows 10 computers are synchronized.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risks and limits: Account state lag",
+      "type": "behaviour",
+      "claim": "With PHS disabled accounts have up to a 30-minute delay.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "What user account states are supported? | Disabled accounts(up to 30-minute delay)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risks and limits: Account state lag",
+      "type": "behaviour",
+      "claim": "Of the compared methods, PTA and AD FS federation enforce on-premises account lockout, not PHS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "Disabled accountsAccount locked outAccount expiredPassword expiredSign-in hours | Disabled accountsAccount locked outAccount expiredPassword expiredSign-in hours",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risks and limits: Account state lag",
+      "type": "behaviour",
+      "claim": "Of the compared methods, PTA and AD FS federation enforce on-premises expiry states, not PHS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "Disabled accountsAccount locked outAccount expiredPassword expiredSign-in hours | Disabled accountsAccount locked outAccount expiredPassword expiredSign-in hours",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risks and limits: Account state lag",
+      "type": "behaviour",
+      "claim": "Of the compared methods, PTA and AD FS federation enforce on-premises sign-in hours, not PHS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "Disabled accountsAccount locked outAccount expiredPassword expiredSign-in hours | Disabled accountsAccount locked outAccount expiredPassword expiredSign-in hours",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risks and limits: Account state lag",
+      "type": "behaviour",
+      "claim": "Microsoft suggests PTA for organisations needing immediate enforcement of on-premises states, password policies and sign-in hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+      "quote": "Companies with a security requirement to immediately enforce on-premises user account states, password policies, and sign-in hours might use this authentication method.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risks and limits: No automatic fallback",
+      "type": "behaviour",
+      "claim": "Microsoft advises PTA high availability to avoid user sign-in failures.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-pta-faq",
+      "quote": "To avoid user sign-in failures, you should configure Pass-through Authentication for high availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risks and limits: Hashes stay",
+      "type": "behaviour",
+      "claim": "Switching from PHS to PTA leaves previously synchronised password hashes stored in Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-pta-faq",
+      "quote": "All users' password hashes that are previously synchronized by password hash synchronization remain stored on Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risks and limits: Account takeover by matching",
+      "type": "behaviour",
+      "claim": "Soft matching can let an incoming on-premises object take over an existing cloud-managed account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-install-existing-tenant",
+      "quote": "If Microsoft Entra ID finds an object where the attribute values are the same as the new incoming object from Microsoft Entra Connect, then it takes over the object in Microsoft Entra ID",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risks and limits: Account takeover by matching",
+      "type": "behaviour",
+      "claim": "Hard matching can let an incoming on-premises object take over an existing cloud-managed account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-install-existing-tenant",
+      "quote": "If there's a match, Microsoft Entra Connect takes over the source of authority (SoA) of that object and updates it with the properties of the incoming on-premises Active Directory object in what's known as a hard match.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risks and limits: Account takeover; What to check: matching",
+      "type": "behaviour",
+      "claim": "Microsoft advises disabling soft matching unless cloud-only account takeover is needed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-install-existing-tenant",
+      "quote": "We advise customers to disable soft matching unless they need it to take over cloud-only accounts.",
+      "severity": "minor",
+      "fix": "Qualify the soft-match advice with 'Microsoft's sync-service feature reference also says new hybrid-joined devices can encounter InvalidSoftMatch while BlockSoftMatch is enabled, and advises temporarily disabling it to allow hybrid join.' Add https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-syncservice-features to sources. Apply the same qualification to the matching checklist bullet."
+    },
+    {
+      "n": 57,
+      "where": "Risks and limits: Account takeover; What to check: matching",
+      "type": "behaviour",
+      "claim": "Microsoft advises disabling hard matching unless cloud-only account takeover is needed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-install-existing-tenant",
+      "quote": "We advise customers to disable hard matching unless they need it to take over cloud-only accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls: role paragraph",
+      "type": "role",
+      "claim": "Hybrid Identity Administrator is a privileged role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
+      "quote": "Hybrid Identity Administrator\n\nThis is a privileged role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls: role paragraph",
+      "type": "role",
+      "claim": "Hybrid Identity Administrator manages Connect, Cloud Provisioning, PTA, PHS, seamless SSO and federation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
+      "quote": "using Cloud Provisioning as well as manage Microsoft Entra Connect, pass-through authentication (PTA), password hash synchronization (PHS), seamless single sign-on (seamless SSO), and federation settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: role paragraph",
+      "type": "role",
+      "claim": "Hybrid Identity Administrator cannot manage Connect Health.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
+      "quote": "Does not have access to manage Microsoft Entra Connect Health.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "The Cloud Sync UI procedures require at least Hybrid Identity Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-configure",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a Hybrid Identity Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls: role paragraph",
+      "type": "behaviour",
+      "claim": "The soft- and hard-match features are properties of the tenant's onPremisesDirectorySynchronization object.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectoryonpremisesynchronization?view=graph-powershell-1.0",
+      "quote": "[BlockCloudObjectTakeoverThroughHardMatchEnabled <Boolean?>]: Used to block cloud object takeover via source anchor hard match if enabled. [BlockSoftMatchEnabled <Boolean?>]: Use to block soft match for all objects if enabled for the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls: role paragraph",
+      "type": "role",
+      "claim": "Global Administrator is the only supported built-in role for the Graph update operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/onpremisesdirectorysynchronization-update?view=graph-rest-1.0",
+      "quote": "Global Administrator is the only role supported for this operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls: deletion threshold paragraph",
+      "type": "behaviour",
+      "claim": "The Connect Sync deletion threshold counts deletes over the 30-minute scheduler cycle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/accidental-deletes",
+      "quote": "Since the sync scheduler runs every 30 minutes, the value is the number of deletes seen within 30 minutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: deletion threshold paragraph",
+      "type": "behaviour",
+      "claim": "Cloud Sync deletion thresholds are set on individual configurations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/accidental-deletes",
+      "quote": "Under Configuration, select your configuration.\nSelect View default properties.\nClick the pencil next to Basics",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: staged rollout",
+      "type": "behaviour",
+      "claim": "Staged rollout tests cloud authentication with selected groups before a federated domain is converted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-staged-rollout",
+      "quote": "Staged rollout (SRO) is intended as a temporary testing mechanism for organizations with federated domains and allows to test cloud authentication with a group of users before transitioning the entire domain from federated to managed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls: staged rollout audit",
+      "type": "behaviour",
+      "claim": "Enabling staged rollout for PHS, PTA or seamless SSO logs audit events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-staged-rollout",
+      "quote": "Audit event when you enable a Staged Rollout for password hash sync, pass-through authentication, or seamless SSO.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls: staged rollout audit",
+      "type": "behaviour",
+      "claim": "Adding a group to a staged-rollout feature logs an audit event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-staged-rollout",
+      "quote": "Audit event when a group is added to password hash sync, pass-through authentication, or seamless SSO.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls: Connect Health alert",
+      "type": "behaviour",
+      "claim": "Connect Health reports an alert when the accidental-deletion threshold stops an export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-feature-prevent-accidental-deletes",
+      "quote": "select your active Entra Connect server and select Alerts to see the list of events where the accidental delete threshold is reported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Entra ID > Entra Connect > Cloud sync > New configuration reaches Cloud Sync configuration creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-configure",
+      "quote": "Select New configuration.\nSelect AD to Microsoft Entra ID sync.\nOn the configuration screen, select your domain and whether to enable password hash sync.",
+      "severity": "minor",
+      "fix": "The printed path stops early on the creation page. Extend it to 'Entra ID > Entra Connect > Cloud sync > New configuration > AD to Microsoft Entra ID sync'; retain the note that the configuration screen selects the domain and password hash sync. Source: https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-configure."
+    },
+    {
+      "n": 71,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "POST /beta/servicePrincipals/[SERVICE_PRINCIPAL_ID]/synchronization/jobs with the two templateIds selects the domain and configuration-level PHS.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-inbound-synch-ms-graph",
+      "quote": "Run the following two commands to create two jobs: one for user/group provisioning, and one for password hash syncing. It's the same request twice but with different template IDs.",
+      "severity": "blocker",
+      "fix": "Narrow controls[0].governs to 'Creation of Cloud Sync configurations and their provisioning/password-hash jobs'. Retain the call and templateIds, but replace note with 'At least Hybrid Identity Administrator for the UI. The API creates jobs using templateId AD2AADProvisioning or AD2AADPasswordHash; it does not set the target domain or enable configuration-level password hash sync.' The cited tutorial documents separate secrets and schema updates for those settings."
+    },
+    {
+      "n": 72,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Entra ID > Entra Connect > Connect sync > Enable staged rollout for managed user sign-in reaches the staged-rollout controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-staged-rollout",
+      "quote": "under the Staged rollout of cloud authentication, select the Enable staged rollout for managed user sign-in link.",
+      "severity": "minor",
+      "fix": "Include the omitted heading: 'Entra ID > Entra Connect > Connect sync > Staged rollout of cloud authentication > Enable staged rollout for managed user sign-in'. Add to the note 'On the feature page, enable the chosen option, then add security groups to it; seamless SSO applies only to users also in a PHS or PTA group.' Source: https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-staged-rollout."
+    },
+    {
+      "n": 73,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "POST /v1.0/policies/featureRolloutPolicies sets which groups receive cloud authentication.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/api/featurerolloutpolicies-post?view=graph-rest-1.0",
+      "quote": "Create a new featureRolloutPolicy object.",
+      "severity": "blocker",
+      "fix": "Replace the call with 'POST /v1.0/policies/featureRolloutPolicies/{id}/appliesTo/$ref' and docs with https://learn.microsoft.com/graph/api/featurerolloutpolicy-post-appliesto?view=graph-rest-1.0. Replace the note's request-body sentence with 'For an existing enabled feature rollout policy, the request body sets @odata.id to the group directoryObject URL.' This assigns the group; the existing call only creates the policy."
+    },
+    {
+      "n": 74,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The Cloud Sync path ending in Basics > Prevent accidental deletions sets the accidental-deletion threshold.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/accidental-deletes",
+      "quote": "Prevent accidental deletions - check this box to enable the feature\nAccidental deletion threshold - enter the number of objects to stop synchronization and send a notification",
+      "severity": "blocker",
+      "fix": "Replace the path with 'Entra ID > Entra Connect > Cloud sync > configuration > View default properties > Basics > Accidental deletion threshold'. The current last label enables protection rather than setting its threshold. Source: https://learn.microsoft.com/entra/identity/hybrid/accidental-deletes."
+    },
+    {
+      "n": 75,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "PUT /beta/servicePrincipals/[SERVICE_PRINCIPAL_ID]/synchronization/secrets sets the Cloud Sync deletion threshold through SyncNotificationSettings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-inbound-synch-ms-graph",
+      "quote": "The delete threshold settings are a part of the SyncNotificationSettings and can be modified via graph.\nPUT – https://graph.microsoft.com/beta/servicePrincipals/[SERVICE_PRINCIPAL_ID]/synchronization/secrets",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Enable-ADSyncExportDeletionThreshold -DeletionThreshold <number> -AADUserName <UserPrincipalName> sets the Connect Sync threshold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-feature-prevent-accidental-deletes",
+      "quote": "Enable-ADSyncExportDeletionThreshold -DeletionThreshold 1000 -AADUserName \"<UserPrincipalName>\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "Update-MgDirectoryOnPremiseSynchronization with the synchronization ID and Features sets the soft- and hard-match blocking flags to true.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-install-existing-tenant",
+      "quote": "$OnPremSync.Features.BlockSoftMatchEnabled = $true\nUpdate-MgDirectoryOnPremiseSynchronization `\n    -OnPremisesDirectorySynchronizationId $OnPremSync.Id `\n    -Features $OnPremSync.Features",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "What to check: last synchronisation",
+      "type": "admin-path",
+      "claim": "Entra ID > Entra Connect > Connect sync shows the last synchronisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-post-installation",
+      "quote": "Browse to Entra ID > Entra Connect > Connect sync.\nAt the top of the page, note the last synchronization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "What to check: Get-ADSyncExportDeletionThreshold",
+      "type": "command",
+      "claim": "Get-ADSyncExportDeletionThreshold checks the current Connect Sync deletion threshold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-feature-prevent-accidental-deletes",
+      "quote": "To confirm the current deletion threshold, run: Get-ADSyncExportDeletionThreshold -AADUserName \"<UserPrincipalName>\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "controls[3].ui",
+      "type": "absence",
+      "claim": "An admin UI for setting the Connect Sync export deletion threshold is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Entra Connect Sync accidental deletion threshold configure admin center UI Enable-ADSyncExportDeletionThreshold. Opened hybrid/accidental-deletes and connect/how-to-connect-sync-feature-prevent-accidental-deletes; only PowerShell sets this threshold, not the Cloud Sync UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "controls[4].ui; Open questions: matching UI",
+      "type": "absence",
+      "claim": "An admin-center UI for blocking soft and hard matching is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Entra block soft match hard match admin center BlockSoftMatchEnabled BlockCloudObjectTakeoverThroughHardMatchEnabled. Opened connect/how-to-connect-install-existing-tenant and connect/how-to-connect-syncservice-features; they document Graph PowerShell, not a portal switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "PATCH requests for synchronization secrets are unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-inbound-synch-ms-graph",
+      "quote": "Currently, PATCH requests for secrets aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "SyncNotificationSettings uses DeleteThresholdEnabled to enable protection and DeleteThresholdValue to set its threshold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-inbound-synch-ms-graph",
+      "quote": "DeleteThresholdEnabled - Enables accidental delete prevention for the job when set to 'true'.\nDeleteThresholdValue - Defines the maximum number of deletes that is allowed in each execution of the job when accidental deletes prevention is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "controls[3].note; Risks and limits: Mass deletion",
+      "type": "command",
+      "claim": "Disable-ADSyncExportDeletionThreshold turns off Connect Sync deletion protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-feature-prevent-accidental-deletes",
+      "quote": "To temporarily disable this protection and let all the deletions go through, run the PowerShell cmdlet: Disable-ADSyncExportDeletionThreshold -AADUserName \"<UserPrincipalName>\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "What to check: Cloud sync configurations",
+      "type": "admin-path",
+      "claim": "Entra ID > Entra Connect > Cloud sync lists Cloud Sync configurations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-configure",
+      "quote": "Browse to Entra ID > Entra Connect > Cloud sync.\nUnder Configuration, select your configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Open questions: Graph accidentalDeletionPrevention reach",
+      "type": "absence",
+      "claim": "The precise engine reach of the Graph onPremisesDirectorySynchronization accidentalDeletionPrevention property remains unspecified.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: onPremisesDirectorySynchronization accidentalDeletionPrevention Connect Sync Cloud Sync applies. Read Graph resource/update, cmdlet reference and Cloud Sync troubleshooting excerpt; tenant-level protection is described, but none explicitly maps this Graph property to the engines.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Open questions: Cloud Sync agent licensing",
+      "type": "absence",
+      "claim": "A licensing statement specifically for Cloud Sync agents remains unpublished.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Entra Cloud Sync license requirements agents free; Cloud Sync licensing free. Read fundamentals/licensing, Cloud Sync overview and prerequisites. Prerequisites name P1 for Entra-to-AD group provisioning, not a licence per Cloud Sync agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "What to check: sync status; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist asks readers to check Connect Sync status, but the controls table has no status row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Open Entra ID > Entra Connect > Connect sync and note the last synchronisation. The table covers configuration creation, staged rollout, deletion thresholds and matching, but not synchronization status.",
+      "severity": "minor",
+      "fix": "Remove the checklist instruction 'Open Entra ID > Entra Connect > Connect sync and note the last synchronisation, then' and capitalise the remaining 'open Cloud sync' instruction. This removes the unmatched checklist control without adding a row."
+    },
+    {
+      "n": 89,
+      "where": "controls[4].note",
+      "type": "command",
+      "claim": "Setting BlockCloudObjectTakeoverThroughHardMatchEnabled to true through Features blocks hard-match takeover.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-install-existing-tenant",
+      "quote": "$OnPremSync.Features.BlockCloudObjectTakeoverThroughHardMatchEnabled = $true\nUpdate-MgDirectoryOnPremiseSynchronization `\n    -OnPremisesDirectorySynchronizationId $OnPremSync.Id `\n    -Features $OnPremSync.Features",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "A v1.0 feature rollout policy uses feature values passwordHashSync, passthroughAuthentication or seamlessSso and isEnabled to enable rollout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/featurerolloutpolicy?view=graph-rest-1.0",
+      "quote": "The possible values are: passthroughAuthentication, seamlessSso, passwordHashSync\nisEnabled | Boolean | Indicates whether the feature rollout is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "Cloud Sync job creation uses templateId AD2AADProvisioning for provisioning and AD2AADPasswordHash for password hashes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-inbound-synch-ms-graph",
+      "quote": "one for user/group provisioning, and one for password hash syncing.\n\"templateId\":\"AD2AADProvisioning\"\n\"templateId\":\"AD2AADPasswordHash\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "The staged-rollout UI procedure requires at least Hybrid Identity Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-staged-rollout",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a Hybrid Identity Administrator.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T02:09:46.638Z",
+    "summary": {
+      "links": 24,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 5,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/entra/identity/hybrid/whatis-hybrid-identity",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/hybrid/connect/choose-ad-authn",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/hybrid/connect/plan-connect-user-signin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/fundamentals/licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/hybrid/connect/reference-connect-health-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/hybrid/connect/whatis-azure-ad-connect",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-pta-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/what-is-cloud-sync",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-configure",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-inbound-synch-ms-graph",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-staged-rollout",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/hybrid/connect/migrate-from-federation-to-cloud-authentication",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/featurerolloutpolicies-post?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/featurerolloutpolicy?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/hybrid/accidental-deletes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-feature-prevent-accidental-deletes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-configure-filtering",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-install-roadmap",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-install-existing-tenant",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/onpremisesdirectorysynchronization-update?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/users/strengthen-federated-sign-in-security",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-post-installation",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectoryonpremisesynchronization?view=graph-powershell-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Cloud Sync configuration: which domain is provisioned and whether password hashes are synchronised",
+        "docs": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-configure",
+        "reachable": true,
+        "segments": [
+          "Entra ID",
+          "Entra Connect",
+          "Cloud sync",
+          "New configuration"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Cloud Sync configuration: which domain is provisioned and whether password hashes are synchronised",
+        "docs": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-inbound-synch-ms-graph",
+        "reachable": true,
+        "token": "/beta/servicePrincipals",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which groups are moved to cloud authentication (PHS, PTA or seamless SSO) before a domain is converted",
+        "docs": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-staged-rollout",
+        "reachable": true,
+        "segments": [
+          "Entra ID",
+          "Entra Connect",
+          "Connect sync",
+          "Enable staged rollout for managed user sign-in"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which groups are moved to cloud authentication (PHS, PTA or seamless SSO) before a domain is converted",
+        "docs": "https://learn.microsoft.com/graph/api/featurerolloutpolicies-post?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/policies/featureRolloutPolicies",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Accidental-deletion threshold for a Cloud Sync configuration",
+        "docs": "https://learn.microsoft.com/entra/identity/hybrid/accidental-deletes",
+        "reachable": true,
+        "segments": [
+          "Entra ID",
+          "Entra Connect",
+          "Cloud sync",
+          "configuration",
+          "View default properties",
+          "Basics",
+          "Prevent accidental deletions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Accidental-deletion threshold for a Cloud Sync configuration",
+        "docs": "https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/how-to-inbound-synch-ms-graph",
+        "reachable": true,
+        "token": "/beta/servicePrincipals",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Accidental-deletion threshold for a Microsoft Entra Connect Sync server",
+        "docs": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-sync-feature-prevent-accidental-deletes",
+        "reachable": true,
+        "token": "Enable-ADSyncExportDeletionThreshold",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether on-premises objects can take over existing cloud accounts by soft or hard match",
+        "docs": "https://learn.microsoft.com/entra/identity/hybrid/connect/how-to-connect-install-existing-tenant",
+        "reachable": true,
+        "token": "Update-MgDirectoryOnPremiseSynchronization",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

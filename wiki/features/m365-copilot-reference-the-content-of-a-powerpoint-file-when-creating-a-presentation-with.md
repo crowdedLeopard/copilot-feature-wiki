@@ -81,10 +81,12 @@ changes:
     note: "Corrected after verification: the service description lists Edit with Copilot as a Premium feature needing a Microsoft 365 Copilot licence, so the licence tier is no longer described as unpublished; Agent Mode is now named Edit with Copilot."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -183,9 +185,9 @@ cost: Medium. Microsoft's service description lists Edit with Copilot in PowerPo
 impact: Medium. Users who build decks with Copilot in PowerPoint on the web notice it; the roadmap lists this item for the web only, and Microsoft lists desktop and Mac under separate roadmap items.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: Microsoft 365 Copilot is an add-on plan, so the briefing uses the add-on licensing model. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Retain the cited add-on description, but append: 'Microsoft's licensing page also lists Microsoft 365 E7, which includes Microsoft Copilot.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, which states 'Microsoft Copilot is available with Microsoft 365 E7 or as an add-on'. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist's instruction to review source-file permissions has a corresponding control row. | Found: Collect user reports of decks that reused content from a more restricted file, and review that file's permissions. / The only control in the table is the Copilot licence | Fix: Remove ', and review that file's permissions' from the After rollout checklist bullet: source-file permissions have no corresponding control row. Do not add a control row as part of this correction.
+- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: Microsoft 365 Copilot is an add-on plan, so the briefing uses the add-on licensing model. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Retain the cited add-on description, but append to the licensing notes and paragraph: 'Microsoft's licensing page also offers Microsoft Copilot with Microsoft 365 E7 and allows Microsoft 365 Copilot to be purchased without a qualifying subscription; users still need licenses for the Microsoft 365 apps and services where they use Copilot.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, which states these alternatives. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist's instruction to review source-file permissions has a corresponding control row. | Found: Collect user reports of decks that reused content from a more restricted file, and review that file's permissions. / The only control in the table is the Copilot licence | Fix: Remove ', and review that file's permissions' from the After rollout checklist bullet. Do not add a control row as part of this correction.
 -->

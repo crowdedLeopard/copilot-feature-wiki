@@ -115,18 +115,20 @@ changes:
     note: "Corrected: the file-upload control now gives its Microsoft 365 Apps admin center (Cloud Policy) route; removed an unsupported 'context only' claim; narrowed the impact rationale and the after-rollout step."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 58
+  confirmed: 56
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "edeb00e1d0c48d5ebc048a52d4a7e4c6"
 ---
 
@@ -213,11 +215,13 @@ cost: Low. Copilot Chat is included with eligible Microsoft 365 subscriptions an
 impact: Medium. Users who work with saved email messages gain a new upload option; service desks and compliance teams may need to explain it.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing / behaviour: Users can ask Copilot to draft a reply to an uploaded saved email message. | Found: Searched: Copilot Chat upload file reply saved email; Copilot Chat email file draft; Microsoft Copilot upload file saved email eml msg draft reply summarise reason. Opened cited file-formats Support page and Copilot privacy/overview pages; found generic content generation, not this reply scenario. | Fix: Replace 'summarise, draft a reply to, or reason over a message' with 'summarise or reason over a message'.
+- [unsupported, major] What's changing / behaviour: Users can ask Copilot to draft a reply to an uploaded saved email message. | Found: Searched: Copilot Chat draft uploaded email; Copilot Chat eml msg attachments limits reply. Opened the cited file-formats, privacy, overview and release-notes pages; generic generation and Outlook drafting do not document replies to uploaded email. | Fix: Replace 'summarise, draft a reply to, or reason over a message' with 'summarise or reason over a message'.
+- [contradicted, blocker] Cost and licensing / licensing: The Microsoft Copilot licence is required on top of a qualifying prerequisite licence. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace 'on top of a qualifying prerequisite licence' with 'with licences for the Microsoft 365 apps and services where users plan to use Copilot'. Add: 'Microsoft documentation differs: the service description calls Copilot an add-on with prerequisites, while the requirements and licence-options pages permit purchase without a qualifying Microsoft 365 subscription.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options and https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / licensing: The Microsoft Copilot license is needed on top of a qualifying prerequisite license. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Replace 'on top of a qualifying prerequisite licence' with 'with licences for the Microsoft 365 apps and services the user plans to use'. Add: 'Microsoft documentation differs: the service description calls Copilot an add-on with prerequisites, while the requirements and licence-options pages also permit purchase without a qualifying Microsoft 365 subscription.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and https://learn.microsoft.com/copilot/plan/copilot-license-options alongside the already cited requirements page. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [supported, minor] Cost and licensing / licensing: Purview DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat. | Found: Purview DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat | Fix: After this sentence add: 'Prompt blocking is in preview and rolling out to tenants with access to Microsoft 365 Copilot and Copilot Chat; check whether rollout has reached your tenant.' The qualification is in the already cited https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#block-sensitive-information-types-in-prompts. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [supported, minor] Cost and licensing / licensing: Purview DLP for prompts is available to all Copilot and Copilot Chat users. | Found: Purview DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat | Fix: Add after this sentence: 'Prompt blocking is in preview and rolling out to tenants with access to Microsoft 365 Copilot and Copilot Chat; check whether rollout has reached your tenant.' This qualification is at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#block-sensitive-information-types-in-prompts. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [supported, minor] controls[0].ui; Governance controls: UI route / admin-path: The Cloud Policy route is Microsoft 365 Apps admin center > Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings. | Found: Under Customization, select Policy Management. ... select Create. ... Start with the basics ... Choose the scope ... On the Configure Settings page, select the policies that you want to include in the policy configuration. | Fix: Extend the route to 'Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > policy', where policy is the file-upload policy selected from the list. The cited page documents selecting policies on Configure Settings. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] controls[1].governs and note; Governance controls / applicability: Blocking the Copilot app removes access to the whole app including Copilot Chat, rather than just uploads. | Found: If you block the Copilot app using the Integrated app control, you block the Copilot app tenant-wide across the Microsoft Copilot app, Outlook, and the web, including for users assigned a Microsoft 365 Copilot license. | Fix: Add https://learn.microsoft.com/copilot/manage/manage-copilot-chat to sources for the Copilot-specific scope of the existing app-block row. | Source: https://learn.microsoft.com/copilot/manage/manage-copilot-chat
 -->

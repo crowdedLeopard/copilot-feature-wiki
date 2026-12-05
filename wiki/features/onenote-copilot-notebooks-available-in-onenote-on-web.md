@@ -68,7 +68,7 @@ controls:
       kind: "graph"
       call: "POST /beta/admin/configurationManagement/configurationMonitors"
       docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
-    note: "Default Enabled. Cloud Policy scopes to all users or a group. Graph (preview): resourceType microsoft.copilot.copilotpagesnotebooks, value 0 or 1; mode applyOnce applies it, monitorOnly only detects drift."
+    note: "Default Enabled. Graph (preview): resourceType microsoft.copilot.copilotpagesnotebooks. TCM supports only tenant-level policies; if this setting is in any group-level Cloud Policy, monitoring, snapshots, remediation and applyOnce fail."
   - governs: "Which users hold the Microsoft Copilot licence Copilot Notebooks require"
     scope: "user"
     ui:
@@ -87,26 +87,30 @@ controls:
     note: "Use the Cloud Policy setting above, which governs Copilot Notebooks creation and integration for the users in its scope."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-05"
 roadmapModified: "2026-11-11T00:53:22"
 changes:
   - date: "2026-12-04"
     note: "New briefing: Copilot Notebooks in OneNote on the web, with the Cloud Policy setting, its Graph equivalent and the licence Microsoft's pages name."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected the Graph monitoring guidance: Tenant Configuration Management works only with tenant-level policies and fails for this setting if it is configured in any group-level Cloud Policy."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 71 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-04"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-05"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "8e98356fa910fcae19785bffbe27a543"
+  claims: 71
+  confirmed: 70
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "4749902d6d2f79b54342f444aa2e32e8"
 ---
 
 ## What's changing
@@ -166,7 +170,7 @@ Expect questions from users who have seen notebooks on the desktop and now find 
 - Test with a user in a disabled group what OneNote on the web shows, before telling the helpdesk what to expect.
 
 ### After rollout
-- Create a monitorOnly configuration monitor in Microsoft Graph for the Copilot Pages and Notebooks setting if you need to detect drift from your chosen value.
+- Create a monitorOnly configuration monitor in Microsoft Graph for the Copilot Pages and Notebooks setting if you need to detect drift from your chosen value, only if this setting is not configured in any group-level Cloud Policy.
 - Recheck the requirements page and the release notes for a single statement of the licence Copilot Notebooks need.
 
 ## Governance controls
@@ -176,13 +180,13 @@ Expect questions from users who have seen notebooks on the desktop and now find 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks</strong><br><small>Tenant</small><br><small class="controls__note">Default Enabled. Cloud Policy scopes to all users or a group. Graph (preview): resourceType microsoft.copilot.copilotpagesnotebooks, value 0 or 1; mode applyOnce applies it, monitorOnly only detects drift.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks</strong><br><small>Tenant</small><br><small class="controls__note">Default Enabled. Graph (preview): resourceType microsoft.copilot.copilotpagesnotebooks. TCM supports only tenant-level policies; if this setting is in any group-level Cloud Policy, monitoring, snapshots, remediation and applyOnce fail.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft Copilot licence Copilot Notebooks require</strong><br><small>User</small><br><small class="controls__note">At least License or User Administrator. Microsoft's pages disagree on whether a Copilot Chat licence also suffices.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Switch for Copilot Notebooks in OneNote on the web alone</strong><br><small>Tenant</small><br><small class="controls__note">Use the Cloud Policy setting above, which governs Copilot Notebooks creation and integration for the users in its scope.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-The Cloud Policy setting governs Copilot Notebooks creation and integration for the users in its scope; it is not specific to OneNote on the web, and Microsoft documents no switch for the web surface alone at the time of writing (December 2026). Legacy notebooks share a SharePoint Embedded container with Loop My workspace, so preventing that container needs both the Copilot Pages and Copilot Notebooks policy and **Create Loop workspaces in Loop** disabled for the same user. The Graph route is a preview Tenant Configuration Management API whose Copilot resources are singletons, one per tenant; group scoping is done in Cloud Policy. Licence assignment needs at least the License or User Administrator role. The compliance summary says audit logs are available for all events and that Copilot Notebooks create and update .pod files.
+The Cloud Policy setting governs Copilot Notebooks creation and integration for the users in its scope; it is not specific to OneNote on the web, and Microsoft documents no switch for the web surface alone at the time of writing (December 2026). Legacy notebooks share a SharePoint Embedded container with Loop My workspace, so preventing that container needs both the Copilot Pages and Copilot Notebooks policy and **Create Loop workspaces in Loop** disabled for the same user. The Graph route is a preview Tenant Configuration Management API whose Copilot resources are singletons, one per tenant; group scoping is done in Cloud Policy. TCM supports only tenant-level policies. If this setting is configured in any group-level Cloud Policy, monitoring, snapshots, remediation and applyOnce fail for this resource. Licence assignment needs at least the License or User Administrator role. The compliance summary says audit logs are available for all events and that Copilot Notebooks create and update .pod files.
 
 ## Open questions
 
@@ -197,8 +201,9 @@ cost: Low. Copilot Notebooks need the Microsoft Copilot licence; Microsoft publi
 impact: Medium. Users who hold the Copilot licence and work in OneNote in the browser notice a new Create Copilot Notebook entry; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; controls[0].note; Governance guidance: After rollout; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors is presented as an applyOnce or monitoring equivalent alongside group-scoped Cloud Policy, without excluding settings configured in group-level policies. | Found: Before using TCM, ensure that the target setting isn't configured in any group-level policy in that admin center. If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource. | Fix: Keep the endpoint, which the cited beta reference documents. Add to controls[0].note and the Graph guidance: 'TCM supports only tenant-level policies. If this setting is configured in any group-level Cloud Policy, monitoring, snapshots, remediation and applyOnce fail for this resource.' Qualify the After rollout monitorOnly instruction with 'only if this setting is not configured in any group-level Cloud Policy'. Source: https://learn.microsoft.com/graph/utcm-copilot-resources. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].api; controls[0].note; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the Copilot Pages and Notebooks policy setting. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in `monitorOnly` mode, or applies a desired-state baseline once in `applyOnce` mode. | Fix: Keep the call. Add to controls[0].note and its rendered note: 'To set the policy, set mode to applyOnce and baseline.resources[].properties.value to "0" (disabled) or "1" (enabled) for resourceType microsoft.copilot.copilotpagesnotebooks.' The mode is documented at https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta and value at https://learn.microsoft.com/graph/utcm-copilot-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [unsupported, minor] rationale: impact / behaviour: Users other than Copilot-licensed users working in OneNote in the browser see no change. | Found: Searched: "OneNote on the web" "Copilot Notebooks" "unlicensed"; "OneNote" "Create Copilot Notebook" license users. Read release-notes, cpcn-requirements and Copilot overview excerpts; no passage states that every other user's interface remains unchanged. | Fix: Remove '; other users see no change' from the impact rationale. Keep: 'Medium. Users who hold the Copilot licence and work in OneNote in the browser notice a new Create Copilot Notebook entry.'
 -->

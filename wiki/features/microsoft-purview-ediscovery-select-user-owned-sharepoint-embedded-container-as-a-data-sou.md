@@ -5,7 +5,7 @@ roadmapId: 569364
 topic: "governance"
 products: ["Microsoft Purview"]
 summary: "Purview eDiscovery will list a person's user-owned SharePoint Embedded containers (Loop, Copilot Pages and Copilot Notebooks storage) when you add them as a data source. Microsoft says no admin action is required."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -67,7 +67,7 @@ controls:
     note: "MC1470884 says no administrative action is required before rollout."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-11-19"
+updated: "2026-12-05"
 roadmapModified: "2026-08-17T22:52:47"
 changes:
   - date: "2026-11-19"
@@ -76,6 +76,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-05"
+  lastSeen: "2026-12-05"
 version: 1
 verification:
   status: "verified-with-gaps"

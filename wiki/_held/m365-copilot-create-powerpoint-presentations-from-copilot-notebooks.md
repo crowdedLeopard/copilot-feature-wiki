@@ -92,18 +92,20 @@ changes:
     note: "Corrected: the deck's sensitivity label now follows Microsoft's July 2026 release note on generated files inheriting the highest source label; the autonomy bullet and an after-rollout step were narrowed to what Microsoft documents."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 51
-  confirmed: 51
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "7059636759585b7d7a43f4c1ec07d499"
 ---
 
@@ -190,4 +192,10 @@ The Cloud Policy setting turns Copilot Notebooks off as a whole for the users in
 risk: Low. Each user starts it from Quick create in a notebook they already have, and it builds the deck from that notebook's content; no new data source is documented, though where the deck is saved is not documented.
 cost: Low. It is part of Copilot Notebooks, which Microsoft's requirements page ties to the Microsoft Copilot licence; no separate price or meter is published for presentations, so the known cost is admin and communication time.
 impact: Medium. Copilot Notebooks users with the required Copilot licence see a new Quick create option; other users and admins notice nothing.
+-->
+
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; Governance controls: first row API and automation / absence: API and automation for controlling creation and viewing of Copilot Notebooks are not yet documented. | Found: These resources also support remediation and applyOnce. ... TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center. ... Controls whether users can create and view Copilot Pages and Copilot Notebooks | Fix: Replace the unqualified automation gap in the existing row with the documented tenant-only alternative: set controls[0].api.kind to 'graph', call to 'POST /beta/admin/configurationManagement/configurationMonitors', and docs to 'https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta'. Append to its note: 'API alternative is tenant-only and in preview, not group-scoped: use mode applyOnce with a baseline resource of type microsoft.copilot.copilotpagesnotebooks, resourceVersion 1, and properties.value set to string "0" to disable or "1" to enable. TCM fails if this setting is configured in any group-level policy. The calling app requires delegated ConfigurationMonitoring.ReadWrite.All, the TCM service principal requires delegated CopilotPolicySettings.ReadWrite, and the signed-in user requires AI Administrator. Available only in the global service.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Preserve the UI's group scope and do not present this API as group-scoped. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources
 -->

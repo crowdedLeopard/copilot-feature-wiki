@@ -4,12 +4,12 @@ slug: "m365-copilot-workforce-insights-agent"
 roadmapId: 515145
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft plans the Workforce Insights agent for November 2026. It answers leaders' questions about org structure, skills and work patterns. Learn marks it Frontier for now; admins control install, data access and delegation."
+summary: "Microsoft targets February CY2027 for the Workforce Insights agent, which answers leaders' questions about org structure and skills from organisational data. Learn marks it Frontier for now; admins control install, data access and delegation."
 status: "in-development"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","Desktop","iOS","Mac","Teams and Surface Devices","Web"]
-targetDate: "November CY2026"
+targetDate: "February CY2027"
 previewDate: null
 risk: "medium"
 cost: "low"
@@ -87,7 +87,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Setup > Migration and Imports > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies"
+      path: "Settings > Setup > Migration and Imports > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies > policy > Edit access policy"
       docs: "https://learn.microsoft.com/viva/set-access-policies"
     api: null
     note: "Global Administrator or Organizational Data Source Administrator. Custom attributes default to the Staging policy, which releases data to no users until configured."
@@ -101,8 +101,8 @@ controls:
     note: "Exchange Online PowerShell 3.9.2-Preview1 or later; Global Administrator or AI Administrator. Get- and Remove- variants list and remove access."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-20"
-roadmapModified: "2026-10-07T23:01:35"
+updated: "2026-12-05"
+roadmapModified: "2026-12-04T23:12:05"
 changes:
   - date: "2026-11-20"
     note: "First briefing for the Workforce Insights agent: roadmap target November CY2026, Frontier-era Learn documentation, licence requirements and four admin controls."
@@ -114,24 +114,28 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
-version: 2
+  - date: "2026-12-05"
+    note: "Roadmap target moved to February CY2027 and its description now centres on an admin workspace for organisational definitions; the access-policy path now ends at Edit access policy; removed four checklist steps that had no control row."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
-  version: 2
+  date: "2026-12-05"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 84
+  claims: 97
+  confirmed: 96
   unconfirmed: 0
   contradicted: 1
   attempts: 0
-  hash: "3cc578f3f0371539ceb1b040f24b98e6"
+  hash: "b37e9c0433f887579169d8e35db996f4"
 ---
 
 ## What's changing
 
-The roadmap item describes the Workforce Insights (WFI) agent in Microsoft 365 Copilot as an agent that helps leaders, managers and their delegates understand their organisation: its structure, team composition, skills inventories and flexible work patterns, in Copilot or Teams. The record lists it as In development with a target of November CY2026, release phases General Availability and Targeted Release, the Worldwide (Standard Multi-Tenant) cloud, and the Android, Desktop, iOS, Mac, Teams and Surface Devices and Web platforms. The date is Microsoft's target, not a commitment.
+The roadmap item describes the Workforce Insights Agent in Microsoft 365 Copilot as a way for organisations to get grounded, contextually relevant responses in Copilot from their organisational data. It gives administrators a dedicated workspace to configure organisational definitions, data descriptions and business context, and to check how the AI reasons over that context in people and organisational queries. Microsoft plans for configurations applied in the agent to start applying across some Copilot experiences, and later to extend across all Copilot experiences. The record lists it as In development with a target of February CY2027, release phases General Availability and Targeted Release, the Worldwide (Standard Multi-Tenant) cloud, and the Android, Desktop, iOS, Mac, Teams and Surface Devices and Web platforms. The date is Microsoft's target, not a commitment.
 
 Microsoft Learn already documents an agent with this name, and marks it as part of the Microsoft Frontier program and "subject to change". Learn says the agent helps leaders and their delegates understand organisation composition, summarise workforce-planning guidance based on skills, identify skills and find team members by attributes such as level, location and title. It draws on Organizational Data, custom attributes sent to Workforce Insights and People Skills data, and responses depend on the user's role and the policies the admin sets. Learn describes the Frontier release, so treat it as the best guide to the general availability release, not a confirmed description of it.
 
@@ -141,7 +145,7 @@ Admins can configure attribute descriptions, organisation context, organisation-
 
 This agent turns HR-style data (reporting lines, levels, locations, skills and any custom attributes you upload) into answers for leaders, so it changes who can learn what about people, not just which tool they use. What a manager or delegate sees depends on the access policies on each attribute. Learn gives a manager-confidential custom attribute called salary as its example of data a delegate can query, so the policy settings matter more than the agent's install settings.
 
-Because Microsoft has not stated the default on arrival, plan on the roadmap target of November 2026 and settle the policy and licence questions first. Learn also says the agent is not built to monitor behaviour, manage performance or make employment decisions, and that admins must follow their organisation's legal and business rules, including Works Council guidance. Involve HR and legal before any broad rollout.
+Because Microsoft has not stated the default on arrival, plan on the roadmap target of February CY2027 and settle the policy and licence questions first. Learn also says the agent is not built to monitor behaviour, manage performance or make employment decisions, and that admins must follow their organisation's legal and business rules, including Works Council guidance. Involve HR and legal before any broad rollout.
 
 ## Risk assessment
 
@@ -181,14 +185,10 @@ The pages read give no separate price, add-on SKU or Copilot Credits rate for th
 ### Before rollout
 - Confirm which leaders, managers and delegates hold a paid Microsoft 365 Copilot licence, and decide whether to set up People Skills for skills questions.
 - Review the organisation-wide access policies for every custom attribute you share with Workforce Insights, and decide who the manager-level policies and delegate access should reach.
-- Assign AI Administrator and Organizational Data Source Administrator for routine work and keep Global Administrator for rare tasks, as Learn advises.
-- Check whether your tenant used SupervisorIndicator or WeeklyBadgeDays as reserved fields, and copy them to renamed custom fields.
 - Agree with HR, legal and any works council what leaders may use the answers for.
 
 ### At rollout
 - Pilot by installing the agent for specified users or groups from Agents > All agents in the Microsoft 365 admin center, then widen.
-- Confirm an attribute description for each custom column; Learn says columns without a confirmed description are not used by the agent.
-- Publish organisation context, any organisation-specific prompts and the custom AI disclaimer from the agent's home page after testing them with real questions.
 - Decide whether admin-assigned delegation is needed and who runs the cmdlets.
 
 ### After rollout
@@ -206,7 +206,7 @@ The pages read give no separate price, add-on SKU or Copilot Credits rate for th
 <tbody>
 <tr><td data-label="Control"><strong>Which users and groups the agent is installed for, including a pilot group</strong><br><small>User</small><br><small class="controls__note">Deployment scope uses deployedTo and acquireUsersAndGroups; availability uses availableTo and allowedUsersAndGroups. Beta API: needs a Microsoft Agent 365 licence and delegated CopilotPackages.ReadWrite.All; not for production.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › Workforce Insights (Frontier) › Install <a href="https://learn.microsoft.com/copilot/manage/configure-workforce-insights-agent" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/admin/catalog/packages/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the agent is blocked for the whole organisation</strong><br><small>Tenant</small><br><small class="controls__note">Learn's Workforce Insights page says admins can block the agent for all users. The beta Package Management API needs a Microsoft Agent 365 licence and delegated CopilotPackages.ReadWrite.All; not for production.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › Workforce Insights (Frontier) › Block › Block agent <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which employee groups can see each organisational data attribute</strong><br><small>Tenant</small><br><small class="controls__note">Global Administrator or Organizational Data Source Administrator. Custom attributes default to the Staging policy, which releases data to no users until configured.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Setup › Migration and Imports › Microsoft 365 Organizational Data Service › Settings › Organization-wide access policy › Edit access policies <a href="https://learn.microsoft.com/viva/set-access-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which employee groups can see each organisational data attribute</strong><br><small>Tenant</small><br><small class="controls__note">Global Administrator or Organizational Data Source Administrator. Custom attributes default to the Staging policy, which releases data to no users until configured.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Setup › Migration and Imports › Microsoft 365 Organizational Data Service › Settings › Organization-wide access policy › Edit access policies › policy › Edit access policy <a href="https://learn.microsoft.com/viva/set-access-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Admin-assigned delegate access to a leader's insights</strong><br><small>User</small><br><small class="controls__note">Exchange Online PowerShell 3.9.2-Preview1 or later; Global Administrator or AI Administrator. Get- and Remove- variants list and remove access.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-WorkforceInsightsDelegationAccess -Delegate &lt;Guid&gt; -Delegator &lt;Guid&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-workforceinsightsdelegationaccess?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -230,9 +230,9 @@ cost: Low. Learn requires a paid Microsoft 365 Copilot licence for users and del
 impact: Medium. Leaders, managers and their delegates notice it, and anyone whose attributes feed it is affected by what the access policies reveal; most staff will not use it directly.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed organizational-data access-policy route reaches the page listing configurable policies. | Found: Under the Organization-wide access policy section, select Edit access policies. ... To edit one of the configurable access policies, select the access policy from the list, then select Edit access policy. | Fix: Extend controls[2].ui.path and its rendered route to 'Settings > Setup > Migration and Imports > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies > policy > Edit access policy'. The cited page documents Users and Population group there. | Source: https://learn.microsoft.com/viva/set-access-policies
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: The checklist's configuration controls are all represented in the controls table. | Found: Assign AI Administrator and Organizational Data Source Administrator; copy them to renamed custom fields; Confirm an attribute description; Publish organisation context ... prompts and ... disclaimer. The table covers only installation, blocking, access policies and delegation. | Fix: The role-assignment, reserved-field migration, attribute-description and context/prompt/disclaimer checklist steps have no corresponding controls-table rows. Remove those four configuration bullets from the checklist, retaining their documented explanations elsewhere; do not add rows.
+- [supported, minor] controls[2].ui / admin-path: The printed access-policy route reaches Edit access policy, but omits the tools-to-migrate-or-import-data heading. | Found: Under the tools to migrate or import data table, select Microsoft 365 Organizational Data Service. ... select the access policy from the list, then select Edit access policy. | Fix: Use 'Settings > Setup > Migration and Imports > tools to migrate or import data > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies > policy > Edit access policy' in controls[2].ui.path and its rendered table, as given at https://learn.microsoft.com/viva/set-access-policies. | Source: https://learn.microsoft.com/viva/set-access-policies
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist tells administrators to review role holders, but no controls-table row covers role assignment or review. | Found: Review role holders and access policies whenever attributes, managers or business needs change. / Controls rows: agent installation; tenant blocking; attribute access policies; admin-assigned delegation. | Fix: Replace that checklist bullet with 'Review access policies whenever attributes, managers or business needs change.' Do not add a controls row.
 -->

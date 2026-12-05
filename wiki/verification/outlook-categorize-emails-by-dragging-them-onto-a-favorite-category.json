@@ -3,7 +3,7 @@
   "roadmapId": 567319,
   "title": "Outlook: apply a category by dragging email onto a category pinned to Favorites",
   "status": "verified-with-gaps",
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -12,37 +12,37 @@
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
   "notes": [
-    "claim 31: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page",
+    "claim 38: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page",
     "the verifier wrote \"hold\" but listed no blocker and fewer than three majors; the claims decide, so the page is not held"
   ],
   "hold": null,
   "counts": {
-    "claims": 34,
-    "confirmed": 31,
+    "claims": 43,
+    "confirmed": 40,
     "unconfirmed": 3,
     "contradicted": 0,
     "blocker": 0,
     "major": 2,
-    "minor": 3
+    "minor": 6
   },
-  "summary": "The core gesture, roadmap details, category-management path, Graph call and product licensing are supported. Hold for three unsupported assurances about additional data access, data leaving the mailbox and messages not moving; Microsoft's description documents applying a category, not those guarantees. The IMAP restriction also needs to acknowledge conflicting Microsoft release notes.",
+  "summary": "Hold: Microsoft documents the categorization gesture, but not the briefing's assurances that it reads nothing new, moves no data out of the mailbox, or leaves the message in its folder. The roadmap fields, Graph operation and product licensing are supported; the IMAP exclusion also needs to acknowledge conflicting Microsoft documentation.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
+      "where": "title; summary; What's changing; Scope: Roles; rationale: impact",
       "type": "record",
-      "claim": "Users can pin a category to Favorites.",
+      "claim": "Users can pin an Outlook category to Favorites.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Just pin the category you use most to Favorites, then drop your emails on it to tag them in one quick motion.",
+      "quote": "You can now add a category to your Favorites",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Risk assessment",
+      "where": "title; summary; What's changing; Risk assessment: Data exposure; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Dragging emails onto a category in Favorites applies that category.",
+      "claim": "Dragging an email onto a category in Favorites applies that category to the email.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "You can now add a category to your Favorites and then drag emails right onto it to apply that category.",
@@ -64,7 +64,7 @@
       "n": 4,
       "where": "summary; What's changing",
       "type": "behaviour",
-      "claim": "Favorites is a section in the Outlook folder pane.",
+      "claim": "Favorites is in the Outlook folder pane.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
       "quote": "You can now resize the pinned Favorites section in the Folder pane.",
@@ -73,51 +73,7 @@
     },
     {
       "n": 5,
-      "where": "What's changing; Scope; front matter: changes",
-      "type": "date",
-      "claim": "The new Outlook for Windows release notes list this gesture under 23 October 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "## October 23, 2026\n\n- Outlook now shows the Notes folder in your archive mailbox.\n- Outlook now disables the Send button when your draft has no recipients.\n- You can now categorize items by dragging them onto a category in Favorites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "The gesture applies existing Outlook color categories, which users can define and rename.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/use-categories-in-outlook-a0f709a4-9bd8-45d7-a2b3-b6f8c299e079",
-      "quote": "You can choose from a set of default categories or create your own, and then assign the categories to your Outlook items. The category colors are displayed in your Inbox, and within the open items themselves. You can rename the categories to something more meaningful to you",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "controls[1].ui; What's changing; Governance guidance",
-      "type": "admin-path",
-      "claim": "Users manage categories in new Outlook and Outlook on the web under Settings > Accounts > Categories.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/use-categories-in-outlook-a0f709a4-9bd8-45d7-a2b3-b6f8c299e079",
-      "quote": "Manage categories in new Outlook\n\nThe default color categories have generic names, such as Red Category and Blue Category.\n\n1. Select Settings > Accounts > Categories.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Categories can also be created from Settings > Accounts > Categories.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/answers/a/12646478",
-      "quote": "While in OWA for the shared mailbox: Settings > Accounts > Categories, create a temporary test category (e.g., “Shared Test”), save, then close/reopen the new Outlook and test again.",
-      "severity": "minor",
-      "fix": "The cited categories article documents creation from the ribbon, not from Settings; the additional support read is shared-mailbox troubleshooting. Avoid relying on that uncited source: replace 'create and rename under Settings > Accounts > Categories' with 'create through Categorize > New category and rename under Settings > Accounts > Categories', and make the same distinction in the At rollout bullet."
-    },
-    {
-      "n": 9,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "front matter: status; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
@@ -127,8 +83,8 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: targetDate; What's changing; Scope",
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap target is October CY2026.",
       "status": "supported",
@@ -138,7 +94,18 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -149,8 +116,8 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: clouds; What's changing; Scope",
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
@@ -160,10 +127,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope: Users and Platforms",
       "type": "record",
-      "claim": "The roadmap platform list says Web.",
+      "claim": "The roadmap platform list is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -171,87 +138,76 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 11,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap description carries the newoutlookforwindows tag.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "It's a faster, more visual way to keep your inbox sorted the way you like. #newoutlookforwindows",
+      "quote": "#newoutlookforwindows",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope: Users, Platforms and Rollout; front matter: changes",
+      "type": "date",
+      "claim": "The new Outlook for Windows release notes document this gesture under 23 October 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "## October 23, 2026\n- You can now categorize items by dragging them onto a category in Favorites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The gesture applies an existing category rather than introducing a different kind of category.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Just pin the category you use most to Favorites, then drop your emails on it to tag them in one quick motion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[1].ui; What's changing; Governance guidance: At rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "New Outlook and Outlook on the web manage categories at Settings > Accounts > Categories.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-categories-in-outlook-a0f709a4-9bd8-45d7-a2b3-b6f8c299e079",
+      "quote": "Select Settings > Accounts > Categories.\nIn the Categories pane, select Edit next to the category you want to rename.\nRename the category or select a different color, then select Save.",
+      "severity": "minor",
+      "fix": "For the category-renaming control, extend controls[1].ui.path and the rendered path to 'Settings > Accounts > Categories > Edit (next to the category)'. The current path correctly reaches the page containing the control."
     },
     {
       "n": 15,
-      "where": "front matter: defaultState; summary; Scope; rationale: impact",
-      "type": "default",
-      "claim": "The feature is user-opt-in: each user chooses to pin a category and use the gesture.",
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Categories can be created under Settings > Accounts > Categories.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "You can now add a category to your Favorites and then drag emails right onto it to apply that category. No need to open menus or right-click each message. Just pin the category you use most to Favorites",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/answers/a/12646478",
+      "quote": "While in OWA for the shared mailbox: Settings > Accounts > Categories, create a temporary test category (e.g., \"Shared Test\"), save, then close/reopen the new Outlook and test again.",
+      "severity": "minor",
+      "fix": "Avoid relying on the uncited shared-mailbox troubleshooting answer: replace 'create and rename under Settings > Accounts > Categories' with 'create through Categorize > New category and rename under Settings > Accounts > Categories'. Replace the At rollout bullet with 'Point users to Microsoft's categories article for creating categories through Categorize > New category and renaming them under Settings > Accounts > Categories.'"
     },
     {
       "n": 16,
-      "where": "controls[0]; summary; Scope; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no tenant or mailbox policy switch, in UI or API, for this gesture at the time of writing.",
+      "where": "What's changing; Why it matters; rationale: impact",
+      "type": "admin-path",
+      "claim": "Microsoft still documents right-clicking a message and choosing Categorize to assign a category.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook drag emails favorite category policy admin disable Set-OwaMailboxPolicy categories Favorites Cloud Policy. Opened Policy Management, Map classic Outlook policies to new Outlook, and Set-OwaMailboxPolicy; searched the latter two for categor/favorit. No gesture switch found.",
+      "source": "https://support.microsoft.com/office/use-categories-in-outlook-a0f709a4-9bd8-45d7-a2b3-b6f8c299e079",
+      "quote": "To assign a color category to a message from the message list, right click the message.\nSelect Categorize, then select a category from the list.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "controls[1].api; Governance controls; Governance guidance: After rollout",
-      "type": "command",
-      "claim": "POST /v1.0/users/{id|userPrincipalName}/outlook/masterCategories creates a category in the targeted user's master list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/outlookuser-post-mastercategories?view=graph-rest-1.0",
-      "quote": "Create an outlookCategory object in the user's master list of categories.\nPOST /users/{id|userPrincipalName}/outlook/masterCategories\nPOST https://graph.microsoft.com/v1.0/me/outlook/masterCategories",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[1].note; Governance controls",
-      "type": "command",
-      "claim": "Creating a category through Graph requires MailboxSettings.ReadWrite, including for application access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/outlookuser-post-mastercategories?view=graph-rest-1.0",
-      "quote": "| Delegated (work or school account) | MailboxSettings.ReadWrite | Not available. |\n| Delegated (personal Microsoft account) | MailboxSettings.ReadWrite | Not available. |\n| Application | MailboxSettings.ReadWrite | Not available. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[1].note",
-      "type": "command",
-      "claim": "The create-category request body uses displayName for the category name.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/outlookuser-post-mastercategories?view=graph-rest-1.0",
-      "quote": "{\n   \"displayName\": \"Project expenses\",\n   \"color\": \"preset9\"\n}",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[1].note",
-      "type": "command",
-      "claim": "The create-category request body uses color for the category color.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/outlookuser-post-mastercategories?view=graph-rest-1.0",
-      "quote": "{\n   \"displayName\": \"Project expenses\",\n   \"color\": \"preset9\"\n}",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[1]; Risk assessment; Governance controls",
+      "where": "Risk assessment: Data exposure; Governance controls; controls[1].governs",
       "type": "behaviour",
-      "claim": "Categories are held in a user's master list rather than being a tenant-wide category list.",
+      "claim": "Outlook categories are held in a user's master category list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/outlookuser-post-mastercategories?view=graph-rest-1.0",
       "quote": "Create an outlookCategory object in the user's master list of categories.",
@@ -259,10 +215,32 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 18,
+      "where": "controls[0]; summary; Scope: Roles; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant or mailbox UI or API switch specifically governing this gesture.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Favorites category drag email policy Set-OwaMailboxPolicy categories disable; \"Outlook\" \"category\" \"Favorites\" \"policy\". Read policy-management and searched the full Set-OwaMailboxPolicy reference: no category, Favorites or drag matches.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; summary; Scope: Roles; rationale: impact",
+      "type": "default",
+      "claim": "The default state is user-opt-in: each user chooses to pin a category and use the gesture.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"category\" \"Favorites\" \"policy\". Read policy-management, Set-OwaMailboxPolicy and the roadmap: 'Just pin the category you use most to Favorites, then drop your emails on it'. No gesture-specific administrator switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The included licensing model refers to the existing Outlook product entitlement, with no feature-specific licence published.",
+      "claim": "The included licensing model reflects a new option inside Outlook under the product's existing licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -270,10 +248,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 21,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Using Outlook for Windows with an organisational address requires a plan that includes the desktop Microsoft 365 apps.",
+      "claim": "Using Outlook for Windows with a Microsoft 365 organisational address needs a plan including the desktop apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -281,7 +259,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 22,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Business Basic provides web and mobile Outlook.",
@@ -292,43 +270,65 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 23,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no licence, price or meter specific to this gesture at the time of writing.",
+      "claim": "Microsoft publishes no licence specific to this gesture as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook categorize emails dragging Favorites category license pricing additional cost. Opened Understand licensing in new Outlook for Windows, new Outlook release notes and the categories support article; no gesture-specific licence, price or meter found.",
+      "quote": "Searched: \"Outlook\" \"categorize\" \"Favorites\" \"license\"; Outlook drag email category Favorites additional license price meter permissions consent data move message. Read licensing-options, release notes and categories guidance; no gesture-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price or meter for this gesture as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook categorize email dragging onto category Favorites separate price metering. Read licensing-options, release notes and categories guidance; search results and these pages name no gesture-specific price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft describes no new sign-in requirement for this gesture.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook categorize email dragging onto category Favorites new sign-in consent requirement. Read the release notes and categories guidance; neither documents an additional sign-in requirement for the gesture.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Risk assessment: Change & support; Scope: Users",
-      "type": "availability",
-      "claim": "Microsoft's categories guidance says IMAP accounts do not support categories, so those users cannot use this gesture.",
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft describes no new user permission requirement for this gesture.",
       "status": "supported",
-      "source": "https://support.microsoft.com/office/use-categories-in-outlook-a0f709a4-9bd8-45d7-a2b3-b6f8c299e079",
-      "quote": "If you are using Outlook with an IMAP account, you cannot assign categories to an item. The IMAP email account type does not support categories.",
-      "severity": "minor",
-      "fix": "Replace the IMAP exclusion in Risk assessment and Scope with: 'Microsoft documentation disagrees on IMAP category support: the categories article says IMAP accounts do not support categories, but the new Outlook for Windows release notes for 8 August 2025 announce category support for Google, Yahoo, IMAP and POP accounts. Support for this particular gesture on those accounts is not established by either passage.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new alongside the categories article."
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"category\" \"Favorites\" \"permissions\". Read release notes and categories guidance; no new permission for the user gesture found. Graph permissions are separately documented for the category-creation API.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 27,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft describes no new sign-in, permission or app consent requirement for the gesture.",
+      "claim": "Microsoft describes no new app consent requirement for this gesture.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook drag category Favorites data access data transfer sign-in permissions consent. Opened the new Outlook release notes and categories support article; found no new sign-in, permission or app consent requirement for this gesture.",
+      "quote": "Searched: Outlook categorize email dragging onto category Favorites new sign-in consent requirement. Read release notes and categories guidance; no new app consent requirement for the gesture found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Risk assessment: Autonomy & actions; rationale: impact",
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "This feature describes a user-initiated drag operation rather than automatic categorisation.",
+      "claim": "This gesture categorizes messages through a user's explicit drag-and-drop action rather than automatically.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Just pin the category you use most to Favorites, then drop your emails on it to tag them in one quick motion.",
@@ -342,37 +342,147 @@
       "claim": "Dropping a message onto a category in Favorites does not move the message.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Outlook category Favorites drag categorize messages does not move messages folders; \"Outlook\" \"categories\" \"without moving\". Read cited release notes and categories article; neither explicitly states whether this gesture changes message location.",
+      "quote": "Searched: \"Outlook\" \"category\" \"Favorites\" \"without moving\"; Outlook drag email category Favorites additional license price meter permissions consent data move message. Read release notes and categories guidance; neither states whether the gesture changes message location.",
       "severity": "major",
-      "fix": "Replace the first At rollout bullet with: 'Tell help desk staff that dropping a message onto a category pinned under Favorites applies that category.'"
+      "fix": "Replace the first At rollout bullet with 'Tell help desk staff that dropping a message onto a category pinned under Favorites applies that category.'"
     },
     {
       "n": 30,
+      "where": "Risk assessment: Change & support; Scope: Users",
+      "type": "availability",
+      "claim": "Microsoft's categories guidance says IMAP accounts do not support categories.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-categories-in-outlook-a0f709a4-9bd8-45d7-a2b3-b6f8c299e079",
+      "quote": "If you are using Outlook with an IMAP account, you cannot assign categories to an item. The IMAP email account type does not support categories.",
+      "severity": "minor",
+      "fix": "Replace the IMAP statements in Risk assessment and Scope with 'Microsoft documentation disagrees on IMAP category support: the categories article says IMAP accounts do not support categories, but the new Outlook for Windows release notes for 8 August 2025 announce category support for Google, Yahoo, IMAP and POP accounts. Support for this particular gesture on those accounts is not established by either passage.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new alongside the categories article."
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "The categories article's IMAP exclusion means those accounts cannot use this categorization gesture.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-categories-in-outlook-a0f709a4-9bd8-45d7-a2b3-b6f8c299e079",
+      "quote": "If you are using Outlook with an IMAP account, you cannot assign categories to an item. The IMAP email account type does not support categories.",
+      "severity": "minor",
+      "fix": "Remove 'so users with IMAP accounts added to Outlook cannot categorise those items this way either'. The cited article supports the exclusion, but https://learn.microsoft.com/officeupdates/release-notes-outlook-new states under 8 August 2025: 'Category support for Google, Yahoo, IMAP, and POP accounts: extended support for categories in mail and calendar to more account types.' Use the documentation-disagreement replacement given for the IMAP support claim instead."
+    },
+    {
+      "n": 32,
+      "where": "controls[1].api; Governance controls; Governance guidance: After rollout",
+      "type": "command",
+      "claim": "POST /v1.0/users/{id|userPrincipalName}/outlook/masterCategories creates a category in the user's master list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/outlookuser-post-mastercategories?view=graph-rest-1.0",
+      "quote": "Create an outlookCategory object in the user's master list of categories.\nPOST /users/{id|userPrincipalName}/outlook/masterCategories\nPOST https://graph.microsoft.com/v1.0/me/outlook/masterCategories",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "The category-creation API requires MailboxSettings.ReadWrite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/outlookuser-post-mastercategories?view=graph-rest-1.0",
+      "quote": "| Delegated (work or school account) | MailboxSettings.ReadWrite | Not available. |\n| Delegated (personal Microsoft account) | MailboxSettings.ReadWrite | Not available. |\n| Application | MailboxSettings.ReadWrite | Not available. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The category-creation request body sets displayName.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/outlookuser-post-mastercategories?view=graph-rest-1.0",
+      "quote": "\"displayName\": \"Project expenses\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The category-creation request body sets color.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/outlookuser-post-mastercategories?view=graph-rest-1.0",
+      "quote": "\"color\": \"preset9\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The displayed Graph operation creates a category rather than controlling whether it is pinned to Favorites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/outlookuser-post-mastercategories?view=graph-rest-1.0",
+      "quote": "Create an outlookCategory object in the user's master list of categories.\nIn the request body, supply a JSON representation of an outlookCategory object.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "rationale: risk; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The feature reads nothing new.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Outlook drag category Favorites data access data transfer sign-in permissions consent; \"Outlook\" \"Favorites\" \"category\" \"drag\" \"data\". Opened the cited release notes and categories article. Neither documents what data the gesture reads or a guarantee of no additional access.",
+      "quote": "Searched: \"Outlook\" \"category\" \"Favorites\" \"drag\" \"data\"; Outlook drag email category Favorites additional license price meter permissions consent data move message. Read release notes and categories guidance; no guarantee about additional data reads found.",
       "severity": "major",
-      "fix": "Remove 'it reads nothing new' from the risk rationale. Keep the low-risk assessment grounded in the documented user-initiated application of an existing category, without asserting an undocumented data-access guarantee."
+      "fix": "Remove 'it reads nothing new' from the risk rationale. Replace its factual explanation with 'The roadmap describes a user dragging an email onto an existing category in Favorites to apply that category.' Keep the low-risk rating as an assessment rather than a data-access guarantee."
     },
     {
-      "n": 31,
+      "n": 38,
       "where": "rationale: risk",
       "type": "behaviour",
       "claim": "The feature moves no data out of the mailbox.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Outlook drag category Favorites data access data transfer sign-in permissions consent; \"Outlook\" \"Favorites\" \"category\" \"drag\" \"data\". Opened the cited release notes and categories article. Neither states a data-residency or no-export guarantee for the gesture.",
+      "quote": "Searched: \"Outlook\" \"category\" \"Favorites\" \"drag\" \"data\"; Outlook drag email category Favorites additional license price meter permissions consent data move message. Read release notes and categories guidance; neither states a no-export or data-residency guarantee.",
       "severity": "minor",
-      "fix": "Remove 'and moves no data out of the mailbox' from the risk rationale. Replace the rationale's factual explanation with: 'The roadmap describes a user dragging an email onto an existing category in Favorites to apply that category.'"
+      "fix": "Remove 'and moves no data out of the mailbox' from the risk rationale. Use 'The roadmap describes a user dragging an email onto an existing category in Favorites to apply that category.' as its factual explanation."
     },
     {
-      "n": 32,
+      "n": 39,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Teams can use Outlook categories in a shared mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/answers/a/12646478",
+      "quote": "Additionally, Microsoft notes that adding the shared mailbox as an account instead of only accessing it under Shared with me/automapped enables full management of Categories, Rules, Notifications, and other settings directly for that mailbox in the new Outlook.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/answers/a/12646478 as a source for the existing shared-mailbox category-use statement; do not add setup advice or claim that the new gesture works in shared mailboxes."
+    },
+    {
+      "n": 40,
+      "where": "What's changing; controls[1].note",
+      "type": "behaviour",
+      "claim": "Outlook users can create their own colour categories and rename them.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-categories-in-outlook-a0f709a4-9bd8-45d7-a2b3-b6f8c299e079",
+      "quote": "You can choose from a set of default categories or create your own, and then assign the categories to your Outlook items.\nYou can rename the categories to something more meaningful to you or choose different colors for the categories.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The category-creation API supports application permission to create categories in a user's master list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/outlookuser-post-mastercategories?view=graph-rest-1.0",
+      "quote": "| Application | MailboxSettings.ReadWrite | Not available. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-11-25T00:10:31.",
+      "claim": "The roadmap record was modified at 2026-11-25T00:10:31.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-11-25T00:10:31\"",
@@ -380,33 +490,22 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "front matter: previewDate",
+      "n": 43,
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap lists Outlook as the product.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What's changing; Why it matters; rationale: impact",
-      "type": "behaviour",
-      "claim": "Microsoft still documents assigning a category by right-clicking a message and selecting Categorize.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/use-categories-in-outlook-a0f709a4-9bd8-45d7-a2b3-b6f8c299e079",
-      "quote": "To assign a color category to a message from the message list, right click the message.\n2. Select Categorize, then select a category from the list.",
+      "quote": "\"products\": [\"Outlook\"]",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T07:57:06.004Z",
+    "at": "2026-12-05T02:09:53.114Z",
     "summary": {
       "links": 6,
-      "unreachable": 0,
+      "unreachable": 4,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
@@ -421,8 +520,8 @@
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://support.microsoft.com/office/use-categories-in-outlook-a0f709a4-9bd8-45d7-a2b3-b6f8c299e079",
@@ -431,18 +530,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/outlookuser-post-mastercategories?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -464,12 +563,19 @@
         "side": "api",
         "governs": "Which categories exist in a user's master category list",
         "docs": "https://learn.microsoft.com/graph/api/outlookuser-post-mastercategories?view=graph-rest-1.0",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/users/{id",
         "found": false
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-04",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

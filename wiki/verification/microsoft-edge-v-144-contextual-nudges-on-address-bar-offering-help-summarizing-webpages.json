@@ -2,8 +2,8 @@
   "slug": "microsoft-edge-v-144-contextual-nudges-on-address-bar-offering-help-summarizing-webpages",
   "roadmapId": 489822,
   "title": "Microsoft Edge: address bar nudges offering Microsoft 365 Copilot Chat summaries of the open page",
-  "status": "verified",
-  "date": "2026-12-04",
+  "status": "verified-with-gaps",
+  "date": "2026-12-05",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 62,
-    "confirmed": 62,
+    "claims": 61,
+    "confirmed": 61,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 2
   },
-  "summary": "The briefing accurately reports the roadmap and the earlier Edge release notes, including their different dates. The documented controls, licensing and corrected policy precedence are supported; the nudge-specific default, triggers and control remain appropriately identified as undocumented.",
+  "summary": "The briefing passes: the roadmap facts, licensing and documented controls are supported, and the refreshed Beta release notes still describe the feature in Edge 144. Minor corrections would complete the Group Policy navigation and acknowledge an older troubleshooting article that still describes extension-based restrictions.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title; summary; rationale: impact",
+      "where": "title; summary; What's changing; Scope; rationale: impact",
       "type": "behaviour",
-      "claim": "Edge for Business offers contextual address bar nudges for summaries of the open webpage using Microsoft 365 Copilot Chat.",
+      "claim": "Edge for Business offers a contextual address bar nudge for summarising the open webpage using Microsoft 365 Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
       "quote": "Contextual nudges on address bar offering help summarizing webpages. Microsoft Edge for Business now includes an easy way for users to get summaries of their open page from the address bar using Microsoft 365 Copilot Chat.",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap states the aim is to help users understand relevant content and save time.",
+      "claim": "The roadmap describes the aim as helping users understand relevant content and save time.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature seeks to help users more easily understand relevant content and save time.",
@@ -48,61 +48,6 @@
     },
     {
       "n": 3,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The feature-specific Learn description found for this address bar nudge is in the Edge release notes.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edge address bar contextual nudges summarize webpages default trigger controlled feature rollout 489822 policy. Read Stable and Beta notes and policy results; other contextual-nudge release notes identify a different roadmap item, 515167.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "absence",
-      "claim": "Microsoft has not documented when this address bar nudge appears.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edge address bar contextual nudges summarize webpages default trigger controlled feature rollout 489822 policy; \"address bar\" \"summaries\" \"Copilot\" \"policy\" nudge trigger. Read Stable/Beta notes and returned policy passages; no trigger timing stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft has not documented which pages trigger this address bar nudge.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"address bar\" \"summaries\" \"Copilot\" \"policy\" nudge trigger. Read Stable/Beta notes, CopilotAddressBarSuggestionsEnabled and the page-content access article; supported content types are described, but nudge-triggering pages are not.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft has not documented what the user sees after selecting this particular nudge.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edge address bar contextual nudges summarize webpages default trigger controlled feature rollout 489822 policy. Read Stable/Beta entries, policy references and page-content article; none describes the nudge's post-selection interface.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "default",
-      "claim": "The default state of the summary nudge itself is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"address bar\" \"nudge\" \"default\" Edge summarize; Edge address bar contextual nudges summarize webpages default trigger controlled feature rollout 489822 policy. Read roadmap, Stable/Beta entries and suggestions policy; no nudge-specific default stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -113,18 +58,29 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 4,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target date is October CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is September CY2026.",
@@ -135,54 +91,43 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap target date is October CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"October CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: products",
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap products are Microsoft Copilot (Microsoft 365) and Microsoft Edge.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Microsoft Edge\"]",
+      "quote": "\"platforms\": [ \"Web\" ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 9,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap associates the feature with Microsoft Copilot (Microsoft 365) and Microsoft Edge.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [ \"Microsoft Copilot (Microsoft 365)\", \"Microsoft Edge\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-03-27T22:15:31.",
+      "claim": "The roadmap modification timestamp is 2026-03-27T22:15:31.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-03-27T22:15:31\"",
@@ -190,32 +135,32 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing",
+      "n": 11,
+      "where": "summary; What's changing; Scope; Open questions",
       "type": "date",
-      "claim": "Stable release notes list the feature in version 144.0.3719.82, dated January 16, 2026.",
+      "claim": "Stable release notes place the feature in version 144.0.3719.82 on January 16, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 144.0.3719.82: January 16, 2026 (Stable) ... Contextual nudges on address bar offering help summarizing webpages.",
+      "quote": "Version 144.0.3719.82: January 16, 2026 (Stable) ... Contextual nudges on address bar offering help summarizing webpages",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 12,
       "where": "What's changing",
       "type": "date",
-      "claim": "Beta release notes list the feature in version 144.0.3719.67, dated January 9, 2026.",
+      "claim": "Beta release notes place the feature in version 144.0.3719.67 on January 9, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-      "quote": "Version 144.0.3719.67: January 9, 2026 ... Contextual nudges on address bar offering help summarizing webpages.",
+      "quote": "Version 144.0.3719.67: January 9, 2026 ... Contextual nudges on address bar offering help summarizing webpages",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
-      "where": "summary; What's changing; Scope: Versions",
+      "n": 13,
+      "where": "What's changing",
       "type": "availability",
-      "claim": "The release notes describe the feature as shipped in Edge 144, earlier than the roadmap target.",
+      "claim": "The release notes describe the feature as already included in Edge Stable 144, earlier than the roadmap target.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
       "quote": "Version 144.0.3719.82: January 16, 2026 (Stable) ... Microsoft Edge for Business now includes an easy way for users to get summaries of their open page from the address bar using Microsoft 365 Copilot Chat.",
@@ -223,10 +168,186 @@
       "fix": null
     },
     {
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn describes this specific address bar nudge only briefly in the Edge release notes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge 144 contextual nudges address bar summarizing webpages Copilot January 9 2026 January 16; opened Beta and archived Stable release notes. Other results concerned different roadmap items, not this nudge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the summary nudge appears by default.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge address bar summary contextual nudge default triggers pages controlled feature rollout side pane; \"address bar\" \"nudge\" \"default\". Opened both Edge release notes and CopilotAddressBarSuggestionsEnabled; no default specific to this nudge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented when the nudge appears or how often.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge address bar summary contextual nudge default triggers pages controlled feature rollout side pane. Opened Beta and archived Stable release notes; neither nudge entry specifies timing or frequency.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented which pages trigger the nudge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge address bar summary contextual nudge default triggers pages controlled feature rollout side pane. Opened both Edge release notes and edge-learnmore-copilot-page-summary-results; supported content types do not specify this nudge's triggers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented what the user sees after selecting this nudge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge address bar summary nudge automatically summarizes without user action after selecting prompt. Opened Beta and archived Stable release notes and the page-content article; no selection flow for this nudge is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 19,
-      "where": "controls[0]; Why it matters; Governance controls",
+      "where": "Scope: Rollout; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not identified this nudge as a controlled feature rollout.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge address bar summary contextual nudge default triggers pages controlled feature rollout side pane. Opened both Edge release notes: the 144 nudge entries have no controlled-rollout note; notes on other features do not apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot Chat (Basic) is included with eligible Microsoft 365 licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot Chat in Edge for summarising website content is an entry point to Copilot Chat (Basic).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You can access Copilot Chat (Basic) through: ... Copilot Chat in Edge (select the Copilot icon in the upper-right corner of the Edge browser). Use Copilot Chat to summarize website content and some document types displayed in Edge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The toolbar policy describes Copilot Chat for Microsoft 365 Copilot licensed and unlicensed users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/microsoft365copilotchaticonenabled",
+      "quote": "For users in an Entra ID Microsoft Edge profile, this policy controls whether the Microsoft 365 Copilot Chat icon is shown in the Microsoft Edge for Business toolbar for Microsoft 365 Copilot licensed and unlicensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing: Meter and limits",
+      "type": "cost",
+      "claim": "The overview says some Copilot Chat features are subject to fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Some features are subject to fair use limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing: Meter and limits",
+      "type": "absence",
+      "claim": "No meter is documented for the address bar nudge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge address bar summarization nudge license pricing meter limits Copilot Chat. Opened copilot-overview and both Edge release notes; no nudge meter. The overview's agent and usage-based billing statements describe other capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "No licence specific to the address bar nudge is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge address bar summarization nudge license pricing meter limits Copilot Chat. Opened copilot-overview, Microsoft365CopilotChatIconEnabled and both Edge release notes; general Chat entitlement is stated, no separate nudge licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No price specific to the address bar nudge is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge address bar summarization nudge license pricing meter limits Copilot Chat. Opened copilot-overview and both Edge release notes; no nudge-specific price is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "No limit specific to the address bar nudge is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge address bar summarization nudge license pricing meter limits Copilot Chat. Opened copilot-overview and both Edge release notes; general fair use is stated, no limit specific to the nudge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Group Policy exposes Administrative Templates > Microsoft Edge > Enable Copilot address bar suggestions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "GP name: Enable Copilot address bar suggestions; GP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": "minor",
+      "fix": "Prepend the scope selection and Policies node: 'User Configuration > Policies > Administrative Templates > Microsoft Edge > Enable Copilot address bar suggestions'. The full route is supported by https://learn.microsoft.com/deployedge/configure-microsoft-edge, already cited; Computer Configuration is also documented for device scope."
+    },
+    {
+      "n": 29,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "CopilotAddressBarSuggestionsEnabled is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: CopilotAddressBarSuggestionsEnabled; Value type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].governs; Why it matters; Governance controls",
       "type": "applicability",
-      "claim": "CopilotAddressBarSuggestionsEnabled governs whether Copilot chat suggestions appear in the Edge address bar.",
+      "claim": "CopilotAddressBarSuggestionsEnabled controls whether Copilot chat suggestions appear in Edge's address bar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
       "quote": "This policy controls whether Copilot chat suggestions appear in the address bar of Microsoft Edge.",
@@ -234,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 31,
       "where": "controls[0].note; Why it matters",
       "type": "default",
-      "claim": "Copilot chat suggestions appear when CopilotAddressBarSuggestionsEnabled is not configured.",
+      "claim": "Copilot chat address bar suggestions appear when the policy is enabled or unconfigured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
       "quote": "If you enable this policy or don't configure it, Copilot chat suggestions appear in the address bar.",
@@ -245,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Governance guidance: Before rollout; Governance controls",
+      "n": 32,
+      "where": "Governance guidance: At rollout; Open questions",
       "type": "behaviour",
-      "claim": "Disabling CopilotAddressBarSuggestionsEnabled prevents Copilot chat suggestions from appearing in the address bar.",
+      "claim": "Disabling CopilotAddressBarSuggestionsEnabled turns off Copilot chat address bar suggestions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
       "quote": "If you disable this policy, Copilot chat suggestions don't appear in the address bar.",
@@ -256,21 +377,21 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 33,
       "where": "controls[0].note; Scope: Versions; Governance guidance",
       "type": "availability",
-      "claim": "CopilotAddressBarSuggestionsEnabled requires Edge 149 or later on Windows.",
+      "claim": "CopilotAddressBarSuggestionsEnabled is supported on Windows starting with Edge 149.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
-      "quote": "Supported versions - Windows: ≥ 149",
+      "quote": "Windows: ≥ 149",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 34,
       "where": "controls[0].note; Scope: Versions",
       "type": "availability",
-      "claim": "CopilotAddressBarSuggestionsEnabled requires Edge 149 or later on macOS.",
+      "claim": "CopilotAddressBarSuggestionsEnabled is supported on macOS starting with Edge 149.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
       "quote": "macOS: ≥ 149",
@@ -278,29 +399,18 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 35,
       "where": "Scope: Versions",
       "type": "availability",
-      "claim": "CopilotAddressBarSuggestionsEnabled is unsupported on Android.",
+      "claim": "CopilotAddressBarSuggestionsEnabled is not supported on Android or iOS.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
-      "quote": "Android: Not supported",
+      "quote": "Android: Not supported; iOS: Not supported",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Scope: Versions",
-      "type": "availability",
-      "claim": "CopilotAddressBarSuggestionsEnabled is unsupported on iOS.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
-      "quote": "iOS: Not supported",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
+      "n": 36,
       "where": "controls[0].note; Risk assessment: Security & identity; Scope",
       "type": "applicability",
       "claim": "CopilotAddressBarSuggestionsEnabled does not apply to Microsoft account profiles.",
@@ -311,54 +421,54 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "The Group Policy control is Administrative Templates > Microsoft Edge > Enable Copilot address bar suggestions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
-      "quote": "GP name: Enable Copilot address bar suggestions; GP path (Mandatory): Administrative Templates/Microsoft Edge",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "The registry setting is CopilotAddressBarSuggestionsEnabled, REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: CopilotAddressBarSuggestionsEnabled; Value type: REG\\_DWORD",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[0].note; Why it matters; Governance controls",
+      "n": 37,
+      "where": "controls[0].note; Why it matters; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not explicitly identified the summary nudge as one of the suggestions controlled by CopilotAddressBarSuggestionsEnabled.",
+      "claim": "Microsoft does not explicitly identify the summary nudge as one of the suggestions governed by CopilotAddressBarSuggestionsEnabled.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Edge contextual nudge address bar summaries policy disable setting CopilotAddressBarSuggestionsEnabled. Read policy, Stable 149 change and Stable/Beta 144 entries; suggestions are covered generally, but no explicit summary-nudge mapping was found.",
+      "quote": "Searched: Edge address bar summary nudge policy management service disable CopilotAddressBarSuggestionsEnabled; \"address bar\" \"nudge\" \"policy\" \"summar\". Opened the suggestions policy and both release notes; no explicit identification of this nudge.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[1]; Risk assessment: Data exposure; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "EdgeEntraCopilotPageContext governs Copilot access to page content, browsing history and video transcripts, including page summarization.",
+      "n": 38,
+      "where": "controls[1].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The management-service route is Microsoft 365 admin center > Settings > Microsoft Edge > Copilot > Access to browser context.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features",
+      "quote": "In the Microsoft Edge management service, select the Copilot tab, then use each dropdown to select Enabled or Disabled ... Access to browser context: Allows Microsoft 365 Copilot Chat to use a user's browser context, such as page content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "EdgeEntraCopilotPageContext is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "This policy controls whether Copilot in the Microsoft Edge side pane can access page content, browsing history, and video transcript. This includes page summarization, video summarization, sharing an image with Copilot",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: EdgeEntraCopilotPageContext; Value type: REG_DWORD",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 40,
+      "where": "controls[1].governs; Why it matters; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "EdgeEntraCopilotPageContext controls Copilot's access to page content, browsing history and video transcripts in the Edge side pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "This policy controls whether Copilot in the Microsoft Edge side pane can access page content, browsing history, and video transcript.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
       "where": "Risk assessment: Data exposure; Scope: Users",
       "type": "applicability",
-      "claim": "EdgeEntraCopilotPageContext applies to users signed into Edge with a Microsoft Entra account using Copilot in the side pane.",
+      "claim": "The page-context policy applies to users signed into Edge with a Microsoft Entra account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
       "quote": "This policy applies only to users who are signed in to Microsoft Edge with a Microsoft Entra account and are using Copilot in the side pane.",
@@ -366,21 +476,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[1].note; Why it matters",
-      "type": "availability",
-      "claim": "The page-content policy is an existing control predating Edge 144.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "Supported versions - Windows: ≥ 130 - macOS: ≥ 130",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
+      "n": 42,
       "where": "controls[1].note; Why it matters; Risk assessment: Data exposure",
       "type": "default",
-      "claim": "When EdgeEntraCopilotPageContext is unconfigured, access is enabled by default outside the EU.",
+      "claim": "Unconfigured page-context access is enabled by default outside the EU.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
       "quote": "If you don't configure this policy: Access is enabled by default in non-EU regions.",
@@ -388,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 43,
       "where": "controls[1].note; Why it matters",
       "type": "default",
-      "claim": "When EdgeEntraCopilotPageContext is unconfigured, access is disabled by default in the EU.",
+      "claim": "Unconfigured page-context access is disabled by default in the EU.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
       "quote": "If you don't configure this policy: ... Access is disabled by default in EU regions.",
@@ -399,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 44,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Users can turn page-context access on or off in Edge settings when the policy is unconfigured.",
+      "claim": "Users can change the page-context setting in Edge settings when the policy is unconfigured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
       "quote": "If you don't configure this policy: ... Users can turn this setting on or off in Microsoft Edge settings.",
@@ -410,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 45,
       "where": "controls[1].note; Risk assessment: Data exposure; rationale: risk",
       "type": "applicability",
-      "claim": "Copilot cannot access page content protected by DLP even when the page-context policy allows access.",
+      "claim": "Copilot cannot access page content on DLP-protected pages even if the page-context policy is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
       "quote": "Copilot can't access page content on pages protected by data loss prevention (DLP) policies, even if this policy is enabled.",
@@ -421,7 +520,18 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 46,
+      "where": "controls[1].note; Why it matters",
+      "type": "availability",
+      "claim": "The page-context policy is an existing control rather than a new nudge-specific control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "Windows: ≥ 130; macOS: ≥ 130 ... This includes page summarization, video summarization, sharing an image with Copilot from the context menu",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "Risk assessment: Security & identity; Scope: Users",
       "type": "applicability",
       "claim": "EdgeEntraCopilotPageContext does not apply to Microsoft account profiles.",
@@ -432,62 +542,29 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "The Microsoft 365 admin center path is Settings > Microsoft Edge > Copilot > Access to browser context.",
+      "n": 48,
+      "where": "controls[1].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Access to the Edge management service in the Microsoft 365 admin center requires Microsoft Edge Administrator.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features",
-      "quote": "In the Microsoft Edge management service, select the Copilot tab ... Access to browser context: Allows Microsoft 365 Copilot Chat to use a user’s browser context",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "You must be a Microsoft Edge Administrator to access the experience in Microsoft 365 Admin Center (Note: GDAP roles are currently not fully supported).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "The registry setting is EdgeEntraCopilotPageContext, REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: EdgeEntraCopilotPageContext; Value type: REG\\_DWORD",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[2].ui; controls[2].api",
+      "n": 49,
+      "where": "controls[2].ui and api; controls[2].note; Governance controls table",
       "type": "absence",
-      "claim": "No Edge policy or management-service setting named specifically for this address bar summary nudge was found as of December 2026.",
+      "claim": "Microsoft documents no Edge policy or management-service setting named for the address bar summary nudge on its own.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Edge contextual nudge address bar summaries policy disable setting CopilotAddressBarSuggestionsEnabled. Read policy-reference search results, suggestions policy, management-service Copilot settings and Stable/Beta notes; no separately named summary-nudge control found.",
+      "quote": "Searched: Edge address bar summary nudge policy management service disable CopilotAddressBarSuggestionsEnabled; \"address bar\" \"nudge\" \"policy\" \"summar\". Opened suggestions and page-context policy pages, Copilot management-service features and both release notes.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Data exposure; Why it matters",
-      "type": "behaviour",
-      "claim": "Page summarization requires Copilot access to the page content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results",
-      "quote": "Contextual grounding in Copilot in Edge: This is the ability to ground a chat conversation in the current webpage context. It applies to prompts such as \"Summarize this document\" or \"What does this page say about…\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "absence",
-      "claim": "The release notes do not document autonomous action by the nudge; they describe a way for users to request summaries.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edge address bar contextual nudges summarize webpages default trigger controlled feature rollout 489822 policy. Read Stable/Beta 144 entries and page-context policy; they describe users getting summaries and initiating contextual queries, not autonomous action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
+      "n": 50,
       "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Before Edge 149, Copilot address bar suggestions were tied to extension policy settings.",
@@ -498,120 +575,65 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 51,
       "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "From Edge 149, administrators should use CopilotAddressBarSuggestionsEnabled rather than extension blocking to manage Copilot address bar suggestions.",
+      "claim": "Starting in Edge 149, administrators use CopilotAddressBarSuggestionsEnabled instead of extension blocking to manage Copilot address bar suggestions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Extension and sidebar policies no longer affect the appearance or functionality of Copilot Chat. Copilot address bar suggestions were also tied to extension policy settings. Starting in Microsoft Edge version 149, admins can use the CopilotAddressBarSuggestionsEnabled policy",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Copilot Chat (Basic) is included with eligible Microsoft 365 licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
-      "type": "licensing",
-      "claim": "The included Copilot Chat (Basic) experience can be accessed in Edge to summarize website content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "You can access Copilot Chat (Basic) through: ... Copilot Chat in Edge (select the Copilot icon in the upper-right corner of the Edge browser). Use Copilot Chat to summarize website content",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Microsoft365CopilotChatIconEnabled documents the Edge toolbar icon for Microsoft 365 Copilot licensed and unlicensed users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/microsoft365copilotchaticonenabled",
-      "quote": "For users in an Entra ID Microsoft Edge profile, this policy controls whether the Microsoft 365 Copilot Chat icon is shown in the Microsoft Edge for Business toolbar for Microsoft 365 Copilot licensed and unlicensed users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing: Meter and limits",
-      "type": "cost",
-      "claim": "The Copilot overview says some Copilot Chat features are subject to fair use limits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Some features are subject to fair use limits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
-      "type": "absence",
-      "claim": "No licensing requirement specific to the address bar summary nudge was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edge address bar summary nudge licensing price meter limit Copilot Chat. Read Copilot overview, toolbar policy, Stable/Beta notes and results; general included Edge summaries are documented, but no nudge-specific licence is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No price specific to the address bar summary nudge was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edge address bar summary nudge licensing price meter limit Copilot Chat. Read Copilot overview, Stable/Beta release entries and search results; none publishes a price specific to the nudge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing: Not yet published",
-      "type": "absence",
-      "claim": "No usage limit specific to the address bar summary nudge was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edge address bar summary nudge licensing price meter limit Copilot Chat. Read Copilot overview and Stable/Beta entries; general fair use limits are acknowledged, but no nudge-specific limit is published.",
-      "severity": null,
-      "fix": null
+      "quote": "Copilot address bar suggestions were also tied to extension policy settings. Starting in Microsoft Edge version 149, admins can use the CopilotAddressBarSuggestionsEnabled policy to manage this behavior.",
+      "severity": "minor",
+      "fix": "Add to the existing version-qualified paragraph: 'The troubleshooting article \"Copilot icon doesn't appear in Microsoft Edge sidebar\" still describes sidebar and extension blocking; the Edge 149 release notes say those policies no longer affect Copilot Chat.' Cite https://learn.microsoft.com/troubleshoot/microsoft-edge/experience/copilot-icon-missing-sidebar, whose Solution section still directs readers to HubsSidebarEnabled and ExtensionInstallBlocklist."
     },
     {
       "n": 52,
-      "where": "Cost and licensing: Meter and limits",
-      "type": "absence",
-      "claim": "No meter specific to this address bar summary feature was found.",
+      "where": "Why it matters; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Copilot page summarisation and contextual queries initiated from Edge fall within EdgeEntraCopilotPageContext's documented reach.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Edge address bar summary nudge licensing price meter limit Copilot Chat. Read Copilot overview, management/licensing search passages and release entries; agent billing is described separately, but no nudge-specific meter is named.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "This includes page summarization ... If you enable this policy, Copilot can access page content, browsing history, and video transcript when users initiate contextual queries in the side pane or from Edge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "controls[1].note; Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "Access to the Edge management service in the Microsoft 365 admin center requires Microsoft Edge Administrator.",
+      "where": "Governance guidance: Before rollout; controls[1].ui",
+      "type": "applicability",
+      "claim": "Access to browser context in the Edge management service configures Copilot Chat's access to browser context such as page content.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
-      "quote": "You must be a Microsoft Edge Administrator to access the experience in Microsoft 365 Admin Center",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features",
+      "quote": "Access to browser context: Allows Microsoft 365 Copilot Chat to use a user's browser context, such as page content, to provide contextual responses.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Summarising the current webpage uses its content as contextual grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results",
+      "quote": "Contextual grounding in Copilot in Edge: This is the ability to ground a chat conversation in the current webpage context. It applies to prompts such as \"Summarize this document\" or \"What does this page say about…\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "absence",
+      "claim": "No autonomous action is documented for this nudge; the documented description is a way for users to request summaries.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge address bar summary nudge automatically summarizes without user action after selecting prompt. Opened both Edge release notes and page-content documentation; no autonomous action for this nudge is specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Edge management service configuration policies can be assigned to Microsoft Entra groups.",
+      "claim": "Edge management-service configuration policies can be assigned to Microsoft Entra groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
       "quote": "Each configuration policy can be assigned to multiple Microsoft Entra groups, and a group can be assigned to multiple configuration policies.",
@@ -619,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 57,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Cloud policy settings from the Edge management service take effect when Edge restarts.",
+      "claim": "Cloud Policy settings from the management service take effect when Edge restarts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
       "quote": "Policies from Cloud Policy are only applied when Microsoft Edge is restarted.",
@@ -630,32 +652,32 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 58,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "default",
+      "claim": "By default, conflicting GPO or MDM settings override Edge management-service settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "Any policies you apply with Microsoft Edge management service will be overridden if they conflict with an existing Group Policy Object (GPO) or Mobile Device Management (MDM) policy that's set on the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
       "where": "Governance guidance: After rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Conflicting Group Policy or MDM settings override Edge management service settings by default.",
+      "claim": "EdgeManagementPolicyOverridesPlatformPolicy can reverse management-service versus platform policy precedence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
-      "quote": "As stated previously, if policy is set in MDM or GPM, that value will override any value provided by Microsoft Edge management service.",
+      "quote": "If you want the Microsoft Edge management service policy to override MDM/GPM policy you can set the override in the EdgeManagementPolicyOverridesPlatformPolicy policy. This is a private policy and must be set via the registry.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Governance guidance: After rollout; Governance controls",
-      "type": "applicability",
-      "claim": "EdgeManagementPolicyOverridesPlatformPolicy can reverse the default precedence in favor of the Edge management service.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
-      "quote": "If you want the Microsoft Edge management service policy to override MDM/GPM policy you can set the override in the EdgeManagementPolicyOverridesPlatformPolicy policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
+      "n": 60,
       "where": "Governance controls",
       "type": "availability",
-      "claim": "The Edge management service is unavailable to customers with GCC plans.",
+      "claim": "The Edge management service is not available to customers with GCC plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
       "quote": "The Microsoft Edge management service is currently not available to customers with GCC plans.",
@@ -663,91 +685,58 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 61,
       "where": "Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "edge://policy shows the Edge policies applied on a device.",
+      "claim": "Administrators can inspect applied Edge policies at edge://policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
       "quote": "On a target client device, open Microsoft Edge and go to edge://policy to see all policies that are applied.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Scope: Rollout",
-      "type": "absence",
-      "claim": "Microsoft has not identified this particular nudge as a controlled feature rollout.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edge address bar contextual nudges summarize webpages default trigger controlled feature rollout 489822 policy. Read Stable/Beta 144 entries in context; controlled-rollout notes apply to neighboring features, not this nudge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "EdgeEntraCopilotPageContext controls access used for summaries rather than whether the nudge is displayed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-      "quote": "This policy controls whether Copilot in the Microsoft Edge side pane can access page content, browsing history, and video transcript. This includes page summarization",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[1].ui; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "The Edge management service is reached through Settings > Microsoft Edge in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
-      "quote": "Go to the Microsoft 365 admin center and sign in. In the main left navigation bar, go to Settings > Microsoft Edge.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T22:05:14.114Z",
+    "at": "2026-12-05T02:09:52.909Z",
     "summary": {
       "links": 11,
-      "unreachable": 0,
+      "unreachable": 9,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
@@ -756,18 +745,18 @@
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/microsoft365copilotchaticonenabled",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=489822",
@@ -781,29 +770,33 @@
         "side": "ui",
         "governs": "Whether Copilot chat suggestions appear in the Edge address bar",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Administrative Templates",
           "Microsoft Edge",
           "Enable Copilot address bar suggestions"
         ],
-        "missing": []
+        "missing": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Enable Copilot address bar suggestions"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether Copilot chat suggestions appear in the Edge address bar",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled",
-        "reachable": true,
+        "reachable": false,
         "token": "Registry value",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether Copilot in Edge can read page content, browsing history and video transcripts",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Microsoft Edge",
@@ -811,7 +804,10 @@
           "Access to browser context"
         ],
         "missing": [
-          "Settings"
+          "Settings",
+          "Microsoft Edge",
+          "Copilot",
+          "Access to browser context"
         ]
       },
       {
@@ -819,9 +815,9 @@
         "side": "api",
         "governs": "Whether Copilot in Edge can read page content, browsing history and video transcripts",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
-        "reachable": true,
+        "reachable": false,
         "token": "Registry value",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -831,6 +827,12 @@
       "date": "2026-12-04",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
+      "status": "verified",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

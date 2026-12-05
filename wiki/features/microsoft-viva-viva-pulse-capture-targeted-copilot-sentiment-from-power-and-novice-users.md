@@ -5,7 +5,7 @@ roadmapId: 557980
 topic: "modern-work"
 products: ["Microsoft Viva"]
 summary: "Microsoft plans to let change leaders send Viva Pulse surveys to Copilot power users and novice users picked from Copilot usage and organisational data. Its default and controls are not yet documented; review fit and privacy terms."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Teams and Surface Devices","Web"]
@@ -84,13 +84,19 @@ controls:
     note: "Viva Pulse admin. Value between 3 and 25. Microsoft Learn documents no API for this setting at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-05"
 roadmapModified: "2026-02-26T23:45:10"
 changes:
   - date: "2026-12-02"
     note: "New briefing: planned Viva Pulse survey audiences of Copilot power and novice users, with the documented pre-built audience controls."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-05"
+  lastSeen: "2026-12-05"
 version: 1
 verification:
   status: "verified-with-gaps"

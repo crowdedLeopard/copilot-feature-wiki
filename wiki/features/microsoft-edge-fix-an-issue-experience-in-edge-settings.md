@@ -79,10 +79,12 @@ changes:
     note: "Corrected the scope of the PreventDataCollectionForResolvingBrowsingIssues control row: the policy's scope is not yet documented, so the row no longer calls it user-scoped."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 38 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 38 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

@@ -4,7 +4,7 @@ slug: "microsoft-copilot-studio-enable-express-mode-for-flows-invoked-by-an-agen
 roadmapId: 566999
 topic: "copilot-studio"
 products: ["Microsoft Copilot (Microsoft 365)","Microsoft Copilot Studio"]
-summary: "Makers can turn on express mode per agent flow so flows called by an agent or app finish inside the two-minute window. Learn documents it as preview, with limits; no tenant switch is documented."
+summary: "Makers can turn on express mode per agent flow to increase the likelihood that flows called by an agent or app finish inside the two-minute window. Learn documents it as preview, with limits; no tenant switch is documented."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -50,7 +50,7 @@ controls:
     scope: "other"
     ui:
       surface: "Copilot Studio (maker)"
-      path: "Flows > flow > Overview > Details > Edit > Express mode"
+      path: "Workflows > flow > Overview > Details > Edit > Express mode"
       docs: "https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode"
     api: null
     note: "Maker-side, preview. Also available on the trigger card in the flow designer. Learn documents no API for the toggle at the time of writing."
@@ -72,7 +72,7 @@ controls:
     note: "Environment Admin, Global admin or Power Platform admin. Stops the whole flow; it does not turn off express mode alone."
 confidence: "high"
 created: "2026-11-18"
-updated: "2026-11-18"
+updated: "2026-12-05"
 roadmapModified: "2026-07-10T21:58:35"
 changes:
   - date: "2026-11-18"
@@ -87,19 +87,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-05"
+    note: "Corrected the maker path to start at Workflows, the label the Copilot Studio navigation menu now uses for Flows; the summary now says express mode increases the likelihood that flows finish in two minutes."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-04"
-  version: 2
+  status: "verified"
+  date: "2026-12-05"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "ad94704fa0f3f029de6826520d745a9a"
+  contradicted: 0
+  attempts: 0
+  hash: "50cc4cd953172cf9facb832c01693235"
 ---
 
 ## What's changing
@@ -173,7 +177,7 @@ The meter is therefore the one Copilot Studio flows already use, counted per act
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether express mode is turned on for an individual agent flow</strong><br><small class="controls__note">Maker-side, preview. Also available on the trigger card in the flow designer. Learn documents no API for the toggle at the time of writing.</small></td><td data-label="Admin UI"><strong>Copilot Studio (maker)</strong><br>Flows › flow › Overview › Details › Edit › Express mode <a href="https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether express mode is turned on for an individual agent flow</strong><br><small class="controls__note">Maker-side, preview. Also available on the trigger card in the flow designer. Learn documents no API for the toggle at the time of writing.</small></td><td data-label="Admin UI"><strong>Copilot Studio (maker)</strong><br>Workflows › flow › Overview › Details › Edit › Express mode <a href="https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Tenant or environment switch for express mode</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no administrator setting for express mode at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a flow runs at all (existing control, not specific to express mode)</strong><br><small>Environment</small><br><small class="controls__note">Environment Admin, Global admin or Power Platform admin. Stops the whole flow; it does not turn off express mode alone.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Resources › Flows › flow › Disable <a href="https://learn.microsoft.com/power-platform/admin/manage-power-automate" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Disable-AdminFlow -EnvironmentName &lt;environment name&gt; -FlowName &lt;flow name&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/disable-adminflow" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -194,12 +198,4 @@ The nearest existing administrator control stops a whole flow, so it is a blunt 
 risk: Low. Makers choose it flow by flow, and Microsoft's page describes no new data access; the exposure is flows failing at the documented express mode limits.
 cost: Variable. Express mode adds no surcharge, but flow actions remain subject to Copilot Studio metering and its documented exemptions.
 impact: Low. Makers who build agent flows notice it; Microsoft documents it as a per-flow toggle, and flow response failures can affect the calling agent or app.
--->
-
-<!-- verifier-findings (2026-12-04, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui; Governance controls: first row / admin-path: The Copilot Studio maker navigation path is Flows > flow > Overview > Details > Edit > Express mode. | Found: Select Flows (labeled Workflows in the Copilot Studio navigation menu), and then select the flow for which you want to turn on express mode. | Fix: Replace the path in controls[0].ui and the rendered table with 'Workflows > flow > Overview > Details > Edit > Express mode'. The cited page now explicitly says the Copilot Studio navigation label is Workflows. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; title; What's changing; Risk assessment: Autonomy & actions / behaviour: Turning on express mode speeds up called flows so they finish inside the two-minute window. | Found: This feature increases the likelihood that agent flows can complete within the two-minute window and provide a response in time. | Fix: In the summary, replace 'so flows called by an agent or app finish inside the two-minute window' with 'to increase the likelihood that flows called by an agent or app finish inside the two-minute window'. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agent-flow-express-mode
 -->

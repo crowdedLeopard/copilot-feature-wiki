@@ -9,13 +9,13 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Developer"]
-targetDate: "November CY2026"
+targetDate: "January CY2027"
 previewDate: "October CY2026"
 risk: "medium"
 cost: "variable"
 impact: "medium"
 defaultState: "on"
-action: "review"
+action: "act-now"
 licensing:
   model: "consumption"
   notes: "Work IQ API access is independent of Microsoft 365 Copilot licensing and uses usage-based billing through Copilot Credits. Connector-backed Microsoft 365 tools have separate connector-specific licensing requirements."
@@ -43,20 +43,11 @@ sources:
   - title: "Microsoft 365 Copilot connectors overview"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/overview"
     kind: "learn"
-  - title: "Enabling, disabling or staging a federated connector (Microsoft 365 admin center)"
-    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors"
-    kind: "learn"
   - title: "Set up custom federated connectors"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors"
     kind: "learn"
-  - title: "Which users may use connectors (Microsoft 365 admin center)"
-    url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings"
-    kind: "learn"
   - title: "Agent 365 Package Management API overview"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview"
-    kind: "learn"
-  - title: "copilotPackage: block"
-    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
     kind: "learn"
   - title: "copilotPackage: unblock"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-unblock"
@@ -73,11 +64,20 @@ sources:
   - title: "Supported resources for remediation and applyOnce (preview)"
     url: "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources"
     kind: "learn"
-  - title: "Create configurationMonitor"
-    url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+  - title: "Enabling, disabling or staging a federated connector (Microsoft 365 admin center)"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors"
+    kind: "learn"
+  - title: "Enabling, disabling or staging a federated connector (Microsoft Graph)"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
     kind: "learn"
   - title: "Allowing or blocking connectors by publisher type (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview#admin-experience-and-controls"
+    kind: "learn"
+  - title: "Allowing or blocking connectors by publisher type (Microsoft Graph)"
+    url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    kind: "learn"
+  - title: "Which users may use connectors (Microsoft 365 admin center)"
+    url: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings"
     kind: "learn"
   - title: "Work IQ MCP policy on or off for the tenant (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp#open-policy-settings-in-the-microsoft-365-admin-center"
@@ -128,8 +128,8 @@ controls:
     note: "Tenant policy can explicitly enable or disable connector participation in Work IQ paths. The Policy tab shows when available; changes can take up to 24 hours to apply."
 confidence: "medium"
 created: "2026-11-14"
-updated: "2026-11-21"
-roadmapModified: "2026-11-06T23:04:41"
+updated: "2026-12-05"
+roadmapModified: "2026-12-04T23:15:40"
 changes:
   - date: "2026-11-14"
     note: "New briefing from roadmap item 570670."
@@ -165,24 +165,28 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
-version: 7
+  - date: "2026-12-05"
+    note: "Correction: action is now act-now, since connectors participate by default and the roadmap target is January CY2027; the target date in the text now follows the roadmap record."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 8
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
-  version: 7
+  status: "held"
+  date: "2026-12-05"
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
   contradicted: 1
-  attempts: 0
-  hash: "75b292f93834e5d51fdf878aebc06dfb"
+  attempts: 1
+  hash: "6ab2810717b17a42e5e3b1c3fe8aaab9"
 ---
 
 ## What's changing
 
-Work IQ will be able to use federated connectors for governed access to additional enterprise data sources. The roadmap lists Microsoft Graph and Work IQ as products, with a November 2026 target and In development status. Microsoft documents connector access as enabled by default: configured connectors participate when available to the signed-in user and connected by that user in Copilot Chat; Work IQ must be enabled for the organisation ([Use Copilot Connectors with Work IQ APIs](https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-in-work-iq-apis)).
+Work IQ will be able to use federated connectors for governed access to additional enterprise data sources. The roadmap lists Microsoft Graph and Work IQ as products, with a January CY2027 target and In development status. Microsoft documents connector access as enabled by default: configured connectors participate when available to the signed-in user and connected by that user in Copilot Chat; Work IQ must be enabled for the organisation ([Use Copilot Connectors with Work IQ APIs](https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-in-work-iq-apis)).
 
 Microsoft Learn describes federated Copilot connectors as using Model Context Protocol to fetch data in real time under the user's identity and permissions, without indexing the external data into Microsoft 365. Admins manage them in the Microsoft 365 admin center.
 
@@ -259,8 +263,8 @@ cost: Variable. Work IQ API usage consumes Copilot Credits; connector-backed Mic
 impact: Medium. Affects users of Work IQ-enabled agents and admins who approve connectors.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The review action rating fits the verified default and roadmap timing. | Found: action: "review"; defaultState: "on"; targetDate: "November CY2026"; risk: "medium"; cost: "variable". Configured connectors automatically participate in Work IQ APIs, with administrative controls available. | Fix: Set action to "act-now". On 3 December 2026 the November roadmap target has arrived, eligible configured and user-connected connectors participate automatically, and administrators have documented connector availability and tenant-policy controls to review.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: staged-rollout automation absence / absence: Microsoft Learn documents no automation for staged rollout at the time of writing. | Found: allowedUsersAndGroups | packageAccessEntity collection | Users/groups for whom the package is available. availableTo | packageAllowStatus | Enum value specifying which users or groups within the tenant can access this package. Required if updating allowedUsersAndGroups. | Fix: Remove the sentence 'Microsoft Learn documents no automation for staged rollout at the time of writing (November 2026).' The beta package update reference documents changing package availability with availableTo and allowedUsersAndGroups; the connector management page places federated connectors in Microsoft 365 app packages. Keep the narrower, verified sentence that the block and unblock calls do not configure staged rollout. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update
 -->

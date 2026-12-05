@@ -1545,3 +1545,16 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-04 lint: 1456 briefings ok, 0 errors (0 quarantined), 37 warnings, 1841 notes; 1531 checked, 0 awaiting correction, 27 held
 - 2026-12-04 index: 1455 briefings, 1 archived, 75 concepts indexed
 - 2026-12-04 digest: 2026-w49 written (606 updated briefings)
+- 2026-12-05 message-center: 816 posts read (federated credential (GitHub Actions OIDC)), 570 in scope and published, 0 new, 1 changed, 225 outside the topics, 21 withheld by the tenant screen (12 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 3 guid); 719 in the ledger, 23 with an act-by date ahead (2s)
+- 2026-12-05 ingest: 2452 roadmap items fetched, 1917 in scope, 8 new, 28 changed, 495 queued for compile (copilot-studio 7, power-platform 5, governance 6, m365-copilot 57, modern-work 420; 0 review due; 0 refresh after a Message Center post), 256 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 4 archived, 11 briefed item(s) missing from the feed (1s)
+- 2026-12-05 archive: dynamics-365-customer-insights-data-agents-and-copilot-increase-ai-accuracy-by-grounding-a (cancelled by Microsoft)
+- 2026-12-05 archive: microsoft-purview-compliance-manager-ai-powered-regulatory-templates (cancelled by Microsoft)
+- 2026-12-05 archive: microsoft-purview-ediscovery-select-user-owned-sharepoint-embedded-container-as-a-data-sou (cancelled by Microsoft)
+- 2026-12-05 archive: microsoft-viva-viva-pulse-capture-targeted-copilot-sentiment-from-power-and-novice-users (cancelled by Microsoft)
+- 2026-12-05 source watch: 800 of 3754 Microsoft pages cited by 1526 live pages re-read in 150s, 19 read for the first time, 14 changed (91 briefings queued for a re-check), 1 unreachable, 2954 not reached (SOURCE_WATCH_LIMIT)
+- 2026-12-05 compile: 22 briefings written, 2 concept pages written, 0 rejected by schema, 0 not reached, 24 attempted (copilot, claude-opus-5.5, 2,189 AI credits)
+- 2026-12-05 verify: 49 checked (7 verified, 17 verified with gaps, 16 held, 9 not reached, 7 live page(s) held on re-check (source-changed 7; blockers: absence 3, applicability 3, licensing 2)) on copilot gpt-6.1-sol; stopped early: the run budget of 2000 AI credits was spent (VERIFY_MAX_RUN_CREDITS); 28 page(s) held in total
+- 2026-12-05 spend: 4,174 AI credits this run (2,189 writing, 1,985 checking); 4,174 of 15,000 today over 1 run; next run starts when this one finishes
+- 2026-12-05 lint: 1457 briefings ok, 0 errors (0 quarantined), 45 warnings, 1975 notes; 1532 checked, 0 awaiting correction, 28 held
+- 2026-12-05 index: 1452 briefings, 5 archived, 75 concepts indexed
+- 2026-12-05 digest: 2026-w49 written (524 updated briefings)

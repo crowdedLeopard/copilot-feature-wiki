@@ -102,18 +102,20 @@ changes:
     note: "Removed the unsupported statement that the option appears on Windows but not on other platforms, from the risk assessment and from indirect costs."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
+  claims: 49
+  confirmed: 47
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "9435ee8d35a23b92c24e85862535720d"
 ---
 
@@ -209,4 +211,11 @@ The meeting policy is managed in the Teams admin center; the privacy policy thro
 risk: Low. Copilot explains slide text the attendee can already see in the meeting, and Microsoft says the content is processed within the meeting environment.
 cost: Medium. Budget for Copilot licensing for intended attendees who are not already entitled, plus presenter and attendee communications; entitlement for Microsoft 365 Copilot (Basic) users is not yet published.
 impact: Medium. Attendees of PowerPoint Live meetings on Windows desktop see a new option, and presenters may field questions shaped by Copilot's explanations.
+-->
+
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: second bullet / applicability: The content-analysis privacy policy switches off every other connected experience that analyses content. | Found: Starting with Version 2406 of Microsoft 365 Apps, these connected experiences are no longer managed by privacy controls for connected experiences. Instead, these connected experiences can be managed by using existing security controls available in Microsoft Purview portals. | Fix: Replace 'and it switches off every other connected experience that analyses content (PowerPoint Designer and Translator among them)' with 'and it also switches off connected experiences such as PowerPoint Designer and Translator'. The exceptions include automatic sensitivity labelling and Microsoft Purview DLP policy tips, as documented at https://learn.microsoft.com/microsoft-365-apps/privacy/connected-experiences; do not claim universal coverage. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/connected-experiences
+- [contradicted, blocker] Open questions: interaction history / absence: Whether the interaction is kept in the attendee's Copilot history is an unanswered question. | Found: When a user interacts with Microsoft Copilot (using apps such as Word, PowerPoint, Excel, OneNote, Loop, or Whiteboard), we store data about these interactions. The stored data includes the user's prompt and Copilot's response | Fix: Remove ', and is the interaction kept in the attendee's Copilot history' from the fourth Open questions bullet, leaving 'Does Copilot draw on anything beyond the selected slide text when it explains it?' Microsoft's general interaction-storage rule already covers Microsoft Copilot interactions and identifies the record as the user's Copilot activity history at https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy#data-stored-about-user-interactions-with-microsoft-copilot. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
 -->

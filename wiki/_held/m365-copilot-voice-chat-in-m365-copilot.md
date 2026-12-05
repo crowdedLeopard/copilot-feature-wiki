@@ -84,18 +84,20 @@ changes:
     note: "Corrected licensing: Microsoft's voice FAQ says voice currently requires a Microsoft Copilot licence (model now included); noted the 48-hour feedback audio exception and cited the voice FAQ and Copilot app overview."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 67
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "98931828858f02c31c32c8ea0599fa24"
 ---
 
@@ -194,10 +196,11 @@ cost: Low. Microsoft's voice FAQ says voice currently requires a Microsoft Copil
 impact: Medium. Copilot users on desktop, web and mobile gain a voice option without admin action; those who use it, and colleagues around them, notice the change.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: prerequisite plans sentence / licensing: The cited licence-options page lists eligible prerequisite plans for the paid licence. | Found: You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. The Copilot experiences available to each user depend on the Microsoft 365 apps and services license. | Fix: Replace the prerequisite-plans sentence with 'Microsoft's licensing guidance says Microsoft 365 Copilot can also be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Keep the existing link to https://learn.microsoft.com/copilot/plan/copilot-license-options, whose current page is titled 'What you need to use Microsoft Copilot'. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Screen and camera sharing / admin-path: Screen and camera sharing is found under Copilot > Settings > Copilot actions. | Found: Copilot > Settings > Copilot actions > Screen and camera sharing. Turning off this setting doesn't turn off voice. | Fix: Complete the parenthetical path as 'Microsoft 365 admin center > Copilot > Settings > Copilot actions > Screen and camera sharing'. The printed steps are correct but stop on the page holding the setting. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
-- [supported, minor] Cost and licensing: prerequisite plans sentence / licensing: The cited licence-options guidance lists eligible prerequisite plans for the paid licence. | Found: The following plans are eligible prerequisite licenses for Microsoft Copilot. | Fix: Replace the prerequisite-plans sentence with 'Microsoft also says users can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. Its fetched licensing guidance and the fetched licence-options page differ from the indexed prerequisite-plan list. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The camera-and-screen-sharing decision in the governance checklist has a corresponding control row. | Found: Checklist: 'Treat camera and screen sharing during voice chats as a separate decision'. The controls table has only 'Admin switch to turn voice chat ... on or off' and 'Which app the Windows Copilot key opens'. | Fix: The 'Treat camera and screen sharing during voice chats as a separate decision' checklist step has no corresponding row in this briefing's controls table. Remove that checklist step; the separate Vision briefing link can remain elsewhere.
+- [supported, minor] Governance controls: Screen and camera sharing / admin-path: Screen and camera sharing is found through Copilot > Settings > Copilot actions. | Found: Copilot > Settings > Copilot actions > Screen and camera sharing. | Fix: Replace the parenthetical path with 'Microsoft 365 admin center > Copilot > Settings > Copilot actions > Screen and camera sharing'. The current steps are correct but stop on the page holding the setting. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The governance checklist's camera-and-screen-sharing decision has a corresponding control row. | Found: Checklist: 'Treat camera and screen sharing during voice chats as a separate decision'. Table rows: 'Admin switch to turn voice chat in Microsoft 365 Copilot on or off'; 'Which app the Windows Copilot key opens, one of the documented ways into voice chat'. | Fix: Remove the 'Treat camera and screen sharing during voice chats as a separate decision' checklist step because it has no corresponding controls-table row. The separate Vision briefing link can remain elsewhere.
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 582586,
   "title": "Microsoft Edge: \"Fix an issue\" troubleshooting in Edge Settings for users signed in with a personal Microsoft account",
   "status": "verified",
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,57 +22,68 @@
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately reports the planned troubleshooting experience and distinguishes the roadmap's description from published configuration guidance. The existing sign-in restriction is documented, while targeted searches found no documentation establishing the new policy's settings, default, licensing or data-handling details.",
+  "summary": "The briefing accurately separates the planned troubleshooting experience from the existing account sign-in restriction. The updated Beta release notes do not announce this feature, and targeted searches still found no published feature policy, default, licensing or data-handling details.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
+      "where": "title; What's changing",
       "type": "record",
-      "claim": "Microsoft plans a troubleshooting experience called Fix an issue in Edge Settings.",
+      "claim": "The planned Microsoft Edge experience is called \"Fix an issue\".",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft Edge: “Fix an issue” experience in Edge Settings; Microsoft Edge is introducing a new troubleshooting experience in Settings.",
+      "quote": "Microsoft Edge: “Fix an issue” experience in Edge Settings",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Why it matters; Scope; rationale: impact",
+      "where": "summary; What's changing; Scope: Where",
       "type": "record",
-      "claim": "The described audience is enterprise users signed in to Edge with a personal Microsoft account.",
+      "claim": "Microsoft plans a new troubleshooting experience in Edge Settings.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Enterprise users signed into Edge with a personal Microsoft Account (MSA)",
+      "quote": "Microsoft Edge is introducing a new troubleshooting experience in Settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; rationale: impact",
+      "where": "summary; What's changing; Scope: Users; rationale: impact",
       "type": "record",
-      "claim": "Users can describe an issue.",
+      "claim": "The roadmap targets enterprise users signed into Edge with a personal Microsoft account.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "can describe an issue",
+      "quote": "Enterprise users signed into Edge with a personal Microsoft Account (MSA) can describe an issue",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationales",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Edge's use of the information described in the roadmap is conditional on the user's consent.",
+      "claim": "Users can describe the problem in their own words.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "and, with their consent, Edge can use relevant browser diagnostic and settings information",
+      "quote": "Enterprise users signed into Edge with a personal Microsoft Account (MSA) can describe an issue",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale",
+      "type": "record",
+      "claim": "The roadmap makes Edge's use of the relevant information conditional on the user's consent.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "with their consent, Edge can use relevant browser diagnostic and settings information",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "The planned experience can use relevant browser diagnostic and settings information.",
+      "claim": "The information the roadmap names is relevant browser diagnostic and settings information.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Edge can use relevant browser diagnostic and settings information",
@@ -80,32 +91,32 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What's changing; Why it matters; Risk assessment",
-      "type": "record",
-      "claim": "The planned experience can identify potential causes of an issue.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "to identify potential causes",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 7,
-      "where": "summary; What's changing; Risk assessment; Governance guidance",
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The planned experience can suggest next steps.",
+      "claim": "The roadmap describes Edge identifying potential causes.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "and suggest next steps.",
+      "quote": "to identify potential causes and suggest next steps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "What's changing; controls[0].governs; Scope; Governance controls",
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap names PreventDataCollectionForResolvingBrowsingIssues as the policy administrators can use to control availability.",
+      "claim": "The roadmap describes Edge suggesting next steps to resolve the problem.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "to identify potential causes and suggest next steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[0].governs; What's changing; Scope: Configured by; Governance controls",
+      "type": "record",
+      "claim": "Admins can control the feature's availability using PreventDataCollectionForResolvingBrowsingIssues.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admins can control availability to this feature using the PreventDataCollectionForResolvingBrowsingIssues policy.",
@@ -113,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -124,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: targetDate; What's changing; Scope",
+      "n": 11,
+      "where": "front matter: targetDate; What's changing; Scope: Release phase",
       "type": "record",
-      "claim": "January CY2027 is the roadmap target, not a committed availability date.",
+      "claim": "The roadmap target is January CY2027, not a committed availability date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
@@ -135,19 +146,8 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The listed release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
@@ -158,9 +158,9 @@
     },
     {
       "n": 13,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -169,9 +169,20 @@
     },
     {
       "n": 14,
+      "where": "front matter: releasePhase; What's changing; Scope: Release phase",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record supplies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -179,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-12-04T00:17:04.",
@@ -190,142 +201,76 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this feature.",
+      "claim": "Microsoft Learn has not yet described this particular feature in December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge \"PreventDataCollectionForResolvingBrowsingIssues\" \"Fix an issue\" policy default scope; opened the Edge policy index, Beta release notes, enterprise privacy settings and Edge for Business pages. No feature documentation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[0] (ui and api); summary; What's changing; Governance controls",
-      "type": "absence",
-      "claim": "The named policy has no documented admin UI path or automation configuration.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PreventDataCollectionForResolvingBrowsingIssues registry Group Policy scope default; opened https://learn.microsoft.com/deployedge/microsoft-edge-policies and searched its full text for the policy and Fix an issue. Neither appeared.",
+      "quote": "Searched: Microsoft Edge \"Fix an issue\" PreventDataCollectionForResolvingBrowsingIssues policy default diagnostic settings data retention. Opened Edge Policies, Beta release notes, Edge for Business and User data and privacy; no feature description.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "controls[0].note; Governance controls",
+      "where": "controls[0].ui; controls[0].api; summary; What's changing; Governance controls",
       "type": "absence",
-      "claim": "The policy's scope is not yet documented.",
+      "claim": "The named feature policy has no published policy-reference entry, UI path or automation setting yet.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: PreventDataCollectionForResolvingBrowsingIssues registry Group Policy scope default; opened the Edge policy index and enterprise privacy settings. No documentation for this policy or its scope found.",
+      "quote": "Searched: \"PreventDataCollectionForResolvingBrowsingIssues\"; \"PreventDataCollectionForResolvingBrowsingIssues\" registry Group Policy scope default. Searched the full Microsoft Edge - Policies reference and Beta release notes for the exact name; no entry or match.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "Governance controls; What's changing; Open questions",
+      "where": "controls[0].note; Governance controls",
       "type": "absence",
-      "claim": "The policy's values are not yet documented.",
+      "claim": "The feature policy's scope is not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: PreventDataCollectionForResolvingBrowsingIssues registry Group Policy scope default; opened and searched the Edge policy index. No entry or documented values for the policy found.",
+      "quote": "Searched: \"PreventDataCollectionForResolvingBrowsingIssues\" registry Group Policy scope default. Opened and searched Microsoft Edge - Policies and Beta release notes; the roadmap names availability control but gives no scope.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
       "where": "front matter: defaultState; What's changing; Why it matters; Governance controls",
-      "type": "absence",
-      "claim": "The feature's arrival state and the named policy's default are not stated.",
+      "type": "default",
+      "claim": "Microsoft has not stated the feature's default availability or what happens on arrival without admin action.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge \"PreventDataCollectionForResolvingBrowsingIssues\" \"Fix an issue\" policy default scope; PreventDataCollectionForResolvingBrowsingIssues registry Group Policy scope default. Read the roadmap, Edge policy index and Beta notes; no default stated.",
+      "quote": "Searched: Microsoft Edge \"Fix an issue\" PreventDataCollectionForResolvingBrowsingIssues policy default diagnostic settings data retention; policy name with registry Group Policy scope default. Read roadmap, Edge Policies and Beta notes; no feature default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The cited Edge release notes do not mention this feature.",
+      "where": "front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "No published licensing requirement covering this feature was found, so its licensing model remains unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Fix an issue, PreventDataCollectionForResolvingBrowsingIssues, resolving browsing and troubleshoot in the full fetched https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel. No matches found.",
+      "quote": "Searched: \"Fix an issue\" \"Edge\" licensing price billing; Microsoft Edge browser licensing requirements personal Microsoft account troubleshooting. Read roadmap, Edge for Business and Recommended Configuration Settings; no licence covering this feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
+      "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not specified which diagnostic and settings information this feature uses.",
+      "claim": "No meter or charge is documented for this feature in December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Edge\" \"Fix an issue\" diagnostic settings consent retention processing. Opened enterprise privacy settings and https://learn.microsoft.com/legal/microsoft-edge/privacy; searched the latter for the feature and policy. Only general diagnostics guidance found.",
+      "quote": "Searched: Microsoft Edge \"Fix an issue\" troubleshooting personal Microsoft account licence pricing meter change settings; \"Fix an issue\" \"Edge\" licensing price billing. Read Edge for Business, Recommended Configuration Settings and Beta notes; no feature meter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented where this feature's information is processed.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Edge\" \"Fix an issue\" diagnostic settings consent retention processing. Opened enterprise privacy settings and https://learn.microsoft.com/legal/microsoft-edge/privacy; no feature-specific processing location found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether this experience sends its information off the device.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Edge\" \"Fix an issue\" diagnostic settings consent retention processing. Opened enterprise privacy settings and https://learn.microsoft.com/legal/microsoft-edge/privacy; general telemetry is described, but no text identifies this feature's transfer behaviour.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented this feature's retention period.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Edge\" \"Fix an issue\" diagnostic settings consent retention processing. Read privacy search excerpts and searched https://learn.microsoft.com/legal/microsoft-edge/privacy for the feature and policy; no feature-specific retention found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not said whether the experience can change settings itself rather than only suggest next steps.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge \"Fix an issue\" \"settings\" \"automatically\"; \"Edge\" \"Fix an issue\" diagnostic settings consent retention processing. Opened Beta notes and the policy index; no automatic-action description found. The roadmap states only suggest next steps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published which licence, if any, covers this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Edge\" \"Fix an issue\" license pricing meter troubleshooting; \"Microsoft Edge for Business\" \"license\" prerequisites free. Opened Edge for Business and Recommended Configuration Settings; no entitlement covering this personal-account feature found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
       "where": "Cost and licensing: Licence",
       "type": "record",
-      "claim": "The roadmap record names no licence.",
+      "claim": "The roadmap item names no licence.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admins can control availability to this feature using the PreventDataCollectionForResolvingBrowsingIssues policy.",
@@ -333,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 24,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The cited Edge for Business material discusses licences for separate capabilities such as Global Secure Access, not this feature.",
+      "claim": "The cited Edge for Business pages discuss licensing for separate capabilities such as Global Secure Access rather than this feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-for-business-config-recommendations",
       "quote": "NOTE: Licenses are required for the Global Secure Access capabilities you use.",
@@ -344,13 +289,68 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Cost and licensing: Meter; rationale: cost",
+      "n": 25,
+      "where": "What's changing",
       "type": "absence",
-      "claim": "No meter or charge is documented for this feature.",
+      "claim": "The cited Edge Beta release notes do not mention this feature, including the December 4 update.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Edge\" \"Fix an issue\" license pricing meter troubleshooting; Microsoft Edge for Business licensing requirements browser personal Microsoft account troubleshooting. Opened Edge for Business and Recommended Configuration Settings; no feature meter or charge found.",
+      "quote": "Searched: Fix an issue, PreventDataCollectionForResolvingBrowsingIssues and troubleshoot in the full Release notes for Microsoft Edge Beta Channel. Read December 4 and December 1 entries; December 4 says \"Fixed various bugs and performance issues.\" No feature match.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft has not specified which diagnostic and settings information this feature uses beyond the roadmap's general description.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Fix an issue\" \"Edge Settings\" diagnostic data processing retention settings consent. Opened User data and privacy in Microsoft Edge and enterprise privacy settings; they describe general diagnostics, not this feature's selected information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft has not documented where this feature's information is processed.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Fix an issue\" \"Edge Settings\" diagnostic data processing retention settings consent. Read User data and privacy in Microsoft Edge, enterprise privacy settings and Beta notes; no processing location for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether information used by this feature leaves the device.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Fix an issue\" \"Edge Settings\" diagnostic data processing retention settings consent. Read User data and privacy and enterprise privacy settings; general diagnostic transmission is documented, but neither identifies this feature's data flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft has not documented how long this feature's information is kept.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Fix an issue\" \"Edge Settings\" diagnostic data processing retention settings consent. Read and searched User data and privacy in Microsoft Edge and Beta notes; general crash retention is documented, but no retention rule identifies this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft has not said whether this experience can change settings itself rather than only suggest next steps.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge \"Fix an issue\" troubleshooting personal Microsoft account licence pricing meter change settings; \"Fix an issue\" \"Edge Settings\" diagnostic data processing retention settings consent. Read Beta notes and privacy page; no automatic-action description.",
       "severity": null,
       "fix": null
     },
@@ -358,10 +358,10 @@
       "n": 31,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The mandatory Group Policy path is Administrative Templates > Microsoft Edge > Restrict which accounts can be used to sign in to Microsoft Edge.",
+      "claim": "The Group Policy path is Administrative Templates > Microsoft Edge > Restrict which accounts can be used to sign in to Microsoft Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
-      "quote": "GP name: Restrict which accounts can be used to sign in to Microsoft Edge; GP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "quote": "GP name: Restrict which accounts can be used to sign in to Microsoft Edge\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
       "severity": null,
       "fix": null
     },
@@ -369,18 +369,18 @@
       "n": 32,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "The registry setting is RestrictSigninToPattern, type REG_SZ, under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "claim": "The policy is configured through registry value RestrictSigninToPattern, type REG_SZ, under SOFTWARE\\Policies\\Microsoft\\Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge; Value name: RestrictSigninToPattern; Value type: REG_SZ",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: RestrictSigninToPattern\nValue type: REG\\_SZ",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance guidance; Governance controls",
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
       "type": "behaviour",
-      "claim": "RestrictSigninToPattern blocks browser sign-in when the account username does not match the configured pattern.",
+      "claim": "RestrictSigninToPattern blocks browser sign-in with an account whose username does not match the configured pattern.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
       "quote": "If a user tries to sign in to the browser with an account whose username doesn't match this pattern, they're blocked and will get the appropriate error message.",
@@ -391,7 +391,7 @@
       "n": 34,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Enabling RestrictSigninToPattern signs out existing profiles whose username does not match.",
+      "claim": "Enabling RestrictSigninToPattern signs out existing profiles whose usernames do not match.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
       "quote": "Signed-in profiles with a username that doesn't match this pattern will be signed out after this policy is enabled.",
@@ -402,32 +402,32 @@
       "n": 35,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "RestrictSigninToPattern supports mandatory configuration but not recommended configuration.",
+      "claim": "RestrictSigninToPattern supports mandatory policy but no recommended version.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
-      "quote": "Can be mandatory: Yes; Can be recommended: No",
+      "quote": "Can be mandatory: Yes\nCan be recommended: No",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[1].governs; Why it matters; Governance guidance",
+      "where": "controls[1].governs; Why it matters; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "The existing sign-in restriction applies to personal Microsoft account profiles and can restrict sign-in to an organisation's account pattern.",
+      "claim": "The existing sign-in restriction can govern personal Microsoft account sign-ins as well as other browser sign-ins.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
-      "quote": "Applies to a profile that is signed in with a Microsoft account: Yes; You can configure this policy to match multiple accounts using a Perl style regular expression for the pattern.",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: Yes\nYou can configure this policy to match multiple accounts using a Perl style regular expression for the pattern.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
       "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The Edge for Business FAQ directs administrators to the sign-in restriction policy to turn off the personal browser window.",
+      "type": "behaviour",
+      "claim": "The Microsoft Edge for Business FAQ points to the sign-in restriction policy to turn off the personal browser window.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-for-business",
-      "quote": "To turn off the personal browser window, use the settings described in Restrict which accounts can be used to sign in to Microsoft Edge",
+      "quote": "To turn off the personal browser window, use the settings described in Restrict which accounts can be used to sign in to Microsoft Edge the steps listed in this document.",
       "severity": null,
       "fix": null
     },
@@ -435,23 +435,23 @@
       "n": 38,
       "where": "controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "RestrictSigninToPattern is an existing account sign-in control, not a switch for Fix an issue itself.",
+      "claim": "RestrictSigninToPattern is an existing account sign-in control, not a feature-specific switch for \"Fix an issue\".",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
-      "quote": "Determines which accounts can be used to sign in to the Microsoft Edge account that's chosen during the Sync opt-in flow.",
+      "quote": "Determines which accounts can be used to sign in to the Microsoft Edge account that's chosen during the Sync opt-in flow.\nWindows: ≥ 77",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T07:56:56.152Z",
+    "at": "2026-12-05T02:09:52.643Z",
     "summary": {
       "links": 7,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -462,33 +462,33 @@
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-for-business",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-enterprise-privacy-settings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-for-business-config-recommendations",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -497,22 +497,26 @@
         "side": "ui",
         "governs": "Which accounts can sign in to Microsoft Edge, including personal Microsoft accounts",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Administrative Templates",
           "Microsoft Edge",
           "Restrict which accounts can be used to sign in to Microsoft Edge"
         ],
-        "missing": []
+        "missing": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Restrict which accounts can be used to sign in to Microsoft Edge"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which accounts can sign in to Microsoft Edge, including personal Microsoft accounts",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/restrictsignintopattern",
-        "reachable": true,
+        "reachable": false,
         "token": "Registry value",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -528,6 +532,12 @@
       "date": "2026-12-04",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

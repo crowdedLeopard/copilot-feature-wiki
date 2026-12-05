@@ -5,7 +5,7 @@ roadmapId: 577814
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)","Dynamics 365 Customer Insights - Data"]
 summary: "A Customer Insights MCP server lets Copilot Studio agents and other MCP clients read unified customer profiles, segments, measures and predictions. Makers add it per agent; the admin centre registry has Block for supported experiences."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -95,7 +95,7 @@ controls:
     note: "Tenant admin or delegated admin-consent permissions. The path is on your own client app, not the gateway app. The Learn page describes the URL as the v2.0 admin-consent endpoint pointed at your client app."
 confidence: "high"
 created: "2026-11-16"
-updated: "2026-11-24"
+updated: "2026-12-05"
 roadmapModified: "2026-10-22T23:45:47"
 changes:
   - date: "2026-11-16"
@@ -120,6 +120,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-05"
+  lastSeen: "2026-12-05"
 version: 5
 verification:
   status: "verified-with-gaps"
