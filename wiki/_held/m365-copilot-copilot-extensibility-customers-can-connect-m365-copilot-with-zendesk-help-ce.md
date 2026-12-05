@@ -34,6 +34,12 @@ sources:
   - title: "Prerequisites for deploying connectors"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites"
     kind: "learn"
+  - title: "Prebuilt connectors"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview"
+    kind: "learn"
+  - title: "Deploy connectors in the Microsoft 365 admin center"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview"
+    kind: "learn"
   - title: "Manage access permissions for connectors"
     url: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions"
     kind: "learn"
@@ -101,19 +107,9 @@ changes:
     note: "New briefing: the Zendesk Help Center connector, its access and identity-mapping defaults, licensing by experience and admin centre controls."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 75 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
-verification:
-  status: "held"
-  date: "2026-12-05"
-  version: 1
-  model: "gpt-6.1-sol"
-  engine: "copilot"
-  claims: 75
-  confirmed: 71
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "46cb175b2d8e91d8ac6bb04fc2fb8944"
+  - date: "2026-12-05"
+    note: "Corrected the licensing checklist step to allow agent-only licences, dropped an unsupported claim about Zendesk content changes and the identity-mapping risk wording, and added two Learn sources for the admin paths."
+version: 2
 ---
 
 ## What's changing
@@ -142,7 +138,7 @@ If nobody acts, nothing is indexed: the connector does nothing until an AI admin
 - Configuring connectors requires the AI administrator role in Microsoft 365.
 
 **Autonomy & actions**
-- No change: Learn lists indexing, natural language queries and semantic search as the connector's capabilities; none of them changes content in Zendesk.
+- Learn lists indexing, natural language queries and semantic search as the connector's capabilities.
 
 **Change & support**
 - Users may start asking Copilot product and policy questions that Zendesk articles answer. Expect questions about stale answers between crawls and about articles that are missing because they are community posts or attachments.
@@ -173,7 +169,7 @@ Indirect costs are set-up time in both Microsoft 365 and Zendesk, and a Zendesk 
 - Agree with the Zendesk owner which brand subdomain to connect; each connection supports one subdomain.
 - Ask a Zendesk administrator to create the OAuth client and a service account with the Admin, Agent or Light agent role, and record who owns the client secret.
 - Check that Zendesk user email addresses match users' UPN or email in Microsoft Entra ID, or prepare a custom mapping formula.
-- Confirm which pilot users hold the Microsoft 365 Copilot add-on or Microsoft 365 E7, since other licences show results in Microsoft Search only.
+- Confirm which pilot users hold the Microsoft 365 Copilot add-on or Microsoft 365 E7 if the pilot needs Copilot grounding.
 
 ### At rollout
 - Choose **Custom setup** and keep **Access permissions** at **Only people with access to this data source** unless every article is meant for all staff.
@@ -211,21 +207,7 @@ Microsoft documents a **Copilot Visibility** toggle on **Your Connections** for 
 - Will Microsoft document a way to change a connection's access permissions without deleting it, or to script the connector's deployment? Watch the manage access permissions page.
 
 <!-- rationale
-risk: Low. Nothing is indexed until an AI administrator creates a connection, and the default shows articles only to people with access in Zendesk. Choosing Everyone, or a wrong identity mapping, is what would widen access.
+risk: Low. Nothing is indexed until an AI administrator creates a connection, and the default shows articles only to people with access in Zendesk. Choosing Everyone is what would widen access.
 cost: Low. Microsoft says indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences; Copilot grounding needs the Microsoft 365 Copilot add-on or Microsoft 365 E7. The real cost is admin and Zendesk set-up time.
 impact: Low. Only tenants that deploy the connector see a change, and staged rollout can limit it to a pilot group; users then find help articles in Copilot and Microsoft Search.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: None of the connector's capabilities changes content in Zendesk. | Found: Searched: "Zendesk Help Center" connector "write" read only; Zendesk Help Center connector UserSegmentId signed in users agents permissions write update articles. Opened Zendesk overview, deployment and troubleshooting; indexing/search is described, but no explicit no-write guarantee. | Fix: Replace the autonomy bullet with: "Learn lists indexing, natural language queries and semantic search as the connector's capabilities." Remove the unsupported "No change" framing and the clause claiming none changes Zendesk content.
-- [contradicted, blocker] Governance guidance: Before rollout / licensing: Licences other than the Microsoft 365 Copilot add-on or Microsoft 365 E7 show results in Microsoft Search only. | Found: Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌; Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌ | Fix: Replace the final Before rollout bullet with: "Confirm which pilot users hold the Microsoft 365 Copilot add-on or Microsoft 365 E7 if the pilot needs Copilot grounding." This agrees with the licensing matrix at https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites without excluding the documented agent-only alternatives. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing / behaviour: Zendesk Help Center is a prebuilt Microsoft-published connector deployed through the Microsoft 365 admin center. | Found: The articles in this section provide information about how to deploy connectors published by Microsoft in the Microsoft 365 admin center. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview to sources for the Microsoft-built prebuilt-connector classification; the prerequisites page links to this Microsoft-built deployment section. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prebuilt-connectors-overview
-- [supported, minor] controls[1].ui / admin-path: Access permissions is at Copilot > Connectors > Gallery > Zendesk Help Center > Custom setup > Users > Access permissions. | Found: On the connector page in the admin center, select Custom setup. This option includes three tabs: Users, Content, Sync. On the Users tab, under Access Permissions, choose whether indexed data is visible to: | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview to sources: it explicitly documents the Users tab that completes the path given by the cited Zendesk deployment page. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview
-- [supported, minor] controls[2].ui / admin-path: Mapping identities is at Copilot > Connectors > Gallery > Zendesk Help Center > Custom setup > Users > Mapping identities. | Found: To customize settings, on the connector page in the admin center, choose Custom setup. Customize user settings. Mapping identities. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview to sources for the Users tab. Keep the connector-specific Mapping identities label, which the cited Zendesk deployment page gives. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/zendesk-help-center-deployment
-- [supported, minor] controls[3].ui / admin-path: Manage properties is at Copilot > Connectors > Gallery > Zendesk Help Center > Custom setup > Content > Manage properties. | Found: On the connector page in the admin center, select Custom setup. This option includes three tabs: Users, Content, Sync. On the Content tab, under Manage properties, you can: | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview to sources: it explicitly documents the Content tab that completes the path given by the cited Zendesk deployment page. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview
-- [unsupported, minor] rationale: risk / behaviour: A wrong identity mapping widens access to Zendesk Help Center content. | Found: Searched: "Zendesk Help Center" "identity mapping" permissions incorrect. Opened Zendesk overview, deployment and troubleshooting; they document email matching but not this outcome. The search's oversharing warning concerns the separate Zendesk Ticket connector. | Fix: Replace the last sentence of the risk rationale with: "Choosing Everyone is what would widen access." Do not carry the Zendesk Ticket connector's incorrect-mapping warning over to Help Center.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks readers to inspect Permissions and monitor Connection state, but those monitoring controls have no table rows. | Found: After rollout: "check that Permissions shows the choice you intended" and "Watch the Connection state column for Failed". The five table rows cover creation, access setup, identity mapping, indexed properties and staged rollout, not these monitoring controls. | Fix: The After rollout Permissions inspection and Connection state monitoring steps have no corresponding monitoring rows in the controls table. Do not add rows as part of this correction; the documented checklist instructions themselves can remain.
 -->

@@ -1,0 +1,705 @@
+{
+  "slug": "m365-copilot-calendar-search-for-email-delegates",
+  "roadmapId": 413718,
+  "title": "Microsoft Copilot Chat: delegates search another person's calendar for meetings",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "7 blocking findings (claims 31, 32, 34, 39, 40, 50, 51)"
+    ]
+  },
+  "counts": {
+    "claims": 51,
+    "confirmed": 44,
+    "unconfirmed": 0,
+    "contradicted": 7,
+    "blocker": 7,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: Microsoft explicitly requires a Microsoft Copilot licence for delegate calendar search, contrary to the briefing's claim that entitlement is unpublished. Outlook also documents the calendar permission controls reported as absent, and app availability restrictions do not revoke previous admin deployments.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "This is a Microsoft Copilot (Microsoft 365) calendar-search feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Copilot (Microsoft 365): Calendar search for email delegates\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-03-11T23:30:17.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-11T23:30:17\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Why it matters; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "Delegates with existing calendar access can search another person's meetings using Copilot Chat.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Delegates with existing calendar access of other users, can now search for meetings using Copilot Chat, helping to save time and streamline processes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Delegate search does not grant new access and returns only meetings the delegate already has permission to access.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/topic/use-copilot-search-in-calendar-items-as-a-delegate-2227730b-4d67-4156-8a1c-dccac8fe6577",
+      "quote": "You must be set up as a delegate with appropriate calendar permissions for the person whose meetings you want to search. Copilot can only return meetings you already have permission to access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft says this search previously required manual navigation in Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Delegates can use Copilot Chat to search for meetings on behalf of the person whose calendar they manage. Previously, this required manual navigation in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft suggests asking for upcoming meetings on the calendar the delegate manages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "In Copilot Chat, ask for upcoming calendar planning meetings for the person whose calendar you manage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Delegate search can find meeting details such as attendees and topics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Search for specific meeting details, such as attendees or topics",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The release notes place the feature among updates released between March 10 and March 24, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#march-24,-2026",
+      "quote": "Updates released between March 10, 2026, March 24, 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Microsoft's release notes list delegate calendar search under Microsoft 365 Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#march-24,-2026",
+      "quote": "### Microsoft 365 Copilot Chat\n1. **Delegate calendar search in Microsoft 365 Copilot** [Android, Windows, iOS, Mac, Web]\n  **Roadmap ID:**[413718]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The feature is user-opt-in: delegates choose to use it by asking Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "In Copilot Chat, ask for upcoming calendar planning meetings for the person whose calendar you manage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot can use content the user is permitted to access in archive, shared and delegate mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Copilot can also use content that a user is permitted to access in archive, shared, and delegate mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The delegate searches as themselves rather than using a new identity.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/topic/use-copilot-search-in-calendar-items-as-a-delegate-2227730b-4d67-4156-8a1c-dccac8fe6577",
+      "quote": "Go to Microsoft Copilot or open the Microsoft Copilot app on your desktop, then sign in with your work or school account.",
+      "severity": "minor",
+      "fix": "Add https://support.microsoft.com/topic/use-copilot-search-in-calendar-items-as-a-delegate-2227730b-4d67-4156-8a1c-dccac8fe6577 to sources, titled 'Use Copilot search in calendar items as a delegate'."
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Existing calendar permissions govern which meetings a delegate can retrieve through this feature.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/topic/use-copilot-search-in-calendar-items-as-a-delegate-2227730b-4d67-4156-8a1c-dccac8fe6577",
+      "quote": "You must be set up as a delegate with appropriate calendar permissions for the person whose meetings you want to search. Copilot can only return meetings you already have permission to access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "According to Exchange Online documentation, delegate access does not include private calendar items unless CanViewPrivateItems is set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/understand-calendar-delegate-permissions",
+      "quote": "CanViewPrivateItems lets the user view private calendar items. Delegate access doesn't include this capability by default.",
+      "severity": "minor",
+      "fix": "Narrow the sentence to 'Folder-level calendar sharing hides private-item details unless CanViewPrivateItems is enabled; modern REST clients can display private items through Full Access mailbox permissions even without that flag.' Cite https://learn.microsoft.com/troubleshoot/exchange/calendars/sharing/private-event-body-visible, which documents this qualification. Keep the separate Copilot-specific open question."
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented Copilot Chat's specific handling of private items for delegates.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat delegate calendar search license pricing meter private items CanViewPrivateItems. Opened release notes, requirements, calendar delegate permissions and the linked delegate-search support page; none specifies Copilot's private-item handling.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The release notes describe no scheduling or calendar changes as part of this delegate-search feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat delegate calendar search disable admin setting Exchange PowerShell Microsoft Graph. Read the 413718 release-note entry and linked delegate-search support page; both describe searching, not scheduling or modifying meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "LimitedDetails provides free/busy, subject and location rather than full calendar details.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/understand-calendar-delegate-permissions",
+      "quote": "| `LimitedDetails` | Free/busy, subject, and location | No | No | No | View availability and limited meeting details. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope: Who",
+      "type": "role",
+      "claim": "An Outlook delegate has the Editor calendar role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/understand-calendar-delegate-permissions",
+      "quote": "An Outlook delegate has the Editor calendar role and a Delegate sharing permission flag.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Scope: Who",
+      "type": "role",
+      "claim": "An Outlook delegate has the Delegate sharing permission flag.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/understand-calendar-delegate-permissions",
+      "quote": "An Outlook delegate has the Editor calendar role and a Delegate sharing permission flag.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Scope: Mailboxes; Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "An Exchange Online mailbox is required for experiences using email, calendar, meeting or other mailbox data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "An Exchange Online mailbox is required for experiences that use email, calendar, meeting, or other mailbox data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope: Mailboxes",
+      "type": "availability",
+      "claim": "Microsoft Copilot has no access to on-premises mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/hybrid-deployment/exchange-hybrid-and-copilot-behaviour",
+      "quote": "Microsoft Copilot is cloud-based and has no access to on-premises mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The general Copilot Chat experience does not require a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "A Microsoft Copilot license isn't required for Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Full work-data access through Work IQ and semantic indexing requires a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "Access to full work data as part of Work IQ and semantic indexing is only available for users with the Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing",
+      "type": "availability",
+      "claim": "The availability of a specific Copilot experience can depend on app, licence and tenant configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "The availability of a specific experience can also depend on the app, license, and tenant configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Which licence tier includes delegate calendar search is not yet published.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/topic/use-copilot-search-in-calendar-items-as-a-delegate-2227730b-4d67-4156-8a1c-dccac8fe6577",
+      "quote": "You must have a Microsoft Copilot license to search for meetings on another person's calendar.",
+      "severity": "blocker",
+      "fix": "Replace the entitlement gap everywhere with 'A Microsoft Copilot licence is required to search for meetings on another person's calendar.' Cite https://support.microsoft.com/topic/use-copilot-search-in-calendar-items-as-a-delegate-2227730b-4d67-4156-8a1c-dccac8fe6577. Remove the first Open questions bullet."
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.model",
+      "type": "consistency",
+      "claim": "Delegate calendar search has a mixed licensing model.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/topic/use-copilot-search-in-calendar-items-as-a-delegate-2227730b-4d67-4156-8a1c-dccac8fe6577",
+      "quote": "Briefing: model: \"mixed\". Microsoft: \"You must have a Microsoft Copilot license to search for meetings on another person's calendar.\"",
+      "severity": "blocker",
+      "fix": "Set licensing.model to 'included' for this capability inside licensed Microsoft Copilot, and replace licensing.notes with 'A Microsoft Copilot licence is required to search for meetings on another person's calendar, according to Use Copilot search in calendar items as a delegate.' Cite https://support.microsoft.com/topic/use-copilot-search-in-calendar-items-as-a-delegate-2227730b-4d67-4156-8a1c-dccac8fe6577."
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft documents no meter specific to delegate calendar search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"delegate calendar\" Copilot pricing credits; Copilot Chat delegate calendar search license pricing meter private items CanViewPrivateItems. Opened delegate-search support, requirements, privacy and pay-as-you-go overview; no delegate-search meter was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: cost; rationale: cost",
+      "type": "consistency",
+      "claim": "Cost is low because the sources show only admin time and feature licensing is unpublished.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/topic/use-copilot-search-in-calendar-items-as-a-delegate-2227730b-4d67-4156-8a1c-dccac8fe6577",
+      "quote": "Briefing: \"The only cost the sources show is admin time reviewing calendar permissions.\" Microsoft: \"You must have a Microsoft Copilot license to search for meetings on another person's calendar.\"",
+      "severity": "blocker",
+      "fix": "Set cost to 'medium' for licensing a subset of calendar delegates, and replace the cost rationale with 'Medium. Delegates need a Microsoft Copilot licence to search another person's calendar; administrators also spend time reviewing calendar permissions.' Do not describe the licence requirement as unpublished."
+    },
+    {
+      "n": 35,
+      "where": "controls[0].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "Set-MailboxFolderPermission -Identity \"${CalendarOwner}:\\Calendar\" -User $User -AccessRights Reviewer changes an existing calendar entry to Reviewer in Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions",
+      "quote": "Use Set-MailboxFolderPermission to replace the access rights on an existing entry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "Remove-MailboxFolderPermission -Identity \"${CalendarOwner}:\\Calendar\" -User $User removes the user's entire calendar permission entry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions",
+      "quote": "Remove-MailboxFolderPermission -Identity \"${CalendarOwner}:\\Calendar\" -User $User -Confirm:$false\nThis action removes the user's entire permission entry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft says complete delegate relationships should be configured in Outlook while the calendar owner is signed in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions",
+      "quote": "Configure complete delegate relationships in Outlook while the calendar owner is signed in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Calendar folder permission commands alone are not a substitute for configuring a complete Outlook delegate relationship.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions",
+      "quote": "Don't use calendar folder permission commands alone as a substitute for Outlook delegate configuration. A folder-level Editor entry without the Delegate flag is editor access, not a complete delegate relationship.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No UI control is documented for deciding who holds calendar access and at what role.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/outlook/sharing/share-and-access-a-calendar-with-edit-or-delegate-permissions-in-outlook",
+      "quote": "In classic Outlook, select the File tab, then select Account Settings > Delegate Access.\nSelect the name of the delegate for whom you want to change permissions, and then select Permissions.\nChange the permissions for any Outlook folder that the delegate has access to.",
+      "severity": "blocker",
+      "fix": "Set controls[0].ui.surface to 'Outlook (classic)', path to 'File > Account Settings > Delegate Access > delegate > Permissions', and docs to https://support.microsoft.com/outlook/sharing/share-and-access-a-calendar-with-edit-or-delegate-permissions-in-outlook. Add to the note: 'The UI route is used by the calendar owner to change a delegate's folder permissions.'"
+    },
+    {
+      "n": 40,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No UI control is documented for removing a person's calendar access.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/outlook/sharing/share-and-access-a-calendar-with-edit-or-delegate-permissions-in-outlook",
+      "quote": "In Outlook on the web, from the navigation pane, select Calendar.\nFrom the Home tab, select Share Calendar.\nSelect Remove next to the person with whom you want to stop sharing your calendar.",
+      "severity": "blocker",
+      "fix": "Set controls[1].ui.surface to 'Outlook on the web', path to 'Calendar > Home > Share Calendar > person > Remove', and docs to https://support.microsoft.com/outlook/sharing/share-and-access-a-calendar-with-edit-or-delegate-permissions-in-outlook. Add to the note: 'The calendar owner uses this UI route to stop sharing the calendar.'"
+    },
+    {
+      "n": 41,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app is the documented app-block route.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, and then select Integrated Apps.\nSelect the Available Apps list.\nSelect an app from the Available Apps list to open the overview pane.\nSelect Block app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install is the documented availability route.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, then select Integrated Apps.\nSelect the Available Apps list.\nNext, select the app you want to edit.\nScroll down and select Edit Users or select the Users tab in the overview pane.\nSpecific users/group in the organization can install",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].note; controls[3].note; Governance controls",
+      "type": "role",
+      "claim": "The cited Integrated Apps controls are available only to Global Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].governs; controls[2].note; Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "Blocking the Copilot app is organisation-wide and applies to the Microsoft Copilot application and Outlook, rather than only delegate search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "On the Integrated Apps page, the CoPilot app settings apply to both Microsoft Copilot and the Copilot Chat apps.\nThe app is only be blocked in the Microsoft Copilot application and Outlook.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/copilot/manage/manage-copilot-chat to sources and note the differing reach it states: 'Manage Copilot Chat says this setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web, while the cross-application apps page describes blocking in the Microsoft Copilot application and Outlook.'"
+    },
+    {
+      "n": 45,
+      "where": "controls[3].governs; controls[3].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Specific users/group option controls who can self-install and use the Copilot app, not delegate search alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Specific users/group in the organization can install means that only the users selected by you are able to install the app on their own from the store and use it in the client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API or PowerShell operation is documented for this Integrated Apps Copilot app block.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph API PowerShell Integrated Apps block Copilot app user availability install. Opened cross-application apps and Manage Copilot Chat; results offered copilotPackage:block for Agent 365 packages, not the Copilot app control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[3].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API or PowerShell operation is documented for the Copilot app's Integrated Apps user availability setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph API PowerShell Integrated Apps block Copilot app user availability install. Read cross-application apps, Manage Copilot Chat and returned package-management excerpts; none documents an operation setting this app's user availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[4]; What's changing; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant-wide UI or API switch specific to delegate calendar search is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat delegate calendar search disable admin setting Exchange PowerShell Microsoft Graph. Read release notes, delegate-search support, Configure Microsoft Copilot settings and Manage Copilot Chat; none documents a delegate-search-specific switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-MailboxFolderPermission in Exchange Online PowerShell reviews calendar folder permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions",
+      "quote": "Run Get-MailboxFolderPermission before you make a change:\nGet-MailboxFolderPermission -Identity \"${CalendarOwner}:\\Calendar\" -User $User",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Who",
+      "type": "availability",
+      "claim": "Users who merely hold access to another user's calendar, without being delegates, are in scope.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/topic/use-copilot-search-in-calendar-items-as-a-delegate-2227730b-4d67-4156-8a1c-dccac8fe6577",
+      "quote": "You must be set up as a delegate with appropriate calendar permissions for the person whose meetings you want to search.",
+      "severity": "blocker",
+      "fix": "Replace the Who bullet's first sentence with 'Users set up as delegates with appropriate calendar permissions and a Microsoft Copilot licence are in scope.' Cite https://support.microsoft.com/topic/use-copilot-search-in-calendar-items-as-a-delegate-2227730b-4d67-4156-8a1c-dccac8fe6577. Do not present ordinary calendar access alone as sufficient."
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "The Copilot app user assignment is sufficient to withhold Copilot Chat as a whole.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The availability setting of an app doesn't impact any admin deployed apps. The availability setting only allows you to control which end users can install and use these apps on their own. Any previous admin deployments made are still be honored.",
+      "severity": "blocker",
+      "fix": "Replace the After rollout bullet with 'Use the Copilot app block under Integrated Apps when the whole app must be withheld. User availability controls self-installation and use but does not affect previous admin deployments; neither control targets delegate search alone.' Add 'Availability restrictions do not affect previous admin deployments' to controls[3].note."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T09:46:50.408Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/understand-calendar-delegate-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/hybrid-deployment/exchange-hybrid-and-copilot-behaviour",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=413718",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users hold access to a person's calendar, and at what role",
+        "docs": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions",
+        "reachable": true,
+        "token": "Set-MailboxFolderPermission",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Removing a user's access to a person's calendar",
+        "docs": "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions",
+        "reachable": true,
+        "token": "Remove-MailboxFolderPermission",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether the Copilot app (Copilot Chat in Outlook and the Microsoft Copilot app) is blocked for the whole organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Block app"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which users can self-install and use the Copilot app",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Users",
+          "Specific users/group in the organization can install"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

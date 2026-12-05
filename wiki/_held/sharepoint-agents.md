@@ -130,17 +130,19 @@ changes:
     note: "Limited SharePoint agents pay-as-you-go to legacy .agent files and noted that unlicensed use of upgraded agents moves to Copilot app pay-as-you-go; removed the post-upgrade access question; completed the billing-policy path; qualified the audit-search role by page."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 95 statements contradicted, 1 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 90
-  unconfirmed: 0
+  claims: 95
+  confirmed: 94
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "4a7ca2649b3e9f08b8be85262da03d80"
 ---
 
@@ -226,3 +228,11 @@ Each interaction uses 12 messages to answer one complex prompt. Tenant graph gro
 
 - Will blocking an agent in All agents extend to OneDrive, SharePoint and Teams? Learn says it doesn't yet apply there.
 - Is there a PowerShell or API route to create or connect a pay-as-you-go billing policy for SharePoint agents? The pages read describe the admin centre steps only.
+
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Why it matters / default: Agents in SharePoint do not require activation. | Found: Searched: "agents in SharePoint" "activation"; "SharePoint" "agents" "require activation"; "SharePoint agents" "activation is not". Read current manage-access-agents-in-sharepoint and agent-actions; neither states that SharePoint agents require no activation. | Fix: Remove 'Agents in SharePoint don't require activation;' from Why it matters. Retain the independently supported sentence about managing access through Copilot licence assignment or the security group on a pay-as-you-go billing policy.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].note; Risks and limits; What to check; Open questions / applicability: Blocking an agent created with SharePoint affects Copilot Chat only, not OneDrive, SharePoint or Teams. | Found: However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat. | Fix: Replace the scope statement wherever repeated with: 'Blocking a legacy .agent file agent affects Copilot Chat only, not OneDrive, SharePoint or Teams.' The updated access page explicitly narrows this limitation to .agent files: https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint. The actions page also says blocking Agent Builder agents affects other host products; upgraded agents use Agent Builder. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
+-->

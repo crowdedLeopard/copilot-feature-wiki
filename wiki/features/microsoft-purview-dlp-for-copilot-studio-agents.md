@@ -17,8 +17,8 @@ impact: "low"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Not yet published for the Agents location. Purview's Copilot Studio page says managing interactions with agents published to non-Microsoft channels requires Purview pay-as-you-go billing; nothing specific to this location is published."
+  model: "mixed"
+  notes: "Purview uses per-user licensing for Microsoft 365 sources and pay-as-you-go billing for non-Microsoft 365 sources. Managing interactions with Copilot Studio agents published to non-Microsoft channels requires pay-as-you-go billing. An entitlement specific to the Agents location is not yet published."
 audiences: ["compliance","security","power-platform-admin","finops"]
 tags: ["purview","dlp","copilot-studio","agents","agent-governance","tools","sensitive-information-types","activity-explorer"]
 sources:
@@ -39,6 +39,9 @@ sources:
     kind: "learn"
   - title: "Key concepts - Copilot Studio security and governance"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/security-and-governance"
+    kind: "learn"
+  - title: "Add a tool to an agent (Microsoft Copilot)"
+    url: "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-tools-custom-agent"
     kind: "learn"
   - title: "Whether a DLP policy applies to the Microsoft Copilot, Copilot Chat, and Copilot Cowork location (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy"
@@ -89,19 +92,23 @@ changes:
     note: "Corrected: removed the statement that Agents-location policies let administrators choose sensitive information types, and dropped the After rollout step on DLP alerts and Activity Explorer, which had no control row."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-05"
+    note: "Corrected: the Data Security for Gen AI Applications meter is now described as covering protection of non-Microsoft 365 prompts and responses, with only an Agents-specific rate unpublished; licensing model set to mixed per Purview's billing models."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "70f60c91a021d6c02349b097e6a3ca21"
+  contradicted: 0
+  attempts: 0
+  hash: "a7086d6e8981e585e9ddef2757738f01"
 ---
 
 ## What's changing
@@ -136,9 +143,9 @@ Microsoft has not stated what happens on arrival, and no source says existing ag
 
 ## Cost and licensing
 
-**Licence.** The licence that entitles a tenant to the Agents location is not yet published.
+**Licence.** Purview uses per-user licensing for Microsoft 365 and Windows/macOS endpoint sources and pay-as-you-go billing for non-Microsoft 365 data sources (Purview billing models page). An entitlement specific to the Agents location is not yet published.
 
-**Meter.** Purview's Copilot Studio page says managing AI interactions for Copilot Studio agents published to non-Microsoft channels requires pay-as-you-go billing. Purview pay-as-you-go is Azure based: the Microsoft 365 tenant must be associated with an active Azure subscription, and charges appear on the Azure bill. The Purview billing models page lists a **Data Security for Gen AI Applications** meter for non-Microsoft 365 AI interactions, measured as the number of requests or messages (prompts or responses). Whether Agents-location policies draw on that meter, and at what rate, is not yet published.
+**Meter.** Purview's Copilot Studio page says managing AI interactions for Copilot Studio agents published to non-Microsoft channels requires pay-as-you-go billing. Purview pay-as-you-go is Azure based: the Microsoft 365 tenant must be associated with an active Azure subscription, and charges appear on the Azure bill. The Purview billing models page lists a **Data Security for Gen AI Applications** meter for non-Microsoft 365 AI interactions, measured as the number of requests or messages (prompts or responses). The published meter covers classification and protection of sensitive content for non-Microsoft 365 AI interactions (prompts and responses). A rate specific to the Agents location is not yet published.
 
 **Indirect costs.** Administrator time to choose the sensitive data to protect, test policies against each agent's tools, and triage DLP alerts.
 
@@ -185,7 +192,7 @@ The Agents location itself is not yet documented, so no admin path, role or Powe
 
 ## Open questions
 
-- Which licence or Purview pay-as-you-go meter covers Agents-location policies, and does it differ between agents on Microsoft and non-Microsoft channels? Watch the Purview billing models page.
+- What rate applies to the Agents location, and what entitlement covers agents on Microsoft channels? Watch the Purview billing models page.
 - Which tool calls and tool results are supported, and are an agent's knowledge sources inspected as well?
 - Which roles can create an Agents-location policy, and will New-DlpCompliancePolicy support the location at preview?
 - Does the location cover agents in every channel and environment, and what does a user see when a prompt, response or tool call is blocked?
@@ -195,13 +202,4 @@ The Agents location itself is not yet documented, so no admin path, role or Powe
 risk: Medium. Rated on today's behaviour continuing, as the default is not stated: the Purview DLP control documented for Copilot Studio agents today restricts content by sensitivity label for agents grounded in SharePoint, not sensitive text in prompts or tool calls.
 cost: Variable. Purview's Copilot Studio page requires pay-as-you-go billing, charged through an Azure subscription, to manage interactions with agents published to non-Microsoft channels. The licence and any rate for the Agents location are not yet published.
 impact: Low. Compliance and security administrators notice it first; users of an agent notice only once a policy scoped to that agent blocks a prompt, response or tool call.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Meter; Open questions / absence: Whether Agents-location policies draw on the Data Security for Gen AI Applications meter is not published. | Found: Data Security for Gen AI Applications | Applies to classification and protection of sensitive content for non-M365 AI interactions (prompts/responses) | Fix: Replace 'Whether Agents-location policies draw on that meter, and at what rate, is not yet published' with 'The published meter covers classification and protection of sensitive content for non-Microsoft 365 AI interactions (prompts and responses). A rate specific to the Agents location is not yet published.' Narrow the first Open question to 'What rate applies to the Agents location, and what entitlement covers agents on Microsoft channels?' The billing page's class already covers protection of non-Microsoft 365 prompts and responses; do not report that general reach as unconfirmed. Source: https://learn.microsoft.com/purview/purview-billing-models. | Source: https://learn.microsoft.com/purview/purview-billing-models
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing: Licence; rationale: cost / licensing: Licensing is unknown specifically for the new Agents location. | Found: Searched: Purview DLP Copilot Studio Agents location licensing billing Data Security Gen AI rate; opened ai-copilot-studio and purview-billing-models, and read Purview service-description licensing excerpt. No Agents-specific entitlement is stated. | Fix: Set licensing.model to mixed to reflect Purview's published general billing models. Keep the Agents-specific gap and state in notes: 'Purview uses per-user licensing for Microsoft 365 sources and pay-as-you-go billing for non-Microsoft 365 sources. Managing interactions with Copilot Studio agents published to non-Microsoft channels requires pay-as-you-go billing. An entitlement specific to the Agents location is not yet published.' Sources: https://learn.microsoft.com/purview/purview-billing-models and https://learn.microsoft.com/purview/ai-copilot-studio.
-- [supported, minor] Why it matters / behaviour: Copilot Studio agents invoke tools. | Found: The agent's orchestration runtime uses the description to determine when to invoke the tool. | Fix: Add https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-tools-custom-agent to sources; it documents the stated tool-invocation behaviour. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-tools-custom-agent#tools-blocked-by-your-organization's-policies
 -->

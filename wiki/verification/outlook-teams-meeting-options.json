@@ -1,0 +1,601 @@
+{
+  "slug": "outlook-teams-meeting-options",
+  "roadmapId": 575293,
+  "title": "Outlook for Mac: Teams join details in the draft invite and a Meeting Options button before sending",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "2 blocking findings (claims 38, 43)"
+    ]
+  },
+  "counts": {
+    "claims": 43,
+    "confirmed": 39,
+    "unconfirmed": 2,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 2,
+    "minor": 2
+  },
+  "summary": "Hold: the briefing overstates meeting policies as defaults only and assumes Mac organisers will initially see policy values even when a template or sensitivity label changes them. The roadmap facts and the listed admin paths and PowerShell calls are supported, but the assurances about data access and exclusive user-triggered behaviour are not documented.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Microsoft plans for the Teams join link to appear while an Outlook for Mac invite is being drafted.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When you add a Teams meeting to an event in Outlook for Mac, the join link and dial-in details now appear in the invite while you're still writing it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Microsoft plans for dial-in details to appear while an Outlook for Mac invite is being drafted.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When you add a Teams meeting to an event in Outlook for Mac, the join link and dial-in details now appear in the invite while you're still writing it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing; Why it matters; Scope: Users",
+      "type": "record",
+      "claim": "A planned new Meeting Options button lets the organiser change Teams meeting settings before sending the Outlook for Mac invite.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A new Meeting Options button lets you change the Teams meeting settings right away, before you send.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap item remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "November CY2026 is the roadmap target month, which has passed by the December 5 run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap lists General Availability as the release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; Scope: Platforms; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap lists Mac and does not name Windows, web or mobile for this change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: products; roadmapModified",
+      "type": "record",
+      "claim": "The Outlook roadmap record was modified at 2026-10-20T23:00:34.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"], \"modified\": \"2026-10-20T23:00:34\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Change & support; Why it matters",
+      "type": "behaviour",
+      "claim": "Learn currently describes the Mac join link and dial-in numbers as being added after the user selects Send.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/outlook-add-in-authentication-policy-requirements",
+      "quote": "The meeting coordinates (the Teams join link and dial-in numbers) will be added to the meeting invite after the user selects Send.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not yet describe the roadmap's new Mac draft-coordinate behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Mac Teams Meeting Options button 575293 draft invite admin policy default rollout discarded draft'; opened outlook-add-in-authentication-policy-requirements and read Mac release-note search excerpts. Mac documentation still says coordinates are added after Send.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[2]; summary; Why it matters",
+      "type": "absence",
+      "claim": "No separate admin UI or API switch for the new Outlook for Mac Meeting Options button is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Mac Meeting Options button disable PowerShell Exchange Teams meeting policy'; opened add-in requirements and searched Set-CsTeamsMeetingPolicy; read preferences-outlook excerpts. Found whole-meeting controls and the distinct Set up pane, not a separate switch for this button.",
+      "severity": "minor",
+      "fix": "Replace 'No new admin control; tell Mac users.' in the summary with 'No separate admin control for the button is documented at the time of writing (December 2026); tell Mac users.' Keep the narrower absence wording in controls[2]."
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the new Mac behaviour arrives automatically or requires action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Mac Teams Meeting Options 575293 rollout November 2026 default'; read roadmap description and add-in requirements, Mac preferences and release-note excerpts. None states the arrival default for this change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The documented Mac Teams Meeting button requires production build 16.24.414.0 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/outlook-add-in-authentication-policy-requirements",
+      "quote": "The Teams Meeting button in Outlook for Mac appears in the Outlook for Mac ribbon if Outlook is running production build 16.24.414.0 and later",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Prerequisites; rationale: cost",
+      "type": "licensing",
+      "claim": "The documented Mac Teams Meeting button requires Outlook activated with a Microsoft 365 or Office 365 client subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/outlook-add-in-authentication-policy-requirements",
+      "quote": "and is activated with a Microsoft 365 or Office 365 client subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The new option is classified as included under the existing Mac Outlook client subscription requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/outlook-add-in-authentication-policy-requirements",
+      "quote": "The Teams Meeting button in Outlook for Mac appears in the Outlook for Mac ribbon if Outlook is running production build 16.24.414.0 and later and is activated with a Microsoft 365 or Office 365 client subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "A licence requirement specific to the new Meeting Options button is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Mac Teams Meeting Options button licence subscription price meter' and 'Outlook Mac Teams Meeting Options button separate licence billing metered price'; opened add-in requirements and read Teams Premium excerpts. No separate entitlement for this button was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented for this feature at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Mac Teams Meeting Options button licence subscription price meter' and 'Outlook Mac Teams Meeting Options button separate licence billing metered price'; opened add-in requirements and read licensing search results. No meter for the button or draft-coordinate change was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Scope: Rollout; Open questions",
+      "type": "absence",
+      "claim": "Rollout mechanics and a revised target date for this change have not been published in the checked sources.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Mac Teams Meeting Options 575293 rollout November 2026 default'; read roadmap record, add-in requirements and returned Mac release-note excerpts. Found no channel, rollout window or revised target for this change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The Outlook add-in control is at Teams admin center > Meetings > Meeting policies > policy > Meeting scheduling > Outlook add-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "From the Teams admin center, expand Meetings > Meeting policies and choose the policy you want to update. ... Under Meeting scheduling ... toggle both Private meeting scheduling and Outlook add-in to Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowOutlookAddIn $False disables Outlook scheduling for the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "To restrict who can start and schedule private meetings, run the following script: ... Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowOutlookAddIn $False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].governs; Scope: Prerequisites; Governance controls",
+      "type": "applicability",
+      "claim": "Outlook add-in controls scheduling Teams meetings from Outlook on Windows, Mac, web and mobile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "This setting controls whether Teams meetings can be scheduled from within Outlook (Windows, Mac, web, and mobile).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Scope: Prerequisites",
+      "type": "default",
+      "claim": "The Outlook add-in policy setting is on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "The meeting scheduling policy settings are all turned on by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off Outlook add-in prevents users assigned the policy from scheduling Teams meetings in Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "When you turn off this setting, users can't schedule Teams meetings when they create a new meeting in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off a meeting policy setting also stops existing join links and conference IDs for meetings of that type working.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "The meeting join links and conference IDs of all existing meetings of that type that the user previously started or scheduled don't work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling Outlook add-in is not a button-only control because it prevents Teams meeting scheduling in Outlook altogether.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "When you turn off this setting, users can't schedule Teams meetings when they create a new meeting in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Who can bypass the lobby is at Teams admin center > Meetings > Meeting policies > policy > Meeting join & lobby > Who can bypass the lobby.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby",
+      "quote": "In the Teams admin center, expand Meetings and then select Meeting policies. Select the policy that you want to update. In the Meeting join & lobby sections, update the settings that you want to change: ... Who can bypass the lobby",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AutoAdmittedUsers EveryoneInCompany changes the policy's lobby admission default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity HrMeetingPolicy -AutoAdmittedUsers \"Everyone\" -AllowMeetNow $False ... Possible values are: ... EveryoneInCompany",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].governs; Risk assessment: Security & identity; rationale: risk",
+      "type": "applicability",
+      "claim": "The organiser's Who can bypass the lobby policy sets a default for the meeting's lobby behaviour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby",
+      "quote": "Who can bypass the lobby ... This is a per-organizer policy. ... This policy sets a default that your organizers can change through their Meeting options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "default",
+      "claim": "Who can bypass the lobby defaults to People in my org and guests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "| Who can bypass the lobby | People in my org and guests | Controls who can join a meeting directly and who must wait in the lobby until they're admitted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].note; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "role",
+      "claim": "Organisers and co-organisers can change the lobby bypass default in Meeting options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "This setting controls the default value of who can bypass the lobby in Meeting options; organizers and co-organizers can change this setting when they set up Teams meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; Risk assessment; Cost and licensing; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "A meeting template or sensitivity label can enforce a lobby bypass value that organisers could otherwise change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby",
+      "quote": "If you need to enforce these settings to a particular value, you can use a meeting template or sensitivity label (Teams Premium license required).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; Risk assessment; Cost and licensing; Governance guidance; Governance controls",
+      "type": "licensing",
+      "claim": "The documented template or sensitivity-label enforcement requires a Teams Premium licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby",
+      "quote": "you can use a meeting template or sensitivity label (Teams Premium license required).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Lobby policy changes can take up to 24 hours to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby",
+      "quote": "Changes can take up to 24 hours to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].scope; controls[1].scope; Governance controls",
+      "type": "applicability",
+      "claim": "Meeting policies are assigned to users, including the scheduling and organiser lobby policies discussed here.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "Meeting policies are used to control what features are available in meetings organized by users who have the policy assigned to them. Meeting policies also affect the meeting join experience of meeting participants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "When a delegate sends a meeting, the meeting policy applies to the person who granted the delegate permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "When a delegate authorized to send meeting invitations for someone else sends a meeting, the meeting policy applies to the person who granted the delegate permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "The Teams meeting policy only sets the defaults organisers start from.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+      "quote": "After any of the meeting policy settings are turned off, any user assigned to the policy can't start or schedule meetings of that type.",
+      "severity": "blocker",
+      "fix": "Replace 'the Teams meeting policy only sets the defaults they start from' with 'the Who can bypass the lobby policy setting supplies a default that organisers and co-organisers can change in Meeting options'. This narrows the statement to the documented default rather than claiming all meeting-policy controls are overridable."
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "No new data is reached by this change.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Outlook Mac Teams meeting draft discarded join link data access meeting options before send' and 'Outlook Mac Teams Meeting Options Mac new button no new data automatic meeting creation'; read roadmap and add-in requirements. Neither states the change's data-access boundaries.",
+      "severity": "major",
+      "fix": "Remove 'No new data is reached.' Keep the roadmap-supported description of join details appearing earlier without presenting a data-access assurance."
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature acts only when an organiser adds a Teams meeting and chooses options, with no change in autonomous actions.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Outlook Mac Teams Meeting Options Mac new button no new data automatic meeting creation'; read roadmap and add-in requirements. The roadmap describes the visible trigger and button, not an exhaustive account of background actions or whether choosing options is required.",
+      "severity": "major",
+      "fix": "Replace 'No change: the feature acts only when an organiser adds a Teams meeting and chooses options.' with 'The roadmap describes join details appearing when a Teams meeting is added to an Outlook for Mac event, and a button for changing its settings before sending.'"
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described what happens to the new Mac Teams meeting if the draft invite is discarded.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Mac Teams meeting draft discarded join link data access meeting options before send'; read roadmap, add-in requirements and returned draft troubleshooting excerpts. The troubleshooting concerns other Outlook scenarios, not discarded drafts under this new Mac behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Meeting options changes customise the meeting rather than changing the assigned policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/communication-services/concepts/interop/guest/teams-administration#meeting-options",
+      "quote": "Meeting options allow meeting organizer and coorganizers to customize the meeting experience before and during the meeting. Default values, editability, and visibility of individual features depend on the tenant configuration, policies, sensitivity label, and meeting template.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/azure/communication-services/concepts/interop/guest/teams-administration#meeting-options to sources for the general statement about meeting-level options."
+    },
+    {
+      "n": 43,
+      "where": "Governance guidance: Before rollout; At rollout",
+      "type": "default",
+      "claim": "Mac organisers will initially see their meeting policy defaults when they open Meeting options.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/azure/communication-services/concepts/interop/guest/teams-administration#meeting-options",
+      "quote": "Default values, editability, and visibility of individual features depend on the tenant configuration, policies, sensitivity label, and meeting template.",
+      "severity": "blocker",
+      "fix": "Replace the Before rollout lobby bullet with 'Review the Who can bypass the lobby default in those policies; Microsoft documents it as a default organisers and co-organisers can change in Meeting options.' Replace the test-account bullet with 'Confirm with a test Mac account that the join link appears in the draft and record which settings Meeting options shows.' These remove the guarantee that the new button opens with policy values alone."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T09:46:55.080Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=575293",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/outlook-add-in-authentication-policy-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can schedule Teams meetings from Outlook, Mac included",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Meeting scheduling",
+          "Outlook add-in"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can schedule Teams meetings from Outlook, Mac included",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Default for who can bypass the lobby, shown in Meeting options",
+        "docs": "https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Meeting join & lobby",
+          "Who can bypass the lobby"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Default for who can bypass the lobby, shown in Meeting options",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "Microsoft 365 (any plan) covers connector results in Microsoft Search; Copilot grounding needs the Microsoft 365 Copilot add-on or Microsoft 365 E7. With a Copilot Studio licence or Microsoft 365 Copilot pay-as-you-go, synced connectors serve agents only."
+  notes: "Microsoft 365 (any plan) covers connector results in Microsoft Search; Copilot grounding needs the Microsoft 365 Copilot add-on or Microsoft 365 E7. With Microsoft 365 plus a Copilot Studio licence, or Microsoft 365 Copilot pay-as-you-go, synced connectors support Microsoft Search and agents, but not Copilot grounding."
 audiences: ["m365-admin","service-owner","security"]
 tags: ["copilot-connectors","m365-copilot","copilot-search","extensibility","third-party-apps","identity"]
 sources:
@@ -103,19 +103,23 @@ changes:
     note: "New briefing: the monday.com connector, its licensing, default access and crawl settings, monday.com API limits and the admin centre controls."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 72 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected: the Copilot Visibility advice now says the toggle is documented for partner connectors and must be confirmed for monday.com; licensing notes now say Copilot Studio and pay-as-you-go cover Microsoft Search and agents, not Copilot grounding."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
-  unconfirmed: 1
+  claims: 87
+  confirmed: 87
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "53d93f8bdb6836d43118874dac3bcac1"
+  attempts: 0
+  hash: "2dd44c9fec084687502982d35a82eaa0"
 ---
 
 ## What's changing
@@ -152,7 +156,7 @@ If nobody acts, nothing is indexed: the connection exists only once an AI admini
 
 ## Cost and licensing
 
-**Licence.** The connectors prerequisites page states that the tenant must have Microsoft 365 licences and that the Copilot surfaces available depend on licensing. Its licensing table lists synced connectors in Microsoft Search for Microsoft 365 (any plan); Copilot grounding and agents for Microsoft 365 with the Microsoft 365 Copilot add-on, or Microsoft 365 E7; and agents only, without Copilot grounding, for a Copilot Studio licence or Microsoft 365 Copilot pay-as-you-go. The page says connector grounding in Copilot is included with Microsoft 365 Copilot licences and no extra charges apply, and that indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licences.
+**Licence.** The connectors prerequisites page states that the tenant must have Microsoft 365 licences and that the Copilot surfaces available depend on licensing. Its licensing table lists synced connectors in Microsoft Search for Microsoft 365 (any plan); Copilot grounding and agents for Microsoft 365 with the Microsoft 365 Copilot add-on, or Microsoft 365 E7; and Microsoft Search and agents, but not Copilot grounding, for Microsoft 365 with a Copilot Studio licence or Microsoft 365 Copilot pay-as-you-go. The page says connector grounding in Copilot is included with Microsoft 365 Copilot licences and no extra charges apply, and that indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licences.
 
 **Meter.** For agent usage on pay-as-you-go or Copilot Studio, the prerequisites page points to Copilot Studio's billing rates page; nothing specific to the monday.com connector is published there.
 
@@ -183,7 +187,7 @@ If nobody acts, nothing is indexed: the connection exists only once an AI admini
 
 ### After rollout
 - Widen or end the staged rollout from the **Staged Rollout** column once pilot users confirm that results respect board permissions.
-- Use the **Copilot Visibility** toggle to take the connection out of Copilot Search and Copilot Chat results if content needs to be withheld while it is reviewed.
+- Confirm whether Copilot Visibility is available for the monday.com connection before relying on it to withhold content: Microsoft documents the toggle for partner connectors, not this Microsoft-built connector.
 
 ## Governance controls
 
@@ -201,7 +205,7 @@ If nobody acts, nothing is indexed: the connection exists only once an AI admini
 </tbody>
 </table>
 
-All rows are in the Microsoft 365 admin center and need the AI administrator role. Access permissions, identity mapping, content filters and crawl intervals are set at creation through **Custom setup**; the deployment page describes them as defaults that can be customised. Staged rollout can be edited or ended later from **Your Connections**, and ending it shows results to all users who have access. Copilot Visibility hides results without stopping crawls. The manage page lists deleting a connection as supported for connectors by Microsoft. The Copilot connectors API in Microsoft Graph is documented for building custom connectors; Microsoft Learn documents no API for these settings on a monday.com connection at the time of writing (December 2026).
+All rows are in the Microsoft 365 admin center and need the AI administrator role. Access permissions, identity mapping, content filters and crawl intervals are set at creation through **Custom setup**; the deployment page describes them as defaults that can be customised. Staged rollout can be edited or ended later from **Your Connections**, and ending it shows results to all users who have access. For partner connectors, Copilot Visibility hides Copilot Search and Copilot Chat results without stopping crawls; its applicability to monday.com is not confirmed. The manage page lists deleting a connection as supported for connectors by Microsoft. The Copilot connectors API in Microsoft Graph is documented for building custom connectors; Microsoft Learn documents no API for these settings on a monday.com connection at the time of writing (December 2026).
 
 ## Open questions
 
@@ -216,10 +220,8 @@ cost: Low. Microsoft states synced connector indexing has no extra cost with Mic
 impact: Low. Only administrators are involved until a connection is created; afterwards, users with access to the monday.com items see them in Copilot and search results.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance guidance: After rollout; Governance controls / applicability: Administrators can use Copilot Visibility to withhold this monday.com connection's content from Copilot Search and Copilot Chat while reviewing it. | Found: Searched: 'monday.com connector Copilot Visibility Microsoft built connectors hide Copilot Search Chat'; read manage-connector, monday-deployment and monday-overview. Only partner-connector visibility is documented; no text establishes this action for monday.com. | Fix: Replace the After rollout visibility bullet with 'Confirm whether Copilot Visibility is available for the monday.com connection before relying on it to withhold content: Microsoft documents the toggle for partner connectors, not this Microsoft-built connector.' Replace 'Copilot Visibility hides results without stopping crawls' in Governance controls with 'For partner connectors, Copilot Visibility hides Copilot Search and Copilot Chat results without stopping crawls; its applicability to monday.com is not confirmed.' Keep the existing qualified control row and open question.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: With Copilot Studio or Microsoft 365 Copilot pay-as-you-go, synced connectors serve agents only. | Found: Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌. Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌ | Fix: Replace the last sentence of licensing.notes with 'With Microsoft 365 plus a Copilot Studio licence, or Microsoft 365 Copilot pay-as-you-go, synced connectors support Microsoft Search and agents, but not Copilot grounding.' The table at https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites limits 'agents only' to its Copilot grounding and agents column. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
+- [supported, minor] summary; Governance guidance; controls[5].note / behaviour: The monday.com connector is built by Microsoft. | Found: | monday.com | Microsoft | Allows organizations to integrate with monday.com for project and workflow management. | [monday.com connector](monday-overview) | | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft to sources to substantiate Microsoft as the monday.com connector's publisher. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft
 -->

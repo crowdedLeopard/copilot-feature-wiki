@@ -2,39 +2,44 @@
   "slug": "outlook-external-tag-in-contact-suggestions",
   "roadmapId": 483488,
   "title": "Outlook: External tag on contact suggestions when addressing email in new Outlook for Windows",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-05",
-  "version": 3,
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 2,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-05",
-    "reasons": [
-      "1 blocking finding (claim 24)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 49,
-    "confirmed": 48,
-    "unconfirmed": 1,
+    "claims": 55,
+    "confirmed": 55,
+    "unconfirmed": 0,
     "contradicted": 0,
-    "blocker": 1,
+    "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "Hold: the statement that communication is the only cost goes beyond the published evidence. The roadmap facts and existing Exchange commands check out, but an unpublished feature-specific charge is not proof that no other cost exists.",
+  "summary": "The briefing passes: the roadmap facts, product licensing and both Exchange PowerShell controls are supported. Independent searches found no documented switch or exception list for the contact-suggestion tag, and the page correctly distinguishes it from received-message identification and the External Recipients MailTip.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "New Outlook for Windows adds an External tag to contact suggestions in the dropdown when entering recipients in the email compose form.",
+      "claim": "This roadmap change is an Outlook feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "The change supplies an External label on external contact suggestions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "An \"External\" tag will be added to contact suggestions that appear in the dropdown when entering contacts in the email compose form in the new Outlook for Windows.",
@@ -42,19 +47,30 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "summary; What's changing; Why it matters; Governance guidance",
-      "type": "behaviour",
-      "claim": "The External tag gives a visual cue for external contacts while the user is choosing recipients, before sending.",
+      "n": 3,
+      "where": "What's changing; Why it matters; Risk assessment",
+      "type": "record",
+      "claim": "The tag appears in the contact-suggestion dropdown while entering recipients in the email compose form, before sending.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
-      "quote": "[GCC, GCC High] External tag in contact suggestions: An \"External\" tag is added to contact suggestions that appear in the dropdown when entering contacts in the email compose form.",
+      "source": "roadmap record",
+      "quote": "contact suggestions that appear in the dropdown when entering contacts in the email compose form",
       "severity": null,
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: status; summary; What's changing",
+      "n": 4,
+      "where": "title; Scope; Open questions; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap item names new Outlook for Windows, not classic Outlook or Outlook on the web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "An \"External\" tag will be added to contact suggestions that appear in the dropdown when entering contacts in the email compose form in the new Outlook for Windows. #newoutlookforwindows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
@@ -64,7 +80,18 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is May CY2025.",
@@ -75,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 8,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -86,21 +113,21 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: releasePhase; What's changing",
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The roadmap platform is Desktop.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"platforms\": [\"Desktop\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and does not list government clouds.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -108,31 +135,64 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "n": 11,
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap lists Desktop and describes new Outlook for Windows, not classic Outlook.",
+      "claim": "The roadmap modification timestamp is 2026-02-19T00:15:25.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]; \"in the new Outlook for Windows. #newoutlookforwindows\"",
+      "quote": "\"modified\": \"2026-02-19T00:15:25\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing",
+      "n": 12,
+      "where": "summary",
       "type": "date",
-      "claim": "The Government Cloud Channels release notes list the feature under May 30, 2025.",
+      "claim": "The tag was released in 2025.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
-      "quote": "May 30, 2025 ... [GCC, GCC High] External tag in contact suggestions",
+      "quote": "May 30, 2025 ... [GCC, GCC High] External tag in contact suggestions: An \"External\" tag is added to contact suggestions that appear in the dropdown when entering contacts in the email compose form.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
+      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
+      "claim": "The Government Cloud release note describes the suggestion label in the same terms as the roadmap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
+      "quote": "External tag in contact suggestions: An \"External\" tag is added to contact suggestions that appear in the dropdown when entering contacts in the email compose form.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "The Government Cloud release notes label the contact-suggestion tag for GCC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
+      "quote": "[GCC, GCC High] External tag in contact suggestions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "The Government Cloud release notes also label the contact-suggestion tag for GCC High.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
+      "quote": "[GCC, GCC High] External tag in contact suggestions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "availability",
       "claim": "The release-note entry is under version 20250509011.10.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
@@ -141,18 +201,18 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Scope; Open questions",
-      "type": "availability",
-      "claim": "The release-note entry labels the feature GCC and GCC High, not DoD.",
+      "n": 17,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Government Cloud release-note entry is dated May 30, 2025.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
-      "quote": "[GCC, GCC High] External tag in contact suggestions",
+      "quote": "May 30, 2025 ... Version: 20250509011.10 ... [GCC, GCC High] External tag in contact suggestions",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 18,
       "where": "What's changing; Scope",
       "type": "availability",
       "claim": "The release notes caution that new Outlook for Windows is currently scoped to GCC.",
@@ -163,21 +223,65 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 19,
       "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "GCC High and DoD labels can refer to Outlook on the web and do not establish Windows-app availability.",
+      "claim": "GCC High and DoD labels can refer to the web application and do not by themselves establish Windows-app availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
-      "quote": "However, many of the documented items may apply to the Outlook Web application as well, which explains the presence of GCC-High and DoD labels.",
+      "quote": "Outlook for Windows (new) is currently scoped to GCC. However, many of the documented items may apply to the Outlook Web application as well, which explains the presence of GCC-High and DoD labels.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 20,
+      "where": "What's changing; Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented how this tag classifies suggested contacts as external.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook external tag contact suggestions classification accepted remote domains AllowList exceptions; opened Government Cloud release notes, Set-ExternalInOutlook and MTO settings; none explains suggestion-tag classification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].ui; controls[0].api; summary; What's changing; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI, PowerShell parameter or policy is documented to enable or hide the External tag in contact suggestions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook External contact suggestions setting; new Outlook external tag contact suggestions PowerShell Set-OwaMailboxPolicy enable disable; opened Policy Management, Set-OwaMailboxPolicy, Set-OrganizationConfig, Set-ExternalInOutlook and MTO settings; no tag-specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The OWA mailbox-policy cmdlet reference has no parameter for the External tag on contact suggestions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook external tag contact suggestions PowerShell Set-OwaMailboxPolicy enable disable; fetched Set-OwaMailboxPolicy and searched its full text for contact suggestions, external and suggestion; no parameter for this tag.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The external sender-identification cmdlets have no contact-suggestion parameter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook external tag contact suggestions PowerShell Set-OwaMailboxPolicy enable disable; opened Get-ExternalInOutlook and Set-ExternalInOutlook in full; their parameter lists contain no contact-suggestion setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing; Scope: Rollout",
       "type": "behaviour",
-      "claim": "New Outlook feature delivery is service-delivered through release rings rather than controlled by client builds.",
+      "claim": "New Outlook feature delivery uses service-delivered release rings rather than client builds controlling new-feature delivery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/overview-new-outlook-windows",
       "quote": "New functionality is flighted to different release rings, as is the case for Microsoft 365 for the web. ... Build updates don’t go through the same channels as the classic Outlook for Windows system, nor do they control new feature delivery.",
@@ -185,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 25,
       "where": "Scope: Rollout",
       "type": "behaviour",
-      "claim": "Tenants or individual users can enroll in Targeted release for earlier access to new functionality.",
+      "claim": "Tenants or individual users can obtain early access to new Outlook features through Targeted release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/overview-new-outlook-windows",
       "quote": "Some tenants or individual users in organizations could opt to get early access to features by enrolling in the Targeted release.",
@@ -196,21 +300,54 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 26,
       "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "The tag arrives automatically for its intended new Outlook users without an administrator enabling it.",
+      "claim": "The suggestion-label change reaches its new Outlook users without a feature-specific administrator action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
-      "quote": "Features in these notes roll out to all versions automatically. ... An \"External\" tag is added to contact suggestions that appear in the dropdown when entering contacts in the email compose form.",
+      "quote": "An \"External\" tag is added to contact suggestions that appear in the dropdown when entering contacts in the email compose form. ... Features in these notes roll out to all versions automatically.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft has not described this contact-suggestion tag as blocking or warning on send.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"External tag in contact suggestions\"; \"Outlook\" \"contact suggestions\" \"external\" \"policy\"; opened Government Cloud release notes and the new Outlook DLP reference; the tag is a dropdown label, not a documented send-time action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "No allow list or partner-domain exception setting is documented for the suggestion tag.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook external tag contact suggestions classification accepted remote domains AllowList exceptions; opened Government Cloud release notes, Policy Management, Set-ExternalInOutlook and MTO settings; no suggestion-tag exception list found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft has not documented that the received-message identification allow list governs the suggestion tag.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook external tag contact suggestions classification accepted remote domains AllowList exceptions; opened Set-ExternalInOutlook, Get-ExternalInOutlook and Government Cloud release notes; AllowList is described for received messages, not suggestions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The tag is an included option in new Outlook for Windows under the product's desktop-app licensing requirement.",
+      "claim": "The tag is an included option inside new Outlook, whose work-account entitlement comes from the product's desktop-app licence requirement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -218,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users",
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; rationale: cost",
       "type": "licensing",
-      "claim": "Using new Outlook with a Microsoft 365 organizational email address requires a plan including the desktop apps, subject to the stated secondary-account qualification.",
+      "claim": "Using Outlook for Windows with a Microsoft 365 organisational address requires a qualifying plan that includes the desktop apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -229,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 32,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Once a qualifying desktop-app licensed account is in new Outlook, secondary accounts without desktop-app licenses can be added.",
+      "claim": "Once a qualifying desktop-app account is present, secondary accounts without desktop-app licences can be added.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1.",
@@ -240,120 +377,87 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 33,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 accounts with a Frontline license cannot be added to new Outlook.",
+      "claim": "Microsoft 365 accounts with a Frontline licence cannot be added to new Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook? No.",
+      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook? No. ... Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 34,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft publishes no separate licensing requirement specific to the suggestion tag.",
+      "claim": "No separate licence specific to this suggestion tag is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook external tag contact suggestions license; \"External tag\" \"contact suggestions\" licensing price meter classification. Opened Understand licensing in new Outlook for Windows and Government Cloud Channels release notes; no tag-specific license stated.",
+      "quote": "Searched: \"Outlook\" \"contact suggestions\" \"external\" \"license\"; new Outlook External tag contact suggestions pricing metering license prerequisites; opened Understand licensing in new Outlook and Government Cloud release notes; neither names a separate tag licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
+      "n": 35,
       "where": "Cost and licensing",
       "type": "absence",
       "claim": "Microsoft documents no meter for the suggestion tag.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"External tag\" \"contact suggestions\" licensing price meter classification. Opened licensing-options and release-notes-outlook-new-gc; neither documents a meter for the tag.",
+      "quote": "Searched: \"External tag\" \"contact suggestions\" licensing price meter prerequisites; new Outlook External tag contact suggestions pricing metering license prerequisites; opened the new Outlook licensing page and Government Cloud release notes; no tag meter found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 36,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no separate price or charge for the tag.",
+      "claim": "Microsoft publishes no separate price for the suggestion tag.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"External tag\" \"contact suggestions\" licensing price meter classification; Outlook external tag contact suggestions license. Opened Understand licensing in new Outlook for Windows and Government Cloud Channels release notes; no separate price stated.",
+      "quote": "Searched: new Outlook External tag contact suggestions pricing metering license prerequisites; \"External tag\" \"contact suggestions\" licensing price meter prerequisites; opened the product licensing page and Government Cloud release notes; no separate tag price found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "The only cost of the tag is time spent telling users and support staff what it means.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"External tag\" \"contact suggestions\" licensing price meter classification; Outlook external tag contact suggestions license. Opened licensing-options and release-notes-outlook-new-gc. Neither states that communication is the only cost or guarantees no other charge.",
-      "severity": "blocker",
-      "fix": "Replace 'The only cost is the time to tell users and support staff what the tag means' with 'The known indirect cost is time to tell users and support staff what the tag means.' In the cost rationale, replace 'so the only cost is a note to users' with 'the known indirect cost is a note to users'. Keep cost low and the narrower statement that no separate charge is published."
-    },
-    {
-      "n": 25,
-      "where": "controls[0].ui and controls[0].api; summary; What's changing; Governance controls",
+      "n": 37,
+      "where": "Scope: Prerequisites",
       "type": "absence",
-      "claim": "Microsoft documents no UI switch, API operation or policy specifically enabling or hiding the External tag in contact suggestions.",
+      "claim": "No prerequisites specific to the tag are documented beyond using new Outlook for Windows.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"External tag in contact suggestions\" default disable policy exceptions. Opened Policy Management, Set-OwaMailboxPolicy, Set-ExternalInOutlook, MTO settings and release notes; none identifies a suggestion-tag switch.",
+      "quote": "Searched: new Outlook External tag contact suggestions pricing metering license prerequisites; opened Government Cloud release notes, Overview of new Outlook and its licensing page; no tag-specific prerequisite beyond the documented product requirements found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
-      "where": "controls[0].note",
+      "n": 38,
+      "where": "controls[1].ui; controls[1].note; Governance controls table",
       "type": "absence",
-      "claim": "The Set-OwaMailboxPolicy reference has no parameter for the contact-suggestion External tag.",
+      "claim": "No UI is documented for tenant-wide enablement of external sender identification.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: contact suggestions and External throughout the fetched Set-OwaMailboxPolicy reference. External matches concern image proxy, SharePoint and document services; no contact-suggestion tag parameter appears.",
+      "quote": "Searched: external sender identification tenant enable admin center UI Set-ExternalInOutlook; opened Set-ExternalInOutlook and MTO settings; MTO provides suppression for members, not tenant-wide enablement; no enablement UI found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "controls[0].note",
-      "type": "absence",
-      "claim": "The external sender identification cmdlet references have no contact-suggestion parameter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Set-ExternalInOutlook contact suggestions external tag admin UI. Read complete Set-ExternalInOutlook and Get-ExternalInOutlook references; parameters are Identity, Enabled and AllowList for sender identification, with no contact-suggestion parameter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].ui; controls[1].note",
-      "type": "absence",
-      "claim": "No admin UI is documented for tenant-wide enablement of external sender identification.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"external sender identification\" \"admin center\" enable. Opened Set-ExternalInOutlook and MTO settings; MTO UI suppresses tags for MTO members, not tenant-wide enablement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[1].api",
+      "n": 39,
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "Set-ExternalInOutlook -Enabled $true enables tenant-wide external sender identification through Exchange PowerShell.",
+      "claim": "Exchange PowerShell Set-ExternalInOutlook -Enabled $true enables tenant-wide external sender identification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps",
-      "quote": "Set-ExternalInOutlook -Enabled $true ... This example enables external sender identification in supported versions of Outlook.",
+      "quote": "Set-ExternalInOutlook -Enabled $true ... This example enables external sender identification in supported versions of Outlook. ... the organization's GUID resolves automatically when you use this cmdlet.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 40,
       "where": "controls[1].note; Why it matters; Risk assessment; Governance controls",
-      "type": "applicability",
-      "claim": "External sender identification places an External icon on messages received from external senders.",
+      "type": "behaviour",
+      "claim": "External sender identification adds an External icon to messages from external senders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps",
       "quote": "$true: External sender identification in Outlook is enabled. An External icon is added in the area of the subject line of messages from external senders.",
@@ -361,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 41,
       "where": "controls[1].note; Risk assessment: Change & support; Governance controls",
       "type": "command",
-      "claim": "The AllowList parameter exempts specified senders or domains from identification on received messages.",
+      "claim": "The AllowList parameter exempts specified senders or sender domains from received-message external identification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps",
       "quote": "The AllowList parameter specifies exceptions to external sender identification in supported versions of Outlook. Messages received from the specified senders or senders in the specified domains don't receive native External sender identification.",
@@ -372,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[1].note",
+      "n": 42,
+      "where": "controls[1].note; Governance controls table",
       "type": "behaviour",
-      "claim": "After enablement, external sender identification can take 24 to 48 hours to appear.",
+      "claim": "After enablement, the received-message External icon can take 24 to 48 hours to appear.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps",
       "quote": "After an admin enables this setting, it can take between 24 and 48 hours for users to see the External icon in messages from external senders in supported versions of Outlook.",
@@ -383,54 +487,54 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[1].note; Why it matters; Governance controls",
+      "n": 43,
+      "where": "controls[1].note; Governance controls",
       "type": "absence",
-      "claim": "The external sender identification reference does not mention contact suggestions or document Enabled and AllowList as controls for their tag.",
+      "claim": "The external sender-identification reference does not mention contact suggestions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Set-ExternalInOutlook contact suggestions external tag admin UI. Opened complete Set-ExternalInOutlook and Get-ExternalInOutlook references; neither mentions contact suggestions or ties their Enabled and AllowList settings to the suggestion tag.",
+      "quote": "Searched: new Outlook external tag contact suggestions PowerShell Set-OwaMailboxPolicy enable disable; opened Set-ExternalInOutlook in full and checked for contact suggestions; it describes external identification on received messages, not suggestions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[2].ui",
+      "n": 44,
+      "where": "controls[2].ui; Governance controls table",
       "type": "absence",
-      "claim": "No tenant admin UI is documented for enabling the External Recipients MailTip.",
+      "claim": "No admin UI is documented for enabling the tenant's External Recipients MailTip.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Exchange Online external sender identification tenant enable admin center UI External Recipients MailTip organization enable settings UI. Read MailTips and Set-OrganizationConfig; found PowerShell and custom-tip UI, not this tenant switch.",
+      "quote": "Searched: External Recipients MailTip enable Exchange admin center UI MailTipsExternalRecipientsTipsEnabled; opened MailTips in Exchange Online and Set-OrganizationConfig; search UI results configure custom recipient MailTips, not this tenant-wide setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[2].api",
+      "n": 45,
+      "where": "controls[2].api; Governance controls table",
       "type": "command",
-      "claim": "Set-OrganizationConfig -MailTipsExternalRecipientsTipsEnabled $true enables External Recipients MailTips.",
+      "claim": "Set-OrganizationConfig -MailTipsExternalRecipientsTipsEnabled $true enables the External Recipients MailTip.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips",
-      "quote": "MailTips for external recipients must be enabled using the following PowerShell command: Set-OrganizationConfig -MailTipsExternalRecipientsTipsEnabled $true",
+      "quote": "By default, this MailTip is turned off. You can turn it on using the Set-OrganizationConfig cmdlet. ... MailTips for external recipients must be enabled using the following PowerShell command: Set-OrganizationConfig -MailTipsExternalRecipientsTipsEnabled $true",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 46,
       "where": "controls[2].note; Governance controls",
       "type": "default",
       "claim": "The External Recipients MailTip is off by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips",
-      "quote": "By default, this MailTip is turned off. You can turn it on using the Set-OrganizationConfig cmdlet.",
+      "quote": "External Recipients ... By default, this MailTip is turned off. You can turn it on using the Set-OrganizationConfig cmdlet.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 47,
       "where": "controls[2].note; Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "The External Recipients MailTip warns the sender during composition when an external recipient is added.",
+      "claim": "The External Recipients MailTip informs the composing sender that adding an external recipient will send the message outside the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips",
       "quote": "The sender adds an external recipient or a distribution group that contains external recipients. The MailTip informs the sender that the message will leave the organization, which can help them make the correct decisions about wording, tone, and content.",
@@ -438,32 +542,21 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[2].note",
+      "n": 48,
+      "where": "controls[2].note; Governance controls",
       "type": "absence",
       "claim": "The External Recipients MailTip is not documented as a control over the contact-suggestion tag.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook External tag contact suggestions 483488 licensing release notes externalinoutlook MailTipsExternalRecipientsTipsEnabled. Opened MailTips, Set-OrganizationConfig and release notes; none links the MailTip switch to the suggestion tag.",
+      "quote": "Searched: \"Outlook\" \"contact suggestions\" \"external\" \"policy\"; External Recipients MailTip enable Exchange admin center UI MailTipsExternalRecipientsTipsEnabled; opened MailTips and Set-OrganizationConfig; neither connects that setting to suggestion-tag display.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Get-ExternalInOutlook shows whether the organization's external sender identification is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-externalinoutlook?view=exchange-ps",
-      "quote": "Enabled: True means the feature is enabled; False means the feature is disabled. ... Get-ExternalInOutlook ... This example returns the settings of the external sender identification feature for the organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Governance controls",
+      "n": 49,
+      "where": "Governance controls: permissions",
       "type": "role",
-      "claim": "Running Set-ExternalInOutlook requires assigned Exchange permissions identified through the reference's permissions guidance.",
+      "claim": "Running Set-ExternalInOutlook requires assigned Exchange permissions identified through its reference.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps",
       "quote": "You need to be assigned permissions before you can run this cmdlet. ... To find the permissions required to run any cmdlet or parameter in your organization, see Find the permissions required to run any Exchange cmdlet.",
@@ -471,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Governance controls",
+      "n": 50,
+      "where": "Governance controls: permissions",
       "type": "role",
-      "claim": "Running Set-OrganizationConfig requires assigned Exchange permissions identified through the reference's permissions guidance.",
+      "claim": "Running Set-OrganizationConfig requires assigned Exchange permissions identified through its reference.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig?view=exchange-ps",
       "quote": "You need to be assigned permissions before you can run this cmdlet. ... To find the permissions required to run any cmdlet or parameter in your organization, see Find the permissions required to run any Exchange cmdlet.",
@@ -482,43 +575,21 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "What's changing; Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented how the contact-suggestion tag determines that a contact is external.",
+      "n": 51,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-ExternalInOutlook reads the organisation's external sender-identification configuration.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"External tag\" \"contact suggestions\" licensing price meter classification. Read release notes, MailTips and MTO settings; no suggestion-tag classification rule is stated.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-externalinoutlook?view=exchange-ps",
+      "quote": "Get-ExternalInOutlook ... This example returns the settings of the external sender identification feature for the organization. ... Enabled: True means the feature is enabled; False means the feature is disabled.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "The published description does not say that the suggestion tag blocks or warns on send.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook external tag contact suggestions; \"External tag in contact suggestions\" default disable policy exceptions. Opened Government Cloud Channels release notes and read roadmap record; both describe a dropdown label, not a send-time block or warning.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Change & support; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "Microsoft documents no allow list or exception setting specifically for the suggestion tag.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"External tag in contact suggestions\" default disable policy exceptions. Opened Set-ExternalInOutlook, Set-OwaMailboxPolicy, MTO settings and Policy Management; no exception setting identified for suggestions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "When external tags are enabled, MTO group admins can choose to suppress them for members of the multitenant organization.",
+      "n": 52,
+      "where": "Governance controls: MTO paragraph",
+      "type": "applicability",
+      "claim": "Where a tenant enabled Outlook external tags, MTO group admins can choose to suppress them for multitenant-organisation members.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/manage-multitenant-org-settings",
       "quote": "If a tenant has enabled external tags in Outlook to help users identify content from external tenants, MTO group admins can now choose to suppress these tags for members of the multitenant organization.",
@@ -526,21 +597,21 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Governance controls",
+      "n": 53,
+      "where": "Governance controls: MTO paragraph",
       "type": "absence",
       "claim": "The MTO external-tag suppression page does not mention contact suggestions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Set-ExternalInOutlook contact suggestions external tag admin UI. Opened and read Manage multitenant org settings, including Manage Outlook external tag removal for MTO members; no contact-suggestion mention or explicit coverage.",
+      "quote": "Searched: new Outlook external tag contact suggestions classification accepted remote domains AllowList exceptions; fetched Manage multitenant org settings and searched its text for external tag, suppress and contact suggestions; no suggestion-specific statement.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 54,
       "where": "Why it matters",
       "type": "applicability",
-      "claim": "Purview data loss prevention is an existing control for email in new Outlook.",
+      "claim": "Purview DLP is an existing control available in new Outlook, separate from the suggestion label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
       "quote": "New Outlook now supports data loss prevention (DLP) policy tips with commonly used predicates and exceptions, advanced classifiers, and override capabilities.",
@@ -548,37 +619,26 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 55,
       "where": "Open questions",
       "type": "behaviour",
-      "claim": "Outlook on the web provides new Outlook's experience.",
+      "claim": "Outlook on the web provides the experience used by new Outlook for Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/overview-new-outlook-windows",
       "quote": "The experience is provided by Outlook on the web but is given access to local machine resources through the Native Windows Integration Component.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Scope: Prerequisites",
-      "type": "absence",
-      "claim": "No additional feature-specific prerequisites are documented beyond using new Outlook for Windows.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook external tag contact suggestions license; Outlook external tag contact suggestions. Opened licensing-options, overview-new-outlook-windows and Government Cloud Channels release notes; no prerequisite specific to the tag beyond its new Outlook surface.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-05T06:54:55.212Z",
+    "at": "2026-12-05T09:46:53.115Z",
     "summary": {
       "links": 12,
-      "unreachable": 11,
+      "unreachable": 0,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -589,58 +649,58 @@
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/overview-new-outlook-windows",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-externalinoutlook?view=exchange-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig?view=exchange-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/enterprise/manage-multitenant-org-settings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/enterprise/manage-multitenant-org-settings#manage-outlook-external-tag-removal-for-mto-members",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -649,18 +709,18 @@
         "side": "api",
         "governs": "Whether external sender identification is enabled tenant-wide (existing control)",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-ExternalInOutlook",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether senders are warned when they add an external recipient (External Recipients MailTip)",
         "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-OrganizationConfig",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -682,6 +742,12 @@
       "date": "2026-12-05",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-05",
+      "status": "held",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

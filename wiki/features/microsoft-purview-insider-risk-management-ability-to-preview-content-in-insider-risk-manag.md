@@ -87,15 +87,17 @@ changes:
     note: "Corrected Scope: Content preview is described as covering supported activities, including the listed SharePoint, OneDrive for Business and Exchange activities, rather than those activities only."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -193,8 +195,8 @@ cost: Low. The only cost the sources show is admin and analyst time, plus the In
 impact: Low. The documented preview is an investigator-facing capability inside Insider Risk Management alerts.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Where / availability: The Activity explorer tab is available for alerts in both the Standard and Triage Agent dashboard views. | Found: The **Activity explorer** tab is available for alerts in both dashboard views. / The ability to toggle between the Triage Agent and classic alert dashboards is no longer available. Both alert types appear in a single unified view. | Fix: After the sentence about both dashboard views, add: "The same Learn page also describes a unified alert experience that combines the classic and agent-triaged alerts and removes the dashboard toggle." In Scope, remove "in both the Standard and Triage Agent dashboard views,". Source: https://learn.microsoft.com/purview/insider-risk-management-activities#alerts-preview. | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
+- [supported, minor] What's changing: second paragraph; Scope: Where / availability: The Activity explorer tab is available for alerts in both Standard and Triage Agent dashboard views. | Found: The **Activity explorer** tab is available for alerts in both dashboard views. / The ability to toggle between the Triage Agent and classic alert dashboards is no longer available. Both alert types appear in a single unified view. | Fix: After the sentence about both dashboard views, add: "The same Learn page also describes a unified alert experience that combines classic and agent-triaged alerts and removes the dashboard toggle." In Scope: Where, remove "in both the Standard and Triage Agent dashboard views,". | Source: https://learn.microsoft.com/purview/insider-risk-management-activities
 -->

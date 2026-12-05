@@ -72,15 +72,17 @@ changes:
     note: "Corrected the cost rating to medium to match the paid add-on Copilot licence voice requires, and removed an unsupported comparison with earlier Copilot behaviour in Outlook mobile."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -173,8 +175,8 @@ cost: Medium. Voice currently requires a Microsoft Copilot licence, and Microsof
 impact: Medium. Users of Outlook for iOS and Android who hold a Copilot licence notice it; others do not see voice, according to Microsoft's FAQ.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Microsoft describes Microsoft 365 Copilot as a paid add-on, supporting the add-on licensing model and medium cost. | Found: For users with the paid add-on Microsoft 365 Copilot license, they can toggle between web and work within the Microsoft Copilot app. | Fix: Add to licensing notes and the Licence paragraph: "Microsoft's licensing page also says Microsoft 365 E7 includes Copilot, so a separate Copilot add-on is not required for that plan." Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, which states "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on". Qualify the cost rationale as "Medium for users needing the paid Copilot add-on; Microsoft 365 E7 includes Copilot." | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Microsoft 365 Copilot has a paid add-on licensing route, supporting the page's add-on model. | Found: For users with the paid add-on Microsoft 365 Copilot license, they can toggle between web and work within the Microsoft Copilot app. | Fix: Keep the documented add-on route, but add to licensing.notes and the Licence paragraph: "Microsoft's licensing page also says Microsoft Copilot is available with Microsoft 365 E7, so E7 users do not need a separate Copilot add-on." Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, read in this run, which says "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on". Change the cost rationale's opening to "Medium for users needing the paid Copilot add-on; Microsoft 365 E7 includes Copilot." | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
 -->

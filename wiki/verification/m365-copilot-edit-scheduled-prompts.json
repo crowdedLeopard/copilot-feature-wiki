@@ -1,0 +1,681 @@
+{
+  "slug": "m365-copilot-edit-scheduled-prompts",
+  "roadmapId": 531912,
+  "title": "Microsoft Copilot: edit the schedule of a scheduled prompt",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "2 blocking findings (claims 50, 51)"
+    ]
+  },
+  "counts": {
+    "claims": 52,
+    "confirmed": 49,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 1,
+    "minor": 6
+  },
+  "summary": "Hold: the briefing overstates licence removal as removing Copilot entirely and licensing as the only access-control lever. The roadmap facts, retirement deadline and listed commands are supported, but the assurances about unchanged data access need narrowing and the conflicting user-experience documentation needs acknowledging.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; title",
+      "type": "record",
+      "claim": "Users can edit the schedule of an existing scheduled Copilot prompt.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enable customers to edit the scheduled prompt schedule",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing: rather than only setting it once",
+      "type": "behaviour",
+      "claim": "The change lets users adjust an existing schedule rather than having to set it again.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#april-7,-2026",
+      "quote": "You can now adjust the timing of scheduled prompts instead of deleting and recreating them.",
+      "severity": "minor",
+      "fix": "Replace 'rather than only setting it once' with 'rather than deleting and recreating it', and add https://learn.microsoft.com/microsoft-365/copilot/release-notes#april-7,-2026 to sources."
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-03-09T23:15:17.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-09T23:15:17\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; licensing.notes; controls[0].note; Why it matters; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Scheduled tasks are available to all users with a Microsoft Copilot license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "This feature is available to all users with a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Managing scheduled prompts requires the Microsoft Copilot license in the Copilot subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "To manage scheduled prompts, you need the Microsoft Copilot license in the Copilot subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Schedule editing is included in the license that covers scheduled prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "This feature is available to all users with a Microsoft Copilot license. There is no separate policy setting for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "licensing.notes; Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No separate price or meter for scheduled prompts or schedule editing is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot scheduled prompts licensing billing price meter. Read learn.microsoft.com/copilot/manage/scheduled-prompts, /copilot/plan/copilot-license-options and /copilot/plan/pay-as-you-go-meters; no separate scheduling or editing meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The scheduling capability reaches licensed users without administrator enablement, so its default state is on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "This feature is available to all users with a Microsoft Copilot license. There is no separate policy setting for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].ui; controls[0].api; summary; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No separate tenant UI setting or API to disable new scheduled tasks and their schedule editing is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot scheduled tasks admin disable policy Microsoft Graph API; site:learn.microsoft.com/graph scheduled Copilot prompts tasks policy. Read /copilot/manage/scheduled-prompts and /copilot/implement/configure-copilot-admin-center; no separate switch or API found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Licenses can be assigned in Microsoft 365 admin center through Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page. Select a product. On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].governs; controls[1].note; Governance guidance",
+      "type": "applicability",
+      "claim": "License assignment governs entitlement to the licensed Copilot scheduling feature rather than scheduling alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "To manage scheduled prompts, you need the Microsoft Copilot license in the Copilot subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No administrator UI for the legacy inventory by user is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot scheduled prompts inventory admin center Power Platform user interface. Read learn.microsoft.com/copilot/manage/scheduled-prompts and /copilot/manage/scheduled-prompts-inventory; tenant and per-user inventory are documented as PowerShell scripts, not an admin UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": ".\\Get-CopilotActions.ps1 -EnvironmentId <EnvironmentId> -UserId <UserId> lists the specified user's legacy scheduled prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts-inventory",
+      "quote": ".\\Get-CopilotActions.ps1 -EnvironmentId abc123-a100-xyz000-12345 -UserId abc123-a100-xyz000-12345\nThe console output displays the list of Copilot scheduled prompts belonging to the specified user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].note; Cost and licensing; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Legacy inventory requires the Power Platform Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts-inventory",
+      "quote": "Assign the Power Platform Administrator role to your user in the Azure portal for the tenant on which you want to perform operations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Scope: Admin roles",
+      "type": "role",
+      "claim": "The inventory administrator also needs the System Administrator role on the scheduled prompts environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts-inventory",
+      "quote": "To get the System Administrator role on the Copilot scheduled prompts environment, follow these steps:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Governance controls: inventory modules",
+      "type": "command",
+      "claim": "The inventory scripts require the Az.Accounts module.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts-inventory",
+      "quote": "Install the Az.Accounts and Microsoft.PowerApps.Administration.PowerShell modules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Governance controls: inventory modules",
+      "type": "command",
+      "claim": "The inventory scripts require the Microsoft.PowerApps.Administration.PowerShell module.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts-inventory",
+      "quote": "Install the Az.Accounts and Microsoft.PowerApps.Administration.PowerShell modules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].note; Governance controls; Open questions",
+      "type": "applicability",
+      "claim": "The inventory covers legacy Power Platform prompts, not new scheduled tasks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "Inventory legacy scheduled prompts\nImportant\nThis inventory is not used for new scheduled tasks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Open questions: inventory from 1 January 2027",
+      "type": "date",
+      "claim": "Microsoft says scheduled tasks will not appear in the legacy inventory going forward from January 1, 2027.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts-inventory",
+      "quote": "The new scheduled tasks experience does not use Power Platform, so going forward, starting January 1, 2027 scheduled tasks will not appear in this inventory.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing: surfaces; Scope: Surfaces",
+      "type": "availability",
+      "claim": "The admin page describes scheduled prompts across Microsoft Teams, Office.com chat and Microsoft Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "Microsoft Copilot scheduled prompts let users automate Copilot interactions at specified times and frequencies across Microsoft Teams, Office.com chat, and Microsoft Outlook.",
+      "severity": "minor",
+      "fix": "Add after the surfaces statement: 'The linked Microsoft Support article describes the new scheduled tasks initial release as web and desktop, excluding Teams, Outlook and mobile; these Microsoft pages disagree on surfaces.' Cite https://support.microsoft.com/topic/29dfd5fb-211a-4515-88a6-730b8074e489."
+    },
+    {
+      "n": 29,
+      "where": "What's changing: Work IQ; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "The admin page says users can create or manage scheduled prompts only in the Work IQ tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "Scheduled Prompts is available only in the Work IQ tab in Microsoft Copilot. Users won't see the option to create or manage scheduled prompts outside of the Work IQ tab.",
+      "severity": "minor",
+      "fix": "Add: 'The linked Microsoft Support article instead describes Task Hub: select the Task icon in the left sidebar header, then the Scheduled tab. It warns that the new Home experience is still rolling out, so the UI may differ.' Cite https://support.microsoft.com/topic/29dfd5fb-211a-4515-88a6-730b8074e489."
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Risk assessment; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Scheduled tasks support up to 10 active schedules per user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "Scheduled tasks support up to 10 active and 50 total schedules per user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Risk assessment; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Scheduled tasks support up to 50 total schedules per user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "Scheduled tasks support up to 10 active and 50 total schedules per user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing: back end",
+      "type": "behaviour",
+      "claim": "New scheduled tasks no longer use a Power Platform environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "Scheduled tasks no longer use a Power Platform environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Scope; rationale: cost",
+      "type": "date",
+      "claim": "Legacy Power Platform scheduled prompts retire on December 31, 2026 and do not run after that date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "Power Platform scheduled prompts will be retired on December 31, 2026, and will no longer run after that date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Why it matters; Cost and licensing; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "Owners must recreate legacy schedules as new scheduled tasks before retirement to keep them active.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "Users who want a schedule to remain active must create it again as a new scheduled task before then.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing: earlier responses",
+      "type": "behaviour",
+      "claim": "Responses from earlier runs remain in users' Copilot chat history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "This change does not result in data loss: responses from earlier runs remain available in users' Copilot chat history.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters: no administrator action",
+      "type": "behaviour",
+      "claim": "Microsoft says no administrator action is required for the scheduling back-end change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "No administrator action or policy change is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; Governance controls: connected experiences",
+      "type": "applicability",
+      "claim": "Allow the use of connected experiences in Office applies to legacy Power Platform prompts until retirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "Until legacy scheduled prompts are retired on December 31, 2026, legacy scheduled prompts remain subject to connected experiences settings detailed below:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling Allow the use of connected experiences in Office does not control new scheduled tasks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "Scheduled tasks are not a connected experience and are not controlled by the Allow the use of connected experiences in Office policy setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Change & support; Scope: Legacy prompts",
+      "type": "behaviour",
+      "claim": "Public-preview scheduled prompts continue running in Power Automate until they expire.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "If you scheduled a prompt during the public preview, it continues to run in Power Automate until it expires before December 31st 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Public-preview prompts do not appear on the Microsoft Copilot scheduled prompts page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "You don't see these prompts in the Microsoft Copilot scheduled prompts page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Users view or manage preview-era legacy prompts in Power Automate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "To view or manage these legacy prompts, use Power Automate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Legacy prompts",
+      "type": "behaviour",
+      "claim": "The legacy scheduled prompts environment is named Microsoft 365 by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts-inventory",
+      "quote": "Select the Microsoft 365 environment. This value is the default name for the Copilot scheduled prompts environment. Your tenant might use a different name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Scheduled task data is processed and stored within the Microsoft 365 compliance boundary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "Scheduled task data is processed and stored within the Microsoft 365 compliance boundary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Changing a scheduled prompt's time or frequency does not change what Copilot can read.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot edit scheduled prompts schedule permissions sign in data access; scheduled prompts data access editing. Read /copilot/manage/scheduled-prompts, release-notes April 7 and support topic 29dfd5fb-211a-4515-88a6-730b8074e489; none states unchanged read access after schedule editing.",
+      "severity": "major",
+      "fix": "Remove 'No change from editing: changing the time or frequency does not change what Copilot can read.' Keep the separately supported sentence about the Microsoft 365 compliance boundary."
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "Users edit the schedules of their own Copilot prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#april-7,-2026",
+      "quote": "Users can now edit the schedule of their Copilot prompts, giving them more flexibility and control.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-365/copilot/release-notes#april-7,-2026 to sources for the statement about users editing their own schedules."
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Learn describes no new permissions or sign-in step specifically for schedule editing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot edit scheduled prompts schedule permissions sign in data access; scheduled prompts edit permissions. Read learn.microsoft.com/copilot/manage/scheduled-prompts and the April 7, 2026 release-notes excerpt; neither documents new editing-specific permissions or sign-in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Scheduled prompts run automatically at chosen times without the user needing to run each prompt manually.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/topic/29dfd5fb-211a-4515-88a6-730b8074e489",
+      "quote": "If you created a useful Copilot prompt and you'd like to keep using it, you can schedule it to run automatically. No need to remember to run it each time. Just set the time and frequency, and Copilot will take care of the rest.",
+      "severity": "minor",
+      "fix": "Add https://support.microsoft.com/topic/29dfd5fb-211a-4515-88a6-730b8074e489 to sources for automatic scheduled execution."
+    },
+    {
+      "n": 48,
+      "where": "What's changing: editing screen documentation",
+      "type": "absence",
+      "claim": "Learn does not describe the editing screen itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: scheduled prompts edit schedule screen; Copilot edit scheduled prompts schedule permissions sign in data access. Read /copilot/manage/scheduled-prompts and the April 7 release-notes excerpt: basic editing steps exist, but no description of the editing screen's fields or labels was found.",
+      "severity": "minor",
+      "fix": "Narrow the sentence to: 'The admin page points to Microsoft Support for the user experience; the April 7, 2026 Learn release notes give basic steps to open the scheduled prompts list, select a prompt, adjust its schedule and save.' Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes#april-7,-2026."
+    },
+    {
+      "n": 49,
+      "where": "Governance controls: deletion script",
+      "type": "command",
+      "claim": "The inventory page publishes a script to delete legacy scheduled prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts-inventory",
+      "quote": "Remove-CopilotActions.ps1\n[string]$EnvironmentId,\n[string]$DataverseId\nInvoke-RestMethod -Uri $deleteUri -Headers $headers -Method Delete",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls: only documented lever",
+      "type": "applicability",
+      "claim": "The Microsoft Copilot license is the only documented lever on who can schedule and edit prompts.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps",
+      "quote": "Verify that proxies, firewalls, Conditional Access, tenant restrictions, and app-control policies don't block the Copilot app.",
+      "severity": "blocker",
+      "fix": "Replace the categorical 'only documented lever' clause with: 'the Microsoft Copilot licence governs entitlement to schedule and edit prompts'. Microsoft documents other controls over access to the app, even though the scheduling page states there is no separate scheduling policy."
+    },
+    {
+      "n": 51,
+      "where": "Governance controls: removing the license",
+      "type": "licensing",
+      "claim": "Removing the Microsoft Copilot license removes Copilot, not only scheduling.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
+      "severity": "blocker",
+      "fix": "Remove 'and removing it removes Copilot, not only scheduling'. Keep the narrower supported statement that the Microsoft Copilot license governs entitlement to scheduled prompts; do not imply that removing the add-on eliminates every Copilot capability."
+    },
+    {
+      "n": 52,
+      "where": "What's changing: user-experience support article",
+      "type": "behaviour",
+      "claim": "The admin page points to a Microsoft Support article for the scheduled prompts user experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "For more information about the user experience in Microsoft Copilot, see Schedule Copilot prompts.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T09:46:54.699Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/scheduled-prompts-inventory",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=531912",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users hold a Microsoft Copilot licence, and so can schedule and edit prompts",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users hold a Microsoft Copilot licence, and so can schedule and edit prompts",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Inventory of legacy Power Platform scheduled prompts by user",
+        "docs": "https://learn.microsoft.com/copilot/manage/scheduled-prompts-inventory",
+        "reachable": true,
+        "token": "Get-CopilotActions",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

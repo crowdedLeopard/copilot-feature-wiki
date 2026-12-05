@@ -12,7 +12,7 @@ platforms: ["Desktop","Web"]
 targetDate: "April CY2027"
 previewDate: null
 risk: "medium"
-cost: "low"
+cost: "variable"
 impact: "medium"
 defaultState: "unknown"
 action: "review"
@@ -39,6 +39,12 @@ sources:
     kind: "learn"
   - title: "Plan security, compliance, and governance"
     url: "https://learn.microsoft.com/sharepoint/dev/embedded/plan/security-compliance-governance"
+    kind: "learn"
+  - title: "Choose a billing model"
+    url: "https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model"
+    kind: "learn"
+  - title: "What is SharePoint Embedded?"
+    url: "https://learn.microsoft.com/sharepoint/dev/embedded/overview"
     kind: "learn"
   - title: "Inventory of Ink Canvas canvases and the containers that hold them (SharePoint admin center)"
     url: "https://learn.microsoft.com/sharepoint/dev/embedded/admin/manage-containers-sharepoint-admin-center"
@@ -107,19 +113,23 @@ changes:
     note: "New briefing: Ink Canvas stores canvases in SharePoint Embedded; covers the InkCanvasAdmin cmdlets for inventory, export, erasure and transfer."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected: cost is now variable, citing SharePoint Embedded's published meters and storage-entitlement rule; fixed the Get-InkCanvas -OutputPath example; named the five cmdlets that take -ContainerTypeId."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 59
+  claims: 74
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 5
-  attempts: 1
-  hash: "a17e34f1feabf7888cb7a1a4a0f1a44c"
+  contradicted: 3
+  attempts: 2
+  hash: "ddac1978d465cfcecda2e8516f438f41"
 ---
 
 ## What's changing
@@ -158,7 +168,7 @@ Microsoft has not stated what happens on arrival: whether Ink Canvas appears for
 
 **Licence:** not yet published. Microsoft Learn has no Ink Canvas feature or licensing page at the time of writing (December 2026), and the roadmap item names only "Microsoft 365". Because the roadmap description includes Copilot, check whether any part of Ink Canvas needs a Microsoft 365 Copilot licence or draws on a meter when Microsoft publishes it.
 
-**Meter and storage:** not yet published. Microsoft has not said how the Ink Canvas SharePoint Embedded container type is billed or whether canvases count against the tenant's storage.
+**Meter and storage:** SharePoint Embedded publishes storage, archived storage, API transaction and egress meters ([Choose a billing model](https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model)). Which tenant pays for Ink Canvas's container type is not yet published. SharePoint Embedded storage does not count against Microsoft 365 storage entitlements ([What is SharePoint Embedded?](https://learn.microsoft.com/sharepoint/dev/embedded/overview)).
 
 **Indirect costs:** admin time to register the app the InkCanvasAdmin module needs, install the module and Node.js, and add canvas steps to data subject request and leaver procedures.
 
@@ -182,7 +192,7 @@ Microsoft has not stated what happens on arrival: whether Ink Canvas appears for
 ### At rollout
 - Watch Message center for the post on this roadmap item, which should state whether Ink Canvas is on by default and whether an admin setting exists.
 - Open SharePoint admin center > SharePoint Embedded > Active containers and use the Application name filter to find the containers Ink Canvas creates.
-- Run Get-InkCanvas -All -OutputPath to take a first inventory of canvases, owners and sizes.
+- Run Get-InkCanvas -All -OutputPath <JSON file path> to take a first inventory of canvases, owners and sizes.
 
 ### After rollout
 - Re-run Get-InkCanvas -All on a schedule to track canvas count and storage growth.
@@ -205,7 +215,7 @@ Microsoft has not stated what happens on arrival: whether Ink Canvas appears for
 
 Microsoft Learn documents no setting that turns Ink Canvas on or off, for the whole tenant or for chosen users, at the time of writing (December 2026). The documented controls act on canvases once they exist.
 
-- The InkCanvasAdmin cmdlets need the Global Administrator or SharePoint Administrator role and an app registration with Sites.FullControl.All and FileStorageContainer.Selected application permissions. Each takes -ContainerTypeId, which the reference describes as "The SharePoint Embedded container type ID for Ink Canvas".
+- The InkCanvasAdmin cmdlets need the Global Administrator or SharePoint Administrator role and an app registration with Sites.FullControl.All and FileStorageContainer.Selected application permissions. Get-InkCanvas, Export-InkCanvas, Remove-InkCanvas, Set-InkCanvasOwner and Invoke-TransferAllInkCanvases take -ContainerTypeId, which the reference describes as "The SharePoint Embedded container type ID for Ink Canvas".
 - The SharePoint admin center pages work on whole containers, not single canvases, and need the SharePoint Embedded Administrator or Global Administrator role.
 - Purview applies to canvases through SharePoint Embedded: retention policies and eDiscovery searches scoped to all SharePoint sites include SharePoint Embedded containers, and SharePoint Embedded operations are recorded in the unified audit log with ContainerTypeId, which lets an auditor separate Ink Canvas activity. See [/concepts/auditing/](/concepts/auditing/) and [/concepts/ediscovery/](/concepts/ediscovery/).
 - Whether Remove-InkCanvas respects a retention policy or hold on the container is not stated.
@@ -214,22 +224,22 @@ Microsoft Learn documents no setting that turns Ink Canvas on or off, for the wh
 
 - Will Ink Canvas be on by default for users when it reaches general availability, and will Microsoft add a tenant or per-user switch in the Microsoft 365 admin center or Cloud Policy? Watch Message center for this roadmap item.
 - Which licence covers Ink Canvas, and does its Copilot part need a Microsoft 365 Copilot licence or consume Copilot Credits?
-- Is the Ink Canvas container type billed to the tenant, and do canvases count against the tenant's SharePoint storage?
+- Is the Ink Canvas container type billed to the tenant?
 - What happens to a user's canvases when the account is deleted without a transfer?
 - Does Remove-InkCanvas honour a Purview retention policy or eDiscovery hold on the user's container?
 
 <!-- rationale
 risk: Medium. Canvases are new user content in SharePoint Embedded containers, and Microsoft Learn documents no switch to turn Ink Canvas off; the documented admin tools list, export, transfer and delete canvases after they exist.
-cost: Low. The only cost the sources show is admin time to set up the InkCanvasAdmin module and its app registration. Licensing for Ink Canvas, including its Copilot part, is not yet published.
+cost: Variable. SharePoint Embedded publishes storage, archived storage, API transaction and egress meters. Which tenant pays for Ink Canvas and which user licence covers it are not yet published.
 impact: Medium. The roadmap targets desktop and web, and the people who notice are those who take notes with a pen or touch screen; Microsoft has not stated whether it appears for them by default.
 -->
 
 <!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Meter and storage / absence: The meter for Ink Canvas's SharePoint Embedded storage is not yet published. | Found: Both standard billing container types and pass-through billing container types use the same meters. Storage consumption includes files and documents with their metadata and versions, in both active and archived states. | Fix: Replace the meter gap with: 'SharePoint Embedded publishes storage, archived storage, API transaction and egress meters. Which tenant pays for Ink Canvas's container type is not yet published.' Cite https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model. | Source: https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model
-- [contradicted, blocker] Cost and licensing: Meter and storage; Open questions: SharePoint storage / absence: Whether Ink Canvas canvases count against the tenant's SharePoint storage entitlement is not published. | Found: The SharePoint Embedded partition doesn't count against Microsoft 365 storage entitlements; it's billed separately through an Azure subscription on a pay-as-you-go, metered model based on storage and API usage. | Fix: Replace the storage-entitlement gap with: 'SharePoint Embedded storage does not count against Microsoft 365 storage entitlements; which tenant pays for Ink Canvas remains unconfirmed.' Cite https://learn.microsoft.com/sharepoint/dev/embedded/overview and remove the corresponding storage-entitlement question. | Source: https://learn.microsoft.com/sharepoint/dev/embedded/overview
-- [contradicted, blocker] Governance guidance: At rollout, inventory command / command: Get-InkCanvas -All -OutputPath is the printed command for taking the first inventory. | Found: [-OutputPath <String>] ... Optional. Path to write the results as a JSON file. If not specified, results are returned as PowerShell objects. | Fix: Replace 'Get-InkCanvas -All -OutputPath' with 'Get-InkCanvas -All -OutputPath <JSON file path>'. The parameter requires a string argument, not a bare switch. | Source: https://learn.microsoft.com/powershell/module/inkcanvasadmin/get-inkcanvas
-- [contradicted, blocker] Governance controls: Each takes -ContainerTypeId / command: Each InkCanvasAdmin cmdlet accepts -ContainerTypeId, the Ink Canvas SharePoint Embedded container type ID. | Found: Invoke-InkCanvasAdmin [[-Arguments] <String[]>] [<CommonParameters>] ... A pass-through cmdlet that forwards all provided arguments directly to the underlying Ink Canvas admin CLI. | Fix: Replace 'Each takes -ContainerTypeId' with 'Get-InkCanvas, Export-InkCanvas, Remove-InkCanvas, Set-InkCanvasOwner and Invoke-TransferAllInkCanvases take -ContainerTypeId'. These five references document it as the SharePoint Embedded container type ID for Ink Canvas; Invoke-InkCanvasAdmin instead takes raw CLI arguments. | Source: https://learn.microsoft.com/powershell/module/inkcanvasadmin/invoke-inkcanvasadmin
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: Cost low and the rationale that only admin time is documented remain appropriate despite the published storage-platform meters. | Found: Page: 'Low. The only cost the sources show is admin time'. Microsoft: 'SharePoint Embedded is a consumption-based, pay-as-you-go offering' and 'Both standard billing container types and pass-through billing container types use the same meters.' | Fix: Set cost to 'variable' and replace its rationale with: 'SharePoint Embedded publishes storage, archived storage, API transaction and egress meters. Which tenant pays for Ink Canvas and which user licence covers it are not yet published.' Cite https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model; do not assert that the consuming tenant is charged. | Source: https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model
+- [contradicted, blocker] What's changing; licensing.notes; Cost and licensing / absence: Microsoft Learn does not describe Ink Canvas itself yet, beyond its admin references. | Found: In the app gallery, a user can select the Export canvas button to export canvases stored in SPE as standalone HTML. The export converts canvas objects to HTML with embedded SVG. | Fix: Replace the blanket documentation absence in What's changing with 'Microsoft's data subject request guide describes Ink Canvas's gallery and in-app export and deletion tools; its Copilot behaviour is not yet described.' Cite https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365. In licensing.notes and Cost and licensing, replace 'Microsoft Learn has no Ink Canvas feature or licensing page' with 'Microsoft Learn has not published which user licence covers Ink Canvas'. | Source: https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365
+- [contradicted, blocker] controls[3].ui / absence: HTML export for an access request has no documented user interface. | Found: In the app gallery, a user can select the Export canvas button to export canvases stored in SPE as standalone HTML. | Fix: Set controls[3].ui to surface 'Ink Canvas (user)', path 'App gallery > Export canvas', docs 'https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365'. Append to the row's note: 'The UI is user-side and exports a canvas; the PowerShell call exports the specified user's canvases.' Cite that guide in sources. | Source: https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; controls[4].note; Risk assessment: Autonomy & actions / behaviour: The transfer cmdlets copy canvases into the target user's container and then delete them from the source. | Found: Each canvas is copied to the target user's SharePoint Embedded container and then deleted from the source user's container. | Fix: Keep the cmdlet-reference description, but append 'The Office 365 data subject request guide instead describes adding an owner; the cmdlet references describe copying and deleting.' Cite https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365 for the conflicting guidance. | Source: https://learn.microsoft.com/powershell/module/inkcanvasadmin/invoke-transferallinkcanvases
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist tells administrators to configure app-registration permissions without a corresponding controls row. | Found: Register the app the InkCanvasAdmin module needs, with the Sites.FullControl.All and FileStorageContainer.Selected application permissions. The table contains availability, inventory, erasure, export and reassignment rows, but no app-registration row. | Fix: The Before rollout step beginning 'Register the app' has no controls row. Remove that checklist bullet; keep the already verified app-registration requirements in Scope and Governance controls.
 -->

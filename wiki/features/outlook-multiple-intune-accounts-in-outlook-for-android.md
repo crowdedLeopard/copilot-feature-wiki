@@ -61,7 +61,7 @@ controls:
     scope: "app"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Apps > App configuration policies > Add > Managed devices > Basics > Platform > Profile Type > Targeted app > Settings > Use configuration designer > Configure email account settings > Allow only work or school accounts"
+      path: "Apps > App configuration policies > Add > Managed devices > Basics > Android Enterprise > All Profile Types > Microsoft Outlook > Settings > Use configuration designer > Configure email account settings > Allow only work or school accounts"
       docs: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune"
     api:
       kind: "graph"
@@ -72,7 +72,7 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Apps > Protection > Create policy > Android > Basics > Apps > Data protection"
+      path: "Apps > Protection > Create policy > Android > Basics > Apps > Data protection > Access requirements > Conditional launch"
       docs: "https://learn.microsoft.com/intune/app-management/protection/create-policy"
     api:
       kind: "graph"
@@ -89,7 +89,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/users/{usersId}/wipeManagedAppRegistrationsByDeviceTag"
       docs: "https://learn.microsoft.com/graph/api/intune-mam-user-wipemanagedappregistrationsbydevicetag?view=graph-rest-1.0"
-    note: "Request body sets deviceTag. Learn does not describe how a wipe behaves when one app holds several managed accounts."
+    note: "Request body sets deviceTag. Outlook for Android selective-wipe behaviour with several managed accounts is not yet documented."
 confidence: "medium"
 created: "2026-12-05"
 updated: "2026-12-05"
@@ -99,19 +99,23 @@ changes:
     note: "New briefing: multiple Intune-managed accounts in Outlook for Android, with the allowed accounts restriction, app protection and selective wipe controls."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 52 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected the Android Enterprise allowed-accounts admin path, extended the app protection path to Access requirements and Conditional launch, and narrowed the selective wipe and autonomy statements."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 49
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "0ba7907556f4e3376568ec8f2b5b294e"
+  claims: 53
+  confirmed: 53
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "a9123b9b6862d6216826a54a21626a26"
 ---
 
 ## What's changing
@@ -141,7 +145,7 @@ Learn says MMA has no first-class admin control to enable or disable it, so expe
 - Mobile Threat Defense (MTD) threat level is evaluated per device, not per managed account; Learn asks admins to validate MMA handling with their MTD vendor.
 
 **Autonomy & actions**
-- No change: the feature lets a person sign in to more accounts; it takes no action on its own.
+- The feature lets a person sign in to more accounts.
 
 **Change & support**
 - Users may see separate PIN or biometric prompts where accounts have different requirements.
@@ -185,9 +189,9 @@ Microsoft publishes no separate licence, price or meter for multiple managed acc
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide switch to enable or disable multiple managed accounts</strong><br><small>Tenant</small><br><small class="controls__note">Learn states MMA doesn't currently provide first-class admin controls to explicitly enable or disable it.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Outlook on enrolled Android Enterprise devices accepts only the corporate account</strong><br><small>App</small><br><small class="controls__note">Set to Require. Android key: com.microsoft.intune.mam.AllowedAccountUPNs. Request body sets payloadJson. Effect on MMA documented for iOS only.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › App configuration policies › Add › Managed devices › Basics › Platform › Profile Type › Targeted app › Settings › Use configuration designer › Configure email account settings › Allow only work or school accounts <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceAppManagement/mobileAppConfigurations</code> <a href="https://learn.microsoft.com/graph/api/intune-apps-androidmanagedstoreappconfiguration-create?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Data protection, PIN and conditional launch rules for each managed account in Outlook for Android</strong><br><small>User</small><br><small class="controls__note">Learn says MMA enforces each account's app protection policy independently; mixed views apply full lockdown on supported apps.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Protection › Create policy › Android › Basics › Apps › Data protection <a href="https://learn.microsoft.com/intune/app-management/protection/create-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceAppManagement/androidManagedAppProtections</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-androidmanagedappprotection-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Removal of a user's organisational data from protected apps</strong><br><small>User</small><br><small class="controls__note">Request body sets deviceTag. Learn does not describe how a wipe behaves when one app holds several managed accounts.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › App selective wipe › Create wipe request <a href="https://learn.microsoft.com/intune/app-management/protection/wipe-corporate-data" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{usersId}/wipeManagedAppRegistrationsByDeviceTag</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-user-wipemanagedappregistrationsbydevicetag?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Outlook on enrolled Android Enterprise devices accepts only the corporate account</strong><br><small>App</small><br><small class="controls__note">Set to Require. Android key: com.microsoft.intune.mam.AllowedAccountUPNs. Request body sets payloadJson. Effect on MMA documented for iOS only.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › App configuration policies › Add › Managed devices › Basics › Android Enterprise › All Profile Types › Microsoft Outlook › Settings › Use configuration designer › Configure email account settings › Allow only work or school accounts <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/deviceAppManagement/mobileAppConfigurations</code> <a href="https://learn.microsoft.com/graph/api/intune-apps-androidmanagedstoreappconfiguration-create?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Data protection, PIN and conditional launch rules for each managed account in Outlook for Android</strong><br><small>User</small><br><small class="controls__note">Learn says MMA enforces each account's app protection policy independently; mixed views apply full lockdown on supported apps.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Protection › Create policy › Android › Basics › Apps › Data protection › Access requirements › Conditional launch <a href="https://learn.microsoft.com/intune/app-management/protection/create-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceAppManagement/androidManagedAppProtections</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-androidmanagedappprotection-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Removal of a user's organisational data from protected apps</strong><br><small>User</small><br><small class="controls__note">Request body sets deviceTag. Outlook for Android selective-wipe behaviour with several managed accounts is not yet documented.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › App selective wipe › Create wipe request <a href="https://learn.microsoft.com/intune/app-management/protection/wipe-corporate-data" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{usersId}/wipeManagedAppRegistrationsByDeviceTag</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-user-wipemanagedappregistrationsbydevicetag?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -207,13 +211,10 @@ cost: Low. Intune app protection already needs an Intune licence for each user w
 impact: Medium. Outlook for Android users who work across several organisations or mailboxes notice it; Learn describes stricter copy and screenshot behaviour in Outlook's combined views, which could reach more users if Android follows it.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: There is no change to autonomy and the feature takes no action on its own. | Found: Searched: Outlook Android Intune multiple managed accounts autonomous actions automatically sign in MMA. Read MMA, Intune in-development and Outlook account-setup excerpts; none states that MMA takes no action on its own or that autonomy is unchanged. | Fix: Remove 'No change' and 'it takes no action on its own'; retain 'The feature lets a person sign in to more accounts.'
-- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: The printed Platform > Profile Type > Targeted app route reaches the Android account restriction without specifying the wizard's platform and configuration-opening choices. | Found: For Platform, choose either iOS/iPadOS or Android Enterprise. If Android Enterprise is selected as the platform, for Profile Type, choose All Profile Types. | Fix: Replace controls[1].ui.path and its rendered copy with 'Apps > App configuration policies > Add > Managed devices > Basics > Platform > Android Enterprise > Profile Type > All Profile Types > Targeted app > Select app > Associated app > Microsoft Outlook > Settings > Configuration settings format > Use configuration designer > Configure email account settings > Yes > Allow only work or school accounts', as documented at https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune
-- [contradicted, blocker] controls[3].note; Governance controls table / absence: Learn does not describe how a wipe behaves when one app holds several managed accounts. | Found: Teams for iOS supports the Multiple managed accounts (MMA) feature in Intune mobile application management (MAM). Admins can selectively wipe one managed account without affecting other accounts. | Fix: Replace this sentence in controls[3].note and its rendered copy with 'Outlook for Android selective-wipe behavior with several managed accounts is not yet documented.' The targeted search 'Intune selective wipe multiple managed accounts MMA Outlook Android one account other tenant data removal' found account-isolated wipes documented for Teams for iOS, not Outlook for Android; do not carry the Teams behavior over. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Apps > Protection > Create policy > Android > Basics > Apps > Data protection reaches the Android app protection policy settings. | Found: Select Apps > Protection. Select Create policy and select either iOS/iPadOS or Android. Select Next to display the Data protection page. Select Next to display the Access requirements page. Select Next to display the Conditional launch page. | Fix: Extend controls[2].ui.path and its rendered copy to 'Apps > Protection > Create policy > Android > Basics > Apps > Data protection > Access requirements > Conditional launch' so the route includes the PIN and conditional-launch pages named by the row; retain the existing docs URL. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
-- [supported, minor] controls[2].api; controls[2].note / command: POST /v1.0/deviceAppManagement/androidManagedAppProtections configures Android data protection, PIN and access rules through the policy's request-body properties. | Found: POST https://graph.microsoft.com/v1.0/deviceAppManagement/androidManagedAppProtections pinRequired | Boolean | Indicates whether an app-level pin is required. | Fix: Keep the call. Append to controls[2].note and its rendered copy: 'The request body sets allowedOutboundClipboardSharingLevel, pinRequired and minimumRequiredOsVersion for clipboard sharing, PIN and minimum-OS access requirements respectively.' These properties are documented at the existing v1.0 reference URL. | Source: https://learn.microsoft.com/graph/api/intune-mam-androidmanagedappprotection-create?view=graph-rest-1.0
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Intune managed-device Outlook configuration route reaches Allow only work or school accounts. | Found: For Targeted app, choose Select app, and then, on the Associated app blade, choose Microsoft Outlook. ... select Require for Allow only work or school accounts. | Fix: Use 'Apps > App configuration policies > Add > Managed devices > Basics > Android Enterprise > All Profile Types > Targeted app > Select app > Associated app > Microsoft Outlook > Settings > Use configuration designer > Configure email account settings > Allow only work or school accounts'. Add to the note: 'Select Yes for Configure email account settings, then Require for Allow only work or school accounts.' The omitted app-selection route selects the target, so this is a minor rather than a wrong path. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune
+- [supported, minor] controls[2].api; controls[2].note; Governance controls table / command: POST /v1.0/deviceAppManagement/androidManagedAppProtections configures Android data protection, PIN and conditional access requirements through request-body properties. | Found: POST https://graph.microsoft.com/v1.0/deviceAppManagement/androidManagedAppProtections "allowedOutboundClipboardSharingLevel": "managedAppsWithPasteIn", "pinRequired": true, "minimumRequiredOsVersion": "Minimum Required Os Version value" | Fix: Append to controls[2].note: 'The request body sets allowedOutboundClipboardSharingLevel and screenCaptureBlocked for data protection, pinRequired for PIN access, and minimumRequiredOsVersion for an operating-system launch requirement.' These properties are documented in the cited v1.0 reference; the method and versioned path are correct. | Source: https://learn.microsoft.com/graph/api/intune-mam-androidmanagedappprotection-create?view=graph-rest-1.0
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: Apps > App selective wipe > Create wipe request reaches the Intune pane for a user-and-device corporate-data wipe. | Found: Select Apps > App selective wipe > Create wipe request. ... Select Select user ... Select Select the device ... Select Create to make a wipe request. | Fix: Extend the route to 'Apps > App selective wipe > Create wipe request > Select user > user > Select the device > device > Create'. The current route stops on the correct pane but before the action that creates the request. | Source: https://learn.microsoft.com/intune/app-management/protection/wipe-corporate-data
 -->

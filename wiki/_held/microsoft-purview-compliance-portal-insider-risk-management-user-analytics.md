@@ -108,18 +108,20 @@ changes:
     note: "Corrected: the Actor details section is on the DLP alert details page, not the alerts queue; widened the roles that can enable analytics, noted the Defender article's prerelease warning, and removed two checklist steps with no matching control."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-30"
+  status: "held"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 76
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "5d9b08ef4e110f21dfa7a97e6c52cb2e"
 ---
 
@@ -219,8 +221,10 @@ cost: Low. Insider Risk Management is included in the Microsoft 365 E5/A5/G5 and
 impact: Low. Only security and compliance analysts notice: DLP alerts, Communication Compliance alerts and Defender user pages gain insider risk severity and activity context.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure; Open questions / absence: Microsoft has not stated how usernames are pseudonymised in Communication Compliance when shared insider risk context is displayed. | Found: Users in the Communication Compliance Investigators role group always see user names, not the anonymized versions. For example, a user 'Grace Taylor' appears with a randomized pseudonym such as 'AnonIS8-988' in all areas of the Communication Compliance experience. | Fix: Remove Communication Compliance from the undocumented-pseudonymisation statement and its Open questions bullet. Add: 'Communication Compliance has its own username privacy setting, independent of other compliance solutions. When Show anonymized versions of usernames is selected, analysts see pseudonyms across the Communication Compliance experience; Communication Compliance Investigators always see real usernames.' Cite https://learn.microsoft.com/purview/communication-compliance-plan#privacy. | Source: https://learn.microsoft.com/purview/communication-compliance-plan
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance / role: The analytics page permits the Insider Risk Management and Insider Risk Management Admins role groups or Microsoft 365 Global admin to enable user-level analytics. | Found: To enable insider risk user-level analytics, you must be a member of the Insider Risk Management, Insider Risk Management Admins, or Microsoft 365 Global admin role group. | Fix: Keep the analytics page's role list. Add: 'The Microsoft privacy guide separately says that, by default, global administrators do not have access to Insider Risk Management and Communication Compliance features.' Cite https://learn.microsoft.com/purview/insider-risk-solution-privacy, which says 'By default, global administrators don't have access to insider risk management and communication compliance features.' | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-analytics
+- [supported, minor] controls[0].note; Risk assessment: Security & identity; Scope / role: The analytics page allows Insider Risk Management, Insider Risk Management Admins or Microsoft 365 Global admin to enable user-level analytics. | Found: To enable insider risk user-level analytics, you must be a member of the Insider Risk Management, Insider Risk Management Admins, or Microsoft 365 Global admin role group. | Fix: Keep the analytics page's role list. Add: 'The Microsoft privacy guide separately says that, by default, global administrators do not have access to Insider Risk Management and Communication Compliance features.' Cite https://learn.microsoft.com/purview/insider-risk-solution-privacy, which states that default. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-analytics
 -->

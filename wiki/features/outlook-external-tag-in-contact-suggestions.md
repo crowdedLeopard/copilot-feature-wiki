@@ -98,19 +98,23 @@ changes:
     note: "Corrected after the independent check: narrowed the external sender identification row to tenant-wide enablement and noted the separate MTO external-tag suppression setting; reworded when the tag's cue appears; action set to prepare; added the new Outlook DLP reference."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 49 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-05"
+    note: "Corrected after the independent check: replaced the claim that communication is the only cost with the known indirect cost, in Cost and licensing and the cost rationale."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
-  unconfirmed: 1
+  claims: 55
+  confirmed: 55
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "c21ae0e1914597ce7aec6b4844ab39a9"
+  attempts: 0
+  hash: "46525a2ff98ae10d4a4b0ba8f2b74965"
 ---
 
 ## What's changing
@@ -145,7 +149,7 @@ Because the tag arrived with no admin action and has no documented switch, there
 
 The tag is part of new Outlook for Windows. Microsoft's page *Understand licensing in new Outlook for Windows* says that using the Outlook for Windows desktop app, classic or new, with a Microsoft 365 organisational email address needs a plan that includes the desktop versions of the Microsoft 365 apps, with one qualification: once an account licensed for the desktop apps is in the app, other accounts without that licence can be added. The same page says accounts with a Frontline licence cannot be added to new Outlook.
 
-Microsoft documents no meter and publishes no separate licence or price for the tag. The only cost is the time to tell users and support staff what the tag means.
+Microsoft documents no meter and publishes no separate licence or price for the tag. The known indirect cost is time to tell users and support staff what the tag means.
 
 ## Scope
 
@@ -193,12 +197,6 @@ Microsoft Learn documents no admin setting, PowerShell parameter or policy for t
 
 <!-- rationale
 risk: Low. The tag is a visual label in the compose form's suggestion list, and it makes an external recipient easier to spot before sending.
-cost: Low. The tag comes with new Outlook for Windows, which needs a plan that includes the Microsoft 365 desktop apps; no separate charge is published, so the only cost is a note to users.
+cost: Low. The tag comes with new Outlook for Windows, which needs a plan that includes the Microsoft 365 desktop apps; no separate charge is published, and the known indirect cost is a note to users.
 impact: High. Everyone who writes mail in new Outlook for Windows sees the tag in the suggestion list; users of classic Outlook are not covered by this roadmap item.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing; rationale: cost / cost: The only cost of the tag is time spent telling users and support staff what it means. | Found: Searched: "External tag" "contact suggestions" licensing price meter classification; Outlook external tag contact suggestions license. Opened licensing-options and release-notes-outlook-new-gc. Neither states that communication is the only cost or guarantees no other charge. | Fix: Replace 'The only cost is the time to tell users and support staff what the tag means' with 'The known indirect cost is time to tell users and support staff what the tag means.' In the cost rationale, replace 'so the only cost is a note to users' with 'the known indirect cost is a note to users'. Keep cost low and the narrower statement that no separate charge is published.
 -->

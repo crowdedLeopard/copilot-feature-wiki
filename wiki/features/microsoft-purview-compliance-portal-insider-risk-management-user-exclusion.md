@@ -97,15 +97,17 @@ changes:
     note: "Corrected: full admin paths for adding exclusions to new and existing policies and for listing role-group members; removed unsupported statements about self-exclusion, group membership changes and the option taking no action."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -210,8 +212,8 @@ cost: Low. The option is part of the Insider Risk Management policy workflow, wh
 impact: Low. The change is to policy configuration, done by Insider Risk Management administrators in the Microsoft Purview portal.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; rendered controls table / admin-path: The printed new-policy route reaches the Exclude users and groups page through the template, name, optional admin units and user inclusion choices. | Found: On the Policy template page, choose a policy category and then select the template for the new policy. ... Select Add users to exclude or Add groups to exclude to select the users or groups that you want to exclude. | Fix: Set controls[0].ui.path and its rendered path to 'Insider Risk Management > Policies > Create policy > Policy template > policy category > template > Name and description > Admin units (if shown) > Users and groups > inclusion option > Exclude users and groups (optional) (preview) > Add users to exclude or Add groups to exclude', as documented at https://learn.microsoft.com/purview/insider-risk-management-configure. The lower-case inclusion option is a placeholder for the documented choice, not an invented label. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
+- [supported, minor] controls[0].ui; rendered controls table / admin-path: The printed new-policy route reaches the exclusion page through template, name, optional admin units and user inclusion choices. | Found: On the **Policy template** page, choose a policy category and then select the template for the new policy. ... Select **Add users to exclude** or **Add groups to exclude** to select the users or groups that you want to exclude. | Fix: Set controls[0].ui.path and its rendered path to 'Insider Risk Management > Policies > Create policy > Policy template > policy category > template > Name and description > Admin units (if shown) > Users and groups > inclusion option > Exclude users and groups (optional) (preview) > Add users to exclude or Add groups to exclude', as documented at https://learn.microsoft.com/purview/insider-risk-management-configure. The lower-case inclusion option is a placeholder for the documented choice. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
 -->

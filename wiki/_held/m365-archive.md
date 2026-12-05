@@ -5,7 +5,7 @@ slug: "m365-archive"
 summary: "Microsoft 365 Archive is a cold storage tier inside SharePoint for inactive sites and files, billed pay-as-you-go per GB. Administrators use it to decide which content leaves active storage quota and Copilot, and who may archive."
 created: "2026-12-05"
 updated: "2026-12-05"
-version: 1
+version: 2
 tags: ["m365-archive","sharepoint","sharepoint-advanced-management","pay-as-you-go","data-lifecycle-management","retention","cost-management","powershell"]
 covers: []
 sources:
@@ -59,7 +59,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Org settings > Pay-as-you-go services > Settings > Storage services > Archive > SharePoint site archive"
+      path: "Settings > Org settings > Pay-as-you-go services > Settings > Storage services > Archive > SharePoint site archive > status toggle"
       docs: "https://learn.microsoft.com/microsoft-365/archive/archive-setup"
     api: null
     note: "For tenants that turned Archive on through the earlier pay-as-you-go services flow; turn it off in the same place."
@@ -73,7 +73,7 @@ controls:
       kind: "powershell"
       call: "Set-SPOSiteArchiveState -Identity <site_url> -ArchiveState Archived"
       docs: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate"
-    note: "-ArchiveState Active reactivates. The cmdlet needs SharePoint administrator and site collection administrator rights."
+    note: "-ArchiveState Active reactivates. For reactivation, continue to Reactivate on the Archive pane. The cmdlet needs SharePoint administrator and site collection administrator rights."
   - governs: "Whether users can archive files manually anywhere in the tenant"
     scope: "tenant"
     ui: null
@@ -129,18 +129,22 @@ changes:
     note: "New concept page: how Microsoft 365 Archive works, what the archive meter charges, and the admin centre and PowerShell controls for site, file and policy archiving."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 126 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-05"
+    note: "Corrected: a billing policy budget does not stop Archive or its billing at 100%; SharePoint Storage marked as public preview; site reactivation and earlier-flow toggle paths completed; two checklist items without controls removed."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 118 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
   status: "held"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 126
-  confirmed: 123
+  claims: 118
+  confirmed: 117
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "1dbb03f97702a8c7304a79cecfedc818"
+  contradicted: 1
+  attempts: 2
+  hash: "723b0a37d65ca78338a78696573a4cc8"
 ---
 
 ## What it is
@@ -173,11 +177,11 @@ Turning the tier on is not only a site decision. Once Microsoft 365 Archive is e
 
 The setup page's licensing prerequisite is pay-as-you-go billing: an Azure subscription linked in the Microsoft 365 admin center, with Archive billed on the number of GB archived.
 
-- **Rate.** $0.05/GB/month (shown on the invoice as $0.00167/GB/day), against $0.20/GB/month for Microsoft 365 SharePoint Storage, per the [pay-as-you-go pricing page](https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services). Education organisations are billed $0.02/GB/month, measured against pooled storage.
+- **Rate.** $0.05/GB/month (shown on the invoice as $0.00167/GB/day), against $0.20/GB/month for Microsoft 365 SharePoint Storage (public preview), per the [pay-as-you-go pricing page](https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services). Education organisations are billed $0.02/GB/month, measured against pooled storage.
 - **When it is charged.** Only when archived plus active SharePoint storage exceeds the tenant's included or licensed storage capacity. A multi-geo tenant is measured against the tenant quota, not each geo's.
 - **Reactivation.** The pay-as-you-go pricing page states no reactivation fee for Microsoft 365 Archive; the SharePoint fee was eliminated on 31 March 2025. That change does not apply to OneDrive: archived unlicensed OneDrive accounts are a separate service at $0.05/GB/month plus $0.60/GB reactivated.
 - **Discounts.** The Azure consumption discount applies to storage services; the Microsoft Azure Consumption Commitment does not.
-- **Budgets.** A billing policy created in the Billing node can carry a budget with alert percentages (100% by default). [Copilot Credits](/concepts/copilot-credits/) explains pay-as-you-go billing policies.
+- **Budgets.** A billing policy created in the Billing node can carry a budget with alert percentages (100% by default). Reaching 100% of the billing policy budget does not stop the service or billing. [Copilot Credits](/concepts/copilot-credits/) explains pay-as-you-go billing policies.
 - **Automation.** Inactive files policies need a SharePoint Advanced Management entitlement; Microsoft describes its site lifecycle management feature as a separately licensed offering.
 
 ## Risks and limits
@@ -199,8 +203,8 @@ The setup page's licensing prerequisite is pay-as-you-go billing: an Azure subsc
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether Microsoft 365 Archive is on and billed for the tenant (Billing node)</strong><br><small>Tenant</small><br><small class="controls__note">For new configurations after October 2026; connecting the policy turns on Archive. SharePoint Administrator or Global Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Pay-as-you-go › Services › Microsoft 365 Archive › Connect a policy › Connection status <a href="https://learn.microsoft.com/microsoft-365/archive/archive-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Microsoft 365 Archive is on for SharePoint sites (earlier setup flow)</strong><br><small>Tenant</small><br><small class="controls__note">For tenants that turned Archive on through the earlier pay-as-you-go services flow; turn it off in the same place.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Pay-as-you-go services › Settings › Storage services › Archive › SharePoint site archive <a href="https://learn.microsoft.com/microsoft-365/archive/archive-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Archiving or reactivating a site</strong><br><small>Site</small><br><small class="controls__note">-ArchiveState Active reactivates. The cmdlet needs SharePoint administrator and site collection administrator rights.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Active sites › site › Archive <a href="https://learn.microsoft.com/microsoft-365/archive/archive-manage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSiteArchiveState -Identity &lt;site_url&gt; -ArchiveState Archived</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Microsoft 365 Archive is on for SharePoint sites (earlier setup flow)</strong><br><small>Tenant</small><br><small class="controls__note">For tenants that turned Archive on through the earlier pay-as-you-go services flow; turn it off in the same place.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Pay-as-you-go services › Settings › Storage services › Archive › SharePoint site archive › status toggle <a href="https://learn.microsoft.com/microsoft-365/archive/archive-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Archiving or reactivating a site</strong><br><small>Site</small><br><small class="controls__note">-ArchiveState Active reactivates. For reactivation, continue to Reactivate on the Archive pane. The cmdlet needs SharePoint administrator and site collection administrator rights.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Active sites › site › Archive <a href="https://learn.microsoft.com/microsoft-365/archive/archive-manage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSiteArchiveState -Identity &lt;site_url&gt; -ArchiveState Archived</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can archive files manually anywhere in the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Overrides the site setting. Admin-defined policies can still archive files, and archived files can still be reactivated.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -AllowFileArchive $false</code> <a href="https://learn.microsoft.com/microsoft-365/archive/archive-manage" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can archive files manually on one site</strong><br><small>Site</small><br><small class="controls__note">Existing archived files on the site can still be reactivated.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSite -Identity &lt;site_url&gt; -AllowFileArchive $false</code> <a href="https://learn.microsoft.com/microsoft-365/archive/archive-manage" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether new sites allow manual file archiving</strong><br><small>Tenant</small><br><small class="controls__note">True by default; the value is copied to each new site's AllowFileArchive property.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -AllowFileArchiveOnNewSitesByDefault $false</code> <a href="https://learn.microsoft.com/microsoft-365/archive/archive-manage" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -224,12 +228,9 @@ The setup page's licensing prerequisite is pay-as-you-go billing: an Azure subsc
 - Compare active plus archived SharePoint storage with the tenant quota to see whether the archive meter will charge at all.
 - Decide whether users should see the Archive action, and set `-AllowFileArchive` and `-AllowFileArchiveOnNewSitesByDefault` before enabling Archive.
 - Set `-ArchiveRedirectUrl` in each geo so users who meet an archived site have somewhere to ask for it back.
-- Search the audit log for `FileArchived` to see who and which policies are archiving.
-- Review inactive files policy reports before setting `IsWhatIfMode` to `$false`.
 
 ## Open questions
 
-- Does reaching the budget on the archive billing policy stop new archiving, or only send alerts?
 - The `Set-SPOSiteArchiveState` reference still says reactivations after seven days will be charged, while the pricing page says the SharePoint reactivation fee ended on 31 March 2025: which applies to site reactivation?
 - Will the user Archive action and the reactivation request link get an admin centre setting, or stay PowerShell-only?
 - Will inactive files policies get an admin centre or API surface beyond the planned SharePoint Admin Agent support?
@@ -237,11 +238,9 @@ The setup page's licensing prerequisite is pay-as-you-go billing: an Azure subsc
 <!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: budget enforcement / absence: Whether reaching the Archive billing policy budget stops archiving or merely sends alerts is not documented. | Found: The only way to stop billing is to disconnect the payment method. Reaching 100% of your budget doesn't stop the service or billing. | Fix: Remove the budget-enforcement question. Add to Cost and licensing: Budgets: 'Reaching 100% of the billing policy budget does not stop the service or billing.' Cite https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node. | Source: https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node
+- [contradicted, blocker] What it is: Policy archive / applicability: Microsoft Purview retention policies or labels can archive retained SharePoint files, without the sentence specifying a licensing qualification. | Found: For SharePoint, you can add an archive action to retention policies and retention labels. ... File-level archive requires a Microsoft 365 E5 license. | Fix: Replace the Purview sentence with 'Microsoft Purview retention policies or labels can also archive supported retained SharePoint files; this file-level archive action requires a Microsoft 365 E5 licence.' Retain the briefing link and cite https://learn.microsoft.com/purview/retention-settings#archiving-retained-sharepoint-files. | Source: https://learn.microsoft.com/purview/retention-settings
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: The earlier enablement route is Settings > Org settings > Pay-as-you-go services > Settings > Storage services > Archive > SharePoint site archive. | Found: On the Microsoft 365 Archive panel, in the SharePoint site archive section, select the status toggle to turn on Microsoft 365 Archive for SharePoint sites. | Fix: End controls[1].ui.path with 'SharePoint site archive > status toggle': 'Settings > Org settings > Pay-as-you-go services > Settings > Storage services > Archive > SharePoint site archive > status toggle'. The cited setup page identifies the toggle as the control. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-setup
-- [supported, minor] controls[2].ui / admin-path: Active sites > site > Archive is the SharePoint admin center route for archiving or reactivating a site. | Found: On the command bar, select Archive. On the Archive pane, select Reactivate. | Fix: Keep 'Active sites > site > Archive' for archiving, and add to controls[2].note: 'For reactivation, continue to Reactivate on the Archive pane.' This completes the reactivation route given at https://learn.microsoft.com/microsoft-365/archive/archive-manage. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-manage
-- [supported, minor] Cost and licensing: Rate / cost: Microsoft 365 SharePoint Storage costs $0.20/GB/month. | Found: Microsoft 365 SharePoint Storage | The number of gigabytes (GB) of data that exceeds the SharePoint tenant quota. | $0.20/GB/month (shows on invoice as $0.00667/GB/day) | Fix: Qualify the comparator as 'Microsoft 365 SharePoint Storage (public preview)'. The cited archive-faq page states: 'Microsoft 365 SharePoint Storage is in public preview.' Keep the published rate unchanged. | Source: https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services
-- [contradicted, minor] What to check: Search the audit log / consistency: The checklist asks readers to search FileArchived but the controls table has no audit-search row. | Found: What to check: 'Search the audit log for FileArchived to see who and which policies are archiving.' The nine controls rows cover enablement, archive actions, file settings, redirect URL and policy configuration, not audit search. | Fix: The 'Search the audit log for FileArchived' checklist step has no controls row. Remove that checklist bullet; retain the documented audit information under Governance controls: Watching it.
-- [contradicted, minor] What to check: Review inactive files policy reports / consistency: The checklist asks readers to review inactive files policy reports but the controls table has no report-review row. | Found: What to check: 'Review inactive files policy reports before setting IsWhatIfMode to $false.' Controls[7] creates a policy and controls[8] changes its state; neither row retrieves reports. | Fix: The 'Review inactive files policy reports' checklist step has no controls row. Remove that checklist bullet; retain the report command and history information under Governance controls: Inactive files policies.
+- [supported, minor] controls[7].note / default: The default inactivity threshold is 24 months. | Found: The policy commands accept an inactivity threshold from 6 through 48 months. The default is 24 months. | Fix: Replace 'default 24' with 'The preview guide says the default is 24 months; the New-SPOFileArchivePolicy reference says the service applies 18 months when the parameter is omitted.' Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/new-spofilearchivepolicy for the differing default. | Source: https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files
+- [supported, minor] What it is: File archive / behaviour: Users with edit permissions can archive every file in a folder. | Found: Users with edit permissions can archive all files in a folder by using the 'Archive all files' action. ... A folder can contain a maximum of 20,000 items when using Archive all files. | Fix: Qualify 'every file in a folder' as 'all supported files in a folder containing at most 20,000 items, subject to permissions on the files', as documented at https://learn.microsoft.com/microsoft-365/archive/archive-end-user. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-end-user
+- [supported, minor] Open questions: reactivation fees / cost: The Set-SPOSiteArchiveState reference still says reactivations after seven days are charged, in disagreement with the cited pricing page. | Found: If a site is reactivated after seven days, any reactivations will be charged and will take time. | Fix: Keep the existing disclosure and extend it with 'The Manage Microsoft 365 Archive guide also describes a reactivation confirmation showing an estimated price; the pricing page says the SharePoint fee ended on 31 March 2025.' The additional conflicting passage is at https://learn.microsoft.com/microsoft-365/archive/archive-manage#reactivate-a-site. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate
 -->

@@ -1,0 +1,654 @@
+{
+  "slug": "m365-copilot-image-effects-in-m365-copilot",
+  "roadmapId": 502844,
+  "title": "Microsoft 365 Copilot: image effects for generated and uploaded images in Create and Copilot Chat",
+  "status": "verified-with-gaps",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 48,
+    "confirmed": 47,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 3
+  },
+  "summary": "The rollout facts and documented image-generation controls check out. The claim that effects change nothing about Copilot's read access goes beyond Microsoft's description and should be narrowed; the Cloud Policy route and role wording need small clarifications.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft 365 Copilot adds a set of image effects.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We’re adding a new set of image effects to Microsoft 365 Copilot that make it easy to enhance your visuals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "Users can apply the effects to AI-generated images.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Whether you're using AI-generated images or uploading your own, you can apply these effects",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "Users can apply the effects to images they upload.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Whether you're using AI-generated images or uploading your own, you can apply these effects",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "title; summary; What's changing; Scope; Risk assessment",
+      "type": "record",
+      "claim": "The effects are available in the Create experience.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "you can apply these effects in the Create experience or directly in Copilot Chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "title; summary; What's changing; Scope; Risk assessment",
+      "type": "record",
+      "claim": "The effects are available directly in Copilot Chat.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "you can apply these effects in the Create experience or directly in Copilot Chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is October CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant) as its only cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Effects are a user-opt-in capability that users choose to apply or ignore.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Whether you're using AI-generated images or uploading your own, you can apply these effects in the Create experience or directly in Copilot Chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].note; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Built-in Create features aren't configured individually.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Built-in Create features aren't configured individually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].ui and controls[0].api; summary; What's changing; Risk assessment",
+      "type": "absence",
+      "claim": "Microsoft documents no individual image-effects switch in an admin UI or API.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: image effects disable Copilot; Copilot image generation setting automation Microsoft Graph image effects Create individual features policy default. Read configure-copilot-admin-center and copilotPolicySetting resource/update; no individual effects setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[1].ui; rendered controls table",
+      "type": "admin-path",
+      "claim": "The Copilot image generation control is in Microsoft 365 admin center > Copilot > Settings > Copilot actions > Copilot image generation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Copilot image generation | Allow or prevent supported image-generation experiences. | Copilot > Settings > Copilot actions > Copilot image generation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "An API specifically documented as the equivalent of the admin center's Copilot image generation setting is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot image generation admin center PowerShell Graph control access Designer automation. Read copilotPolicySetting resource/update and TCM imagegeneration excerpt; these name Designer Image Generation, not an explicit mapping to the admin-center setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[2].ui; rendered controls table",
+      "type": "admin-path",
+      "claim": "The Designer policy is reached in Microsoft 365 Apps admin center through Customization > Policy Management > Create > Choose the scope > Configure Settings > Control access to Designer Image Generation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Start with the basics page, enter a name (required) and a description (optional), then select Next.",
+      "severity": "minor",
+      "fix": "Use 'Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Control access to Designer Image Generation'. The omitted basics page contains only fields and Next, not a branching choice; the cited watermarks page documents the final policy."
+    },
+    {
+      "n": 18,
+      "where": "controls[2].api; rendered controls table",
+      "type": "command",
+      "claim": "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id} updates a Copilot policy setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/policySettings/{id}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "The request-body property value sets the policy setting's value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+      "quote": "value | String | The new value to set for the setting. The format is setting-specific and might be a digit, URL, XML string, or JSON string. Required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].note; controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "The supported image-generation identifier is microsoft.copilot.imagegeneration, named Control access to Designer Image Generation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "microsoft.copilot.imagegeneration | Control access to Designer Image Generation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The copilotPolicySetting API is in preview under /beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported. This API is currently in preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "The API supports only tenant-level policies, not user-level or group-level Cloud Policy configurations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+      "quote": "The API addresses settings individually by their identifier, and only tenant-level policies are supported. User-level and group-level policies aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].scope; rendered controls table",
+      "type": "applicability",
+      "claim": "The Cloud Policy UI can target groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].note; rendered controls table",
+      "type": "behaviour",
+      "claim": "Enabling Control access to Designer Image Generation stops users generating images by using AI in Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "If you don't want your users to be able to generate images by using AI in Microsoft 365, you can set the \"Control access to Designer Image Generation\" policy to Enabled in Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Designer policy affects Microsoft Designer and image generation in Microsoft 365 apps such as Word and PowerPoint that use Designer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "This policy affects Microsoft Designer and image generation capabilities in Microsoft 365 apps, such as Word and PowerPoint, that make use of Designer's capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "AI Administrator is an example of an appropriate role for managing Copilot settings in Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "To manage Copilot settings in the Microsoft 365 admin center, use an appropriate admin role, such as AI Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope; Governance controls",
+      "type": "role",
+      "claim": "Global Reader can view but not change Copilot settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "If you have the Global Reader role, you can view but not change settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "Creating Cloud Policy settings requires the Office Apps admin role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "For example, creating Cloud Policy settings for Microsoft 365 apps requires the Office Apps admin role.",
+      "severity": "minor",
+      "fix": "Replace 'Creating Cloud Policy settings needs the Office Apps admin role' and equivalent prose with 'Office Apps Administrator is the recommended role for managing Cloud Policy; Security Administrator and Global Administrator are also supported.' Cite https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy, whose role table lists all three."
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included within the licence the product's AI-powered Create features already require, with feature-specific entitlement left open in the notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "No image-effects-specific licence requirement or entitlement for unlicensed Copilot Chat users is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: image effects licence charge price Microsoft Copilot Chat Create; Microsoft 365 Copilot image effects Create Copilot Chat licensing. Read service description and release-note excerpts; image-generator agent and education licence results do not identify these effects.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a charge specific to image effects.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: image effects licence charge price Microsoft Copilot Chat Create. Read service description and returned image-generator licensing excerpt; no image-effects-specific charge or meter stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this roadmap item's original set of effects beyond the roadmap description.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"502844\"; \"image effects\" \"Copilot\"; Microsoft 365 Copilot image effects 2025 effects editor. Read 2025 release-note excerpts and March 24, 2026 Scatter notes; these describe neighbouring capabilities, not the original set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A later item adds a Scatter effect to the image editor in Copilot Chat and Create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#march-24,-2026",
+      "quote": "Roadmap ID: 537288. What changed: The image editor in Copilot Chat and the Create module now includes a Scatter effect.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-365/copilot/release-notes#march-24,-2026 to sources as 'Microsoft 365 Copilot release notes'. The linked wiki briefing is not evidence for this statement."
+    },
+    {
+      "n": 35,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "As Microsoft describes it, image effects change nothing about what Copilot can read.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot effects permissions image; Microsoft 365 Copilot image effects Create Copilot Chat licensing admin disable effects uploaded images watermark. Read roadmap description, Copilot settings and Scatter notes; none states unchanged read access.",
+      "severity": "major",
+      "fix": "Replace 'As Microsoft describes it, it changes nothing about what Copilot can read: the effects work on an image the user has generated or uploaded' with 'The roadmap describes effects applied to an image the user has generated or uploaded; it does not describe a new data source.'"
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes effects on generated or uploaded images without describing a new data source.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Whether you're using AI-generated images or uploading your own, you can apply these effects in the Create experience or directly in Copilot Chat to make your content stand out.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft describes no new permission for the effects.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot effects permissions image; Microsoft 365 Copilot image effects Create Copilot Chat licensing admin disable effects uploaded images watermark. Read roadmap, Copilot settings and Scatter release-note excerpts; no effects-specific permission stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft describes no new sign-in for the effects.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot effects permissions image; Microsoft 365 Copilot image effects Create Copilot Chat licensing admin disable effects uploaded images watermark. Read roadmap, Copilot settings and Scatter release-note excerpts; no effects-specific sign-in stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft describes no new connection for the effects.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot effects permissions image; Microsoft 365 Copilot image effects Create Copilot Chat licensing admin disable effects uploaded images watermark. Read roadmap, Copilot settings and Scatter release-note excerpts; no effects-specific connection stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes users applying effects, not effects applied autonomously.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Whether you're using AI-generated images or uploading your own, you can apply these effects in the Create experience or directly in Copilot Chat",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Information is added to the metadata of images users generate or alter by using AI in Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "Additional information is also added to the metadata of images that your users generate or alter by using AI in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users can turn on a visible watermark for AI-generated or AI-altered images in My Account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "your users will be able to turn on watermarks for images by going to My Account > Data and Privacy > Data options > Watermarks for AI-generated content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether applying one of these image effects counts as AI alteration for watermark and metadata purposes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"image effects\" \"watermark\" \"Copilot\". Read watermarks page and returned release-note excerpts; they cover AI-generated/altered images but do not classify this item's effects as AI alteration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].note; Why it matters; Risk assessment; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The Copilot image generation setting is not documented to remove effects on uploaded images.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot image effects Create Copilot Chat licensing admin disable effects uploaded images watermark; \"image effects\" \"disable\" \"Copilot\". Read configure-copilot-admin-center; its control says image generation, not uploaded-image effects.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters; Risk assessment; Governance guidance; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The Designer Image Generation policy is not documented to remove effects on uploaded images.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot image effects Create Copilot Chat licensing admin disable effects uploaded images watermark; \"image effects\" \"disable\" \"Copilot\". Read watermarks, copilotPolicySetting and TCM imagegeneration excerpt; generation reach does not state uploaded-effect removal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Image effects are options inside Create and Copilot Chat rather than a separately installed add-in.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Whether you're using AI-generated images or uploading your own, you can apply these effects in the Create experience or directly in Copilot Chat to make your content stand out.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap products are Microsoft 365 and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-03-10T23:00:58.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-10T23:00:58\"",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T09:46:55.270Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/watermarks",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=502844",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users can use supported Copilot image-generation experiences",
+        "docs": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Settings",
+          "Copilot actions",
+          "Copilot image generation"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can generate images with Designer in Microsoft 365 apps",
+        "docs": "https://learn.microsoft.com/copilot/manage/watermarks",
+        "reachable": true,
+        "segments": [
+          "Customization",
+          "Policy Management",
+          "Create",
+          "Choose the scope",
+          "Configure Settings",
+          "Control access to Designer Image Generation"
+        ],
+        "missing": [
+          "Customization",
+          "Policy Management",
+          "Create",
+          "Choose the scope",
+          "Configure Settings"
+        ]
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can generate images with Designer in Microsoft 365 apps",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/copilotpolicysetting-update",
+        "reachable": true,
+        "token": "/beta/copilot/admin",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

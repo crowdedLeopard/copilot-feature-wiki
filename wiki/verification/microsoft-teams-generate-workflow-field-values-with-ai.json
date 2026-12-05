@@ -4,40 +4,37 @@
   "title": "Microsoft Teams: generate workflow field values with AI in the Workflows app",
   "status": "held",
   "date": "2026-12-05",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
-  "notes": [
-    "claim 40: severity blocker on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
+  "notes": [],
   "hold": {
     "reason": "failed",
     "since": "2026-12-05",
     "reasons": [
-      "5 blocking findings (claims 20, 23, 35, 41, 43)",
-      "4 major findings"
+      "1 blocking finding (claim 37)"
     ]
   },
   "counts": {
-    "claims": 43,
-    "confirmed": 33,
-    "unconfirmed": 5,
-    "contradicted": 5,
-    "blocker": 5,
-    "major": 4,
-    "minor": 3
+    "claims": 46,
+    "confirmed": 45,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 0
   },
-  "summary": "Hold: the PowerShell call presented for blocking the app is described as unblocking it in Microsoft's reference, and app availability changes can exceptionally take six days rather than the stated maximum of 24 hours. The page also overstates what is known about data sent to AI and unattended use without review, and its summary disagrees with its licensing field.",
+  "summary": "Hold: the app-availability instructions omit Microsoft's migration requirements. The stated route requires app-centric management, and tenants without unified app management must allow the app in both the Teams and Microsoft 365 admin centres.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope: Who",
+      "where": "title; summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "Microsoft plans AI-generated values for supported workflow fields when building workflows in Teams.",
+      "claim": "Microsoft plans AI-generated values for supported fields when building workflows in Teams.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When building workflows in Microsoft Teams, you can use AI to generate values for supported fields.",
@@ -48,7 +45,7 @@
       "n": 2,
       "where": "summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "The builder describes the desired value in natural language.",
+      "claim": "The builder describes the desired field value in natural language.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Simply describe what you want in natural language",
@@ -59,26 +56,37 @@
       "n": 3,
       "where": "What's changing; Why it matters; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "AI uses information available from earlier workflow steps to generate a value.",
+      "claim": "AI uses information available from earlier workflow steps to generate the value.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "AI uses information available from earlier steps in your workflow to generate the value",
+      "quote": "AI uses information available from earlier steps in your workflow to generate the value when the workflow runs.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "summary; What's changing; Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
+      "where": "summary; What's changing; Why it matters; Risk assessment: Autonomy; rationale: risk",
       "type": "record",
-      "claim": "The value is generated when the workflow runs rather than during authoring.",
+      "claim": "The generated value is produced at workflow run time rather than during authoring.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "generate the value when the workflow runs",
+      "quote": "AI uses information available from earlier steps in your workflow to generate the value when the workflow runs.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The planned option avoids manually finding and configuring the right dynamic content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "without having to manually find and configure the right dynamic content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -89,7 +97,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: targetDate; What's changing; Governance guidance: Before rollout",
       "type": "record",
       "claim": "The roadmap target is January CY2027.",
@@ -100,10 +108,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The planned release phase is General Availability.",
+      "claim": "The listed release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [ \"General Availability\" ]",
@@ -111,10 +119,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as its only cloud.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
@@ -122,10 +130,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Desktop and Mac are the platforms listed in the roadmap record.",
+      "claim": "Desktop is a listed platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [ \"Desktop\", \"Mac\" ]",
@@ -133,10 +141,21 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Mac is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Mac\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -144,7 +163,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 13,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap record was modified at 2026-12-04T23:10:32.",
@@ -155,21 +174,54 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "Cost and licensing: Licence",
-      "type": "record",
-      "claim": "The roadmap item names no separate licence for AI-generated values.",
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this particular AI-generated workflow field-values feature.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "When building workflows in Microsoft Teams, you can use AI to generate values for supported fields.",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"generate\" \"field values\" AI workflow; \"Teams\" \"AI-generated\" \"values\" workflow fields. Read Create flows in Microsoft Teams, Install the Workflows app, Use flows in Teams and search excerpts; results describe other AI features, not this option.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 15,
+      "where": "What's changing; Scope; Open questions",
+      "type": "absence",
+      "claim": "The specific fields supported by the planned option are not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"workflow field\" \"AI\" default supported preview; Teams AI workflow generated field values supported fields preview before saving review runtime identity connection. Read Teams creation and installation pages; no supported-field list for this option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described what the builder sees before saving or whether a generated value can be previewed then.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams AI workflow generated field values supported fields preview before saving review runtime identity connection. Read Create flows in Microsoft Teams and returned excerpts; Field Service form-fill previews concern a different feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Autonomy; rationale: risk",
+      "type": "absence",
+      "claim": "Whether generated values can be reviewed before downstream use is not documented for this option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"workflow\" \"AI\" \"field\" \"review\" \"identity\"; Teams AI workflow generated field values supported fields preview before saving review runtime identity connection. Read Teams flow pages; results on agent approvals do not identify this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "People can create flows from templates or from scratch in the Teams Workflows app.",
+      "claim": "People can create Teams flows from templates in the Workflows app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
       "quote": "Workflows app: You can use the Workflows app to create flows from a template or from scratch.",
@@ -177,21 +229,109 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Scope: Where flows live",
+      "n": 19,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Flows created from the Workflows app are located in the organisation's default environment.",
+      "claim": "People can create Teams flows from scratch in the Workflows app.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/teams/install-teams-app",
-      "quote": "Any flow that you create from the Workflows app is located in the default environment.",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "Workflows app: You can use the Workflows app to create flows from a template or from scratch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
-      "where": "Scope: Who; Governance controls; controls[1].note",
+      "n": 20,
+      "where": "What's changing; Scope: Where flows live",
+      "type": "behaviour",
+      "claim": "Every flow created from the Workflows app is located in the organisation's default environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "All flows that you create from within the Workflows app are located in your organization's default environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The feature's default availability and any requirement for administrator enablement are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams AI workflow field values rollout default existing workflows automatic enable; Teams Workflows AI field values enable disable tenant PowerShell MicrosoftTeams Power Platform API settings. Read roadmap, Teams flow pages and List tenant settings; none states this feature's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that existing workflows will change automatically.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams AI workflow field values rollout default existing workflows automatic enable. Read roadmap and Teams flow creation, installation and management pages; no statement of automatic changes to existing workflows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The identity or connection used by this AI generation option is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams AI workflow generated field values supported fields preview before saving review runtime identity connection; \"Teams\" \"workflow\" \"AI\" \"field\" \"review\" \"identity\". Read Teams flow pages; agent runtime authentication results describe other components.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model rests on Learn's general statement that Power Automate with Teams has no additional licensing requirements, while feature-specific consumption remains open.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/overview",
+      "quote": "There are no additional licensing requirements when you use Power Automate with Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Licence",
+      "type": "record",
+      "claim": "The roadmap item names no separate licence for AI-generated values.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When building workflows in Microsoft Teams, you can use AI to generate values for supported fields. Simply describe what you want in natural language",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "summary; front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Whether this particular field-generation option consumes AI Builder credits, Copilot Credits or another meter is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Automate Teams AI generated field values licensing AI Builder Copilot credits billing spending limits. Read Teams licensing, ai-builder/administer-licensing and ai-builder/message-management; none identifies field generation as an AI Builder capability or assigns it a meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing: Caps",
+      "type": "absence",
+      "claim": "No spending control specific to this feature is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Automate Teams AI generated field values licensing AI Builder Copilot credits billing spending limits. Read AI Builder licensing and Copilot Credits pages plus credit-management excerpts; controls cover AI Builder capacity, not a documented field-generation-specific setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Who; Governance controls",
       "type": "applicability",
-      "claim": "The Workflows app must be enabled in the Teams admin center for flow creation there to work.",
+      "claim": "The Workflows app must be enabled in the Teams admin center for flow creation in Teams to work.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
       "quote": "The Workflows app must be enabled in the Microsoft Teams admin center in order for this functionality to work.",
@@ -199,7 +339,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 29,
       "where": "Scope: Clouds",
       "type": "availability",
       "claim": "Learn states that the Workflows app is not available in Microsoft 365 Government tenants.",
@@ -210,32 +350,43 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "controls[1].note; Scope: Roles; Governance controls",
+      "n": 30,
+      "where": "Scope: Roles; Governance controls",
       "type": "role",
-      "claim": "Managing apps in the Teams admin center requires the Teams Administrator role.",
+      "claim": "Microsoft recommends the Teams Administrator role for managing apps in the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
-      "severity": "minor",
-      "fix": "Replace the role wording in the note and prose with 'Microsoft recommends the Teams Administrator role; some administrators with higher-privilege roles can also manage apps.'"
-    },
-    {
-      "n": 18,
-      "where": "controls[0]; summary; Risk assessment: Autonomy & actions; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "No tenant-wide UI switch or PowerShell/API setting specific to AI-generated workflow field values is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Automate Teams AI generated field values disable tenant setting PowerShell API Copilot cloud flows; Teams Workflows generate field values AI tenant spending cap Power Platform API Set-TenantSettings MicrosoftTeams. Read teams-app-create and admin/list-tenantsettings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
+      "n": 31,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Some administrators with higher-privilege roles can also manage apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Some admins with a higher privilege role can accomplish agent and app governance tasks",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0]; summary; Risk assessment: Autonomy; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No separate tenant-wide UI or automation switch for AI-generated workflow field values is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Workflows AI field values enable disable tenant PowerShell MicrosoftTeams Power Platform API settings. Read List tenant settings, manage-apps and app-centric-management; Set-CsTeamsAIPolicy excerpts cover enrollment, not field values. No separate switch was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block controls org-wide app status.",
+      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block is a documented route to the app's organisation-level status control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. Select the app on the Manage apps page and select Allow or Block option.",
@@ -243,279 +394,158 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 34,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app id> -IsBlocked $true is the script to block the Workflows app.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps",
-      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\nUnblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).",
-      "severity": "blocker",
-      "fix": "Replace the call with 'Update-M365TeamsApp -Id <app id> -IsBlocked <Boolean>' and add to the row note: 'The reference documents the Boolean app-state parameter but describes examples using both true and false as unblocking. Use the documented admin UI to block the app rather than treating either example as a verified blocking command.'"
-    },
-    {
-      "n": 21,
-      "where": "controls[2].ui; Governance controls table; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The printed Users and groups > Availability > Edit availability > Available to route sets app access to Everyone, Specific users or groups, or No one.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "Select the Users and groups tab. Under Select to manage who this app is installed for or available to in your organization, select Availability. Select Edit availability. Select the required option from Available to menu. Everyone; Specific users or groups; No one.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType UsersAndGroups -OperationType Add -Groups <group id> adds group availability.",
+      "claim": "MicrosoftTeams Update-M365TeamsApp -Id <app id> -IsBlocked <Boolean> modifies the app's tenant state without specifying a verified blocking value.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps",
-      "quote": "-AppAssignmentType: App availability type. (Everyone ... UsersandGroups ... Noone) -OperationType: Operation performed on the app assigment. (Add ... Remove) -Groups: List of all the groups for whom the app is enabled or disabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[2].note; Governance controls table; Governance controls",
-      "type": "behaviour",
-      "claim": "App availability changes take up to 24 hours to take effect.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "It takes up to 24 hours for the availability changes to take effect. In rare cases, it might take up to six days for the changes to reflect in the client.",
-      "severity": "blocker",
-      "fix": "Replace each timing statement with 'App availability changes take up to 24 hours to take effect; in rare cases, changes can take up to six days to reflect in the client.'"
-    },
-    {
-      "n": 24,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
-      "type": "licensing",
-      "claim": "The Use flows in Microsoft Teams page states that using Power Automate with Teams has no additional licensing requirements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/teams/overview",
-      "quote": "There are no additional licensing requirements when you use Power Automate with Microsoft Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included, based on the product-level entitlement for Power Automate with Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/teams/overview",
-      "quote": "There are no additional licensing requirements when you use Power Automate with Microsoft Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost; Open questions",
-      "type": "absence",
-      "claim": "Whether this specific feature consumes AI Builder credits, Copilot Credits or another meter is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Workflows AI generated field values licensing AI Builder Copilot Credits meter spending limit. Read teams/overview and ai-builder/administer-licensing; results cover AI Builder actions and Copilot Studio workflows, not the Teams field-value option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Cost and licensing: Caps",
-      "type": "absence",
-      "claim": "No spending control specific to AI-generated workflow field values is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Workflows AI generated field values licensing AI Builder Copilot Credits meter spending limit; Teams Workflows generate field values AI tenant spending cap Power Platform API Set-TenantSettings MicrosoftTeams. Read ai-builder/administer-licensing and admin/list-tenantsettings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: defaultState; summary; Why it matters",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the feature appears for all builders on arrival or requires administrator enablement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Workflows generate workflow field values AI supported fields runtime preview default admin switch 582564. Read the roadmap, teams-app-create and admin/list-tenantsettings; none states this feature's arrival default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing; front matter: confidence",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this particular field-value feature, so its description rests on the roadmap.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"generate workflow field values\" \"AI\" Teams; \"Teams\" \"workflow\" \"AI-generated\" \"fields\". Read teams-app-create; results concern AI Builder templates, generative actions and other AI products, not this option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing; Scope: Supported fields; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published which fields support AI-generated values.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Workflows generate workflow field values AI supported fields runtime preview default admin switch 582564; \"Teams\" \"generate\" \"field values\" AI workflows. Read teams-app-create; the roadmap names supported fields without listing them.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described what the builder sees before saving the AI field-value configuration.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Workflows generate workflow field values AI supported fields runtime preview default admin switch 582564. Read teams-app-create; its template and designer instructions do not describe this option's authoring interface.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether a generated value can be previewed or reviewed before use.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Automate Teams AI workflow field values identity connection processing retention review approval runtime. Read teams-app-create and the Use your prompt in Power Automate review excerpt; the latter covers a separate Run a prompt action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "The identity or connection used by this AI-generation option is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Automate Teams AI workflow field values identity connection processing retention review approval runtime. Read teams-app-create and search excerpts on general connector identities; none describes the identity for this field-value option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source says this feature changes existing workflows.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Workflows generate workflow field values AI supported fields runtime preview default admin switch 582564; Teams block Workflows app existing flows continue running Power Automate. Read roadmap and teams-app-create; neither describes modifying existing workflows.",
+      "quote": "This cmdlet updates app state and app available values for the Microsoft Teams app. [-IsBlocked <Boolean>] -Id: Application ID of Microsoft Teams app. -IsBlocked: The state of the app in the tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Why it matters",
+      "where": "controls[1].note; Governance controls table",
       "type": "behaviour",
-      "claim": "Today a workflow field holds either fixed text or dynamic content chosen by the builder.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/office/dev/scripts/develop/power-automate-integration#data-transfer-in-flows-for-scripts",
-      "quote": "Data is passed to scripts as static values, expressions, or dynamic content.",
-      "severity": "blocker",
-      "fix": "Remove 'Today a workflow field holds either fixed text or dynamic content the builder chose, so its output is predictable.' This source documents expressions as another input type, and no source establishes the claimed predictable output."
+      "claim": "The cmdlet reference describes its example using -IsBlocked $true as unblocking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\nUnblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 36,
-      "where": "Why it matters",
+      "where": "controls[1].note; Governance controls table",
       "type": "behaviour",
-      "claim": "Existing workflow-field output is predictable because the builder chooses its content.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Power Automate workflow input fields fixed text dynamic content expressions predictable output Teams. Read teams-app-create and expression-cookbook excerpts; none guarantees predictable field output.",
-      "severity": "major",
-      "fix": "Remove the first sentence of Why it matters, including 'so its output is predictable'."
+      "claim": "The cmdlet reference also describes its example using -IsBlocked $false as unblocking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps",
+      "quote": "Unblocks 1Page App (App ID 2b876f4d-2e6b-4ee7-9b09-8893808c1380) and updates installation setting for the app to include 3 users and 1 group.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 37,
-      "where": "Risk assessment: Data exposure; Why it matters",
-      "type": "behaviour",
-      "claim": "Whatever earlier steps fetch, including message text, list items and email content, is passed to AI at run time.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Power Automate Teams AI workflow field values identity connection processing retention review approval runtime; \"generate workflow field values\" \"AI\" Teams. Read roadmap and teams-app-create; neither specifies all fetched data or these particular input categories.",
-      "severity": "major",
-      "fix": "Replace the Data exposure bullet with 'The roadmap says AI uses information available from earlier workflow steps to generate values at run time. Confirm which earlier-step data is supplied before using the option with sensitive information.' Replace 'from whatever the earlier steps returned' in Why it matters with 'using information available from earlier steps, according to the roadmap'."
+      "where": "controls[2].ui; Governance guidance: At rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Administrators can set Workflows app access using the stated Manage apps > app > Users and groups > Availability > Edit availability > Available to route without migration qualifications.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "All organizations don't have the app centric management feature available. If your organization isn't migrated to unified app management, allow apps and Copilot agents in Teams admin center and under the Integrated apps page in Microsoft 365 admin center.",
+      "severity": "blocker",
+      "fix": "Keep the documented controls[2].ui path, but prepend to controls[2].note and the At rollout pilot instruction: 'This route requires app-centric management.' Add to Governance controls: 'To allow the Workflows app, tenants not migrated to unified app management must allow it in both the Teams admin center and Microsoft 365 admin center > Integrated apps; migrated tenants can allow it in either admin centre.' These qualifications are stated at https://learn.microsoft.com/microsoftteams/app-centric-management."
     },
     {
       "n": 38,
-      "where": "Risk assessment: Data exposure; rationale: impact",
-      "type": "behaviour",
-      "claim": "This feature's generated values can be used in workflow posts to channels and chats.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"workflow\" \"AI-generated\" \"fields\"; Teams Workflows generate workflow field values AI supported fields runtime preview default admin switch 582564. Read teams-app-create; general Teams posting examples do not identify this option's supported fields.",
-      "severity": "major",
-      "fix": "Replace the second Data exposure bullet with 'If message fields support the option, assess the risk of generated content reaching a wider audience than intended.' Replace 'along with the channels and chats their workflows post into' in the impact rationale with 'with potential effects on recipients depending on which fields Microsoft supports'."
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType UsersAndGroups -OperationType Add -Groups <group id> is documented automation for adding group app availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps",
+      "quote": "This cmdlet allows administrators to modify app state, availability and installation status by adding or removing users and groups or changing assignment type or installation status.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 39,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "behaviour",
-      "claim": "Automated or scheduled workflows can use this feature's AI-written text without anyone reviewing it first.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Power Automate Teams AI workflow field values identity connection processing retention review approval runtime. Read roadmap, teams-app-create and the Run a prompt human-review excerpt; none states this option's review behavior.",
-      "severity": "major",
-      "fix": "Replace 'so an automated or scheduled workflow can act on AI-written text with no person reviewing it' with 'confirm whether generated values can be reviewed before downstream actions use them'. Replace the first clause of the risk rationale with 'Medium. The roadmap plans AI-generated values at run time; confirm review behaviour before using them in unattended workflows'."
+      "where": "controls[2].governs; Governance controls table",
+      "type": "applicability",
+      "claim": "The Everyone app-availability option allows all organisation users to use the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Everyone | Available to all org users, new users, and guests.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 40,
-      "where": "rationale: impact",
-      "type": "default",
-      "claim": "Other users see no change.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Teams Workflows generate workflow field values AI supported fields runtime preview default admin switch 582564. Read roadmap and teams-app-create; no source states that other users see no change.",
-      "severity": "minor",
-      "fix": "Remove '; other users see no change' from the impact rationale. The briefing already correctly states that the arrival default and supported fields are not published."
+      "where": "controls[2].governs; Governance guidance: At rollout; Governance controls table",
+      "type": "applicability",
+      "claim": "Specific users or groups restricts app use to selected users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Specific users or groups | Only the users and groups that you select can use the app.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 41,
-      "where": "summary; front matter: licensing.model",
-      "type": "consistency",
-      "claim": "The summary's statement that licensing is not yet published agrees with the included licensing model and product-level licence statement.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Summary: 'Licensing, default and admin switch are not yet published'; licensing.model: 'included'; notes: 'Microsoft Learn states there are no additional licensing requirements when you use Power Automate with Microsoft Teams.'",
-      "severity": "blocker",
-      "fix": "Replace 'Licensing, default and admin switch are not yet published' in the summary with 'Feature-specific metering, default and admin switch are not yet published'. Keep the supported product-level licensing statement."
+      "where": "controls[2].governs; Governance controls table",
+      "type": "applicability",
+      "claim": "The No one option makes the app unavailable to any user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "No one | Not available to any user | Same as a blocked app.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 42,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: Before rollout",
+      "where": "controls[2].note; Governance controls table; Governance controls",
       "type": "behaviour",
-      "claim": "Flows managed through the Teams Workflows app can be automated or scheduled.",
+      "claim": "App availability changes take up to 24 hours to take effect.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-home",
-      "quote": "Type: Shows the type of flow. Flows can be Automated, Instant, or Scheduled.",
-      "severity": "minor",
-      "fix": "Add 'Manage flows in Microsoft Teams' at https://learn.microsoft.com/power-automate/teams/teams-app-home to sources to support the references to automated and scheduled workflows."
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "It takes up to 24 hours for the availability changes to take effect.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 43,
-      "where": "rationale: risk; Why it matters; Risk assessment: Autonomy & actions",
+      "where": "controls[2].note; Governance controls table; Governance controls",
+      "type": "behaviour",
+      "claim": "In rare cases, availability changes take up to six days to appear in the client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "In rare cases, it might take up to six days for the changes to reflect in the client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0..2].note; Risk assessment: Autonomy; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "The Workflows app itself is the only documented control governing these workflows.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/power-platform/admin/identify-blocked-flows-data-policies",
-      "quote": "It queries all data policies in your tenant and finds the applicable environments that are in scope. It recurses every environment and find Power Automate flows which are in violation of applicable policy",
-      "severity": "blocker",
-      "fix": "Replace 'the only documented control is the Workflows app itself' in the risk rationale with 'the documented app-access controls below act on the whole Workflows app, not this option separately'. Replace 'that decision currently rests on who can use the app' with 'the app-access decision can be managed through Workflows app availability'. Do not describe app availability as the only governance control: Microsoft also documents data policies governing Power Automate flows."
+      "claim": "The documented app-access controls govern the whole Workflows app rather than a setting for AI-generated field values alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "This functionality lets you specify which users and groups can use each app or a copilot agent and you can control it on a per-app basis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Teams Workflows can include automated flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-home",
+      "quote": "Flows can be Automated, Instant, or Scheduled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Teams Workflows can include scheduled flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-home",
+      "quote": "Flows can be Automated, Instant, or Scheduled.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-05T06:54:54.988Z",
+    "at": "2026-12-05T09:46:52.639Z",
     "summary": {
-      "links": 7,
-      "unreachable": 3,
+      "links": 8,
+      "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -531,13 +561,18 @@
       },
       {
         "url": "https://learn.microsoft.com/power-automate/teams/install-teams-app",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-automate/teams/overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/teams/teams-app-home",
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-apps",
@@ -546,8 +581,8 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/app-centric-management",
@@ -574,9 +609,9 @@
         "side": "api",
         "governs": "Whether the Workflows app is allowed or blocked for the organisation",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "Update-M365TeamsApp",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
@@ -600,12 +635,19 @@
         "side": "api",
         "governs": "Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one)",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "Update-M365TeamsApp",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-05",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

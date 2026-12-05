@@ -92,15 +92,17 @@ changes:
     note: "Corrected the role statement for configuring policies and settings, narrowed the few-hour cadence to alert insights, and removed an unsupported statement about effects on users."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 44 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 49 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 42
+  claims: 49
+  confirmed: 47
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -195,9 +197,9 @@ cost: Low. The cost the sources show is analyst and admin time; Insider Risk Man
 impact: Medium. Insider risk analysts and investigators notice: alerts and their insights are planned to arrive and change within hours rather than once a day.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph / behaviour: Before progressive alert scoring, an alert used to appear the morning after an activity. | Found: Searched: Insider risk management alert generation latency once daily few hours progressive scoring. Read roadmap and activities; daily assessment is stated, but next-morning alert delivery is not. | Fix: Replace 'An alert that used to appear the morning after an activity can be planned to appear within hours, and the roadmap plans updates to alert insights every few hours.' with 'The roadmap describes activity assessment changing from once every 24 hours to more frequent assessment, with alert insights updated every few hours.'
-- [unsupported, major] Why it matters: first paragraph; rationale: impact / behaviour: The change means an alert can be planned to arrive within hours of an activity. | Found: Searched: Insider risk management alert generation latency once daily few hours progressive scoring. Read roadmap and activities; 'every few hours' describes insight updates, not activity-to-alert delivery latency. | Fix: Remove 'can be planned to appear within hours'. Replace the impact rationale with 'Medium. Insider risk analysts and investigators notice: the roadmap plans more frequent activity assessment and alert-insight updates every few hours.' Keep faster alerting qualitative rather than assigning a delivery turnaround.
+- [unsupported, major] Why it matters: first paragraph / behaviour: Before progressive alert scoring, an alert used to appear the morning after an activity. | Found: Searched: Insider risk management alert generation latency morning after activity few hours progressive scoring. Read roadmap, activities and users; once-daily assessment is stated, but next-morning alert delivery is not. | Fix: Replace 'An alert that used to appear the morning after an activity can be planned to appear within hours, and the roadmap plans updates to alert insights every few hours.' with 'The roadmap describes activity assessment changing from once every 24 hours to more frequent assessment, with alert insights updated every few hours.'
+- [unsupported, major] Why it matters: first paragraph; rationale: impact / behaviour: The change means alerts can be expected to arrive within hours of an activity. | Found: Searched: Insider risk management alert generation latency morning after activity few hours progressive scoring. Read roadmap and activities; 'every few hours' describes alert-insight updates, not an activity-to-alert delivery turnaround. | Fix: Remove 'can be planned to appear within hours' using the replacement sentence specified for the preceding claim. Replace the impact rationale with 'Medium. Insider risk analysts and investigators notice: the roadmap plans more frequent activity assessment and alert-insight updates every few hours.'
 -->

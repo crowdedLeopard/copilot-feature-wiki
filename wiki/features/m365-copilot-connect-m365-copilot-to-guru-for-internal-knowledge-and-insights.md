@@ -98,19 +98,23 @@ changes:
     note: "New briefing: Guru connector deployment, default access and crawl settings, licensing by connector type and the admin centre controls."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 75 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected: Copilot Visibility is now described as documented for partner connectors and not established for Guru; removed checklist steps on Copilot Visibility, preview results and recreating the connection."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 72
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "d176070e9841b7b6f3adc554a297d846"
+  claims: 82
+  confirmed: 82
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "49f4f9515d495e34ecd0ab96d9b8da52"
 ---
 
 ## What's changing
@@ -175,12 +179,9 @@ The page states that indexing synced connector data incurs no extra cost for ten
 ### At rollout
 - Leave Access permissions at **Only people with access to this data source** in Custom setup.
 - Turn on **Rollout to limited audience** and add a pilot group that includes owners of restricted Guru collections.
-- Check sample cards with the preview results button before choosing **Create**.
 
 ### After rollout
 - Widen or end staging from the Staged Rollout column; ending it shows results to all users who have access.
-- Turn off **Copilot Visibility** for the connection if Guru content needs to be withdrawn from Copilot quickly while the cause is fixed.
-- Delete and recreate the connection with a tighter filter when cards that should not be indexed are found.
 
 ## Governance controls
 
@@ -197,7 +198,7 @@ The page states that indexing synced connector data incurs no extra cost for ten
 </tbody>
 </table>
 
-All connector settings need the AI administrator role. Access permissions, identity mapping and content filters are chosen in Custom setup when the connection is created; editing a connection might trigger a full crawl. Permission changes in Guru take effect at the next full crawl; an on-demand full or incremental crawl can be started from the connection pane. Staged rollout can be edited later from Copilot > Connectors > Your Connections, under the Staged Rollout column. Copilot Visibility stops the connection's data being used in Copilot Search and Copilot Chat while crawling continues, and does not affect declarative agents. Microsoft Graph's Copilot connectors API manages connections that the caller created or was authorised to manage; Microsoft Learn documents no API for the Guru connection's admin centre settings at the time of writing (December 2026).
+All connector settings need the AI administrator role. Access permissions, identity mapping and content filters are chosen in Custom setup when the connection is created; editing a connection might trigger a full crawl. Permission changes in Guru take effect at the next full crawl; an on-demand full or incremental crawl can be started from the connection pane. Staged rollout can be edited later from Copilot > Connectors > Your Connections, under the Staged Rollout column. For partner connectors, Copilot Visibility excludes data from Copilot Search and Copilot Chat while crawling continues, without affecting declarative agents; allow up to 30 minutes for changes to propagate. Microsoft does not establish that this toggle applies to the Guru connection. Microsoft Graph's Copilot connectors API manages connections that the caller created or was authorised to manage; Microsoft Learn documents no API for the Guru connection's admin centre settings at the time of writing (December 2026).
 
 ## Open questions
 
@@ -212,11 +213,10 @@ cost: Low. Microsoft's connector prerequisites page says indexing synced connect
 impact: Medium. Once an administrator creates the connection, Guru users in the tenant start seeing Guru Cards in Copilot answers and search results; nobody notices before then.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance guidance: After rollout; Governance controls / applicability: Administrators can withdraw Guru content from Copilot by turning off Copilot Visibility. | Found: Searched: Guru Microsoft built connector Copilot Visibility partner connectors. Opened manage-connector, Guru deployment, overview and prebuilt-connectors-overview. The toggle is documented for partner connectors; no read passage establishes it controls this Guru connection. | Fix: Remove the After rollout bullet 'Turn off Copilot Visibility for the connection if Guru content needs to be withdrawn from Copilot quickly while the cause is fixed.' Replace the Governance controls sentence beginning 'Copilot Visibility stops' with 'For partner connectors, Copilot Visibility excludes data from Copilot Search and Copilot Chat while crawling continues, without affecting declarative agents; allow up to 30 minutes for changes to propagate. Microsoft does not establish that this toggle applies to the Guru connection.' Keep the existing row caveat and open question.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist asks readers to use the preview results control, but that control has no table row. | Found: Check sample cards with the preview results button before choosing Create. | The table covers creation, access permissions, ingestion filters, staged rollout and Copilot Visibility, but not preview results. | Fix: Remove the At rollout bullet 'Check sample cards with the preview results button before choosing Create.' This checklist control has no table row; do not add a row.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks readers to delete a connection, but the table contains no deletion control. | Found: Delete and recreate the connection with a tighter filter when cards that should not be indexed are found. | The table has a creation row and a filter row, but no deletion row. | Fix: Remove the After rollout bullet 'Delete and recreate the connection with a tighter filter when cards that should not be indexed are found.' Retain the supported deletion-and-recreation guidance under Data exposure; do not add a row.
+- [supported, minor] What's changing; Scope; controls[0].note; Governance controls / role: An AI administrator configures, deploys and manages the Guru connector in the Microsoft 365 admin center. | Found: You must be the AI administrator for your organization's Microsoft 365 tenant. | Fix: Keep the Guru-specific AI administrator requirement. Add to the Graph background sentence in Governance controls: 'The Graph connection-management page refers to a search admin managing tenant connections, whereas the Guru deployment and Manage connector connections pages require an AI administrator.' Cite https://learn.microsoft.com/graph/connecting-external-content-manage-connections, which says 'A search admin can view and manage all the connections in the tenant'. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment
+- [supported, minor] Governance guidance: After rollout; Governance controls / admin-path: Staged rollout can be widened or ended from Copilot > Connectors > Your Connections under the Staged Rollout column. | Found: go to Copilot > Connectors > Your Connections. ... In the Staged Rollout column, next to Staged, choose Edit. ... Choose End Staging | Fix: Replace the After rollout bullet with 'Widen staging at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Staged Rollout > Edit; to end staging, choose End Staging. Ending it shows results to all users who have access.' Give the same full route in Governance controls. Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout
+- [supported, minor] front matter: cost; rationale: cost / cost: The change is rated low cost because synced indexing adds no charge and setup requires administrator time, with Copilot entitlement separately stated. | Found: Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses. ... If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply. | Fix: Replace the cost rationale with 'Low. Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences, and connector grounding adds no charge for users already licensed with Microsoft 365 Copilot; setup adds indirect administrator time. Copilot grounding requires the Microsoft 365 Copilot add-on or Microsoft 365 E7.' Administrator time is an indirect cost, not the direct cost the current rationale calls it. Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
 -->

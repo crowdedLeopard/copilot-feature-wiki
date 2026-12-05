@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Agent identity: whose permissions does an agent use?",
   "status": "verified",
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "version": 7,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,32 +15,582 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 110,
-    "confirmed": 110,
+    "claims": 127,
+    "confirmed": 127,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The page passes: Microsoft documentation supports its controls, permissions, licensing qualifications and limits. The reported fetch failures did not recur, and the updated Copilot Studio release notes do not contradict the page.",
+  "summary": "The identity patterns, licensing requirements and governance controls are supported by Microsoft documentation reviewed on December 5, 2026. The changed federated-connector page still limits actions to the authenticated user's permissions, and the pre-check's endpoint and navigation warnings do not identify substantive errors.",
   "claims": [
     {
       "n": 1,
-      "where": "What it is: End user pattern",
-      "type": "behaviour",
-      "claim": "End-user authentication asks the user to sign in to the connected service.",
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The maker-credential control is reached in Power Platform admin center through Manage, Environments or Environment groups, the selected item, Settings, Product, Features, Copilot Studio agents and Control maker credential options.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
-      "quote": "Enforcing the use of end-user credentials prompts the end user to sign in (to the relevant service or connector) when needed.",
+      "quote": "select Settings on the top menu bar. Expand the Product section, and select Features. ... Scroll to the Copilot Studio agents section. ... Under Control maker credential options",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "PATCH [Organization Uri]/api/data/v9.2/organizations({organizationid}) updates the organization containing the maker-authentication control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization",
+      "quote": "Entity set path: [organization URI]/api/data/v9.2/organizations ... Primary key: organizationid ... Operations supported: GETPATCH",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The embedded-maker-credential sharing setting is under Power Platform admin center > Manage > Environments > environment > Settings > Features > Sharing agents with embedded maker credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
+      "quote": "Go to Manage > Environments, and then select the environment that you want to configure. ... Select Settings, and then select Features. ... Find Sharing agents with embedded maker credentials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "An API operation for configuring embedded-maker-credential sharing enforcement is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio Sharing agents with embedded maker credentials API PowerShell Dataverse setting. Read sharing configuration, sharing-control and feature-setting results; searched organization reference for sharing and credential properties. No matching operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "A maker selects connector credentials through Copilot Studio > Agents > agent > Tools > tool > Overview > Details > Additional details > Credentials to use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/advanced-connectors",
+      "quote": "Select Agents and select the agent ... Go to the Tools page ... Go to the connector tool Overview page. ... Under Details > Additional details > Credentials to use, select Maker-provided credentials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "An API operation for changing each connector tool's Credentials to use setting is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio connector tool Credentials to use API maker-provided credentials configure. Read advanced-connectors and configure-enduser-authentication results; documented configuration is maker UI, with no operation for changing this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Dataverse agent-user security roles are configured through Manage > Environments > environment > Settings > Users + permissions > Agents > + Add agent > agent user > Add > Manage security roles > security role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
+      "quote": "Expand Users + permissions, and then select Agents. ... Select + Add agent ... Choose the agent user from the search list, and then select Add ... On the Manage security roles page, select a security role for your agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "POST [Organization Uri]/api/data/v9.2/systemusers({systemuserid})/systemuserroles_association/$ref associates a Dataverse user with a security role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/associate-disassociate-entities-using-web-api",
+      "quote": "POST [Organization Uri]/api/data/v9.2/systemusers(34dcbaf5-f718-ed11-b83e-00224837179f)/systemuserroles_association/$ref HTTP/1.1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "An individual identity is disabled in Microsoft Entra admin center > Entra ID > Agents > Agent identities > agent identity > Disable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/agent-id/disable-agent-identities",
+      "quote": "Browse to Entra ID > Agents > Agent identities. ... Select the agent identity you want to disable then select Disable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "PATCH https://graph.microsoft.com/v1.0/servicePrincipals/{id}/microsoft.graph.agentIdentity updates an agent identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/agentidentity-update?view=graph-rest-1.0",
+      "quote": "Update the properties of an agentIdentity object. ... PATCH https://graph.microsoft.com/v1.0/servicePrincipals/{id}/microsoft.graph.agentIdentity",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[5].ui",
+      "type": "admin-path",
+      "claim": "The Conditional Access policy path selects Users, agents (Preview) or workload identities, then Agents, then All agent identities or All agent users (Preview).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities",
+      "quote": "Under Assignments, select Users, agents (Preview) or workload identities. ... Under What does this policy apply to, select Agents. ... All agent identities ... All agent users (Preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[5].api",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/identity/conditionalAccess/policies creates a policy controlling agent authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/agent-id/disable-agent-identities",
+      "quote": "Example JSON for creating the Block agent identity authentication policy with the Microsoft Graph APIs: ... POST https://graph.microsoft.com/beta/identity/conditionalAccess/policies",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[6].ui",
+      "type": "admin-path",
+      "claim": "Agent sign-in records are available in Microsoft Entra admin center > Entra ID > Monitoring & health > Sign-in logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents",
+      "quote": "Browse to Entra ID > Monitoring & health > Sign-in logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[6].api",
+      "type": "command",
+      "claim": "The beta auditLogs/signIns query filters servicePrincipal sign-in events to agent/agentType eq 'AgentIdentity'.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents",
+      "quote": "GET https://graph.microsoft.com/beta/auditLogs/signIns?$filter=signInEventTypes/any(t: t eq 'servicePrincipal') and agent/agentType eq 'AgentIdentity'",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Environment Admin can configure the maker-credential option for a single environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
+      "quote": "Environment Admin for a single environment",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Power Platform Administrator or Global Admin is required to configure maker-credential options for environment groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
+      "quote": "Power Platform Administrator/Global Admin for environment groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].note; Open questions",
+      "type": "command",
+      "claim": "Setting blockcopilotauthorauthentication to true prevents maker-provided authentication to an agent's connected tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization",
+      "quote": "blockcopilotauthorauthentication | Edm.Boolean | Prevent makers from allowing end-users to use their credentials during authentication to use connectors, actions, flows, and triggers that are connected to an agent",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note",
+      "type": "absence",
+      "claim": "An API option set for controlling maker credentials at environment-group level is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio Control maker credential options environment groups API blockcopilotauthorauthentication; Copilot Studio Control maker credential environment group API option. Read control page and organization references; no group option-set operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].scope; Why it matters",
+      "type": "applicability",
+      "claim": "The maker-credential policy governs agents in the selected environment or environment group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
+      "quote": "Choose whether end-user or maker credentials (or both) can be selected by makers for agents in an environment, or for all agents in all environments in an environment group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].governs; summary",
+      "type": "behaviour",
+      "claim": "The control lets administrators permit maker credentials, end-user credentials, or both.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
+      "quote": "You choose whether makers can select to use their own credentials for authenticating tool connections, to use the end-user's credentials, or to have access to both.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].scope",
+      "type": "applicability",
+      "claim": "The embedded-maker-credentials setting governs Copilot Studio agent sharing at environment level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
+      "quote": "The Sharing agents with embedded maker credentials setting is an environment-level control for Microsoft Copilot Studio agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Risks and limits",
+      "type": "availability",
+      "claim": "The embedded-maker-credentials control is documented as a preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials",
+      "quote": "Control sharing agents with embedded maker credentials (preview) ... [This article is prerelease documentation and is subject to change.]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; What to check",
+      "type": "behaviour",
+      "claim": "All sharing allowed detects unsafe credential use and informs makers without blocking sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
+      "quote": "All sharing allowed | Copilot Studio detects and informs makers about unsafe credential use, but doesn't block sharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; What to check",
+      "type": "behaviour",
+      "claim": "Safe sharing enforced blocks applicable publishing or sharing paths for unsafe agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
+      "quote": "Safe sharing enforced | Copilot Studio blocks applicable publish or share paths when an agent is unsafe for sharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Risks and limits",
+      "type": "behaviour",
+      "claim": "Enabling embedded-credential sharing enforcement does not retroactively unshare existing agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
+      "quote": "Enabling enforcement doesn't retroactively unshare or disable agents that were previously shared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risks and limits: embedded-credentials control",
+      "type": "behaviour",
+      "claim": "Enabling embedded-credential sharing enforcement does not retroactively disable existing agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
+      "quote": "Enabling enforcement doesn't retroactively unshare or disable agents that were previously shared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risks and limits: embedded-credentials control",
+      "type": "behaviour",
+      "claim": "The sharing control does not block an agent while it is running.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
+      "quote": "The sharing agents with embedded maker credentials control governs sharing and publishing. It doesn't block an agent while the agent is running.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].governs; Risks and limits",
+      "type": "behaviour",
+      "claim": "The embedded-credentials control acts at share and publish time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
+      "quote": "The sharing agents with embedded maker credentials control governs sharing and publishing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Using maker-provided credentials for a connector requires an authenticated channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/advanced-connectors",
+      "quote": "To have your agent use the maker's credentials, follow these steps: ... Configure your agent to use an authenticated channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].note; Why it matters",
+      "type": "default",
+      "claim": "Connector tools use user credentials by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/advanced-connectors",
+      "quote": "By default, the connection uses user credentials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].governs; What it is; What to check",
+      "type": "behaviour",
+      "claim": "The Credentials to use setting is selected on each connector tool by the maker.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/advanced-connectors",
+      "quote": "Go to the connector tool Overview page. ... Under Details > Additional details > Credentials to use, select Maker-provided credentials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].governs; What it is: Entra agent identity",
+      "type": "behaviour",
+      "claim": "Dataverse agent users have agent identities in Microsoft Entra Agent ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
+      "quote": "Agent users ... These users have agent identities in Microsoft Entra Agent ID and are added into the Dataverse environment to get data access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[3].scope; What it is: Entra agent identity",
+      "type": "behaviour",
+      "claim": "An administrator adds the agent user to a Dataverse environment for data access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
+      "quote": "Choose the agent user from the search list, and then select Add to add the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[3].governs; What it is: Entra agent identity",
+      "type": "behaviour",
+      "claim": "The administrator assigns the Dataverse agent user a security role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
+      "quote": "On the Manage security roles page, select a security role for your agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[3].note",
+      "type": "command",
+      "claim": "The role-association request sets @odata.id to an absolute Dataverse roles({roleid}) URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/associate-disassociate-entities-using-web-api",
+      "quote": "\"@odata.id\": \"[Organization URI]/api/data/v9.2/roles(886b280c-6396-4d56-a0a3-2c1b0a50ceb0)\" ... You must use an absolute URL when setting the value for @odata.id.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "The role-association operation works on an existing Dataverse user record and does not create an Entra user account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/associate-disassociate-entities-using-web-api",
+      "quote": "Use the Web API to associate and disassociate table rows with other table rows through the relationships that exist between the table definitions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[4].note",
+      "type": "command",
+      "claim": "An agent identity is disabled by setting accountEnabled to false.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/agentidentity?view=graph-rest-1.0",
+      "quote": "accountEnabled | Boolean | true if the agent identity account is enabled; otherwise, false. If set to false, then no users are able to sign in to this app",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[4].note",
+      "type": "command",
+      "claim": "An agent identity is enabled by setting accountEnabled to true.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/agentidentity?view=graph-rest-1.0",
+      "quote": "accountEnabled | Boolean | true if the agent identity account is enabled; otherwise, false.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[4].note",
+      "type": "role",
+      "claim": "AgentIdentity.EnableDisable.All is the least-privileged delegated work-or-school permission for updating an agent identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/agentidentity-update?view=graph-rest-1.0",
+      "quote": "Delegated (work or school account) | AgentIdentity.EnableDisable.All | AgentIdentity.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[4].note",
+      "type": "role",
+      "claim": "The least-privileged application permissions listed for the update operation are AgentIdentity.EnableDisable.All and AgentIdentity.CreateAsManager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/agentidentity-update?view=graph-rest-1.0",
+      "quote": "Application | AgentIdentity.EnableDisable.All, AgentIdentity.CreateAsManager | AgentIdentity.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[5].scope; summary",
+      "type": "applicability",
+      "claim": "Conditional Access can govern agent identities and agent users across the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities",
+      "quote": "All agent identities: Applies the policy to every agent identity in your tenant. ... All agent users (Preview): Applies the policy to every agent's user account in your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[5].note; Risks and limits; What to check",
+      "type": "applicability",
+      "claim": "Conditional Access enforcement on Copilot Studio agent identities currently applies only in Microsoft Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
+      "quote": "Scope enforcement at runtime — including Microsoft Entra Conditional Access on the agent identity — currently applies only when the agent runs in Microsoft Teams",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[5].note",
+      "type": "availability",
+      "claim": "Conditional Access targeting of agent users is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities",
+      "quote": "The agent users option targets agents' user accounts. This option is currently in Preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[5].note",
+      "type": "command",
+      "claim": "The documented beta policy example selects all agent identities with includeAgentIdServicePrincipals set to [\"All\"].",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/agent-id/disable-agent-identities",
+      "quote": "\"clientApplications\": { \"includeAgentIdServicePrincipals\": [ \"All\" ], \"excludeAgentIdServicePrincipals\": [], \"agentIdServicePrincipalFilter\": null }",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[5].note",
+      "type": "command",
+      "claim": "The beta policy example uses builtInControls [\"block\"] for its block grant control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/agent-id/disable-agent-identities",
+      "quote": "\"grantControls\": { \"operator\": \"AND\", \"builtInControls\": [ \"block\" ] }",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[5].note",
+      "type": "command",
+      "claim": "The example's enabledForReportingButNotEnforced state is report-only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/agent-id/disable-agent-identities",
+      "quote": "We recommend applying these policies in report-only mode first ... \"state\": \"enabledForReportingButNotEnforced\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[6].note; Governance controls",
+      "type": "role",
+      "claim": "Viewing agent sign-in logs requires at least Reports Reader.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a Reports Reader.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[6].note; What to check",
+      "type": "behaviour",
+      "claim": "Agent type is a filter for agent sign-in logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents",
+      "quote": "Agent type: Choose from Agent ID user, Agent Identity, Agent Identity Blueprint or Not Agentic",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[6].note",
+      "type": "behaviour",
+      "claim": "Is Agent is a filter for agent sign-in logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents",
+      "quote": "Is Agent: Choose from No or Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[6].note",
+      "type": "behaviour",
+      "claim": "The printed Graph query returns only service-principal sign-ins for agent identities, rather than every agent-related sign-in type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents",
+      "quote": "This request is limited to service principal sign-in events where the agent type is AgentIdentity. It doesn't retrieve all agent-related sign-in types.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "What it is: End user pattern",
       "type": "behaviour",
-      "claim": "The action runs under the end user's identity.",
+      "claim": "With end-user authentication, the user signs in to the connected service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
+      "quote": "Once the user signs in with their own account for the required service, the agent proceeds with the action using the user's credentials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What it is: End user pattern; summary",
+      "type": "behaviour",
+      "claim": "An end-user-authenticated action runs under the end user's identity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
       "quote": "The action runs under the end-user's identity.",
@@ -48,10 +598,21 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 53,
       "where": "What it is: End user pattern",
       "type": "behaviour",
-      "claim": "An agent using end-user credentials cannot act for a user who lacks the necessary permission.",
+      "claim": "End-user-authenticated tools reach only data and actions allowed by the user's permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "The authenticated user's identity and permissions in the source system govern tool access. Users can only access information they're authorized to view and change data they're authorized to modify.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "What it is: End user pattern",
+      "type": "behaviour",
+      "claim": "If the end user lacks permission, the agent cannot perform the action on their behalf.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
       "quote": "If the user lacks permission for something, the agent is unable to do it on their behalf - by design.",
@@ -59,10 +620,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "What it is: Maker-provided pattern",
+      "n": 55,
+      "where": "What it is: Maker-provided pattern; summary",
       "type": "behaviour",
-      "claim": "Maker-provided authentication uses the maker's credentials rather than the end user's.",
+      "claim": "Maker-provided authentication uses the maker's credentials rather than the end user's credentials.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
       "quote": "When someone uses the agent, the agent uses the maker's credentials, not the end user's credentials, to authenticate with connected services.",
@@ -70,10 +631,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 56,
       "where": "What it is: Maker-provided pattern",
       "type": "behaviour",
-      "claim": "Maker-provided credentials can expose data or actions that the end user cannot access with their own permissions.",
+      "claim": "Maker credentials can expose data unavailable to the interacting end user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
       "quote": "Using maker credentials could lead to oversharing of data or capabilities - for example, an end user might retrieve information or perform actions that only the maker's account is permitted to do.",
@@ -81,10 +642,21 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What it is: Service identity pattern",
+      "n": 57,
+      "where": "What it is: Maker-provided pattern",
       "type": "behaviour",
-      "claim": "Microsoft names service principals, API keys and managed identities as examples of approved system identities.",
+      "claim": "Maker credentials can permit actions unavailable to the interacting end user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
+      "quote": "an end user might retrieve information or perform actions that only the maker's account is permitted to do.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "What it is: Service identity pattern; summary",
+      "type": "behaviour",
+      "claim": "Microsoft calls service principals, API keys and managed identities approved system identities for shared agent scenarios.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
       "quote": "Agents that use an approved system identity, such as a service principal, API key, or managed identity, can be published when the associated connection supports the scenario.",
@@ -92,43 +664,43 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 59,
       "where": "What it is: Service identity pattern",
       "type": "behaviour",
-      "claim": "A service identity's data reach is determined by its granted permissions.",
+      "claim": "A service identity's resource access is determined by its granted permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/architecture/govern-service-accounts",
-      "quote": "When you create service accounts for automated use, they're granted permissions to access resources in Azure and Microsoft Entra ID.",
+      "quote": "When you create service accounts for automated use, they're granted permissions to access resources in Azure and Microsoft Entra ID. Resources can include Microsoft 365 services, software as a service (SaaS) applications, custom applications, databases",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
+      "n": 60,
       "where": "What it is: Entra agent identity pattern; summary",
       "type": "behaviour",
-      "claim": "An agent can have its own identity in Microsoft Entra ID.",
+      "claim": "An Entra agent identity gives an agent its own identity in Microsoft Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/agent-identities",
-      "quote": "An account used by an AI agent is referred to as an **agent identity**.",
+      "quote": "Each agent identity has an id (also known as object ID) ... Microsoft Entra generates the id and uniquely identifies the account within a Microsoft Entra tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
+      "n": 61,
       "where": "What it is: Entra agent identity pattern",
       "type": "behaviour",
-      "claim": "Agent identity access depends on permissions and policies applied to the identity.",
+      "claim": "An agent identity's resource reach is governed by granted permissions and policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/agent-identities",
-      "quote": "In either case, permissions must be granted before the agent can access a resource.",
+      "quote": "permissions must be granted before the agent can access a resource. ... Apply a conditional access policy to all Sales Assistant Agents. ... Revoke a permission grant for all Sales Assistant agents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
+      "n": 62,
       "where": "What it is: Entra agent identity pattern",
       "type": "behaviour",
-      "claim": "Entra audit and sign-in logs record activity associated with agent identities.",
+      "claim": "Microsoft Entra audit and sign-in logs record agent activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents",
       "quote": "This article describes how agent identity activities are logged in Microsoft Entra ID and how to access those logs using the Microsoft Entra admin center and Microsoft Graph.",
@@ -136,18 +708,7 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What it is: paragraph after patterns; What to check",
-      "type": "behaviour",
-      "claim": "The credentials setting is configured on the individual connector tool.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/advanced-connectors",
-      "quote": "Go to the connector tool **Overview** page.\n4. Under **Details** > **Additional details** > **Credentials to use**, select **Maker-provided credentials**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
+      "n": 63,
       "where": "What it is: Entra agent identity",
       "type": "behaviour",
       "claim": "An agent identity is a special service principal in Microsoft Entra ID.",
@@ -158,10 +719,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 64,
       "where": "What it is: Entra agent identity",
       "type": "behaviour",
-      "claim": "Credentials are configured on the blueprint rather than the agent identity.",
+      "claim": "Credentials are configured on the agent identity blueprint, not on the agent identity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/agent-identities",
       "quote": "Credentials are configured on the blueprint, not the agent identity.",
@@ -169,7 +730,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 65,
       "where": "What it is: Entra agent identity",
       "type": "behaviour",
       "claim": "In multi-instance mode the blueprint impersonates its child agent identities.",
@@ -180,7 +741,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 66,
       "where": "What it is: Entra agent identity",
       "type": "behaviour",
       "claim": "In single-instance mode the Agent ID requests tokens directly.",
@@ -191,7 +752,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 67,
       "where": "What it is: Entra agent identity",
       "type": "behaviour",
       "claim": "Copilot Studio automatically provisions Entra Agent IDs for new agents.",
@@ -202,18 +763,18 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 68,
       "where": "What it is: Entra agent identity",
       "type": "date",
-      "claim": "The identity overview says agents created before the May 2026 implementation continue using app registrations.",
+      "claim": "The Copilot Studio identity overview says agents created before May 2026 continue using app registrations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
-      "quote": "**App registrations** (legacy): Existing agents that you created before Entra Agent ID was implemented in May 2026 continue using traditional app registrations.",
+      "quote": "Existing agents that you created before Entra Agent ID was implemented in May 2026 continue using traditional app registrations.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 69,
       "where": "What it is: Entra agent identity",
       "type": "behaviour",
       "claim": "The migration page instead says existing app-registration agents are being automatically migrated.",
@@ -224,54 +785,54 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 70,
       "where": "What it is: Entra agent identity",
       "type": "behaviour",
-      "claim": "No one in the tenant, including tenant administrators, can generate tokens using a Copilot Studio Entra agent identity.",
+      "claim": "No one in the tenant, including tenant administrators, can generate tokens using a Copilot Studio agent identity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
-      "quote": "No one in your tenant - including tenant administrators - can generate tokens by using the agent identity.",
+      "quote": "No one in your tenant - including tenant administrators - can generate tokens by using the agent identity. Microsoft fully controls the blueprint and authentication mechanism.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What it is: Entra agent identity, user account",
+      "n": 71,
+      "where": "What it is: Entra agent identity",
       "type": "behaviour",
-      "claim": "An agent identity and its agent user account are different directory objects.",
+      "claim": "An agent's user account is optional.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/agent-identities",
-      "quote": "This second account is a user account in the Microsoft Entra tenant that is decorated as an AI agent.",
+      "quote": "Agent's user account (optional).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What it is: Entra agent identity, user account",
+      "n": 72,
+      "where": "What it is: Entra agent identity",
       "type": "behaviour",
-      "claim": "The agent user account is optional.",
+      "claim": "An agent identity and its agent user account are different objects.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/agent-identities",
-      "quote": "**Agent's user account (optional)**.",
+      "quote": "an agent can be given a second account, called an agent's user account. This second account is a user account in the Microsoft Entra tenant that is decorated as an AI agent.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What it is: Entra agent identity, user account",
+      "n": 73,
+      "where": "What it is: Entra agent identity",
       "type": "behaviour",
-      "claim": "The agent user account has a different ID from its agent identity.",
+      "claim": "The agent user account has a different id from the agent identity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/agent-identities",
-      "quote": "It has a different `id` than the agent identity",
+      "quote": "It has a different id than the agent identity",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What it is: Entra agent identity, user account",
+      "n": 74,
+      "where": "What it is: Entra agent identity",
       "type": "behaviour",
-      "claim": "An agent identity and its agent user account have a one-to-one relationship.",
+      "claim": "An agent identity and its user account have a one-to-one relationship.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/agent-identities",
       "quote": "a 1:1 relationship is always established between an agent identity and its agent's user account.",
@@ -279,54 +840,43 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What it is: Entra agent identity, user account",
+      "n": 75,
+      "where": "What it is: Entra agent identity",
       "type": "behaviour",
-      "claim": "An agent user account enables authentication to systems requiring an Entra user account.",
+      "claim": "Agent user accounts serve systems requiring authentication with a Microsoft Entra user account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/agent-identities",
-      "quote": "Some agents need access to systems that strictly require a Microsoft Entra user account be used for authentication.",
+      "quote": "Some agents need access to systems that strictly require a Microsoft Entra user account be used for authentication. In these cases, an agent can be given a second account",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What it is: Entra agent identity, Dataverse",
-      "type": "applicability",
-      "claim": "Dataverse can contain agent users associated with Microsoft Entra agent identities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
-      "quote": "These users have [agent identities in Microsoft Entra Agent ID](/en-us/entra/agent-id/agent-identities) and are added into the Dataverse environment to get data access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What it is: Entra agent identity, Dataverse",
-      "type": "behaviour",
-      "claim": "An administrator adds an agent user to an environment and assigns it a security role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
-      "quote": "Choose the agent user from the search list, and then select **Add** to add the agent.\n9. On the **Manage security roles** page, select a security role for your agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
+      "n": 76,
       "where": "What it is: Related pattern",
-      "type": "availability",
-      "claim": "Sharing a published agent with triggers for users to run with their own credentials is available in preview.",
+      "type": "behaviour",
+      "claim": "A published agent with triggers can be shared for users to run with their own credentials.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "## Share an autonomous agent for users to run (preview)\n\nYou can share a published agent that has [triggers](authoring-add-event-trigger) with users who need to run the agent by using their own credentials.",
+      "quote": "You can share a published agent that has triggers with users who need to run the agent by using their own credentials.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 77,
+      "where": "What it is: Related pattern",
+      "type": "availability",
+      "claim": "Sharing autonomous agents for users to run is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
+      "quote": "Share an autonomous agent for users to run (preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
       "where": "What it is: Related pattern",
       "type": "behaviour",
-      "claim": "The maker must configure the agent's triggers and tools for user authentication before sharing it this way.",
+      "claim": "Before this sharing, the maker must configure the agent's triggers and tools for user authentication.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
       "quote": "Before sharing, configure the agent's triggers and tools for user authentication.",
@@ -334,32 +884,21 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 79,
       "where": "Why it matters",
       "type": "default",
-      "claim": "Both end-user and maker-provided credential options are enabled by default in the Power Platform control.",
+      "claim": "Both end-user and maker-provided credentials are enabled by default in the admin control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
-      "quote": "By default, both **End-user** and **Maker-provided** credentials are enabled.",
+      "quote": "By default, both End-user and Maker-provided credentials are enabled.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Why it matters; controls[2].note",
-      "type": "default",
-      "claim": "Connectors and flows default to end-user credentials.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/security-scan",
-      "quote": "The default option for connectors and flows is **End user credentials**",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
+      "n": 80,
       "where": "Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "Copilot Studio automatically runs a security scan and warns makers before publishing.",
+      "claim": "Copilot Studio automatically runs a security scan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/security-scan",
       "quote": "Copilot Studio automatically runs a security scan and warns makers before publishing.",
@@ -367,98 +906,98 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Why it matters",
+      "n": 81,
+      "where": "Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "Changing a connector or flow to maker-provided credentials triggers a security scan warning.",
+      "claim": "The security scan warns makers before publishing when they select maker-provided credentials for connectors or flows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/security-scan",
-      "quote": "the security scan provides a warning if the maker changes it to **Maker-provided credentials**.",
+      "quote": "The default option for connectors and flows is End user credentials, and the security scan provides a warning if the maker changes it to Maker-provided credentials.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Cost and licensing: maker-credential setting",
+      "n": 82,
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The Copilot Studio maker-credential configuration page names no licence or meter for the setting.",
+      "claim": "The maker-credential control page names no licence specific to that setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"configure-no-maker-authentication\" license meter; read https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication in full, including prerequisites; no setting-specific licence or meter stated.",
+      "quote": "Searched: Copilot Studio automatic security scan disable setting licensing maker credentials embedded credentials. Read configure-no-maker-authentication in full; its prerequisites name Power Platform admin permissions, not a setting-specific licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Cost and licensing: embedded-credential setting",
+      "n": 83,
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The Copilot Studio embedded-credentials configuration page names no licence or meter for the setting.",
+      "claim": "The maker-credential control page names no meter for that setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"configure-sharing-agents-embedded-maker-credentials\" license meter; read https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials in full; no licence or meter for this setting stated.",
+      "quote": "Searched: Copilot Studio automatic security scan disable setting licensing maker credentials embedded credentials. Read configure-no-maker-authentication in full; no meter is named for configuring the setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 84,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The embedded-credential configuration page names no licence specific to that setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio automatic security scan disable setting licensing maker credentials embedded credentials. Read configure-sharing-agents-embedded-maker-credentials in full; prerequisites name environment-management permission, not a setting-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The embedded-credential configuration page names no meter for that setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio automatic security scan disable setting licensing maker credentials embedded credentials. Read configure-sharing-agents-embedded-maker-credentials in full; no meter is named for configuring the setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
       "where": "Cost and licensing: Conditional Access",
       "type": "licensing",
-      "claim": "Microsoft 365 E7 is one qualifying licence plan for Conditional Access for agents.",
+      "claim": "Dedicated Conditional Access for agents documentation requires Microsoft 365 E7 or Microsoft Agent 365 paired with at least Microsoft Entra P1 or Microsoft 365 E3.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/conditional-access/agent-id",
-      "quote": "Microsoft Entra ID Conditional Access for agents requires one of the following license plans:\n\n- **Microsoft 365 E7**, which includes Agent 365 and Microsoft Entra Suite.",
+      "quote": "Microsoft Entra ID Conditional Access for agents requires one of the following license plans: ... Microsoft 365 E7 ... Microsoft Agent 365 license paired with at least Microsoft Entra P1 or Microsoft 365 E3.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 87,
       "where": "Cost and licensing: Conditional Access",
       "type": "licensing",
       "claim": "Microsoft 365 E7 includes Agent 365 and Microsoft Entra Suite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/conditional-access/agent-id",
-      "quote": "**Microsoft 365 E7**, which includes Agent 365 and Microsoft Entra Suite.",
+      "quote": "Microsoft 365 E7, which includes Agent 365 and Microsoft Entra Suite.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Cost and licensing: Conditional Access",
+      "n": 88,
+      "where": "Cost and licensing: conflicting Conditional Access requirements",
       "type": "licensing",
-      "claim": "Microsoft Agent 365 paired with at least Microsoft Entra P1 or Microsoft 365 E3 is the alternative licence combination.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/conditional-access/agent-id",
-      "quote": "**Microsoft Agent 365** license paired with at least Microsoft Entra P1 or Microsoft 365 E3.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Cost and licensing: conflicting management guidance",
-      "type": "licensing",
-      "claim": "The agent-management page instead lists Entra ID P1 for configuring Conditional Access.",
+      "claim": "The agent-management page instead states that Conditional Access requires Microsoft Entra ID P1.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/manage-agent-identities-admin",
-      "quote": "| Configure Conditional Access policies | Conditional Access Administrator | Requires Microsoft Entra ID P1 license. |",
+      "quote": "Configure Conditional Access policies | Conditional Access Administrator | Requires Microsoft Entra ID P1 license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Cost and licensing: conflicting disable guidance",
-      "type": "licensing",
-      "claim": "The disable-agent-identities page also states that applying Conditional Access requires Entra ID P1.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/disable-agent-identities",
-      "quote": "Applying Conditional Access policies in your tenant requires the Microsoft Entra ID P1 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
+      "n": 89,
       "where": "Cost and licensing: ID Protection",
       "type": "licensing",
-      "claim": "ID Protection for agents requires an Entra ID P2 licence during preview.",
+      "claim": "ID Protection for agents requires Microsoft Entra ID P2 during preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/manage-agent-identities-admin",
       "quote": "ID Protection for agents requires a Microsoft Entra ID P2 license during preview.",
@@ -466,7 +1005,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 90,
       "where": "Cost and licensing: Directory quota",
       "type": "behaviour",
       "claim": "Every Entra Agent ID created by Copilot Studio counts against the tenant's directory resource quota.",
@@ -477,21 +1016,21 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 91,
       "where": "Cost and licensing: Directory quota",
       "type": "behaviour",
       "claim": "The normal default tenant resource quota is 50,000 directory objects.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
-      "quote": "**Tenant resource quota**: 50,000 directory objects by default, or 300,000 if your tenant has a verified domain.",
+      "quote": "Tenant resource quota: 50,000 directory objects by default",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 92,
       "where": "Cost and licensing: Directory quota",
       "type": "behaviour",
-      "claim": "The normal tenant resource quota with a verified domain is 300,000 directory objects.",
+      "claim": "The normal tenant quota with a verified domain is 300,000 directory objects.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
       "quote": "50,000 directory objects by default, or 300,000 if your tenant has a verified domain.",
@@ -499,10 +1038,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 93,
       "where": "Cost and licensing: Directory quota",
       "type": "behaviour",
-      "claim": "Self-service signup tenants remain at 50,000 directory objects after domain verification.",
+      "claim": "Self-service-signup tenants remain at 50,000 objects even after domain verification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
       "quote": "Tenants created through self-service signup remain at 50,000 even after a domain is verified.",
@@ -510,10 +1049,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Cost and licensing: usage billing",
+      "n": 94,
+      "where": "Cost and licensing: Usage billing",
       "type": "cost",
-      "claim": "Each end user's autonomous agent usage is totalled and billed through the hosting environment.",
+      "claim": "Each end user's autonomous agent usage is totalled and billed through the environment hosting the agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
       "quote": "Each end user's autonomous agent usage is totaled and billed through the underlying environment where the agent is hosted.",
@@ -521,21 +1060,21 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Risks and limits: Enforcing end-user credentials",
+      "n": 95,
+      "where": "Risks and limits: enforcing end-user credentials",
       "type": "behaviour",
-      "claim": "Enforcing end-user credentials immediately turns off makers' ability to select their own credentials.",
+      "claim": "Enforcing end-user credentials immediately removes the maker-credential option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
-      "quote": "the feature **immediately** turns off the maker's ability to select their credentials for authenticating tools within the environment or environment group.",
+      "quote": "the feature immediately turns off the maker's ability to select their credentials for authenticating tools within the environment or environment group.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Risks and limits: Enforcing end-user credentials",
-      "type": "applicability",
-      "claim": "All tools for all agents in the affected environments change to require end-user credentials at runtime.",
+      "n": 96,
+      "where": "Risks and limits: enforcing end-user credentials",
+      "type": "behaviour",
+      "claim": "All tools for all agents in impacted environments change to require end-user credentials at runtime.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
       "quote": "All tools for all agents in the impacted environments instantly change to require end-user credentials at runtime.",
@@ -543,10 +1082,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Risks and limits: Enforcing end-user credentials; What to check",
+      "n": 97,
+      "where": "Risks and limits: enforcing end-user credentials; What to check",
       "type": "behaviour",
-      "claim": "Preventing maker-provided credentials causes scheduled, autonomous or background agents to fail without live user sign-in.",
+      "claim": "Scheduled or autonomous agent triggers fail without live user credentials when maker credentials are prevented.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
       "quote": "agents triggered by scheduled or autonomous events, or that attempt to run in the background, fail due to missing credentials. All agent triggers must involve an active user.",
@@ -554,32 +1093,43 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 98,
+      "where": "Risks and limits: enforcing end-user credentials",
+      "type": "behaviour",
+      "claim": "Background agents fail without live user credentials when maker credentials are prevented.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
+      "quote": "each tool call must be authenticated with a live user sign-in. As a result, agents triggered by scheduled or autonomous events, or that attempt to run in the background, fail due to missing credentials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 99,
       "where": "Risks and limits: channel-limited Conditional Access",
       "type": "behaviour",
-      "claim": "Entra connector-scope visibility applies to agents regardless of their channel.",
+      "claim": "Scope visibility in Entra applies to Copilot Studio agents regardless of channel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
-      "quote": "Scope **visibility** in Microsoft Entra ID applies to all agents, regardless of channel.",
+      "quote": "Scope visibility in Microsoft Entra ID applies to all agents, regardless of channel.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Risks and limits: channel-limited Conditional Access; controls[5].note; What to check",
-      "type": "applicability",
-      "claim": "Conditional Access enforcement on Copilot Studio agent identities currently applies only in Microsoft Teams.",
+      "n": 100,
+      "where": "Risks and limits: API keys",
+      "type": "behaviour",
+      "claim": "Using an API key bypasses Entra authentication and token issuance.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
-      "quote": "Conditional Access is enforced today only when the agent runs in Microsoft Teams (see the note at the start of this section).",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/agent-id",
+      "quote": "if an agent accesses resources using an API key, it bypasses the Microsoft Entra ID authentication and token issuance pipeline entirely",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 101,
       "where": "Risks and limits: API keys",
       "type": "applicability",
-      "claim": "API-key resource access bypasses Entra authentication and token issuance, so Conditional Access does not apply to that access.",
+      "claim": "Conditional Access policies do not apply to an agent's API-key access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/conditional-access/agent-id",
       "quote": "if an agent accesses resources using an API key, it bypasses the Microsoft Entra ID authentication and token issuance pipeline entirely and Conditional Access policies won't apply to them.",
@@ -587,19 +1137,19 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Risks and limits: Agent identity policies",
+      "n": 102,
+      "where": "Risks and limits: agent identity policies",
       "type": "applicability",
-      "claim": "A policy targeting an agent identity does not apply to the agent's user account.",
+      "claim": "A Conditional Access policy targeting agent identities does not cover the agent's user account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/conditional-access/agent-id",
-      "quote": "A policy that targets an agent identity doesn't apply to the agent's user account",
+      "quote": "A Conditional Access policy targeting agent identities won't apply to the agent's user account.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Risks and limits: Agent identity policies",
+      "n": 103,
+      "where": "Risks and limits: agent identity policies",
       "type": "applicability",
       "claim": "Targeting agent identities through a blueprint also does not cover their agent user accounts.",
       "status": "supported",
@@ -609,76 +1159,21 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Risks and limits: embedded-credentials control; controls[1].note",
-      "type": "availability",
-      "claim": "The embedded-maker-credentials sharing control is documented as preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials",
-      "quote": "# Control sharing agents with embedded maker credentials (preview)\n\n[This article is prerelease documentation and is subject to change.]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Risks and limits: embedded-credentials control",
-      "type": "applicability",
-      "claim": "The embedded-credentials control governs sharing and publishing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
-      "quote": "The sharing agents with embedded maker credentials control governs sharing and publishing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Risks and limits: embedded-credentials control; controls[1].note",
-      "type": "behaviour",
-      "claim": "Enabling the embedded-credentials control does not retroactively unshare existing agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
-      "quote": "Enabling enforcement doesn't retroactively unshare or disable agents that were previously shared.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Risks and limits: embedded-credentials control",
-      "type": "behaviour",
-      "claim": "Enabling the embedded-credentials control does not retroactively disable previously shared agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
-      "quote": "The control doesn't retroactively unshare or disable existing agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Risks and limits: embedded-credentials control",
-      "type": "behaviour",
-      "claim": "The embedded-credentials sharing control does not block agents at runtime.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
-      "quote": "It doesn't block an agent while the agent is running.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
+      "n": 104,
       "where": "Risks and limits: Entra scopes",
-      "type": "applicability",
-      "claim": "Connector scopes are added for first-party and certified Power Platform connectors.",
+      "type": "behaviour",
+      "claim": "Copilot Studio adds connector scopes only for first-party and certified Power Platform connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
-      "quote": "Today, this behavior applies to first-party and certified Power Platform connectors",
+      "quote": "Today, this behavior applies to first-party and certified Power Platform connectors; custom connectors, MCP servers, and REST API tools added to agents don't add API permissions to the Entra Agent ID.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 105,
       "where": "Risks and limits: Entra scopes",
-      "type": "applicability",
-      "claim": "Custom connectors, MCP servers and REST API tools do not add API permissions to the Entra Agent ID.",
+      "type": "behaviour",
+      "claim": "Custom connectors do not add API permissions to the Entra Agent ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
       "quote": "custom connectors, MCP servers, and REST API tools added to agents don't add API permissions to the Entra Agent ID.",
@@ -686,32 +1181,54 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Risks and limits: Quota failures",
+      "n": 106,
+      "where": "Risks and limits: Entra scopes",
       "type": "behaviour",
-      "claim": "Standard-harness agents receive their Entra Agent ID when created.",
+      "claim": "MCP servers added to Copilot Studio agents do not add API permissions to the Entra Agent ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
-      "quote": "**Standard harness**: Copilot Studio provisions the Entra Agent ID when you create the agent.",
+      "quote": "custom connectors, MCP servers, and REST API tools added to agents don't add API permissions to the Entra Agent ID.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Risks and limits: Quota failures",
+      "n": 107,
+      "where": "Risks and limits: Entra scopes",
       "type": "behaviour",
-      "claim": "Microsoft Copilot-harness agents receive their Entra Agent ID on first publication.",
+      "claim": "REST API tools added to Copilot Studio agents do not add API permissions to the Entra Agent ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
-      "quote": "Copilot Studio provisions the Entra Agent ID when you publish the agent for the first time, even if you don't configure any channels.",
+      "quote": "custom connectors, MCP servers, and REST API tools added to agents don't add API permissions to the Entra Agent ID.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Risks and limits: Quota failures",
+      "n": 108,
+      "where": "Risks and limits: quota failures",
       "type": "behaviour",
-      "claim": "Agent identities together with other Entra resources can consume no more than 95% of the tenant resource quota.",
+      "claim": "Standard-harness agents receive their Entra Agent ID at creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
+      "quote": "Standard harness: Copilot Studio provisions the Entra Agent ID when you create the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 109,
+      "where": "Risks and limits: quota failures",
+      "type": "behaviour",
+      "claim": "Microsoft Copilot-harness agents receive their Entra Agent ID at first publication rather than draft save.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
+      "quote": "Copilot Studio doesn't provision the Entra Agent ID when you save the agent as a draft. Copilot Studio provisions the Entra Agent ID when you publish the agent for the first time",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 110,
+      "where": "Risks and limits: quota failures",
+      "type": "behaviour",
+      "claim": "Agent identities together with other Entra resources can use no more than 95% of the tenant quota.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
       "quote": "Agent identities (along with all other Microsoft Entra resources) can use no more than 95% of this quota.",
@@ -719,19 +1236,19 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Risks and limits: Quota failures",
+      "n": 111,
+      "where": "Risks and limits: quota failures",
       "type": "behaviour",
-      "claim": "A tenant's directory quota is temporarily capped at 600 objects during its first two days.",
+      "claim": "The tenant quota is temporarily capped at 600 directory objects during its first two days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
-      "quote": "**New-tenant restriction**: For the first two days after a tenant is created, the quota is temporarily capped at 600 directory objects.",
+      "quote": "For the first two days after a tenant is created, the quota is temporarily capped at 600 directory objects.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Risks and limits: Disabling all agent identities",
+      "n": 112,
+      "where": "Risks and limits: disabling all identities",
       "type": "behaviour",
       "claim": "Microsoft warns that globally disabling agent identities can make existing agents fail.",
       "status": "supported",
@@ -741,10 +1258,10 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Risks and limits: Disabling all agent identities",
+      "n": 113,
+      "where": "Risks and limits: disabling all identities",
       "type": "behaviour",
-      "claim": "Microsoft warns that global disabling can push teams toward less transparent application or service principal identities.",
+      "claim": "Microsoft warns that globally disabling agent identities can push teams toward less transparent application or service principal identities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/manage-agent-identities-admin",
       "quote": "push teams to use less transparent application or service principal identities.",
@@ -752,362 +1269,21 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "The maker-credential control is at Power Platform admin center > Manage > Environments or Environment groups > selected item > Settings > Product > Features > Copilot Studio agents > Control maker credential options.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
-      "quote": "select **Settings** on the top menu bar. Expand the **Product** section, and select **Features**.\n5. Scroll to the **Copilot Studio agents** section.\n6. Under **Control maker credential options**",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "PATCH [Organization Uri]/api/data/v9.2/organizations({organizationid}) can set blockcopilotauthorauthentication to true to prevent maker-provided authentication.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization",
-      "quote": "| blockcopilotauthorauthentication | Edm.Boolean | Prevent makers from allowing end-users to use their credentials during authentication to use connectors, actions, flows, and triggers that are connected to an agent",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "The sharing control is at Power Platform admin center > Manage > Environments > environment > Settings > Features > Sharing agents with embedded maker credentials.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
-      "quote": "Go to **Manage** > **Environments**, and then select the environment that you want to configure.\n3. Select **Settings**, and then select **Features**.\n4. Find **Sharing agents with embedded maker credentials**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[1].api",
-      "type": "absence",
-      "claim": "No automation operation is documented for setting the embedded-maker-credentials sharing control.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Sharing agents with embedded maker credentials\" API PowerShell; \"Sharing agents with embedded maker credentials\" \"PowerShell\" \"API\" setting. Read the cited Copilot Studio configuration and Power Platform security pages; neither documents an automation operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "Connector credentials are configured in Copilot Studio through Agents > agent > Tools > tool > Overview > Details > Additional details > Credentials to use.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/advanced-connectors",
-      "quote": "Go to the connector tool **Overview** page.\n4. Under **Details** > **Additional details** > **Credentials to use**, select **Maker-provided credentials**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "controls[2].api",
-      "type": "absence",
-      "claim": "No API operation is documented for setting an individual connector tool's Credentials to use option.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio connector tool \"Credentials to use\" API maker credentials; \"Copilot Studio\" \"Credentials to use\" \"PATCH\". Read advanced-connectors and configure-enduser-authentication; results describe UI settings or read-only inventory, not a setting operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "controls[3].ui",
-      "type": "admin-path",
-      "claim": "Agent-user access is configured at Power Platform admin center > Manage > Environments > environment > Settings > Users + permissions > Agents > + Add agent > agent user > Add > Manage security roles > security role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/create-users",
-      "quote": "Expand **Users + permissions**, and then select **Agents**.\n7. Select **+ Add agent** from the command bar. The **Add agent** pane appears.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "controls[3].api",
-      "type": "command",
-      "claim": "POST [Organization Uri]/api/data/v9.2/systemusers({systemuserid})/systemuserroles_association/$ref associates a security role with an existing Dataverse user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/associate-disassociate-entities-using-web-api",
-      "quote": "POST [Organization Uri]/api/data/v9.2/systemusers(34dcbaf5-f718-ed11-b83e-00224837179f)/systemuserroles_association/$ref HTTP/1.1",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "controls[4].ui",
-      "type": "admin-path",
-      "claim": "An individual identity can be disabled at Microsoft Entra admin center > Entra ID > Agents > Agent identities > agent identity > Disable.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/disable-agent-identities",
-      "quote": "Browse to **Entra ID** > **Agents** > **Agent identities**.\n3. Select the agent identity you want to disable then select **Disable**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "controls[4].api",
-      "type": "command",
-      "claim": "PATCH https://graph.microsoft.com/v1.0/servicePrincipals/{id}/microsoft.graph.agentIdentity updates an agent identity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/agentidentity-update?view=graph-rest-1.0",
-      "quote": "PATCH https://graph.microsoft.com/v1.0/servicePrincipals/{id}/microsoft.graph.agentIdentity",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "controls[5].ui",
-      "type": "admin-path",
-      "claim": "Agent policy targeting is at Entra ID > Conditional Access > Policies > New policy > Assignments > Users, agents (Preview) or workload identities > What does this policy apply to > Agents > All agent identities or All agent users (Preview).",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities",
-      "quote": "Under **Assignments**, select **Users, agents (Preview) or workload identities**.\n2. Under **What does this policy apply to**, select **Agents**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "controls[5].api",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/identity/conditionalAccess/policies creates a Conditional Access policy targeting agent identities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/disable-agent-identities",
-      "quote": "POST https://graph.microsoft.com/beta/identity/conditionalAccess/policies",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "controls[6].ui",
-      "type": "admin-path",
-      "claim": "Agent sign-ins are viewed at Microsoft Entra admin center > Entra ID > Monitoring & health > Sign-in logs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents",
-      "quote": "Browse to **Entra ID** > **Monitoring & health** > **Sign-in logs**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "controls[6].api",
-      "type": "command",
-      "claim": "GET https://graph.microsoft.com/beta/auditLogs/signIns?$filter=signInEventTypes/any(t: t eq 'servicePrincipal') and agent/agentType eq 'AgentIdentity' retrieves agent identity service-principal sign-ins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents",
-      "quote": "GET https://graph.microsoft.com/beta/auditLogs/signIns?$filter=signInEventTypes/any(t: t eq 'servicePrincipal') and agent/agentType eq 'AgentIdentity'",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "controls[0].note; Governance controls",
+      "n": 114,
+      "where": "Governance controls: Entra roles",
       "type": "role",
-      "claim": "Environment Admin can configure maker-credential options for a single environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
-      "quote": "Environment Admin for a single environment, or Power Platform Administrator/Global Admin for environment groups",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "Configuring maker-credential options for environment groups requires Power Platform Administrator or Global Admin.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
-      "quote": "Environment Admin for a single environment, or Power Platform Administrator/Global Admin for environment groups",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "Governance controls: environment groups",
-      "type": "behaviour",
-      "claim": "The group's maker-credential setting overrides the individual environment setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
-      "quote": "you can't individually disable it for one environment in that group - environment group settings override any environment settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "controls[0].note",
-      "type": "absence",
-      "claim": "The API option set for configuring maker-credential options at environment-group scope is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Control maker credential options\" \"environment group\" API. Read configure-no-maker-authentication and searched both Dataverse organization references for blockcopilotauthorauthentication; no group credential option set was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "controls[1].note; What to check",
-      "type": "behaviour",
-      "claim": "All sharing allowed detects and informs makers about unsafe credential use without blocking sharing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
-      "quote": "| All sharing allowed | Copilot Studio detects and informs makers about unsafe credential use, but doesn't block sharing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "controls[1].note; What to check",
-      "type": "behaviour",
-      "claim": "Safe sharing enforced blocks applicable publishing or sharing paths for unsafe agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
-      "quote": "| Safe sharing enforced | Copilot Studio blocks applicable publish or share paths when an agent is unsafe for sharing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "controls[2].note",
-      "type": "behaviour",
-      "claim": "Using connectors with maker-provided credentials requires an authenticated channel.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/advanced-connectors",
-      "quote": "To have your agent use the maker's credentials, follow these steps:\n\n1. Configure your agent to use an [authenticated channel](configure-web-security).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "controls[3].note",
-      "type": "command",
-      "claim": "The user-role association request sets @odata.id to an absolute Dataverse roles({roleid}) URL.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/associate-disassociate-entities-using-web-api",
-      "quote": "\"@odata.id\": \"[Organization URI]/api/data/v9.2/roles(886b280c-6396-4d56-a0a3-2c1b0a50ceb0)\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
-      "where": "controls[3].note",
-      "type": "behaviour",
-      "claim": "The role-association operation applies to existing Dataverse rows and does not create an Entra user account.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/associate-disassociate-entities-using-web-api",
-      "quote": "Use the Web API to associate and disassociate table rows with other table rows through the relationships that exist between the table definitions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 90,
-      "where": "controls[4].note",
-      "type": "command",
-      "claim": "The v1.0 agent identity accountEnabled property is false to disable the account and true to enable it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/agentidentity?view=graph-rest-1.0",
-      "quote": "| accountEnabled | Boolean | `true` if the agent identity account is enabled; otherwise, `false`.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 91,
-      "where": "controls[4].note",
-      "type": "role",
-      "claim": "AgentIdentity.EnableDisable.All is the least-privileged delegated work-or-school permission listed for the update operation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/agentidentity-update?view=graph-rest-1.0",
-      "quote": "| Delegated (work or school account) | AgentIdentity.EnableDisable.All | AgentIdentity.ReadWrite.All |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 92,
-      "where": "controls[4].note",
-      "type": "role",
-      "claim": "The update reference lists AgentIdentity.EnableDisable.All and AgentIdentity.CreateAsManager in its least-privileged application-permission cell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/agentidentity-update?view=graph-rest-1.0",
-      "quote": "| Application | AgentIdentity.EnableDisable.All, AgentIdentity.CreateAsManager | AgentIdentity.ReadWrite.All |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 93,
-      "where": "controls[5].note",
-      "type": "availability",
-      "claim": "Conditional Access targeting of agent user accounts is in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities",
-      "quote": "The **agent users** option targets agents' user accounts. This option is currently in Preview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 94,
-      "where": "controls[5].note",
-      "type": "command",
-      "claim": "The beta policy example targets all agent identities through includeAgentIdServicePrincipals [\"All\"].",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/disable-agent-identities",
-      "quote": "\"includeAgentIdServicePrincipals\": [\n                \"All\"\n            ],",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 95,
-      "where": "controls[6].note; Governance controls",
-      "type": "role",
-      "claim": "Viewing agent sign-in logs requires at least Reports Reader.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents",
-      "quote": "Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference#reports-reader).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 96,
-      "where": "controls[6].note; What to check",
-      "type": "behaviour",
-      "claim": "Agent sign-ins can be filtered using Agent type or Is Agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents",
-      "quote": "**Agent type**: Choose from **Agent ID user**, **Agent Identity**, **Agent Identity Blueprint** or **Not Agentic**\n    - **Is Agent**: Choose from **No** or **Yes**",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 97,
-      "where": "controls[6].note",
-      "type": "behaviour",
-      "claim": "The printed Graph query retrieves only agent-identity service-principal sign-ins, not every agent-related sign-in type.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents",
-      "quote": "This request is limited to service principal sign-in events where the agent type is `AgentIdentity`. It doesn't retrieve all agent-related sign-in types.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 98,
-      "where": "Governance controls: Entra management roles",
-      "type": "role",
-      "claim": "Agent ID Administrator or Cloud Application Administrator can manage agent identities.",
+      "claim": "Managing agent identities requires Agent ID Administrator or Cloud Application Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/manage-agent-identities-admin",
-      "quote": "| Manage agent identities | Agent ID Administrator or Cloud Application Administrator | Agent identity owners can manage their own agents without these roles. |",
+      "quote": "Manage agent identities | Agent ID Administrator or Cloud Application Administrator",
       "severity": null,
       "fix": null
     },
     {
-      "n": 99,
-      "where": "Governance controls: Entra management roles",
+      "n": 115,
+      "where": "Governance controls: Entra roles",
       "type": "role",
-      "claim": "Agent identity owners can manage their own identities without those administrator roles.",
+      "claim": "Agent identity owners can manage their own agents without those administrative roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/manage-agent-identities-admin",
       "quote": "Agent identity owners can manage their own agents without these roles.",
@@ -1115,54 +1291,76 @@
       "fix": null
     },
     {
-      "n": 100,
-      "where": "Governance controls: Conditional Access role",
+      "n": 116,
+      "where": "Governance controls: Entra roles",
       "type": "role",
       "claim": "Creating and managing Conditional Access policies requires Conditional Access Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities",
-      "quote": "[Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator) to create and manage Conditional Access policies",
+      "quote": "Conditional Access Administrator to create and manage Conditional Access policies",
       "severity": null,
       "fix": null
     },
     {
-      "n": 101,
-      "where": "Governance controls: different sharing-control paths",
+      "n": 117,
+      "where": "Governance controls: environment groups",
+      "type": "behaviour",
+      "claim": "Environment-group maker-credential settings override environment settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
+      "quote": "you can't individually disable it for one environment in that group - environment group settings override any environment settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 118,
+      "where": "Governance controls: embedded-credentials documentation paths",
       "type": "admin-path",
-      "claim": "The second cited sharing-control page gives Security > Threat detection rather than the configuration page's environment Features route.",
+      "claim": "Microsoft also documents the embedded-credential sharing setting under Security > Threat detection, different from the cited environment Features route.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials",
-      "quote": "On the navigation pane, select **Security**, and then select **Threat detection**.\n3. Select **Sharing agent with embedded maker credentials**. A panel opens.",
+      "quote": "On the navigation pane, select Security, and then select Threat detection. ... Select Sharing agent with embedded maker credentials. A panel opens.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 102,
+      "n": 119,
       "where": "Governance controls: security scan",
       "type": "absence",
-      "claim": "The automatic security scan has no documented setting to configure.",
+      "claim": "No setting for the automatic security scan is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot Studio\" \"security scan\" disable setting; site:learn.microsoft.com/microsoft-copilot-studio \"security scan\" \"setting\". Read https://learn.microsoft.com/microsoft-copilot-studio/security-scan; no control for the automatic scan documented.",
+      "quote": "Searched: Copilot Studio automatic security scan disable setting licensing maker credentials embedded credentials. Read security-scan in full and security-and-governance search excerpts; they describe automatic warnings, not a scan configuration switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 103,
-      "where": "Open questions: interacting-user audit attribution",
+      "n": 120,
+      "where": "Open questions: audit attribution",
       "type": "absence",
-      "claim": "The maker-credential control pages do not explain how audit records identify the interacting user when maker credentials are used.",
+      "claim": "The maker-credential control pages do not explain how logs show the interacting user for maker-authenticated tool calls.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"maker-provided credentials\" \"audit\" interacting user. Read configure-no-maker-authentication, configure-sharing-agents-embedded-maker-credentials and the Power Platform embedded-credentials security page; no such attribution description.",
+      "quote": "Searched: Copilot Studio maker-provided credentials audit logs interacting end user attribution. Read both credential-control pages in full and Purview audit search excerpts; the control pages do not describe interacting-user attribution.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 104,
+      "n": 121,
+      "where": "Open questions: dependency-based enforcement",
+      "type": "behaviour",
+      "claim": "Dependency-based enforcement can change which agents are unsafe for sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
+      "quote": "As dependency-based enforcement becomes available, an unsafe dependency can cause the calling agent to be treated as unsafe for sharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 122,
       "where": "Open questions: Dataverse provisioning",
       "type": "command",
-      "claim": "Microsoft documents Add-AdminPowerAppsSyncUser as a general operation to add a user to Dataverse.",
+      "claim": "Microsoft documents general on-demand Dataverse user provisioning through Add-AdminPowerAppsSyncUser.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-adminpowerappssyncuser?view=pa-ps-latest",
       "quote": "Add-AdminPowerAppsSyncUser cmdlet adds a user to Dataverse.",
@@ -1170,54 +1368,21 @@
       "fix": null
     },
     {
-      "n": 105,
-      "where": "Open questions: dedicated agent-user provisioning example",
+      "n": 123,
+      "where": "Open questions: Dataverse provisioning",
       "type": "absence",
-      "claim": "The agent-user section does not state a dedicated automation example for provisioning an agent user.",
+      "claim": "The agent-user page does not state a dedicated API provisioning example for agent users.",
       "status": "supported",
       "source": null,
-      "quote": "Searched the fetched https://learn.microsoft.com/power-platform/admin/create-users for agent, Agent and SyncUser; read Create an agent user and the Add-AdminPowerAppsSyncUser reference. The agent-user section gives UI steps, not an agent-specific provisioning command example.",
+      "quote": "Searched: agent user Add-AdminPowerAppsSyncUser Dataverse provisioning. Read create-users agent-user instructions, its general on-demand provisioning excerpt, and the cmdlet reference; agent-specific provisioning instructions give UI steps, not a dedicated API example.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 106,
-      "where": "Cost and licensing: Copilot Credits",
-      "type": "cost",
-      "claim": "Copilot Studio agent usage can consume Copilot Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-      "quote": "The harness used to build this agent uses usage-based billing. Using, building, testing, and evaluating agents might consume Copilot Credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 107,
-      "where": "controls[5].note",
-      "type": "command",
-      "claim": "The beta policy example specifies the block grant control through builtInControls [\"block\"].",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/disable-agent-identities",
-      "quote": "\"builtInControls\": [\n            \"block\"\n        ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 108,
-      "where": "controls[5].note",
-      "type": "command",
-      "claim": "The report-only beta policy example sets state to enabledForReportingButNotEnforced.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/agent-id/disable-agent-identities",
-      "quote": "\"state\": \"enabledForReportingButNotEnforced\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 109,
-      "where": "Risks and limits: Quota failures",
+      "n": 124,
+      "where": "Risks and limits: quota failures",
       "type": "behaviour",
-      "claim": "Reaching the tenant resource quota can prevent Copilot Studio from provisioning an Entra Agent ID and creating the agent.",
+      "claim": "Reaching the tenant directory quota can prevent Copilot Studio from provisioning an Entra Agent ID and creating the agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
       "quote": "If the tenant reaches its quota at that time, Copilot Studio can't create the Microsoft Entra Agent ID and the agent fails to be created.",
@@ -1225,148 +1390,170 @@
       "fix": null
     },
     {
-      "n": 110,
-      "where": "What to check: agent owner, sponsor and status",
+      "n": 125,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "Flows default to End user credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/security-scan",
+      "quote": "The default option for connectors and flows is End user credentials",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 126,
+      "where": "What to check: owner, sponsor and status",
       "type": "behaviour",
-      "claim": "The Entra agent identities view exposes an identity's status, owners and sponsors.",
+      "claim": "An agent identity's details in the Entra admin center expose status, owners and sponsors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/agent-id/manage-agent-identities-admin",
       "quote": "Select any agent identity to view its details, including name, description, status, owners, sponsors, granted permissions, and sign-in logs.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 127,
+      "where": "Cost and licensing: conflicting Conditional Access requirements",
+      "type": "licensing",
+      "claim": "The disable-agent-identities page also states that applying Conditional Access requires Microsoft Entra ID P1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/agent-id/disable-agent-identities",
+      "quote": "Applying Conditional Access policies in your tenant requires the Microsoft Entra ID P1 license.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T06:08:51.520Z",
+    "at": "2026-12-05T09:47:14.380Z",
     "summary": {
       "links": 24,
-      "unreachable": 24,
+      "unreachable": 0,
       "uiPaths": 7,
-      "uiPathsWithMissingWords": 7,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 5,
-      "apiCallsNotOnPage": 5,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/govern-agents-identities-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/create-users",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/security-scan",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/advanced-connectors",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/agent-id/agent-identities",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/agent-id/manage-agent-identities-admin",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/conditional-access/agent-id",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/agentidentity-update?view=graph-rest-1.0",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/agentidentity?view=graph-rest-1.0",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/agent-id/disable-agent-identities",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/architecture/govern-service-accounts",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/whats-new",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/govern-migrate-api-entra-agent-identity",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/associate-disassociate-entities-using-web-api",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-adminpowerappssyncuser?view=pa-ps-latest",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1375,7 +1562,7 @@
         "side": "ui",
         "governs": "Whether makers may use maker-provided credentials, end-user credentials or both for tools",
         "docs": "https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
@@ -1385,22 +1572,14 @@
           "Copilot Studio agents",
           "Control maker credential options"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "Settings",
-          "Product",
-          "Features",
-          "Copilot Studio agents",
-          "Control maker credential options"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether makers may use maker-provided credentials, end-user credentials or both for tools",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/organization",
-        "reachable": false,
+        "reachable": true,
         "token": "PATCH [Organization",
         "found": false
       },
@@ -1409,7 +1588,7 @@
         "side": "ui",
         "governs": "Whether agents sharing or publishing with embedded maker credentials is detected only or blocked",
         "docs": "https://learn.microsoft.com/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
@@ -1417,20 +1596,14 @@
           "Features",
           "Sharing agents with embedded maker credentials"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "Settings",
-          "Features",
-          "Sharing agents with embedded maker credentials"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which credentials each connector tool uses",
         "docs": "https://learn.microsoft.com/microsoft-copilot-studio/advanced-connectors",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "Tools",
@@ -1439,21 +1612,14 @@
           "Additional details",
           "Credentials to use"
         ],
-        "missing": [
-          "Agents",
-          "Tools",
-          "Overview",
-          "Details",
-          "Additional details",
-          "Credentials to use"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Dataverse access for an agent user linked to an Entra agent identity",
         "docs": "https://learn.microsoft.com/power-platform/admin/create-users",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
@@ -1466,34 +1632,23 @@
           "Manage security roles",
           "security role"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "Settings",
-          "Users + permissions",
-          "Agents",
-          "+ Add agent",
-          "agent user",
-          "Add",
-          "Manage security roles",
-          "security role"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Dataverse access for an agent user linked to an Entra agent identity",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/associate-disassociate-entities-using-web-api",
-        "reachable": false,
+        "reachable": true,
         "token": "POST [Organization",
-        "found": false
+        "found": true
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Viewing, disabling and updating individual agent identities",
         "docs": "https://learn.microsoft.com/entra/agent-id/disable-agent-identities",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Entra ID",
           "Agents",
@@ -1501,20 +1656,14 @@
           "agent identity",
           "Disable"
         ],
-        "missing": [
-          "Entra ID",
-          "Agents",
-          "Agent identities",
-          "agent identity",
-          "Disable"
-        ]
+        "missing": []
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Viewing, disabling and updating individual agent identities",
         "docs": "https://learn.microsoft.com/graph/api/agentidentity-update?view=graph-rest-1.0",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/servicePrincipals/microsoft.graph.agentIdentity",
         "found": false
       },
@@ -1523,7 +1672,7 @@
         "side": "ui",
         "governs": "Conditional Access for agent identities and agent users",
         "docs": "https://learn.microsoft.com/entra/identity/conditional-access/howto-target-agent-identities",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Entra ID",
           "Conditional Access",
@@ -1536,14 +1685,7 @@
           "All agent identities )"
         ],
         "missing": [
-          "Entra ID",
-          "Conditional Access",
-          "Policies",
-          "New policy",
-          "Assignments",
           "Users, agents  or workload identities",
-          "What does this policy apply to",
-          "Agents",
           "All agent identities )"
         ]
       },
@@ -1552,35 +1694,31 @@
         "side": "api",
         "governs": "Conditional Access for agent identities and agent users",
         "docs": "https://learn.microsoft.com/entra/agent-id/disable-agent-identities",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/identity/conditionalAccess",
-        "found": false
+        "found": true
       },
       {
         "index": 6,
         "side": "ui",
         "governs": "Sign-in records for agent identities",
         "docs": "https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Entra ID",
           "Monitoring & health",
           "Sign-in logs"
         ],
-        "missing": [
-          "Entra ID",
-          "Monitoring & health",
-          "Sign-in logs"
-        ]
+        "missing": []
       },
       {
         "index": 6,
         "side": "api",
         "governs": "Sign-in records for agent identities",
         "docs": "https://learn.microsoft.com/entra/agent-id/sign-in-audit-logs-agents",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/auditLogs/signIns",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1648,6 +1786,12 @@
     },
     {
       "date": "2026-12-01",
+      "status": "verified",
+      "version": 7,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
       "status": "verified",
       "version": 7,
       "model": "gpt-6.1-sol"

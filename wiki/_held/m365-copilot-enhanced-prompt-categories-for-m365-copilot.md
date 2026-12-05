@@ -79,18 +79,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 61 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 57 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 55
+  claims: 64
+  confirmed: 61
   unconfirmed: 2
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "71781a67487f6bb160cabc62e6563a9b"
 ---
 
@@ -184,10 +186,12 @@ cost: Low. The Copilot Dashboard comes with Microsoft 365 or Office 365 business
 impact: Low. Only people with access to the Copilot Dashboard (leaders, analysts, AI and Viva Insights administrators) see the new categories; Copilot Chat users see no change.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The change takes no action. | Found: Searched: "Copilot Dashboard" "prompt categories" "Copilot Chat" experience; "Copilot Dashboard" enhanced categories automatic admin action rollout history exports. Read roadmap, Dashboard and metrics; none explicitly establishes this negative behavioural assurance. | Fix: Replace 'No change: this is a reporting view and takes no action.' with 'The roadmap describes a more detailed classification of Copilot Chat prompts in the dashboard.'
+- [contradicted, blocker] front matter: licensing.notes / licensing: Copilot Chat insights need at least one Microsoft 365 Copilot licence. | Found: N/A | Yes (at least 50) | All features included: - Readiness page ... Microsoft Copilot and Copilot Chat insights | Fix: In licensing.notes, replace 'Copilot Chat insights need at least one Microsoft 365 Copilot licence' with 'tenants with at least one Microsoft 365 Copilot licence get Copilot Chat insights'. This states the documented sufficient condition without incorrectly excluding the at-least-50-Viva-Insights-licences route. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
+- [unsupported, major] Risk assessment: Autonomy and actions / behaviour: The change takes no action. | Found: Searched: "Copilot Dashboard" "prompt categories" "Copilot Chat" experience actions export mapping. Read roadmap, Dashboard, settings, metrics and export excerpts; none explicitly states that the change takes no action. | Fix: Replace 'No change: this is a reporting view and takes no action.' with 'The roadmap describes a more detailed classification of Copilot Chat prompts in the dashboard.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Copilot Chat users see no change. | Found: Searched: "Copilot Dashboard" "prompt categories" "Copilot Chat" experience. Read roadmap, Dashboard, metrics and returned experience excerpts; no passage says the Copilot Chat user experience remains unchanged. | Fix: Remove '; Copilot Chat users see no change' from the impact rationale.
+- [supported, minor] controls[1].note; Governance controls: licensed tenants / admin-path: Tenants with a Viva Insights licence change minimum group size using the Viva Insights web app privacy settings. | Found: To get the most out of the Viva Insights experience, you might want to set up a few optional controls in the Privacy settings page. ... Minimum group size ... Set the minimum group size, which is the minimum aggregation threshold for insights. | Fix: Link 'the Viva Insights web app's privacy settings' in Governance controls to https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings, which the cited dashboard settings page directs licensed tenants to. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings
+- [unsupported, minor] rationale: impact / behaviour: Copilot Chat users see no change. | Found: Searched: "Copilot Dashboard" "prompt categories" "Copilot Chat" experience actions export mapping. Read roadmap, Dashboard, metrics and returned excerpts; no statement confirms that the Copilot Chat user experience remains unchanged. | Fix: Remove '; Copilot Chat users see no change' from the impact rationale.
 -->

@@ -70,13 +70,13 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+      path: "Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Content contains > Sensitivity labels"
       docs: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
     api:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
-    note: "Add a rule with Content contains > Sensitivity labels. The policy is created first with New-DLPCompliancePolicy -EnforcementPlanes @(\"CopilotExperiences\")."
+    note: "Add a rule with Content contains > Sensitivity labels. The policy is created first with New-DLPCompliancePolicy -EnforcementPlanes @(\"CopilotExperiences\"). Set the action to Prevent Copilot and Cowork from processing content."
   - governs: "Tenant switch for referencing an email in Copilot in PowerPoint"
     scope: "tenant"
     ui: null
@@ -84,7 +84,7 @@ controls:
     note: "No setting specific to this capability is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-12-01"
+updated: "2026-12-05"
 roadmapModified: "2026-08-21T22:00:23"
 changes:
   - date: "2026-11-30"
@@ -105,19 +105,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-05"
+    note: "Corrected the external-email DLP note: the preview condition applies to Microsoft 365 Copilot and Copilot Chat, including email reasoning experiences; removed the open question on it; extended the DLP path to the Sensitivity labels condition."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
   status: "held"
   date: "2026-12-05"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
+  claims: 76
+  confirmed: 75
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "e83080e67c7d025639e0568ad1707cdb"
+  attempts: 2
+  hash: "d5bc1974c6578c3776be6c6e9e98d3df"
 ---
 
 ## What's changing
@@ -187,18 +191,17 @@ No meter or charge specific to this feature is published at the time of writing 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users hold a Microsoft Copilot licence</strong><br><small>User</small><br><small class="controls__note">General licence assignment, not a switch for this feature.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which sensitivity-labelled emails and files Copilot may not process</strong><br><small>Tenant</small><br><small class="controls__note">Add a rule with Content contains &gt; Sensitivity labels. The policy is created first with New-DLPCompliancePolicy -EnforcementPlanes @(&quot;CopilotExperiences&quot;).</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which sensitivity-labelled emails and files Copilot may not process</strong><br><small>Tenant</small><br><small class="controls__note">Add a rule with Content contains &gt; Sensitivity labels. The policy is created first with New-DLPCompliancePolicy -EnforcementPlanes @(&quot;CopilotExperiences&quot;). Set the action to Prevent Copilot and Cowork from processing content.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › Content contains › Sensitivity labels <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant switch for referencing an email in Copilot in PowerPoint</strong><br><small>Tenant</small><br><small class="controls__note">No setting specific to this capability is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Neither row is a switch for this capability. Licence assignment governs entitlement to Microsoft 365 Copilot (Premium), not all Copilot access: Microsoft 365 Copilot (Basic) users can use Copilot in Word, Excel, PowerPoint and OneNote without the Copilot add-on licence. The DLP label rule decides which labelled emails and files Copilot may not process across Microsoft 365 Copilot, Copilot Chat, Cowork and Copilot in Word, Excel, and PowerPoint. Creating or editing a DLP policy for the Copilot location needs one of the roles the Purview DLP page lists, such as Microsoft Entra AI Admin or Purview Data Security AI Admin. The same page describes a preview DLP condition, Email is received from > External users, that excludes external email from grounding; the page says it applies to Microsoft 365 Copilot and Copilot Chat and does not name Copilot in PowerPoint.
+Neither row is a switch for this capability. Licence assignment governs entitlement to Microsoft 365 Copilot (Premium), not all Copilot access: Microsoft 365 Copilot (Basic) users can use Copilot in Word, Excel, PowerPoint and OneNote without the Copilot add-on licence. The DLP label rule decides which labelled emails and files Copilot may not process across Microsoft 365 Copilot, Copilot Chat, Cowork and Copilot in Word, Excel, and PowerPoint. Creating or editing a DLP policy for the Copilot location needs one of the roles the Purview DLP page lists, such as Microsoft Entra AI Admin or Purview Data Security AI Admin. The same page describes a preview DLP condition, Email is received from > External users, that excludes external email from grounding; it applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data.
 
 ## Open questions
 
 - Can users with Microsoft 365 Copilot (Basic) reference an email in PowerPoint, or does it need the Premium add-on? Watch the Microsoft Copilot overview.
 - Will Microsoft add an admin setting to turn email referencing off in PowerPoint without removing Copilot? Watch Message center and the Copilot settings page.
-- Does the preview DLP condition that excludes external email apply when an email is referenced from Copilot in PowerPoint? Watch the Purview DLP for Copilot page.
 - Does the presentation record which email it was built from, for later review? Watch the release notes.
 
 <!-- rationale
@@ -210,7 +213,5 @@ impact: Medium. Licensed users who build decks in PowerPoint on desktop notice i
 <!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: external email; Governance controls / absence: Whether the preview external-email DLP condition applies to email grounding in Copilot in PowerPoint remains undocumented. | Found: It applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data. | Fix: Replace the final sentence of Governance controls with: 'The same page describes a preview DLP condition, Email is received from > External users, that excludes external email from grounding; it applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data.' Remove the Open questions bullet asking whether it applies to email referencing in PowerPoint. The source's stated class covers this email-grounding case without needing to name each app: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#block-external-email-from-being-processed-preview. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls / admin-path: The printed Microsoft Purview portal route reaches the Copilot policy location used for sensitivity-label exclusions. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend controls[1].ui.path and its rendered table cell to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Content contains > Sensitivity labels'. Append to the note: 'Set the action to Prevent Copilot and Cowork from processing content', as documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [contradicted, blocker] Cost and licensing; Open questions: Basic entitlement / absence: Whether Basic users can reference an email in PowerPoint with Edit with Copilot is not stated. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... ^2^ Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace 'whether they can reference an email in PowerPoint is not stated' with 'Microsoft's service description lists Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot license.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and remove the Open questions bullet asking whether Basic users can use this Edit with Copilot capability. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

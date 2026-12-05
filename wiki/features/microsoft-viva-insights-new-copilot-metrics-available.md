@@ -85,15 +85,17 @@ changes:
     note: "New briefing: new Copilot feature metrics in the Copilot Dashboard and advanced analysis, with the Viva Insights access and privacy controls that govern them."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-05"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 75
+  confirmed: 74
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -195,10 +197,10 @@ cost: Low. The metrics sit in the Copilot Dashboard and advanced analysis, which
 impact: Low. Only people with Copilot Dashboard access and Viva Insights Analysts notice new rows and query metrics; end users see no change.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: Add-VivaModuleFeaturePolicy with VivaInsights, feature Viva Insights web app, IsFeatureEnabled false and Everyone sets a tenant-wide disable policy. | Found: Add-VivaModuleFeaturePolicy -FeatureId <String> -IsFeatureEnabled <Boolean> -ModuleId <String> -Name <String> [-Confirm] [-Everyone] | Fix: Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy?view=exchange-ps to sources for the Exchange Online PowerShell syntax. Retain the existing settings article for the Viva Insights web app feature ID and disable example; the printed command need not change. | Source: https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy?view=exchange-ps
-- [supported, minor] controls[0].note; Scope: Roles / role: AI Administrator manages the Viva Insights web app feature control. | Found: ## Enable or disable the Viva Insights web app *Applies to: AI Administrator* | Fix: Qualify the web app role statement: 'The dashboard settings article lists AI Administrator; the VFAM feature table lists Global admin for the Viva Insights web app.' Add https://learn.microsoft.com/viva/feature-access-management to sources. The two Microsoft pages currently disagree. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [contradicted, minor] Why it matters: privacy checklist; Governance controls table / consistency: The privacy checklist names the exclusion list and analyst access for review, but neither has a controls-table row. | Found: check that the minimum group size, the exclusion list and the list of analysts still match those commitments ... Controls rows: web app availability; named dashboard users; minimum group size. | Fix: The checklist's exclusion-list and analyst-access checks have no controls-table rows. Narrow the sentence to 'Organisations with works council or privacy commitments about Copilot monitoring should check that the minimum group size still matches those commitments now that coaching and reply counts are available.' Do not add rows.
+- [supported, minor] controls[0].note; Scope: Roles; Governance controls table / role: AI Administrator manages the Viva Insights web app control. | Found: ## Enable or disable the Viva Insights web app *Applies to: AI Administrator* | Fix: Qualify the role statement in controls[0].note, the corresponding table note and Scope: 'The dashboard settings article lists AI Administrator; the VFAM feature table lists Global admin for the Viva Insights web app.' Add https://learn.microsoft.com/viva/feature-access-management to sources. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] controls[0].api; Governance controls table / command: Add-VivaModuleFeaturePolicy with module VivaInsights, feature Viva Insights web app, IsFeatureEnabled false and Everyone creates a tenant-wide disable policy. | Found: Add-VivaModuleFeaturePolicy -FeatureId <String> -IsFeatureEnabled <Boolean> -ModuleId <String> -Name <String> [-Confirm] [-Everyone] | Fix: Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy?view=exchange-ps to sources for the command syntax. Retain the settings article for its VivaInsights module, Viva Insights web app feature ID and disable example; the printed command does not need changing. | Source: https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy?view=exchange-ps
+- [contradicted, minor] Why it matters: privacy checklist; Governance controls table / consistency: The privacy checklist's exclusion-list and analyst-access checks are represented in the controls table. | Found: check that the minimum group size, the exclusion list and the list of analysts still match those commitments ... Controls rows: web app availability; named dashboard users; minimum group size. | Fix: Replace the privacy-check sentence with: 'Organisations with works council or privacy commitments about Copilot monitoring should check that the minimum group size still matches those commitments now that coaching and reply counts are available.' The exclusion-list and analyst-access checks have no table rows; do not add rows.
 -->
