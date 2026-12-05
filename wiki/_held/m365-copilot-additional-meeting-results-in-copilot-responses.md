@@ -80,18 +80,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 35 statements confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 39 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 43 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 39
-  unconfirmed: 0
+  claims: 43
+  confirmed: 42
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "15becfe33bdc64fc0393e8d0b3e757d5"
 ---
 
@@ -180,4 +182,12 @@ The licence row governs access to Microsoft Copilot as a whole, not this change 
 risk: Low. Copilot lists more of the meetings it can already find; Microsoft states Copilot only surfaces organisational data the user has at least view permissions to, so nothing newly reachable is described.
 cost: Low. The change sits inside Microsoft Copilot, which needs the Microsoft Copilot licence (in Microsoft 365 E7 or an add-on); no separate licence or meter for it is published, so the cost is user communication.
 impact: Medium. Copilot users with busy calendars notice longer meeting lists in responses; administrators have nothing to configure.
+-->
+
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] summary; rationale: impact / default: No administrator action is needed beyond telling Copilot users, and administrators have nothing to configure. | Found: Searched: Copilot additional meeting results automatic rollout surfaces ordering maximum limit; Copilot meeting result count admin setting copilotPolicySetting Microsoft Graph PowerShell. Read roadmap and Copilot settings, and searched release notes; no statement that no admin action is required fou | Fix: Replace 'No admin switch is documented; no admin action is needed beyond telling Copilot users.' in the summary with 'No feature-specific admin switch is documented, and Microsoft has not stated whether enabling the change requires administrator action.' Replace 'administrators have nothing to configure' in the impact rationale with 'no feature-specific control is documented'.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing / licensing: The cited license-options article lists eligible prerequisite plans. | Found: The following plans are eligible prerequisite licenses for Microsoft Copilot. [...] You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. | Fix: The search excerpt supports the older list, but the directly fetched article now gives different purchasing guidance. Replace ', and lists the eligible prerequisite plans' with '. It also states that Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; available experiences depend on each user's Microsoft 365 apps and services license.' Keep https://learn.microsoft.com/copilot/plan/copilot-license-options as the citation. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
 -->

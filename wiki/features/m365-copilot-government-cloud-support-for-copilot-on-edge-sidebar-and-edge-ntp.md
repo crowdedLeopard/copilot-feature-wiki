@@ -37,6 +37,9 @@ sources:
   - title: "Configure the Copilot new tab page"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page"
     kind: "learn"
+  - title: "Microsoft 365 Copilot Chat in Edge and Access to Page Content"
+    url: "https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 582706"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=582706"
     kind: "roadmap"
@@ -94,19 +97,23 @@ changes:
     note: "New briefing: government cloud support for Copilot in the Edge side pane and the Copilot new tab page, with the three Edge policies that govern them."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 70 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected the page-content scope (Office documents and embedded Office documents in SharePoint are not supported) and the arrival behaviour in government tenants; noted the new tab page FAQ; removed two checklist steps without table rows."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 66
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "065d4894eb58ff11967b20ac6b775164"
+  claims: 76
+  confirmed: 76
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "02168f510b12b406804a18df243ac7e5"
 ---
 
 ## What's changing
@@ -115,15 +122,15 @@ Microsoft plans to make two Copilot surfaces in Microsoft Edge available to US G
 
 Today the Microsoft Copilot service description states that Microsoft Copilot Chat isn't available in the Edge sidebar for GCC, GCC High and DoD. In Edge for Business, Copilot Chat in Edge is opened from the Copilot icon in the toolbar, and Copilot in the side pane can use page content, browsing history and video transcripts for contextual questions such as page summaries. The Copilot new tab page combines search and chat in one box, shows personalised cards for relevant files, calendar events and suggested Copilot prompts, and has a side rail with chat, agents and skills, tasks and Cowork.
 
-Microsoft has not stated what happens on arrival in government tenants. The Edge policy pages document the unconfigured behaviour for Entra ID profiles: Copilot shows in the toolbar, while the Copilot new tab page is off and users can turn it on in settings.
+Microsoft has not stated what happens on arrival in government tenants. The Edge policy pages document the unconfigured behaviour for Entra ID profiles: Copilot shows in the toolbar, while the Copilot new tab page is off and users can turn it on in settings. The Configure the Copilot new tab page FAQ instead says users see the experience only when enabled by their organisation.
 
 The roadmap item is **In development**, release phase General Availability, with a target of **January CY2027**, on the Web platform.
 
 ## Why it matters
 
-For government tenants this opens a new route for browser content into Copilot. Anything a user has open in Edge, including internal web apps, can become context for a Copilot Chat question unless the page-content policy is set or a DLP policy protects the page. Microsoft's government overview says that for Microsoft Copilot in US Government clouds, prompts, responses and generated content stay in the government cloud; confirm that this holds for the Edge surfaces once they ship.
+For government tenants this opens a new route for browser content into Copilot. Supported browser content, including intranet sites such as SharePoint, can become context for Copilot Chat questions when page access is enabled; Office documents and embedded Office documents in SharePoint are not supported for page-content access. Microsoft's government overview says that for Microsoft Copilot in US Government clouds, prompts, responses and generated content stay in the government cloud; confirm that this holds for the Edge surfaces once they ship.
 
-If nobody acts, the outcome depends on Edge policy defaults rather than on a tenant decision: an unconfigured toolbar policy shows Copilot to users. Expect help-desk questions when the icon appears, and plan the policy settings before January 2027 so that availability is a decision, not a side effect of an Edge update.
+Microsoft has not stated what happens on arrival in government tenants. The general Edge toolbar policy documentation says an unconfigured policy shows Copilot. Plan for help-desk questions if the icon appears, and plan the policy settings before January 2027 so that availability is a decision, not a side effect of an Edge update.
 
 ## Risk assessment
 
@@ -160,12 +167,11 @@ If nobody acts, the outcome depends on Edge policy defaults rather than on a ten
 ### Before rollout
 - Decide whether Copilot should appear in the Edge toolbar, and set Microsoft365CopilotChatIconEnabled accordingly.
 - Set EdgeEntraCopilotPageContext to Disabled if Copilot must not read page content, browsing history or video transcripts.
-- Check that Purview DLP policies cover the internal sites whose content must not reach Copilot.
 - Decide whether to enable CopilotNewTabPageEnabled, or leave it unconfigured so the page stays off unless users turn it on.
 
 ### At rollout
 - Confirm the policies on a test device at edge://policy after the Edge update that adds government support.
-- Tell users where the Copilot icon and the new tab page settings are, and how to turn off Cards.
+- Tell users where the Copilot icon and the new tab page settings are.
 
 ### After rollout
 - Recheck the Microsoft Copilot service description for the Edge sidebar footnote and any limits for each cloud.
@@ -199,13 +205,8 @@ cost: Low. Copilot Chat (Basic) is included with eligible Microsoft 365 licences
 impact: High. Where the toolbar policy is left unconfigured, Edge shows Copilot in the toolbar for Entra ID profiles, so most Edge users in a government tenant could see the side pane once support arrives.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters / behaviour: Anything a user has open in Edge can become Copilot Chat context unless the page-content policy is set or DLP protects the page. | Found: Office Documents | Copilot access to page content isn't supported; Intranet Sites such as SharePoint | Copilot access to page content is supported Embedded Office docs in SharePoint aren't supported | Fix: Replace the sentence with: 'Supported browser content, including intranet sites such as SharePoint, can become context for Copilot Chat questions when page access is enabled; Office documents and embedded Office documents in SharePoint are not supported for page-content access.' Cite https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results. | Source: https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results
-- [unsupported, blocker] Why it matters: If nobody acts / default: If nobody acts on the government release, the outcome will depend on the existing Edge policy defaults and the Copilot icon will appear. | Found: Searched: 'Edge Copilot sidebar new tab government GCC High DoD release version default enabled'; 'Copilot new tab page GCC default licensing version'. Read roadmap, service description and Edge policy references; none states that government rollout inherits these defaults. | Fix: Replace 'If nobody acts, the outcome depends on Edge policy defaults rather than on a tenant decision: an unconfigured toolbar policy shows Copilot to users.' with 'Microsoft has not stated what happens on arrival in government tenants. The general Edge toolbar policy documentation says an unconfigured policy shows Copilot.' Change 'Expect help-desk questions when the icon appears' to 'Plan for help-desk questions if the icon appears'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; What's changing; Governance guidance: Before rollout / behaviour: Users can enable the Copilot new tab page in settings when the policy is unconfigured. | Found: When the policy is not configured, users can turn it on via user settings. | Fix: Keep the policy-reference statement, but add: 'The Configure the Copilot new tab page FAQ instead says users see the experience only when enabled by their organization.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page, whose FAQ says: 'Users see the Copilot new tab page only when the setting is enabled for them by your organization.' | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotnewtabpageenabled
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells administrators to check Purview DLP coverage, but the controls table has no DLP row. | Found: Check that Purview DLP policies cover the internal sites whose content must not reach Copilot. The controls table contains only Microsoft365CopilotChatIconEnabled, EdgeEntraCopilotPageContext and CopilotNewTabPageEnabled. | Fix: Remove the Before rollout checklist bullet 'Check that Purview DLP policies cover the internal sites whose content must not reach Copilot.' It names a control with no table row; retain the separately supported explanation of DLP protection in Risk assessment.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells administrators to explain how to turn off Cards, but the controls table has no Cards row. | Found: Tell users where the Copilot icon and the new tab page settings are, and how to turn off Cards. The controls table contains only the three Edge browser policies. | Fix: Remove ', and how to turn off Cards' from the At rollout checklist bullet. Keep the supported user-setting description in Risk assessment; do not add a control row.
+- [supported, minor] Cost and licensing: Meter / absence: Microsoft documents no meter for Copilot Chat in Edge or the Copilot new tab page at the time of writing. | Found: Searched: Copilot Chat Edge new tab page meter billing credits basic chat free government rollout 582706; read Copilot overview, pay-as-you-go meters, usage-based billing excerpts and new tab guide; no entry-point-specific meter found, but agents and Cowork have billing rules. | Fix: Replace the Meter bullet with 'Microsoft documents no separate meter specific to these Edge entry points at the time of writing (December 2026).' This keeps the verified absence narrow and does not imply that services reached through the side rail are unmetered.
 -->

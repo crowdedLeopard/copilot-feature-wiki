@@ -100,15 +100,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "verified-with-gaps"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -205,4 +207,10 @@ Microsoft Learn documents no setting specific to creating videos from PowerPoint
 risk: Medium. Users can turn presentation content into shareable video files, and Microsoft has not yet stated the default, the licence or whether it draws Copilot Credits.
 cost: Low. The only cost the sources show is admin time; feature-specific licensing is not yet published, and Microsoft has not said whether it bills Copilot Credits as Clipchamp: Copilot video creation does.
 impact: Medium. People who present and communicate with PowerPoint on desktop and Mac are the ones who notice; the default is not stated.
+-->
+
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing: related route paragraph / behaviour: A related video-creation route outside PowerPoint was documented in the Microsoft 365 Copilot app. | Found: With the upgraded AI Video Creator in Microsoft 365 Copilot ... In Microsoft 365 Copilot, select Create and upload a Word, PDF, or PowerPoint file to generate your first video draft. | Fix: Replace 'A related route already exists outside PowerPoint.' with 'A related route was documented outside PowerPoint in December 2025.' After the historical quotation, add 'Current support guidance places AI video creation in Clipchamp Home and supports PowerPoint conversion, not other document types.' Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot, which states that AI video creation moved from Copilot Create Hub and the editor to Clipchamp Home and that conversion from other document types is not supported. | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes
 -->

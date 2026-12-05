@@ -125,19 +125,23 @@ changes:
     note: "Corrected the spending policy role statement: Billing Administrator or Global Administrator applies to delegated Graph access, and application calls must pass the application authorization checks."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 114 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-05"
+    note: "Removed Pre-install Copilot Code components from the settings said to have no documented location, since it is a device policy, and dropped the consumption-review step from After rollout."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 121 statements not yet confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 114
-  confirmed: 112
+  claims: 121
+  confirmed: 121
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "5389331543636140738bf744d372f6ef"
+  contradicted: 0
+  attempts: 0
+  hash: "d9ed642bcb5e25a2fd01a3ac1a098f07"
 ---
 
 ## What's changing
@@ -209,7 +213,7 @@ Microsoft Learn says the feature needs a Microsoft Copilot licence with the Code
 
 ### After rollout
 
-- Review consumption against the per-user limit in Copilot > Cost management and size build limits separately from run limits.
+- Size build limits separately from run limits.
 
 ## Governance controls
 
@@ -223,7 +227,7 @@ Microsoft Learn says the feature needs a Microsoft Copilot licence with the Code
 </tbody>
 </table>
 
-Microsoft Learn names the Copilot Code policy settings (Pre-install Copilot Code components, Auto-approve setting, Copilot Code execution location, GitHub connection, Allowed Github Connections list, Organizational Data in Copilot Code) and their defaults, but at the time of writing (November 2026) it gives no admin centre path or API for them, so they are not in the table. Only the Windows and macOS device policies for the sandbox and preinstall have a documented location.
+Microsoft Learn names the Copilot Code policy settings (Auto-approve setting, Copilot Code execution location, GitHub connection, Allowed Github Connections list, Organizational Data in Copilot Code) and their defaults, but at the time of writing (November 2026) it gives no admin centre path or API for them, so they are not in the table. Only the Windows and macOS device policies for the sandbox and preinstall have a documented location.
 
 On Windows, the Microsoft Copilot ADMX and ADML policy templates must first be imported into Intune before the Code Tab policies appear. For delegated Microsoft Graph access, the signed-in user needs the Billing Administrator or Global Administrator directory role to create a spending policy. Application calls instead must pass the application authorization checks. The sandbox policies do not affect cloud agent sessions, so cloud sessions are limited through the spending policy and the execution location setting instead.
 
@@ -243,12 +247,9 @@ cost: Variable. Usage is metered in Copilot Credits through a spending policy, o
 impact: Medium. Makers and developers who are included notice it; Microsoft Learn says only users in a spending policy for Copilot Code can build apps, so other users are not reached until included.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: first paragraph, Pre-install Copilot Code components / absence: The listed Pre-install Copilot Code components setting has no documented admin-centre path or automation. | Found: Administrators manage the sandbox and preinstall it as a device policy. ... Policy location: Microsoft Copilot > Code Tab. ... Domain: com.microsoft.Copilot. ... CopilotDeviceCodeTabPreInstallEnabled | Fix: Remove 'Pre-install Copilot Code components' from the parenthetical list of settings claimed to lack a path or API. Retain the following sentence saying Windows and macOS device policies for sandbox and preinstall have a documented location; do not add a control row. | Source: https://learn.microsoft.com/copilot/code/code-admin
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Intune imported-template route reaches Microsoft Copilot > Code Tab, where sandbox policies are configured. | Found: import the policy file ... Import custom ADMX and ADML administrative templates into Microsoft Intune ... Policy location: Microsoft Copilot > Code Tab. | Fix: The preceding wizard route is confirmed by the already-cited Intune import page. Extend the path after 'Code Tab' with 'Copilot sandbox required / Copilot sandbox outbound network access mode', the two setting names on https://learn.microsoft.com/copilot/code/code-admin; the current path stops on their containing page. | Source: https://learn.microsoft.com/copilot/code/code-admin
-- [supported, minor] controls[1].api; Governance controls table; Governance guidance / command: macOS sandbox policies are configured through CopilotDeviceCodeTabSandboxEnabled and CopilotDeviceCodeTabOutboundNetworkAccessMode in com.microsoft.Copilot. | Found: Domain: com.microsoft.Copilot ... CopilotDeviceCodeTabSandboxEnabled ... CopilotDeviceCodeTabOutboundNetworkAccessMode | Fix: Keep the call supported by code-admin, but append this note: 'Microsoft documentation disagrees on the sandbox preference name: code-admin lists CopilotDeviceCodeTabSandboxEnabled, while https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies lists CopilotDeviceCodeTabSandbox for version 158 or later. Confirm the key for the deployed app version.' Cite the latter page. | Source: https://learn.microsoft.com/copilot/code/code-admin
-- [contradicted, minor] Governance guidance: After rollout; controls table / consistency: The checklist asks administrators to review consumption, but neither controls-table row records consumption monitoring. | Found: After rollout: Review consumption against the per-user limit in Copilot > Cost management. Table: Who can use and build ... monthly spend limit; Whether the local sandbox is required ... outbound network access. | Fix: Remove 'Review consumption against the per-user limit in Copilot > Cost management and' from the After rollout bullet, retaining 'Size build limits separately from run limits.' The monitoring instruction has no controls-table row; do not add a row during correction.
+- [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls / admin-path: The Intune Imported Administrative templates route reaches Configuration settings > Microsoft Copilot > Code Tab after the Copilot templates are imported. | Found: Download the Microsoft Copilot policy templates, then import the policy file (windows/admx/copilotapp.admx). ... Policy location: Microsoft Copilot > Code Tab. | Fix: Extend controls[1].ui.path to 'Devices > Manage devices > Configuration > Create > New policy > Windows 10 and later > Templates > Imported Administrative templates (Preview) > Create > Configuration settings > Microsoft Copilot > Code Tab > Code Tab sandbox required'. Add to its note: 'Configure Code Tab outbound network access mode in the same Code Tab policy location.' Cite https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies for these ADMX labels; it calls them 'Code Tab sandbox required' and 'Code Tab outbound network access mode', while the cited code-admin page calls them 'Copilot sandbox required' and 'Copilot sandbox outbound network access mode'. The Intune entry route is already cited at https://learn.microsoft.com/intune/device-configuration/settings-catalog/import-custom-admx-templates. | Source: https://learn.microsoft.com/copilot/code/code-admin
+- [supported, minor] controls[1].api; Governance guidance: At rollout / command: On macOS, CopilotDeviceCodeTabSandboxEnabled and CopilotDeviceCodeTabOutboundNetworkAccessMode in com.microsoft.Copilot configure the local sandbox requirement and outbound access mode. | Found: Domain: com.microsoft.Copilot. ... Copilot sandbox required ... CopilotDeviceCodeTabSandboxEnabled ... Copilot sandbox outbound network access mode ... CopilotDeviceCodeTabOutboundNetworkAccessMode | Fix: Add to controls[1].note: 'Microsoft documentation disagrees on the macOS sandbox key: this row follows code-admin, which names CopilotDeviceCodeTabSandboxEnabled; Configure Microsoft Copilot policies names CopilotDeviceCodeTabSandbox (Boolean). Both name CopilotDeviceCodeTabOutboundNetworkAccessMode for outbound mode.' Cite https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies alongside https://learn.microsoft.com/copilot/code/code-admin. Do not silently substitute one key for the other. | Source: https://learn.microsoft.com/copilot/code/code-admin
 -->

@@ -1,0 +1,859 @@
+{
+  "slug": "m365-introducing-ink-canvas-for-capturing-and-developing-ideas-with-pen-and-touch",
+  "roadmapId": 571190,
+  "title": "Microsoft 365: Ink Canvas, a pen and touch canvas with Copilot, stored in SharePoint Embedded",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "5 blocking findings (claims 27, 28, 39, 54, 64)"
+    ]
+  },
+  "counts": {
+    "claims": 64,
+    "confirmed": 59,
+    "unconfirmed": 0,
+    "contradicted": 5,
+    "blocker": 5,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "Hold: the storage and cost discussion overlooks published SharePoint Embedded metering and its exclusion from Microsoft 365 storage entitlements, although who pays for Ink Canvas remains unconfirmed. The inventory instruction omits an output-path value, and the statement that every module cmdlet accepts ContainerTypeId is incorrect.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans Ink Canvas for capturing and developing ideas with pen, touch and Copilot.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Introducing Ink Canvas for capturing and developing ideas with pen, touch, and Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: products; What's changing; Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap identifies the product as Microsoft 365.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; front matter: targetDate; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap targets April CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; front matter: platforms; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap was modified at 2026-12-04T23:15:54.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-04T23:15:54\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "Scope: Users; Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap does not identify a user group or licence.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365\"]; \"description\": \"Introducing Ink Canvas for capturing and developing ideas with pen, touch, and Copilot.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Ink Canvas canvases are stored in SharePoint Embedded containers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/get-inkcanvas",
+      "quote": "Lists Ink Canvas canvases stored in SharePoint Embedded (SPE) containers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Governance guidance: inventory",
+      "type": "behaviour",
+      "claim": "Get-InkCanvas returns canvas ID, owner, container ID, size and timestamps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/get-inkcanvas",
+      "quote": "Returns canvas records including the canvas ID, owner, container ID, size, and timestamps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft describes InkCanvasAdmin as supporting service administration and GDPR/CCPA data subject request operations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/inkcanvas/",
+      "quote": "The InkCanvasAdmin cmdlets provide the command line interface for service administration and management, including GDPR/CCPA Data Subject Request (DSR) compliance operations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; controls[4].note",
+      "type": "behaviour",
+      "claim": "The transfer cmdlets copy canvases into the target user's SharePoint Embedded container.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/invoke-transferallinkcanvases",
+      "quote": "Each canvas is copied to the target user's SharePoint Embedded container and then deleted from the source user's container.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Autonomy & actions; controls[4].note",
+      "type": "behaviour",
+      "claim": "The transfer cmdlets delete canvases from the source container after copying them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/set-inkcanvasowner",
+      "quote": "The canvas is copied to the target user's SharePoint Embedded container and then deleted from the source user's container.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: published admin reference",
+      "type": "behaviour",
+      "claim": "Microsoft Learn already publishes the InkCanvasAdmin reference.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/",
+      "quote": "The following cmdlet references are for Microsoft Ink Canvas. See Overview for details on installing the module.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; front matter: licensing.notes",
+      "type": "absence",
+      "claim": "No Microsoft Learn page describing the Ink Canvas user feature was found as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Ink Canvas\" Copilot', '\"Ink Canvas\" licence'. Opened Microsoft Ink Canvas PowerShell, Overview and InkCanvasAdmin Module; relevant documentation describes administration, not the user feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "What Copilot does on an Ink Canvas canvas is not described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Ink Canvas\" Copilot', '\"Ink Canvas\" export delete transfer admin UI Copilot processing prompts'. Opened Microsoft Ink Canvas PowerShell and Overview; no Copilot feature description found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "How users open Ink Canvas is not described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Ink Canvas\" Copilot', '\"Ink Canvas\" enable disable tenant user Cloud Policy default availability'. Opened Overview and the transfer references; they require a prior opening but give no user navigation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "What Copilot reads from a canvas is not described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Ink Canvas\" Copilot', '\"Ink Canvas\" export delete transfer admin UI Copilot processing prompts'. Opened Microsoft Ink Canvas PowerShell and Overview; no passage specifies Copilot input.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Where Copilot processes canvas data is not described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Ink Canvas\" export delete transfer admin UI Copilot processing prompts', '\"Ink Canvas\" Copilot'. Opened Microsoft Ink Canvas PowerShell and Overview; no processing location was specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Copilot actions on a canvas without user approval are not described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Ink Canvas\" Copilot', '\"Ink Canvas\" export delete transfer admin UI Copilot processing prompts'. Opened Microsoft Ink Canvas PowerShell and Overview; no autonomous action or approval mechanism was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: defaultState; Why it matters; Open questions; rationale: impact",
+      "type": "default",
+      "claim": "Microsoft has not stated whether Ink Canvas arrives automatically or requires administrator action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Ink Canvas\" enable disable tenant user Cloud Policy default availability', '\"Ink Canvas\" Microsoft Graph enable policy'. Read the roadmap, Overview, module references and Cloud Policy overview; none states Ink Canvas's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0]; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No documented UI or API switch sets Ink Canvas tenant-wide or per-user availability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Ink Canvas\" enable disable tenant user Cloud Policy default availability', '\"Ink Canvas\" Microsoft Graph enable policy'. Opened Cloud Policy overview and all six InkCanvasAdmin references; none documents an availability switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "The user licence covering Ink Canvas, including any Copilot-specific entitlement or credit consumption, is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Ink Canvas\" licensing price billing storage Microsoft 365 Copilot', '\"Ink Canvas\" licence', 'Microsoft 365 service description \"Ink Canvas\" license storage'. Read Overview prerequisites and Copilot licensing excerpts; none names Ink Canvas entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing: Meter and storage; Open questions",
+      "type": "absence",
+      "claim": "Whether the consuming tenant is billed for the Ink Canvas container type is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint Embedded Microsoft 365 applications storage included Ink Canvas billing', '\"Ink Canvas\" licensing price billing storage Microsoft 365 Copilot'. Opened Choose a billing model and What is SharePoint Embedded?; neither identifies Ink Canvas's payer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing: Meter and storage",
+      "type": "absence",
+      "claim": "The meter for Ink Canvas's SharePoint Embedded storage is not yet published.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model",
+      "quote": "Both standard billing container types and pass-through billing container types use the same meters. Storage consumption includes files and documents with their metadata and versions, in both active and archived states.",
+      "severity": "blocker",
+      "fix": "Replace the meter gap with: 'SharePoint Embedded publishes storage, archived storage, API transaction and egress meters. Which tenant pays for Ink Canvas's container type is not yet published.' Cite https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model."
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing: Meter and storage; Open questions: SharePoint storage",
+      "type": "absence",
+      "claim": "Whether Ink Canvas canvases count against the tenant's SharePoint storage entitlement is not published.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/dev/embedded/overview",
+      "quote": "The SharePoint Embedded partition doesn't count against Microsoft 365 storage entitlements; it's billed separately through an Azure subscription on a pay-as-you-go, metered model based on storage and API usage.",
+      "severity": "blocker",
+      "fix": "Replace the storage-entitlement gap with: 'SharePoint Embedded storage does not count against Microsoft 365 storage entitlements; which tenant pays for Ink Canvas remains unconfirmed.' Cite https://learn.microsoft.com/sharepoint/dev/embedded/overview and remove the corresponding storage-entitlement question."
+    },
+    {
+      "n": 29,
+      "where": "controls[1].ui; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "SharePoint admin center > SharePoint Embedded > Active containers reaches the container inventory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/embedded/admin/manage-containers-sharepoint-admin-center",
+      "quote": "Sign in to the SharePoint admin center. In the left navigation, expand SharePoint Embedded. Select Active containers to view active containers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Active containers lists tenant containers and supports filtering by application name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/embedded/admin/manage-containers-sharepoint-admin-center",
+      "quote": "The Active containers page shows active containers in the tenant. Filter by application name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "role",
+      "claim": "SharePoint Embedded Administrator or Global Administrator can manage containers in SharePoint admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/embedded/admin/manage-containers-sharepoint-admin-center",
+      "quote": "To manage SharePoint Embedded containers, assign the SharePoint Embedded Administrator role. A Global Administrator can also perform these tasks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].note; Risk assessment: Security & identity; Scope; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "The InkCanvasAdmin module can only be run by Global Administrators or SharePoint Administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/",
+      "quote": "The module can only be run by users with Global Administrator or SharePoint Administrator roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity; Scope; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "InkCanvasAdmin requires an app registration with the Microsoft Graph Sites.FullControl.All application permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/inkcanvas/overview",
+      "quote": "An Azure Active Directory app registration with the following Microsoft Graph permissions: Sites.FullControl.All (application permission)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity; Scope; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "InkCanvasAdmin requires the FileStorageContainer.Selected application permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/inkcanvas/overview",
+      "quote": "An Azure Active Directory app registration with the following Microsoft Graph permissions: ... FileStorageContainer.Selected (application permission)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity; Cost and licensing: indirect costs",
+      "type": "behaviour",
+      "claim": "The module supports client-credentials authentication using a client secret.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/inkcanvas/overview",
+      "quote": "Client credentials: Suitable for automated scripts and pipelines. Requires a client secret.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support; Scope; Governance guidance; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Node.js 20 or later is required because the module bundles and invokes the admin CLI through Node.js.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/inkcanvas/overview",
+      "quote": "Node.js 20 or later is required. The InkCanvasAdmin module bundles the Ink Canvas admin CLI and invokes it via Node.js.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Install-Module -Name InkCanvasAdmin installs the module.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/inkcanvas/overview",
+      "quote": "To install and use the Microsoft Ink Canvas admin cmdlets: ... Install-Module -Name InkCanvasAdmin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].api; Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Get-InkCanvas -All lists canvases for every user in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/get-inkcanvas",
+      "quote": "Get-InkCanvas -All [-OutputPath <String>] ... If specified, enumerates canvases for all users in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance guidance: At rollout, inventory command",
+      "type": "command",
+      "claim": "Get-InkCanvas -All -OutputPath is the printed command for taking the first inventory.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/get-inkcanvas",
+      "quote": "[-OutputPath <String>] ... Optional. Path to write the results as a JSON file. If not specified, results are returned as PowerShell objects.",
+      "severity": "blocker",
+      "fix": "Replace 'Get-InkCanvas -All -OutputPath' with 'Get-InkCanvas -All -OutputPath <JSON file path>'. The parameter requires a string argument, not a bare switch."
+    },
+    {
+      "n": 40,
+      "where": "controls[2].api; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Remove-InkCanvas -UserId <user object GUID> -All deletes all canvases belonging to that user for an erasure request.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/remove-inkcanvas",
+      "quote": "Remove-InkCanvas -UserId <String> -All ... Required. The Azure Active Directory object GUID of the user whose canvases to delete. If specified, deletes all canvases for the specified user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].note; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Remove-InkCanvas deletion is permanent and cannot be undone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/remove-inkcanvas",
+      "quote": "Deletion is permanent and cannot be undone. Use -DryRun to verify the scope of deletion before proceeding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].note; Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "command",
+      "claim": "Remove-InkCanvas supports -DryRun to preview deletion without changing anything.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/remove-inkcanvas",
+      "quote": "Use the -DryRun flag to preview what would be deleted without making any changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "Remove-InkCanvas -CanvasId identifies one canvas to delete.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/remove-inkcanvas",
+      "quote": "-CanvasId: The specific canvas ID (folder name) to delete.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].ui and note; Governance controls: whole containers",
+      "type": "absence",
+      "claim": "No admin UI for per-canvas erasure is documented; SharePoint admin center deletion operates on whole containers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Ink Canvas\" \"delete\" \"admin center\"'. Opened Remove-InkCanvas and Manage containers in SharePoint admin center; the latter documents selecting and deleting containers, not individual canvases.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[3].api; What's changing; Governance guidance",
+      "type": "command",
+      "claim": "Export-InkCanvas -UserId <user object GUID> -OutputPath <directory> exports the user's canvases as HTML for access requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/export-inkcanvas",
+      "quote": "Exports Ink Canvas canvases as standalone HTML files for data portability or access requests. Export-InkCanvas -UserId <String> -OutputPath <String> ... Required. The directory path where exported HTML files will be written.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[3].note",
+      "type": "command",
+      "claim": "Export-InkCanvas -All with -OutputPath exports canvases for all tenant users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/export-inkcanvas",
+      "quote": "Export-InkCanvas -All -OutputPath <String> ... If specified, exports canvases for all users in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[3].note",
+      "type": "command",
+      "claim": "Export-InkCanvas -CheckpointPath supports resuming interrupted bulk exports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/export-inkcanvas",
+      "quote": "-CheckpointPath: Optional. Path to a checkpoint file that tracks already-exported canvases. Allows interrupted bulk exports to resume without re-exporting completed canvases.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[3].ui",
+      "type": "absence",
+      "claim": "No admin UI for exporting a user's canvases as HTML is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Ink Canvas\" \"export\" \"UI\"', '\"Ink Canvas\" export delete transfer admin UI Copilot processing prompts'. Opened Export-InkCanvas and Manage containers in SharePoint admin center; neither gives an HTML canvas-export UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[4].api; What's changing; Governance guidance",
+      "type": "command",
+      "claim": "Invoke-TransferAllInkCanvases -FromUserId <source user object GUID> -ToUserId <target user object GUID> reassigns a leaver's canvases.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/invoke-transferallinkcanvases",
+      "quote": "Invoke-TransferAllInkCanvases -FromUserId <String> -ToUserId <String> ... This is typically used when an employee leaves the organization and their canvases need to be reassigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[4].note; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The transfer target must have opened Ink Canvas at least once to provision a container.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/invoke-transferallinkcanvases",
+      "quote": "The target user must have opened Ink Canvas at least once to provision their SharePoint Embedded container before a transfer can be performed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
+      "type": "command",
+      "claim": "The transfer cmdlets support -DryRun to preview transfers without making changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/set-inkcanvasowner",
+      "quote": "-DryRun: If specified, prints what would be transferred without performing any actual changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[4].note",
+      "type": "command",
+      "claim": "Set-InkCanvasOwner transfers a single specific canvas.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/set-inkcanvasowner",
+      "quote": "Transfers ownership of a single Ink Canvas canvas from a source user to a target user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[4].ui",
+      "type": "absence",
+      "claim": "No admin UI documents transferring a leaver's individual canvases to another user's container.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Ink Canvas\" \"transfer\" \"UI\"'. Opened both transfer references and Manage containers in SharePoint admin center; container membership changes are documented, but canvas copy-and-delete transfer UI is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls: Each takes -ContainerTypeId",
+      "type": "command",
+      "claim": "Each InkCanvasAdmin cmdlet accepts -ContainerTypeId, the Ink Canvas SharePoint Embedded container type ID.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/invoke-inkcanvasadmin",
+      "quote": "Invoke-InkCanvasAdmin [[-Arguments] <String[]>] [<CommonParameters>] ... A pass-through cmdlet that forwards all provided arguments directly to the underlying Ink Canvas admin CLI.",
+      "severity": "blocker",
+      "fix": "Replace 'Each takes -ContainerTypeId' with 'Get-InkCanvas, Export-InkCanvas, Remove-InkCanvas, Set-InkCanvasOwner and Invoke-TransferAllInkCanvases take -ContainerTypeId'. These five references document it as the SharePoint Embedded container type ID for Ink Canvas; Invoke-InkCanvasAdmin instead takes raw CLI arguments."
+    },
+    {
+      "n": 55,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Retention policies scoped to all SharePoint sites apply to Ink Canvas's SharePoint Embedded containers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/embedded/plan/security-compliance-governance",
+      "quote": "Retention policies configured for all SharePoint sites apply to all SharePoint sites and all containers in SharePoint Embedded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "eDiscovery searches scoped to all SharePoint sites include Ink Canvas's SharePoint Embedded containers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/embedded/plan/security-compliance-governance",
+      "quote": "To search all SharePoint Embedded content, configure eDiscovery Search for all SharePoint sites. This includes SharePoint sites and SharePoint Embedded containers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "A retention policy scoped to selected containers must include their container URLs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/embedded/plan/security-compliance-governance",
+      "quote": "To selectively enforce a policy on one or more SharePoint Embedded containers, use the container URL when configuring the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "An eDiscovery search scoped to specific containers must specify their container URLs under SharePoint sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/embedded/plan/security-compliance-governance",
+      "quote": "To limit eDiscovery Search to specific containers, choose sites under the SharePoint sites workload and provide the container URL.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls: Purview",
+      "type": "applicability",
+      "claim": "User and admin operations in SharePoint Embedded applications are recorded in the unified audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/embedded/plan/security-compliance-governance",
+      "quote": "User and admin operations performed in applications hosted in SharePoint Embedded are captured, recorded, and retained in the organization's unified audit log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: Purview",
+      "type": "behaviour",
+      "claim": "SharePoint Embedded audit events include ContainerTypeId for distinguishing the application's container type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/embedded/plan/security-compliance-governance",
+      "quote": "Audit events related to SharePoint Embedded include additional data to help filter results: ContainerInstanceId; ContainerTypeId. Use these properties to isolate SharePoint Embedded content during audit searches.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls; Open questions: retention and holds",
+      "type": "absence",
+      "claim": "Microsoft does not specifically document how Remove-InkCanvas interacts with a retention policy or eDiscovery hold.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Remove-InkCanvas\" retention hold deleted user account', 'SharePoint Embedded delete files retention holds preservation'. Read Remove-InkCanvas and SharePoint Embedded governance; general retention is supported, but this cmdlet's interaction is not specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Open questions: account deleted without transfer",
+      "type": "absence",
+      "claim": "The fate of a user's canvases after account deletion without transfer is not stated for Ink Canvas.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Ink Canvas\" user deleted account lifecycle', '\"Remove-InkCanvas\" retention hold deleted user account'. Opened both transfer references, Remove-InkCanvas and container management; none specifies Ink Canvas's account-deletion lifecycle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Why it matters: No source says existing behaviour changes",
+      "type": "absence",
+      "claim": "No reviewed source says Ink Canvas replaces or changes existing user behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Ink Canvas\" Copilot', '\"Ink Canvas\" enable disable tenant user Cloud Policy default availability'. Read roadmap description, Overview and Microsoft Ink Canvas PowerShell; none describes replacing an existing experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "front matter: cost; rationale: cost",
+      "type": "consistency",
+      "claim": "Cost low and the rationale that only admin time is documented remain appropriate despite the published storage-platform meters.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model",
+      "quote": "Page: 'Low. The only cost the sources show is admin time'. Microsoft: 'SharePoint Embedded is a consumption-based, pay-as-you-go offering' and 'Both standard billing container types and pass-through billing container types use the same meters.'",
+      "severity": "blocker",
+      "fix": "Set cost to 'variable' and replace its rationale with: 'SharePoint Embedded publishes storage, archived storage, API transaction and egress meters. Which tenant pays for Ink Canvas and which user licence covers it are not yet published.' Cite https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model; do not assert that the consuming tenant is charged."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T06:54:52.986Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=571190",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/inkcanvas/",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/inkcanvas/overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/set-inkcanvasowner",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/dev/embedded/plan/security-compliance-governance",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/dev/embedded/admin/manage-containers-sharepoint-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/get-inkcanvas",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/remove-inkcanvas",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/export-inkcanvas",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/invoke-transferallinkcanvases",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Inventory of Ink Canvas canvases and the containers that hold them",
+        "docs": "https://learn.microsoft.com/sharepoint/dev/embedded/admin/manage-containers-sharepoint-admin-center",
+        "reachable": true,
+        "segments": [
+          "SharePoint Embedded",
+          "Active containers"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Inventory of Ink Canvas canvases and the containers that hold them",
+        "docs": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/get-inkcanvas",
+        "reachable": true,
+        "token": "Get-InkCanvas",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Permanent deletion of a user's canvases for an erasure request",
+        "docs": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/remove-inkcanvas",
+        "reachable": true,
+        "token": "Remove-InkCanvas",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Export of a user's canvases as HTML for an access request",
+        "docs": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/export-inkcanvas",
+        "reachable": true,
+        "token": "Export-InkCanvas",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Reassignment of a leaver's canvases to another user",
+        "docs": "https://learn.microsoft.com/powershell/module/inkcanvasadmin/invoke-transferallinkcanvases",
+        "reachable": true,
+        "token": "Invoke-TransferAllInkCanvases",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

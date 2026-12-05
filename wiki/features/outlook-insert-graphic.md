@@ -60,15 +60,17 @@ changes:
     note: "New briefing: Graphics panel for emoji, stock photos and stickers, rolling out; no admin setting documented."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 35 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-05"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 35
-  confirmed: 34
+  claims: 38
+  confirmed: 37
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -163,8 +165,8 @@ cost: Low. It comes with new Outlook for Windows and Outlook on the web under th
 impact: Medium. Everyone who composes mail in new Outlook for Windows or Outlook on the web gets a new button on the Insert tab, but nothing changes for a user until they choose to use it.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The Graphics panel reads no mailbox data. | Found: Searched: '"Outlook" "Graphics panel" permissions mailbox data' and '"Outlook" "content picker" "mailbox"'; opened new Outlook release notes and policy management. Neither those pages nor the roadmap states that the panel reads no mailbox data. | Fix: Remove 'it reads no mailbox data' from the risk rationale. The roadmap establishes selection-triggered insertion, not the panel's data-access boundaries.
+- [unsupported, minor] rationale: risk / behaviour: The Graphics panel reads no mailbox data. | Found: Searched: 'new Outlook Graphics panel image service search terms permissions mailbox data'; '"Outlook" "content picker" connected experiences permissions search terms mailbox data'. Read release notes and policy management; neither states the panel's mailbox-data access boundaries. | Fix: Remove 'it reads no mailbox data' from the risk rationale. Replace the rationale with: 'Low. The panel inserts content a user picks into a message they are writing, though Microsoft has not said which service supplies the images or receives the searches.'
 -->

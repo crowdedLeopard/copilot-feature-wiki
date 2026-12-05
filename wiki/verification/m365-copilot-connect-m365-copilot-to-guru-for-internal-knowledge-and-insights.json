@@ -1,0 +1,996 @@
+{
+  "slug": "m365-copilot-connect-m365-copilot-to-guru-for-internal-knowledge-and-insights",
+  "roadmapId": 513281,
+  "title": "Microsoft 365 Copilot: Guru connector for indexing Guru Cards",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "1 blocking finding (claim 70)"
+    ]
+  },
+  "counts": {
+    "claims": 75,
+    "confirmed": 72,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: the checklist tells administrators to use Copilot Visibility to withdraw Guru content, but Microsoft documents that toggle for partner connectors and does not establish its applicability to Guru. The deployment paths, licensing, defaults and permission-update latency are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is December CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing; Why it matters; Autonomy & actions; rationale: impact",
+      "type": "behaviour",
+      "claim": "The Guru connector indexes Guru Cards for Copilot, Copilot Search and Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-overview",
+      "quote": "The Guru connector indexes Guru Cards so they can be used in Copilot, Copilot Search, and Microsoft Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Guru content can surface in Teams, Outlook and SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "enabling Copilot, Copilot Search, and Microsoft Search to surface relevant Guru Cards directly within apps like Teams, Outlook, and SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Answers can include reference links back to Guru Cards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-overview",
+      "quote": "Users can ask questions in natural language and get answers that include information from Guru Cards, with reference links back to the source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Developers can use Guru as knowledge in declarative agents built with Copilot Studio, Microsoft 365 Copilot or Microsoft 365 Agents Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-overview",
+      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with Copilot Studio, Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The feature requires an administrator to create a connection before its content reaches users, so its default state is admin-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "To add the Guru connector for your organization: ... Choose Create to deploy the connection. The Guru Copilot connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope; controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "An AI administrator configures, deploys and manages the connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; controls[0].note",
+      "type": "behaviour",
+      "claim": "Setup requires the Guru instance URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "Provide the URL for your Guru instance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Security & identity; controls[0].note",
+      "type": "behaviour",
+      "claim": "The connector authenticates using Basic Authentication with a Guru user token.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "The Guru connector supports Basic Authentication using a user token.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Scope; Cost and licensing; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "A Guru instance admin account with permission to create a user token is a prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "you need an admin user account of your Guru instance with the permission to create a user token.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft recommends generating the token from a Guru admin account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "We recommend using a Guru admin account to generate the user token.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; controls[0].note",
+      "type": "behaviour",
+      "claim": "Indexing starts as soon as the connection is created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "Choose Create to deploy the connection. The Guru Copilot connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What's changing; Why it matters; Scope; controls[1].note",
+      "type": "default",
+      "claim": "The default access setting is Only people with access to this data source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "Only people with access to this data source (default): Only users with access in Guru can see the content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope",
+      "type": "default",
+      "claim": "Data source identities are mapped using Microsoft Entra IDs by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "The following table lists the default values that are set. ... Data source identities mapped using Microsoft Entra IDs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Change & support; Scope; controls[2].note",
+      "type": "default",
+      "claim": "By default the connector crawls cards from all collections except cards in personal spaces.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "All cards, except the cards in personal space.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment",
+      "type": "default",
+      "claim": "The incremental crawl defaults to every 15 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "Incremental crawl: The default is every 15 minutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "default",
+      "claim": "The full crawl defaults to daily, or once every 24 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-overview",
+      "quote": "Permission changes are picked up only during a full crawl (once every 24 hours by default)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Guru visibility follows the union of collection, folder and card permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-overview",
+      "quote": "Visibility depends on the union of permissions set at the collection, folder, and card levels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Data exposure; controls[1].note",
+      "type": "applicability",
+      "claim": "Choosing Everyone makes all indexed Guru data searchable by any user in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-overview",
+      "quote": "You can choose not to enforce per-user permissions (setting the connector to index content as Visible to everyone). In that case, all indexed Guru data is searchable by any user in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Security & identity; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Automatic Entra identity mapping requires Guru email IDs to match Entra UPNs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-overview",
+      "quote": "If Guru users' emails match their Entra ID user principal names (UPNs), this mapping is automatic. If they differ, you can provide a mapping rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Security & identity; Governance guidance: Before rollout; controls[1].note",
+      "type": "behaviour",
+      "claim": "When Guru emails differ from Entra UPNs, the documented setup uses non-Entra ID and a regular expression.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "Choose the non-Entra ID option if the email ID of Guru users is different from the UPN of users in Entra ID. ... If you choose non-Entra ID as the identity source, provide a regular expression to map email ID to UPN.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment; Governance controls; Open questions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Guru user and group permission updates are processed only in full crawls, not incremental crawls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "Updates to users or groups that govern access permissions are synced in full crawls only. Incremental crawls don't currently support processing updates to permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Removed access can remain reflected in the Copilot index until the next full crawl.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-overview",
+      "quote": "Changes to user or group access in Guru aren't reflected immediately in the Copilot index. Permission changes are picked up only during a full crawl (once every 24 hours by default)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft advises waiting for the next full crawl or triggering one manually for delayed permission changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-troubleshooting",
+      "quote": "Wait for the next full crawl or trigger one manually if needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Data exposure; Governance guidance; controls[2].note",
+      "type": "applicability",
+      "claim": "Guru Query Language content ingestion filters determine what data is indexed and searchable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "Use the Guru Query Language (GQL) to filter your data before it's indexed, allowing you to control what data is searchable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Data exposure; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft's guidance for excluding previously indexed items is to delete and recreate the connection with an exclusion filter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To update this connection, first delete the existing connection and create a new one with a data source exclusion filter that excludes the items you no longer want to index.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Change & support",
+      "type": "behaviour",
+      "claim": "A permanent crawl failure marks a connection Failed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If a permanent failure occurs, the connection is marked as Failed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Change & support",
+      "type": "behaviour",
+      "claim": "A permanent crawl failure sends a service health notification.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Change & support",
+      "type": "behaviour",
+      "claim": "Data indexed before a crawl failure remains searchable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Data that was indexed until the error occurred is searchable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The preview results button verifies sample property values and filters before creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "Use the preview results button to verify the sample values of the selected properties and filters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Access permissions, identity mapping and content filters are configured through Custom setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "To customize settings, on the connector page in the admin center, choose Custom setup. ... Customize user settings ... Access permissions ... Customize content settings ... Content ingestion filters",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Editing a connection might trigger a full crawl.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Editing a connection might trigger a full crawl, where applicable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "An on-demand full or incremental crawl can be started through the connection pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "you can run on-demand crawls for your connection through the connection pane. ... You can choose to run a full or incremental crawl",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope; controls[3].note",
+      "type": "behaviour",
+      "claim": "Staged rollout supports up to 100 users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope; controls[3].note",
+      "type": "behaviour",
+      "claim": "Staged rollout supports up to 15 Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope; controls[3].note",
+      "type": "applicability",
+      "claim": "Staged rollout applies to Search and Copilot experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance guidance: After rollout; controls[3].note",
+      "type": "behaviour",
+      "claim": "Ending staging exposes results to all users who have access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "When you remove staged rollout, the connection results start appearing to all users in the organization who have access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Staging can be modified from Copilot > Connectors > Your Connections, using Edit in the Staged Rollout column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "go to Copilot > Connectors > Your Connections. ... In the Staged Rollout column, next to Staged, choose Edit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Licensing is mixed, with Microsoft 365 plan, Copilot add-on and agent licence or pay-as-you-go routes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 (any plan) ... Microsoft 365 + Microsoft 365 Copilot add-on ... Microsoft 365 E7 ... Microsoft 365 + Copilot Studio license ... Microsoft 365 Copilot pay-as-you-go",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Microsoft 365 any plan supports synced connector results in Microsoft Search but not Copilot grounding or agents by itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 (any plan) | ✅ | ❌ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on supports synced connector grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 supports synced connector grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 E7 | ✅ | ✅ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "A Copilot Studio licence in a Microsoft 365 tenant supports agents but not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot pay-as-you-go supports agents but not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Connector grounding is included with Microsoft 365 Copilot licences without extra charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "The connector prerequisites page links to Billing rates and management for usage billing rates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "For information about usage billing rates, see Billing rates and management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft publishes no Guru plan requirement for this connector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Guru connector licensing Guru plan prerequisites. Opened Guru deployment, overview, troubleshooting and connector prerequisites; the Guru prerequisite is an admin account able to create a token, with a link to Guru API documentation, not a named Guru plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The creation path is Microsoft 365 admin center > Copilot > Connectors > Gallery > Guru > Create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Guru. ... Choose Create to deploy the connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Access permissions is at Microsoft 365 admin center > Copilot > Connectors > Gallery > Guru > Custom setup > Customize user settings > Access permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Guru. ... choose Custom setup. ... Customize user settings ... Access permissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Filters are at Microsoft 365 admin center > Copilot > Connectors > Gallery > Guru > Custom setup > Customize content settings > Content ingestion filters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Guru. ... choose Custom setup. ... Customize content settings ... Content ingestion filters",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The limited-audience toggle is at Microsoft 365 admin center > Copilot > Connectors > Gallery > Guru > Rollout to limited audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Guru. ... choose the toggle next to Rollout to limited audience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The documented general Copilot Visibility path is Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. Under Copilot Visibility, select the toggle to turn the connector on or off, and choose Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[0].api; Governance controls table; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API that deploys the prebuilt Guru connection with its source credentials.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Guru connector Microsoft Graph API create connection user token admin settings; \"Guru\" \"connector\" \"API\" \"create\". Opened Guru deployment, Graph manage-connections and beta externalConnection; Graph creation provisions an external container, not a Guru source deployment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[1].api; Governance controls table; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API for this Guru connection's Access permissions and identity-source settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Guru connector access permissions content ingestion filters Microsoft Graph API PowerShell. Opened Guru deployment, Graph manage-connections and beta externalConnection; no operation or property sets Guru Access permissions or its identity-source option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[2].api; Governance controls table; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API for the prebuilt Guru connector's GQL ingestion filter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Guru connector access permissions content ingestion filters Microsoft Graph API PowerShell. Opened Guru deployment, Graph manage-connections and beta externalConnection; no Guru GQL filter property or setting operation is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[3].api; Governance controls table; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API for the connector's staged-rollout audience setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot connectors staged rollout API Microsoft Graph externalConnection enabledContentExperiences Copilot Visibility. Opened staged-rollout, Graph manage-connections and beta externalConnection; none documents an operation setting the staged-rollout audience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[4].api; Governance controls table; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API equivalent for the Copilot Visibility toggle.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot connectors staged rollout API Microsoft Graph externalConnection enabledContentExperiences Copilot Visibility. Opened manage-connector, Graph manage-connections and beta externalConnection; enabledContentExperiences lists search, not an equivalent Copilot-only visibility setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Graph connectors API manages connections the caller created or was explicitly authorised to manage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
+      "quote": "You can only view and manage the connections that you created or were explicitly authorized to manage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls; controls[4].governs",
+      "type": "behaviour",
+      "claim": "The documented Copilot Visibility toggle excludes a connection from Copilot Search and Copilot Chat when off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[4].note; Governance controls table",
+      "type": "default",
+      "claim": "The documented partner-connector visibility toggle defaults to visible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "The default behavior is visible by default",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[4].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning off the documented visibility toggle does not stop crawling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If the connection is off, it can still crawl the data source, but the data isn't used for search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The documented visibility toggle does not affect declarative agents and their data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "without affecting declarative agents and their data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[4].note; Open questions",
+      "type": "absence",
+      "claim": "The visibility documentation describes partner connectors and does not establish applicability to the Guru connector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Guru Microsoft built connector Copilot Visibility partner connectors; \"Guru\" \"connector\" \"Microsoft\" \"publisher\". Opened manage-connector, Guru deployment and prebuilt-connectors-overview; visibility is described for partner connectors, without identifying Guru as covered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Administrators can withdraw Guru content from Copilot by turning off Copilot Visibility.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Guru Microsoft built connector Copilot Visibility partner connectors. Opened manage-connector, Guru deployment, overview and prebuilt-connectors-overview. The toggle is documented for partner connectors; no read passage establishes it controls this Guru connection.",
+      "severity": "blocker",
+      "fix": "Remove the After rollout bullet 'Turn off Copilot Visibility for the connection if Guru content needs to be withdrawn from Copilot quickly while the cause is fixed.' Replace the Governance controls sentence beginning 'Copilot Visibility stops' with 'For partner connectors, Copilot Visibility excludes data from Copilot Search and Copilot Chat while crawling continues, without affecting declarative agents; allow up to 30 minutes for changes to propagate. Microsoft does not establish that this toggle applies to the Guru connection.' Keep the existing row caveat and open question."
+    },
+    {
+      "n": 71,
+      "where": "Scope: Content",
+      "type": "behaviour",
+      "claim": "The indexed properties include title, content, authors, collection name and link.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "The following table lists the properties that the connector indexes by default. ... Authors ... CollectionName ... Content ... Link ... Title",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Scope: Content",
+      "type": "behaviour",
+      "claim": "The indexed Status property indicates verified or unverified.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+      "quote": "| Status | state | Status of the card - verified or unverified | Query, Retrieve, Search, Refine |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Guru is a synced connector because it indexes external content on a recurring crawl schedule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Synced connectors index content from an external data source into the Microsoft 365 substrate on a recurring schedule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance guidance: At rollout",
+      "type": "consistency",
+      "claim": "The checklist asks readers to use the preview results control, but that control has no table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check sample cards with the preview results button before choosing Create. | The table covers creation, access permissions, ingestion filters, staged rollout and Copilot Visibility, but not preview results.",
+      "severity": "minor",
+      "fix": "Remove the At rollout bullet 'Check sample cards with the preview results button before choosing Create.' This checklist control has no table row; do not add a row."
+    },
+    {
+      "n": 75,
+      "where": "Governance guidance: After rollout",
+      "type": "consistency",
+      "claim": "The checklist asks readers to delete a connection, but the table contains no deletion control.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Delete and recreate the connection with a tighter filter when cards that should not be indexed are found. | The table has a creation row and a filter row, but no deletion row.",
+      "severity": "minor",
+      "fix": "Remove the After rollout bullet 'Delete and recreate the connection with a tighter filter when cards that should not be indexed are found.' Retain the supported deletion-and-recreation guidance under Data exposure; do not add a row."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T06:54:54.477Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=513281",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-troubleshooting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a Guru connection is created for the organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Guru",
+          "Create"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who can see indexed Guru Cards in search and Copilot",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Guru",
+          "Custom setup",
+          "Customize user settings",
+          "Access permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which Guru Cards are indexed",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Guru",
+          "Custom setup",
+          "Customize content settings",
+          "Content ingestion filters"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which users see the connection's results during staged rollout",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/guru-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Guru",
+          "Rollout to limited audience"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether a synced connection's data appears in Copilot Search and Copilot Chat",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "connection",
+          "Copilot Visibility"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

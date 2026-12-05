@@ -85,19 +85,23 @@ changes:
     note: "New briefing: planned Purview DLP Agents location for Copilot Studio agents, with today's nearest DLP and audit controls and the pay-as-you-go prerequisite."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected: removed the statement that Agents-location policies let administrators choose sensitive information types, and dropped the After rollout step on DLP alerts and Activity Explorer, which had no control row."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 45
-  unconfirmed: 1
+  claims: 48
+  confirmed: 47
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "23ebea65c37e3e9a11919e63c33b72dd"
+  attempts: 2
+  hash: "70f60c91a021d6c02349b097e6a3ca21"
 ---
 
 ## What's changing
@@ -136,7 +140,7 @@ Microsoft has not stated what happens on arrival, and no source says existing ag
 
 **Meter.** Purview's Copilot Studio page says managing AI interactions for Copilot Studio agents published to non-Microsoft channels requires pay-as-you-go billing. Purview pay-as-you-go is Azure based: the Microsoft 365 tenant must be associated with an active Azure subscription, and charges appear on the Azure bill. The Purview billing models page lists a **Data Security for Gen AI Applications** meter for non-Microsoft 365 AI interactions, measured as the number of requests or messages (prompts or responses). Whether Agents-location policies draw on that meter, and at what rate, is not yet published.
 
-**Indirect costs.** Administrator time to choose sensitive information types per agent, test policies against each agent's tools, and triage DLP alerts.
+**Indirect costs.** Administrator time to choose the sensitive data to protect, test policies against each agent's tools, and triage DLP alerts.
 
 ## Scope
 
@@ -158,10 +162,9 @@ Microsoft has not stated what happens on arrival, and no source says existing ag
 ### At rollout
 - Check the Locations page of a new DLP policy in the Microsoft Purview portal for the Agents location once the preview reaches the tenant.
 - Create the first policy for one or two agents and test it against each tool those agents call before widening its scope.
-- Tell the owners of in-scope agents which sensitive information types the policy blocks, so they can recognise blocks in testing.
+- Tell the owners of in-scope agents which sensitive data the policy blocks, so they can recognise blocks in testing.
 
 ### After rollout
-- Review DLP alerts and Activity Explorer for matches against Agents-location policies, where the roadmap item says they will appear.
 - Search the audit log for Copilot Studio interactions when investigating a match.
 - Recheck licensing and the list of supported tool calls before general availability.
 
@@ -197,7 +200,8 @@ impact: Low. Compliance and security administrators notice it first; users of an
 <!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing: Indirect costs; Governance guidance: At rollout / applicability: Agents-location policies let administrators choose sensitive information types per agent and block those types. | Found: Searched: 'Purview Copilot Studio Agents sensitive information types DLP policy'. Read ai-copilot-studio, dlp-policy-reference and dlp-microsoft365-copilot-location-learn-about. SIT configuration is stated for the existing Copilot location, not Agents; the roadmap only says sensitive information. | Fix: Replace the Indirect costs sentence with 'Administrator time to choose the sensitive data to protect, test policies against each agent's tools, and triage DLP alerts.' Replace the third At rollout bullet with 'Tell the owners of in-scope agents which sensitive data the policy blocks, so they can recognise blocks in testing.'
+- [contradicted, blocker] Cost and licensing: Meter; Open questions / absence: Whether Agents-location policies draw on the Data Security for Gen AI Applications meter is not published. | Found: Data Security for Gen AI Applications | Applies to classification and protection of sensitive content for non-M365 AI interactions (prompts/responses) | Fix: Replace 'Whether Agents-location policies draw on that meter, and at what rate, is not yet published' with 'The published meter covers classification and protection of sensitive content for non-Microsoft 365 AI interactions (prompts and responses). A rate specific to the Agents location is not yet published.' Narrow the first Open question to 'What rate applies to the Agents location, and what entitlement covers agents on Microsoft channels?' The billing page's class already covers protection of non-Microsoft 365 prompts and responses; do not report that general reach as unconfirmed. Source: https://learn.microsoft.com/purview/purview-billing-models. | Source: https://learn.microsoft.com/purview/purview-billing-models
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every monitoring control the governance checklist asks readers to review appears in the controls table. | Found: Checklist: 'Review DLP alerts and Activity Explorer for matches against Agents-location policies'. Table controls: agent coverage; Microsoft Copilot location coverage; searching audit records. No row covers DLP alerts or Activity Explorer. | Fix: Remove the first After rollout bullet, 'Review DLP alerts and Activity Explorer for matches against Agents-location policies, where the roadmap item says they will appear.' Keep their planned availability in What's changing; do not add an unverified control row.
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing: Licence; rationale: cost / licensing: Licensing is unknown specifically for the new Agents location. | Found: Searched: Purview DLP Copilot Studio Agents location licensing billing Data Security Gen AI rate; opened ai-copilot-studio and purview-billing-models, and read Purview service-description licensing excerpt. No Agents-specific entitlement is stated. | Fix: Set licensing.model to mixed to reflect Purview's published general billing models. Keep the Agents-specific gap and state in notes: 'Purview uses per-user licensing for Microsoft 365 sources and pay-as-you-go billing for non-Microsoft 365 sources. Managing interactions with Copilot Studio agents published to non-Microsoft channels requires pay-as-you-go billing. An entitlement specific to the Agents location is not yet published.' Sources: https://learn.microsoft.com/purview/purview-billing-models and https://learn.microsoft.com/purview/ai-copilot-studio.
+- [supported, minor] Why it matters / behaviour: Copilot Studio agents invoke tools. | Found: The agent's orchestration runtime uses the description to determine when to invoke the tool. | Fix: Add https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-tools-custom-agent to sources; it documents the stated tool-invocation behaviour. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-tools-custom-agent#tools-blocked-by-your-organization's-policies
 -->

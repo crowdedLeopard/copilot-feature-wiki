@@ -119,7 +119,7 @@ controls:
     note: "Registry shows instance counts for activated template agents; select the agent, then See details. The package-list API reference does not document returning Sales Development agent instances. API: Agent 365 licence."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-12-03"
+updated: "2026-12-05"
 roadmapModified: "2026-10-21T23:02:10"
 changes:
   - date: "2026-11-18"
@@ -148,19 +148,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 111 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 112 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-05"
+    note: "Corrected the Public Preview availability date for the Sales Development agent's Microsoft 365 Resources for Agents billing from December 3, 2026 to December 7, 2026, as the service description lists it."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 122 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 112
-  confirmed: 111
+  claims: 122
+  confirmed: 122
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "dae37c90ecc0ea6d06deb620f47582a6"
+  contradicted: 0
+  attempts: 0
+  hash: "80b1058764ccc7b3bb392199dc1c2742"
 ---
 
 ## What's changing
@@ -201,7 +205,7 @@ The Learn activation page lists these prerequisites for the preview: the require
 
 To enable Agent 365 Frontier, a Global Administrator goes to Microsoft 365 admin center > Agents > Overview > Try now > I agree, then confirms 25 active licences for Microsoft 365 Frontier for AI Teammates under Billing > Licenses. Microsoft's Frontier page says licences are assigned per agent instance in the Frontier programme and that, for general availability, Agent 365 is licensed per user. Blueprint experiences that reach Public Preview use Microsoft 365 Resources for Agents instead of the Frontier licence. Agent 365 coverage applies to all agents managed or owned by the licensed user, regardless of type; Sales Development agent-specific general availability requirements are not yet published. This does not imply that Agent 365 coverage pays for agent consumption.
 
-Microsoft publishes Copilot Credit billing for Sales Development agent resources: 100 Copilot Credits per agent per month for the account and persistent resource access, plus consumptive activity charges. The resource service description lists Public Preview availability for Frontier customers as December 3, 2026, with consumption billing beginning on availability; these terms apply to Public Preview. See [Copilot Credits](/concepts/copilot-credits/). Indirect costs are admin time, sales-manager training and the review effort for outreach sent by the agent.
+Microsoft publishes Copilot Credit billing for Sales Development agent resources: 100 Copilot Credits per agent per month for the account and persistent resource access, plus consumptive activity charges. The resource service description lists Public Preview availability for Frontier customers as December 7, 2026, with consumption billing beginning on availability; these terms apply to Public Preview. See [Copilot Credits](/concepts/copilot-credits/). Indirect costs are admin time, sales-manager training and the review effort for outreach sent by the agent.
 
 ## Scope
 
@@ -257,14 +261,13 @@ The agent inventory row is a general control for agents in the tenant. Learn's i
 
 <!-- rationale
 risk: High. Learn's preview pages say the agent, once launched, runs autonomously until stopped and sends outreach emails, using Mail.Send and broad file and site permissions.
-cost: Variable. Microsoft publishes Copilot Credit billing for the agent's resources in Public Preview: 100 Copilot Credits per agent per month plus consumptive activity charges, with the listed Public Preview availability for Frontier customers of December 3, 2026 and billing starting on availability.
+cost: Variable. Microsoft publishes Copilot Credit billing for the agent's resources in Public Preview: 100 Copilot Credits per agent per month plus consumptive activity charges, with the listed Public Preview availability for Frontier customers of December 7, 2026 and billing starting on availability.
 impact: Medium. Sales managers who create instances and the prospects who receive outreach notice it; admins choose which users or groups can create instances.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing; rationale: cost / date: The resource service description lists Sales Development agent Public Preview availability for Frontier customers as December 3, 2026. | Found: Feature | Autopilot | Sales Development Agent and Service Agent | Copilot Studio ... Public Preview availability | November 30, 2026 | December 7, 2026 | December 7, 2026 | Fix: Replace "December 3, 2026" with "December 7, 2026" in the Cost and licensing paragraph and the cost rationale. Retain the Public Preview and Frontier-customer qualifications and the statement that consumption billing begins on availability, as given at https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / availability: The overview says the preview is available to customers who opt into Microsoft 365 Targeted release. | Found: The Sales Development agent is available to customers who opt into the Microsoft 365 Targeted release program. | Fix: After the Targeted release statement, add: "The Frontier guide instead distinguishes Frontier access to pre-GA features from Targeted release access early within general availability; confirm the applicable preview access requirements for your tenant." The cited https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier states: "Frontier is for access to pre-GA features and Targeted release is for access to features early within general availability." | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
+- [supported, minor] What's changing; Scope / availability: The agent overview says the preview is available to customers who opt into Microsoft 365 Targeted release. | Found: The Sales Development agent is available to customers who opt into the Microsoft 365 Targeted release program. | Fix: After this statement, add: 'The general Frontier guide instead distinguishes Frontier access to pre-GA features from Targeted release access early within general availability, and says Targeted release retires in January 2027; confirm the applicable enrolment in your tenant.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
+- [supported, minor] Risk assessment: Data exposure / behaviour: Certain service data might be processed outside the selected region when in-region capacity is unavailable. | Found: When in-region processing capacity or required service components are unavailable, certain data associated with the service might be processed outside your selected geographic region. | Fix: Add to this paragraph: 'The overview also says that, for customers within the EU Data Boundary, this consent does not modify, waive or otherwise affect existing EU Data Boundary commitments, which remain in effect.' This preserves the qualification at https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview and avoids implying that any cross-region processing necessarily contradicts an applicable residency boundary. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
 -->

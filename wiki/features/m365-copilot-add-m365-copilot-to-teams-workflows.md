@@ -62,18 +62,18 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Whole Workflows app, all flows in it. Teams Administrator role. Release notes say AI Workflows (500379) access is controlled through Teams app management."
+    note: "Whole Workflows app. Teams Administrator role. If not migrated to unified app management, allow or block in both Teams admin center and Microsoft 365 admin center > Integrated apps; migrated organisations can use either."
   - governs: "Which users and groups the Workflows app is available to"
     scope: "user"
     ui:
       surface: "Teams admin center"
-      path: "Teams apps > Manage apps > app > Users and groups > Availability > Edit availability > Available to"
+      path: "Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to"
       docs: "https://learn.microsoft.com/microsoftteams/app-centric-management"
     api:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app-id> -AppAssignmentType UsersandGroups -OperationType Add -Users <user IDs>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Availability changes can take up to 24 hours. Covers the whole Workflows app, not Copilot steps alone."
+    note: "Availability changes can take up to 24 hours. In rare cases, changes can take up to six days to appear in the client. Covers the whole Workflows app, not Copilot steps alone."
   - governs: "Which users hold a Microsoft 365 Copilot licence"
     scope: "user"
     ui:
@@ -104,19 +104,23 @@ changes:
     note: "New briefing: Microsoft 365 Copilot steps planned for Teams workflows, with the Workflows app, licence and environment controls Learn documents today."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected: allowing or blocking the Workflows app now notes the Microsoft 365 admin center Integrated apps step for organisations not migrated to unified app management; refined the availability path and timing and the Environment Maker wording; removed an untabled checklist step."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 56
+  claims: 67
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "5a0565f00e562f1c93bb507a4182243b"
+  contradicted: 1
+  attempts: 0
+  hash: "39e95c70b40d7fc0fcb9bc21081d3aa8"
 ---
 
 ## What's changing
@@ -141,7 +145,7 @@ Microsoft has not stated whether this item is on by default. Until it does, trea
 
 **Security & identity**
 - Learn states that if Conditional Access policies target Teams and Power Automate individually with differing requirements, users see an authentication error when they view or run flows from Teams.
-- In the Microsoft 365 environment, users get the **Microsoft 365 Copilot Actions Access** role, not **Environment Maker**, and cannot create, execute or share connections. Whose identity Copilot steps use in custom workflows is not yet documented.
+- In the Microsoft 365 environment, users get the **Microsoft 365 Copilot Actions Access** role and are not given **Environment Maker** permissions by default, and cannot create, execute or share connections. Whose identity Copilot steps use in custom workflows is not yet documented.
 
 **Autonomy & actions**
 - The roadmap item describes human review steps to include "when needed". Microsoft has not said whether any Copilot step requires review, or which actions a Copilot step may trigger without one.
@@ -169,7 +173,7 @@ Microsoft has not stated whether this item is on by default. Until it does, trea
 ## Governance guidance
 
 ### Before rollout
-- Check whether the Workflows app is allowed and to whom it is available in the Teams admin center (Teams apps > Manage apps).
+- Check whether the Workflows app is allowed and to whom it is available in the Teams admin center (Teams apps > Manage apps), and under Integrated apps in the Microsoft 365 admin center if your organisation is not migrated to unified app management.
 - Confirm which users hold Microsoft 365 Copilot licences, since Learn ties the existing AI workflow templates to that licence.
 - Brief the data protection team that, for AI workflow templates, tenant data policies do not apply to the Microsoft 365 environment and its fixed policy allows Copilot actions, Teams and Outlook.
 
@@ -178,7 +182,6 @@ Microsoft has not stated whether this item is on by default. Until it does, trea
 - Ask owners of workflows that post to shared channels or send mail to add a human review step before the Copilot output leaves the workflow.
 
 ### After rollout
-- Look in the Power Platform admin center for the environment named Microsoft 365 and confirm whether custom workflows with Copilot steps run there or in the default environment.
 - Narrow the Workflows app's availability to specific users or groups if Copilot workflows reach channels you did not intend.
 
 ## Governance controls
@@ -188,15 +191,15 @@ Microsoft has not stated whether this item is on by default. Until it does, trea
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the Workflows app is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Whole Workflows app, all flows in it. Teams Administrator role. Release notes say AI Workflows (500379) access is controlled through Teams app management.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users and groups the Workflows app is available to</strong><br><small>User</small><br><small class="controls__note">Availability changes can take up to 24 hours. Covers the whole Workflows app, not Copilot steps alone.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -AppAssignmentType UsersandGroups -OperationType Add -Users &lt;user IDs&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Workflows app is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Whole Workflows app. Teams Administrator role. If not migrated to unified app management, allow or block in both Teams admin center and Microsoft 365 admin center &gt; Integrated apps; migrated organisations can use either.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users and groups the Workflows app is available to</strong><br><small>User</small><br><small class="controls__note">Availability changes can take up to 24 hours. In rare cases, changes can take up to six days to appear in the client. Covers the whole Workflows app, not Copilot steps alone.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -AppAssignmentType UsersandGroups -OperationType Add -Users &lt;user IDs&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence</strong><br><small>User</small><br><small class="controls__note">Learn requires this licence for provisioning in the Microsoft 365 environment used by AI workflow templates; not a switch for this item alone.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate setting for Copilot steps in Teams workflows</strong><br><small>Tenant</small><br><small class="controls__note">No setting separate from Workflows app management is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Tenant or custom data policies on the Microsoft 365 environment</strong><br><small>Environment</small><br><small class="controls__note">For AI workflow templates. Learn states the environment has a fixed data policy and tenant or environment-level policies don't apply to it.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-The Teams admin center needs the Teams Administrator role. Blocking the Workflows app or narrowing its availability affects every flow in it, not only Copilot steps; Learn's release notes say access to AI Workflows (item 500379) is controlled through Teams app management settings. The Update-M365TeamsApp reference describes its `-IsBlocked $true` example as unblocking an app, so test the value before scripting a block. Licence assignment decides who can be provisioned in the Microsoft 365 environment; it is not a switch for this item alone. Admins can delete that environment in the Power Platform admin center, but Learn says it is recreated when the feature is used again.
+The Teams admin center needs the Teams Administrator role. If the organisation is not migrated to unified app management, allow or block the app in both Teams admin center and Microsoft 365 admin center > Integrated apps; migrated organisations can use either admin center. Blocking the Workflows app or narrowing its availability affects every flow in it, not only Copilot steps; Learn's release notes say access to AI Workflows (item 500379) is controlled through Teams app management settings. The Update-M365TeamsApp reference describes its `-IsBlocked $true` example as unblocking an app, so test the value before scripting a block. Licence assignment decides who can be provisioned in the Microsoft 365 environment; it is not a switch for this item alone. Admins can delete that environment in the Power Platform admin center, but Learn says it is recreated when the feature is used again.
 
 ## Open questions
 
@@ -212,13 +215,10 @@ cost: Medium. Learn requires a Microsoft 365 Copilot licence for users of the Wo
 impact: Medium. Users of the Teams Workflows app who hold Microsoft 365 Copilot licences notice it, along with the people and channels their workflows post to.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui; Governance controls / admin-path: Teams apps > Manage apps > app > Allow or Block is sufficient to allow or block the app for the organisation. | Found: If your organization isn't migrated to unified app management, allow or block the agent or app in Teams admin center and under the Integrated apps page in Microsoft 365 admin center. | Fix: Keep the documented Teams path, but add to controls[0].note and the governance prose: 'If the organisation is not migrated to unified app management, allow or block the app in both Teams admin center and Microsoft 365 admin center > Integrated apps; migrated organisations can use either admin center.' Cite https://learn.microsoft.com/microsoftteams/manage-apps. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: The availability path is Teams apps > Manage apps > app > Users and groups > Availability > Edit availability > Available to. | Found: Select the Users and groups tab. Under Select to manage who this app is installed for or available to in your organization, select Availability. Select Edit availability. Select the required option from Available to menu. | Fix: Use 'Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to'. The omitted text is a heading, not a selectable intermediate step. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
-- [supported, minor] Risk assessment: Security & identity / role: Users are not given Environment Maker permissions in the Microsoft 365 environment. | Found: By default, users aren't given Environment Maker permissions. | Fix: Replace 'not Environment Maker' with 'and are not given Environment Maker permissions by default' to retain the source's qualification. | Source: https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts
-- [supported, minor] controls[1].note / behaviour: App availability changes can take up to 24 hours. | Found: It takes up to 24 hours for the availability changes to take effect. In rare cases, it might take up to six days for the changes to reflect in the client. | Fix: Append 'In rare cases, changes can take up to six days to appear in the client.' to controls[1].note and its rendered copy. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks for environment inspection, but the controls table does not cover that task. | Found: Checklist: 'Look in the Power Platform admin center for the environment named Microsoft 365'. Table: app blocking, app availability, licence assignment, separate Copilot setting and custom data policies; no environment inventory control. | Fix: Remove the 'Look in the Power Platform admin center...' checklist bullet; retain the environment-location question in Open questions. Do not add a control row.
+- [supported, minor] Risk assessment: Security & identity / behaviour: Users cannot create, execute or share connections in the Microsoft 365 environment. | Found: Users don't have direct access to: Create, execute, or share Connections. Runtime operations are strictly limited to Microsoft-owned, first-party apps. | Fix: Replace 'and cannot create, execute or share connections' with 'and do not have direct access to create, execute or share connections', preserving the qualification in https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts. | Source: https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts
+- [supported, minor] front matter: cost; rationale: cost / cost: The medium cost rating is based on the known Microsoft 365 Copilot add-on licensing for the existing-template user subset, not a published meter for this new item. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot to sources to support the add-on cost premise. Keep the explicit distinction between existing-template licensing and unpublished requirements for this item. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [contradicted, minor] Governance guidance: At rollout / consistency: Every control the governance checklist asks readers to set appears in the controls table. | Found: Ask owners of workflows that post to shared channels or send mail to add a human review step before the Copilot output leaves the workflow. The controls table has app access, app availability, licence assignment, separate-setting and data-policy rows, but no human-review row. | Fix: The At rollout instruction to add a human review step has no controls-table row. Replace it with 'Identify workflows whose Copilot output would be posted to shared channels or sent by mail, and review the need for human oversight with their owners.' Do not add a control row.
 -->

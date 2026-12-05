@@ -1,0 +1,963 @@
+{
+  "slug": "m365-copilot-copilot-extensibility-customers-can-connect-m365-copilot-with-amazon-s3-to-ac",
+  "roadmapId": 513285,
+  "title": "Microsoft 365 Copilot: Amazon S3 connector indexes S3 bucket files for Copilot and search",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "1 blocking finding (claim 67)"
+    ]
+  },
+  "counts": {
+    "claims": 74,
+    "confirmed": 72,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "Hold: the statement about where AWS crawl charges are billed lacks supporting Microsoft documentation. The permissions warning, licensing qualifications and principal controls are supported; the crawl schedule also needs to acknowledge conflicting Microsoft troubleshooting guidance.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is December CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap identifies the product as Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "The Amazon S3 connector indexes bucket files for Microsoft 365 Copilot, Copilot Search and Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-overview",
+      "quote": "After you configure the connector and index data from your Amazon S3 buckets, users can search for S3 content in Microsoft 365 Copilot, Copilot Search, and Microsoft Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Copilot and Microsoft Search return relevant S3 content with reference links.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-overview",
+      "quote": "Integrates with Copilot – Enables natural language queries in Copilot and Microsoft Search that return relevant S3 content with reference links.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "This is a synced connector that crawls and indexes external content into Microsoft 365 on a recurring schedule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "The refresh interval determines how often your data is synced between Amazon S3 and the Microsoft 365 Copilot connector index.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "default",
+      "claim": "The default incremental crawl interval is every 15 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "Incremental crawl: Every 15 minutes.",
+      "severity": "minor",
+      "fix": "After the crawl-schedule sentence, add: 'The deployment page documents incremental and full crawls, but Microsoft's troubleshooting page says the Amazon S3 connector supports only full crawl; confirm the available schedule in your tenant.' Cite https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-troubleshooting, whose Sync failures row states 'The Amazon S3 connector supports only full crawl.'"
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "The default full crawl interval is every day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "Full crawl: Every day.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Supported Microsoft Office, OpenDocument, text-based, PDF, email, image and ZIP files have their full text indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-overview",
+      "quote": "Supported file types – Microsoft Office files, OpenDocument files, text-based files, PDFs, email files, images, and ZIP archives. Full text indexed for supported file types; metadata indexed for large or restricted files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Only metadata is indexed for files larger than 20 MB.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-overview",
+      "quote": "File size limitation – Only metadata is indexed for files larger than 20 MB.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Audio, video and other unsupported formats have only metadata indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-overview",
+      "quote": "Restricted file types – Audio, video, and other unsupported formats only have metadata indexed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope: Out of scope",
+      "type": "behaviour",
+      "claim": "Only files in general-purpose buckets are indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-overview",
+      "quote": "Bucket type restriction – Only indexes files in general-purpose buckets.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope: Out of scope",
+      "type": "behaviour",
+      "claim": "Glacier Flexible Retrieval and Glacier Deep Archive files are not indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-overview",
+      "quote": "Storage class limitation – Doesn’t index files in Glacier Flexible Retrieval or Glacier Deep Archive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope: Out of scope",
+      "type": "behaviour",
+      "claim": "Only the latest object version is indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-overview",
+      "quote": "Versioning – Only the latest version of objects is indexed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Developers can use the connector as a knowledge source in declarative agents built with Copilot Studio, Agent Builder or Microsoft 365 Agents Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-overview",
+      "quote": "Developers can use this connector as a knowledge source in declarative agents built with: Microsoft Copilot Studio; Agent Builder in Microsoft 365 Copilot; Microsoft 365 Agents Toolkit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "summary; What's changing; controls[3].note; Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "The S3 connector supports only Visible to Everyone, rather than mirroring S3 per-user permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-overview",
+      "quote": "Due to current API restrictions, the Amazon S3 connector only supports the visible to everyone permission. All content indexed by the connector is visible to Microsoft 365 users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The overview also contains the conflicting benefit statement that the connector respects configured permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-overview",
+      "quote": "Preserves security and compliance – The connector respects configured permissions to ensure sensitive content is only visible to authorized users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: defaultState; summary; Why it matters; rationales: risk and impact",
+      "type": "default",
+      "claim": "The feature is admin-opt-in: content is not made available until an administrator creates and configures a connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "To add the Amazon S3 connector for your organization: In the Microsoft 365 admin center ... Choose Create to deploy the connection. The Amazon S3 Copilot connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; What's changing; Scope: AWS prerequisites",
+      "type": "behaviour",
+      "claim": "An AWS Access Key ID is required for authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "You need an AWS Access Key ID and Secret Access Key with read permissions to the S3 bucket.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; What's changing; Scope: AWS prerequisites",
+      "type": "behaviour",
+      "claim": "An AWS Secret Access Key is required for authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "Provide the following AWS credentials: Access Key ID; Secret Access Key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Scope: AWS prerequisites; Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "The credentials must permit reading the bucket.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "You need an AWS Access Key ID and Secret Access Key with read permissions to the S3 bucket.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Scope: AWS prerequisites; What's changing",
+      "type": "applicability",
+      "claim": "The IAM user must have the AmazonS3ReadOnlyAccess policy attached.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "The IAM user must have the AmazonS3ReadOnlyAccess policy attached.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note; Scope: Roles; Governance controls: Roles",
+      "type": "role",
+      "claim": "The connector prerequisites page requires an AI administrator to configure and deploy connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Scope: Roles; Governance controls: Roles",
+      "type": "role",
+      "claim": "The S3 deployment page describes the required role as Microsoft 365 tenant admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "You must be a Microsoft 365 tenant admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].note; Scope: Roles; Governance controls: Roles",
+      "type": "role",
+      "claim": "Staged rollout requires an AI administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You must be an AI administrator to access this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Roles; Governance controls: Roles",
+      "type": "role",
+      "claim": "Managing connector connections requires an AI administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The connection authenticates with Amazon Signature V4.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "The Amazon S3 connector supports the following authentication type: Amazon Signature V4.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends a dedicated IAM user with AmazonS3ReadOnlyAccess and tailored permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "As a best practice, create a dedicated IAM user with the AmazonS3ReadOnlyAccess permission to the S3 bucket. Use a dedicated IAM user with tailored permissions for the required AWS credentials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; Why it matters; Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "The default Include/exclude buckets setting is All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "Content | Include/exclude buckets | All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].governs and note; Why it matters; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The bucket filter scopes the S3 content indexed by the connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "The connector provides a content filter to scope what content gets indexed. In the Bucket name field, select the specific buckets to include.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Governance controls: Who sees results",
+      "type": "behaviour",
+      "claim": "The connector starts indexing immediately after Create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "Choose Create to deploy the connection. The Amazon S3 Copilot connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The display name identifies references in Copilot responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "The display name is used to identify references in Copilot responses to help users recognize the associated file or item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Change & support",
+      "type": "default",
+      "claim": "The default display name is Amazon S3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "You can accept the default Amazon S3 display name, or customize the value to use a display name that users in your organization recognize.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure; Governance controls: Pause versus delete",
+      "type": "behaviour",
+      "claim": "Pausing crawls leaves previously indexed data searchable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Paused - The crawls are paused by the admin via the Pause button on the connector page. The next crawl runs when it's manually resumed. However, the data from this connection continues to be searchable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Data indexed before a connection failure remains searchable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Failed - The connection had a critical failure. This error requires manual intervention. The admin needs to take appropriate action based on the error message shown. Data that was indexed until the error occurred is searchable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "A permanent crawl failure marks the connection Failed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The Connection state column on Your Connections shows connection status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "You can view the connection state for your deployed connectors on the Your Connections tab in the admin center. The state shows in the Connection state column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Data exposure; Governance controls: Pause versus delete",
+      "type": "behaviour",
+      "claim": "The manage page directs administrators to delete and recreate a connection with an exclusion filter to stop indexing unwanted items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To update this connection, first delete the existing connection and create a new one with a data source exclusion filter that excludes the items you no longer want to index.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The creation route in Microsoft 365 admin center is Copilot > Connectors > Gallery > Amazon S3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "In the Microsoft 365 admin center, in the left pane, choose Copilot > Connectors. Choose the Gallery tab. From the list of available connectors, choose Amazon S3. Choose Create to deploy the connection.",
+      "severity": "minor",
+      "fix": "Extend controls[0].ui.path and its rendered counterpart to 'Copilot > Connectors > Gallery > Amazon S3 > Create'. The current path reaches the correct setup page but stops before the creation control; credentials remain setup fields rather than navigation steps."
+    },
+    {
+      "n": 44,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The bucket filter route is Copilot > Connectors > Gallery > Amazon S3 > Custom setup > Bucket name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "To customize settings, on the connector page in the admin center, choose Custom setup. Customize content settings ... Content filter ... In the Bucket name field, select the specific buckets to include.",
+      "severity": "minor",
+      "fix": "Set controls[1].ui.path and its rendered counterpart to 'Copilot > Connectors > Gallery > Amazon S3 > Custom setup > Customize content settings > Content filter > Bucket name', including the documented section headings."
+    },
+    {
+      "n": 45,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Staged rollout is edited through Copilot > Connectors > Your Connections > connector > Staged Rollout > Edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Go to Copilot > Connectors > Your Connections. Find the connector that you want to modify. In the Staged Rollout column, next to Staged, choose Edit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API is documented for deploying the Microsoft-built Amazon S3 connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Amazon S3 Copilot connector create connection API Microsoft Graph beta bucket filter Bucket name automation. Opened S3 deployment, connectors API overview and beta externalConnection reference; the REST creation model is for custom ingestion, not deploying this prebuilt connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].api; Governance controls: Automation",
+      "type": "absence",
+      "claim": "No API is documented for the Amazon S3 connection's bucket filter as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Amazon S3 Copilot connector create connection API Microsoft Graph beta bucket filter Bucket name automation. Opened S3 deployment, connectors API overview and beta externalConnection reference; no S3 bucket-filter operation or property was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].api; Governance controls: Automation",
+      "type": "absence",
+      "claim": "No API is documented for this connection's staged rollout as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot connectors staged rollout API Microsoft Graph externalConnection enabledContentExperiences audience; Copilot connectors staged rollout API beta. Opened staged-rollout, connectors API overview and beta externalConnection; no rollout-audience property or operation was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[3].ui and controls[3].api; Governance controls table",
+      "type": "absence",
+      "claim": "No UI or API is documented for enforcing item-level access based on S3 permissions with this connector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Amazon S3 Copilot connector permissions ACL item level Visible Everyone Copilot Visibility. Opened S3 overview and deployment, connectors API overview and beta externalConnection. The S3 pages explicitly permit only Everyone; no S3 ACL-preserving control was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.model and notes",
+      "type": "licensing",
+      "claim": "Connector grounding is included in the Microsoft 365 Copilot entitlement rather than requiring a separate connector add-on under the prerequisites page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Any Microsoft 365 plan supports synced connector content in Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 (any plan) | ✅ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope: Users",
+      "type": "licensing",
+      "claim": "Microsoft 365 plus the Microsoft 365 Copilot add-on, or Microsoft 365 E7, supports synced connector Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅; Microsoft 365 E7 | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 with a Copilot Studio license supports synced connector agents but not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot pay-as-you-go supports synced connector agents but not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Charges; rationale: cost",
+      "type": "cost",
+      "claim": "The prerequisites page says synced connector indexing incurs no extra cost for Microsoft 365 licensed tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.notes; Cost and licensing: Charges; rationale: cost",
+      "type": "cost",
+      "claim": "The prerequisites page says connector grounding incurs no extra charges for organizations with Microsoft 365 Copilot licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: Charges",
+      "type": "cost",
+      "claim": "The prerequisites page points to Copilot Studio Billing rates and management for usage billing rates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "For information about usage billing rates, see Billing rates and management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: A conflicting statement; Open questions",
+      "type": "licensing",
+      "claim": "The Copilot Search FAQ says connectors are licensed separately and may require E5, Viva or additional capacity units depending on indexed data volume and type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "Microsoft 365 Copilot connectors are licensed separately and may require Microsoft 365 E5, Microsoft Viva, or additional capacity units depending on the volume and type of data being indexed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: A conflicting statement",
+      "type": "licensing",
+      "claim": "The FAQ says eligible Microsoft 365 enterprise customers, such as those with E5, have unlimited connector index quota.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+      "quote": "Microsoft 365 enterprise customers with eligible licenses (for example, Microsoft 365 E5) are entitled to unlimited index quota for ingesting content through Microsoft 365 Copilot connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: Copilot Visibility",
+      "type": "applicability",
+      "claim": "The manage page describes a partner-connector Copilot Visibility toggle that excludes the connection from Copilot Search and Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Admins can control the visibility of partner connectors in Copilot and Copilot Search via a simple toggle. When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: Copilot Visibility; Open questions",
+      "type": "absence",
+      "claim": "The cited documentation does not establish whether Copilot Visibility is shown for the Amazon S3 connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Amazon S3 Copilot Visibility; Amazon S3 Copilot connector permissions ACL item level Visible Everyone Copilot Visibility. Opened manage-connector, S3 overview and deployment; the visibility instructions specify partner connectors and do not identify Amazon S3.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls: Automation",
+      "type": "behaviour",
+      "claim": "The Microsoft Graph Copilot connectors REST API is documented for building custom connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
+      "quote": "To build custom connectors, you use the Copilot connectors REST API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Preview data verifies retrieved connection data before deployment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "Choose Preview data to verify the data retrieved by the connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: At rollout; Governance controls: Who sees results",
+      "type": "admin-path",
+      "claim": "The setup page provides Rollout to limited audience and lets administrators specify users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "To roll out to a limited audience, choose the toggle next to Rollout to limited audience and specify the users and groups to roll the connector out to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[2].note; Governance guidance: Before rollout; Governance controls: Who sees results",
+      "type": "applicability",
+      "claim": "Staged rollout allows at most 100 individual users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "summary; Why it matters; Risk assessment; Governance controls: Who sees results",
+      "type": "applicability",
+      "claim": "Staged rollout restricts Search and Copilot results to the selected audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences. When the rollout finishes, only the users and groups you specified see connector data in results, depending on their permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "cost",
+      "claim": "Any AWS charges for crawls against S3 appear on the organization's AWS bill.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Amazon S3 Copilot connector AWS charges crawl requests AWS bill; Amazon S3 charges connector Microsoft 365. Opened S3 overview, deployment and connector prerequisites; the results did not state where this connector's AWS crawl charges are billed.",
+      "severity": "blocker",
+      "fix": "Replace 'Any AWS charges for the crawls against S3 sit on your AWS bill.' with the advice 'Check potential AWS crawl costs with your AWS billing owner.' No Microsoft passage read in this check establishes the billing statement."
+    },
+    {
+      "n": 68,
+      "where": "Governance guidance: Before rollout and After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "Every control the governance checklist asks administrators to configure or check has a corresponding table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Create a dedicated IAM user with AmazonS3ReadOnlyAccess and tailored permissions'; 'Check the Connection state column on Your Connections and Service health Issues'. Table: connection creation, bucket filter, staged rollout, and item-level S3 access only.",
+      "severity": "minor",
+      "fix": "The 'Create a dedicated IAM user with AmazonS3ReadOnlyAccess and tailored permissions' step and the 'Check the Connection state column on Your Connections and Service health Issues' step have no corresponding controls-table rows. This is a checklist/table coverage finding, not a request to add rows during correction."
+    },
+    {
+      "n": 69,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was last modified on March 12, 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-12T23:15:41\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[1].note; Why it matters; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The IAM user's read permissions limit which objects the connector can index.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-troubleshooting",
+      "quote": "Access denied to objects | Some objects in the bucket aren't indexed. | Ensure all objects are publicly accessible or have permissions that allow the IAM user to read them.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-troubleshooting to sources as support for IAM read-access limits. This is the same source needed for the crawl-schedule qualification."
+    },
+    {
+      "n": 71,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The display name serves as a content source filter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+      "quote": "The display name also signifies trusted content and is used as a content source filter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Permanent crawl failures generate notifications under Service health Issues.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[2].note; Governance guidance: Before rollout; Governance controls: Who sees results",
+      "type": "applicability",
+      "claim": "Staged rollout allows at most 15 Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance guidance: After rollout; Governance controls: Who sees results",
+      "type": "applicability",
+      "claim": "Ending staged rollout exposes results to all organization users who have access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "When you remove staged rollout, the connection results start appearing to all users in the organization who have access.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T06:54:55.072Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 4,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 2,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-overview",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/copilot-search-faq",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=513285",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether an Amazon S3 connection is created in the tenant",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+        "reachable": false,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Amazon S3"
+        ],
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Amazon S3"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which S3 buckets the connection indexes",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/amazon-s3-deployment",
+        "reachable": false,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Amazon S3",
+          "Custom setup",
+          "Bucket name"
+        ],
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Amazon S3",
+          "Custom setup",
+          "Bucket name"
+        ]
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users and groups see the connection's results during staged rollout",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "Staged Rollout",
+          "Edit"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

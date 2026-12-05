@@ -1,0 +1,1011 @@
+{
+  "slug": "m365-copilot-copilot-extensibility-customers-can-connect-m365-copilot-with-monday-com-to-t",
+  "roadmapId": 515177,
+  "title": "Microsoft 365 Copilot: monday.com connector for project and task data",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "1 blocking finding (claim 62)"
+    ]
+  },
+  "counts": {
+    "claims": 72,
+    "confirmed": 71,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the checklist tells administrators to use Copilot Visibility to withhold monday.com content, although Microsoft's documentation describes that control for partner connectors and does not establish that it applies here. The roadmap facts, deployment paths, default access and published licensing are supported; the licensing note needs a narrower description of agents-only access.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is December CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Create the connection at Microsoft 365 admin center > Copilot > Connectors > Connectors > Gallery > monday.com > Create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "select Copilot > Connectors. Go to the Connectors tab, and then select Gallery. From the list of available connectors, select monday.com. When you’re ready, choose Create to publish the connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Access permissions are at Microsoft 365 admin center > Copilot > Connectors > Connectors > Gallery > monday.com > Custom setup > Users > Access permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "select Copilot > Connectors. Go to the Connectors tab, and then select Gallery. From the list of available connectors, select monday.com. To customize the default values, choose Custom setup. Custom setup includes the following tabs: Users Content Crawl. Access permissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Content ingestion filters are at Microsoft 365 admin center > Copilot > Connectors > Connectors > Gallery > monday.com > Custom setup > Content > Content ingestion filters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "select Copilot > Connectors. Go to the Connectors tab, and then select Gallery. From the list of available connectors, select monday.com. To customize the default values, choose Custom setup. Custom setup includes the following tabs: Users Content Crawl. Content ingestion filters",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Crawl settings are at Microsoft 365 admin center > Copilot > Connectors > Connectors > Gallery > monday.com > Custom setup > Crawl.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "select Copilot > Connectors. Go to the Connectors tab, and then select Gallery. From the list of available connectors, select monday.com. To customize the default values, choose Custom setup. Custom setup includes the following tabs: Users Content Crawl",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[4].ui; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Edit staged rollout at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connector > Staged Rollout > Edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "go to Copilot > Connectors > Your Connections. Find the connector that you want to modify. In the Staged Rollout column, next to Staged, choose Edit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[5].ui",
+      "type": "admin-path",
+      "claim": "The documented partner-connector visibility path is Microsoft 365 admin center > Copilot > Connectors > Your Connections > connection > Copilot Visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. Under Copilot Visibility, select the toggle to turn the connector on or off, and choose Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk and impact",
+      "type": "default",
+      "claim": "The connector is admin-opt-in: indexing starts only after an administrator creates and authorises the connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "You're an AI administrator for your organization. Choose Authorize to sign in and grant access. When you’re ready, choose Create to publish the connection. The connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[].note; What's changing; Scope; Governance controls",
+      "type": "role",
+      "claim": "An AI administrator configures, deploys and manages these connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Licensing is mixed, with Microsoft 365, Microsoft 365 Copilot, Copilot Studio and pay-as-you-go routes serving different experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 (any plan); Microsoft 365 + Microsoft 365 Copilot add-on; Microsoft 365 E7; Microsoft 365 + Copilot Studio license; Microsoft 365 Copilot pay-as-you-go",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 (any plan) supports synced connector results in Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors. Microsoft 365 (any plan) | ✅ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 with the Microsoft 365 Copilot add-on supports synced connector Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 supports synced connector Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 E7 | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "With Copilot Studio or Microsoft 365 Copilot pay-as-you-go, synced connectors serve agents only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌. Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": "minor",
+      "fix": "Replace the last sentence of licensing.notes with 'With Microsoft 365 plus a Copilot Studio licence, or Microsoft 365 Copilot pay-as-you-go, synced connectors support Microsoft Search and agents, but not Copilot grounding.' The table at https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites limits 'agents only' to its Copilot grounding and agents column."
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The tenant must have Microsoft 365 licences, and available connector experiences depend on licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Your tenant must have Microsoft 365 licenses. The surfaces available to your users (Microsoft Search, Microsoft 365 Copilot grounding, Copilot Chat agents) and the connector types you can deploy depend on your organization's licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "cost",
+      "claim": "Synced connector indexing incurs no extra cost for tenants with Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "cost",
+      "claim": "Connector grounding in Copilot is included with Microsoft 365 Copilot licences without extra charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The prerequisites page points to Copilot Studio Billing rates and management for usage billing rates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "For information about usage billing rates, see Billing rates and management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The linked billing page publishes nothing specific to the monday.com connector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'monday.com connector Copilot Studio billing rate meter'; read microsoft-copilot-studio/requirements-messages-management in full. It gives general Copilot Credits rates, including grounding over connector data, but no monday.com-specific rate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The connector supports OAuth authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "The monday.com connector supports the following authentication options: OAuth (recommended). OAuth 2.0 with a customized monday.com app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The recommended OAuth option installs and authorises the Microsoft 365 Copilot monday app in monday.com workspaces.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "With OAuth authentication, you install and authorize the Microsoft 365 Copilot monday app in your monday.com workspace.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The alternative OAuth option uses an app created in the monday.com Developer Center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "With OAuth 2.0, you create and configure your own OAuth app in the monday.com Developer Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The custom OAuth app setup records a client secret.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "In the General Settings section, locate and note down your client ID and client secret.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity; Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The connector requests read permissions, and the custom app steps enable all read permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "During authorization, you sign in to monday.com and grant read permissions required for content ingestion. In the Build section, open the OAuth & permission tab, choose the Scopes tab, and enable all read permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Deployment requires the organisation's monday.com instance URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "You have access to your organization’s monday.com instance URL (for example, https://contoso.monday.com). Enter the instance URL of your monday.com tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Who configures it",
+      "type": "role",
+      "claim": "The administrator needs monday.com permission to create or manage OAuth applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "You have the required permissions in monday.com to create or manage OAuth applications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].note; What's changing; Scope",
+      "type": "default",
+      "claim": "All boards and items are selected for indexing by default, excluding personal spaces.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "Content | Index content | All boards and items, excluding personal spaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Only active boards, groups and items are indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-overview",
+      "quote": "Only active boards, groups, and items are indexed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "The crawl runs on behalf of the OAuth-authorised user and indexes only items that user can access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-overview",
+      "quote": "Content is crawled on behalf of the OAuth-authorized user, and only items that the authorized user can access are indexed. Items that aren't accessible to the authorized user in monday.com aren't indexed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "title; summary; What's changing; Why it matters; Scope",
+      "type": "behaviour",
+      "claim": "The monday.com connector indexes project and task items with board, group and workspace metadata into Microsoft Graph.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-overview",
+      "quote": "The monday.com Microsoft 365 Copilot connector enables organizations to index monday.com items, boards, groups, and workspace metadata into Microsoft Graph.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "summary; What's changing; Scope; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Indexed content supports discovery and summaries in Microsoft 365 Copilot, Copilot Search and Microsoft Search, including Teams, Outlook and SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-overview",
+      "quote": "monday.com content is surfaced in Microsoft 365 Copilot, Copilot Search, and Microsoft Search experiences and within apps like Microsoft Teams, Outlook, and SharePoint. This integration helps users discover, summarize, and work with project and task data without leaving Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The connector is a knowledge source for declarative agents built with Copilot Studio, Agent Builder in Microsoft 365 Copilot or Microsoft 365 Agents Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-overview",
+      "quote": "Developers can use the monday.com connector as a knowledge source in declarative agents built with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure; Why it matters",
+      "type": "behaviour",
+      "claim": "The indexed Content property merges all item columns and values, including assignee, status, dates and labels, and is searchable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "Content | CONTENT | Merge all columns and corresponding values of the item. | Search. The Content field contains a JSON object that represents all the columns and their corresponding values for a given item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Why it matters; Risk assessment; Scope; rationale: risk",
+      "type": "default",
+      "claim": "The default access setting restricts results to people with source access and respects monday.com ACLs, including private boards and viewer and editor roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-overview",
+      "quote": "The monday.com Microsoft 365 Copilot connector fully respects monday.com access control lists (ACLs), including: Public and private boards User-based permissions Viewer and editor roles. Indexed content is only visible to Microsoft 365 users who have access to the corresponding item in monday.com.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; Why it matters; Risk assessment; Scope; rationale: risk",
+      "type": "behaviour",
+      "claim": "Choosing Everyone makes indexed data appear in search results for all users rather than trimming it to monday.com permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "The monday.com Copilot connector supports data visible to Only people with access to this data source (recommended) or Everyone. If you choose Everyone, indexed data appears in the search results for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity; Why it matters",
+      "type": "default",
+      "claim": "The default Entra identity mapping maps monday.com email addresses directly to Microsoft Entra user principal names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "Users | Identity mapping | Data source identities mapped using Microsoft Entra ID. If you choose Microsoft Entra ID as the type of identity source, the connector maps the email IDs of users from monday.com directly to the UPN property from Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "When monday.com email addresses differ from Entra UPNs, the non-Entra ID option requires a mapping regular expression for correct permission enforcement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "Choose the non-Entra ID option if the email ID of monday.com users is different from the UPN of users in Microsoft Entra ID. If you chose non-Entra ID for the identity type, provide the mapping regular expression from email ID to UPN.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Access-permission updates are processed only in full crawls, not incremental crawls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "Updates to users or groups that govern access permissions are synced in full crawls only. Incremental crawls don't currently support processing updates to permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "A board-access removal can remain unreflected in indexed permissions until the next full crawl, which runs daily by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "Updates to users or groups that govern access permissions are synced in full crawls only. Incremental crawls don't currently support processing updates to permissions. By default, incremental crawls run every four hours and full crawls run daily.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[2].note; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Content ingestion filters use regular expressions on workspace names to select data before indexing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "Use the regex expression of WorkSpaces to select your data before it's indexed to control what data is searchable. The following examples show how to use regex expressions to select specific workspaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Preview results verifies sample property values and content filters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "Choose Preview results to verify sample values of the selected properties and filters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[3].note; What's changing",
+      "type": "default",
+      "claim": "Incremental crawls run every four hours by default and their interval is configurable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "By default, incremental crawls run every four hours and full crawls run daily. You can adjust these values, but consider monday.com daily API call limits if you configure more frequent sync schedules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[3].note; What's changing",
+      "type": "default",
+      "claim": "Full crawls run daily by default and their interval is configurable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "By default, incremental crawls run every four hours and full crawls run daily. You can adjust these values, but consider monday.com daily API call limits if you configure more frequent sync schedules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[3].note; Why it matters; Risk assessment; Cost and licensing",
+      "type": "cost",
+      "claim": "Every connector API call counts towards monday.com's plan-dependent daily API limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "monday.com enforces daily API call limits that vary by plan. All API calls made by the connector count toward this daily limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Change & support; Cost and licensing",
+      "type": "cost",
+      "claim": "The deployment page gives Standard/Basic a limit of 1,000 API calls per day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "Standard/Basic plan: 1,000 API calls per day",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Change & support; Cost and licensing",
+      "type": "cost",
+      "claim": "The deployment page gives Free/Trial a limit of 200 API calls per day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "Free/Trial: 200 API calls per day",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing; Open questions",
+      "type": "cost",
+      "claim": "The deployment page says Pro and Enterprise support higher daily API limits without giving their numbers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "The following call limits apply: Standard/Basic plan: 1,000 API calls per day Free/Trial: 200 API calls per day Pro and Enterprise plans support higher limits",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Too-frequent crawls can reach monday.com's daily API limit and cause crawl failures.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "If you set the crawl frequency too high, your organization might reach monday.com daily API limits, which can result in crawl failures.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: At rollout; Scope",
+      "type": "behaviour",
+      "claim": "Rollout to limited audience lets administrators name users or groups when creating the connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "Turn on Rollout to limited audience. Specify the users or groups that can access the connector content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[4].note; Scope",
+      "type": "behaviour",
+      "claim": "The staged rollout list allows up to 100 users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[4].note; Scope",
+      "type": "behaviour",
+      "claim": "The staged rollout list allows up to 15 Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[4].note; Scope",
+      "type": "applicability",
+      "claim": "Staged rollout restricts Search and Copilot results to the named users and groups, subject to source permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences. When the rollout finishes, only the users and groups you specified see connector data in results, depending on their permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Staged rollout can be edited or ended later, and ending it exposes results to all organisation users with access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Add or remove users and groups from the staged rollout, and choose Save. Choose End Staging, and when prompted, choose Remove. When you remove staged rollout, the connection results start appearing to all users in the organization who have access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[5].note; Governance controls",
+      "type": "behaviour",
+      "claim": "For the documented partner connectors, Copilot Visibility excludes results from Copilot Search and Copilot Chat without stopping crawls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If the connection is off, it can still crawl the data source, but the data isn't used for search results. When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[5].note",
+      "type": "default",
+      "claim": "The documented Copilot Visibility control is visible by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "The default behavior is visible by default, with changes syncing automatically with search, without affecting declarative agents and their data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[5].note; Open questions",
+      "type": "absence",
+      "claim": "Microsoft's partner-connector visibility documentation does not confirm this toggle's applicability to the Microsoft-built monday.com connector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'monday.com connector Copilot Visibility Microsoft built connectors hide Copilot Search Chat'; read manage-connector, monday-deployment and monday-overview. The manage page specifies partner connectors; the monday.com pages do not establish applicability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Administrators can use Copilot Visibility to withhold this monday.com connection's content from Copilot Search and Copilot Chat while reviewing it.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'monday.com connector Copilot Visibility Microsoft built connectors hide Copilot Search Chat'; read manage-connector, monday-deployment and monday-overview. Only partner-connector visibility is documented; no text establishes this action for monday.com.",
+      "severity": "blocker",
+      "fix": "Replace the After rollout visibility bullet with 'Confirm whether Copilot Visibility is available for the monday.com connection before relying on it to withhold content: Microsoft documents the toggle for partner connectors, not this Microsoft-built connector.' Replace 'Copilot Visibility hides results without stopping crawls' in Governance controls with 'For partner connectors, Copilot Visibility hides Copilot Search and Copilot Chat results without stopping crawls; its applicability to monday.com is not confirmed.' Keep the existing qualified control row and open question."
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The manage page lists deletion as supported for Microsoft-built connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Operation | Connectors by Microsoft | Connectors by partners. Delete a connection | ✔️ | ✔️",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Microsoft Graph Copilot connectors REST API is documented for building custom connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
+      "quote": "You might want to build a custom connector to integrate with services that aren't available as connectors built by Microsoft. To build custom connectors, you use the Copilot connectors REST API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API or PowerShell operation that deploys the prebuilt monday.com connector and starts its crawl.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'monday.com Microsoft 365 Copilot connector Microsoft Graph PowerShell create connection access permissions content ingestion filters crawl schedule API'; read monday-deployment, Graph connectors API overview and beta externalConnection. No prebuilt deployment operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API or PowerShell equivalent for the monday.com connector's Access permissions and identity mapping settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'monday.com connector PowerShell API Microsoft 365 create configure synced connection staged rollout crawl access permissions automation'; read monday-deployment, Graph API overview, beta externalConnection and Update connection. No access-permissions or mapping setter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API or PowerShell equivalent for the monday.com workspace content ingestion filter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'monday.com Microsoft 365 Copilot connector Microsoft Graph PowerShell create connection access permissions content ingestion filters crawl schedule API'; read monday-deployment, Graph API overview, beta externalConnection and Update connection. No workspace-filter setter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[3].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API or PowerShell equivalent for the monday.com connector's crawl schedule.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'monday.com connector PowerShell API Microsoft 365 create configure synced connection staged rollout crawl access permissions automation'; read monday-deployment, Graph API overview, beta externalConnection and Update connection. No crawl-schedule property or operation is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[4].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API or PowerShell equivalent for staged rollout audience settings on this connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Graph externalConnection staged rollout Copilot visibility toggle API Microsoft-built monday connector'; read staged-rollout, beta externalConnection, searchSettings and Update connection. No staged-rollout audience property or setter is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[5].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API or PowerShell equivalent for the Copilot Visibility toggle on a monday.com connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Graph externalConnection staged rollout Copilot visibility toggle API Microsoft-built monday connector'; read manage-connector, beta externalConnection, searchSettings and Update connection. The references do not document a setter for this Copilot Visibility control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The deployment page gives a Microsoft 365 Government redirect URL for the custom OAuth app option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "For Microsoft 365 Government: https://gcsgcc.office.com/v1.0/admin/oauth/callback",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "The monday.com connector is a Microsoft-built synced connector available through the connectors gallery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+      "quote": "install and authorize the Microsoft 365 Copilot monday app in your monday.com workspace. Go to the Connectors tab, and then select Gallery. From the list of available connectors, select monday.com.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T06:54:55.727Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 3,
+      "uiPaths": 6,
+      "uiPathsWithMissingWords": 4,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=515177",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-overview",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
+        "ok": false,
+        "status": 429
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a monday.com connection is created and starts indexing",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+        "reachable": false,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Connectors",
+          "Gallery",
+          "monday.com",
+          "Create"
+        ],
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Connectors",
+          "Gallery",
+          "monday.com",
+          "Create"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who can see indexed monday.com items in search and Copilot",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+        "reachable": false,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Connectors",
+          "Gallery",
+          "monday.com",
+          "Custom setup",
+          "Users",
+          "Access permissions"
+        ],
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Connectors",
+          "Gallery",
+          "monday.com",
+          "Custom setup",
+          "Users",
+          "Access permissions"
+        ]
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which monday.com workspaces are indexed",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+        "reachable": false,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Connectors",
+          "Gallery",
+          "monday.com",
+          "Custom setup",
+          "Content",
+          "Content ingestion filters"
+        ],
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Connectors",
+          "Gallery",
+          "monday.com",
+          "Custom setup",
+          "Content",
+          "Content ingestion filters"
+        ]
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "How often the connector crawls monday.com",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/monday-deployment",
+        "reachable": false,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Connectors",
+          "Gallery",
+          "monday.com",
+          "Custom setup",
+          "Crawl"
+        ],
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Connectors",
+          "Gallery",
+          "monday.com",
+          "Custom setup",
+          "Crawl"
+        ]
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Which users and groups see the connection's results during staged rollout",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "Staged Rollout",
+          "Edit"
+        ],
+        "missing": []
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "Whether a connection's data appears in Copilot Search and Copilot Chat",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "connection",
+          "Copilot Visibility"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

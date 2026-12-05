@@ -18,7 +18,7 @@ defaultState: "admin-opt-in"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "Learn requires the subscriptions and licences for Microsoft 365, Microsoft 365 Copilot and Microsoft Teams, and says the agent user needs a Salesforce licence. Microsoft publishes Copilot Credit billing for the agent's resources from December 3, 2026: 100 Copilot Credits per agent per month plus consumption billing for agent activity."
+  notes: "Learn requires the subscriptions and licences for Microsoft 365, Microsoft 365 Copilot and Microsoft Teams, and says the agent user needs a Salesforce licence. Microsoft publishes Copilot Credit billing for the agent's resources from December 7, 2026: 100 Copilot Credits per agent per month plus consumption billing for agent activity."
 audiences: ["m365-admin","service-owner","security"]
 tags: ["sales-development-agent","salesforce","mcp","mcp-server","agent-365","frontier-program","autonomous-agents","write-actions","outreach-email","integration"]
 sources:
@@ -88,7 +88,7 @@ controls:
     note: "Blocks the Copilot package whose id is passed; the API page does not name this agent. Does not necessarily revoke the Salesforce connection."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-12-03"
+updated: "2026-12-05"
 roadmapModified: "2026-10-12T23:01:05"
 changes:
   - date: "2026-11-21"
@@ -115,19 +115,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-05"
+    note: "Corrected after the independent check: the Sales Development agent's Copilot Credit billing is now dated December 7, 2026, when Microsoft lists its Frontier public preview availability and consumption billing begins."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 87
+  claims: 93
+  confirmed: 93
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "2b155ebaea7ab07487adeafb6512e6df"
+  contradicted: 0
+  attempts: 0
+  hash: "801ef1316a384ad4b45d5cdc5f9d587c"
 ---
 
 ## What's changing
@@ -172,7 +176,7 @@ Nothing in the sources says the integration connects on its own. The agent has t
 
 **Salesforce.** The integration page says that, like other users, the agent user needs a licence to access Salesforce, and that the Salesforce organisation needs API access, which it says is typically available with Enterprise and Unlimited editions, or with Professional edition and the API add-on. That is a cost on the Salesforce side.
 
-**Meter.** Microsoft's consumption billing page for Dynamics 365 Sales names Sales Qualification Agent, Sales Opportunity Agent, Sales Close Agent and Recommended Actions Agent as the sales agents whose consumption you can monitor. Microsoft publishes Copilot Credit billing for Sales Development Agent resources in Frontier Public beginning December 3, 2026: 100 Copilot Credits per agent per month for the agent account, email address and persistent Microsoft 365 resources, plus consumption billing for agent activity. The person responsible for the agent must have consumption billing enabled ([Microsoft 365 Resources for Agents](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents)). The Copilot Credit charges are dated from December 3, 2026.
+**Meter.** Microsoft's consumption billing page for Dynamics 365 Sales names Sales Qualification Agent, Sales Opportunity Agent, Sales Close Agent and Recommended Actions Agent as the sales agents whose consumption you can monitor. Microsoft lists Sales Development Agent public preview availability for Frontier customers as December 7, 2026, with consumption billing beginning when the product becomes available. The published Copilot Credit billing is 100 Copilot Credits per agent per month for the agent account, email address and persistent Microsoft 365 resources, plus consumption billing for agent activity. The person responsible for the agent must have consumption billing enabled ([Microsoft 365 Resources for Agents](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents)).
 
 ## Scope
 
@@ -226,12 +230,14 @@ The Graph package calls need a Microsoft Agent 365 licence and are beta APIs. Th
 
 <!-- rationale
 risk: High. The agent runs autonomously once launched and, through the Salesforce MCP server, can change Lead status and owner and create Task records; the integration is documented as a preview.
-cost: Variable. Microsoft publishes Copilot Credit billing for Sales Development Agent resources beginning December 3, 2026, including 100 Copilot Credits per agent per month plus consumption billing for agent activity; Salesforce licensing is also required.
+cost: Variable. Microsoft publishes Copilot Credit billing for Sales Development Agent resources beginning December 7, 2026, including 100 Copilot Credits per agent per month plus consumption billing for agent activity; Salesforce licensing is also required.
 impact: Low. Only the sales managers who create agent instances and the Salesforce users who authorise the connection work with it directly; admins notice it through activation and blocking.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Meter; rationale: cost / date: Copilot Credit billing for Sales Development Agent resources begins December 3, 2026. | Found: Public Preview availability | November 30, 2026 | December 7, 2026 | December 7, 2026 | ... Availability is for Frontier customers only. Consumption billing begins when each product becomes available. | Fix: Replace December 3, 2026 with December 7, 2026 in licensing.notes, both billing-date statements in Cost and licensing, and the cost rationale. State: 'Microsoft lists Sales Development Agent public preview availability for Frontier customers as December 7, 2026, with consumption billing beginning when the product becomes available.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Scope: Where / behaviour: The overview describes chat as a 1:1 Teams chat between the agent's creator and the agent. | Found: Teams chat | Supports only 1:1 chats between the agent's creator and the agent. Other people can't chat with the agent. | Fix: Replace the Scope chat sentence with: 'The overview describes creator-only 1:1 Teams chat, but Microsoft also documents manager and supervisor collaboration in Teams group chats.' Add https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/multi-users to sources; it says managers can give supervisors access and collaborate in group chats. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
+- [supported, minor] Open questions: after preview / absence: The final feature-specific post-preview licensing requirements remain unspecified. | Found: Searched: "Sales Development agent" "general availability" "license". Read activation, Resources for Agents and Frontier. Resources terms apply to preview and allow additional GA requirements; Frontier publishes general Agent 365 ownership licensing, not final integration-specific terms. | Fix: Replace the first Open questions bullet with: 'Will additional licensing requirements apply at general availability? Watch the Learn activation page and Message center.' The general entitlement is already described at https://learn.microsoft.com/microsoft-agent-365/frontier: all agents managed or owned by a licensed user are covered under that user's Agent 365 or Microsoft 365 E7 licence.
+- [supported, minor] rationale: impact / behaviour: Only instance-creating sales managers and Salesforce connection authorisers work with the integration directly. | Found: Supports only 1:1 chats between the agent's creator and the agent. Other people can't chat with the agent. | Fix: Remove 'Only' and replace the impact rationale with: 'Low. The integration is aimed at an opted-in sales group; administrators govern activation and blocking.' The cited overview's creator-only premise conflicts with https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/multi-users, which says supervisors can chat with the agent and use most of its capabilities. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
 -->

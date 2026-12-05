@@ -3,7 +3,7 @@
   "roadmapId": 560341,
   "title": "Microsoft Edge: offer Microsoft 365 Copilot when Purview DLP blocks a prompt to an AI app",
   "status": "verified-with-gaps",
-  "date": "2026-12-03",
+  "date": "2026-12-05",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 63,
-    "confirmed": 62,
-    "unconfirmed": 0,
+    "claims": 71,
+    "confirmed": 69,
+    "unconfirmed": 1,
     "contradicted": 1,
     "blocker": 0,
-    "major": 0,
-    "minor": 3
+    "major": 1,
+    "minor": 4
   },
-  "summary": "The redirect description, licensing statements and DLP controls are supported by the roadmap and Microsoft documentation. Minor corrections should complete the browser-policy path and remove the monitoring checklist instruction that has no corresponding controls-table row.",
+  "summary": "The briefing passes: the roadmap facts, licensing quotations and DLP controls are supported, and the changed Beta release notes do not change the Shadow AI description. Narrow the assurance about automatic prompt transmission, complete the control paths and resolve the monitoring guidance's citation and table gaps.",
   "claims": [
     {
       "n": 1,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "Roadmap item 560341 is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
@@ -59,6 +59,17 @@
     },
     {
       "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap publishes no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
@@ -69,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists the Web platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -80,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap products are Microsoft Edge, Microsoft Copilot (Microsoft 365) and Microsoft Purview.",
+      "claim": "The roadmap associates the feature with Microsoft Edge, Microsoft Copilot (Microsoft 365) and Microsoft Purview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Edge\", \"Microsoft Copilot (Microsoft 365)\", \"Microsoft Purview\"]",
@@ -91,54 +102,32 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "summary; What's changing; Scope",
+      "n": 8,
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap identifies this as an Edge version 148 feature.",
+      "claim": "The roadmap modification timestamp is 2026-05-11T23:15:11.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"title\": \"Microsoft Edge: v.148 - Shadow AI\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "Stable Channel release notes list Shadow AI under version 148.0.3967.54 dated May 07, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 148.0.3967.54: May 07, 2026 (Stable) ... Shadow AI.",
+      "quote": "\"modified\": \"2026-05-11T23:15:11\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "Beta Channel release notes list Shadow AI under version 148.0.3967.12 dated April 16, 2026.",
+      "where": "title; summary; What's changing; Risk assessment; rationale: impact",
+      "type": "behaviour",
+      "claim": "Edge 148 offers a Microsoft 365 Copilot redirect option when Purview DLP blocks a user's prompt to a generative AI app.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-      "quote": "Version 148.0.3967.12: April 16, 2026 ... Shadow AI.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "title; summary; What's changing; Why it matters; Risk assessment; rationale: impact",
-      "type": "record",
-      "claim": "When Purview DLP blocks a prompt to a generative AI app, the new UI offers the user a redirect to Microsoft 365 Copilot.",
-      "status": "supported",
-      "source": "roadmap record",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
       "quote": "This new add-on to the feature shows a new UI that will give users the option to be redirected to M365 Copilot",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "What's changing",
       "type": "record",
-      "claim": "The redirect opens and navigates to a Microsoft 365 Copilot tab.",
+      "claim": "The redirect UI opens and navigates to a Microsoft 365 Copilot tab.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "which will open and navigate to this M365 Copilot tab",
@@ -146,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "Users can send the same blocked prompt to Microsoft 365 Copilot.",
+      "claim": "The redirected user can send the same blocked prompt to Microsoft 365 Copilot.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "allow them to send the same prompt there",
@@ -157,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "n": 12,
+      "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "Before the redirect, the DLP block stopped the user's prompt workflow.",
+      "claim": "The existing DLP block stops the user's attempt and workflow without the new redirect.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "users get blocked from sending their prompts to LLM when this is triggered and stops their workflow",
@@ -168,24 +157,35 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn has no dedicated description of this redirect beyond the release notes.",
+      "claim": "Microsoft Learn has no dedicated page explaining this redirect beyond the Edge release notes.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Edge Shadow AI redirect Microsoft 365 Copilot policy default licensing account prompt; \"Shadow AI\" \"Edge\" \"redirected\" default policy account licensing. Opened Stable/Beta release notes, Edge policy reference and browser DLP articles; other Shadow AI results concern agent discovery.",
+      "quote": "Searched: 'Shadow AI redirect policy default Microsoft Edge Copilot'; 'Shadow AI redirected M365 Copilot'; read Stable/Beta release notes, browser DLP and AI protection search excerpts. Other Shadow AI results concern agent discovery, not this redirect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "An Inline web traffic DLP policy can block sensitive text sent to unmanaged AI apps in Edge for Business.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge",
+      "quote": "Select Inline web traffic. ... Restrict browser and network activities ... Text sent to or shared with cloud or AI apps > Block",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; controls[1].governs; Scope",
-      "type": "applicability",
-      "claim": "Purview inline browser DLP can block sensitive prompts to unmanaged AI apps in Edge for Business.",
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Browser DLP supports ChatGPT (consumer) as an unmanaged AI app.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge",
-      "quote": "Use this scenario to use the Edge for Business browser as the control point to block the sharing of sensitive information to unmanaged AI apps.",
+      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
+      "quote": "Browser policies in Edge for Business support these unmanaged apps: ... ChatGPT (consumer)",
       "severity": null,
       "fix": null
     },
@@ -193,62 +193,40 @@
       "n": 16,
       "where": "What's changing",
       "type": "availability",
-      "claim": "Supported unmanaged AI apps include ChatGPT (consumer), DeepSeek and Google Gemini.",
+      "claim": "Browser DLP supports DeepSeek as an unmanaged AI app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
-      "quote": "Browser policies in Edge for Business support these unmanaged apps: ... ChatGPT (consumer) ... DeepSeek ... Google Gemini",
+      "quote": "Browser policies in Edge for Business support these unmanaged apps: ... DeepSeek",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "default",
-      "claim": "Microsoft has not stated whether the redirect appears automatically on existing blocking policies or requires administrator selection.",
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Browser DLP supports Google Gemini as an unmanaged AI app.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot\" \"DLP\" \"redirect\" \"automatically\"; \"Shadow AI\" \"Edge\" \"redirected\" default policy account licensing. Read Stable/Beta Shadow AI entries, Edge policy reference and browser DLP setup; none specifies the redirect's activation default.",
+      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
+      "quote": "Browser policies in Edge for Business support these unmanaged apps: ... Google Gemini",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "controls[0].ui; controls[0].api; controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "No Edge policy, DLP rule setting or automation for controlling the redirect offer is documented as of December 2026.",
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Microsoft Purview portal path reaches the unmanaged-AI rule's Restrict browser and network activities control.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Edge\" \"redirect\" \"Copilot\" \"DLP\" \"policy\". Read Edge policy reference (Copilot/Generative AI categories), browser DLP setup, Stable/Beta Shadow AI entries and Set-DlpComplianceRule restrictions. No redirect-offer setting documented.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge",
+      "quote": "On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. ... On the Customize advanced DLP rules page, select + Create rule. ... Under Actions, add an action",
+      "severity": "minor",
+      "fix": "Set controls[1].ui.path and the rendered path to: Data loss prevention > Policies > + Create policy > Inline web traffic > Custom > Custom policy > + Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Choose where to enforce the policy > Edge for Business > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > Actions > Restrict browser and network activities > Text sent to or shared with cloud or AI apps > Block. The omitted headings and already-selected option are minor; scope selection and confirmation steps need not be included."
     },
     {
       "n": 19,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The printed Purview portal path reaches the unmanaged-AI browser rule's Restrict browser and network activities control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge",
-      "quote": "On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. ... On the Customize advanced DLP rules page, select + Create rule. ... Under Actions, add an action ... Restrict browser and network activities",
-      "severity": "minor",
-      "fix": "Complete controls[1].ui.path and its rendered table path as: Data loss prevention > Policies > + Create policy > Inline web traffic > Custom > Custom policy > + Add cloud apps > Adaptive app scopes > All unmanaged AI apps > Edge for Business > Define policy settings > Create or customize advanced DLP rules > Customize advanced DLP rules > + Create rule > Actions > Restrict browser and network activities > Text sent to or shared with cloud or AI apps > Block. The omitted headings and already-selected wizard option are minor omissions, not wrong navigation."
-    },
-    {
-      "n": 20,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft documents no automation operation that sets this inline-browser unmanaged-AI prompt-blocking action.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview DLP Inline web traffic unmanaged AI apps PowerShell Set-DlpComplianceRule browser TextUpload; \"Inline web traffic\" \"PowerShell\" \"Edge\". Read browser setup and Set-DlpComplianceRule restriction parameters; no documented matching action syntax.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
       "where": "controls[1].note; Governance controls table",
       "type": "admin-path",
-      "claim": "The browser rule blocks prompt text by setting Text sent to or shared with cloud or AI apps to Block.",
+      "claim": "The browser rule blocks text by setting Text sent to or shared with cloud or AI apps to Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge",
       "quote": "Under Actions, add an action with these values: ... Restrict browser and network activities ... Text sent to or shared with cloud or AI apps > Block",
@@ -256,10 +234,98 @@
       "fix": null
     },
     {
+      "n": 20,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No documented automation operation sets the inline browser prompt-blocking control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Set-DlpComplianceRule Edge inline web traffic browser activities Copilot Processing prompts API'; 'DLP Restrict browser and network activities PowerShell API'; read browser setup and searched Set-DlpComplianceRule for browser, cloud app and network settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0]; What's changing; Governance controls",
+      "type": "absence",
+      "claim": "No Edge policy, DLP rule setting or automation control for offering the redirect is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Shadow AI redirect policy default Microsoft Edge Copilot'; read Stable/Beta Shadow AI notes, browser DLP, unmanaged-AI policy steps and Edge policy reference; searched redirect/Shadow/Purview and read Copilot and Generative AI categories. No redirect setting found.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 22,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated whether the redirect option appears automatically without administrator action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Shadow AI redirect policy default Microsoft Edge Copilot'; 'Edge DLP redirect automatically'; read roadmap, Stable/Beta Shadow AI text, browser DLP and policy reference. No on-by-default, automatic rollout or required redirect enablement statement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether every existing blocking policy offers the redirect or whether administrators choose which policies offer it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Shadow AI redirect policy default Microsoft Edge Copilot'; 'Edge DLP redirect automatically'; read roadmap, both release-note entries, browser DLP and policy-creation steps. None specifies all existing policies or per-policy redirect selection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope: Version and cloud",
+      "type": "date",
+      "claim": "Stable release notes list Shadow AI under version 148.0.3967.54 dated May 07, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Version 148.0.3967.54: May 07, 2026 (Stable) ... Shadow AI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Beta release notes list Shadow AI under version 148.0.3967.12 dated April 16, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+      "quote": "Version 148.0.3967.12: April 16, 2026 ... Shadow AI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Scope; Governance guidance: At rollout",
+      "type": "availability",
+      "claim": "Current browser DLP documentation requires one of the two latest stable Edge for Business versions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
+      "quote": "These features are available in the two latest stable versions of Edge for Business, starting with version 158.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope; Governance guidance: At rollout",
+      "type": "availability",
+      "claim": "Current browser DLP documentation specifies version 158 as the starting version, despite the redirect's Edge 148 release-note entry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
+      "quote": "These features are available in the two latest stable versions of Edge for Business, starting with version 158.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "Scope: Who sees it; controls[1].note",
       "type": "availability",
-      "claim": "These unmanaged-app browser policies apply on Windows 10 and Windows 11.",
+      "claim": "Unmanaged-app browser DLP supports Windows 10 devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
       "quote": "DLP policies that target unmanaged apps in the browser apply to Microsoft Edge for Business on Windows 10 and Windows 11 desktop devices managed by Microsoft Intune.",
@@ -267,10 +333,21 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 29,
       "where": "Scope: Who sees it; controls[1].note",
       "type": "availability",
-      "claim": "The unmanaged-app protection requires Microsoft Intune-managed devices.",
+      "claim": "Unmanaged-app browser DLP supports Windows 11 devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
+      "quote": "DLP policies that target unmanaged apps in the browser apply to Microsoft Edge for Business on Windows 10 and Windows 11 desktop devices managed by Microsoft Intune.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Who sees it; controls[1].note",
+      "type": "availability",
+      "claim": "The unmanaged-app browser policies apply on devices managed by Microsoft Intune.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
       "quote": "You can use policies for unmanaged cloud apps in Edge for Business on Intune-managed devices",
@@ -278,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 31,
       "where": "Scope: Who sees it",
       "type": "applicability",
-      "claim": "Policies targeting unmanaged apps on managed devices apply across work, personal and InPrivate profiles.",
+      "claim": "Unmanaged-app policies on managed devices apply in the Edge work profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
       "quote": "Policies targeting unmanaged apps on managed devices apply across all Edge browser profiles (work profile, personal profile and InPrivate).",
@@ -289,10 +366,32 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Scope: Who sees it; controls[1].note",
+      "n": 32,
+      "where": "Scope: Who sees it",
+      "type": "applicability",
+      "claim": "Unmanaged-app policies on managed devices apply in personal Edge profiles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
+      "quote": "Policies targeting unmanaged apps on managed devices apply across all Edge browser profiles (work profile, personal profile and InPrivate).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Who sees it",
+      "type": "applicability",
+      "claim": "Unmanaged-app policies on managed devices apply in InPrivate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
+      "quote": "Policies targeting unmanaged apps on managed devices apply across all Edge browser profiles (work profile, personal profile and InPrivate).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Who sees it; controls[1].note; Governance controls table",
       "type": "availability",
-      "claim": "Inline unmanaged-app protection does not support tenants using Intune multi-admin approval.",
+      "claim": "Inline protection for unmanaged apps does not support tenants using Intune multi-admin approval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
       "quote": "Microsoft Purview inline protection in Microsoft Edge for Business for unmanaged apps doesn't support tenants that use multi-admin approval in Microsoft Intune.",
@@ -300,153 +399,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Scope: Roles; controls[1].note",
-      "type": "role",
-      "claim": "Fully activating unmanaged-app DLP requires Directory Reader permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
-      "quote": "To fully activate your Purview policies in Edge for Business, the admin needs these permissions: ... Directory Reader",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Scope: Roles; controls[1].note",
-      "type": "role",
-      "claim": "Fully activating unmanaged-app DLP requires Microsoft Edge administration permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
-      "quote": "To fully activate your Purview policies in Edge for Business, the admin needs these permissions: ... Microsoft Edge administration",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Scope: Roles; controls[1].note",
-      "type": "role",
-      "claim": "Fully activating unmanaged-app DLP requires Microsoft Intune administration permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
-      "quote": "To fully activate your Purview policies in Edge for Business, the admin needs these permissions: ... Microsoft Intune administration",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "The activation permissions are additional to the permissions for creating and deploying Purview DLP policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
-      "quote": "Permissions to create and deploy Microsoft Purview DLP policies are found here. You also need permissions for prerequisites and configurations outside of Microsoft Purview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[2].ui; Governance controls table; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "The printed Purview path reaches the Sensitive information types condition in a Copilot-location policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page ... Microsoft Copilot, Copilot Chat, and Copilot Cowork ... Add a rule with the Content contains > Sensitive information types condition",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[2].api; Governance controls table",
-      "type": "absence",
-      "claim": "No automation operation for configuring the Copilot sensitive-prompt processing restriction is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview Copilot Processing prompts Sensitive information types PowerShell Set-DlpComplianceRule; \"Copilot\" \"Processing prompts\" \"PowerShell\". Read Copilot DLP page; searched Set-DlpComplianceRule reference for Copilot and restriction parameters; no Processing prompts action syntax.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[2].note; Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "The documented sensitive-prompt example sets Restrict Copilot from processing content > Processing prompts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "The actions in the rule are configured to Restrict Copilot from processing content > Processing prompts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[2].governs; Why it matters; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "The Copilot-location sensitive-information-type policy can prevent Copilot from responding to matching sensitive prompts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "This policy prevents Copilot and Cowork from returning a response when prompts contain sensitive data. Only out-of-the-box and custom SITs are currently supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[2].note; Risk assessment: Data exposure",
-      "type": "availability",
-      "claim": "Blocking sensitive information types in Copilot prompts is in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "This feature is in preview and is rolling out to all tenants with access to Microsoft 365 Copilot and Copilot Chat. Check whether rollout has reached your tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 35,
-      "where": "controls[2].note; Risk assessment: Data exposure",
-      "type": "availability",
-      "claim": "The preview prompt-blocking capability is still rolling out.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "This feature is in preview and is rolling out to all tenants with access to Microsoft 365 Copilot and Copilot Chat. Check whether rollout has reached your tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Prevent Copilot from processing content > Performing Web Searches can stop matching sensitive prompt data reaching external search providers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "In the same rule, set the action to Prevent Copilot from processing content > Performing Web Searches. ... When a user submits a prompt containing those SITs, Copilot doesn't send the prompt to external web search providers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft has not described which account the redirect's Copilot tab opens under.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edge Shadow AI redirect Microsoft 365 Copilot policy default licensing account prompt; \"Shadow AI\" \"Edge\" \"redirected\" default policy account licensing. Read Stable/Beta release notes and Edge/browser DLP documentation; none specifies the account selected by this redirect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described this redirect's behaviour for a user without access to Copilot.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edge Shadow AI redirect Microsoft 365 Copilot policy default licensing account prompt; \"Shadow AI\" \"redirect\" \"license\". Read Stable/Beta Shadow AI entries, Purview licensing and billing pages; none describes the redirect experience for users without Copilot access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
       "where": "Risk assessment: Security & identity; Scope: Out of scope",
       "type": "applicability",
-      "claim": "B2B guest users are outside these browser data security policies and their resulting block-and-redirect workflow.",
+      "claim": "Purview browser data security policies do not apply to B2B guest users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
       "quote": "Microsoft Purview browser data security policies don't apply to B2B guest users.",
@@ -454,161 +410,62 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes a user-chosen option to go to Copilot and send the prompt, not autonomous prompt submission.",
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "B2B guests are outside the browser-policy block that triggers the described redirect.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "give users the option to be redirected to M365 Copilot which will open and navigate to this M365 Copilot tab and allow them to send the same prompt there",
+      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
+      "quote": "Microsoft Purview browser and network data security policies don't apply to B2B guest users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Roles; controls[1].note; Governance controls table",
+      "type": "role",
+      "claim": "Activating unmanaged-app DLP requires Directory Reader permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
+      "quote": "To fully activate your Purview policies in Edge for Business, the admin needs these permissions: ... Directory Reader",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope: Roles; controls[1].note; Governance controls table",
+      "type": "role",
+      "claim": "Activating unmanaged-app DLP requires Microsoft Edge administration permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
+      "quote": "To fully activate your Purview policies in Edge for Business, the admin needs these permissions: ... Microsoft Edge administration",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope: Roles; controls[1].note; Governance controls table",
+      "type": "role",
+      "claim": "Activating unmanaged-app DLP requires Microsoft Intune administration permissions in addition to Purview DLP permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
+      "quote": "Permissions to create and deploy Microsoft Purview DLP policies are found here. ... To fully activate your Purview policies in Edge for Business, the admin needs these permissions: ... Microsoft Intune administration",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Purview Data Security AI Admin can create or edit Copilot-location DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Purview Data Security AI Admin - Role for editing Data Loss Prevention policies related to Copilot",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "licensing.notes; Cost and licensing: Licence; rationale: cost",
-      "type": "licensing",
-      "claim": "The service description includes browser inline DLP in Microsoft 365 E5/A5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Feature | Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW ... | Office 365 E5/A5 ... Purview Data Loss Prevention (DLP) inline data protection for data sharing to cloud apps in the browser. | Included | Included",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The service description includes browser inline DLP in Microsoft Purview Suite/EDU/FLW.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft Purview Suite/EDU/FLW ... Purview Data Loss Prevention (DLP) inline data protection for data sharing to cloud apps in the browser. | Included | Included",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The service description includes browser inline DLP in Microsoft Defender + Purview Suite FLW.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft Defender + Purview Suite FLW ... Purview Data Loss Prevention (DLP) inline data protection for data sharing to cloud apps in the browser. | Included | Included",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The service description includes browser inline DLP in Microsoft 365 E5/A5/F5 Information Protection and Governance.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/F5 Information Protection and Governance ... Purview Data Loss Prevention (DLP) inline data protection for data sharing to cloud apps in the browser. | Included | Included",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The service description includes browser inline DLP in Office 365 E5/A5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Office 365 E5/A5 ... Purview Data Loss Prevention (DLP) inline data protection for data sharing to cloud apps in the browser. | Included | Included",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The mixed licensing model reflects the separately described per-user and pay-as-you-go Purview capabilities, with no redirect-specific entitlement claimed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-models",
-      "quote": "Microsoft Purview supports two complementary billing models ... Per-user license for Microsoft 365 and Windows/macOS endpoint sources ... Pay-as-you-go model for non-Microsoft 365 data sources and certain other capabilities",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "applicability",
-      "claim": "The billing models page lists Data Security for Gen AI Applications for classifying and protecting sensitive content in non-Microsoft 365 AI interactions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-models",
-      "quote": "Data Security for Gen AI Applications | Applies to classification and protection of sensitive content for non-M365 AI interactions (prompts/responses)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "licensing.notes; Cost and licensing: Meter; rationale: cost",
-      "type": "cost",
-      "claim": "The listed pay-as-you-go unit for Data Security for Gen AI Applications is the number of requests or messages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-models",
-      "quote": "Data Security for Gen AI Applications ... Number of requests or messages for non-Microsoft 365 AI interactions (prompts or responses)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Purview pay-as-you-go billing uses an Azure subscription and appears on an Azure bill.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-models",
-      "quote": "you must associate your Microsoft 365 tenant with an active Azure subscription. ... An Azure bill is generated at the end of the month for the total number of pay-as-you-go charges across all Microsoft solutions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "The billing page exempts Microsoft 365 Copilot experiences from the charges in its data risk and compliance capabilities section.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-models",
-      "quote": "Data risk and compliance capabilities ... For generative AI apps and agents, Microsoft Purview offers the following capabilities on a pay-as-you-go billing model. Microsoft 365 Copilot experiences aren't charged.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "licensing.notes; Cost and licensing: Not yet published",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence specific to the redirect.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Shadow AI\" \"redirect\" \"license\"; Edge Shadow AI redirect Microsoft 365 Copilot policy default licensing account prompt. Read Stable/Beta redirect entries, Purview service description browser-DLP licensing and Purview billing models; no redirect-specific licence published.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing: Not yet published; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no charge specific to the redirect.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Shadow AI\" \"redirect\" \"license\"; Edge Shadow AI redirect Microsoft 365 Copilot policy default licensing account prompt. Read Purview billing models, service description browser-DLP table and Stable/Beta redirect release notes; no separate redirect charge published.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Purview Data Security AI Admin can edit Copilot-location DLP policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Purview Data Security AI Admin - Role for editing Data Loss Prevention policies related to Copilot and viewing AI content in Data Security Posture Management.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
       "where": "Scope: Roles",
       "type": "role",
       "claim": "Purview Compliance Administrator can create or edit Copilot-location DLP policies.",
@@ -619,10 +476,252 @@
       "fix": null
     },
     {
+      "n": 42,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The printed Purview portal path reaches the Copilot-location rule's Content contains > Sensitive information types condition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page ... Add a rule with the Content contains > Sensitive information types condition",
+      "severity": "minor",
+      "fix": "Extend controls[2].ui.path and its rendered path to: Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitive information types > Restrict Copilot from processing content > Processing prompts. The existing path reaches the condition correctly but stops before the processing action already named in the note."
+    },
+    {
+      "n": 43,
+      "where": "Why it matters; Risk assessment: Data exposure; controls[2]; rationale: risk",
+      "type": "applicability",
+      "claim": "A Copilot-location DLP rule with a sensitive information types condition can prevent Copilot from responding to matching sensitive prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Content contains > Sensitive information types condition. This policy prevents Copilot and Cowork from returning a response when prompts contain sensitive data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].note; Risk assessment: Data exposure; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "The documented use case sets Restrict Copilot from processing content > Processing prompts to block sensitive prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "The actions in the rule are configured to Restrict Copilot from processing content > Processing prompts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls table",
+      "type": "availability",
+      "claim": "Blocking sensitive information types in Copilot prompts is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "This feature is in preview and is rolling out to all tenants with access to Microsoft 365 Copilot and Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls table",
+      "type": "availability",
+      "claim": "Copilot sensitive-prompt blocking is still rolling out.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "This feature is in preview and is rolling out to all tenants with access to Microsoft 365 Copilot and Copilot Chat. Check whether rollout has reached your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Data exposure",
+      "type": "admin-path",
+      "claim": "Prevent Copilot from processing content > Performing Web Searches blocks sensitive prompt text from external web search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "set the action to Prevent Copilot from processing content > Performing Web Searches. ... When a user submits a prompt containing those SITs, Copilot doesn't send the prompt to external web search providers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No documented automation operation sets Copilot sensitive-prompt response blocking.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'DLP Processing prompts PowerShell API'; 'Set-DlpComplianceRule Edge inline web traffic browser activities Copilot Processing prompts API'; read Copilot DLP and searched Set-DlpComplianceRule for Copilot/Processing/RestrictAccess. RestrictWebGrounding only blocks web grounding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not described which account the redirected Microsoft 365 Copilot tab uses.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Edge DLP redirect account'; 'Shadow AI Microsoft Edge Copilot licensing prompt account'; read Shadow AI release notes, browser DLP and search excerpts. None describes the redirected tab's account selection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described the redirect experience for a user without access to Copilot.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Shadow AI Microsoft Edge Copilot licensing prompt account'; 'Edge Copilot redirect license DLP'; read Shadow AI notes and browser/Copilot DLP licensing sections. No redirect-specific behavior for users without Copilot access found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Nothing is sent to Copilot without the user acting.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Edge Copilot DLP same prompt automatically transfer'; 'Shadow AI redirected M365 Copilot'; read roadmap and Stable/Beta Shadow AI text. They describe a redirect option and permission to send the same prompt, not when prompt content is transmitted.",
+      "severity": "major",
+      "fix": "Replace the Autonomy & actions bullet with: 'The roadmap describes an option the user chooses to open Microsoft 365 Copilot and send the same prompt there; it does not describe how or when prompt content is transferred.'"
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description lists browser inline DLP as Included in Microsoft 365 E5/A5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5 ... | Office 365 E5/A5 ... Purview Data Loss Prevention (DLP) inline data protection for data sharing to cloud apps in the browser. | Included | Included",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists browser inline DLP as Included in Microsoft Purview Suite/EDU/FLW.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft Purview Suite/EDU/FLW ... Purview Data Loss Prevention (DLP) inline data protection for data sharing to cloud apps in the browser. | Included | Included",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The service description lists browser inline DLP as Included in Microsoft Defender + Purview Suite FLW.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft Defender + Purview Suite FLW ... Purview Data Loss Prevention (DLP) inline data protection for data sharing to cloud apps in the browser. | Included | Included",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 55,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The service description lists browser inline DLP as Included in Microsoft 365 E5/A5/F5 Information Protection and Governance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/F5 Information Protection and Governance ... Purview Data Loss Prevention (DLP) inline data protection for data sharing to cloud apps in the browser. | Included | Included",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists browser inline DLP as Included in Office 365 E5/A5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5 Information Protection and Governance | Office 365 E5/A5 | ... inline data protection for data sharing to cloud apps in the browser. | Included | Included",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "licensing",
+      "claim": "Purview lists Data Security for Gen AI Applications as a pay-as-you-go capability for classification and protection of sensitive non-Microsoft 365 AI interactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Other Microsoft Purview solutions that use pay-as-you-go pricing ... Data Security for Gen AI Applications ... Applies to classification and protection of sensitive content for non-M365 AI interactions (prompts/responses)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "The Data Security for Gen AI Applications meter counts requests or messages for non-Microsoft 365 AI prompts or responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Number of requests or messages for non-Microsoft 365 AI interactions (prompts or responses)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Purview pay-as-you-go charges are billed through an Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "The billing mechanisms are Azure based, so you must associate your Microsoft 365 tenant with an active Azure subscription. ... An Azure bill is generated at the end of the month",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The billing page says Microsoft 365 Copilot experiences are not charged for its data risk and compliance capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Data risk and compliance capabilities ... For generative AI apps and agents, Microsoft Purview offers the following capabilities on a pay-as-you-go billing model. Microsoft 365 Copilot experiences aren't charged.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft has published no licence specific to the redirect.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Edge Copilot redirect license DLP'; 'Shadow AI Microsoft Edge Copilot licensing prompt account'; read Shadow AI notes, browser DLP licensing, Purview service description and billing models. No redirect-specific entitlement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing: Not yet published; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no charge specific to the redirect.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Shadow AI Edge redirect price charge billing'; 'Edge Copilot redirect license DLP'; read Shadow AI notes, Purview service description and billing models. Pricing results concern other products; no separate redirect charge found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects the quoted included browser DLP entitlement alongside Purview's published non-Microsoft 365 AI interaction meter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "The pay-as-you-go billing model builds on the per-user licensing model. The two are complementary, not mutually exclusive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Selecting the Copilot location disables all other locations in that policy, so the browser and Copilot rules require separate policies.",
+      "claim": "Selecting the Copilot DLP location disables all other locations in that policy, requiring a separate policy from browser DLP.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "When you select the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location, all other locations for that policy are disabled.",
@@ -630,10 +729,21 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 65,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Activating unmanaged-app DLP triggers automatic creation of required Edge configuration and Intune policies through the Edge management service.",
+      "claim": "Creating an unmanaged-app DLP policy triggers automatic creation of the required Edge configuration policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge",
+      "quote": "The creation of the DLP policy triggers the Microsoft Edge management service to automatically create the Microsoft Edge configuration policies required to activate DLP policies in Edge for Business.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Activation also automatically creates the required Intune policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge",
       "quote": "The Microsoft Edge management service automatically creates the required configuration policies and required Microsoft Intune policies to activate your Microsoft Purview policies in Microsoft Edge.",
@@ -641,10 +751,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 67,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "A failed automatic configuration sync prevents enforcement of unmanaged-app DLP until the error is resolved.",
+      "claim": "Purview does not enforce unmanaged-app policies in Edge until a failed automatic configuration sync is resolved.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
       "quote": "If the automatic behaviors fail to sync, Microsoft Purview shows an error message. Purview doesn't enforce DLP and collection policies for unmanaged apps in Edge for Business until you resolve the error.",
@@ -652,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 68,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Copilot-location DLP policy updates can take up to four hours to reach the experiences.",
+      "claim": "Copilot-location DLP updates can take up to four hours to reach the Copilot experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "Updates to a DLP policy can take up to four hours to reflect in the Microsoft Copilot, Copilot Chat, and Copilot Cowork experiences.",
@@ -663,43 +773,10 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "AI-interaction DLP matches can be reviewed in activity explorer.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-generative-ai-apps",
-      "quote": "After your policies are deployed, you can view generative AI events in the activity explorer and in audit logs. Examples of such events include: ... Data Loss Prevention (DLP) rules matched during user interactions with a generative AI site",
-      "severity": "minor",
-      "fix": "Remove the After rollout bullet 'Review DLP rule matches for the browser in activity explorer, filtering by enforcement plane set to browser, alongside Copilot DLP matches.' The browser filter is supported by the cited browser-DLP article, but the general AI-match statement relies on https://learn.microsoft.com/copilot/manage/manage-generative-ai-apps, which is not cited. Removing the bullet also resolves the missing monitoring-table row without adding coverage."
-    },
-    {
-      "n": 60,
-      "where": "Governance guidance: After rollout; Governance controls",
-      "type": "consistency",
-      "claim": "The checklist instructs readers to review DLP matches in activity explorer, but the controls table contains no monitoring control.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Review DLP rule matches for the browser in activity explorer, filtering by enforcement plane set to browser, alongside Copilot DLP matches. ... The table covers the redirect offer, unmanaged-AI prompt blocking and Copilot prompt blocking.",
-      "severity": "minor",
-      "fix": "Remove the After rollout bullet 'Review DLP rule matches for the browser in activity explorer, filtering by enforcement plane set to browser, alongside Copilot DLP matches.' It directs the reader to a control that has no row in the existing table."
-    },
-    {
-      "n": 61,
-      "where": "What's changing; Scope: Version and cloud; Governance guidance: At rollout",
-      "type": "availability",
-      "claim": "The current browser-DLP documentation requires the two latest stable versions of Edge for Business, starting with version 158.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
-      "quote": "These features are available in the two latest stable versions of Edge for Business, starting with version 158.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
+      "n": 69,
       "where": "Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "Browser activity in activity explorer can be filtered by enforcement plane set to browser.",
+      "claim": "Browser-policy activity can be reviewed in activity explorer by filtering enforcement plane to browser.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
       "quote": "You can view activities and audit log entries in activity explorer, audit logs, and Defender XDR investigations. In activity explorer, filter by enforcement plane set to browser.",
@@ -707,24 +784,35 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record publishes no preview date.",
+      "n": 70,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Activity explorer can show Copilot DLP rule matches alongside generative AI interaction events.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/purview/data-security-posture-management-considerations",
+      "quote": "Activity explorer events in Data Security Posture Management ... DLP rule match | A data loss prevention rule was matched when a user interacted with a generative AI site. Includes DLP for Microsoft 365 Copilot.",
+      "severity": "minor",
+      "fix": "Remove the After rollout bullet 'Review DLP rule matches for the browser in activity explorer, filtering by enforcement plane set to browser, alongside Copilot DLP matches.' Its Copilot-match premise relies on https://learn.microsoft.com/purview/data-security-posture-management-considerations, which the briefing does not cite; removal also resolves the missing monitoring control row."
+    },
+    {
+      "n": 71,
+      "where": "Governance guidance: After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist directs readers to review activity explorer DLP matches, but the controls table has no monitoring row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review DLP rule matches for the browser in activity explorer, filtering by enforcement plane set to browser, alongside Copilot DLP matches. ... The table contains only the redirect, browser prompt blocking and Copilot prompt blocking controls.",
+      "severity": "minor",
+      "fix": "Remove the After rollout bullet 'Review DLP rule matches for the browser in activity explorer, filtering by enforcement plane set to browser, alongside Copilot DLP matches.' It directs the reader to a control absent from the existing table; do not add a row."
     }
   ],
   "precheck": {
-    "at": "2026-12-03T02:10:00.040Z",
+    "at": "2026-12-05T06:54:57.547Z",
     "summary": {
       "links": 9,
-      "unreachable": 0,
+      "unreachable": 4,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -737,8 +825,8 @@
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
@@ -747,13 +835,13 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-browser-dlp-learn",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
@@ -762,8 +850,8 @@
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/purview-billing-models",
@@ -782,7 +870,7 @@
         "side": "ui",
         "governs": "Which prompts to unmanaged AI apps in Edge for Business are blocked, and for whom",
         "docs": "https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Data loss prevention",
           "Policies",
@@ -797,7 +885,20 @@
           "+ Create rule",
           "Restrict browser and network activities"
         ],
-        "missing": []
+        "missing": [
+          "Data loss prevention",
+          "Policies",
+          "+ Create policy",
+          "Inline web traffic",
+          "Custom",
+          "Custom policy",
+          "+ Add cloud apps",
+          "Adaptive app scopes",
+          "All unmanaged AI apps",
+          "Edge for Business",
+          "+ Create rule",
+          "Restrict browser and network activities"
+        ]
       },
       {
         "index": 2,
@@ -836,6 +937,12 @@
     },
     {
       "date": "2026-12-02",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-03",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

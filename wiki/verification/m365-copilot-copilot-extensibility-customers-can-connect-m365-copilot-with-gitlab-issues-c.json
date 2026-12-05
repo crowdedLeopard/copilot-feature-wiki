@@ -1,0 +1,1251 @@
+{
+  "slug": "m365-copilot-copilot-extensibility-customers-can-connect-m365-copilot-with-gitlab-issues-c",
+  "roadmapId": 515158,
+  "title": "Microsoft 365 Copilot: GitLab Issues connectors for GitLab.com and self-managed GitLab",
+  "status": "verified-with-gaps",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 93,
+    "confirmed": 93,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "The briefing passes: Microsoft documents the connectors, their administrator-led setup, licensing and permission controls, and the roadmap facts match. Minor corrections should include the rollout heading in the creation paths and acknowledge the general prerequisite for external-service admin access alongside the less specific GitLab Cloud instructions.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "GitLab Issues Cloud is a Microsoft-built connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft",
+      "quote": "| GitLab Issues Cloud | Microsoft | Allows developers to track and manage projects using GitLab Cloud. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "GitLab Issues Server is a Microsoft-built connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft",
+      "quote": "| GitLab Issues Server | Microsoft | Lets developers track and manage projects using GitLab Server. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment; rationale: impact",
+      "type": "behaviour",
+      "claim": "GitLab Issues Cloud indexes GitLab.com issue data for Microsoft 365 Copilot and Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-overview",
+      "quote": "The GitLab Issues Cloud Microsoft 365 Copilot connector enables your organization to index issue data stored in GitLab.com and make that information available in Microsoft 365 Copilot and Microsoft Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Scope; Risk assessment; rationale: impact",
+      "type": "behaviour",
+      "claim": "GitLab Issues Server indexes self-managed GitLab issue data for Microsoft 365 Copilot and Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "When you deploy this connector, Microsoft 365 Copilot and Microsoft Search can surface relevant GitLab issues directly in apps such as Teams, Outlook, and SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "GitLab Issues Cloud can be a knowledge source for declarative agents built with Copilot Studio, Agent Builder or the Microsoft 365 Agents Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-overview",
+      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "GitLab Issues Server can be a knowledge source for declarative agents built with Copilot Studio, Agent Builder or the Microsoft 365 Agents Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-overview",
+      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The connectors are admin-opt-in: an administrator must create a connection before its content reaches users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "To add the GitLab Issues Cloud connector for your organization: ... Choose Create to deploy the connection. The GitLab Issues Cloud connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Scope; controls[0..4].note; Governance controls; rationale: impact",
+      "type": "role",
+      "claim": "Configuring and deploying these connections requires the AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[0].ui; Governance controls table; What's changing",
+      "type": "admin-path",
+      "claim": "The Cloud creation route is Microsoft 365 admin center > Copilot > Connectors > Gallery > GitLab Issues Cloud > Create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose GitLab Issues Cloud. ... Roll out ... Choose Create to deploy the connection.",
+      "severity": "minor",
+      "fix": "Include the section heading holding Create: set controls[0].ui.path to 'Copilot > Connectors > Gallery > GitLab Issues Cloud > Roll out > Create', and update the matching table path. The deployment page supplies this heading; field entry and authentication details remain in its procedure."
+    },
+    {
+      "n": 10,
+      "where": "controls[1].ui; Governance controls table; What's changing",
+      "type": "admin-path",
+      "claim": "The Server creation route is Microsoft 365 admin center > Copilot > Connectors > Gallery > GitLab Issues Server > Create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose GitLab Issues Server. ... Select the Microsoft Graph connector agent ... Roll out ... Choose Create to deploy the connection.",
+      "severity": "minor",
+      "fix": "Include the agent-selection step and rollout heading: set controls[1].ui.path to 'Copilot > Connectors > Gallery > GitLab Issues Server > Choose Graph Connector Agent > agent > Roll out > Create', and update the matching table path, as documented at https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment."
+    },
+    {
+      "n": 11,
+      "where": "controls[2].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Access permissions is at Microsoft 365 admin center > Copilot > Connectors > Gallery > GitLab Issues Cloud > Custom setup > Customize user settings > Access permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose GitLab Issues Cloud. ... choose Custom setup. ... Customize user settings ... Access permissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[3].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Map identities is at Microsoft 365 admin center > Copilot > Connectors > Gallery > GitLab Issues Cloud > Custom setup > Customize user settings > Map identities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose GitLab Issues Cloud. ... choose Custom setup. ... Customize user settings ... Map identities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[4].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Query string is at Microsoft 365 admin center > Copilot > Connectors > Gallery > GitLab Issues Cloud > Custom setup > Customize content settings > Query string.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose GitLab Issues Cloud. ... choose Custom setup. ... Customize content settings ... Query string",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[5].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The staged rollout editing route is Microsoft 365 admin center > Copilot > Connectors > Your Connections > connector > Staged Rollout > Edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "go to Copilot > Connectors > Your Connections. ... Find the connector that you want to modify. ... In the Staged Rollout column, next to Staged, choose Edit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].api; Governance controls table and notes",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API to create the prebuilt GitLab Issues Cloud connection as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph API prebuilt GitLab Issues Cloud Server connector create configure access permissions identity mapping query string staged rollout. Read Cloud deployment, Graph manage-connections and externalConnection references in v1.0 and beta; no prebuilt provisioning operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[1].api; Governance controls table and notes",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API to create the prebuilt GitLab Issues Server connection as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph API prebuilt GitLab Issues Cloud Server connector create configure access permissions identity mapping query string staged rollout. Read Server deployment, Graph manage-connections and externalConnection references in v1.0 and beta; no prebuilt provisioning operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[2].api; Governance controls table and notes",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API to configure the prebuilt GitLab Issues connection's Access permissions choice as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph API prebuilt GitLab Issues Cloud Server connector create configure access permissions identity mapping query string staged rollout. Read deployment pages, Graph manage-connections and externalConnection v1.0/beta properties; no prebuilt Access permissions operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[3].api; Governance controls table and notes",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API to configure the GitLab Issues connection's identity-mapping setting as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph API prebuilt GitLab Issues Cloud Server connector create configure access permissions identity mapping query string staged rollout. Read deployment pages, Graph manage-connections and externalConnection v1.0/beta properties; no GitLab Map identities operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[4].api; Governance controls table and notes",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API to configure the GitLab Issues Cloud connection's query string as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph API prebuilt GitLab Issues Cloud Server connector create configure access permissions identity mapping query string staged rollout. Read Cloud deployment, Graph manage-connections and externalConnection v1.0/beta properties; no GitLab query-string operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[5].api; Governance controls table and notes",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API to configure the GitLab Issues connection's staged rollout as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'staged rollout' 'API' 'connectors'; Microsoft Graph API prebuilt GitLab Issues Cloud Server connector create configure access permissions identity mapping query string staged rollout. Read staged-rollout and externalConnection v1.0/beta; no audience-setting operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "GitLab Issues Cloud requires the read_api, read_repository and read_user OAuth scopes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "Make sure that the client ID and client secret include the following scopes: read_api read_repository read_user",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "GitLab Issues Server requires the read_api, read_repository and read_user OAuth scopes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "Make sure that the GitLab OAuth scopes include the following scopes: read_api, read_repository, read_user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Cloud setup requires the GitLab instance URL and OAuth 2.0 client ID and client secret.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "Provide the GitLab instance URL. ... The connector supports OAuth 2.0 for GitLab. ... Enter the GitLab client ID and client secret.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Server setup requires the GitLab instance URL and OAuth 2.0 client ID and client secret.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "Provide the base URL of your GitLab Server instance. ... The GitLab Issues Server connector supports OAuth 2.0. Enter the GitLab client ID and client secret, and then choose Authorize.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; controls[0].note; rationale: risk",
+      "type": "behaviour",
+      "claim": "GitLab Issues Cloud starts indexing immediately when the connection is created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "Choose Create to deploy the connection. The GitLab Issues Cloud connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "GitLab Issues Server starts indexing immediately when the connection is created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "Choose Create to deploy the connection. The GitLab Issues Server connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; controls[2].note; Why it matters; Risk assessment; rationale: risk",
+      "type": "default",
+      "claim": "The Cloud connector defaults to Only people with access to this data source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "Choose whether indexed data is visible to: Only people with access to this data source (default) Everyone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; controls[2].note; Risk assessment; rationale: risk",
+      "type": "default",
+      "claim": "The Server connector defaults to Only people with access to this data source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "Choose whether indexed data is visible to: Only people with access to this data source (default) Everyone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Risk assessment; controls[2].note; Governance guidance",
+      "type": "applicability",
+      "claim": "Cloud access permissions preserve GitLab ACL-based visibility unless the administrator selects Everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-overview",
+      "quote": "Only users with access to issues in GitLab see those issues in their Microsoft 365 search results or Copilot responses unless the admin chooses to make indexed data visible to everyone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment; controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Server access choices restrict indexed data to authorized users or expose it to all users when Everyone is selected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "If you choose Only people with access to this data source, indexed data appears only for authorized users. If you choose Everyone, indexed data appears for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; controls[4].note",
+      "type": "default",
+      "claim": "The Cloud connector's default time-range content filter is 365 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "| Content | Time-range filter: 365 days |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Governance controls",
+      "type": "default",
+      "claim": "The Server connector's configurable Content filter defaults to a 365-day time range.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "Content filter ... You can configure a time-range filter for the connector. The default setting is 365 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "The Cloud connector's incremental crawl defaults to every 15 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "Incremental crawl: Every 15 minutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "The Cloud connector's full crawl defaults to daily.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "Full crawl: Daily.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "The Server connector's incremental crawl defaults to every 15 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "The following are the default values: Incremental crawl: Every 15 minutes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "The Server connector's full crawl defaults to daily.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "The following are the default values: ... Full crawl: Daily",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing; Scope; controls[1].note",
+      "type": "behaviour",
+      "claim": "The Server connector requires GitLab version 17.7 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "For self-managed GitLab instances, make sure that: You have GitLab version 17.7 or later.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing; Scope; controls[1].note; Cost and licensing; rationale: cost",
+      "type": "behaviour",
+      "claim": "The Server connector requires Microsoft Graph connector agent version 3.1.8.0 or later installed on a server with access to GitLab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "You have the Microsoft Graph connector agent version 3.1.8.0 or later installed on a server with access to GitLab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Risk assessment; Scope; Open questions",
+      "type": "role",
+      "claim": "The self-managed GitLab authentication account requires administrative privileges for ACL crawling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "The authentication account has administrative privileges for access control list (ACL) crawling.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Open questions: Cloud authentication role; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "The Cloud deployment page asks for authentication-account access to the issues and associated projects or repositories, without naming a GitLab administrative role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "Make sure that the authentication account has access to the issues (and their associated projects or repositories) that you want to index.",
+      "severity": "minor",
+      "fix": "Append to the Cloud authentication-role open question: 'The general connector prerequisites require admin access to the external service for prebuilt synced connectors, while the GitLab Issues Cloud deployment page names access to issues and their associated projects or repositories without a specific GitLab role.' Both pages are already cited: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites and https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment."
+    },
+    {
+      "n": 41,
+      "where": "controls[3].note; Risk assessment; Governance guidance; Why it matters",
+      "type": "applicability",
+      "claim": "Cloud permission mapping uses GitLab Email, Login or Name attributes to map users to Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "To ensure permissions are applied correctly, map GitLab user identities to Microsoft Entra ID using: Email: Maps GitLab email ... Login: Maps GitLab logins ... Name: Maps GitLab name",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[3].note; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Cloud identity mapping supports optional regex transformation when direct mapping fails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "If direct mapping fails, use regular expressions (regex) to transform the data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Users accessing indexed Cloud GitLab data must have corresponding Microsoft Entra ID identities for permissions mapping.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "Users who access indexed GitLab data must have corresponding Microsoft Entra ID identities for permissions mapping.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Server Map identities offers Email, Login and Name mapping with optional regex.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "Map GitLab user identities to Microsoft Entra ID. Options include: Email ... Login ... Name ... If direct mapping fails, use regular expressions (regex) to transform the data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[4].note; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Editing the Cloud Query string refines which items are indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "Query string ... Review or edit the default query string to refine which items are indexed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What's changing; Open questions: comments",
+      "type": "behaviour",
+      "claim": "The Cloud overview lists issue titles, descriptions and comments as indexed data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-overview",
+      "quote": "The connector indexes issue data stored in GitLab.com, including: Issue titles, descriptions, and comments",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Cloud overview lists labels, milestones and priorities as indexed data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-overview",
+      "quote": "Labels, milestones, and priorities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Cloud overview lists timestamps, authors and assignees as indexed data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-overview",
+      "quote": "Timestamps, authors, and assignees",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Cloud overview lists issue state, related merge requests and associated repositories as indexed metadata.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-overview",
+      "quote": "Metadata such as issue state, related merge requests, and associated repositories",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What's changing; Open questions: comments",
+      "type": "behaviour",
+      "claim": "The Cloud deployment page's default-property table lists title, description, labels, author, created_at and updated_at, but does not list comments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+      "quote": "The following table lists properties that the connector indexes by default. ... title ... description ... labels ... author ... created_at ... updated_at",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "applicability",
+      "claim": "The Cloud connector does not support banning users as a permission rule; Microsoft gives removing users from groups as the workaround.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-overview",
+      "quote": "Banning users isn't supported as a permission rule. As a workaround, remove users from groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "applicability",
+      "claim": "The Cloud connector does not support restricting group access by IP address; Microsoft gives private groups as the alternative.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-overview",
+      "quote": "Restricting group access by IP address isn't supported. Create private groups instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: GitLab side",
+      "type": "role",
+      "claim": "The Cloud overview says Planner role support is deprecated and access is limited to Reporter roles and higher.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-overview",
+      "quote": "Due to stability considerations found during testing, Planner role support is deprecated. Access is limited to Reporter roles and higher.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Previously indexed connection data continues to be searchable when a connection is paused.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Paused - The crawls are paused by the admin via the Pause button on the connector page. ... However, the data from this connection continues to be searchable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Data indexed before a critical connection failure remains searchable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Failed - The connection had a critical failure. ... Data that was indexed until the error occurred is searchable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Microsoft instructs administrators to delete and recreate a connection with an exclusion filter to stop indexing unwanted items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To update this connection, first delete the existing connection and create a new one with a data source exclusion filter that excludes the items you no longer want to index.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Permanent crawl failure marks a connection Failed and sends notifications to the service health dashboard's Issues section.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If a permanent failure occurs, the connection is marked as Failed, and notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Microsoft recommends unchecking the authenticated API and authenticated web request rate limits for the Server connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "For best performance, adjust GitLab rate limits as recommended: User and IP rate limits: Uncheck Enable authenticated API request rate limit and Enable authenticated web request rate limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Microsoft recommends setting several GitLab API rate limits to zero for the Server connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "Groups API and Projects API rate limits: Set all values to 0 to disable limits. Members API rate limits: Set to 0.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users",
+      "type": "licensing",
+      "claim": "Any Microsoft 365 plan permits synced connector results in Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 (any plan) | ✅ | ❌ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users",
+      "type": "licensing",
+      "claim": "Microsoft 365 with the Microsoft 365 Copilot add-on, or Microsoft 365 E7, supports synced connector Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ | ... | Microsoft 365 E7 | ✅ | ✅ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Copilot Studio licensing route provides synced-connector agents but not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot pay-as-you-go provides synced-connector agents but not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Connector grounding in Copilot is included with Microsoft 365 Copilot licences and has no extra charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The connector prerequisites page directs readers to Copilot Studio's Billing rates and management page for usage billing rates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "For information about usage billing rates, see Billing rates and management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "A price or meter specific to GitLab Issues connectors is not published as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: GitLab Issues Cloud Server connector specific pricing meter licensing; 'GitLab Issues' 'pricing' 'connector'. Read connector prerequisites and both Issues deployment pages; these give general synced indexing/grounding entitlements, not a GitLab-specific price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects the different Microsoft Search, Copilot grounding and agent entitlement routes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "The following table shows which connector types and Copilot experiences each licensing model supports. ... Microsoft 365 (any plan) ... Microsoft 365 + Microsoft 365 Copilot add-on ... Microsoft 365 E7 ... Microsoft 365 + Copilot Studio license ... Microsoft 365 Copilot pay-as-you-go",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Scope; controls[5].note",
+      "type": "behaviour",
+      "claim": "Staged rollout permits at most 100 users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Scope; controls[5].note",
+      "type": "behaviour",
+      "claim": "Staged rollout permits at most 15 Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance guidance; controls[5].note",
+      "type": "admin-path",
+      "claim": "At connection creation, Rollout to limited audience enables staged rollout to selected users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Select the toggle next to Rollout to limited audience. Add the users or security groups that you want to have access to the connector. ... Choose Create to create the connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[5].note; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "Ending staging exposes results to all users in the organisation who have access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Choose End Staging, and when prompted, choose Remove. ... When you remove staged rollout, the connection results start appearing to all users in the organization who have access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Microsoft 365 admin center supports editing connection settings for Microsoft-built connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "| Edit a published connection | ✔️ Name and description ✔️ Connection settings ✔️ Property labels ✔️ Schema ✔️ Refresh schedule",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Microsoft 365 admin center supports deleting Microsoft-built connector connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "| Delete a connection | ✔️ | ✔️ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Deleting a connection removes its indexed items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
+      "quote": "To remove all items that were indexed via a connection, you can delete a connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Governance controls; Open questions: Copilot Visibility",
+      "type": "applicability",
+      "claim": "The manage page documents Copilot Visibility as a toggle for partner connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Manage visibility of partner data sources in Copilot ... Admins can control the visibility of partner connectors in Copilot and Copilot Search via a simple toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Open questions: Copilot Visibility",
+      "type": "absence",
+      "claim": "Applicability of the partner Copilot Visibility toggle to these Microsoft-built GitLab Issues connections is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: GitLab Issues Microsoft built connectors Copilot Visibility toggle. Read manage-connector and both GitLab Issues deployment/overview pages; the toggle's stated reach is partner connectors, with no GitLab Issues extension.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The Graph connections documentation says callers can only view and manage connections they created or were explicitly authorized to manage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
+      "quote": "You can only view and manage the connections that you created or were explicitly authorized to manage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The externalConnection API supports building custom connections by creating a container and registering a schema for externally ingested content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
+      "quote": "Before an application can add items to the search index, it must create and configure a connection: Create a connection with a unique ID, display name, and description. Register a schema to define the fields that will be included in the index.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is December CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), not Government clouds.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Scope: Clouds; Open questions: Government clouds",
+      "type": "availability",
+      "claim": "Both GitLab Issues deployment pages list a Microsoft 365 Government OAuth redirect URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "Microsoft 365 Government: https://gcsgcc.office.com/v1.0/admin/oauth/callback",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Engineering teams use GitLab issues to record feature requests, defects, incidents and operational tasks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-overview",
+      "quote": "For many engineering and DevOps teams, GitLab Issues serve as the system of record for feature requests, defects, incidents, and operational tasks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Server users accessing indexed GitLab data require Microsoft Entra ID identities for permission mapping.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+      "quote": "Make sure that users who access indexed GitLab data have Microsoft Entra ID identities for permission mapping.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Governance controls; rationale: impact",
+      "type": "role",
+      "claim": "Managing connector connections requires the AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "controls[5].note; Governance controls",
+      "type": "role",
+      "claim": "Accessing staged rollout requires the AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You must be an AI administrator to access this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "controls[5].governs; Governance controls table",
+      "type": "applicability",
+      "claim": "Staged rollout restricts connector results in Search and Copilot to the selected audience, subject to their permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences. ... When the rollout finishes, only the users and groups you specified see connector data in results, depending on their permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-03-12T23:15:41.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-12T23:15:41\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T06:54:55.549Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 5,
+      "uiPaths": 6,
+      "uiPathsWithMissingWords": 5,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=515158",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-overview",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-overview",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a GitLab Issues Cloud connection is created for the organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+        "reachable": false,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "GitLab Issues Cloud",
+          "Create"
+        ],
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "GitLab Issues Cloud",
+          "Create"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether a GitLab Issues Server connection is created for the organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-server-deployment",
+        "reachable": false,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "GitLab Issues Server",
+          "Create"
+        ],
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "GitLab Issues Server",
+          "Create"
+        ]
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Who can see indexed GitLab issues in search and Copilot",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+        "reachable": false,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "GitLab Issues Cloud",
+          "Custom setup",
+          "Customize user settings",
+          "Access permissions"
+        ],
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "GitLab Issues Cloud",
+          "Custom setup",
+          "Customize user settings",
+          "Access permissions"
+        ]
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "How GitLab users are matched to Microsoft Entra ID accounts",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+        "reachable": false,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "GitLab Issues Cloud",
+          "Custom setup",
+          "Customize user settings",
+          "Map identities"
+        ],
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "GitLab Issues Cloud",
+          "Custom setup",
+          "Customize user settings",
+          "Map identities"
+        ]
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Which GitLab issues the Cloud connection indexes",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/gitlab-issues-cloud-deployment",
+        "reachable": false,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "GitLab Issues Cloud",
+          "Custom setup",
+          "Customize content settings",
+          "Query string"
+        ],
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "GitLab Issues Cloud",
+          "Custom setup",
+          "Customize content settings",
+          "Query string"
+        ]
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "Which users and groups see the connection's results during staged rollout",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "Staged Rollout",
+          "Edit"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

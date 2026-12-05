@@ -1,0 +1,1077 @@
+{
+  "slug": "m365-copilot-copilot-extensibility-customers-can-connect-m365-copilot-with-asana-to-manage",
+  "roadmapId": 515175,
+  "title": "Microsoft 365 Copilot: Asana connector for indexing Asana tasks and projects",
+  "status": "verified-with-gaps",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 80,
+    "confirmed": 78,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 0,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "The deployment paths, licensing, permissions and roadmap facts are supported by Microsoft documentation. Minor corrections are needed to cite the identity-mapping limitation and reconcile two checklist controls with the table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing: roadmap title",
+      "type": "record",
+      "claim": "The roadmap describes connecting Microsoft 365 Copilot to Asana to manage projects and tasks.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers can connect M365 Copilot with Asana to manage projects and tasks with Copilot Connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is December CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-03-12T23:15:41.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-12T23:15:41\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft builds the Asana connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft",
+      "quote": "| Asana | Microsoft | Allows your organization to integrate with Asana's project management platform. | [Asana connector](asana-overview) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "Indexed Asana tasks can be found in Microsoft Search, Microsoft 365 Copilot and Copilot Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-overview",
+      "quote": "When you configure the Asana connector for your organization and index data from Asana workspaces, users can search for Asana tasks in Microsoft Search, Microsoft 365 Copilot, and Copilot Search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The connector can supply knowledge to declarative agents built with Copilot Studio or Microsoft 365 Agents Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-overview",
+      "quote": "Developers can use this connector as a knowledge source in declarative agents they build with the Copilot Studio full experience, the Copilot Studio lite experience, or the Microsoft 365 Agents Toolkit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "title; What's changing: indexed data",
+      "type": "behaviour",
+      "claim": "Indexed task details include name, description, due date, assignee and associated projects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-overview",
+      "quote": "| Tasks | Task details, including name, description, due date, assignee, associated projects, and so on. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "title; summary; What's changing: indexed data",
+      "type": "behaviour",
+      "claim": "Project names and sections are indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-overview",
+      "quote": "| Projects | Project name, project ID, sections, and so on. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Comment text is indexed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-overview",
+      "quote": "| Comments | Comments text, creator, created date, and so on. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Attachment names and content are indexed and surfaced in Copilot and search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-overview",
+      "quote": "Asana data type | Indexed and surfaced in Copilot and search\nAttachments | Attachment name, attachment content, uploaded by, and so on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: crawl scope",
+      "type": "default",
+      "claim": "By default the connector crawls all Asana tasks in the workspace.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-overview",
+      "quote": "By default, the connector crawls all Asana tasks in your Asana workspace.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: limitations",
+      "type": "behaviour",
+      "claim": "The connector does not index custom fields.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-overview",
+      "quote": "Doesn't index custom fields.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: limitations",
+      "type": "behaviour",
+      "claim": "The connector does not index Goals, Portfolios or other entities under Insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-overview",
+      "quote": "Doesn't index Goals, Portfolios, or other entities under Insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "The Asana connector Learn pages document indexing and retrieval but no capability to create or update Asana tasks from Copilot.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Asana Copilot connector pricing meter create update tasks write actions. Opened Asana overview and deployment and read their capabilities; results described this connector as indexing, while write-action results concerned federated connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The connector is admin-opt-in: an administrator must create the Asana connection before its indexed data reaches users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "To add the Asana connector for your organization:\nIn the Microsoft 365 admin center, in the left pane, choose Copilot > Connectors.\nChoose Create to deploy the connection. The Asana Copilot connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "An Asana admin must register an OAuth app in the Asana developer console for authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "To use Asana OAuth for authentication, an Asana admin must create an app in the Asana developer console.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing; Scope: Asana side",
+      "type": "behaviour",
+      "claim": "The Asana environment must allow API access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "The Asana environment must be configured to allow API access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The Asana deployment page lists being a Microsoft 365 admin as a prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "You must be a Microsoft 365 admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope: Roles",
+      "type": "behaviour",
+      "claim": "Deployment requires access to the Asana workspace being connected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "You must have access to the Asana workspace you want to connect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; rendered controls table",
+      "type": "behaviour",
+      "claim": "The connection needs the Asana OAuth app client ID and client secret.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "Copy the client ID and client secret from the OAuth tab in the Asana app and paste them in the Client ID and Client secret fields.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity; Scope: Asana side",
+      "type": "role",
+      "claim": "The crawl is authorised with the Asana admin account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "Choose Authorize, and use the same Asana admin account credentials to authenticate permission to crawl.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity; rationale: risk; Open questions",
+      "type": "behaviour",
+      "claim": "The deployment page recommends the Full permissions scope for the OAuth app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "Field | Description | Recommended value\nPermission scopes | Scopes define what your app can access and what kind of requests it can make. | Select Full permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "OAuth app distribution can select specific workspaces or Any workspace.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "Manage distribution | Choose workspaces to be distributed. | Add specific workspaces that the connector can access or select Any workspace.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; controls[0].note; rationale: risk",
+      "type": "behaviour",
+      "claim": "Indexing starts immediately when the connection is created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "Choose Create to deploy the connection. The Asana Copilot connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing: crawl intervals",
+      "type": "default",
+      "claim": "The default incremental crawl runs every 15 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "Category | Setting | Default value\nSync | Incremental crawl | Runs every 15 minutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing: crawl intervals",
+      "type": "default",
+      "claim": "The default full crawl runs every day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "Category | Setting | Default value\nSync | Full crawl | Runs every day.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; controls[1].note; Governance guidance; rationale: risk",
+      "type": "default",
+      "claim": "The default access permission is Only people with access to this data source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "The Asana connector supports the following user access permissions:\nEveryone\nOnly people with access to this data source (default)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure; controls[1].note",
+      "type": "applicability",
+      "claim": "Choosing Everyone makes indexed content appear in search results for all users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "Visible to everyone: The connector grants access to all users in the organization.\nIncorrect access permission settings, such as granting access to Everyone, can lead to oversharing of sensitive content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
+      "type": "applicability",
+      "claim": "Per-user permissions restrict task results and Copilot responses to users with access in Asana.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-overview",
+      "quote": "The Asana connector enforces that only users who have access to a task in Asana can see it in Copilot responses and search results. Permissions are based on workspace access settings in Asana.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; controls[1].note; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Default identity mapping matches Asana email addresses to Microsoft Entra user principal names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "The default method to map your data source identities with Microsoft Entra ID is to verify that the email ID of Asana users is the same as the user principal name (UPN) of the users in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Identity mapping must be configured when Asana email addresses differ from Microsoft Entra UPNs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "Identity mapping must be configured if Asana user emails differ from Microsoft Entra ID user principal names (UPNs).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Permission updates in Asana can be delayed until a scheduled crawl applies them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-overview",
+      "quote": "Permission updates might take time to reflect, as changes are applied during scheduled crawls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; controls[1].note; controls[4].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Access permissions cannot be updated after creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "Recreate the connection using the Custom setup flow and explicitly configure access permissions.\nUpdating access permissions after you create the connection isn't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls: identity mapping",
+      "type": "behaviour",
+      "claim": "Identity mapping is chosen before publication and cannot be changed on the published connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/map-non-entra-id",
+      "quote": "These steps are relevant for AI administrators who choose Only people with access to this data source when you Customize connector settings and choose Non-Entra ID.\nYou can't change your mapping after the connection is published.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-365/copilot/connectors/map-non-entra-id to sources and cite it for the identity-mapping immutability statement."
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A permanent crawl failure marks the connection Failed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If a permanent failure occurs, the connection is marked as Failed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Permanent crawl failures send notifications to the service health dashboard under Issues.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Microsoft 365 of any plan supports synced connector results in Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors\nMicrosoft 365 (any plan) | ✅ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Microsoft 365 with the Microsoft 365 Copilot add-on supports synced connector Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors\nMicrosoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 supports synced connector Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors\nMicrosoft 365 E7 | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "For a Microsoft 365 tenant, a Copilot Studio licence supports synced connector agents but not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot pay-as-you-go supports synced connector agents but not Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Connector grounding is included with Microsoft 365 Copilot licences and incurs no extra charges.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: advanced features",
+      "type": "licensing",
+      "claim": "Advanced features such as semantic search require at least one Microsoft 365 Copilot licence in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Advanced features such as semantic search require at least one Microsoft 365 Copilot license in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: billing reference",
+      "type": "cost",
+      "claim": "The connector prerequisites page points to Copilot Studio billing rates for usage billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "For information about usage billing rates, see [Billing rates and management](/en-us/microsoft-copilot-studio/requirements-messages-management).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Asana prerequisites; Open questions",
+      "type": "absence",
+      "claim": "The Asana deployment page names no required Asana plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "Prerequisites: You must be a Microsoft 365 admin. You must have access to the Asana workspace you want to connect. The Asana environment must be configured to allow API access. Identity mapping must be configured if Asana user emails differ from Microsoft Entra ID user principal names (UPNs).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Asana-specific price",
+      "type": "absence",
+      "claim": "Microsoft has not published a price or meter specific to the Asana connector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Asana Copilot connector pricing licensing meter; Asana Copilot connector pricing meter create update tasks write actions. Opened Asana overview, deployment and connector prerequisites; the licensing results give general connector and agent billing, not an Asana-specific price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Configuring and deploying Copilot connectors requires the AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Managing Copilot connector connections requires the AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[3].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Accessing staged rollout requires the AI administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You must be an AI administrator to access this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[2].note; Scope: Users",
+      "type": "behaviour",
+      "claim": "Staged rollout accepts up to 100 users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can add up to 100 users and 15 Microsoft 365 groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[2].note; Scope: Users",
+      "type": "behaviour",
+      "claim": "Staged rollout accepts up to 15 Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can add up to 100 users and 15 Microsoft 365 groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].note; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Staged rollout settings apply across Search and Copilot experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences.\nWhen the rollout finishes, only the users and groups you specified see connector data in results, depending on their permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[3].note; Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Ending staging makes connection results appear to all users in the organisation who have access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Choose End Staging, and when prompted, choose Remove.\nWhen you remove staged rollout, the connection results start appearing to all users in the organization who have access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: Microsoft Graph",
+      "type": "behaviour",
+      "claim": "Microsoft documents the Copilot connectors REST API for building custom connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
+      "quote": "You might want to build a custom connector to integrate with services that aren't available as connectors built by Microsoft. To build custom connectors, you use the Copilot connectors REST API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: Microsoft Graph",
+      "type": "behaviour",
+      "claim": "An application can view and manage only connections it created or was explicitly authorised to manage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
+      "quote": "You can only view and manage the connections that you created or were explicitly authorized to manage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The connection creation route is Microsoft 365 admin center > Copilot > Connectors > Gallery > Asana > Create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "In the Microsoft 365 admin center, in the left pane, choose Copilot > Connectors.\nChoose the Gallery tab.\nFrom the list of available connectors, choose Asana.\nChoose Create to deploy the connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[0].api",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API that deploys the Microsoft-built Asana connection with its source authentication and crawl configuration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Asana Microsoft-built connector Microsoft Graph API create connection access permissions identity mapping update. Opened Asana deployment, Graph connector API overview, manage-connections and externalConnection references (v1.0/beta); none documents Asana source deployment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Access permissions are configured at Microsoft 365 admin center > Copilot > Connectors > Gallery > Asana > Custom setup > Customize user settings > Access permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "choose Copilot > Connectors.\nChoose the Gallery tab.\nchoose Asana.\nTo customize settings, on the connector page in the admin center, choose Custom setup.\nCustomize user settings\nAccess permissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API for configuring the Everyone or per-user access setting of a Microsoft-built Asana connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Asana Microsoft-built connector Microsoft Graph API create connection access permissions identity mapping update. Opened Asana deployment, manage-access-permissions, Graph API overview and externalConnection v1.0/beta; no property configures this Microsoft-built connection setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Initial staged rollout is configured at Microsoft 365 admin center > Copilot > Connectors > Gallery > Asana > Rollout to limited audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "choose Copilot > Connectors.\nChoose the Gallery tab.\nchoose Asana.\nTo roll out to a limited audience, choose the toggle next to Rollout to limited audience and specify the users and groups to roll the connector out to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API for setting the initial staged-rollout audience on a Microsoft-built Asana connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot connectors Microsoft-built connection staged rollout API Microsoft Graph users groups permissions view; Microsoft Graph externalConnection stagingSettings staged rollout Microsoft built connectors API. Opened staged-rollout and externalConnection v1.0/beta; no audience property.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Existing staged rollout is edited at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connector > Staged Rollout > Edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "In the Microsoft 365 admin center, go to Copilot > Connectors > Your Connections.\nFind the connector that you want to modify.\nIn the Staged Rollout column, next to Staged, choose Edit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[3].api",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API for editing or ending staged rollout on an existing Microsoft-built Asana connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph externalConnection stagingSettings staged rollout Microsoft built connectors API. Opened staged-rollout, Graph manage-connections and externalConnection v1.0/beta; no staging API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Existing access permissions can be viewed at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connector > Permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "In the Microsoft 365 Admin Center, go to Copilot > Connectors > Your Connections.\nSelect the connector you want to review to open the details pane.\nUnder Permissions, you can view the permissions set for the connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[4].api",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API equivalent for viewing the applied Everyone or per-user permission setting of a Microsoft-built Asana connection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot connectors Microsoft-built connection staged rollout API Microsoft Graph users groups permissions view. Opened manage-access-permissions, Graph manage-connections and externalConnection v1.0/beta; no applied access-permission setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, with Microsoft 365 Search entitlement, Copilot add-on grounding and alternative agent-only licensing routes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 (any plan) | ✅ | ❌ | ❌\nMicrosoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅\nMicrosoft 365 E7 | ✅ | ✅ | ✅\nMicrosoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance guidance: Before rollout, workspace distribution",
+      "type": "consistency",
+      "claim": "The checklist asks administrators to decide OAuth app workspace distribution, but the controls table has no row for that control.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Decide with the Asana admin which workspaces the connector should reach ... specific workspaces or Any workspace for the OAuth app's distribution.\nThe five table rows cover creation, access permissions, initial staging, existing staging and permission review.",
+      "severity": "minor",
+      "fix": "Remove the Before rollout bullet beginning 'Decide with the Asana admin which workspaces'; keep the documented distribution options and advice in Risk assessment. Do not add a control row."
+    },
+    {
+      "n": 74,
+      "where": "Governance guidance: Before rollout, identity mapping",
+      "type": "consistency",
+      "claim": "The checklist asks administrators to prepare custom identity mapping, but the table only mentions mapping in a note rather than giving it a control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check whether Asana email addresses match Microsoft Entra UPNs, and prepare a custom mapping formula where they do not.\nThe access-permissions row only notes: Identity mapping is set in the same user settings.",
+      "severity": "minor",
+      "fix": "Remove the Before rollout bullet beginning 'Check whether Asana email addresses'; retain the identity-mapping prerequisite in Risk assessment and the explanation in Why it matters. Do not add a control row."
+    },
+    {
+      "n": 75,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft warns that granting connector access to Everyone can lead to oversharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "Incorrect access permission settings, such as granting access to Everyone, can lead to oversharing of sensitive content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Open questions: Asana permissions",
+      "type": "behaviour",
+      "claim": "The Asana overview describes permissions as based on workspace access settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-overview",
+      "quote": "Permissions are based on workspace access settings in Asana.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Governance guidance: Before rollout; Why it matters",
+      "type": "behaviour",
+      "claim": "A custom identity-mapping formula can be supplied when the default mapping does not work.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "If the default mapping doesn't work for your organization, you can provide a custom mapping formula.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[2].governs; controls[3].governs; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "During staged rollout, only the selected users and groups see connector data, subject to their permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "When the rollout finishes, only the users and groups you specified see connector data in results, depending on their permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[4].note; Why it matters; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Changing a connection's access permissions requires deleting it and recreating it with Custom setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "In the connector pane, choose Delete to delete the existing connection.\nRecreate the connection using the Custom setup flow and explicitly configure access permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Open questions: Asana permissions",
+      "type": "behaviour",
+      "claim": "The deployment page describes project permission schemes and task-level permission schemes, unlike the overview's workspace wording.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+      "quote": "In Asana, security permissions are defined via project permission schemes that contain site-level groups and project roles. You can also define task-level security through task-level permission schemes.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T06:54:55.345Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 5,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 4,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=515175",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-overview",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/connectors-gallery-microsoft",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/connecting-external-content-connectors-api-overview",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether an Asana connection is created for the organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+        "reachable": false,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Asana",
+          "Create"
+        ],
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Asana",
+          "Create"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who can see indexed Asana content in search and Copilot",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+        "reachable": false,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Asana",
+          "Custom setup",
+          "Customize user settings",
+          "Access permissions"
+        ],
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Asana",
+          "Custom setup",
+          "Customize user settings",
+          "Access permissions"
+        ]
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users see the connection's results during staged rollout",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/asana-deployment",
+        "reachable": false,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Asana",
+          "Rollout to limited audience"
+        ],
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Asana",
+          "Rollout to limited audience"
+        ]
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which users and groups see the connection's results during staged rollout, after creation",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "Staged Rollout",
+          "Edit"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Which access permission an existing connection applies",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+        "reachable": false,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "Permissions"
+        ],
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "Permissions"
+        ]
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

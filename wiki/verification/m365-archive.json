@@ -1,0 +1,1607 @@
+{
+  "slug": "m365-archive",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Microsoft 365 Archive: what moves to cold storage, what it costs and who can archive",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "1 blocking finding (claim 122)"
+    ]
+  },
+  "counts": {
+    "claims": 126,
+    "confirmed": 123,
+    "unconfirmed": 0,
+    "contradicted": 3,
+    "blocker": 1,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "Hold: the page treats budget enforcement as an open question, but Microsoft states that reaching the budget does not stop the service or billing. The archive rates and PowerShell controls are supported; some paths and checklist coverage need minor corrections.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Archive is enabled through Microsoft 365 admin center > Billing > Pay-as-you-go > Services > Microsoft 365 Archive > Connect a policy > Connection status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "Select Connect your services, or go to the Services tab and find Microsoft 365 Archive. Select Connect a policy, turn on the Connection status toggle for the billing policy, and then select Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "controls[0].api",
+      "type": "absence",
+      "claim": "No automation is documented for connecting Archive to its tenant billing policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Archive tenant enable disable billing policy Graph API PowerShell connection status. Opened archive-setup; results documented UI connections, not an API or cmdlet for enabling this service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "controls[0].note",
+      "type": "date",
+      "claim": "For new configurations after October 2026, connecting a billing policy turns on Archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "For new configurations after October 2026, connect Microsoft 365 Archive to a pay-as-you-go billing policy in Billing > Pay-as-you-go. Connecting the policy turns on Archive in this flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "controls[0].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "A SharePoint Administrator or Global Administrator can set up Archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "You must be a SharePoint Administrator or Global Administrator to be able to access the Microsoft 365 admin center and set up Microsoft 365 Archive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The earlier enablement route is Settings > Org settings > Pay-as-you-go services > Settings > Storage services > Archive > SharePoint site archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "On the Microsoft 365 Archive panel, in the SharePoint site archive section, select the status toggle to turn on Microsoft 365 Archive for SharePoint sites.",
+      "severity": "minor",
+      "fix": "End controls[1].ui.path with 'SharePoint site archive > status toggle': 'Settings > Org settings > Pay-as-you-go services > Settings > Storage services > Archive > SharePoint site archive > status toggle'. The cited setup page identifies the toggle as the control."
+    },
+    {
+      "n": 6,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "No automation is documented for the earlier tenant Archive enablement toggle.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Archive tenant enable disable billing policy Graph API PowerShell connection status. Opened archive-setup; the earlier enablement and disablement instructions give UI toggles, not an API or cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "Tenants using the earlier Org settings enablement flow turn Archive off in the same location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "For tenants that use Settings > Org settings > Pay-as-you-go services to turn on Archive, turn it off in the same location:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Active sites > site > Archive is the SharePoint admin center route for archiving or reactivating a site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "On the command bar, select Archive. On the Archive pane, select Reactivate.",
+      "severity": "minor",
+      "fix": "Keep 'Active sites > site > Archive' for archiving, and add to controls[2].note: 'For reactivation, continue to Reactivate on the Archive pane.' This completes the reactivation route given at https://learn.microsoft.com/microsoft-365/archive/archive-manage."
+    },
+    {
+      "n": 9,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-SPOSiteArchiveState -Identity <site_url> -ArchiveState Archived archives the target site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
+      "quote": "Set-SPOSiteArchiveState https://contoso.sharepoint.com/sites/Marketing -ArchiveState Archived\nThis example marks the site as Archived.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "Set-SPOSiteArchiveState with -ArchiveState Active reactivates a site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
+      "quote": "Set-SPOSiteArchiveState https://contoso.sharepoint.com/sites/Marketing -ArchiveState Active\nThis example triggers the reactivation of a site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[2].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Set-SPOSiteArchiveState requires at least SharePoint Online administrator rights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
+      "quote": "You must be at least a SharePoint Online administrator and be a site collection administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[2].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Set-SPOSiteArchiveState also requires site collection administrator rights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
+      "quote": "You must be at least a SharePoint Online administrator and be a site collection administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Set-SPOTenant -AllowFileArchive $false blocks tenant-wide manual file archiving.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "Set-SPOTenant -AllowFileArchive $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[3].ui",
+      "type": "absence",
+      "claim": "No admin UI is documented for disabling tenant-wide manual file archiving.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint manual file archive admin center UI AllowFileArchive AllowFileArchiveOnNewSitesByDefault tenant site. Opened archive-manage and archive-faq; results give PowerShell controls, not an admin UI for AllowFileArchive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[3].note; Governance controls: How the file controls interact",
+      "type": "behaviour",
+      "claim": "The tenant AllowFileArchive setting overrides the same site setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "This tenant setting overrides the site-level property with the same name and blocks manual file archiving across the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[3].note; Risks and limits: Hiding the Archive action",
+      "type": "behaviour",
+      "claim": "Disabling manual file archiving does not prevent admin-defined policies from archiving files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "Admins can remove the Archive action from users while continuing to use admin-defined policies to archive eligible files automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[3].note; controls[4].note; Governance controls: How the file controls interact",
+      "type": "behaviour",
+      "claim": "The manual archive settings do not prevent reactivation of already archived files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "Site-level archive remains available, and existing archived files can still be reactivated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site_url> -AllowFileArchive $false disables manual file archiving on that site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "Set-SPOSite -Identity <site_url> -AllowFileArchive $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[4].ui",
+      "type": "absence",
+      "claim": "No admin UI is documented for disabling manual file archiving on one site.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint manual file archive admin center UI AllowFileArchive AllowFileArchiveOnNewSitesByDefault tenant site. Opened archive-manage and archive-faq; site-level control is documented through Set-SPOSite, not an admin UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[5].api",
+      "type": "command",
+      "claim": "Set-SPOTenant -AllowFileArchiveOnNewSitesByDefault $false disables the manual archive default for future sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "Set-SPOTenant -AllowFileArchiveOnNewSitesByDefault $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[5].ui",
+      "type": "absence",
+      "claim": "No admin UI is documented for the manual archive default on new sites.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint manual file archive admin center UI AllowFileArchive AllowFileArchiveOnNewSitesByDefault tenant site. Opened archive-manage and archive-faq; results document the future-site default through PowerShell only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[5].note",
+      "type": "default",
+      "claim": "AllowFileArchiveOnNewSitesByDefault is True by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "By default, this property is set to True.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[5].note; Governance controls: How the file controls interact",
+      "type": "behaviour",
+      "claim": "The new-site default is copied to each site's AllowFileArchive property when it is created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "Its value is copied to the site's -AllowFileArchive property when the site is created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[6].api; What to check",
+      "type": "command",
+      "claim": "Set-SPOTenant -ArchiveRedirectUrl <url> sets the reactivation request URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-end-user",
+      "quote": "This custom URL can be set via a flag (-ArchiveRedirectUrl) in the Set-SPOTenant PowerShell cmdlet starting in version 16.0.23408.12000.\nSet-SPOTenant -ArchiveRedirectUrl <url>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[6].ui; Open questions",
+      "type": "absence",
+      "claim": "No admin UI is documented for the archive reactivation request URL.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint ArchiveRedirectUrl reactivation request URL admin center UI setting. Opened archive-end-user; results show Set-SPOTenant -ArchiveRedirectUrl and no admin UI for this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[6].note",
+      "type": "behaviour",
+      "claim": "Configuring the URL displays a Request to reactivate button.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-end-user",
+      "quote": "Once configured, users will see a Request to reactivate button when they encounter archived content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[6].note; What to check",
+      "type": "behaviour",
+      "claim": "A multi-geo tenant must set the request URL in each geo location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-end-user",
+      "quote": "For a multi-geo tenant, the URL needs to be set for each geo location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[7].api",
+      "type": "command",
+      "claim": "New-SPOFileArchivePolicy -Name <name> -PolicyType SelectedSites -LastAccessDateCriteria <months> -IsWhatIfMode $true creates a selected-sites simulation policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "New-SPOFileArchivePolicy -Name \"MarketingInactiveFilesPreview\" -PolicyType \"SelectedSites\" -LastAccessDateCriteria 12 -FileTypeCriteria @(\".docx\", \".pdf\") -IsWhatIfMode $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[7].ui; Open questions",
+      "type": "absence",
+      "claim": "No admin UI is documented for creating and configuring an inactive files policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint inactive files policy admin center UI create activate IsWhatIfMode PowerShell only. Opened manage-inactive-files; the current preview is available only through PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[7].note; What it is: Policy archive",
+      "type": "availability",
+      "claim": "Inactive files policies are in preview and are currently PowerShell-only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "The current preview is available only through PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[7].note; Cost and licensing: Automation",
+      "type": "licensing",
+      "claim": "Inactive files policies require a SharePoint Advanced Management entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "Your tenant has the required SharePoint Advanced Management entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[7].note",
+      "type": "behaviour",
+      "claim": "The inactivity threshold is between 6 and 48 months.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "The policy commands accept an inactivity threshold from 6 through 48 months.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[7].note",
+      "type": "default",
+      "claim": "The inactivity threshold defaults to 24 months.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "The default is 24 months.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[7].note",
+      "type": "behaviour",
+      "claim": "AllSites is the tenant-wide inactive files policy type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "AllSites | Applies broadly to eligible SharePoint sites, except sites that you explicitly exclude.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[8].api",
+      "type": "command",
+      "claim": "Set-SPOFileArchivePolicy -PolicyId <policy ID> -State Active activates a policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "Activate simulation:\nSet-SPOFileArchivePolicy -PolicyId $policyId -State \"Active\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[8].ui",
+      "type": "absence",
+      "claim": "No admin UI is documented for activating or stopping an inactive files policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint inactive files policy admin center UI create activate IsWhatIfMode PowerShell only. Opened manage-inactive-files; activation and stopping are documented through Set-SPOFileArchivePolicy, with PowerShell the only current experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[8].note",
+      "type": "command",
+      "claim": "Set-SPOFileArchivePolicy with -State Inactive stops a policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "To make a policy inactive:\nSet-SPOFileArchivePolicy -PolicyId $policyId -State \"Inactive\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[8].note",
+      "type": "behaviour",
+      "claim": "Stopping a policy does not reactivate files it archived.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "Stopping a policy doesn't reactivate files it already archived.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Archive is a cold storage tier within SharePoint for inactive files and sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Microsoft 365 Archive allows you to retain inactive data by moving it into a cold storage tier within SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What it is; Why it matters",
+      "type": "applicability",
+      "claim": "Archived content retains SharePoint compliance protections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Data archived with Microsoft 365 Archive automatically retains the same searchability, security, and compliance standards at a reduced cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What it is; Why it matters",
+      "type": "behaviour",
+      "claim": "Archived content cannot be opened directly until reactivated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "After a file is archived, it requires reactivation before it can be read.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Archived content leaves the tenant's active storage quota.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "When a file or site is archived, it moves into an explicitly colder tier and no longer consumes the tenant's active storage quota. Instead, it contributes to Microsoft 365 Archive storage consumption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What it is: Site archive",
+      "type": "behaviour",
+      "claim": "Site archiving includes the site's libraries and files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "When a site is archived, all content within the site is archived, including:\nDocument libraries, folder structures, and files",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What it is: Site archive",
+      "type": "behaviour",
+      "claim": "Site archiving includes lists and list data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Lists and list data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What it is: Site archive",
+      "type": "behaviour",
+      "claim": "Site archiving includes permissions and metadata.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Permissions and all metadata",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What it is: Site archive; Governance controls: Roles",
+      "type": "role",
+      "claim": "SharePoint Administrators or Global Administrators can archive sites in the SharePoint admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "SharePoint Administrators or Global Administrators can archive both non-group-connected sites and group-connected sites from the SharePoint admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What it is: Site archive",
+      "type": "behaviour",
+      "claim": "Archiving a group-connected site leaves the rest of the group active.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "When a group-connected site is archived, only the site is archived and the rest of the group remains active.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What it is: Site archive",
+      "type": "behaviour",
+      "claim": "Teams archiving is independent of Microsoft 365 Archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-faq",
+      "quote": "Microsoft 365 Archive and Microsoft Teams archive are two independent features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What it is: File archive; Why it matters",
+      "type": "role",
+      "claim": "Users with edit permissions can archive individual files where file archiving is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "On sites with file-level archive enabled, users can manually archive files that they have edit permissions for.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What it is: File archive",
+      "type": "behaviour",
+      "claim": "Users with edit permissions can archive all files in a folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-end-user",
+      "quote": "Users with edit permissions can archive all files in a folder by using the 'Archive all files' action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What it is: File archive; Why it matters",
+      "type": "default",
+      "claim": "File-level archiving is enabled by default for all SharePoint sites when Microsoft 365 Archive is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "File-level archiving is enabled by default for all SharePoint sites when Microsoft 365 Archive is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What it is: Policy archive",
+      "type": "behaviour",
+      "claim": "Inactive files policies archive files using their recorded last human access date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "SharePoint Advanced Management inactive files policies automatically archive eligible files based on their recorded last human access date without archiving the entire site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "What it is: Policy archive",
+      "type": "applicability",
+      "claim": "Microsoft Purview retention policies or labels can archive retained SharePoint files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "To archive retained SharePoint files by using Microsoft Purview retention policies or labels, see Archiving retained SharePoint files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "What it is: Archive states",
+      "type": "behaviour",
+      "claim": "Recently archived lasts for the first seven days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-states",
+      "quote": "This state is the first stage after a site or file is archived and lasts for seven days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "What it is: Archive states",
+      "type": "behaviour",
+      "claim": "Reactivation is instantaneous in Recently archived.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-states",
+      "quote": "During this stage, reactivations are instantaneous.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "What it is: Archive states",
+      "type": "behaviour",
+      "claim": "The Archived state starts seven days after archiving.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-states",
+      "quote": "A site or file enters this state seven days after it is archived.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "What it is: Archive states",
+      "type": "behaviour",
+      "claim": "Reactivation from Archived can take up to 24 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-states",
+      "quote": "In this stage, reactivations can take up to 24 hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "What it is: Archive states",
+      "type": "behaviour",
+      "claim": "Reactivating describes reactivation from Archived while completion is pending.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-states",
+      "quote": "If a site or file is reactivated from the \"Archived\" state, it remains in this stage until reactivation completes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "What it is; Why it matters",
+      "type": "role",
+      "claim": "Any user with read access to an archived file can reactivate it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "Any user with read access to an archived file is able to reactivate it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "What it is",
+      "type": "admin-path",
+      "claim": "Administrators reactivate sites through the SharePoint admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "In the SharePoint admin center, go to Active sites, and sign in with an account that has admin permissions for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "A reactivated site retains its previous permissions and metadata.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Lossless metadata - A site retains all of its metadata and permissions upon reactivation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "The linked Azure subscription is only for billing and does not store the archived SharePoint content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-faq",
+      "quote": "SharePoint stores archived files and sites in its cold storage tier. Microsoft 365 Archive uses your linked Azure subscription and resource group only for pay-as-you-go billing. Neither stores your archived SharePoint content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Archiving does not move content out of its site's geography.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-faq",
+      "quote": "In a Microsoft 365 Multi-Geo tenant, archiving doesn't move content out of its site's geography.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "summary; Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft Copilot does not use archived content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-faq",
+      "quote": "No, archived content isn't used by Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Purview Content Search finds archived content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Full content search works for Purview Content Search, end-user search, and eDiscovery search experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "eDiscovery search finds archived content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Full content search works for Purview Content Search, end-user search, and eDiscovery search experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "End-user search finds archived content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Full content search works for Purview Content Search, end-user search, and eDiscovery search experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The setup page requires linking an Azure subscription for pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "Before you can use Microsoft 365 Archive, you must first link your Azure subscription in pay-as-you-go billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "summary; Cost and licensing",
+      "type": "cost",
+      "claim": "Archive is billed by archived gigabytes through the linked Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "When you use pay-as-you-go services, you're billed using service meters in the Azure subscription that you specified when you set up pay-as-you-go billing.\nThe number of gigabytes (GB) of data archived across files and sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Cost and licensing: Rate",
+      "type": "cost",
+      "claim": "The standard Archive storage rate is $0.05/GB/month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "$0.05/GB/month (shows on invoice as $0.00167/GB/day) No reactivation fee",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Cost and licensing: Rate",
+      "type": "cost",
+      "claim": "The Archive storage invoice displays $0.00167/GB/day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "$0.05/GB/month (shows on invoice as $0.00167/GB/day) No reactivation fee",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Cost and licensing: Rate",
+      "type": "cost",
+      "claim": "Microsoft 365 SharePoint Storage costs $0.20/GB/month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "Microsoft 365 SharePoint Storage | The number of gigabytes (GB) of data that exceeds the SharePoint tenant quota. | $0.20/GB/month (shows on invoice as $0.00667/GB/day)",
+      "severity": "minor",
+      "fix": "Qualify the comparator as 'Microsoft 365 SharePoint Storage (public preview)'. The cited archive-faq page states: 'Microsoft 365 SharePoint Storage is in public preview.' Keep the published rate unchanged."
+    },
+    {
+      "n": 73,
+      "where": "Cost and licensing: Rate",
+      "type": "cost",
+      "claim": "Education organisations pay $0.02/GB/month for Archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "Education organizations are billed at $0.02/GB/month for the data archived.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Cost and licensing: Rate",
+      "type": "cost",
+      "claim": "Education Archive charging is measured against pooled storage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "This meter is only charged when archived storage in SharePoint plus active pooled storage usage exceeds a tenant's pooled storage capacity limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Cost and licensing: When it is charged; What to check",
+      "type": "cost",
+      "claim": "Archive is charged only when combined archived and active SharePoint storage exceeds included or licensed tenant capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
+      "quote": "This meter is charged only when archived storage plus active storage in SharePoint exceeds the included or licensed allocated SharePoint storage capacity limit of the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Cost and licensing: When it is charged",
+      "type": "cost",
+      "claim": "Multi-geo charging uses the tenant quota rather than each geo's quota.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
+      "quote": "If you have a multi-geo tenant that uses pay-as-you-go storage, billing is based on the tenant's storage quota, not each geo's quota.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Cost and licensing: Reactivation; Open questions",
+      "type": "cost",
+      "claim": "The pricing page states there is no SharePoint Archive reactivation fee.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "$0.05/GB/month (shows on invoice as $0.00167/GB/day) No reactivation fee",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Cost and licensing: Reactivation; Open questions",
+      "type": "date",
+      "claim": "The SharePoint reactivation fee ended on 31 March 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
+      "quote": "The reactivation fee for archived content in SharePoint was eliminated on March 31, 2025.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Cost and licensing: Reactivation",
+      "type": "cost",
+      "claim": "The SharePoint fee removal does not apply to the separate unlicensed OneDrive archive service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
+      "quote": "This change doesn't apply to OneDrive accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Cost and licensing: Reactivation",
+      "type": "cost",
+      "claim": "Archived unlicensed OneDrive storage costs $0.05/GB/month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "Archive for unlicensed OneDrive accounts | The number of gigabytes (GB) of data archived. The number of GBs of archived data reactivated from archived accounts. | $0.05/GB/month (shows on invoice as $0.00167/GB/day) $0.60/GB reactivated",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Cost and licensing: Reactivation",
+      "type": "cost",
+      "claim": "Unlicensed OneDrive account reactivation costs $0.60/GB reactivated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "$0.05/GB/month (shows on invoice as $0.00167/GB/day) $0.60/GB reactivated",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Cost and licensing: Discounts",
+      "type": "cost",
+      "claim": "The Azure consumption discount applies to storage services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "The Azure consumption discount (ACD) applies to storage services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Cost and licensing: Discounts",
+      "type": "cost",
+      "claim": "Microsoft Azure Consumption Commitment does not apply to storage services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "The Microsoft Azure Consumption Commitment (MACC) doesn't apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Cost and licensing: Budgets",
+      "type": "applicability",
+      "claim": "A Billing-node Archive billing policy can have a budget and alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "On the Budget page, optionally set a budget and alerts, and then select Next.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Cost and licensing: Budgets",
+      "type": "default",
+      "claim": "The default budget alert percentage is 100%.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "Under the Send alerts when usage reaches this percentage of budget section, the default value is 100%.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Cost and licensing: Automation",
+      "type": "licensing",
+      "claim": "SharePoint Advanced Management site lifecycle management is a separately licensed offering.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-faq",
+      "quote": "The site lifecycle management feature in SharePoint Advanced Management is a separate licensed offering.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Risks and limits: File archive does not shrink a site",
+      "type": "behaviour",
+      "claim": "Archived files still count towards the site's storage usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-faq",
+      "quote": "Archived files are accounted for in site storage the same way as active files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Risks and limits: File archive does not shrink a site",
+      "type": "behaviour",
+      "claim": "File archiving cannot bypass or relieve the site's allocated quota.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-faq",
+      "quote": "Because archived files continue to consume site storage, file-level archive can't be used to reduce storage usage or store data beyond a site's allocated quota.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Risks and limits: App support is incomplete; Why it matters",
+      "type": "behaviour",
+      "claim": "Some Microsoft 365 apps fail or give incorrect errors on archived files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "These applications might display incorrect error messages, fail to load correctly, or fail actions taken with archived content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "Risks and limits: App support is incomplete",
+      "type": "behaviour",
+      "claim": "Word and PowerPoint for the web have archived-file limitations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Word for the web and PowerPoint for the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Risks and limits: App support is incomplete",
+      "type": "behaviour",
+      "claim": "Teams, OneDrive and SharePoint mobile apps have archived-file limitations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Teams, OneDrive, and SharePoint mobile applications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "Risks and limits: App support is incomplete",
+      "type": "behaviour",
+      "claim": "The macOS OneDrive sync client has archived-file limitations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "macOS with the OneDrive sync client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Risks and limits: App support is incomplete",
+      "type": "behaviour",
+      "claim": "The OneDrive sync client on older Windows has archived-file limitations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Older versions of Windows, such as Windows 10 and earlier, with the OneDrive sync client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Risks and limits: App support is incomplete",
+      "type": "date",
+      "claim": "Office desktop apps not updated since 1 March 2026 have archived-file limitations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Older versions of Office desktop apps that haven't had updates since March 1, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "Risks and limits: 120-day lock",
+      "type": "behaviour",
+      "claim": "Reactivated files cannot be archived manually or by policy for 120 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "After reactivation, the file can't be archived manually or by policy for 120 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
+      "where": "Risks and limits: Billing failure",
+      "type": "behaviour",
+      "claim": "Turning Archive off or unhealthy billing blocks new archive actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
+      "quote": "New archive actions are blocked until Microsoft 365 Archive is turned on and billing is healthy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 97,
+      "where": "Risks and limits: Billing failure",
+      "type": "cost",
+      "claim": "Archived content counts as active storage when Archive or billing is unavailable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
+      "quote": "While Microsoft 365 Archive or billing is unavailable, archived content counts as active storage usage and counts toward standard Microsoft 365 storage consumption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
+      "where": "Risks and limits: Last access date lags",
+      "type": "behaviour",
+      "claim": "Last human access date updates can lag by up to 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "Last access date updates can take up to 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 99,
+      "where": "Risks and limits: Last access date lags",
+      "type": "behaviour",
+      "claim": "AI agent access does not update the last human access date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "AI agent, application, script, and system access don't update it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 100,
+      "where": "Risks and limits: Last access date lags",
+      "type": "behaviour",
+      "claim": "Application access does not update the last human access date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "AI agent, application, script, and system access don't update it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 101,
+      "where": "Risks and limits: Last access date lags",
+      "type": "behaviour",
+      "claim": "Script access does not update the last human access date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "AI agent, application, script, and system access don't update it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 102,
+      "where": "Risks and limits: Last access date lags",
+      "type": "date",
+      "claim": "Human access before July 2025 may be missing, making used files qualify for archiving.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "Human access before July 2025 might not have been captured, so a recorded LAD can make a file look inactive longer than it really was.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 103,
+      "where": "Risks and limits: Teams channel sites",
+      "type": "behaviour",
+      "claim": "The SharePoint admin center cannot archive a site with private or shared channel sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "SharePoint admin center: Archiving a site with channel sites is not possible.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 104,
+      "where": "Risks and limits: Teams channel sites",
+      "type": "behaviour",
+      "claim": "PowerShell and Graph archive the main Teams site while leaving private and shared channel sites active.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "Only the main site associated with the Team and its standard channels is archived. Private and shared channel sites remain active.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 105,
+      "where": "Risks and limits: Unsupported content",
+      "type": "behaviour",
+      "claim": "Hub sites must be unregistered before archiving.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "To archive a hub site, you first need to unregister it as a hub site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 106,
+      "where": "Risks and limits: Unsupported content",
+      "type": "behaviour",
+      "claim": "Publishing sites cannot be archived.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Publishing sites, channel sites, and some legacy site template types aren't available to archive with Microsoft 365 Archive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 107,
+      "where": "Risks and limits: Unsupported content",
+      "type": "behaviour",
+      "claim": "Channel sites cannot be archived.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Publishing sites, channel sites, and some legacy site template types aren't available to archive with Microsoft 365 Archive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 108,
+      "where": "Risks and limits: Unsupported content",
+      "type": "behaviour",
+      "claim": "Some legacy site templates cannot be archived.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Publishing sites, channel sites, and some legacy site template types aren't available to archive with Microsoft 365 Archive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 109,
+      "where": "Risks and limits: Unsupported content",
+      "type": "behaviour",
+      "claim": "OneNote cannot be archived through file-level archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Certain file types can't be archived, including OneNote, SharePoint pages, and SharePoint agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 110,
+      "where": "Risks and limits: Unsupported content",
+      "type": "behaviour",
+      "claim": "SharePoint pages cannot be archived through file-level archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Certain file types can't be archived, including OneNote, SharePoint pages, and SharePoint agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 111,
+      "where": "Risks and limits: Unsupported content",
+      "type": "behaviour",
+      "claim": "SharePoint agents cannot be archived through file-level archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Certain file types can't be archived, including OneNote, SharePoint pages, and SharePoint agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 112,
+      "where": "Governance controls: Roles; What it is: Site archive",
+      "type": "command",
+      "claim": "The Graph beta site: archive operation uses POST /sites/{site-id}/archive to archive a SharePoint site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/site-archive?view=graph-rest-beta",
+      "quote": "Archive an active SharePoint site.\nPOST /sites/{site-id}/archive\nAPIs under the /beta version in Microsoft Graph are subject to change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 113,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "Sites.Archive.All is an application permission for archiving sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/site-archive?view=graph-rest-beta",
+      "quote": "Application | Sites.Archive.All | Sites.FullControl.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 114,
+      "where": "Governance controls: Roles",
+      "type": "command",
+      "claim": "Graph beta site: unarchive can reactivate a site from an app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "You can archive a site by using the Graph API beta endpoint site: archive or reactivate it by using the Graph API beta endpoint site: unarchive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 115,
+      "where": "Governance controls: Inactive files policies",
+      "type": "default",
+      "claim": "Creating an inactive files policy does not activate it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "Creating a policy doesn't activate it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 116,
+      "where": "Governance controls: Inactive files policies",
+      "type": "behaviour",
+      "claim": "An active policy with IsWhatIfMode true reports without archiving.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "Active | $true | Evaluate and report without archiving files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 117,
+      "where": "Governance controls: Inactive files policies",
+      "type": "command",
+      "claim": "Get-SPOFileArchivePolicyReport returns the preceding 12 months of run history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "Get-SPOFileArchivePolicyReport -PolicyId $policyId\nThe report command returns run history for the preceding 12 months.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 118,
+      "where": "Governance controls: Watching it",
+      "type": "admin-path",
+      "claim": "Archived sites are listed on the Archived sites page of the SharePoint admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "Archived sites can be seen on the Archived sites page in the SharePoint admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 119,
+      "where": "Governance controls: Watching it; What to check",
+      "type": "behaviour",
+      "claim": "The audit log records Archived file as FileArchived.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "Search the Microsoft 365 audit log for Archived file (FileArchived) to determine whether a user or system account archived a file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 120,
+      "where": "Governance controls: Watching it; What to check",
+      "type": "behaviour",
+      "claim": "Automatic archive policy audit events include the policy ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "When an automatic file archive policy archives a file, the event includes the policy ID, policy version, and the file's last access date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 121,
+      "where": "Governance controls: Watching it",
+      "type": "command",
+      "claim": "Get-SPOSite exposes ArchivedFileDiskUsed for site-level archived file storage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "The 'ArchivedFileDiskUsed' property of the Get-SPOSite cmdlet indicates the storage consumed by all archived files on that site in bytes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 122,
+      "where": "Open questions: budget enforcement",
+      "type": "absence",
+      "claim": "Whether reaching the Archive billing policy budget stops archiving or merely sends alerts is not documented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "The only way to stop billing is to disconnect the payment method. Reaching 100% of your budget doesn't stop the service or billing.",
+      "severity": "blocker",
+      "fix": "Remove the budget-enforcement question. Add to Cost and licensing: Budgets: 'Reaching 100% of the billing policy budget does not stop the service or billing.' Cite https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node."
+    },
+    {
+      "n": 123,
+      "where": "Open questions: reactivation fee disagreement",
+      "type": "cost",
+      "claim": "The Set-SPOSiteArchiveState reference still says reactivation after seven days is charged, unlike the pricing page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
+      "quote": "If a site is reactivated after seven days, any reactivations will be charged and will take time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 124,
+      "where": "Open questions: SharePoint Admin Agent",
+      "type": "availability",
+      "claim": "SharePoint Admin Agent support for inactive files policies is planned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+      "quote": "Support through the SharePoint Admin Agent is planned before general availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 125,
+      "where": "What to check: Search the audit log",
+      "type": "consistency",
+      "claim": "The checklist asks readers to search FileArchived but the controls table has no audit-search row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "What to check: 'Search the audit log for FileArchived to see who and which policies are archiving.' The nine controls rows cover enablement, archive actions, file settings, redirect URL and policy configuration, not audit search.",
+      "severity": "minor",
+      "fix": "The 'Search the audit log for FileArchived' checklist step has no controls row. Remove that checklist bullet; retain the documented audit information under Governance controls: Watching it."
+    },
+    {
+      "n": 126,
+      "where": "What to check: Review inactive files policy reports",
+      "type": "consistency",
+      "claim": "The checklist asks readers to review inactive files policy reports but the controls table has no report-review row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "What to check: 'Review inactive files policy reports before setting IsWhatIfMode to $false.' Controls[7] creates a policy and controls[8] changes its state; neither row retrieves reports.",
+      "severity": "minor",
+      "fix": "The 'Review inactive files policy reports' checklist step has no controls row. Remove that checklist bullet; retain the report command and history information under Governance controls: Inactive files policies."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T06:54:53.458Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 7,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/archive/archive-states",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/archive/archive-end-user",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/archive/archive-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/site-archive?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Microsoft 365 Archive is on and billed for the tenant (Billing node)",
+        "docs": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Pay-as-you-go",
+          "Services",
+          "Microsoft 365 Archive",
+          "Connect a policy",
+          "Connection status"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Microsoft 365 Archive is on for SharePoint sites (earlier setup flow)",
+        "docs": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Org settings",
+          "Pay-as-you-go services",
+          "Settings",
+          "Storage services",
+          "Archive",
+          "SharePoint site archive"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Archiving or reactivating a site",
+        "docs": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+        "reachable": true,
+        "segments": [
+          "Active sites",
+          "Archive"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Archiving or reactivating a site",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
+        "reachable": true,
+        "token": "Set-SPOSiteArchiveState",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether users can archive files manually anywhere in the tenant",
+        "docs": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether users can archive files manually on one site",
+        "docs": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+        "reachable": true,
+        "token": "Set-SPOSite",
+        "found": true
+      },
+      {
+        "index": 5,
+        "side": "api",
+        "governs": "Whether new sites allow manual file archiving",
+        "docs": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 6,
+        "side": "api",
+        "governs": "Where users are sent to request reactivation of archived content",
+        "docs": "https://learn.microsoft.com/microsoft-365/archive/archive-end-user",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 7,
+        "side": "api",
+        "governs": "Scope, inactivity threshold and simulation mode of an inactive files policy",
+        "docs": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+        "reachable": true,
+        "token": "New-SPOFileArchivePolicy",
+        "found": true
+      },
+      {
+        "index": 8,
+        "side": "api",
+        "governs": "Whether an inactive files policy runs",
+        "docs": "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files",
+        "reachable": true,
+        "token": "Set-SPOFileArchivePolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

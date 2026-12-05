@@ -15,7 +15,7 @@ risk: "low"
 cost: "low"
 impact: "high"
 defaultState: "on"
-action: "none"
+action: "prepare"
 licensing:
   model: "included"
   notes: "Part of new Outlook for Windows. Microsoft's licensing page says using the Outlook for Windows desktop app with a Microsoft 365 work address needs a plan that includes the desktop apps; frontline (F) licences are not supported. Nothing specific to the tag is published."
@@ -43,7 +43,13 @@ sources:
   - title: "Set-OrganizationConfig"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig?view=exchange-ps"
     kind: "learn"
-  - title: "Whether received messages from external senders show the External icon (existing control) (PowerShell)"
+  - title: "Manage multitenant org settings"
+    url: "https://learn.microsoft.com/microsoft-365/enterprise/manage-multitenant-org-settings"
+    kind: "learn"
+  - title: "Data loss prevention policy tip reference for new Outlook for Windows"
+    url: "https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook"
+    kind: "learn"
+  - title: "Whether external sender identification is enabled tenant-wide (existing control) (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps"
     kind: "learn"
   - title: "Whether senders are warned when they add an external recipient (External Recipients MailTip) (PowerShell)"
@@ -57,14 +63,14 @@ controls:
     ui: null
     api: null
     note: "No setting is documented. The OWA mailbox policy and external sender identification cmdlets have no parameter for contact suggestions."
-  - governs: "Whether received messages from external senders show the External icon (existing control)"
+  - governs: "Whether external sender identification is enabled tenant-wide (existing control)"
     scope: "tenant"
     ui: null
     api:
       kind: "powershell"
       call: "Set-ExternalInOutlook -Enabled $true"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps"
-    note: "Covers messages received from external senders; -AllowList exempts senders or domains. The reference does not mention contact suggestions. Takes 24 to 48 hours to show."
+    note: "Covers messages received from external senders; -AllowList exempts senders or domains. No UI is documented for tenant-wide enablement. The reference does not mention contact suggestions. Takes 24 to 48 hours to show."
   - governs: "Whether senders are warned when they add an external recipient (External Recipients MailTip)"
     scope: "tenant"
     ui: null
@@ -75,7 +81,7 @@ controls:
     note: "Off by default. A separate compose-time warning, not a control over the suggestion tag."
 confidence: "medium"
 created: "2026-12-02"
-updated: "2026-12-03"
+updated: "2026-12-05"
 roadmapModified: "2026-02-19T00:15:25"
 changes:
   - date: "2026-12-02"
@@ -88,19 +94,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 49 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-05"
+    note: "Corrected after the independent check: narrowed the external sender identification row to tenant-wide enablement and noted the separate MTO external-tag suppression setting; reworded when the tag's cue appears; action set to prepare; added the new Outlook DLP reference."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 49 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-05"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 49
-  confirmed: 46
+  confirmed: 48
   unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "372e691403c43eb4ca764e96ffb70da4"
+  contradicted: 0
+  attempts: 2
+  hash: "c21ae0e1914597ce7aec6b4844ab39a9"
 ---
 
 ## What's changing
@@ -113,7 +123,7 @@ The roadmap item is **Launched** (General Availability), with a target date of M
 
 ## Why it matters
 
-Picking the wrong suggestion from autocomplete is an easy way to send internal information outside the organisation. A visible External tag at the moment of choosing a recipient gives users a cue before the message is written, not only after it is sent. Expect it to complement, not replace, controls you already run, such as the External Recipients MailTip and Purview data loss prevention.
+Picking the wrong suggestion from autocomplete is an easy way to send internal information outside the organisation. A visible External tag at the moment of choosing a recipient gives users a cue while choosing a recipient, before sending. Expect it to complement, not replace, controls you already run, such as the External Recipients MailTip and Purview data loss prevention.
 
 Because the tag arrived with no admin action and has no documented switch, there is nothing to configure. The practical work is communication: users who already see an External label on received mail (external sender identification) may assume the two are the same feature and are governed by the same allow list, which Microsoft has not documented.
 
@@ -167,12 +177,12 @@ Microsoft documents no meter and publishes no separate licence or price for the 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the External tag appears in contact suggestions in new Outlook</strong><br><small>Tenant</small><br><small class="controls__note">No setting is documented. The OWA mailbox policy and external sender identification cmdlets have no parameter for contact suggestions.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether received messages from external senders show the External icon (existing control)</strong><br><small>Tenant</small><br><small class="controls__note">Covers messages received from external senders; -AllowList exempts senders or domains. The reference does not mention contact suggestions. Takes 24 to 48 hours to show.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-ExternalInOutlook -Enabled $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether external sender identification is enabled tenant-wide (existing control)</strong><br><small>Tenant</small><br><small class="controls__note">Covers messages received from external senders; -AllowList exempts senders or domains. No UI is documented for tenant-wide enablement. The reference does not mention contact suggestions. Takes 24 to 48 hours to show.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-ExternalInOutlook -Enabled $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-externalinoutlook?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether senders are warned when they add an external recipient (External Recipients MailTip)</strong><br><small>Tenant</small><br><small class="controls__note">Off by default. A separate compose-time warning, not a control over the suggestion tag.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OrganizationConfig -MailTipsExternalRecipientsTipsEnabled $true</code> <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no admin setting, PowerShell parameter or policy for the External tag in contact suggestions at the time of writing (December 2026); the first row records that gap. The other two rows are existing Exchange Online controls that put an External cue in front of users by other routes. `Set-ExternalInOutlook` governs the External icon on messages received from external senders, and its reference does not mention contact suggestions, so do not expect its `Enabled` or `AllowList` values to change the suggestion tag. The External Recipients MailTip is off by default and warns the sender when an external recipient is added. Running either cmdlet needs the Exchange permissions the cmdlet reference points to.
+Microsoft Learn documents no admin setting, PowerShell parameter or policy for the External tag in contact suggestions at the time of writing (December 2026); the first row records that gap. The other two rows are existing Exchange Online controls that put an External cue in front of users by other routes. `Set-ExternalInOutlook` governs the External icon on messages received from external senders, and its reference does not mention contact suggestions, so do not expect its `Enabled` or `AllowList` values to change the suggestion tag. Microsoft separately documents [Outlook external tag removal for multitenant organisation (MTO) members](https://learn.microsoft.com/microsoft-365/enterprise/manage-multitenant-org-settings#manage-outlook-external-tag-removal-for-mto-members): if a tenant has enabled external tags in Outlook, MTO group admins can choose to suppress these tags for members of the multitenant organisation. That page does not mention contact suggestions. The External Recipients MailTip is off by default and warns the sender when an external recipient is added. Running either cmdlet needs the Exchange permissions the cmdlet reference points to.
 
 ## Open questions
 
@@ -190,9 +200,5 @@ impact: High. Everyone who writes mail in new Outlook for Windows sees the tag i
 <!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; Governance controls table / absence: No admin UI is documented for deciding whether received external messages show the External icon. | Found: If a tenant has enabled external tags in Outlook to help users identify content from external tenants, MTO group admins can now choose to suppress these tags for members of the multitenant organization. | Fix: Narrow controls[1].governs, including the rendered row, to 'Whether external sender identification is enabled tenant-wide (existing control)'. Keep ui null and add to the note: 'No UI is documented for tenant-wide enablement; Microsoft separately documents Outlook external-tag suppression for MTO members at https://learn.microsoft.com/microsoft-365/enterprise/manage-multitenant-org-settings#manage-outlook-external-tag-removal-for-mto-members.' Do not present that narrower suppression setting as a switch for contact suggestions. | Source: https://learn.microsoft.com/microsoft-365/enterprise/manage-multitenant-org-settings
-- [unsupported, major] Why it matters / behaviour: The suggestion tag provides its cue before the message is written. | Found: Searched: "Outlook" "External tag" "contact suggestions"; Outlook contact suggestions external classification domains settings. Read release notes and Outlook overview: the tag appears while entering contacts, but neither places that before writing the message body. | Fix: Replace 'gives users a cue before the message is written, not only after it is sent' with 'gives users a cue while choosing a recipient, before sending'.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / applicability: Purview data loss prevention is an existing control for email composed in new Outlook that the visual tag should complement rather than replace. | Found: New Outlook now supports data loss prevention (DLP) policy tips with commonly used predicates and exceptions, advanced classifiers, and override capabilities. | Fix: Add 'Data loss prevention policy tip reference for new Outlook for Windows' at https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook to sources for the existing-DLP-control statement. | Source: https://learn.microsoft.com/purview/dlp-policy-reference-new-outlook
-- [contradicted, minor] front matter: action; summary; Why it matters; Governance guidance / consistency: The action rating is none despite the briefing calling communication the practical task and asking administrators to decide whether to use both external-recipient cues. | Found: action: "none" ... The practical work is communication ... Check whether the External Recipients MailTip is on in your organisation, and decide whether you want both cues | Fix: Set action to 'prepare': the standard assigns prepare to an automatically arriving low-risk change that needs communication, whereas none is awareness only with nothing to configure or decide.
+- [unsupported, blocker] Cost and licensing; rationale: cost / cost: The only cost of the tag is time spent telling users and support staff what it means. | Found: Searched: "External tag" "contact suggestions" licensing price meter classification; Outlook external tag contact suggestions license. Opened licensing-options and release-notes-outlook-new-gc. Neither states that communication is the only cost or guarantees no other charge. | Fix: Replace 'The only cost is the time to tell users and support staff what the tag means' with 'The known indirect cost is time to tell users and support staff what the tag means.' In the cost rationale, replace 'so the only cost is a note to users' with 'the known indirect cost is a note to users'. Keep cost low and the narrower statement that no separate charge is published.
 -->

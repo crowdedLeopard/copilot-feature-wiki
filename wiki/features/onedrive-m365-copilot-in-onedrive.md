@@ -95,15 +95,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "verified-with-gaps"
+  date: "2026-12-05"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -194,4 +196,10 @@ Restricted Content Discovery applies to SharePoint sites only and needs a Copilo
 risk: Medium. A Copilot chat over OneDrive files adds a new way to reach file content, and Microsoft Learn documents no OneDrive-specific switch for it; Restricted Content Discovery is not supported for OneDrive sites.
 cost: Medium. Microsoft Copilot is an add-on licence, or comes with Microsoft 365 E7. Microsoft also lists Advanced work in OneDrive under Copilot Credits usage-based billing, but has not tied that service to this feature.
 impact: Medium. People who work with files in OneDrive on the web would notice it; the roadmap lists Web as the only platform and does not say which users get it.
+-->
+
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing: first paragraph / licensing: The licensing page lists OneDrive for work or school Plan 1 and Plan 2 among eligible prerequisite plans. | Found: Search excerpt: | OneDrive for work or school | OneDrive for work or school Plan 2OneDrive for work or school Plan 1 |. Current fetched page: You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. | Fix: Replace 'and lists OneDrive for work or school Plan 1 and Plan 2 among the eligible prerequisite plans' with '. The current page also says: "You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. The Copilot experiences available to each user depend on the Microsoft 365 apps and services license."' Keep the existing licensing-page citation. Learn search still returns the older prerequisite table, but both direct fetches show the revised page. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
 -->
