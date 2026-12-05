@@ -157,15 +157,17 @@ changes:
     note: "Corrected the spending-policy path to include the Identity scope and the Work IQ API for custom apps and agents service selection before Set limits and alerts."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
 version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-05"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 87
+  confirmed: 86
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -270,9 +272,9 @@ cost: Variable. Work IQ API usage is billed in Copilot Credits through usage-bas
 impact: Low. Until an admin enables it nobody notices; afterwards it reaches the users of the specific apps the organisation consents to and the transcribed meetings they join.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].api; controls[3].note / command: PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates spending limits through periodLimit and perUserLimit. | Found: APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported. The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods. | Fix: Append to controls[3].note: 'This Microsoft Graph API is beta, is subject to change, and is not supported for production applications.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
-- [contradicted, minor] Governance guidance: After rollout / consistency: The consumption-monitoring checklist step has no corresponding controls-table row. | Found: Checklist: 'Review Work IQ API consumption by service, policy and user in Copilot > Cost management.' The five controls rows cover transcript access, app consent, MCP policy, spending limits and transcription, not consumption monitoring. | Fix: Remove the checklist bullet 'Review Work IQ API consumption by service, policy and user in Copilot > Cost management.' It names a monitoring control that has no table row.
+- [supported, minor] controls[3].api; controls[3].note / command: PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates policy limits through periodLimit and perUserLimit. | Found: APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported. ... The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods. | Fix: Append to controls[3].note: 'This Microsoft Graph API is beta, is subject to change, and is not supported for production applications.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
+- [contradicted, minor] Governance guidance: After rollout / consistency: The consumption-monitoring checklist step has no corresponding controls-table row. | Found: Checklist: 'Review Work IQ API consumption by service, policy and user in Copilot > Cost management.' Controls rows cover transcript access, app consent, MCP policy, spending limits and transcription, not consumption monitoring. | Fix: Remove the checklist bullet 'Review Work IQ API consumption by service, policy and user in Copilot > Cost management.' It names a monitoring control that has no table row.
 -->

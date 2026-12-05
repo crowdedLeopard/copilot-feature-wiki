@@ -110,19 +110,23 @@ changes:
     note: "Corrected the cost rationale to scope pay-as-you-go work-data agents to Copilot Chat (Basic) users, reworded the opening of Why it matters, the help desk briefing step and the pinning note, and completed two admin paths."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 59 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-05"
+    note: "Corrected the meters paragraph to scope included web-grounded agents and pay-as-you-go custom agents to the Copilot Chat (Basic) experience, as the Copilot overview states."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
+  claims: 58
   confirmed: 58
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "f00fc4971f7fbb9c1dc400234f195342"
+  contradicted: 0
+  attempts: 0
+  hash: "799ab4350d830b21ece1a6f3216295d9"
 ---
 
 ## What's changing
@@ -159,7 +163,7 @@ The decision for service owners is who gets it. Microsoft's Manage Copilot Chat 
 
 **Licence.** Microsoft's [Teams AI overview](https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview) lists the Copilot Chat app among Teams AI features that don't require extra licences, just a Microsoft 365 subscription and a Teams licence (Microsoft Business Basic, Standard or Premium, or Microsoft 365 E3/E5/F1/F3/A3/A5/G3/G5, with Teams Enterprise or Teams Enterprise (EEA)). The [Copilot requirements page](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements) says a Microsoft Copilot licence isn't required for Copilot Chat. A Microsoft Copilot licence upgrades the experience to one grounded in work data.
 
-**Meters.** Microsoft's [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) says declarative agents grounded in instructions and public websites are included with Copilot Chat, and access to custom or other agents is pay-as-you-go only. No charge specific to using Copilot Chat in Teams chats or meetings is published.
+**Meters.** For the Copilot Chat (Basic) experience, Microsoft's [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) says declarative agents grounded in instructions and public websites are included, and access to custom or other agents is pay-as-you-go only. No charge specific to using Copilot Chat in Teams chats or meetings is published.
 
 **Limits.** Microsoft's [November 2026 partner announcement](https://learn.microsoft.com/partner-center/announcements/2026-november#copilot-chat-limits-for-users-without-a-microsoft-365-copilot-license) says fair use limits for additional Copilot Chat features apply to users without a Microsoft 365 Copilot licence using Copilot Chat on web, desktop and mobile apps, that admins can't view or adjust them, and that Microsoft doesn't publish the specific limits.
 
@@ -220,12 +224,4 @@ The decision for service owners is who gets it. Microsoft's Manage Copilot Chat 
 risk: Medium. Copilot Chat can use content a user has open in Teams, but it stays inside the Microsoft 365 service boundary and is governed by the Copilot app's allow, block and availability settings in the Teams admin center.
 cost: Low. Microsoft's Teams AI overview lists the Copilot Chat app among features that need no extra licence beyond Microsoft 365 and Teams; the cost is admin time. For Copilot Chat (Basic) users without the Copilot add-on, work-data agents are pay-as-you-go.
 impact: High. Copilot Chat is pinned by default in Microsoft 365 apps and now appears where most users spend their day: Teams chats, channels, calls and meetings.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Meters / licensing: Access to custom or other agents is pay-as-you-go only, without a licence qualification. | Found: Includes access to agents that use web and work data (Microsoft Graph and Work IQ). | Fix: Replace the meters paragraph's first sentence with: "For the Copilot Chat (Basic) experience, Microsoft's Copilot overview says declarative agents grounded in instructions and public websites are included, and access to custom or other agents is pay-as-you-go only." Keep the existing Copilot overview citation. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].governs; Governance guidance; Governance controls table / applicability: The Copilot Chat usage report covers Teams use by users without a Microsoft Copilot licence. | Found: The report currently supports only users without a Microsoft Copilot license who interact with Copilot Chat in Teams | Fix: After the Graph usage-report paragraph, add: "The Copilot Chat usage-report page says it covers only users without a Microsoft Copilot licence; the Copilot overview's 'Track and increase Copilot adoption' section instead describes that report as applying to all licences." Cite https://learn.microsoft.com/copilot/plan/copilot-overview#track-and-increase-copilot-adoption for the conflicting description. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage
 -->

@@ -133,18 +133,20 @@ changes:
     note: "Corrected after verification: the spending-policy row note now names the request-body properties and the group-scope @odata.type, with permissions moved to the notes; record dates updated to preview December CY2026 and target January CY2027."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 108 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 103 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-05"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 108
-  confirmed: 108
+  claims: 103
+  confirmed: 102
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "94076867977bac99e09203db87c8a7f1"
 ---
 
@@ -246,4 +248,10 @@ The Cost Management Graph APIs are in beta, and Microsoft says APIs under /beta 
 risk: Medium. Tasks that run beyond a single request extend how long an agent acts on Microsoft 365 data; token lifetime, task-result storage and task-specific audit events are not documented.
 cost: Variable. Work IQ API use consumes Copilot Credits shared with other services; Microsoft has not published whether long-running tasks are priced differently.
 impact: Low. The roadmap lists the Developer platform; Microsoft has not stated what happens on arrival.
+-->
+
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: paragraph after the table / role: Creating a spending policy requires the Billing Administrator or Global Administrator role without distinguishing delegated from application access. | Found: For delegated access, the signed-in user must have the Billing Administrator or Global Administrator directory role. Application calls must pass the application authorization checks. | Fix: Replace 'Creating a spending policy also requires the Billing Administrator or Global Administrator role.' with 'For delegated access, creating a spending policy requires the signed-in user to have the Billing Administrator or Global Administrator directory role. Application calls must pass application authorization checks.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create
 -->

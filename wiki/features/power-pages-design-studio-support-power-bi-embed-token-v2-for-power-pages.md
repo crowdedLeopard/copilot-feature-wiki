@@ -12,13 +12,13 @@ platforms: ["Web"]
 targetDate: "July CY2026"
 previewDate: null
 risk: "medium"
-cost: "medium"
+cost: "variable"
 impact: "medium"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "add-on"
-  notes: "Learn says embedding through the Power BI Embedded service needs \"an appropriate Power BI Embedded license\" and a Power BI licence. No licence or price specific to Embed Token v2 is published at the time of writing (November 2026)."
+  model: "mixed"
+  notes: "Learn says embedding through the Power BI Embedded service needs \"an appropriate Power BI Embedded license\" and a Power BI licence. Power BI Embedded is available through Azure and bills hourly by deployed node type while the resource is active, even without usage; pausing the resource stops billing."
 audiences: ["power-platform-admin","maker","security"]
 tags: ["power-pages","power-bi","design-studio","analytics","semantic-model","power-platform-admin-center"]
 sources:
@@ -42,6 +42,9 @@ sources:
     kind: "learn"
   - title: "Developer tenant settings"
     url: "https://learn.microsoft.com/fabric/admin/service-admin-portal-developer"
+    kind: "learn"
+  - title: "Frequently asked questions about Power BI Embedded"
+    url: "https://learn.microsoft.com/power-bi/developer/embedded/embedded-faq"
     kind: "learn"
 videos: []
 related: ["power-pages-first-class-support-for-connector-apis-in-power-pages","power-pages-administration-and-governance-configure-site-analytics-and-server-logging"]
@@ -80,19 +83,23 @@ changes:
     note: "Correction: Learn now states Power Pages supports Embed Token v2 and paginated reports, so the outdated v1 and paginated-limitation statements, the model-schema error claims and the related open question were removed."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 53 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-05"
+    note: "Correction: cost is now variable and licensing mixed, citing Power BI Embedded's hourly Azure billing; Scope names the XMLA prerequisites for paginated reports on a semantic model; the Embed content in apps path is completed."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 50
+  claims: 69
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 3
-  attempts: 2
-  hash: "36cf72543c14fd07641f3d7756d8484b"
+  contradicted: 1
+  attempts: 0
+  hash: "c8d9c2b1b6e6b0c74b4599af9c44c421"
 ---
 
 ## What's changing
@@ -135,6 +142,8 @@ Microsoft has not stated what happens on arrival or whether existing embeds chan
 
 The Power Pages page "Set up Power BI integration" says you must have an appropriate Power BI licence, and that to use the Power BI Embedded service you must have an appropriate Power BI Embedded licence. It tells administrators to review capacity planning and pricing for Power BI Embedded.
 
+The Power BI page "[Frequently asked questions about Power BI Embedded](https://learn.microsoft.com/power-bi/developer/embedded/embedded-faq)" says Power BI Embedded is available through Azure and bills on a predictable hourly rate based on the type of node(s) deployed. You are billed as long as the resource is active, even if there is no usage, and you need to pause the resource to stop billing.
+
 For paginated reports embedded for your customers, the Power BI page "Embed Power BI paginated reports" says that when a Power BI semantic model is the data source, the paginated report and the semantic model must reside in a Premium per capacity or Embedded workspace. That is Power BI's general rule, not a statement about Power Pages.
 
 Not yet published: any licence, meter or price specific to Embed Token v2 in Power Pages, and whether the roadmap's scenarios need more than the licences above. Indirect cost is maker and admin time to rebuild or retest embeds.
@@ -143,7 +152,7 @@ Not yet published: any licence, meter or price specific to Embed Token v2 in Pow
 
 The roadmap record lists the Worldwide (Standard Multi-Tenant) cloud and the Web platform, at General Availability with status Launched. It lists no other cloud; the record does not say the feature is unavailable elsewhere.
 
-People affected are makers who add Power BI components or Liquid tags to Power Pages sites, and the visitors of those pages. Learn's prerequisites for embedding include Power BI visualization enabled on the site, the Enable Power BI Embedded service for Embed for your customers, selected workspaces, and the Power BI Embed content in apps setting. Whether v2 needs anything further is not documented.
+People affected are makers who add Power BI components or Liquid tags to Power Pages sites, and the visitors of those pages. Learn's prerequisites for embedding include Power BI visualization enabled on the site, the Enable Power BI Embedded service for Embed for your customers, selected workspaces, and the Power BI Embed content in apps setting. For customer-embedded paginated reports using a Power BI semantic model, Power BI also requires Allow XMLA endpoints and Analyze in Excel with on-premises datasets to be enabled and the capacity XMLA endpoint set to Read Only or Read Write ([Embed Power BI paginated reports](https://learn.microsoft.com/power-bi/developer/embedded/embed-paginated-reports)).
 
 ## Governance guidance
 
@@ -177,7 +186,7 @@ Power BI embedding is switched on per site, not per token version. The Power Pla
 
 The Power Pages admin API page lists operations for sites such as start, stop, WAF and site visibility, and no Power BI operation at the time of writing (November 2026), so the site toggles are not documented as scriptable.
 
-The Power BI Embed content in apps tenant setting sits in Fabric's developer tenant settings, where Learn says you must be a Fabric administrator to manage Power BI developer settings. The path is OneLake catalog > Govern > Configurations > Tenant settings, as the Developer tenant settings page gives it. Disabling it stops a portal rendering embedded Power BI content.
+The Power BI Embed content in apps tenant setting sits in Fabric's developer tenant settings, where Learn says you must be a Fabric administrator to manage Power BI developer settings. The path is OneLake catalog > Govern > Configurations > Tenant settings > Embed content in apps, as the Developer tenant settings page gives it. Disabling it stops a portal rendering embedded Power BI content.
 
 ## Open questions
 
@@ -187,16 +196,12 @@ The Power BI Embed content in apps tenant setting sits in Fabric's developer ten
 
 <!-- rationale
 risk: Medium. The roadmap says one v2 token can grant access to several reports and datasets, and Learn says an Embed for your customers report on an anonymous page can be viewed by anyone; page permissions and Power BI roles are the documented limits.
-cost: Medium. Learn says the Power BI Embedded service needs an appropriate Power BI Embedded licence and points to capacity planning and pricing; Microsoft has not published any separate charge for Embed Token v2 itself.
+cost: Variable. Power BI Embedded bills through Azure at an hourly rate based on deployed node type while the resource is active, even without usage; no separate Power Pages Embed Token v2 charge is published.
 impact: Medium. Makers who embed Power BI content and the visitors of those pages notice it; nothing on the roadmap item or on Learn changes the experience for users of sites that do not embed Power BI.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.model / licensing: The licensing model is add-on. | Found: Power BI Embedded bills on a predictable hourly rate based on the type of node(s) deployed. You're billed as long as your resource is active, even if there's no usage. You need to pause your resource to stop billing. | Fix: Set licensing.model to 'mixed' to reflect the Power BI licence and Azure-billed Embedded capacity. Add to licensing.notes: 'Power BI Embedded is available through Azure and bills hourly by deployed node type while the resource is active, even without usage; pausing the resource stops billing.' Cite https://learn.microsoft.com/power-bi/developer/embedded/embedded-faq. | Source: https://learn.microsoft.com/power-bi/developer/embedded/embedded-faq
-- [contradicted, blocker] Scope / absence: Whether v2 needs prerequisites beyond the site visualization, Embedded service, selected workspaces and Embed content in apps is not documented. | Found: Make sure the tenant setting Allow XMLA endpoints and Analyze in Excel with on-premises datasets is enabled. In the Power BI portal, set the XMLA endpoint to Read Only or Read Write | Fix: Replace 'Whether v2 needs anything further is not documented' with 'For customer-embedded paginated reports using a Power BI semantic model, Power BI also requires Allow XMLA endpoints and Analyze in Excel with on-premises datasets to be enabled and the capacity XMLA endpoint set to Read Only or Read Write.' Cite https://learn.microsoft.com/power-bi/developer/embedded/embed-paginated-reports. | Source: https://learn.microsoft.com/power-bi/developer/embedded/embed-paginated-reports
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The medium cost rating treats the required Embedded service as an add-on rather than Azure-metered consumption. | Found: Page: cost: medium; Medium. Learn says the Power BI Embedded service needs an appropriate Power BI Embedded licence. Microsoft: Power BI Embedded bills on a predictable hourly rate based on the type of node(s) deployed. | Fix: Set cost to 'variable'. Replace the cost rationale with 'Variable. Power BI Embedded bills through Azure at an hourly rate based on deployed node type while the resource is active, even without usage; no separate Power Pages Embed Token v2 charge is published.' Add the same hourly billing statement to Cost and licensing and cite https://learn.microsoft.com/power-bi/developer/embedded/embedded-faq. | Source: https://learn.microsoft.com/power-bi/developer/embedded/embedded-faq
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / admin-path: OneLake catalog > Govern > Configurations > Tenant settings reaches the page containing Embed content in apps. | Found: These settings are configured in OneLake catalog > Govern > Configurations > Tenant settings. Embed content in apps | Fix: Complete the printed path as 'OneLake catalog > Govern > Configurations > Tenant settings > Embed content in apps', as documented at https://learn.microsoft.com/fabric/admin/service-admin-portal-developer. | Source: https://learn.microsoft.com/fabric/admin/service-admin-portal-developer
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist asks readers to take stock of Access type and roles, but neither control appears in the table. | Found: record which Access type and roles they used. ... Controls table: Whether Power BI visualization and the Power BI Embedded service are enabled on a site; Which Embed Token version (v1 or v2) a site's Power BI embeds use. | Fix: Replace the pilot bullet with: 'Ask makers to pilot one paginated or multi-report embed on a non-production site.' This removes the unmatched control-inventory instruction without adding rows.
 -->

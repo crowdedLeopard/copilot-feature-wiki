@@ -132,15 +132,17 @@ changes:
     note: "Corrected after verification: default state is now on for users under spending policies with Auto-apply new services enabled, action is act-now for the December rollout, control paths extended, and the December 2026 EU Data Boundary change for Claude models added."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-05"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 100
+  claims: 107
+  confirmed: 107
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -244,8 +246,8 @@ cost: Variable. The meter is Copilot Credits, consumed per interaction under usa
 impact: Medium. Licensed users with usage-based billing enabled and credits gain extra model choices; users already under a spending policy with Auto-apply new services on get them with no new enablement action. Others have no access until it is enabled.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Spending policies are edited at Microsoft 365 admin center > Copilot > Cost Management > Configuration > policy. | Found: Select the Configuration tab. Select the spending policy you want to edit. The spending policy details fly-out opens, where you can modify its settings. | Fix: Extend controls[0].ui.path and the rendered route to 'Copilot > Cost Management > Configuration > policy > Spending limits'. Add to its note: 'Alerts and Email alert settings are also available in the policy details fly-out.' The cited Edit spending policy section documents these settings. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Spending policies are edited at Microsoft 365 admin center > Copilot > Cost Management > Configuration > policy. | Found: Select the Configuration tab. Select the spending policy you want to edit. The spending policy details fly-out opens, where you can modify its settings. | Fix: Extend controls[0].ui.path and the rendered route to 'Copilot > Cost Management > Configuration > policy > Spending limits'. Add to the row note: 'Alerts and Email alert settings are also available in the policy details fly-out.' These settings are documented in the Edit spending policy section at https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
 -->

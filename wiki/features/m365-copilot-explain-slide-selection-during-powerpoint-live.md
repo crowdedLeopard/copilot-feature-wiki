@@ -46,6 +46,9 @@ sources:
   - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
     kind: "learn"
+  - title: "Connected experiences in Office"
+    url: "https://learn.microsoft.com/microsoft-365-apps/privacy/connected-experiences"
+    kind: "learn"
   - title: "Whether a user can share presentations through PowerPoint Live, where attendees use this feature (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing"
     kind: "learn"
@@ -87,7 +90,7 @@ controls:
     note: "Microsoft Learn documents no setting specific to this feature at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-05"
 roadmapModified: "2026-06-22T23:00:47"
 changes:
   - date: "2026-12-03"
@@ -104,19 +107,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-05"
+    note: "Narrowed the connected-experiences policy note to name PowerPoint Designer and Translator rather than every content-analysing experience; removed the open question on Copilot interaction history, which Microsoft's privacy page answers."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 47
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "9435ee8d35a23b92c24e85862535720d"
+  contradicted: 0
+  attempts: 0
+  hash: "b643129a0d81e10eaff498538eb772de"
 ---
 
 ## What's changing
@@ -195,7 +202,7 @@ The release notes give no admin step before attendees can use it, and Microsoft 
 Microsoft Learn documents no setting that turns this feature on or off by itself at the time of writing (December 2026). The two controls in the table are broader:
 
 - The **PowerPoint Live** meeting policy decides who can share a presentation through PowerPoint Live. It is a per-user policy on the presenter; a user whose policy turns it off can still view presentations that others share. External participants, including anonymous, guest and external access users, inherit the meeting organiser's policy.
-- The **Allow the use of connected experiences in Office that analyze content** policy makes Microsoft Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word when it is turned off (when running the most current version of these apps on Windows, Mac, iOS or Android devices), and it switches off every other connected experience that analyses content (PowerPoint Designer and Translator among them). Microsoft's list of apps does not name Teams, and Microsoft does not say whether an attendee's PowerPoint Live view counts as PowerPoint for this policy.
+- The **Allow the use of connected experiences in Office that analyze content** policy makes Microsoft Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word when it is turned off (when running the most current version of these apps on Windows, Mac, iOS or Android devices), and it also switches off connected experiences such as PowerPoint Designer and Translator. Microsoft's list of apps does not name Teams, and Microsoft does not say whether an attendee's PowerPoint Live view counts as PowerPoint for this policy.
 
 The meeting policy is managed in the Teams admin center; the privacy policy through Group Policy, Cloud Policy or the registry.
 
@@ -204,18 +211,11 @@ The meeting policy is managed in the Teams admin center; the privacy policy thro
 - Does the feature need the Microsoft 365 Copilot add-on licence, or do users with Microsoft 365 Copilot (Basic) get it too? Watch the Microsoft 365 Copilot release notes and the Microsoft Copilot service description.
 - Will Microsoft add an admin or presenter setting to turn off Copilot explanations in a PowerPoint Live session? Watch Message center.
 - Does the Allow the use of connected experiences in Office that analyze content policy reach the attendee's PowerPoint Live view, or only the PowerPoint app?
-- Does Copilot draw on anything beyond the selected slide text when it explains it, and is the interaction kept in the attendee's Copilot history?
+- Does Copilot draw on anything beyond the selected slide text when it explains it?
 - Can external and guest attendees use it in your meetings, and under whose licence?
 
 <!-- rationale
 risk: Low. Copilot explains slide text the attendee can already see in the meeting, and Microsoft says the content is processed within the meeting environment.
 cost: Medium. Budget for Copilot licensing for intended attendees who are not already entitled, plus presenter and attendee communications; entitlement for Microsoft 365 Copilot (Basic) users is not yet published.
 impact: Medium. Attendees of PowerPoint Live meetings on Windows desktop see a new option, and presenters may field questions shaped by Copilot's explanations.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: second bullet / applicability: The content-analysis privacy policy switches off every other connected experience that analyses content. | Found: Starting with Version 2406 of Microsoft 365 Apps, these connected experiences are no longer managed by privacy controls for connected experiences. Instead, these connected experiences can be managed by using existing security controls available in Microsoft Purview portals. | Fix: Replace 'and it switches off every other connected experience that analyses content (PowerPoint Designer and Translator among them)' with 'and it also switches off connected experiences such as PowerPoint Designer and Translator'. The exceptions include automatic sensitivity labelling and Microsoft Purview DLP policy tips, as documented at https://learn.microsoft.com/microsoft-365-apps/privacy/connected-experiences; do not claim universal coverage. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/connected-experiences
-- [contradicted, blocker] Open questions: interaction history / absence: Whether the interaction is kept in the attendee's Copilot history is an unanswered question. | Found: When a user interacts with Microsoft Copilot (using apps such as Word, PowerPoint, Excel, OneNote, Loop, or Whiteboard), we store data about these interactions. The stored data includes the user's prompt and Copilot's response | Fix: Remove ', and is the interaction kept in the attendee's Copilot history' from the fourth Open questions bullet, leaving 'Does Copilot draw on anything beyond the selected slide text when it explains it?' Microsoft's general interaction-storage rule already covers Microsoft Copilot interactions and identifies the record as the user's Copilot activity history at https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy#data-stored-about-user-interactions-with-microsoft-copilot. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
 -->

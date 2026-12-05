@@ -3,7 +3,7 @@
   "roadmapId": 582585,
   "title": "Outlook for iOS and Android: custom MailTips set in Exchange Online",
   "status": "verified-with-gaps",
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,18 +14,40 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 49,
-    "confirmed": 49,
-    "unconfirmed": 0,
+    "claims": 66,
+    "confirmed": 65,
+    "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
-    "major": 0,
-    "minor": 2
+    "major": 1,
+    "minor": 3
   },
-  "summary": "The briefing passes: its roadmap facts, commands and licensing model are supported, and the mobile-specific gaps remain undocumented. Minor corrections should restore the recipient-tab step in the admin path and acknowledge conflicting Microsoft descriptions of the Limited partner-sharing level.",
+  "summary": "The briefing passes: its roadmap facts, actionable controls and included licensing are supported, and the refreshed permissions page still has no MailTips entry. Narrow the unverified statement that MailTips never stop sending, restore the mailbox-tab step, and qualify partner sharing for conflicting Limited descriptions and Microsoft's cross-tenant policy migration.",
   "claims": [
     {
       "n": 1,
+      "where": "front matter: roadmapId; sources",
+      "type": "record",
+      "claim": "This briefing concerns roadmap item 582585.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 582585",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: products; sources",
+      "type": "record",
+      "claim": "The roadmap identifies the product as Outlook and the item as Outlook: Custom MailTips.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Outlook: Custom MailTips\", \"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The feature is In development.",
@@ -36,21 +58,21 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 4,
       "where": "front matter: targetDate; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap target is January CY2027.",
+      "claim": "The roadmap target is January CY2027, not a committed availability date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\"",
+      "quote": "\"targetDate\": \"January CY2027\", \"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 3,
+      "n": 5,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -58,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -69,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
@@ -80,10 +102,43 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The listed platforms are Android and iOS.",
+      "claim": "Android is a listed platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"iOS\"]",
@@ -91,10 +146,32 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "title; summary; What's changing; Scope; Governance guidance; rationale: impact",
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Microsoft plans Outlook for iOS and Android support for custom MailTips configured in Exchange Online.",
+      "claim": "iOS is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-12-04T00:17:04.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-04T00:17:04\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "title; summary; What's changing; Scope; Governance guidance; rationale: risk and impact",
+      "type": "record",
+      "claim": "Microsoft plans mobile Outlook support for custom MailTips already configured by the organisation in Exchange Online.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Outlook for iOS and Android will support custom MailTips configured by your organization in Exchange Online.",
@@ -102,21 +179,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing; Risk assessment: Data exposure; Governance controls; rationale: risk",
-      "type": "behaviour",
-      "claim": "Custom MailTips are administrator-configured text attached to recipients, rather than newly generated recipient content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
-      "quote": "To configure a MailTip for a recipient, use the following syntax:\nSet-<RecipientType> <RecipientIdentity> -MailTip \"<MailTip text>\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
+      "n": 15,
       "where": "What's changing",
       "type": "record",
-      "claim": "The planned messages provide information about recipients while users compose email to help them decide before sending.",
+      "claim": "The roadmap says the tips provide recipient information during email composition to help users decide before sending.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "These messages provide users with additional information about recipients while composing an email, helping them make informed decisions before sending.",
@@ -124,21 +190,54 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "Learn lists Outlook for iOS and Android among MailTips clients.",
+      "n": 16,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether mobile custom MailTips appear without administrator action.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips",
-      "quote": "The following messaging clients support MailTips:\n- Outlook on the web (formerly known as Outlook Web App)\n- Microsoft Outlook 2010 or later for Microsoft Windows\n- Outlook for iOS and Android",
+      "source": null,
+      "quote": "Searched: Outlook iOS Android custom MailTips enable default rollout; custom MailTips Outlook iOS Android default automatically rollout. Read roadmap, MailTips, custom configuration and mobile app configuration; no mobile-custom default stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 17,
+      "where": "summary; Why it matters",
+      "type": "absence",
+      "claim": "No new setting or change to an existing setting is announced for this roadmap feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS Android custom MailTips enable default rollout app configuration; custom MailTips Outlook iOS Android disable app configuration PowerShell Graph. Read roadmap, custom MailTips, mobile configuration and Exchange TCM reference.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Custom MailTip text is configured and stored on the recipient in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
+      "quote": "The text is automatically added to the MailTipTranslations property of the recipient as the default value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope: Recipients",
+      "type": "availability",
+      "claim": "Custom MailTips can be created for all types of recipients, including mailboxes, contacts and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
+      "quote": "In addition to the built-in MailTips that are available, you can create custom MailTips for all types of recipients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "availability",
-      "claim": "Learn currently lists Outlook and Outlook on the web, but not mobile, for custom MailTips.",
+      "claim": "Learn currently lists Outlook and Outlook on the web, not mobile Outlook, for the Custom MailTip.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips",
       "quote": "| Custom | Outlook <br> Outlook on the web | The sender adds an internal recipient that has a custom MailTip configured.",
@@ -146,7 +245,18 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 21,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Learn lists Outlook for iOS and Android among clients supporting MailTips.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips",
+      "quote": "The following messaging clients support MailTips: ... Outlook for iOS and Android",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "What's changing",
       "type": "availability",
       "claim": "Learn lists Outlook for iOS and Android for Automatic Replies MailTips.",
@@ -157,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 23,
       "where": "What's changing",
       "type": "availability",
       "claim": "Learn lists Outlook for iOS and Android for External Recipients MailTips.",
@@ -168,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 24,
       "where": "What's changing",
       "type": "availability",
       "claim": "Learn lists Outlook for iOS and Android for Large Audience MailTips.",
@@ -179,54 +289,87 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether mobile custom MailTips appear without administrator action.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook iOS Android custom MailTips default enabled licensing configuration; Outlook iOS Android custom MailTips mobile rollout automatically default permissions translation layout licensing price. Read roadmap, MailTips, custom configuration and mobile app configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "summary; What's changing; Why it matters",
-      "type": "absence",
-      "claim": "Microsoft has not documented the new mobile custom-MailTip behaviour or announced a change to existing settings.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook iOS Android custom MailTips default enabled licensing configuration. Opened MailTips in Exchange Online, Configure custom MailTips and the mobile app configuration page; only existing desktop/web custom support and mobile External Recipients settings are described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "No new permission or identity is described for this mobile feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook iOS Android custom MailTips mobile rollout automatically default permissions translation layout licensing price. Read roadmap, MailTips, custom configuration and Feature permissions; no mobile-feature-specific permission or identity is described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 25,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "A MailTip informs the sender rather than itself stopping the message.",
+      "claim": "A custom MailTip can explain a distribution group's purpose to reduce misuse.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips",
-      "quote": "Using the information in the MailTip, the user can adjust the message to avoid undesirable situations or non-delivery reports (also known as NDRs or bounce messages).",
+      "quote": "For example, you can create a custom MailTip for a distribution group explaining its purpose to reduce its misuse.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "Risk assessment: Change & support; Governance guidance",
+      "n": 26,
+      "where": "Risk assessment: Data exposure; controls[3].governs; Governance controls",
+      "type": "applicability",
+      "claim": "Custom MailTips can be returned to senders in a partner organisation through an organisation relationship.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/manage-mailtips-for-organization-relationships",
+      "quote": "By default, when you enable MailTips for an organizational relationship, the following recipient-specific MailTips are returned for all users: ... Custom MailTip",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[3].note; Risk assessment: Data exposure; Governance controls table",
       "type": "behaviour",
-      "claim": "Exchange Online limits a MailTip to 175 displayed characters.",
+      "claim": "Limited returns only Automatic Replies, Oversize Message, Restricted Recipient and Mailbox Full.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/manage-mailtips-for-organization-relationships",
+      "quote": "This example configures the organizational relationship so that only the Automatic Replies, Oversize Message, Restricted Recipient, and Mailbox Full MailTips are returned.",
+      "severity": "minor",
+      "fix": "Replace the enumerated Limited lists in controls[3].note, the Data exposure bullet and the rendered table with 'Limited excludes custom MailTips.' The cited procedure supports its list, but https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips-over-organization-relationships lists Mailbox Full as unavailable with Limited and External Recipients as available. Both pages agree on the replacement."
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Setting an organisation relationship's MailTipsAccessLevel to Limited excludes custom MailTips.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/manage-mailtips-for-organization-relationships",
+      "quote": "This example configures the organizational relationship so that only the Automatic Replies, Oversize Message, Restricted Recipient, and Mailbox Full MailTips are returned. ... Set-OrganizationRelationship \"Contoso Online\" -MailTipsAccessLevel Limited",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No new permission or identity is described for mobile custom MailTips.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: custom MailTips Outlook iOS Android default automatically rollout permissions layout translation. Read roadmap, MailTips, custom configuration, mobile configuration and Feature permissions; no new mobile-custom permission or identity described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "A MailTip is an informative message displayed to the sender while composing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips",
+      "quote": "MailTips are informative messages displayed to users while they're composing a message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "A MailTip does not stop the message.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: MailTips don't prevent sending; MailTips do not prevent sending messages informative; MailTips block sending informational; MailTips prevent sending. Read Exchange Online MailTips and returned policy-tip excerpts; no explicit nonblocking statement found.",
+      "severity": "major",
+      "fix": "Replace the Autonomy & actions bullet with 'MailTips are informative messages displayed to users while they compose a message.' This is stated at https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips."
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Exchange Online limits a custom MailTip to 175 displayed characters.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
       "quote": "The length of a MailTip can't exceed 175 displayed characters.",
@@ -234,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 33,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Exchange automatically adds HTML tags to custom MailTip text.",
+      "claim": "HTML tags are automatically added to custom MailTip text.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
       "quote": "HTML tags are automatically added to the text.",
@@ -245,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 34,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Additional HTML tags in the MailTip are not supported.",
+      "claim": "Additional HTML tags in a custom MailTip are unsupported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
       "quote": "Additional HTML tags in the MailTip aren't supported.",
@@ -256,21 +399,21 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 35,
       "where": "Risk assessment: Change & support",
       "type": "absence",
-      "claim": "The mobile layout of custom MailTips is not documented.",
+      "claim": "The mobile apps' layout of custom MailTip text is not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook iOS Android custom MailTips mobile rollout automatically default permissions translation layout licensing price. Read MailTips, custom configuration and mobile app configuration; no custom mobile layout is described.",
+      "quote": "Searched: custom MailTips Outlook iOS Android default automatically rollout permissions layout translation. Read roadmap, MailTips, custom configuration and mobile configuration; no mobile-custom layout specification found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Risk assessment: Change & support",
+      "n": 36,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Recipient custom MailTips are shown during composition, except that they are suppressed when the sender cannot send to that recipient.",
+      "claim": "Custom MailTips are not displayed when the sender is not allowed to send to the recipient.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips",
       "quote": "Custom MailTips aren't displayed if the sender isn't allowed to send messages to the recipient (the Restricted Recipient MailTip is displayed instead).",
@@ -278,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 37,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "MailTips for individual group members are not evaluated when a message is addressed to a distribution group.",
+      "claim": "Individual members' MailTips are not evaluated when a message is addressed to a distribution group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips",
       "quote": "When a message is addressed to a distribution group, the MailTips for individual recipients that are members of that distribution group aren't evaluated.",
@@ -289,131 +432,142 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Risk assessment: Data exposure; controls[3]; Governance guidance",
-      "type": "applicability",
-      "claim": "Custom MailTips can be returned to partner senders through an organisation relationship.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/manage-mailtips-for-organization-relationships",
-      "quote": "By default, when you enable MailTips for an organizational relationship, the following recipient-specific MailTips are returned for all users:\n- Automatic Replies\n- Mailbox Full\n- Custom MailTip",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[3].note; Risk assessment: Data exposure; Governance controls table",
-      "type": "behaviour",
-      "claim": "Limited returns only Automatic Replies, Oversize Message, Restricted Recipient and Mailbox Full, excluding custom MailTips.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/manage-mailtips-for-organization-relationships",
-      "quote": "This example configures the organizational relationship so that only the Automatic Replies, Oversize Message, Restricted Recipient, and Mailbox Full MailTips are returned.\nSet-OrganizationRelationship \"Contoso Online\" -MailTipsAccessLevel Limited",
-      "severity": "minor",
-      "fix": "Replace the enumerated Limited lists in the row note and Data exposure bullet with 'Limited excludes custom MailTips.' The cited procedure supports its list, but https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips-over-organization-relationships instead lists Mailbox Full as unavailable with Limited and External Recipients as available. Both pages agree that Limited excludes custom MailTips."
-    },
-    {
-      "n": 27,
-      "where": "front matter: licensing; Cost and licensing; rationale: cost",
+      "n": 38,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "MailTips are included among Exchange Online Recipients features in the plan availability table.",
+      "claim": "MailTips are included among Exchange Online's licensed Recipients features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
-      "quote": "These features are available for all Business (basic, standard, and premium), Enterprise (E1, E3, E5 and F3) and Exchange Online plans (1, 2 and Kiosk)\nCapacity alerts, Clutter, MailTips Inbox rules, Resource mailboxes, Out-of-office replies",
+      "quote": "These features are available for all Business (basic, standard, and premium), Enterprise (E1, E3, E5 and F3) and Exchange Online plans (1, 2 and Kiosk) ... | Recipients | Capacity alerts, Clutter, MailTips",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 39,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Exchange Online feature availability table includes standalone plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Feature availability (including standalone plans)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has published no licence, meter or charge specific to mobile custom MailTips.",
+      "claim": "Microsoft publishes no licence specific to custom MailTips in Outlook for iOS and Android.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook iOS Android custom MailTips default enabled licensing configuration; \"Outlook\" \"custom MailTips\" \"licensing\". Read Exchange Online service description, custom MailTips configuration and mobile FAQ licensing excerpt; no mobile-custom-MailTips-specific entitlement or meter.",
+      "quote": "Searched: Outlook iOS Android custom MailTips licensing price meter Exchange Online MailTips included. Read Exchange Online service description, MailTips, custom configuration, mobile configuration and mobile FAQ licensing excerpt; no mobile-custom licence found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Scope: Who configures it",
-      "type": "role",
-      "claim": "The custom MailTips configuration page refers to a MailTips entry on Feature permissions in Exchange Online.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
-      "quote": "For information on the permissions you need, see the \"MailTips\" entry in the Feature permissions in Exchange Online article.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Scope: Who configures it; Open questions",
+      "n": 41,
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The cited Feature permissions page has no entry named MailTips.",
+      "claim": "Microsoft publishes no meter specific to mobile custom MailTips.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: site:learn.microsoft.com/exchange/permissions-exo/feature-permissions \"MailTips\". Opened and read the complete Feature permissions in Exchange Online page, including its feature table; no MailTips entry appears.",
+      "quote": "Searched: Outlook iOS Android custom MailTips licensing price meter Exchange Online MailTips included. Read service description, MailTips, custom configuration, mobile configuration and mobile FAQ licensing excerpt; no mobile-custom meter found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Scope: Who configures it",
-      "type": "role",
-      "claim": "The Feature permissions page lists Organization Management and Recipient Management for Recipients.",
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no charge specific to mobile custom MailTips.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/permissions-exo/feature-permissions",
-      "quote": "| Recipients | Organization Management <br> Recipient Management |",
+      "source": null,
+      "quote": "Searched: Outlook iOS Android custom MailTips licensing price meter Exchange Online MailTips included. Read service description, MailTips, custom configuration, mobile configuration and mobile FAQ licensing excerpt; no mobile-custom charge found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 43,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
       "claim": "The EAC mailbox MailTip path is Recipients > Mailboxes > mailbox > Others > Manage mail tip.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
-      "quote": "In the EAC, go to Recipients > Mailboxes.\nSelect any of the following recipient tabs based on the recipient type:\n- Mailboxes\n- Resources\n- Contacts\nIn the User mailbox details flyout that opens, go to Others > Manage mail tip.",
+      "quote": "In the EAC, go to Recipients > Mailboxes. ... Select any of the following recipient tabs ... Mailboxes ... In the User mailbox details flyout that opens, go to Others > Manage mail tip.",
       "severity": "minor",
-      "fix": "Use 'Recipients > Mailboxes > Mailboxes > mailbox > Others > Manage mail tip' in controls[0].ui.path and the rendered table. The second Mailboxes is the recipient-type tab selected before the individual mailbox; all printed steps are otherwise correct."
+      "fix": "Set controls[0].ui.path and the rendered mailbox path to 'Recipients > Mailboxes > Mailboxes > mailbox > Others > Manage mail tip'. The omitted second Mailboxes is the recipient-list tab; the printed steps otherwise lead to the correct control."
     },
     {
-      "n": 33,
+      "n": 44,
       "where": "controls[0].api; Governance controls table",
       "type": "command",
       "claim": "Set-Mailbox <RecipientIdentity> -MailTip \"<MailTip text>\" configures the recipient's custom MailTip.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
-      "quote": "Set-<RecipientType> <RecipientIdentity> -MailTip \"<MailTip text>\"\nSet-Mailbox \"Help Desk\" -MailTip \"A Help Desk representative will contact you within 2 hours.\"",
+      "quote": "Set-<RecipientType> <RecipientIdentity> -MailTip \"<MailTip text>\" ... Set-Mailbox \"Help Desk\" -MailTip \"A Help Desk representative will contact you within 2 hours.\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 45,
       "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "Other recipient types use Set-MailUser, Set-MailContact, Set-DistributionGroup or Set-DynamicDistributionGroup.",
+      "claim": "Set-MailUser configures custom MailTips for mail users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
-      "quote": "Set-<RecipientType> <RecipientIdentity> -MailTip \"<MailTip text>\"\n<RecipientType> can be any type of recipient. For example, Mailbox, MailUser, MailContact, DistributionGroup, or DynamicDistributionGroup.",
+      "quote": "Set-<RecipientType> <RecipientIdentity> -MailTip \"<MailTip text>\" ... <RecipientType> can be any type of recipient. For example, Mailbox, MailUser, MailContact, DistributionGroup, or DynamicDistributionGroup.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[0].note; Governance controls",
+      "n": 46,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "Set-MailContact configures custom MailTips for mail contacts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
+      "quote": "Set-<RecipientType> <RecipientIdentity> -MailTip \"<MailTip text>\" ... <RecipientType> can be any type of recipient. For example, Mailbox, MailUser, MailContact, DistributionGroup, or DynamicDistributionGroup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "Set-DistributionGroup configures custom MailTips for distribution groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
+      "quote": "Set-<RecipientType> <RecipientIdentity> -MailTip \"<MailTip text>\" ... <RecipientType> can be any type of recipient. For example, Mailbox, MailUser, MailContact, DistributionGroup, or DynamicDistributionGroup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "Set-DynamicDistributionGroup configures custom MailTips for dynamic distribution groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
+      "quote": "Set-<RecipientType> <RecipientIdentity> -MailTip \"<MailTip text>\" ... <RecipientType> can be any type of recipient. For example, Mailbox, MailUser, MailContact, DistributionGroup, or DynamicDistributionGroup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].note; Governance controls table and prose",
       "type": "behaviour",
       "claim": "Additional MailTip translations can be configured only in Exchange Online PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
-      "quote": "You can configure the primary MailTip in the Exchange admin center (EAC) or in Exchange Online PowerShell. However, you can only configure additional MailTip translations in Exchange Online PowerShell.",
+      "quote": "However, you can only configure additional MailTip translations in Exchange Online PowerShell.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 50,
       "where": "controls[0].note; Governance controls table",
       "type": "command",
-      "claim": "MailTipTranslations is the parameter used to configure translations.",
+      "claim": "MailTip translations are set through the MailTipTranslations parameter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
       "quote": "Set-<RecipientType> -MailTipTranslations @{Add=\"<culture1>:<localized text 1>\",\"<culture2>:<localized text 2>\"...; Remove=\"<culture1>:<localized text 1>\",\"<culture2>:<localized text 2>\"...}",
@@ -421,29 +575,18 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "absence",
-      "claim": "No organisation-wide MailTips enable/disable admin UI is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Exchange Online disable MailTips organization Exchange admin center MailTipsAllTipsEnabled UI. Read MailTips in Exchange Online and Set-OrganizationConfig; relevant results document PowerShell, not an Exchange Online admin UI switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[1].api; controls[1].note; Governance controls",
+      "n": 51,
+      "where": "controls[1].api; Governance controls table and prose",
       "type": "command",
-      "claim": "Set-OrganizationConfig -MailTipsAllTipsEnabled $false disables MailTips for the organisation as a whole.",
+      "claim": "Set-OrganizationConfig -MailTipsAllTipsEnabled $false disables MailTips for the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig?view=exchange-ps",
-      "quote": "Use the Set-OrganizationConfig cmdlet to configure various settings of an Exchange organization.\nThe MailTipsAllTipsEnabled parameter specifies whether MailTips are enabled.\nType: Boolean",
+      "quote": "The MailTipsAllTipsEnabled parameter specifies whether MailTips are enabled. The default value is $true. ... Type: Boolean ... Applicable: ... Exchange Online",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 52,
       "where": "controls[1].note; Governance controls table",
       "type": "default",
       "claim": "MailTipsAllTipsEnabled defaults to $true.",
@@ -454,21 +597,43 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[2].ui; controls[2].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No UI or API control is documented to disable custom MailTips only in Outlook for iOS and Android.",
+      "n": 53,
+      "where": "controls[1].note; Governance controls table and prose",
+      "type": "applicability",
+      "claim": "MailTipsAllTipsEnabled is an organisation-wide MailTips control, not a custom-only or mobile-only control.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"custom MailTips\" \"disable\" \"Android\". Read mobile app configuration and searched its full text for MailTip and custom; read Set-OrganizationConfig MailTips parameters and custom configuration. Only the mobile External Recipients toggle is documented.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig?view=exchange-ps",
+      "quote": "Use the Set-OrganizationConfig cmdlet to configure various settings of an Exchange organization. ... The MailTipsAllTipsEnabled parameter specifies whether MailTips are enabled.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[2].note; Governance controls; Open questions",
+      "n": 54,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No administrator UI for the organisation-wide MailTips enablement switch is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: MailTipsAllTipsEnabled Exchange admin center UI; MailTipsAllTipsEnabled admin center Exchange Online. Read MailTips, Set-OrganizationConfig and Exchange TCM reference; search found PowerShell and Graph configuration, not an admin UI switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].ui and api; Governance controls table and prose; Open questions",
+      "type": "absence",
+      "claim": "No UI or API control is documented to disable custom MailTips only in Outlook for iOS and Android.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: custom MailTips Outlook iOS Android disable app configuration PowerShell Graph. Read mobile configuration, Set-OrganizationConfig and Exchange TCM MailTips and organizationConfig resources; no custom-mobile-only control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[2].note; Governance controls table and prose; Open questions",
       "type": "behaviour",
-      "claim": "The mobile app configuration page documents a MailTip enable/disable key for External Recipients, not custom MailTips.",
+      "claim": "The mobile app configuration document gives a MailTip enablement key for External Recipients, not custom MailTips.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
       "quote": "com.microsoft.outlook.Mail.ExternalRecipientsToolTipEnabled | This key specifies whether the External Recipients MailTip is enabled. Setting the value to false will disable the MailTip.",
@@ -476,54 +641,87 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[3].ui; controls[3].note; Governance controls table",
-      "type": "absence",
-      "claim": "Organisation-relationship MailTips settings are documented as PowerShell-only, with no admin UI.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Exchange Online disable MailTips organization Exchange admin center MailTipsAllTipsEnabled UI. Opened Manage MailTips for organization relationships in Exchange Online: 'You can only use Exchange Online PowerShell to perform this procedure.'",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[3].api; Governance guidance; Governance controls table",
+      "n": 57,
+      "where": "controls[3].api; Governance controls table; Governance guidance: Before rollout",
       "type": "command",
-      "claim": "Set-OrganizationRelationship <Identity> -MailTipsAccessLevel Limited excludes custom MailTips from partner responses.",
+      "claim": "Set-OrganizationRelationship <Identity> -MailTipsAccessLevel Limited sets the partner-sharing MailTips access level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/manage-mailtips-for-organization-relationships",
-      "quote": "This example configures the organizational relationship so that only the Automatic Replies, Oversize Message, Restricted Recipient, and Mailbox Full MailTips are returned.\nSet-OrganizationRelationship \"Contoso Online\" -MailTipsAccessLevel Limited",
+      "quote": "For each organizational relationship, you can determine which set of MailTips are returned to senders in the other organization. ... Set-OrganizationRelationship \"Contoso Online\" -MailTipsAccessLevel Limited",
+      "severity": "minor",
+      "fix": "Add to controls[3].note and its rendered note: 'This configures existing organization relationships. Microsoft is rolling out Cross-Tenant Access Policies to replace them for MailTips sharing between Microsoft 365 tenants; plan migration after rollout reaches your tenant and before EWS deprecation.' Cite https://learn.microsoft.com/exchange/sharing/migrate-to-m365-xtap. That page still confirms existing organization relationships and says they take precedence until disabled; the command remains supported."
+    },
+    {
+      "n": 58,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No administrator UI is documented for the organisation relationship's MailTipsAccessLevel setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: MailTipsAccessLevel Exchange admin center. Read Manage MailTips for organization relationships, MailTips over organization relationships, Exchange TCM reference and cross-tenant migration; none documents an admin UI for this relationship parameter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "The custom MailTips EAC instructions cover the Mailboxes, Resources and Contacts recipient tabs.",
+      "n": 59,
+      "where": "controls[3].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The cited organisation-relationship procedure says it can be performed only in Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/manage-mailtips-for-organization-relationships",
+      "quote": "You can only use Exchange Online PowerShell to perform this procedure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Who configures it",
+      "type": "role",
+      "claim": "The custom MailTips procedure directs readers to a MailTips entry on Feature permissions in Exchange Online.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
-      "quote": "Select any of the following recipient tabs based on the recipient type:\n- Mailboxes\n- Resources\n- Contacts",
+      "quote": "For information on the permissions you need, see the \"MailTips\" entry in the Feature permissions in Exchange Online article.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "For a selected Contacts recipient, the MailTip setting is under General > Manage mail tip.",
+      "n": 61,
+      "where": "Scope: Who configures it; Open questions",
+      "type": "absence",
+      "claim": "The Feature permissions in Exchange Online page has no entry named MailTips.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
-      "quote": "If you select the Contacts recipient tab, you must select General > Manage mail tip in the details flyout that opens, to configure the mailtips.",
+      "source": null,
+      "quote": "Searched: MailTips Feature permissions in Exchange Online role. Read the entire refreshed Feature permissions page and its table: no MailTips entry. Other returned pages document a Mail Tips role, but that does not change this page-specific absence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 62,
+      "where": "Scope: Who configures it",
+      "type": "role",
+      "claim": "The Feature permissions page lists Organization Management for Recipients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/permissions-exo/feature-permissions",
+      "quote": "| Recipients | Organization Management <br> Recipient Management |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Scope: Who configures it",
+      "type": "role",
+      "claim": "The Feature permissions page lists Recipient Management for Recipients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/permissions-exo/feature-permissions",
+      "quote": "| Recipients | Organization Management <br> Recipient Management |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
       "where": "Open questions: translations",
       "type": "behaviour",
-      "claim": "Outlook on the web can display the configured MailTip translation matching its language setting.",
+      "claim": "Outlook on the web displays a MailTip translation matching its language setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
       "quote": "If you configured additional MailTip translations, compose the message in Outlook on the web where the language setting matches the language of the MailTip translation to verify the results.",
@@ -531,10 +729,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 65,
       "where": "Open questions: hybrid mailboxes",
       "type": "availability",
-      "claim": "Outlook for iOS and Android supports External Recipients MailTips for on-premises Exchange mailboxes using Hybrid Modern Authentication.",
+      "claim": "Mobile Outlook supports External Recipients MailTips for on-premises Exchange mailboxes using Hybrid Modern Authentication.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips",
       "quote": "Outlook for iOS and Android only supports the External Recipients MailTip for Microsoft 365 or Office 365, and for on-premises Exchange mailboxes that use Hybrid Modern Authentication (HMA).",
@@ -542,37 +740,26 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Scope: Rollout",
+      "n": 66,
+      "where": "What's changing; Scope: Rollout; Governance guidance: At rollout; Open questions",
       "type": "absence",
-      "claim": "Feature-specific rollout mechanics are not yet published.",
+      "claim": "Learn has not documented the planned mobile custom MailTip behaviour or its rollout mechanics.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook iOS Android custom MailTips mobile rollout automatically default permissions translation layout licensing price. Read roadmap, MailTips and mobile app configuration; results include generic Outlook mobile release guidance, not this feature's rollout mechanics.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Scope: Recipients; What's changing",
-      "type": "applicability",
-      "claim": "Custom MailTips can be configured for all recipient types, including mailboxes, contacts and groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
-      "quote": "In addition to the built-in MailTips that are available, you can create custom MailTips for all types of recipients.",
+      "quote": "Searched: custom MailTips Outlook iOS Android default automatically rollout permissions layout translation. Read roadmap, MailTips, custom configuration and mobile configuration; mobile-custom details, translation selection and rollout mechanics not found.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T06:08:49.391Z",
+    "at": "2026-12-05T03:38:26.206Z",
     "summary": {
       "links": 9,
-      "unreachable": 7,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -583,18 +770,18 @@
       },
       {
         "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/manage-mailtips-for-organization-relationships",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
@@ -603,23 +790,23 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig?view=exchange-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/utcm-exchange-resources",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/exchange/permissions-exo/feature-permissions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -628,7 +815,7 @@
         "side": "ui",
         "governs": "The custom MailTip text shown to senders who address a recipient",
         "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Recipients",
           "Mailboxes",
@@ -636,43 +823,44 @@
           "Others",
           "Manage mail tip"
         ],
-        "missing": [
-          "Recipients",
-          "Mailboxes",
-          "mailbox",
-          "Others",
-          "Manage mail tip"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "The custom MailTip text shown to senders who address a recipient",
         "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-Mailbox",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether MailTips are enabled for the organisation",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig?view=exchange-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-OrganizationConfig",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Which MailTips, custom MailTips included, are returned to senders in a partner organisation",
         "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/manage-mailtips-for-organization-relationships",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-OrganizationRelationship",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-04",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

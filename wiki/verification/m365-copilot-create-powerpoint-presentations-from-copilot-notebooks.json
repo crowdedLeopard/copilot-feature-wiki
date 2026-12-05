@@ -2,39 +2,33 @@
   "slug": "m365-copilot-create-powerpoint-presentations-from-copilot-notebooks",
   "roadmapId": 558938,
   "title": "Copilot Notebooks: create PowerPoint presentations from a notebook's content",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-05",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-05",
-    "reasons": [
-      "1 blocking finding (claim 19)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 51,
-    "confirmed": 50,
+    "claims": 68,
+    "confirmed": 68,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "Hold: the controls table reports notebook automation as not documented, but Microsoft now documents a tenant-only Graph preview that can change the setting. The group-scoped UI remains correct; the automation must explicitly preserve Microsoft's tenant-only restriction. The cited pages opened successfully, and the updated licensing page still supports the licensing statement.",
+  "summary": "The briefing passes: the roadmap facts, user workflow, licensing and documented controls are supported. The Graph automation is correctly qualified as tenant-only and preview, but its table note should name the request-body properties needed to change the setting.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: impact",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Copilot Notebooks can generate PowerPoint presentations directly from a notebook.",
+      "claim": "Copilot Notebooks enables users to generate PowerPoint presentations.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Copilot Notebooks enables users to generate PowerPoint presentations directly from the content and references collected in a notebook.",
@@ -45,7 +39,7 @@
       "n": 2,
       "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "The presentation is generated from the notebook's content and references.",
+      "claim": "The presentation uses the content and references collected in the notebook.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Copilot Notebooks enables users to generate PowerPoint presentations directly from the content and references collected in a notebook.",
@@ -54,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "summary; What's changing",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Copilot creates a structured, editable slide deck.",
+      "claim": "Copilot creates a structured slide deck.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Using the notebook’s curated context, Copilot creates a structured, editable slide deck",
@@ -65,6 +59,17 @@
     },
     {
       "n": 4,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The generated slide deck is editable.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot creates a structured, editable slide deck that users can open and refine in PowerPoint",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "record",
       "claim": "Users can open and refine the generated deck in PowerPoint.",
@@ -75,18 +80,29 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The record lists General Availability and Preview as release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The general availability target is May CY2026.",
@@ -97,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The preview date is March CY2026.",
@@ -108,21 +124,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed on the record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -130,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platforms are Desktop and Web.",
+      "claim": "The record lists Desktop and Web platforms.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
@@ -141,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "front matter: products; Scope",
       "type": "record",
-      "claim": "The roadmap products are Microsoft 365, OneNote, Microsoft 365 app and Microsoft Copilot (Microsoft 365).",
+      "claim": "The record lists Microsoft 365, OneNote, Microsoft 365 app and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft 365\", \"OneNote\", \"Microsoft 365 app\", \"Microsoft Copilot (Microsoft 365)\"]",
@@ -152,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-06-18T23:00:06.",
+      "claim": "The roadmap modification timestamp is 2026-06-18T23:00:06.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-06-18T23:00:06\"",
@@ -163,208 +168,21 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: defaultState; What's changing; Risk assessment; rationale: risk",
-      "type": "default",
-      "claim": "The feature is user-opt-in: each user starts presentation generation.",
+      "n": 14,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The presentation workflow appears in the July 01, 2026 release-note entry.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Open a notebook in Copilot Notebooks. Select 'Quick create' then 'PowerPoint presentation' from the left pane.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The presentation option is included inside the licensed Copilot Notebooks product.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
-      "quote": "| **Copilot Notebooks license** | Microsoft Copilot license |",
+      "quote": "July 01, 2026\nUpdates released between June 17, 2026, and July 01, 2026.\nCreate PowerPoint presentations from Copilot Notebooks",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; controls[2].note; rationale: cost",
-      "type": "licensing",
-      "claim": "The requirements summary table lists the Microsoft Copilot license for Copilot Notebooks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
-      "quote": "| **Copilot Notebooks license** | Microsoft Copilot license |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "The requirements page's licence section says Microsoft Copilot or Copilot Chat license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
-      "quote": "### Copilot Notebooks\n\nUsers need the Microsoft Copilot or Copilot Chat license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No licence specific to creating presentations from a notebook is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Notebooks PowerPoint presentation pricing license separate meter Quick create; opened cpcn-requirements, copilot-license-options and release-notes. Product licensing is stated; no separate presentation entitlement was returned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[0].ui; Governance controls; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "The notebook setting is in Microsoft 365 Apps admin center > Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Select Customization from the left pane. Select Policy Management. Create a new policy configuration or edit an existing one. From the Choose the scope dropdown list ... In Configure Settings ... Create and view Copilot Pages and Copilot Notebooks",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[0].api; Governance controls: first row API and automation",
-      "type": "absence",
-      "claim": "API and automation for controlling creation and viewing of Copilot Notebooks are not yet documented.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "These resources also support remediation and applyOnce. ... TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center. ... Controls whether users can create and view Copilot Pages and Copilot Notebooks",
-      "severity": "blocker",
-      "fix": "Replace the unqualified automation gap in the existing row with the documented tenant-only alternative: set controls[0].api.kind to 'graph', call to 'POST /beta/admin/configurationManagement/configurationMonitors', and docs to 'https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta'. Append to its note: 'API alternative is tenant-only and in preview, not group-scoped: use mode applyOnce with a baseline resource of type microsoft.copilot.copilotpagesnotebooks, resourceVersion 1, and properties.value set to string \"0\" to disable or \"1\" to enable. TCM fails if this setting is configured in any group-level policy. The calling app requires delegated ConfigurationMonitoring.ReadWrite.All, the TCM service principal requires delegated CopilotPolicySettings.ReadWrite, and the signed-in user requires AI Administrator. Available only in the global service.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Preserve the UI's group scope and do not present this API as group-scoped."
-    },
-    {
-      "n": 20,
-      "where": "controls[1]; summary; What's changing; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft documents no separate admin UI or API switch for notebook PowerPoint presentation creation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Notebooks Quick create PowerPoint presentation admin policy disable Cloud Policy Graph PowerShell; opened cpcn-admin-configuration and utcm-copilot-resources. Found whole-Notebooks controls, not a presentation-specific setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[1].note; Governance controls: second row",
-      "type": "behaviour",
-      "claim": "The notebook admin policies page lists two Cloud Policy settings, neither specific to presentations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Create and view Copilot Pages and Copilot Notebooks; Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0].scope; Scope; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "The Cloud Policy setting can govern Copilot Notebooks for selected groups, rather than presentations alone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "From the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[0].note; Scope; Governance controls: first row",
-      "type": "role",
-      "claim": "Office Apps Administrator is the recommended Cloud Policy role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Office Apps Administrator (Recommended) | This role can manage Office apps cloud services, including policy and settings management",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[2].ui; Governance controls: third row; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Licences can be assigned at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Billing > Licenses page. Select a product. On the product details page, select Assign licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[2].api; Governance controls: third row",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a product licence to a user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[2].note; Scope; Governance controls: third row",
-      "type": "role",
-      "claim": "At least License Administrator or User Administrator is needed to assign licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "You must be at least a License or User Administrator to assign licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The user opens a notebook and selects Quick create > PowerPoint presentation from the left pane.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Open a notebook in Copilot Notebooks. Select 'Quick create' then 'PowerPoint presentation' from the left pane.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; Why it matters",
-      "type": "date",
-      "claim": "The presentation workflow and generated-file sensitivity inheritance are documented in the July 01, 2026 release notes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
-      "quote": "## July 01, 2026\nCreate PowerPoint presentations from Copilot Notebooks\nGenerated files inherit sensitivity labels",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The generated deck can be viewed inside Copilot Notebooks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "View the generated slide deck within Copilot Notebooks and edit via chat OR",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The generated deck can be edited through chat inside Copilot Notebooks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "View the generated slide deck within Copilot Notebooks and edit via chat OR",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
       "where": "What's changing",
       "type": "availability",
-      "claim": "The release notes label the notebook presentation feature Windows and Web.",
+      "claim": "The release notes label the feature Windows and Web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Create PowerPoint presentations from Copilot Notebooks [Windows, Web]",
@@ -372,43 +190,164 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Why it matters; Risk assessment; Cost and licensing; Open questions; rationale: risk",
+      "n": 16,
+      "where": "What's changing; Risk assessment: Autonomy; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "A user starts generation by opening a notebook and selecting Quick create then PowerPoint presentation in the left pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Open a notebook in Copilot Notebooks.\nSelect 'Quick create' then 'PowerPoint presentation' from the left pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can view the generated deck within Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "View the generated slide deck within Copilot Notebooks and edit via chat OR",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can edit the generated deck through chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "View the generated slide deck within Copilot Notebooks and edit via chat OR",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Presentation creation is user-opt-in: eligible Notebooks users choose the Quick create option, without a documented presentation-specific admin enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Open a notebook in Copilot Notebooks.\nSelect 'Quick create' then 'PowerPoint presentation' from the left pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1]; summary; What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn does not state where a presentation generated from a notebook is saved.",
+      "claim": "Microsoft documents no separate UI or API switch for generating PowerPoint presentations from a notebook.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Notebooks PowerPoint generated presentation storage saved location; opened cpcn-storage and release-notes. The storage page describes notebooks, and the feature entry describes viewing/editing the deck, not its save location.",
+      "quote": "Searched: Copilot Notebooks PowerPoint presentation admin disable Quick create Cloud Policy Graph setting; \"Copilot Notebooks\" \"PowerPoint\" Graph policy disable presentation. Opened cpcn-admin-configuration, utcm-copilot-resources and configurationMonitors reference; no presentation-specific switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Files generated with Microsoft 365 Copilot automatically receive the highest sensitivity label detected in source data.",
+      "n": 21,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature is an included option inside the licensed Copilot Notebooks product.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "When generating files with Microsoft 365 Copilot, sensitivity labels are automatically applied based on the highest label detected in the source data to protect organizational data.",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Copilot Notebooks license | Microsoft Copilot license\nCopilot Notebooks\nUsers need the Microsoft Copilot or Copilot Chat license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "If Copilot cannot apply a sensitivity label, it notifies users to address the missing label before sharing or storing the file.",
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; controls[2]",
+      "type": "licensing",
+      "claim": "The requirements summary table lists the Microsoft Copilot license for Copilot Notebooks.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "If Copilot cannot apply a label, users receive a clear notification to address the missing label before sharing or storing the file.",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Copilot Notebooks license | Microsoft Copilot license",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The requirements page's licence section says users need the Microsoft Copilot or Copilot Chat license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Copilot Notebooks\nUsers need the Microsoft Copilot or Copilot Chat license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes",
+      "type": "absence",
+      "claim": "Microsoft has not published licensing specific to generating presentations from a notebook.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Notebooks\" \"presentations\" price meter licensing credits. Opened cpcn-requirements, copilot-license-options, release-notes and pay-as-you-go/meters; no presentation-specific entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot is available with Microsoft 365 E7.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot is available as an add-on for eligible commercial, US Government and education plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No separate price or meter for notebook presentation creation is published at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Notebooks\" \"presentations\" price meter licensing credits. Opened copilot-license-options, cpcn-requirements, release-notes and Microsoft Copilot pay-as-you-go/meters; no separate notebook-presentation price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Risk assessment; Cost and licensing; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft Learn does not document the saved location of a presentation generated from a notebook.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Notebooks\" \"PowerPoint\" saved stored OneDrive; Copilot Notebooks generated PowerPoint presentation saved storage location price meter licence audit identity. Opened release-notes, cpcn-storage and cpcn-admin-configuration; notebook storage is stated, generated-deck storage is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "No new data source is documented for this notebook-to-presentation option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Notebooks\" \"PowerPoint\" audit event identity data sources. Opened the feature's July release-note entry and roadmap record; both describe generation from notebook content and references, without naming a new data source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "According to the compliance summary, Copilot Notebooks do not have container sensitivity labels.",
+      "type": "behaviour",
+      "claim": "Copilot Notebooks do not have container sensitivity labels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
       "quote": "Copilot Notebooks don't have container sensitivity labels because they share a container with all Copilot Pages.",
@@ -416,21 +355,32 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "No identity change is documented for the notebook presentation feature.",
+      "n": 31,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Files generated with Microsoft 365 Copilot automatically inherit the highest sensitivity label detected in the source data.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Notebooks PowerPoint presentation audit event identity Quick create; opened release-notes, cpcn-admin-configuration and cpcn-compliance-summary. No new identity mechanism for presentation generation was stated.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "When generating files with Microsoft 365 Copilot, sensitivity labels are automatically applied based on the highest label detected in the source data to protect organizational data.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 32,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "When Copilot cannot apply a label, users receive a notification to address it before sharing or storing the file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "If Copilot cannot apply a label, users receive a clear notification to address the missing label before sharing or storing the file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
-      "claim": "Conditional Access applies to the entire Microsoft Copilot app at m365.cloud.microsoft, not separately to Notebooks.",
+      "claim": "Conditional Access applies to the entire Microsoft Copilot app at m365.cloud.microsoft, not individually to Notebooks or its presentation option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
       "quote": "Only applies at the app level. Because Copilot Pages and Copilot Notebooks are features of the Microsoft Copilot app, Conditional Access applies to the entire app at m365.cloud.microsoft.",
@@ -438,10 +388,21 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Change & support",
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No identity change is documented for this presentation workflow.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Notebooks\" \"PowerPoint\" audit event identity data sources. Opened release-notes, cpcn-requirements and cpcn-compliance-summary; none describes a new identity mechanism for notebook presentation generation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "Information Barriers are not supported for content in SharePoint Embedded containers.",
+      "claim": "Information Barriers are not supported for content stored in SharePoint Embedded containers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
       "quote": "Information Barriers are not supported for content stored in SharePoint Embedded containers.",
@@ -449,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "The compliance summary suggests disabling Copilot Pages and Copilot Notebooks when the organisation requires Information Barriers.",
+      "n": 36,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The compliance summary suggests disabling Copilot Pages and Copilot Notebooks where Information Barriers are required.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
       "quote": "If your organization requires Information Barriers, consider using admin policies to disable Copilot Pages and Copilot Notebooks.",
@@ -460,7 +421,18 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 37,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The compliance summary describes Copilot Notebooks storage as SharePoint Embedded, in conflict with the storage overview's account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
+      "quote": "Copilot Pages and Copilot Notebooks content are stored in SharePoint Embedded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "The storage overview says Pages and Notebooks are stored in OneDrive for Business.",
@@ -471,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 39,
       "where": "Risk assessment: Change & support",
       "type": "date",
       "claim": "The storage overview says Pages and Notebooks created before November 2025 remain in SharePoint Embedded.",
@@ -482,19 +454,30 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The compliance summary still describes Copilot Notebooks storage as SharePoint Embedded, disagreeing with the storage overview.",
+      "n": 40,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The Notebooks policy is at Microsoft 365 Apps admin center > Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
-      "quote": "Copilot Pages and Copilot Notebooks content are stored in SharePoint Embedded.",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Select Customization from the left pane. Select Policy Management. Create a new policy configuration or edit an existing one. From the Choose the scope dropdown list... In Configure Settings... Create and view Copilot Pages and Copilot Notebooks",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[0].note; Why it matters; Scope; Governance controls",
+      "n": 41,
+      "where": "controls[0]; summary; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "The Cloud Policy setting governs Copilot Notebooks as a whole for users in its group or tenant scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "From the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy.\nDisabled: Copilot Pages and Copilot Notebooks creation and integration aren't available to the users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].note; Why it matters; Scope",
       "type": "default",
       "claim": "Copilot Notebooks creation and integration are available when the Cloud Policy setting is not configured.",
       "status": "supported",
@@ -504,21 +487,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Scope: Users",
-      "type": "applicability",
-      "claim": "Users for whom OneDrive creation is disabled cannot create Copilot Pages or Copilot Notebooks regardless of the notebook policy value.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "If your organization disabled the creation of OneDrive, regardless of the setting noted here, these people in your organization can't create Copilot Pages or Copilot Notebooks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
+      "n": 43,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Disabling the notebook policy hides the Notebooks module in the Microsoft Copilot app.",
+      "claim": "Disabling creation hides the Notebooks module in the Microsoft Copilot app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "The Pages module is visible in the Microsoft Copilot app, but the Notebooks module is hidden, preventing users from accessing existing Notebooks through the Copilot App.",
@@ -526,21 +498,21 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 44,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Disabling the policy does not delete existing notebooks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Existing Copilot Pages and Notebooks aren't deleted.",
+      "quote": "Existing Copilot Pages and Notebooks aren't deleted. Users can still view and edit existing items if they have permission.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 45,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Policy changes take up to 90 minutes where policy configurations already existed.",
+      "claim": "Policy changes take up to 90 minutes to be reflected where policy configurations already existed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "If there were existing policy configurations before the change, the change takes up to 90 minutes to be reflected.",
@@ -548,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 46,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Policy changes take up to 24 hours where no policy configurations previously existed.",
+      "claim": "Policy changes take up to 24 hours to be reflected where no policy configurations previously existed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
       "quote": "If there were no policy configurations before the change, the change takes up to 24 hours to be reflected.",
@@ -559,10 +531,219 @@
       "fix": null
     },
     {
+      "n": 47,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "Users whose OneDrive creation is disabled cannot create Copilot Pages or Notebooks regardless of the Notebooks policy value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "If your organization disabled the creation of OneDrive, regardless of the setting noted here, these people in your organization can't create Copilot Pages or Copilot Notebooks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].note; Scope",
+      "type": "role",
+      "claim": "Office Apps Administrator is the recommended role for managing Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Office Apps Administrator (Recommended) | This role can manage Office apps cloud services, including policy and settings management",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 49,
-      "where": "Open questions: audit",
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply the Notebooks setting using an applyOnce desired-state baseline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors\nmode | monitorMode | ... monitorOnly, applyOnce, unknownFutureValue ... defaults to monitorOnly.",
+      "severity": "minor",
+      "fix": "Append to controls[0].note: 'The request body sets mode to applyOnce and baseline.resources contains resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1 and properties.value as the string \"0\" to disable or \"1\" to enable.' Keep the call unchanged; these properties are documented at https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta and https://learn.microsoft.com/graph/utcm-copilot-resources."
+    },
+    {
+      "n": 50,
+      "where": "Governance controls: API alternative",
+      "type": "command",
+      "claim": "The baseline resource type is microsoft.copilot.copilotpagesnotebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "\"resourceType\": \"microsoft.copilot.copilotpagesnotebooks\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls: API alternative",
+      "type": "command",
+      "claim": "The baseline resourceVersion is 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "All resources on this page use resourceVersion: 1 and are singletons.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls: API alternative",
+      "type": "command",
+      "claim": "The baseline setting is properties.value, which takes a string.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "The value property is a string, not a Boolean or a number.\n\"properties\": { \"value\": \"1\" }",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: API alternative",
+      "type": "command",
+      "claim": "Setting value to the string \"0\" disables the Notebooks setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "Allows or prevents creating and viewing Copilot Pages and Copilot Notebooks through Microsoft 365 Copilot Chat and Copilot Actions. 0 disables the setting; 1 enables the setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls: API alternative",
+      "type": "command",
+      "claim": "Setting value to the string \"1\" enables the Notebooks setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "0 disables the setting; 1 enables the setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls: API alternative",
+      "type": "command",
+      "claim": "A monitor in applyOnce mode applies a desired-state baseline once.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].note; Governance controls: API alternative",
+      "type": "applicability",
+      "claim": "TCM supports this setting only in tenant-level policies, not group-scoped policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls: API alternative",
       "type": "behaviour",
-      "claim": "The compliance summary describes Copilot Notebooks creating and updating .pod files.",
+      "claim": "TCM operations fail for this resource if the setting is configured in any group-level policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "Before using TCM, ensure that the target setting isn't configured in any group-level policy in that admin center. If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls: API alternative",
+      "type": "command",
+      "claim": "The calling app requires delegated ConfigurationMonitoring.ReadWrite.All for applyOnce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "Creating an applyOnce monitor supports delegated permissions only. In addition to the calling app's delegated ConfigurationMonitoring.ReadWrite.All permission, the TCM service principal needs delegated permissions for the target workloads",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls: API alternative",
+      "type": "command",
+      "claim": "The TCM service principal requires delegated CopilotPolicySettings.ReadWrite for applyOnce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "For remediation and applyOnce, grant it the CopilotPolicySettings.ReadWrite delegated permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: API alternative",
+      "type": "role",
+      "claim": "AI Administrator is the required least-privileged signed-in user role for this TCM applyOnce resource.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "AI Administrator is the least-privileged role for the signed-in user for remediation and applyOnce; don't assign that user-role requirement to the service principal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: API alternative",
+      "type": "availability",
+      "claim": "TCM remediation and applyOnce are available only in the global service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "These capabilities are available in preview through Microsoft Graph beta. TCM is available only in the global service, not in national clouds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[0].note; Governance controls: API alternative",
+      "type": "availability",
+      "claim": "The TCM API alternative is in preview through Microsoft Graph beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "Tenant Configuration Management (TCM) drift remediation and applyOnce monitors change workload configuration on behalf of the signed-in administrator. These capabilities are available in preview through Microsoft Graph beta.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "User or group product licences can be assigned at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page. Select a product. On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Microsoft Graph PowerShell assigns a licence using Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @().",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[2].note; Scope",
+      "type": "role",
+      "claim": "Assigning licences requires at least License Administrator or User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "The compliance summary describes Copilot Notebooks creating and updating .pod files to manage content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
       "quote": "Copilot Notebooks create and update .pod files to manage content.",
@@ -570,37 +751,37 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Cost and licensing: Meter; rationale: cost",
+      "n": 67,
+      "where": "Open questions",
       "type": "absence",
-      "claim": "No separate price or meter for generating notebook presentations is published at the time of writing in December 2026.",
+      "claim": "Whether notebook presentation creation raises its own distinct Purview audit event is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Notebooks PowerPoint presentation pricing license separate meter Quick create; opened copilot-license-options, cpcn-requirements and release-notes. No presentation-specific price or meter was stated.",
+      "quote": "Searched: \"Copilot Notebooks\" \"PowerPoint\" audit event identity data sources. Opened cpcn-compliance-summary and purview/audit-copilot, searched the latter for Notebook, PowerPoint, presentation and Quick create; general Notebook interaction auditing exists, but no distinct presentation-creation event.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education plans.",
+      "n": 68,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The admin policies page lists two Cloud Policy settings, neither specific to presentation creation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
+      "quote": "Copilot Pages and Copilot Notebooks check the following Cloud Policy settings:\nCreate and view Copilot Pages and Copilot Notebooks\nEnable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-05T02:09:56.013Z",
+    "at": "2026-12-05T03:38:17.161Z",
     "summary": {
-      "links": 11,
-      "unreachable": 8,
+      "links": 14,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 1,
-      "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -611,8 +792,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
@@ -626,38 +807,53 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -678,32 +874,36 @@
         "missing": []
       },
       {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can create and view Copilot Notebooks, where the presentation option sits",
+        "docs": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/admin/configurationManagement",
+        "found": true
+      },
+      {
         "index": 2,
         "side": "ui",
         "governs": "Which users hold the Microsoft Copilot licence that Copilot Notebooks requires",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Billing",
           "Licenses",
           "product",
           "Assign licenses"
         ],
-        "missing": [
-          "Billing",
-          "Licenses",
-          "product",
-          "Assign licenses"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which users hold the Microsoft Copilot licence that Copilot Notebooks requires",
         "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-MgUserLicense",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -718,6 +918,12 @@
     {
       "date": "2026-12-03",
       "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-05",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

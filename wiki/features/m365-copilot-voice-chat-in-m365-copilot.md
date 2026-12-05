@@ -46,7 +46,7 @@ sources:
   - title: "Use policy settings to manage privacy controls for Office for the web applications"
     url: "https://learn.microsoft.com/microsoft-365-apps/privacy/office-web-privacy-controls"
     kind: "learn"
-  - title: "License options for Microsoft Copilot"
+  - title: "What you need to use Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
     kind: "learn"
   - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
@@ -73,7 +73,7 @@ controls:
     note: "Configures the key's target app. It does not turn voice off inside the Copilot app."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-05"
 roadmapModified: "2026-04-02T23:15:15"
 changes:
   - date: "2026-12-04"
@@ -86,19 +86,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-05"
+    note: "Corrected licensing: Microsoft 365 Copilot can be bought without a qualifying Microsoft 365 subscription; gave the full Screen and camera sharing path; removed the camera and screen sharing checklist step."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 65
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "98931828858f02c31c32c8ea0599fa24"
+  contradicted: 1
+  attempts: 0
+  hash: "6ce39dafc8cdee2b74dba8e124a0777f"
 ---
 
 ## What's changing
@@ -136,7 +140,7 @@ The work is therefore communication and confirmation rather than configuration. 
 
 Microsoft's [voice FAQ](https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64) says voice features currently require a Microsoft Copilot licence and are not yet available to users without one; Microsoft says that access is coming soon. Users with a Microsoft Copilot licence can access voice in Copilot.
 
-[License options for Microsoft Copilot](https://learn.microsoft.com/copilot/plan/copilot-license-options) lists the eligible prerequisite plans for the paid licence and does not mention voice.
+Microsoft's [licensing guidance](https://learn.microsoft.com/copilot/plan/copilot-license-options) says Microsoft 365 Copilot can also be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.
 
 Microsoft publishes no price or meter specific to voice chat at the time of writing (December 2026). Indirect costs are admin time to confirm how Copilot conversations are retained and audited, and communications to users.
 
@@ -161,7 +165,6 @@ Microsoft publishes no price or meter specific to voice chat at the time of writ
 
 ### After rollout
 - Watch the Windows client management page and Message center for a voice-specific admin toggle, which Microsoft's wording ("today") leaves open.
-- Treat camera and screen sharing during voice chats as a separate decision; see the [Vision briefing](/features/m365-copilot-vision-in-m365-copilot-can-analyze-content-shared-on-desktop-screen-and-throu/).
 
 ## Governance controls
 
@@ -179,7 +182,7 @@ Microsoft states that there is no feature-specific toggle for admins to disable 
 
 - **Blocking the Copilot app.** In the Microsoft 365 admin center, **Settings** > **Integrated Apps** > **Available Apps** > app > **Block app** blocks an app for all users in the Microsoft Copilot application and Outlook. Microsoft's page notes that the Copilot app settings there apply to both the Microsoft Copilot and Copilot Chat apps, and that these controls are available to Global Admins. This removes Copilot, not just voice ([Apps for Microsoft 365 that work across application hosts](https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365)).
 - **Optional connected experiences.** Microsoft says web grounding can be disabled by turning off optional connected experiences, and that this disables web grounding for typed Copilot as well. The Cloud Policy setting is *Allow the use of additional optional connected experiences in Office* ([privacy controls](https://learn.microsoft.com/microsoft-365-apps/privacy/office-web-privacy-controls)).
-- **Screen and camera sharing** (Copilot > Settings > Copilot actions) manages Vision; turning it off doesn't turn off voice.
+- **Screen and camera sharing** (Microsoft 365 admin center > Copilot > Settings > Copilot actions > Screen and camera sharing) manages Vision; turning it off doesn't turn off voice.
 
 The Copilot key policy only changes which app the key opens; it is not a voice control.
 
@@ -196,11 +199,10 @@ cost: Low. Microsoft's voice FAQ says voice currently requires a Microsoft Copil
 impact: Medium. Copilot users on desktop, web and mobile gain a voice option without admin action; those who use it, and colleagues around them, notice the change.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: prerequisite plans sentence / licensing: The cited licence-options page lists eligible prerequisite plans for the paid licence. | Found: You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. The Copilot experiences available to each user depend on the Microsoft 365 apps and services license. | Fix: Replace the prerequisite-plans sentence with 'Microsoft's licensing guidance says Microsoft 365 Copilot can also be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Keep the existing link to https://learn.microsoft.com/copilot/plan/copilot-license-options, whose current page is titled 'What you need to use Microsoft Copilot'. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Screen and camera sharing / admin-path: Screen and camera sharing is found through Copilot > Settings > Copilot actions. | Found: Copilot > Settings > Copilot actions > Screen and camera sharing. | Fix: Replace the parenthetical path with 'Microsoft 365 admin center > Copilot > Settings > Copilot actions > Screen and camera sharing'. The current steps are correct but stop on the page holding the setting. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The governance checklist's camera-and-screen-sharing decision has a corresponding control row. | Found: Checklist: 'Treat camera and screen sharing during voice chats as a separate decision'. Table rows: 'Admin switch to turn voice chat in Microsoft 365 Copilot on or off'; 'Which app the Windows Copilot key opens, one of the documented ways into voice chat'. | Fix: Remove the 'Treat camera and screen sharing during voice chats as a separate decision' checklist step because it has no corresponding controls-table row. The separate Vision briefing link can remain elsewhere.
+- [supported, minor] front matter: defaultState; Why it matters; rationale: impact / default: Voice becomes available to its intended licensed users without an administrator enabling a voice-specific setting. | Found: Voice chat in Microsoft Copilot is now available on the web and in the Microsoft 365 app on mobile (iOS and Android) and desktop (Windows and Mac). ... There is no feature-specific toggle for admins to turn off voice features in Copilot | Fix: Keep the availability-without-admin-enablement statement, but add: 'The voice FAQ notes that features are released gradually and may not yet be available to all users.' Cite https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64 alongside the launched roadmap status. | Source: https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64
+- [supported, minor] Why it matters; Risk assessment: Change & support; Governance controls: Optional connected experiences / applicability: Turning off optional connected experiences disables web grounding in voice and other Copilot experiences, including typed chat. | Found: turning off optional connected experiences will disable web grounding for not only voice, but other Copilot experiences (including text Copilot) as well. | Fix: Qualify each occurrence: 'The Windows voice page says disabling optional connected experiences removes web grounding from voice and typed Copilot. The web-search policy guidance qualifies this: the restriction applies when Allow web search in Copilot is not configured; web search can be enabled independently.' Cite https://learn.microsoft.com/copilot/plan/manage-public-web-access and the already-cited https://learn.microsoft.com/graph/utcm-copilot-resources, whose web-search parameter explicitly permits independent enablement. | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks owners to check existing retention and eDiscovery practice, but those controls have no table row. | Found: confirm their current retention and eDiscovery practice for Copilot covers it ... [Table rows:] Admin switch to turn voice chat in Microsoft 365 Copilot on or off; Which app the Windows Copilot key opens | Fix: The Before rollout instruction to confirm current retention and eDiscovery practice has no corresponding governance-control row. Remove that configuration-check clause from the checklist, retaining the supported notice to records and compliance owners about transcript and feedback-audio handling.
 -->

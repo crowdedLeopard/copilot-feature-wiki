@@ -119,18 +119,20 @@ changes:
     note: "Removed the unsupported statement that usage-based billing requires a Microsoft 365 Copilot (Premium) licence, and added the Define the policy scope step to the spending policy path."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 113 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-05"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 101
-  confirmed: 101
+  claims: 113
+  confirmed: 112
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "22974212881a93a4c79ab8fc6a65e315"
 ---
 
@@ -237,8 +239,12 @@ cost: Variable. Usage is metered in Copilot Credits through a spending policy, o
 impact: Medium. Makers and developers who are included notice it; Microsoft Learn says only users in a spending policy for Copilot Code can build apps, so other users are not reached until included.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].note; Governance controls table; Governance controls prose / role: Creating a spending policy through Microsoft Graph needs the Billing Administrator or Global Administrator directory role. | Found: For delegated access, the signed-in user must have the Billing Administrator or Global Administrator directory role. Application calls must pass the application authorization checks. | Fix: Replace the unqualified role statement wherever retained with: 'For delegated Microsoft Graph access, the signed-in user needs the Billing Administrator or Global Administrator directory role. Application calls instead must pass the application authorization checks.' The same reference now lists application permission CopilotCostManagement-Policy.ReadWrite.All. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table; Governance guidance: At rollout / command: macOS configures the sandbox using CopilotDeviceCodeTabSandboxEnabled and CopilotDeviceCodeTabOutboundNetworkAccessMode in com.microsoft.Copilot. | Found: Domain: com.microsoft.Copilot. Copilot sandbox required ... CopilotDeviceCodeTabSandboxEnabled Copilot sandbox outbound network access mode ... CopilotDeviceCodeTabOutboundNetworkAccessMode | Fix: Append to controls[1].note and the rendered note: 'Microsoft documentation differs on the macOS sandbox key: the Code admin page lists CopilotDeviceCodeTabSandboxEnabled, while https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies lists Preference Key Name: CopilotDeviceCodeTabSandbox for version 152 or later.' Add that reference URL to sources; keep the call supported by its current cited page. | Source: https://learn.microsoft.com/copilot/code/code-admin
+- [supported, minor] Risk assessment: Autonomy & actions; Governance guidance: At rollout / behaviour: Always allow remains enabled until the user disables it. | Found: When you enable Always allow, it remains enabled until you disable it. Always allow applies to existing sessions and workspaces as well as any new sessions started after you enable it. | Fix: Keep the statement supported by use-code, but append: 'Microsoft documentation differs on consent persistence: the Copilot Code application card describes consent as session-scoped and not persisting across separate conversations.' Cite https://learn.microsoft.com/copilot/code/responsible-ai/copilot-code-application-card. | Source: https://learn.microsoft.com/copilot/code/use-code
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: At rollout / admin-path: The printed Intune imported-template path reaches Microsoft Copilot > Code Tab sandbox policies. | Found: Configure the policies - Policy location: Microsoft Copilot > Code Tab. ... Copilot sandbox required ... Copilot sandbox outbound network access mode | Fix: The preceding Intune wizard steps are supported by the already-cited import-custom-admx-templates page. Keep those steps and append the control labels after 'Code Tab': 'Copilot sandbox required' or 'Copilot sandbox outbound network access mode', as documented at https://learn.microsoft.com/copilot/code/code-admin. | Source: https://learn.microsoft.com/copilot/code/code-admin
+- [supported, minor] controls[1].api; Governance controls table; Governance guidance: At rollout / command: macOS configures the sandbox with CopilotDeviceCodeTabSandboxEnabled and CopilotDeviceCodeTabOutboundNetworkAccessMode in com.microsoft.Copilot. | Found: Domain: com.microsoft.Copilot. ... Copilot sandbox required ... CopilotDeviceCodeTabSandboxEnabled ... Copilot sandbox outbound network access mode ... CopilotDeviceCodeTabOutboundNetworkAccessMode | Fix: Keep the call supported by its cited page. Append to the note: 'Microsoft documentation differs on the macOS sandbox key: code-admin lists CopilotDeviceCodeTabSandboxEnabled, while the Windows policy reference lists CopilotDeviceCodeTabSandbox for Copilot version 158 or later.' Cite https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies. | Source: https://learn.microsoft.com/copilot/code/code-admin
 -->

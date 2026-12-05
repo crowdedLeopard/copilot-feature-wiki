@@ -46,6 +46,15 @@ sources:
   - title: "Overview of Cloud Policy service for Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     kind: "learn"
+  - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
+    kind: "learn"
+  - title: "Supported resources for remediation and applyOnce (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources"
+    kind: "learn"
+  - title: "Create configurationMonitor"
+    url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    kind: "learn"
   - title: "Which users hold the Microsoft Copilot licence that Copilot Notebooks requires (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -61,8 +70,11 @@ controls:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks"
       docs: "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
-    api: null
-    note: "Turns off Copilot Notebooks as a whole, not presentations alone. Enabled when not configured. Office Apps Administrator is the recommended role."
+    api:
+      kind: "graph"
+      call: "POST /beta/admin/configurationManagement/configurationMonitors"
+      docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    note: "Turns off Copilot Notebooks as a whole, not presentations alone. Enabled when not configured. Office Apps Administrator is the recommended role. API side is tenant-only and in preview, not group-scoped."
   - governs: "Separate switch for creating PowerPoint presentations from a notebook"
     scope: "tenant"
     ui: null
@@ -81,7 +93,7 @@ controls:
     note: "Governs Copilot Notebooks as a whole. At least License Administrator or User Administrator."
 confidence: "medium"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-05"
 roadmapModified: "2026-06-18T23:00:06"
 changes:
   - date: "2026-12-03"
@@ -94,19 +106,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-05"
+    note: "Corrected: the Notebooks Cloud Policy row now gives its Microsoft Graph beta automation (Tenant Configuration Management applyOnce, preview, tenant-level only) instead of saying none is documented."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "7059636759585b7d7a43f4c1ec07d499"
+  contradicted: 0
+  attempts: 0
+  hash: "7c838c09c0ccd7df7eaf6b5baf14abbe"
 ---
 
 ## What's changing
@@ -174,13 +190,15 @@ If nobody acts, the option is there for every user who can use Copilot Notebooks
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and view Copilot Notebooks, where the presentation option sits</strong><br><small>Group</small><br><small class="controls__note">Turns off Copilot Notebooks as a whole, not presentations alone. Enabled when not configured. Office Apps Administrator is the recommended role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and view Copilot Notebooks, where the presentation option sits</strong><br><small>Group</small><br><small class="controls__note">Turns off Copilot Notebooks as a whole, not presentations alone. Enabled when not configured. Office Apps Administrator is the recommended role. API side is tenant-only and in preview, not group-scoped.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for creating PowerPoint presentations from a notebook</strong><br><small>Tenant</small><br><small class="controls__note">The admin policies page lists two Cloud Policy settings for Copilot Pages and Copilot Notebooks, neither specific to presentations.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft Copilot licence that Copilot Notebooks requires</strong><br><small>User</small><br><small class="controls__note">Governs Copilot Notebooks as a whole. At least License Administrator or User Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 The Cloud Policy setting turns Copilot Notebooks off as a whole for the users in scope; it is not specific to presentations. When it is Disabled, the Notebooks module is hidden in the Microsoft Copilot app and existing notebooks are not deleted. Changes take up to 90 minutes to apply where policy configurations already existed, and up to 24 hours where none did. Conditional Access applies only at the level of the whole Microsoft Copilot app, as the [compliance summary](https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary) explains. Licence assignment also governs Notebooks as a whole. See [Copilot Notebooks](/concepts/copilot-notebooks/) and [Cloud Policy](/concepts/cloud-policy/).
+
+The API alternative for the first row is tenant-only and in preview, not group-scoped. It uses Tenant Configuration Management (TCM) in Microsoft Graph beta: a configuration monitor in `applyOnce` mode with a baseline resource of type `microsoft.copilot.copilotpagesnotebooks`, `resourceVersion` 1, and `properties.value` set to the string "0" to disable or "1" to enable. TCM fails if this setting is configured in any group-level policy. The calling app requires delegated `ConfigurationMonitoring.ReadWrite.All`, the TCM service principal requires delegated `CopilotPolicySettings.ReadWrite`, and the signed-in user requires AI Administrator. TCM is available only in the global service ([Copilot resources for TCM](https://learn.microsoft.com/graph/utcm-copilot-resources), [remediation and applyOnce](https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources)).
 
 ## Open questions
 
@@ -194,8 +212,8 @@ cost: Low. It is part of Copilot Notebooks, which Microsoft's requirements page 
 impact: Medium. Copilot Notebooks users with the required Copilot licence see a new Quick create option; other users and admins notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls: first row API and automation / absence: API and automation for controlling creation and viewing of Copilot Notebooks are not yet documented. | Found: These resources also support remediation and applyOnce. ... TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center. ... Controls whether users can create and view Copilot Pages and Copilot Notebooks | Fix: Replace the unqualified automation gap in the existing row with the documented tenant-only alternative: set controls[0].api.kind to 'graph', call to 'POST /beta/admin/configurationManagement/configurationMonitors', and docs to 'https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta'. Append to its note: 'API alternative is tenant-only and in preview, not group-scoped: use mode applyOnce with a baseline resource of type microsoft.copilot.copilotpagesnotebooks, resourceVersion 1, and properties.value set to string "0" to disable or "1" to enable. TCM fails if this setting is configured in any group-level policy. The calling app requires delegated ConfigurationMonitoring.ReadWrite.All, the TCM service principal requires delegated CopilotPolicySettings.ReadWrite, and the signed-in user requires AI Administrator. Available only in the global service.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Preserve the UI's group scope and do not present this API as group-scoped. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].api; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the Notebooks setting using an applyOnce desired-state baseline. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors mode | monitorMode | ... monitorOnly, applyOnce, unknownFutureValue ... defaults to monitorOnly. | Fix: Append to controls[0].note: 'The request body sets mode to applyOnce and baseline.resources contains resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1 and properties.value as the string "0" to disable or "1" to enable.' Keep the call unchanged; these properties are documented at https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta and https://learn.microsoft.com/graph/utcm-copilot-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

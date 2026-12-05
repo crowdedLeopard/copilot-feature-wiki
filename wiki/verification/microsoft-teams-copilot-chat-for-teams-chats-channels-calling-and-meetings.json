@@ -2,36 +2,47 @@
   "slug": "microsoft-teams-copilot-chat-for-teams-chats-channels-calling-and-meetings",
   "roadmapId": 501107,
   "title": "Microsoft Teams: Copilot Chat in chats, channels, calls and meetings",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-05",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 2,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
-  "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-04",
-    "reasons": [
-      "1 blocking finding (claim 34)"
-    ]
-  },
+  "verifierVerdict": "pass",
+  "notes": [
+    "claim 31: type \"limit\" is not in the contract, recorded as behaviour",
+    "claim 32: type \"limit\" is not in the contract, recorded as behaviour",
+    "claim 49: type \"limit\" is not in the contract, recorded as behaviour",
+    "claim 55: type \"limit\" is not in the contract, recorded as behaviour",
+    "claim 56: type \"limit\" is not in the contract, recorded as behaviour"
+  ],
+  "hold": null,
   "counts": {
-    "claims": 59,
+    "claims": 58,
     "confirmed": 58,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 0
   },
-  "summary": "Hold: the meters paragraph describes custom or other agents as pay-as-you-go only without retaining Microsoft's qualification that this describes the Basic experience. Microsoft documents included web- and work-data agents for the Premium licence, so the paragraph could mislead administrators budgeting for licensed users.",
+  "summary": "The briefing passes: the roadmap facts, Teams app controls and included Copilot Chat entitlement are supported by Microsoft documentation. The agent charging statements correctly distinguish the Basic experience, and the briefing explicitly reports the conflicting Microsoft guidance on blocking through Integrated Apps.",
   "claims": [
     {
       "n": 1,
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "availability",
+      "claim": "Copilot Chat is accessible from Teams chats, channels, calling and meetings, beyond its standalone Teams app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Microsoft 365 Copilot Chat is now accessible across Teams chats, channels, calling, and meetings. This expands availability beyond its previous limited scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
       "claim": "The roadmap item is Launched.",
@@ -42,7 +53,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is February CY2026.",
@@ -53,24 +64,13 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap does not give a preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Desktop, Mac and Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
       "severity": null,
       "fix": null
     },
@@ -87,9 +87,20 @@
     },
     {
       "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phases are General Availability and Targeted Release.",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -97,10 +108,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The products are Microsoft Teams and Microsoft Copilot (Microsoft 365).",
+      "claim": "The roadmap identifies Microsoft Teams and Microsoft Copilot (Microsoft 365) as the products.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\"]",
@@ -108,10 +119,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap was modified on 2026-03-24T23:15:57.",
+      "claim": "The roadmap modification timestamp is 2026-03-24T23:15:57.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-03-24T23:15:57\"",
@@ -119,32 +130,32 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "title; summary; What's changing; Why it matters; Scope; rationale: impact",
-      "type": "behaviour",
-      "claim": "Copilot Chat is accessible across Teams chats, channels, calling and meetings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Microsoft 365 Copilot Chat is now accessible across Teams chats, channels, calling, and meetings. This expands availability beyond its previous limited scope.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
       "where": "What's changing",
       "type": "date",
-      "claim": "The April 7, 2026 release notes list this change among updates released between March 24 and April 7, 2026.",
+      "claim": "The April 7, 2026 release notes describe this change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "April 7, 2026\nUpdates released between March 24, 2026, April 7, 2026",
+      "quote": "April 7, 2026\nMicrosoft 365 Copilot Chat available in Teams chats, channels, and meetings",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing; Scope",
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The release notes place the change among updates released between March 24 and April 7, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Updates released between March 24, 2026, April 7, 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
       "type": "availability",
-      "claim": "The release notes list Windows, Mac and Web for the change.",
+      "claim": "The release notes list Windows, Mac and Web for this change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Microsoft 365 Copilot Chat available in Teams chats, channels, and meetings [Windows, Mac, Web]",
@@ -152,10 +163,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "What's changing; Scope; Open questions",
       "type": "availability",
-      "claim": "The release notes say mobile support is coming soon.",
+      "claim": "The cited release note says mobile support is coming soon.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Microsoft 365 Copilot Chat integration is expanding to Teams chats, channels, and meetings, with mobile support coming soon.",
@@ -163,24 +174,13 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: licensing.model; What's changing; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Copilot Chat is included with eligible Microsoft 365 subscriptions without an additional Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
-      "quote": "Microsoft Teams includes some AI features that don't require any extra licenses, just a Microsoft 365 subscription and a Teams license. ... Microsoft Copilot Chat app",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "where": "front matter: licensing.model; What's changing; Cost and licensing",
       "type": "licensing",
-      "claim": "The Teams AI overview lists Microsoft Business Basic, Standard and Premium or Microsoft 365 E3/E5/F1/F3/A3/A5/G3/G5 for standard Teams AI features.",
+      "claim": "Copilot Chat is included with eligible Microsoft 365 licences, including for users without the Copilot add-on.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
-      "quote": "Required licenses:\nMicrosoft Business (Basic, Standard, and Premium) or Microsoft 365 (E3/E5/F1/F3/A3/A5/G3/G5)",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
       "severity": null,
       "fix": null
     },
@@ -188,40 +188,73 @@
       "n": 15,
       "where": "front matter: licensing.notes; Cost and licensing; Scope",
       "type": "licensing",
-      "claim": "The Teams AI overview also requires Teams Enterprise or Teams Enterprise (EEA).",
+      "claim": "The Teams AI overview lists Microsoft Business Basic, Standard and Premium or Microsoft 365 E3/E5/F1/F3/A3/A5/G3/G5.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
-      "quote": "Required licenses: ... Teams Enterprise or Teams Enterprise (EEA)",
+      "quote": "Microsoft Business (Basic, Standard, and Premium) or Microsoft 365 (E3/E5/F1/F3/A3/A5/G3/G5)",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "front matter: licensing.notes; summary; Cost and licensing; Why it matters",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
       "type": "licensing",
-      "claim": "The Copilot requirements page says a Microsoft Copilot licence is not required for Copilot Chat.",
+      "claim": "The Teams AI overview also requires Teams Enterprise or Teams Enterprise (EEA).",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Microsoft Copilot Chat | A Microsoft Copilot license isn't required for Copilot Chat.",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
+      "quote": "Required licenses:\nTeams Enterprise or Teams Enterprise (EEA)",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing; Governance guidance; Open questions",
-      "type": "behaviour",
-      "claim": "The Teams AI overview says responses without a Microsoft Copilot licence are grounded only in public web data.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Teams AI overview lists the Copilot Chat app among features requiring no extra licence beyond Microsoft 365 and Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
-      "quote": "Without a Microsoft Copilot license, Copilot's responses are only grounded in public web data.",
+      "quote": "Microsoft Teams includes some AI features that don’t require any extra licenses, just a Microsoft 365 subscription and a Teams license.\nMicrosoft Copilot Chat app",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Copilot requirements page says a Microsoft Copilot licence is not required for Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "A Microsoft Copilot license isn't required for Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing; Scope",
+      "type": "behaviour",
+      "claim": "A Microsoft Copilot licence upgrades the Teams Copilot Chat app experience to one grounded in work data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
+      "quote": "The Microsoft Copilot license upgrades your users’ Microsoft Copilot Chat app experience.\nThe Microsoft Copilot app is also grounded in users’ work data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The Teams AI overview describes responses without a Microsoft Copilot licence as grounded only in public web data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
+      "quote": "Without a Microsoft Copilot license, Copilot’s responses are only grounded in public web data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "The Copilot overview says Copilot Chat can use content the user has open in Teams and Outlook, including in the Basic experience.",
+      "claim": "The Copilot overview documents Copilot Chat using content a user has open in Teams or Outlook, including the Basic experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Use Copilot Chat in select Microsoft 365 apps like Teams and Outlook with content you have open. In this context, Copilot Chat is aware of your open content and can use it",
@@ -229,21 +262,32 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing",
+      "n": 22,
+      "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn has not described the new in-chat, channel, call or meeting Copilot Chat experience in more detail than its availability and open-content capability.",
+      "claim": "Learn does not give more specific behaviour or transcript-grounding details for this Copilot Chat expansion inside chats, channels, calls and meetings.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Chat Teams chats meetings context transcript actions 501107; Copilot Chat Teams unlicensed chat channel context. Read release notes, Copilot overview, Teams AI overview and results for meeting transcription; detailed meeting guidance concerns licensed Copilot, not this Basic entry point.",
+      "quote": "Searched: Copilot Chat Teams chats channels meetings standalone entry points disable admin setting automatic autonomous actions transcript unlicensed; \"Copilot Chat\" \"Teams\" \"501107\" \"transcript\". Read release notes, Copilot overview, Teams AI overview and meeting-transcription search excerpts.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "n": 23,
+      "where": "front matter: defaultState; Why it matters",
       "type": "default",
-      "claim": "Copilot Chat is on and pinned by default in Microsoft 365 apps for eligible users.",
+      "claim": "Copilot Chat reaches eligible users without an administrator opting in, subject to existing app restrictions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
+      "quote": "Pin Copilot Chat in Microsoft 365 apps (recommended): Copilot Chat is automatically pinned for all users. Users aren't prompted. This option is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Copilot Chat is pinned by default in Microsoft 365 apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
       "quote": "Copilot Chat is pinned by default to the navigation bar of the Microsoft 365 apps. This behavior applies for most users eligible for Copilot Chat across web, mobile, and desktop.",
@@ -251,239 +295,74 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "controls[0].note; Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "Copilot Chat in Teams is managed through a single Copilot app for all users regardless of licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "You can manage Copilot Chat in Teams through the Copilot app in the Teams admin center. As with other Teams apps, a single Copilot app is managed for all users, regardless of license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
-      "type": "applicability",
-      "claim": "The Copilot app's allowed/blocked state and app availability govern which users can access it in Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "You can allow or block specific agents and apps on either the Manage apps page or in the app details page. ... Use agent and app assignment through app centric management to define user access for agents and apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Why it matters; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "Microsoft instructs tenants restricting Copilot Chat to licensed users to allow Teams access only for Microsoft 365 Copilot licence holders.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "Step 3: Only allow Copilot Chat in Teams for licensed users\nOnly allow Copilot Chat in Teams for users with a Microsoft 365 Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "The Teams AI overview says Copilot Chat prompts, files and responses stay within the organisation's Microsoft 365 service boundary, including public-web prompts and responses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
-      "quote": "All prompts, files, and responses using Microsoft Copilot, including the Microsoft Copilot Chat app and the Microsoft Copilot app, never leave your organization's Microsoft 365 service boundary. This includes prompts and responses that access public web data.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 25,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "controls[0].note; Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "The release notes describe using Copilot Chat to ask questions and generate insights.",
+      "claim": "Teams manages a single Copilot app for all users regardless of licence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Use Microsoft 365 Copilot Chat to ask questions or generate insights.",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "As with other Teams apps, a single Copilot app is managed for all users, regardless of license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "Microsoft Learn does not describe this Copilot Chat entry-point feature taking actions in chats or meetings on its own.",
+      "where": "Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Copilot app access controls in the Teams admin center govern Copilot Chat in Teams.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat Teams autonomous 501107; Copilot Chat Teams chats meetings context transcript actions 501107. Read release notes, Copilot overview and agent-management search excerpts; autonomous agents are distinct from the entry-point change.",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "You can manage Copilot Chat in Teams through the Copilot app in the Teams admin center.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Risk assessment; Cost and licensing: Limits",
-      "type": "date",
-      "claim": "Microsoft introduced fair use limits for additional Copilot Chat features in November 2026.",
+      "where": "controls[0].ui; Governance guidance; rendered controls table",
+      "type": "admin-path",
+      "claim": "The tenant allow/block route is Teams admin center > Teams apps > Manage apps > app > Allow or Block.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/partner-center/announcements/2026-november",
-      "quote": "Starting November 2, 2026, for organizations with 2,000 or fewer Microsoft 365 seats, and beginning November 9, 2026, for larger organizations, Microsoft is introducing fair use limits for additional Copilot Chat features and capabilities.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps.\nSelect the app on the Manage apps page and select Allow or Block option.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Cost and licensing: Limits; Risk assessment",
-      "type": "licensing",
-      "claim": "The November announcement applies these limits to users without the Copilot licence using Copilot Chat on web, desktop and mobile apps.",
+      "where": "controls[0].api; rendered controls table",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell exposes Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> for the app's tenant state.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/partner-center/announcements/2026-november",
-      "quote": "Who is affected: Users without a Microsoft 365 Copilot license in commercial tenants, when using Copilot Chat on web, desktop, and mobile apps.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "MicrosoftTeams PowerShell module\nUpdate-M365TeamsApp\n-Id <String>\n[-IsBlocked <Boolean>]\n-Id: Application ID of Microsoft Teams app.\n-IsBlocked: The state of the app in the tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Cost and licensing: Limits; Risk assessment",
-      "type": "behaviour",
-      "claim": "Administrators cannot view the fair use limits.",
+      "where": "controls[1].ui; rendered controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The Teams app availability route through Manage apps, app, Users and groups, Availability, Edit availability and Available to is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/partner-center/announcements/2026-november",
-      "quote": "Microsoft sets and manages these limits. Admins can't view or adjust them",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Select the Users and groups tab.\nUnder Select to manage who this app is installed for or available to in your organization, select Availability.\nSelect Edit availability.\nSelect the required option from Available to menu.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Cost and licensing: Limits; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Administrators cannot adjust or raise the fair use limits.",
+      "where": "controls[1].api; rendered controls table",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app-id> -AppAssignmentType UsersAndGroups -OperationType Add -Groups <group-ids> changes app availability assignments.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/partner-center/announcements/2026-november",
-      "quote": "Microsoft sets and manages these limits. Admins can't view or adjust them",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "This cmdlet allows administrators to modify app state, availability and installation status by adding or removing users and groups or changing assignment type or installation status.\n-AppAssignmentType UsersAndGroups -OperationType Add",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Cost and licensing: Limits",
-      "type": "absence",
-      "claim": "Microsoft does not publish the specific fair use limits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/partner-center/announcements/2026-november",
-      "quote": "Microsoft doesn't publish specific limits because they're subject to change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Cost and licensing: Licence; Scope",
-      "type": "licensing",
-      "claim": "A Microsoft Copilot licence upgrades the Copilot Chat app experience to one grounded in work data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
-      "quote": "The Microsoft Copilot license upgrades your users' Microsoft Copilot Chat app experience. ... The Microsoft Copilot app is also grounded in users' work data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Cost and licensing: Meters",
-      "type": "licensing",
-      "claim": "Declarative agents grounded in instructions and public websites are included with Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Declarative agents that are grounded in instructions and public websites are included with Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Cost and licensing: Meters",
-      "type": "licensing",
-      "claim": "Access to custom or other agents is pay-as-you-go only, without a licence qualification.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Includes access to agents that use web and work data (Microsoft Graph and Work IQ).",
-      "severity": "blocker",
-      "fix": "Replace the meters paragraph's first sentence with: \"For the Copilot Chat (Basic) experience, Microsoft's Copilot overview says declarative agents grounded in instructions and public websites are included, and access to custom or other agents is pay-as-you-go only.\" Keep the existing Copilot overview citation."
-    },
-    {
-      "n": 35,
-      "where": "Cost and licensing: Meters",
-      "type": "absence",
-      "claim": "Microsoft has not published a charge specific to Copilot Chat in Teams chats or meetings.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat Teams price billing chat meetings. Read Teams AI overview, Copilot requirements, Copilot overview and usage-based billing services search excerpt; no meter specific to roadmap 501107 or its Teams chat/meeting entry points was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "rationale: cost",
-      "type": "cost",
-      "claim": "Work-data agents are pay-as-you-go for Copilot Chat (Basic) users without the Copilot add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Copilot Chat (Basic) license ... You don't have the Microsoft 365 Copilot add-on license ... Access to agents that use web data. Pay-as-you-go work data agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "front matter: cost; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "The entry-point change has low cost: included licences and indirect administration and communication work.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
-      "quote": "Microsoft Teams includes some AI features that don't require any extra licenses, just a Microsoft 365 subscription and a Teams license. ... Microsoft Copilot Chat app",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[0].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block controls the app's tenant-wide state.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
-      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. Select the app on the Manage apps page and select Allow or Block option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "MicrosoftTeams PowerShell Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> updates an app's tenant state.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "Module: MicrosoftTeams PowerShell module. ... -Id: Application ID of Microsoft Teams app. ... -IsBlocked: The state of the app in the tenant. Type: Boolean",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[1].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "The app availability path through Manage apps, the app, Users and groups, Availability, Edit availability and Available to is documented.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-      "quote": "Select the Users and groups tab. Under Select to manage who this app is installed for or available to in your organization, select Availability. Select Edit availability. Select the required option from Available to menu.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Update-M365TeamsApp -Id <app-id> -AppAssignmentType UsersAndGroups -OperationType Add -Groups <group-ids> adds group assignments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-      "quote": "-AppAssignmentType UsersAndGroups -OperationType Add ... -Groups ... updates availability setting for the app to include 2 users and 5 groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[1].note; Scope; Governance guidance; Governance controls table",
+      "where": "controls[1].note; Scope; Governance guidance",
       "type": "behaviour",
       "claim": "App availability changes take up to 24 hours to take effect.",
       "status": "supported",
@@ -493,10 +372,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[1].note; Scope; Governance guidance; Governance controls table",
+      "n": 32,
+      "where": "controls[1].note; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "In rare cases app availability changes take up to six days to appear in clients.",
+      "claim": "In rare cases, app availability changes take up to six days to reflect in clients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
       "quote": "In rare cases, it might take up to six days for the changes to reflect in the client.",
@@ -504,54 +383,54 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[2].ui; Governance controls table",
+      "n": 33,
+      "where": "controls[2].ui; rendered controls table",
       "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Reports > Usage > Reports > Microsoft Copilot > Copilot Chat leads to the report.",
+      "claim": "The usage report route is Microsoft 365 admin center > Reports > Usage > Reports > Microsoft Copilot > Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
-      "quote": "In the navigation menu, select Reports. ... Select Usage. On the Usage page, under Reports, select Microsoft Copilot, and then select Copilot Chat.",
+      "quote": "In the navigation menu, select Reports.\nSelect Usage.\nOn the Usage page, under Reports, select Microsoft Copilot, and then select Copilot Chat.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[2].api; Governance controls table",
+      "n": 34,
+      "where": "controls[2].api",
       "type": "absence",
-      "claim": "No automation equivalent for the admin center's unlicensed Copilot Chat usage report is documented.",
+      "claim": "No equivalent API exporting the unlicensed Copilot Chat usage report is documented; audit export is a different alternative.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Chat unlicensed usage report API Search-UnifiedAuditLog Teams; Copilot Chat usage report API unlicensed export. Read report and Graph reference, audit cmdlet search excerpt and export results; audit exports exist, but no API for this report's metrics was documented.",
+      "quote": "Searched: unlicensed Copilot Chat usage report API PowerShell Teams last activity date Microsoft Graph report automation. Read Copilot Chat usage report and copilotReportRoot getMicrosoft365CopilotUsageUserDetail; Graph excludes unlicensed usage and points instead to audit data.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[2].governs; Governance guidance; Governance controls table",
-      "type": "applicability",
-      "claim": "The Copilot Chat usage report covers Teams use by users without a Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
-      "quote": "The report currently supports only users without a Microsoft Copilot license who interact with Copilot Chat in Teams",
-      "severity": "minor",
-      "fix": "After the Graph usage-report paragraph, add: \"The Copilot Chat usage-report page says it covers only users without a Microsoft Copilot licence; the Copilot overview's 'Track and increase Copilot adoption' section instead describes that report as applying to all licences.\" Cite https://learn.microsoft.com/copilot/plan/copilot-overview#track-and-increase-copilot-adoption for the conflicting description."
-    },
-    {
-      "n": 47,
-      "where": "controls[2].note; Governance guidance; Governance controls table",
+      "n": 35,
+      "where": "controls[2].governs; Governance guidance",
       "type": "behaviour",
-      "claim": "The report includes a Last activity date of Teams column.",
+      "claim": "The Copilot Chat usage report includes Teams usage by users without a Microsoft Copilot licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
-      "quote": "Last activity date of Teams (UTC) | The most recent date on which the user sent a message to Microsoft Copilot Chat in Teams.",
+      "quote": "The report currently supports only users without a Microsoft Copilot license who interact with Copilot Chat in Teams, Outlook, m365.cloud.microsoft/chat",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[2].note; Governance controls table; Governance controls",
-      "type": "applicability",
-      "claim": "Microsoft Graph reports APIs exclude unlicensed Copilot Chat usage.",
+      "n": 36,
+      "where": "controls[2].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "The report has a Last activity date of Teams column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
+      "quote": "Last activity date of Teams (UTC): The most recent date on which the user sent a message to Microsoft Copilot Chat in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft Graph Copilot usage report APIs exclude unlicensed Copilot Chat usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
       "quote": "This API only returns usage data for users who have a Microsoft 365 Copilot license. Unlicensed Copilot Chat usage data isn't available through Microsoft Graph reports APIs.",
@@ -559,21 +438,54 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[2].note; Governance controls table; Governance controls",
-      "type": "applicability",
-      "claim": "Microsoft directs administrators to Purview audit data for unlicensed Copilot Chat data.",
+      "n": 38,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Graph report documentation points to Microsoft Purview Audit Log for unlicensed Copilot Chat audit data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "Access audit data through Microsoft Purview Audit Log",
+      "quote": "Instead, you can:\nAccess audit data through Microsoft Purview Audit Log",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 39,
       "where": "Governance controls",
+      "type": "command",
+      "claim": "The Graph report documentation names Search-UnifiedAuditLog and the Office 365 Management Activity API as programmatic audit-export alternatives.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
+      "quote": "Export programmatically using Search-UnifiedAuditLog (PowerShell) or the Office 365 Management Activity API",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft's removal instructions say to allow Copilot Chat in Teams only for licensed users when excluding unlicensed users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "Step 3: Only allow Copilot Chat in Teams for licensed users\nOnly allow Copilot Chat in Teams for users with a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Those instructions also say not to pin the Copilot app in app setup policies for unlicensed users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "Don't allow access to Copilot Chat and don't pin the Copilot app in app setup policies for unlicensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Teams app permission policies are deprecated in favour of app centric management.",
+      "claim": "App centric management controls per-app user/group availability and replaces deprecated app permission policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
       "quote": "Use agent and app assignment through app centric management to define user access for agents and apps. The previous App permission policies is deprecated.",
@@ -581,65 +493,21 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 43,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "The pinning page says Teams pinning is controlled only through Teams admin center app setup policies.",
+      "claim": "The pinning page says Teams pinning is changed only through the Teams admin center using app setup policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
-      "quote": "You can only change the pinning settings of Copilot Chat for your users in Microsoft Teams through the Teams admin center. In the Teams admin center, create or modify App setup policies by adding the Copilot app to the policy's Pinned apps.",
+      "quote": "You can only change the pinning settings of Copilot Chat for your users in Microsoft Teams through the Teams admin center. In the Teams admin center, create or modify App setup policies",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 44,
       "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Microsoft says not to pin the Copilot app in app setup policies for unlicensed users when removing their access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "Don't allow access to Copilot Chat and don't pin the Copilot app in app setup policies for unlicensed users. You need to do this even if you selected Do not pin Microsoft Copilot Chat to the navigation bar",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Risk assessment; Governance controls: Integrated Apps",
       "type": "behaviour",
-      "claim": "The Manage Copilot Chat and Integrated Apps pages disagree about whether Integrated Apps blocking affects Teams.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "Manage Copilot Chat: This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web. Integrated Apps page: The app is only be blocked in the Microsoft Copilot application and Outlook. Teams continues to honor the current setting",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Governance controls: Graph report paragraph",
-      "type": "applicability",
-      "claim": "Microsoft names Search-UnifiedAuditLog as a programmatic export route for unlicensed Copilot Chat audit data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "Export programmatically using Search-UnifiedAuditLog (PowerShell) or the Office 365 Management Activity API",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Governance controls: Graph report paragraph",
-      "type": "applicability",
-      "claim": "Microsoft names the Office 365 Management Activity API as a programmatic export route for unlicensed Copilot Chat audit data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "quote": "Export programmatically using Search-UnifiedAuditLog (PowerShell) or the Office 365 Management Activity API",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Governance controls: Pinning",
-      "type": "applicability",
-      "claim": "Selecting Do not pin Copilot in Microsoft 365 admin center does not override a Copilot-pinned Teams app setup policy.",
+      "claim": "Selecting Do not pin Copilot in Microsoft 365 admin center does not override an assigned Copilot-pinned Teams app setup policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
       "quote": "If you select Do not pin Copilot on the Copilot > Settings page in the Microsoft 365 admin center, and you assign a Copilot-pinned app setup policy to users with a Microsoft Entra account, the Teams app only pins Copilot Chat for those users.",
@@ -647,10 +515,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Governance controls: Integrated Apps",
+      "n": 45,
+      "where": "Risk assessment; Governance controls",
       "type": "applicability",
-      "claim": "Manage Copilot Chat says Integrated Apps blocking affects the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web.",
+      "claim": "Manage Copilot Chat says blocking through Integrated Apps blocks Copilot in Teams, Outlook, the Copilot app and web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
       "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
@@ -658,37 +526,158 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Governance controls: Integrated Apps",
+      "n": 46,
+      "where": "Risk assessment; Governance controls",
       "type": "applicability",
-      "claim": "The Integrated Apps page says an app block applies only in the Microsoft Copilot application and Outlook.",
+      "claim": "The Integrated Apps page instead says blocking affects the Copilot application and Outlook, while Teams keeps its Teams admin center setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "The app is only be blocked in the Microsoft Copilot application and Outlook.",
+      "quote": "The app is only be blocked in the Microsoft Copilot application and Outlook. Teams continues to honor the current setting for Teams Apps made in the Teams admin center",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Governance controls: Integrated Apps",
-      "type": "applicability",
-      "claim": "The Integrated Apps page says Teams continues to honour the current Teams admin center setting.",
+      "n": 47,
+      "where": "Risk assessment; Cost and licensing",
+      "type": "date",
+      "claim": "Microsoft introduced fair use limits for additional Copilot Chat features in November 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "Teams continues to honor the current setting for Teams Apps made in the Teams admin center",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-november",
+      "quote": "Starting November 2, 2026, for organizations with 2,000 or fewer Microsoft 365 seats, and beginning November 9, 2026, for larger organizations, Microsoft is introducing fair use limits for additional Copilot Chat features and capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Limits",
+      "type": "applicability",
+      "claim": "The November announcement applies to users without a Microsoft 365 Copilot licence using Copilot Chat on web, desktop and mobile apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-november",
+      "quote": "Impacted audience: Users without a Microsoft 365 Copilot license in commercial tenants using Copilot Chat on web, desktop, and mobile apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Admins cannot view the fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-november",
+      "quote": "Microsoft sets and manages these limits. Admins can't view or adjust them, and Microsoft doesn't publish specific limits because they're subject to change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Meters",
+      "type": "licensing",
+      "claim": "Declarative agents grounded in instructions and public websites are included in the Copilot Chat Basic experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft Copilot Chat (Basic) license and experience\nDeclarative agents that are grounded in instructions and public websites are included with Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Meters; rationale: cost",
+      "type": "cost",
+      "claim": "Access to custom or other agents, including work-data agents, is pay-as-you-go for Copilot Chat Basic users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Access to custom or other agents is pay-as-you-go only.\nUse a pay-as-you-go agent that has access to organizational content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Meters",
+      "type": "absence",
+      "claim": "No separate charge specific to opening Copilot Chat in Teams chats or meetings is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat Teams chats meetings pricing separate charge fee meter. Read Teams AI overview, Copilot overview, Copilot requirements, and pay-as-you-go meters search excerpt; documented agent meters do not name a charge for these entry points.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The Teams AI overview says Copilot Chat prompts, files and responses stay inside the organisation's Microsoft 365 service boundary, including public-web prompts and responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
+      "quote": "All prompts, files, and responses using Microsoft Copilot, including the Microsoft Copilot Chat app and the Microsoft Copilot app, never leave your organization’s Microsoft 365 service boundary. This includes prompts and responses that access public web data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Learn does not describe this Copilot Chat entry-point expansion autonomously taking actions in chats or meetings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Chat\" \"Teams\" \"autonomous\" \"actions\". Read release note (\"ask questions or generate insights\"), Copilot overview, Teams AI overview, and manage-agents search excerpt. Autonomous agent documentation concerns agents, not the entry-point expansion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Admins cannot adjust the Copilot Chat fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-november",
+      "quote": "Microsoft sets and manages these limits. Admins can't view or adjust them",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Limits",
+      "type": "behaviour",
+      "claim": "Microsoft does not publish the specific Copilot Chat fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-november",
+      "quote": "Microsoft doesn't publish specific limits because they're subject to change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The release note describes using Copilot Chat to ask questions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Use Microsoft 365 Copilot Chat to ask questions or generate insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The release note describes using Copilot Chat to generate insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Use Microsoft 365 Copilot Chat to ask questions or generate insights.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-05T02:09:51.715Z",
+    "at": "2026-12-05T03:38:24.135Z",
     "summary": {
       "links": 15,
-      "unreachable": 13,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -699,28 +688,28 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
@@ -729,43 +718,43 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/partner-center/announcements/2026-november",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-apps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/partner-center/announcements/2026-november#copilot-chat-limits-for-users-without-a-microsoft-365-copilot-license",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -774,33 +763,29 @@
         "side": "ui",
         "governs": "Whether the Copilot app, which provides Copilot Chat in Teams, is allowed or blocked for the organisation",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-apps",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Teams apps",
           "Manage apps",
           "Allow or Block"
         ],
-        "missing": [
-          "Teams apps",
-          "Manage apps",
-          "Allow or Block"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether the Copilot app, which provides Copilot Chat in Teams, is allowed or blocked for the organisation",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-        "reachable": false,
+        "reachable": true,
         "token": "Update-M365TeamsApp",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which users and groups can use the Copilot app in Teams",
         "docs": "https://learn.microsoft.com/microsoftteams/app-centric-management",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Teams apps",
           "Manage apps",
@@ -810,31 +795,23 @@
           "Edit availability",
           "Available to"
         ],
-        "missing": [
-          "Teams apps",
-          "Manage apps",
-          "Users and groups",
-          "Select to manage who this app is installed for or available to in your organization",
-          "Availability",
-          "Edit availability",
-          "Available to"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which users and groups can use the Copilot app in Teams",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
-        "reachable": false,
+        "reachable": true,
         "token": "Update-M365TeamsApp",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Copilot Chat usage in Teams by users without a Microsoft Copilot licence",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-copilot-usage",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Reports",
           "Usage",
@@ -842,13 +819,7 @@
           "Microsoft Copilot",
           "Copilot Chat"
         ],
-        "missing": [
-          "Reports",
-          "Usage",
-          "Reports",
-          "Microsoft Copilot",
-          "Copilot Chat"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -858,6 +829,12 @@
       "date": "2026-12-04",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-05",
+      "status": "held",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

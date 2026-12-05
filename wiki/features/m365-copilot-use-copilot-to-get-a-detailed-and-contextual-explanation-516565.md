@@ -50,13 +50,13 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
     kind: "learn"
 videos: []
-related: ["m365-copilot-explain-slide-selection-during-powerpoint-live","cloud-policy","m365-copilot-copilot-can-edit-your-document-in-powerpoint-557177","licensing","enterprise-data-protection"]
+related: ["m365-copilot-use-copilot-to-get-a-detailed-and-contextual-explanation-516566","cloud-policy","m365-copilot-copilot-can-edit-your-document-in-powerpoint-557177","licensing","enterprise-data-protection"]
 controls:
   - governs: "Whether Copilot features in PowerPoint for Mac, Explain included, are available"
     scope: "user"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content"
+      path: "Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content"
       docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences"
     api:
       kind: "other"
@@ -92,19 +92,23 @@ changes:
     note: "Corrected the Security & identity statement, the Cloud Policy path and its source page, and the licence-removal notes, which now reflect Microsoft's in-app Copilot (Basic) experience."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-05"
+    note: "Corrected the data-exposure statement to what the release notes say, the closing licence-removal sentence to reflect Microsoft 365 Copilot (Basic), and added the Start with the basics step to the Cloud Policy path."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 47
-  unconfirmed: 1
+  claims: 53
+  confirmed: 52
+  unconfirmed: 0
   contradicted: 1
-  attempts: 2
-  hash: "61b4e1f0782e33060bb8f058080a770e"
+  attempts: 0
+  hash: "8293832aac9e22932fe5934d7ea41261"
 ---
 
 ## What's changing
@@ -124,7 +128,7 @@ The controls are the ones that already govern Copilot in PowerPoint: who holds t
 ## Risk assessment
 
 **Data exposure**
-- Explain sends the object the user selects to Copilot. That content is already open in the user's presentation. Microsoft has not said whether Copilot also draws on web results or other organisational content when it explains an acronym.
+- Copilot provides an explanation of the selected object. That content is already open in the user's presentation. Microsoft has not said whether Copilot also draws on web results or other organisational content when it explains an acronym.
 - Microsoft's Copilot overview says Microsoft 365 Copilot is protected by Enterprise Data Protection (EDP) when users sign in with Microsoft Entra accounts. See [/concepts/enterprise-data-protection/](/concepts/enterprise-data-protection/).
 
 **Security & identity**
@@ -174,13 +178,13 @@ The controls are the ones that already govern Copilot in PowerPoint: who holds t
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Copilot features in PowerPoint for Mac, Explain included, are available</strong><br><small>User</small><br><small class="controls__note">Turns off Copilot features in PowerPoint, Word, Excel, Outlook and OneNote, not Explain alone. Office Apps Administrator recommended for Cloud Policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference, value FALSE (Configuration Profile or MDM)</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot features in PowerPoint for Mac, Explain included, are available</strong><br><small>User</small><br><small class="controls__note">Turns off Copilot features in PowerPoint, Word, Excel, Outlook and OneNote, not Explain alone. Office Apps Administrator recommended for Cloud Policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Start with the basics › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Preference domain com.microsoft.office, key OfficeExperiencesAnalyzingContentPreference, value FALSE (Configuration Profile or MDM)</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence, which Microsoft ties Explain to</strong><br><small>User</small><br><small class="controls__note">At least License Administrator or User Administrator. Licence assignment controls entitlement to the Microsoft 365 Copilot add-on; Microsoft also documents an in-app Basic experience without that add-on.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Setting that turns off Explain alone</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no Explain-specific setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-The connected-experiences control is broad: Microsoft's privacy guidance says that turning off connected experiences that analyse content makes Microsoft Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word, not only Explain. On a Mac, if the preference is not set, those experiences are available; users signed in with a work or school account cannot turn them off themselves. Cloud Policy settings take precedence over preference settings. Cloud Policy is managed with the Office Apps Administrator role (recommended); licence assignment needs at least License Administrator or User Administrator. Removing the Microsoft 365 Copilot licence removes every feature that licence provides.
+The connected-experiences control is broad: Microsoft's privacy guidance says that turning off connected experiences that analyse content makes Microsoft Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word, not only Explain. On a Mac, if the preference is not set, those experiences are available; users signed in with a work or school account cannot turn them off themselves. Cloud Policy settings take precedence over preference settings. Cloud Policy is managed with the Office Apps Administrator role (recommended); licence assignment needs at least License Administrator or User Administrator. Removing the Microsoft 365 Copilot licence removes entitlement to the add-on; users may still have Microsoft 365 Copilot (Basic) capabilities in PowerPoint.
 
 ## Open questions
 
@@ -195,11 +199,8 @@ cost: None. Microsoft's announcement says Explain is available to PowerPoint use
 impact: Medium. Users with a Microsoft 365 Copilot licence on PowerPoint for Mac see a new Explain option when they right-click content.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Explain sends the selected object to Copilot. | Found: Searched: PowerPoint Explainer selected object sent Copilot data. Opened the Insider Explainer announcement, release notes and Copilot privacy guidance; these describe explaining selected content and general processing, not this object's transmission mechanism. | Fix: Replace 'Explain sends the object the user selects to Copilot.' with 'Copilot provides an explanation of the selected object.' The release notes state this at https://learn.microsoft.com/microsoft-365/copilot/release-notes.
-- [contradicted, blocker] Governance controls: closing sentence / licensing: Removing the Microsoft 365 Copilot licence removes every feature that licence provides. | Found: Microsoft 365 Copilot (Premium) ... includes everything in Microsoft 365 Copilot (Basic) ... You don't have the Microsoft 365 Copilot add-on license but can use Copilot in Word, Excel, PowerPoint, and OneNote. | Fix: Replace the closing sentence with 'Removing the Microsoft 365 Copilot licence removes entitlement to the add-on; users may still have Microsoft 365 Copilot (Basic) capabilities in PowerPoint.' This preserves the distinction documented at https://learn.microsoft.com/copilot/plan/copilot-overview and already made in controls[1].note. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Cloud Policy route is Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content. | Found: Under Customization, select Policy Management. ... select Create. ... On the Start with the basics page, enter a name ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: Use 'Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content' in controls[0].ui.path and the rendered table. The omitted basics page only collects a name and description; the cited Mac privacy page documents the final setting. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks administrators to recheck Cloud Policy configuration priority, but the controls table has no row for that control. | Found: Recheck the Cloud Policy configuration priority if a group that should not have Copilot features still sees Explain. The table covers connected-experiences availability, licence assignment and the absent Explain-only setting, not configuration priority. | Fix: Remove the After rollout checklist bullet 'Recheck the Cloud Policy configuration priority if a group that should not have Copilot features still sees Explain.' Do not add a control row.
 -->

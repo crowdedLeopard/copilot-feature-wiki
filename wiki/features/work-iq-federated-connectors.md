@@ -169,19 +169,23 @@ changes:
     note: "Correction: action is now act-now, since connectors participate by default and the roadmap target is January CY2027; the target date in the text now follows the roadmap record."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 8
+  - date: "2026-12-05"
+    note: "Correction: removed the sentence saying Microsoft Learn documents no automation for staged rollout; the page still notes that the block and unblock calls do not configure staged rollout."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+version: 9
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 8
+  version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "6ab2810717b17a42e5e3b1c3fe8aaab9"
+  contradicted: 0
+  attempts: 0
+  hash: "9727f6ad4b55c9810c88c8f4208aa0d1"
 ---
 
 ## What's changing
@@ -246,7 +250,7 @@ Work IQ experiences using federated connectors. The roadmap lists Worldwide (Sta
 
 Existing Microsoft 365 admin-center controls to allow or block Copilot Connectors also apply when connectors are accessed through Work IQ APIs ([Work IQ overview](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/)). The listed settings have documented admin-center experiences.
 
-The beta Package Management API can block ([copilotPackage: block](https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block)) and unblock (`POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/unblock`, see [copilotPackage: unblock](https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-unblock)) packages. The [custom federated connector page](https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors#manage-the-connector) says Block has the same effect as Disable. Both calls need a Microsoft Agent 365 licence and the delegated CopilotPackages.ReadWrite.All permission, and Microsoft does not support beta APIs in production. They do not configure staged rollout. Microsoft Learn documents no automation for staged rollout at the time of writing (November 2026).
+The beta Package Management API can block ([copilotPackage: block](https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block)) and unblock (`POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/unblock`, see [copilotPackage: unblock](https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-unblock)) packages. The [custom federated connector page](https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors#manage-the-connector) says Block has the same effect as Disable. Both calls need a Microsoft Agent 365 licence and the delegated CopilotPackages.ReadWrite.All permission, and Microsoft does not support beta APIs in production. They do not configure staged rollout.
 
 Publisher-type access and User access can be set through the preview Tenant Configuration Management applyOnce operation, which the [Agent resources page](https://learn.microsoft.com/graph/utcm-agent-resources) documents for `microsoft.agent.allowedagenttypes` and `microsoft.agent.useraccess`. The caller needs delegated ConfigurationMonitoring.ReadWrite.All, the TCM service principal needs delegated CopilotPolicySettings.ReadWrite, and the signed-in user needs the AI Administrator role ([applyOnce resources](https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources)). The User access schema documents everyone or noOne choices, not specific-group assignment.
 
@@ -263,8 +267,8 @@ cost: Variable. Work IQ API usage consumes Copilot Credits; connector-backed Mic
 impact: Medium. Affects users of Work IQ-enabled agents and admins who approve connectors.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: staged-rollout automation absence / absence: Microsoft Learn documents no automation for staged rollout at the time of writing. | Found: allowedUsersAndGroups | packageAccessEntity collection | Users/groups for whom the package is available. availableTo | packageAllowStatus | Enum value specifying which users or groups within the tenant can access this package. Required if updating allowedUsersAndGroups. | Fix: Remove the sentence 'Microsoft Learn documents no automation for staged rollout at the time of writing (November 2026).' The beta package update reference documents changing package availability with availableTo and allowedUsersAndGroups; the connector management page places federated connectors in Microsoft 365 app packages. Keep the narrower, verified sentence that the block and unblock calls do not configure staged rollout. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: An administrator can reach connector enable, disable or staged rollout controls through Microsoft 365 admin center > Copilot > Connectors > Your connections > connector > Enable / Disable / Staged rollout. | Found: Enable / Disable | Copilot > Connectors > Your connections | Turns an individual connector on or pauses it without removing configuration. Staged rollout | Copilot > Connectors > Your connections > Staged rollout | Fix: Keep the Enable / Disable route. For the staging alternative, give 'Copilot > Connectors > Your connections > connector > Staged rollout > Users / Groups', as documented at https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors#stage-the-rollout. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors
 -->

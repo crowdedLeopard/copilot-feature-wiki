@@ -76,8 +76,8 @@ controls:
     note: "Learn describes the setting as showing or hiding the Generate Summary option; it does not say whether it stops the automatic regeneration after an edit. The request body sets msdyn_enablesummaryregeneration to true or false."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-21"
-roadmapModified: "2026-10-23T22:46:06"
+updated: "2026-12-05"
+roadmapModified: "2026-12-04T23:19:00"
 changes:
   - date: "2026-11-20"
     note: "First briefing for this item: documents the Edit action on submitted evaluations, who can use it, and the gaps in cost and audit documentation."
@@ -89,19 +89,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
-version: 2
+  - date: "2026-12-05"
+    note: "Corrected: removed the after-rollout step to review Submission Overridden evaluations, which had no control row; noted that the user role screen manages only direct role assignments."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
-  version: 2
+  status: "verified"
+  date: "2026-12-05"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "d3c51d9eeb2df70b01a6672edfc0afdd"
+  hash: "229e9eb0e201c4ffc2f3135497ae66b5"
 ---
 
 ## What's changing
@@ -161,7 +165,6 @@ Learn's prerequisites for editing are a submitted (completed) evaluation and the
 - Explain to supervisors that Edit is disabled for In progress evaluations and that changes apply only after Submit.
 
 ### After rollout
-- Review evaluations whose Submission Overridden value shows an override, and compare them with the reason the supervisor gave.
 - Re-check role holders after team changes.
 - Watch the Use evaluations page and Message center for audit event details and a credit rate for edits.
 
@@ -177,7 +180,7 @@ Learn's prerequisites for editing are a submitted (completed) evaluation and the
 </tbody>
 </table>
 
-The role is the control that decides who can edit: Learn names the Quality Admin and Quality Manager roles, or the Override submitted evaluation privilege added to another role. Role assignment is made per environment in Power Platform admin center.
+The role is the control that decides who can edit: Learn names the Quality Admin and Quality Manager roles, or the Override submitted evaluation privilege added to another role. Role assignment is made per environment in Power Platform admin center. This user screen manages only direct role assignments; roles inherited through group-team membership are managed separately.
 
 The Regenerate evaluation summary setting is documented as controlling whether evaluators see the **Generate Summary** option and can regenerate summaries for completed evaluations. Learn does not say whether turning it off also stops the automatic regeneration after an edit.
 
@@ -193,11 +196,4 @@ The Regenerate evaluation summary setting is documented as controlling whether e
 risk: Medium. Anyone with the Quality Admin or Quality Manager role, or the override privilege, can rewrite a recorded score, so role assignment is the control that matters.
 cost: Variable. Quality evaluation needs Copilot credits set up and Dynamics 365 agents bill by consumption; Learn publishes no rate specific to editing a submitted evaluation.
 impact: Low. Supervisors and quality administrators use the Edit action; edited scores can change what reports show.
--->
-
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls; Governance guidance: Before rollout / admin-path: Power Platform admin center > Manage > Environments > environment > Settings > Users + permissions > Users > user > Manage security roles reaches user role assignment. | Found: select Manage. ... select Environments, and then select an environment from the list. Select Settings. Select Users + permissions, and then select Users. On the Users page select a user, and then select Manage security roles. | Fix: Keep the path. Append to controls[0].note and the rendered note: 'This user screen manages only direct role assignments; roles inherited through group-team membership are managed separately.' The qualification is documented at https://learn.microsoft.com/power-platform/admin/assign-security-roles. | Source: https://learn.microsoft.com/power-platform/admin/assign-security-roles
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs readers to monitor Submission Overridden evaluations, but the controls table has no corresponding row. | Found: Review evaluations whose Submission Overridden value shows an override ... Controls rows: Which users can edit and override submitted evaluations (security role assignment); Whether evaluators can regenerate evaluation summaries after modifying responses. | Fix: The 'Review evaluations whose Submission Overridden value shows an override' checklist step has no corresponding control row. Remove that checklist bullet; retain the verified description of the Submission Overridden column in What's changing and Risk assessment.
 -->

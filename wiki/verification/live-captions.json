@@ -5,10 +5,10 @@
   "title": "Live captions in Teams: who can turn on real-time captions, and what an admin can control",
   "status": "held",
   "date": "2026-12-05",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -17,36 +17,36 @@
     "reason": "failed",
     "since": "2026-12-05",
     "reasons": [
-      "6 blocking findings (claims 30, 33, 45, 46, 47, 48)"
+      "1 blocking finding (claim 42)"
     ]
   },
   "counts": {
-    "claims": 48,
-    "confirmed": 42,
+    "claims": 57,
+    "confirmed": 56,
     "unconfirmed": 0,
-    "contradicted": 6,
-    "blocker": 6,
+    "contradicted": 1,
+    "blocker": 1,
     "major": 0,
-    "minor": 2
+    "minor": 4
   },
-  "summary": "Hold: Microsoft documents PowerShell automation for the copy restriction and administrator controls for caption profanity filtering on Teams Rooms, which the page reports as undocumented. The copy restriction also needs a Teams Premium qualification, and several open questions already have documented answers. The cited pages are accessible through Learn tools; the earlier rate-limit responses do not establish broken links.",
+  "summary": "Hold: the licensing guidance omits the additional subscription requirement for applying sensitivity labels to meetings. The policy paths and PowerShell controls are supported; smaller corrections should acknowledge conflicting Microsoft guidance and add supporting references.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What it is",
+      "where": "summary",
       "type": "behaviour",
-      "claim": "Teams generates real-time subtitles during meetings and events.",
+      "claim": "Live captions are automatically generated real-time subtitles in Teams meetings and events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Teams can detect what was said in a meeting or event and present real-time captions along with speaker attribution.",
+      "quote": "Live captions provide real-time subtitles during the meeting, but Teams doesn't save captions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What it is",
+      "where": "summary",
       "type": "behaviour",
-      "claim": "Teams also generates real-time captions from speech in calls.",
+      "claim": "Teams also generates real-time captions in calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
       "quote": "Captions are real-time automatically generated text of what is said in a call.",
@@ -57,7 +57,7 @@
       "n": 3,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "Meeting and event captions include speaker attribution.",
+      "claim": "Teams detects speech and presents captions with speaker attribution.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "Teams can detect what was said in a meeting or event and present real-time captions along with speaker attribution.",
@@ -66,9 +66,9 @@
     },
     {
       "n": 4,
-      "where": "What it is; Why it matters; Risks and limits",
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "Teams does not save live captions as a meeting or call record.",
+      "claim": "Teams does not save meeting or event live captions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "Live captions provide real-time subtitles during the meeting, but Teams doesn't save captions.",
@@ -77,12 +77,12 @@
     },
     {
       "n": 5,
-      "where": "What it is; Why it matters",
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "Transcription creates a written record that can be viewed after the meeting.",
+      "claim": "Teams does not save call captions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Transcription creates a real-time written record of what was said during a meeting or event. Participants can view the transcript after the meeting along with timestamps and speaker attribution.",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "Captions aren’t saved.",
       "severity": null,
       "fix": null
     },
@@ -90,10 +90,10 @@
       "n": 6,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "Meeting transcripts are stored together with meeting recordings.",
+      "claim": "Transcription creates a written record stored with the meeting recording.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Transcripts are stored together with meeting recordings in OneDrive and SharePoint storage.",
+      "quote": "Transcription creates a real-time written record of what was said during a meeting or event. ... Transcripts are stored together with meeting recordings in OneDrive and SharePoint storage.",
       "severity": null,
       "fix": null
     },
@@ -101,40 +101,73 @@
       "n": 7,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "Live captions are displayed for the person who enables them rather than being a saved transcript.",
+      "claim": "Live captions are displayed for the person who turns them on rather than retained as a transcript.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "They appear a few lines at a time for a user who turns them on. Captions aren’t saved.",
+      "source": "https://learn.microsoft.com/microsoftteams/accessibility-guide-admin",
+      "quote": "They appear a few lines at a time for a user who has turned them on, and aren’t saved.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "controls[0].scope; What it is: How it is switched on; Governance controls",
-      "type": "applicability",
-      "claim": "The meeting policy's Live captions setting is per-user and controls whether users can enable captions in meetings and events.",
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Meeting live captions are configured at Teams admin center > Meetings > Meeting policies > select a policy > Live captions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "This setting is a per-user policy and applies during a meeting. This setting controls whether the Turn on live captions option is available for the user to turn automatically generated live captions on or off in meetings that the user attends.",
-      "severity": null,
-      "fix": null
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. ... Select the policy that you want to edit or create a new one. ... From the drop-down for Live captions",
+      "severity": "minor",
+      "fix": "Use 'Meetings > Meeting policies > select a policy > Recording & transcription > Live captions' in controls[0].ui.path and the rendered row. The already-cited https://learn.microsoft.com/microsoftteams/accessibility-guide-admin supplies the omitted section heading."
     },
     {
       "n": 9,
-      "where": "controls[0].note; What it is: policy values; Why it matters",
-      "type": "default",
-      "claim": "The default meeting policy value is Not enabled, but users can enable, represented by DisabledUserOverride.",
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -LiveCaptionsEnabledType Disabled turns off meeting captions for users with that policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Not enabled, but users can enable | DisabledUserOverride | This value is the default setting. Live captions are off by default, but users with this assigned policy can turn on live captions during meetings or events.",
+      "quote": "To turn off live captions for users with this policy, run the following script: Set-CsTeamsMeetingPolicy -Identity <policy name> -LiveCaptionsEnabledType Disabled",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "controls[0].note; What it is: policy values; Why it matters",
+      "where": "controls[0].scope",
       "type": "applicability",
-      "claim": "Off, represented by Disabled, prevents users with the assigned meeting policy from using captions in meetings and events.",
+      "claim": "The meeting captions setting is a per-user policy controlling whether Turn on live captions is offered in meetings and events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "This setting is a per-user policy and applies during a meeting. This setting controls whether the Turn on live captions option is available for the user",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What it is: How it is switched on",
+      "type": "default",
+      "claim": "Meeting captions are off by default, but users assigned the default policy can turn them on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Live captions are off by default, but users with this assigned policy can turn on live captions during meetings or events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].note",
+      "type": "default",
+      "claim": "DisabledUserOverride, labelled Not enabled, but users can enable, is the default meeting policy value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Not enabled, but users can enable | DisabledUserOverride | This value is the default setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is: policy table",
+      "type": "behaviour",
+      "claim": "Off, represented by Disabled, prevents users with the assigned meeting policy from using captions in meetings or events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "Off | Disabled | Users with this assigned policy can't use live captions in meetings or events.",
@@ -142,10 +175,32 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "controls[1].scope; What it is: How it is switched on",
+      "n": 14,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Call captions are configured at Teams admin center > Voice > Calling policies > select a policy > Real-time captions in Teams calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "In the Microsoft Teams admin center, select Voice > Calling policies. ... Select the policy you want to modify. ... Turn Real-time captions in Teams calls to On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -LiveCaptionsEnabledTypeForCalling Disabled prevents users with that policy from turning on call captions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
+      "quote": "In this example, the script prevents users from turning on real-time captions in the global policy: Set-CsTeamsCallingPolicy -Identity Global -LiveCaptionsEnabledTypeForCalling Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[1].scope",
       "type": "applicability",
-      "claim": "A user's calling policy controls whether that user can enable real-time captions in Teams calls.",
+      "claim": "Call captions are controlled per user through a calling policy, separately from meeting captions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
       "quote": "Determines whether real-time captions are available for the user in Teams calls.",
@@ -153,10 +208,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "controls[1].note; What it is: policy values; Why it matters",
+      "n": 17,
+      "where": "controls[1].note",
       "type": "default",
-      "claim": "The Real-time captions in Teams calls policy setting is On by default.",
+      "claim": "The calling policy's captions setting is on by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
       "quote": "Captions aren’t saved. This setting is on by default.",
@@ -164,32 +219,43 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 18,
+      "where": "What it is: policy table",
+      "type": "behaviour",
+      "claim": "Real-time captions in Teams calls has On and Off policy choices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/accessibility-guide-admin",
+      "quote": "Turn Real-time captions in Teams calls to On, then select Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "controls[1].note",
-      "type": "applicability",
-      "claim": "DisabledUserOverride allows users to enable call captions, while Disabled prohibits it.",
+      "type": "behaviour",
+      "claim": "DisabledUserOverride lets users turn call captions on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "Valid options are:\n- DisabledUserOverride: Allows the user to turn on live captions.\n- Disabled: Prohibits the user from turning on live captions.",
+      "quote": "DisabledUserOverride: Allows the user to turn on live captions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
-      "where": "Risks and limits: Meetings and calls are separate policies",
+      "n": 20,
+      "where": "What it is: How it is switched on",
       "type": "applicability",
-      "claim": "Disabling meeting captions does not configure the separate calling-policy caption setting.",
+      "claim": "An administrator can configure Teams Rooms on Windows to display captions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "Use PowerShell to configure the -LiveCaptionsEnabledTypeForCalling parameter and manage the resulting policy with the following cmdlets:",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "IT admins can turn on captions by default for all calls and meetings, as well as turn off the filtering of any profanity in captions and transcripts as necessary.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 21,
       "where": "What it is: Variants built on captions",
       "type": "behaviour",
-      "claim": "Live translated captions display captions in a language the user chooses.",
+      "claim": "Live translated captions let an attendee view captions in a preferred language.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "Live translated captions allow your users to see captions translated into the language they’re most comfortable with.",
@@ -197,21 +263,21 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What it is: Variants built on captions; Cost and licensing; What to check",
+      "n": 22,
+      "where": "What it is: Variants built on captions",
       "type": "licensing",
-      "claim": "The meeting or event organiser must have Teams Premium for attendees to use live translated captions.",
+      "claim": "The meeting or event organiser needs Teams Premium for attendees to use live translated captions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "The meeting or event organizer must have a Teams Premium license for attendees to use live translated captions.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "After the organiser licensing statement, add: 'Microsoft's Teams interoperability documentation also says that, for users with Microsoft 365 identities, the licence check uses their own account when the organiser does not have Teams Premium.' Cite https://learn.microsoft.com/azure/communication-services/how-tos/calling-sdk/closed-captions-teams-interop-how-to#caption-language-support rather than presenting the organiser requirement as the only documented route."
     },
     {
-      "n": 17,
+      "n": 23,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "For large-audience events such as town halls, organisers can preselect up to ten caption languages without Teams Premium.",
+      "claim": "For events optimised for large audiences, such as town halls, organisers can preselect up to ten languages without Teams Premium.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "For events optimized for large audiences, such as town halls, organizers can preselect up to ten languages for attendees to use during the event without Teams Premium.",
@@ -219,10 +285,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "controls[0].note; What it is; Risks and limits; Governance controls",
+      "n": 24,
+      "where": "controls[0].note",
       "type": "applicability",
-      "claim": "The meeting policy's Live captions setting also gates live translated captions, and Off disables translation.",
+      "claim": "The meeting Live captions setting also gates translated captions, and setting it to Off disables both.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "To turn on live translated captions, you must set Live captions to Not enabled, but users can enable in the corresponding meeting policy in the Teams admin center. To turn off live translated captions, set Live captions to Off.",
@@ -230,21 +296,21 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "Governance controls: translated captions have no switch of their own",
+      "n": 25,
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "No separate meeting-policy switch for live translated captions is documented.",
+      "claim": "Live translated captions have no separately documented policy switch.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Live captions\" \"separate\" \"setting\" \"translated\" policy; \"LiveCaptionsEnabledType\" \"translated\" \"separate\". Read meeting-transcription-captions and searched Set-CsTeamsMeetingPolicy for caption and translation parameters.",
+      "quote": "Searched: Teams live translated captions separate policy setting disable translation LiveCaptionsEnabledType; read meeting-transcription-captions and searched Set-CsTeamsMeetingPolicy. Translation uses Live captions; no separate translated-caption policy found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What it is: CART captions",
+      "n": 26,
+      "where": "What it is: Variants built on captions",
       "type": "behaviour",
-      "claim": "Organisers can arrange human-generated CART captions.",
+      "claim": "CART captions are human-generated captions that organisers can set up using Microsoft's end-user guidance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
       "quote": "For details on how your organizers can create human-generated captions, see Use CART captions in a Microsoft Teams meeting.",
@@ -252,98 +318,43 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "controls[3].note; What it is: Profanity filter; Risks and limits",
+      "n": 27,
+      "where": "controls[3].note",
       "type": "behaviour",
-      "claim": "Individual Teams participants have a personal live-caption profanity preference.",
+      "claim": "An individual participant's profanity preference governs their live captions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/teams-admin#november-04,-2026",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
       "quote": "Live captions continue to follow each participant’s profanity setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Risks and limits: The profanity filter is the user's choice",
-      "type": "default",
-      "claim": "Microsoft changed the default caption profanity preference from On to Off across meetings, calls, events and Teams Rooms.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/teams-admin#june-17,-2026",
-      "quote": "We are updating the default profanity filter setting for live captions from On to Off across Teams meetings, calls, events, and Microsoft Teams Rooms (MTR) devices to improve accessibility and align with EU requirements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Risks and limits: The profanity filter is the user's choice",
-      "type": "applicability",
-      "claim": "The default change affects only users who never configured a preference and preserves existing choices.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/teams-admin#june-17,-2026",
-      "quote": "This change will only affect users who have never configured their live captions profanity filter preference. Users who have already set their preference will keep their current setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risks and limits; What to check",
-      "type": "behaviour",
-      "claim": "Users can change their caption profanity preference in settings at any time.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/teams-admin#june-17,-2026",
-      "quote": "Users can update this preference in settings at any time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "The meeting caption control is in Teams admin center > Meetings > Meeting policies > select a policy > Live captions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies.\nSelect the policy that you want to edit or create a new one.\nFrom the drop-down for Live captions, select Not enabled, but users can enable(default value) or Off.",
-      "severity": "minor",
-      "fix": "Use 'Meetings > Meeting policies > select a policy > Recording & transcription > Live captions'. Note that https://learn.microsoft.com/microsoftteams/accessibility-guide-admin calls the allowed value 'Off, but organizers and co-organizers can turn them on', whereas the cited captions article calls it 'Not enabled, but users can enable'; retain the cited article's behaviour rather than silently treating the other label as a different policy."
-    },
-    {
-      "n": 26,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -LiveCaptionsEnabledType Disabled disables captions for users with that policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "To turn off live captions for users with this policy, run the following script:\nSet-CsTeamsMeetingPolicy -Identity <policy name> -LiveCaptionsEnabledType Disabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Call captions are configured in Teams admin center > Voice > Calling policies > select a policy > Real-time captions in Teams calls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "In the Microsoft Teams admin center, select Voice > Calling policies.\nSelect the policy you want to modify.\nTurn Real-time captions in Teams calls to On.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 28,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -LiveCaptionsEnabledTypeForCalling Disabled blocks call captions under that policy.",
+      "where": "What it is: Variants built on captions",
+      "type": "applicability",
+      "claim": "Teams Rooms on Windows have a separate administrator setting named Filter Profane words in captions and transcripts.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-      "quote": "In this example, the script prevents users from turning on real-time captions in the global policy:\nSet-CsTeamsCallingPolicy -Identity Global -LiveCaptionsEnabledTypeForCalling Disabled",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+      "quote": "Filter Profane words in captions and transcripts | Toggle | Enabled by default. | When captions are on, use of profane words are redacted.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
+      "where": "controls[3]",
+      "type": "absence",
+      "claim": "No administrator UI or automation is documented for setting an individual user's live-caption profanity preference, excluding Teams Rooms.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams live captions profanity filter administrator policy PowerShell personal preference; Teams live captions profanity filter API Graph user settings control exclude Teams Rooms. Read teams-admin and searched both policy cmdlet references; transcript and Rooms controls are distinct.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "The organiser copy-restriction control is under Meetings > Meeting policies > select a policy > Content sharing in Teams admin center.",
+      "claim": "The organiser copy option is managed at Teams admin center > Meetings > Meeting policies > select a policy > Content sharing > Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
       "quote": "In the Content sharing section, set Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts to Off",
@@ -351,32 +362,32 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[2].api; Open questions: copy restriction PowerShell",
-      "type": "absence",
-      "claim": "Microsoft has not documented automation for the organiser copy restriction.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "### -CopyRestriction\nThis parameter enables a setting that controls a meeting option which allows users to disable right-click or Ctrl+C to copy, Copy link, Forward message, and Share to Outlook for meeting chat messages.",
-      "severity": "blocker",
-      "fix": "Set controls[2].api to powershell, call 'Set-CsTeamsMeetingPolicy -Identity <policy name> -CopyRestriction $false', docs 'https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy'. This disables the organiser's option; it does not enforce prevention of copying. Remove the open question asking which parameter sets it."
-    },
-    {
       "n": 31,
-      "where": "controls[2].scope; Governance controls",
-      "type": "applicability",
-      "claim": "The policy permitting organisers to restrict copying is a per-organiser setting.",
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -CopyRestriction $false disables the policy setting that makes the organiser copy restriction available.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
-      "quote": "By default, this per-organizer setting is set On.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "This parameter enables a setting that controls a meeting option which allows users to disable right-click or Ctrl+C to copy, Copy link, Forward message, and Share to Outlook for meeting chat messages.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "controls[2].note; Governance controls",
-      "type": "default",
-      "claim": "The policy permitting organisers to restrict copying is On by default.",
+      "where": "controls[2].governs",
+      "type": "applicability",
+      "claim": "The organiser copy restriction covers meeting chat, live captions, transcripts and AI-generated recap insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "As an admin, you can choose whether organizers in your organization can restrict participants from copying or forwarding meeting chat messages, live captions, transcripts, and AI-generated insights in the meeting recaps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].note",
+      "type": "applicability",
+      "claim": "The copy restriction policy setting is per organiser.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
       "quote": "By default, this per-organizer setting is set On.",
@@ -384,41 +395,41 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[2].governs; summary; Governance controls; Cost and licensing",
-      "type": "applicability",
-      "claim": "Organisers can use the copy restriction for captions and transcripts without a stated licensing qualification.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams#how-does-teams-premium-compare-to-teams",
-      "quote": "| Turn off copying/forwarding of live captions, transcript, recap |  | ![](https://learn.microsoft.com/en-us/office/media/icons/success-teams.png) |",
-      "severity": "blocker",
-      "fix": "Add 'The organiser copy restriction for live captions, transcripts and recap content requires Teams Premium' to Cost and licensing and the copy-control note. Add 'Meeting options in sensitivity labels and custom meeting templates require Teams Premium', as stated at https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings. Cite the Teams Premium licensing comparison page."
-    },
-    {
       "n": 34,
-      "where": "Risks and limits: The copy restriction has limits",
-      "type": "applicability",
-      "claim": "The prevent-copy meeting option currently applies to live captions, transcript and recap content inside Teams.",
+      "where": "controls[2].note",
+      "type": "default",
+      "claim": "The policy allowing organisers to offer the copy restriction is On by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
-      "quote": "Currently, prevent copy meeting option only applies to live captions, transcript and recap content inside of Teams.",
+      "quote": "By default, this per-organizer setting is set On.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Risks and limits: The copy restriction has limits",
-      "type": "applicability",
-      "claim": "Preventing copying or forwarding chat does not apply to the everyone chat in large-audience events.",
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Turning the copy restriction policy off removes the organiser option from meeting options and templates.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "Note that preventing participants from copying or forwarding chat messages isn't applicable to the chat available to everyone in an event optimized for a large audience.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "When you use a policy to turn off this feature, organizers won't see the Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts setting in their meeting options or template.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[2].note; Risks and limits: A sensitivity label wins",
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "The Teams admin policy can allow or prevent the organiser option but cannot enforce its use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "You can use the Teams admin policy to allow or prevent meeting organizers from using the Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts feature, but can't enforce the use of the feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note",
       "type": "applicability",
       "claim": "A sensitivity label preventing copying chat content overrides the Teams admin policy.",
       "status": "supported",
@@ -428,21 +439,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Turning the copy-restriction policy off removes the organiser option from meeting options and templates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
-      "quote": "When you use a policy to turn off this feature, organizers won't see the Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts setting in their meeting options or template.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 38,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Meeting templates and sensitivity labels can require organisers to prevent copying captions and transcripts.",
+      "claim": "A meeting template can require organisers to prevent copying captions, transcripts and chat messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
       "quote": "You can require organizers to prevent copying or forwarding of chat messages, live captions, and transcripts with a meeting template or sensitivity label.",
@@ -453,18 +453,150 @@
       "n": 39,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Meeting and calling policies can be assigned to individual users.",
+      "claim": "A sensitivity label can require organisers to prevent copying captions, transcripts and chat messages.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy",
-      "quote": "This cmdlet allows admins to grant user level policies to individual users, to members of a group, or to set the Global policy instance.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "You can require organizers to prevent copying or forwarding of chat messages, live captions, and transcripts with a meeting template or sensitivity label.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
+      "where": "controls[2].note",
+      "type": "licensing",
+      "claim": "The organiser restriction on copying live captions, transcripts and recap content requires Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+      "quote": "Feature | Teams | Teams Premium ... Turn off copying/forwarding of live captions, transcript, recap | | ![](/en-us/office/media/icons/success-teams.png)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Meeting options in custom meeting templates require Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "Meeting options in sensitivity labels and custom meeting templates require Teams Premium.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The page gives Teams Premium as the licensing requirement for meeting options enforced through sensitivity labels without the additional subscription qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+      "quote": "Assign Microsoft Purview Information Protection sensitivity labels for meetings¹ ... ¹This feature is only available to Teams Premium users with a Microsoft 365 E5, E5 Compliance, F5 Compliance, or F5 Security + Compliance subscription.",
+      "severity": "blocker",
+      "fix": "After the sentence about Teams Premium for sensitivity labels and templates, add: 'Applying Microsoft Purview Information Protection sensitivity labels to meetings also requires a Microsoft 365 E5, E5 Compliance, F5 Compliance, or F5 Security + Compliance subscription.' Cite the existing https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams source. Carry that qualification into the Governance controls sentence that describes enforcing the restriction through sensitivity labels."
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "A separate licence for live captions in the spoken language is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams standard live captions spoken language license pricing additional charge; Teams captions spoken language separate licence meter price billing standard captions. Read meeting-transcription-captions, Premium licensing and the Rooms/Copilot feature comparison; no separate basic-caption licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "A separate charge for Teams live captions in the spoken language is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams standard live captions spoken language license pricing additional charge; Teams captions spoken language separate licence meter price billing standard captions. Read captions and Premium licensing pages. Azure Communication Services pricing concerns a different service; no Teams caption meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risks and limits: Captions are not kept",
+      "type": "behaviour",
+      "claim": "If recording is enabled but transcription is off, captions cannot be turned on during Stream playback.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "If recording is turned on, but transcription is turned off, the recording doesn't have a transcript file stored next to it. Also, when viewing the recording playback in Stream, captions can't be turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risks and limits: The profanity filter is the user's choice",
+      "type": "default",
+      "claim": "Microsoft changed the live-caption profanity filter default from On to Off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "We are updating the default profanity filter setting for live captions from On to Off across Teams meetings, calls, events, and Microsoft Teams Rooms (MTR) devices",
+      "severity": "minor",
+      "fix": "After the Teams Rooms administrator-setting sentence, add: 'Microsoft's Teams Rooms device-settings page still lists Filter Profane words in captions and transcripts as enabled by default, although the Teams admin release notes announce an Off default across Teams Rooms as well.' Both https://learn.microsoft.com/microsoftteams/rooms/device-settings-available and https://learn.microsoft.com/officeupdates/teams-admin are already cited; report the discrepancy rather than silently relying on only the release notes."
+    },
+    {
+      "n": 47,
+      "where": "Risks and limits: The profanity filter is the user's choice",
+      "type": "applicability",
+      "claim": "The profanity default change affects only users who have never configured a preference.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "This change will only affect users who have never configured their live captions profanity filter preference. Users who have already set their preference will keep their current setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risks and limits: The profanity filter is the user's choice",
+      "type": "applicability",
+      "claim": "The announced profanity-filter default change covers meetings, calls, events and Teams Rooms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "across Teams meetings, calls, events, and Microsoft Teams Rooms (MTR) devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risks and limits: The profanity filter is the user's choice",
+      "type": "behaviour",
+      "claim": "Users can update their caption profanity preference in settings at any time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "Users can update this preference in settings at any time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risks and limits: The copy restriction has limits",
+      "type": "applicability",
+      "claim": "The prevent-copy meeting option currently applies only to live captions, transcript and recap content inside Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
+      "quote": "Currently, prevent copy meeting option only applies to live captions, transcript and recap content inside of Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risks and limits: The copy restriction has limits",
+      "type": "applicability",
+      "claim": "Preventing copying or forwarding does not apply to the chat available to everyone in an event optimised for large audiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Note that preventing participants from copying or forwarding chat messages isn't applicable to the chat available to everyone in an event optimized for a large audience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Meeting and calling policies can be assigned to groups.",
+      "claim": "The meeting and calling policies used for these three controls can be assigned to individual users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy",
       "quote": "Assigns a specific Teams Calling Policy to a user, a group of users, or sets the Global policy instance.",
@@ -472,7 +604,18 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 53,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The meeting and calling policies used for these controls can be assigned to groups of users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
+      "quote": "Policy assignment to groups lets you assign a policy to a group of users, such as a Microsoft 365 group, a security group, or a distribution list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
       "where": "Governance controls",
       "type": "applicability",
       "claim": "The Global policy applies to users without another policy assignment.",
@@ -483,119 +626,110 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Governance controls: Interpreter agent; sources",
+      "n": 55,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Interpreter agent speech translation is a different mechanism from caption translation.",
+      "claim": "The Interpreter agent provides speech translation, a mechanism separate from live captions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams#data,-security,-and-privacy",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
       "quote": "Interpreter performs real-time speech-to-speech (STS) translation using Azure Cognitive Services, supporting multi-speaker, mixed-language conversations in Teams meetings.",
-      "severity": "minor",
-      "fix": "Add the uncited Microsoft pages supporting the verified claims: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams, https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy, https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy and https://learn.microsoft.com/microsoftteams/accessibility-guide-admin. The copy-licensing correction additionally needs https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams; a Rooms clarification needs https://learn.microsoft.com/microsoftteams/rooms/device-settings-available and https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings."
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "A separate licence or charge for captions in the spoken language is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Premium licensing live captions included Teams no additional license; \"live captions\" \"license\" \"standard\" Teams. Read meeting-transcription-captions, call-recording-transcription-captions and Teams Premium licensing excerpts; no separate spoken-language caption charge was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risks and limits: Captions are not kept",
+      "n": 56,
+      "where": "sources",
       "type": "behaviour",
-      "claim": "When recording is enabled but transcription is disabled, Stream playback cannot show captions for that recording.",
+      "claim": "Some supporting Microsoft pages read for policy assignment and the alternative translated-caption licence check are missing from the sources.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-      "quote": "If recording is turned on, but transcription is turned off, the recording doesn't have a transcript file stored next to it. Also, when viewing the recording playback in Stream, captions can't be turned on.",
+      "source": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
+      "quote": "This article reviews the different ways to assign policies to users and groups in Microsoft Teams.",
+      "severity": "minor",
+      "fix": "Add these supporting URLs to sources: https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups and https://learn.microsoft.com/azure/communication-services/how-tos/calling-sdk/closed-captions-teams-interop-how-to. The latter is also the source required by the translated-caption licensing correction."
+    },
+    {
+      "n": 57,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "The accessibility guide labels the enabling meeting setting Off, but organizers and co-organizers can turn them on, unlike the captions article's Not enabled, but users can enable label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/accessibility-guide-admin",
+      "quote": "Switch Live captions to Off, but organizers and co-organizers can turn them on.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Open questions: FilterProfanityInTranscript",
-      "type": "absence",
-      "claim": "Microsoft has not clarified whether the transcript profanity policy affects live captions.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/officeupdates/teams-admin#november-04,-2026",
-      "quote": "If the meeting organizer is assigned a policy that turns it off, profane words appear unmasked in both transcripts. Live captions continue to follow each participant’s profanity setting.",
-      "severity": "blocker",
-      "fix": "Remove the open question about whether -FilterProfanityInTranscript affects captions: the November 4 release note states that captions continue to follow each participant's preference. If discussing release status of this transcript policy, report that the cmdlet reference still says the feature has not been fully released rather than silently resolving that documentation discrepancy."
-    },
-    {
-      "n": 46,
-      "where": "Open questions: Teams Rooms meeting policy",
-      "type": "absence",
-      "claim": "Whether meeting-policy caption settings govern Teams Rooms devices is undocumented.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note#teams-rooms-on-windows-feature-introduction-and-issue-resolution",
-      "quote": "To configure calling and meeting policies in the Teams admin center, see Enable call captions and Manage live captions.",
-      "severity": "blocker",
-      "fix": "Remove the open question asking whether live-caption meeting policies govern Teams Rooms: the Teams Rooms release notes explicitly direct admins to the same calling and meeting caption policies. Do not imply that these policies are the only Rooms caption controls."
-    },
-    {
-      "n": 47,
-      "where": "controls[3].ui and api; controls[3].note; What it is; Risks and limits; Open questions",
-      "type": "absence",
-      "claim": "No administrator control for live-caption profanity filtering is documented.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available?tabs=WindowsSettings",
-      "quote": "| Filter Profane words in captions and transcripts | Toggle | Enabled by default. | When captions are on, use of profane words are redacted. |",
-      "severity": "blocker",
-      "fix": "Narrow controls[3].governs to 'Whether profanity is filtered in an individual user's live captions (excluding Teams Rooms)' and its note to 'A personal Teams preference; Teams Rooms have separate administrator settings'. Replace the blanket prose absence with 'Individual participants control their caption profanity preference; Teams Rooms on Windows also have an administrator setting, Filter Profane words in captions and transcripts, in the Teams Rooms Pro Management portal'. Remove the blanket open question about an admin control. The documented Rooms route is Rooms > device > Settings > Meetings > Filter Profane words in captions and transcripts, combining https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings with https://learn.microsoft.com/microsoftteams/rooms/device-settings-available?tabs=WindowsSettings; no additional control row is required by this fix."
-    },
-    {
-      "n": 48,
-      "where": "What it is: How it is switched on; Why it matters",
-      "type": "default",
-      "claim": "Captions are always off at the start until a participant enables them.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available?tabs=WindowsSettings",
-      "quote": "| Show Captions | Toggle | Disabled by default. | When enabled, captions will be displayed. |",
-      "severity": "blocker",
-      "fix": "Replace 'Captions are off until a participant turns them on' with 'The default meeting policy allows users to turn on live captions, which are off by default; Teams Rooms on Windows can also be configured by an administrator to display captions'. In Why it matters, replace 'captions are off at the start of a meeting' with 'captions are off by default'. Cite https://learn.microsoft.com/microsoftteams/rooms/device-settings-available?tabs=WindowsSettings for the Rooms qualification."
     }
   ],
   "precheck": {
-    "at": "2026-12-05T02:09:47.618Z",
+    "at": "2026-12-05T03:38:12.713Z",
     "summary": {
-      "links": 5,
-      "unreachable": 5,
+      "links": 12,
+      "unreachable": 0,
       "uiPaths": 3,
       "uiPathsWithMissingWords": 3,
-      "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/teams-admin",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/accessibility-guide-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -604,7 +738,7 @@
         "side": "ui",
         "governs": "Whether users can turn on live captions in meetings and events",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Meeting policies",
@@ -612,10 +746,7 @@
           "Live captions"
         ],
         "missing": [
-          "Meetings",
-          "Meeting policies",
-          "select a policy",
-          "Live captions"
+          "select a policy"
         ]
       },
       {
@@ -623,16 +754,16 @@
         "side": "api",
         "governs": "Whether users can turn on live captions in meetings and events",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether users can turn on real-time captions in Teams calls",
         "docs": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Voice",
           "Calling policies",
@@ -640,10 +771,7 @@
           "Real-time captions in Teams calls"
         ],
         "missing": [
-          "Voice",
-          "Calling policies",
-          "select a policy",
-          "Real-time captions in Teams calls"
+          "select a policy"
         ]
       },
       {
@@ -651,16 +779,16 @@
         "side": "api",
         "governs": "Whether users can turn on real-time captions in Teams calls",
         "docs": "https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsCallingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether organisers can restrict participants from copying or forwarding live captions, transcripts and meeting chat",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Meeting policies",
@@ -669,15 +797,27 @@
           "Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts"
         ],
         "missing": [
-          "Meetings",
-          "Meeting policies",
-          "select a policy",
-          "Content sharing",
-          "Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts"
+          "select a policy"
         ]
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether organisers can restrict participants from copying or forwarding live captions, transcripts and meeting chat",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-05",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

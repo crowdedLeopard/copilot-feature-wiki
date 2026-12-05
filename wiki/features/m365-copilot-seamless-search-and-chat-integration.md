@@ -55,14 +55,14 @@ sources:
   - title: "Supported resources for remediation and applyOnce (preview)"
     url: "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources"
     kind: "learn"
+  - title: "Restrict discovery of SharePoint sites and content"
+    url: "https://learn.microsoft.com/sharepoint/restricted-content-discovery"
+    kind: "learn"
   - title: "Which users get Copilot Search and its chat pane, through a Microsoft Copilot licence (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
   - title: "Which users get Copilot Search and its chat pane, through a Microsoft Copilot licence (PowerShell)"
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    kind: "learn"
-  - title: "Which SharePoint sites Copilot Search results and Microsoft Copilot answers can draw on (SharePoint admin center)"
-    url: "https://learn.microsoft.com/sharepoint/restricted-content-discovery"
     kind: "learn"
   - title: "Whether Copilot can ground responses on public web content, for users or groups (Microsoft 365 Apps admin center)"
     url: "https://learn.microsoft.com/copilot/plan/manage-public-web-access#controls-available-to-manage-web-search"
@@ -113,7 +113,7 @@ controls:
     note: "Microsoft Learn documents no setting for the chat integration on its own at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-05"
 roadmapModified: "2026-07-21T22:37:32"
 changes:
   - date: "2026-12-03"
@@ -126,19 +126,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 63 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-05"
+    note: "Corrected the Restricted Content Discovery scope (it does not affect content already in use, such as an open document) and worded the chat capabilities as the release notes give them."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 63
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "48927cb7e13c3f082299e458e1944431"
+  claims: 70
+  confirmed: 70
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "18f61440fe913eff5db1763d2d2c785d"
 ---
 
 ## What's changing
@@ -151,7 +155,7 @@ The roadmap item is **Launched**, with a preview date of January CY2026 and a ta
 
 ## Why it matters
 
-This changes how licensed users act on search results rather than what they can reach. Anything Copilot Search could find for a user can now be summarised, combined and turned into new content in the same view, so a search that surfaces an overshared file leads straight to a chat that draws on it. The exposure is the one Copilot already has; the new screen makes it quicker to use.
+This changes how licensed users act on search results rather than what they can reach. The release notes describe follow-up questions, insight synthesis and content generation based on search context in one interface. The exposure is the one Copilot already has; the new screen makes it quicker to use.
 
 If nobody acts, licensed users get the chat pane with Copilot Search and it follows the tenant's existing Copilot configuration: the same site exclusions, the same web search policy and the same licence boundary. The work for the service owner is to confirm those settings are where they should be, and to tell users and the service desk that chat is now part of Search.
 
@@ -214,7 +218,7 @@ If nobody acts, licensed users get the chat pane with Copilot Search and it foll
 </tbody>
 </table>
 
-None of these rows switches off the chat pane alone. Users without an assigned eligible Microsoft Copilot licence receive the classic Microsoft Search experience instead of Copilot Search; Restricted Content Discovery and the web search policy narrow what Copilot draws on across all Copilot experiences, Search included. Restricted Content Discovery updates can take time to propagate through search and Copilot. Microsoft's [Manage Microsoft Copilot Search](https://learn.microsoft.com/copilot/manage/copilot-search-manage) page also describes Restricted SharePoint Search, an allowed list of sites for organisation-wide search and Copilot, which is off by default. Users can turn off web content for themselves in the Microsoft Copilot app when the admin policy allows web search.
+None of these rows switches off the chat pane alone. Users without an assigned eligible Microsoft Copilot licence receive classic Microsoft Search instead of Copilot Search. Restricted Content Discovery limits organisation-wide search and Copilot discovery scenarios, but does not affect experiences working on content already in use, such as summarising an open document. The web search policy governs web grounding in Microsoft Copilot and Copilot Chat. Restricted Content Discovery updates can take time to propagate through search and Copilot. Microsoft's [Manage Microsoft Copilot Search](https://learn.microsoft.com/copilot/manage/copilot-search-manage) page also describes Restricted SharePoint Search, an allowed list of sites for organisation-wide search and Copilot, which is off by default. Users can turn off web content for themselves in the Microsoft Copilot app when the admin policy allows web search.
 
 The Microsoft Graph route for the web search policy is a preview Tenant Configuration Management (TCM) call in the beta API, and it is tenant-level only, not group-targeted. The request uses mode `applyOnce`, which applies the baseline once, with a baseline resource of resourceType `microsoft.copilot.allowwebsearch`, resourceVersion 1 and properties.value `"0"` to enable web search in both experiences, `"1"` to disable it in both, or `"2"` to disable it in Work mode only. TCM fails for this resource if the setting is configured in any group-level policy in the Microsoft 365 Apps admin center. The calling app needs delegated `ConfigurationMonitoring.ReadWrite.All`, the TCM service principal needs delegated `CopilotPolicySettings.ReadWrite`, and AI Administrator is the least-privileged role for the signed-in user ([Copilot resources for TCM](https://learn.microsoft.com/graph/utcm-copilot-resources), [remediation and applyOnce resources](https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources)).
 
@@ -229,14 +233,4 @@ The Microsoft Graph route for the web search policy is a preview Tenant Configur
 risk: Low. The chat works inside Copilot Search, which Microsoft says follows the same data protection and security configurations as Microsoft Copilot, so it reaches no data that licensed users' Copilot Chat could not already reach.
 cost: None. Microsoft's Copilot Search FAQ says there is no additional cost for Copilot Search itself and that it is included as part of the Microsoft Copilot licence.
 impact: Medium. Every user with a Microsoft Copilot licence who uses the Search module in the Microsoft Copilot app sees the new chat pane; users without that licence keep the classic Microsoft Search experience.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph / behaviour: Anything Copilot Search could find for a user can now be summarized, combined and turned into new content in the same view. | Found: Searched: 'Copilot Search' 'chat' 'all' 'summarize'. Read Search overview, FAQ and the release notes for Seamless Search and Chat Integration; they describe content generation based on search context, not a guarantee for every searchable item. | Fix: Replace the sentence beginning 'Anything Copilot Search could find' with: 'The release notes describe follow-up questions, insight synthesis and content generation based on search context in one interface.'
-- [contradicted, blocker] Governance controls: paragraph immediately after table / applicability: Restricted Content Discovery narrows what Copilot draws on across all Copilot experiences, Search included. | Found: Restricted Content Discovery doesn't affect experiences that operate on content that's already in use by the user, such as summarizing an open document. | Fix: Replace the sentence beginning 'Users without an assigned eligible Microsoft Copilot licence receive' in the paragraph after the table with: 'Users without an assigned eligible Microsoft Copilot licence receive classic Microsoft Search instead of Copilot Search. Restricted Content Discovery limits organization-wide search and Copilot discovery scenarios, but does not affect experiences working on content already in use, such as summarizing an open document. The web search policy governs web grounding in Microsoft Copilot and Copilot Chat.' Sources: https://learn.microsoft.com/sharepoint/restricted-content-discovery and https://learn.microsoft.com/copilot/plan/manage-public-web-access. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Microsoft Copilot is available as an add-on for eligible commercial, US Government and education plans. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. ... You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. | Fix: Keep the supported E7 and add-on statements, but append to the licensing notes and Licence paragraph: 'Microsoft also permits purchasing Microsoft 365 Copilot without a qualifying Microsoft 365 subscription; available experiences depend on the user's Microsoft 365 apps and services licence.' Source: https://learn.microsoft.com/copilot/plan/copilot-license-options. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
-- [supported, minor] controls[2].api; controls[2].note; Governance controls table and notes / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the web-search baseline once using mode applyOnce and the allowwebsearch resource. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... applies a desired-state baseline once in applyOnce mode. | Fix: Append 'The baseline resource sets properties.value.' to controls[2].note and the matching table note. The property and values are documented at https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type and already appear in the prose. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

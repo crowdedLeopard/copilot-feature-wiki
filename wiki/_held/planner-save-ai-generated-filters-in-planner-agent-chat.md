@@ -4,7 +4,7 @@ slug: "planner-save-ai-generated-filters-in-planner-agent-chat"
 roadmapId: 566314
 topic: "m365-copilot"
 products: ["Planner","Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft plans to let users save the filters Planner Agent chat generates, for reuse on their plans. The target has moved to March CY2027. The documented control is the Planner Agent PowerShell setting, which covers the whole chat."
+summary: "Microsoft plans to let users save the filters Planner Agent chat generates, for reuse on their plans. The roadmap target is March CY2027. The documented control is the Planner Agent PowerShell setting, which covers the whole chat."
 status: "in-development"
 releasePhase: ["General Availability","Preview","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -78,19 +78,23 @@ changes:
     note: "Target date moved from November CY2026 to March CY2027; the Planner Agent switch is now split into an organisation-wide row and a security-group row."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 61 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-05"
+    note: "Corrected after verification: removed the unsupported claim that the target moved from November CY2026; the page now gives only the current roadmap target, March CY2027."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 56 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 5
 verification:
   status: "held"
   date: "2026-12-05"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 56
+  confirmed: 55
   unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "6f324016d99ffa7f6a51d5f521ed72ea"
+  attempts: 2
+  hash: "c68b7eb7413a570975c34ee47b329aa7"
 ---
 
 ## What's changing
@@ -99,13 +103,13 @@ Microsoft plans to let users save the filters that the Planner Agent generates i
 
 Planner Agent chat in premium plans (previously "Copilot in Planner") is an in-app natural language chat. Learn says it lets users request updates to their plans and receive summaries and insights from the plan content. The September 2026 Microsoft 365 Copilot release notes, for the separate roadmap item 560532, tell users to "Use chat commands to update task status or filter your view." Where saved filters are stored, who can see them and whether they can be shared are not documented.
 
-The roadmap record lists the item as In development, with a preview date of July CY2026 and a target date of March CY2027; the target was November CY2026 when this page was last revised. Both dates are Microsoft's targets, not commitments. The record covers Worldwide (Standard Multi-Tenant) on desktop and web, with General Availability, Preview and Targeted Release phases listed.
+The roadmap record lists the item as In development, with a preview date of July CY2026 and a target date of March CY2027. Both dates are Microsoft's targets, not commitments. The record covers Worldwide (Standard Multi-Tenant) on desktop and web, with General Availability, Preview and Targeted Release phases listed.
 
 ## Why it matters
 
 This is a convenience feature inside a chat, so on the sources available it changes little about data, identity or spend. It matters because it adds saved, AI-built state to a tool whose Copilot features Microsoft documents a switch for as a whole, not feature by feature.
 
-Microsoft has not stated whether saved filters will become available automatically to users who already have Planner Agent chat, and no source says existing behaviour changes before then. The later March CY2027 target gives service owners time to decide whether the existing Planner Agent access setting is enough, and to tell premium plan users what to expect once Microsoft documents the feature.
+Microsoft has not stated whether saved filters will become available automatically to users who already have Planner Agent chat, and no source says existing behaviour changes before then. The March CY2027 target gives service owners time to decide whether the existing Planner Agent access setting is enough, and to tell premium plan users what to expect once Microsoft documents the feature.
 
 ## Risk assessment
 
@@ -189,5 +193,5 @@ impact: Low. Only users of Planner Agent chat in premium plans would notice a co
 <!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary; What's changing; Why it matters; changes: 2026-12-05 / date: The target moved from November CY2026 to March CY2027 since the previous revision. | Found: Searched: "566314" "November" Planner filters; opened microsoft.com/microsoft-365/roadmap?id=566314 and both cited Learn pages. The supplied record has March CY2027 but no previous target; raw/roadmap contains only current items. | Fix: Replace the summary's second sentence with 'The roadmap target is March CY2027.' Remove '; the target was November CY2026 when this page was last revised' from What's changing. Replace 'The later March CY2027 target' with 'The March CY2027 target'. In the December 5 change note, replace 'Target date moved from November CY2026 to March CY2027' with 'Current roadmap target recorded as March CY2027'.
+- [unsupported, blocker] front matter: changes, 2026-12-05 target-date change note / date: The target date moved from November CY2026 to March CY2027. | Found: Searched: "566314" "November". Read the supplied roadmap record and Copilot release notes, searching the latter for 566314 and saved filters. The record states only March CY2027; no source read establishes an earlier November CY2026 target. | Fix: Replace the change note with: "The current roadmap target is March CY2027; the Planner Agent switch is now split into an organisation-wide row and a security-group row." This removes the unestablished earlier date that remains in the page's history.
 -->

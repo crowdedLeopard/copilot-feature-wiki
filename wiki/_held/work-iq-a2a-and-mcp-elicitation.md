@@ -141,18 +141,20 @@ changes:
     note: "Corrected after verification: completed the MCP policy and spending-policy admin paths, cited the Partner Center Work IQ API pricing notice, and updated the roadmap dates to December CY2026 preview and January CY2027 target."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 97 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 97 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 6
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-05"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 97
-  confirmed: 97
+  confirmed: 96
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "d1dc8be20abfd9c5cc30372290040271"
 ---
 
@@ -258,4 +260,13 @@ Spending policies limit who can consume credits and how much; they do not decide
 risk: Medium. A task that can stop and ask for authorisation adds a new prompt path into agent runs, and Microsoft Learn documents no control specific to it; the existing Work IQ MCP tenant policy is documented for MCP tool requests, without specifying coverage of A2A tasks or elicitation.
 cost: Variable. Work IQ API usage consumes Copilot Credits under usage-based billing; no rate or charge specific to elicitation is published.
 impact: Low. The roadmap item is aimed at A2A and MCP callers, so those who notice are developers, agent owners and the users their agents prompt; administrators see nothing unless they govern Work IQ access.
+-->
+
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: final paragraph / role: Creating a spending policy requires the Billing Administrator or Global Administrator directory role at runtime. | Found: With delegated access, only Billing Administrators and Global Administrators can create spending policies. Application permissions also cover creating and updating spending policies and their service settings. | Fix: Replace the role sentence with: 'For delegated access, creating a spending policy requires the signed-in user to have the Billing Administrator or Global Administrator directory role; application calls instead must pass application-authorization checks.' The cited overview and https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create state this distinction. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The spending-policy path is Copilot > Cost Management > Configuration > + Add spending policy > Identity > Select agents and services > Set limits and alerts > Select billing method. | Found: In the Microsoft 365 admin center, go to Copilot > Cost Management. Select the Configuration tab and then select + Add spending policy. Create and name the policy and then choose Identity as the scope. Select agents and services. Set limits and alerts. Select billing method. | Fix: The printed path reaches the correct billing page but stops before its override control. For changing the billing method, use 'Copilot > Cost Management > Configuration > + Add spending policy > Identity > Select agents and services > Set limits and alerts > Select billing method > Change'; the cited page limits the override to Global or Billing administrators. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id} updates periodLimit, perUserLimit and billingMethods. | Found: PATCH /copilot/costManagement/spendingPolicies/{id} The following properties can be updated: `displayName`, `periodLimit`, `perUserLimit`, and `billingMethods`. | Fix: Keep the call unchanged. Add to its note: 'When changing stored non-pay-as-you-go funding to include payAsYouGo, also supply a complete billingInstrument with billingSubscriptionId, billingResourceGroup and billingRegion; billingRegion is a supported billing-geography key.' This conditional billing-setting property is now documented on the cited update reference. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
 -->

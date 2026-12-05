@@ -104,7 +104,7 @@ controls:
     note: "No setting specific to this feature is documented at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-05"
 roadmapModified: "2026-11-26T00:16:54"
 changes:
   - date: "2026-12-04"
@@ -117,19 +117,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 49 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-05"
+    note: "Corrected: rollout now cites the Copilot release notes' safe deployment model; Data exposure narrowed to the roadmap's wording; audit sentence qualified to tenants with auditing enabled; removed the version-history checklist item."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 46
+  claims: 54
+  confirmed: 53
   unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "0ed03db3d545012fe442de95b611e6fc"
+  contradicted: 0
+  attempts: 0
+  hash: "f300d1dba8c7755530fb4ac2da4cf1ea"
 ---
 
 ## What's changing
@@ -149,7 +153,7 @@ Microsoft has not stated whether Edit with Copilot is on for licensed iPhone use
 ## Risk assessment
 
 **Data exposure**
-- Copilot reads and changes the content of the workbook the user has open. Microsoft documents that if you turn off connected experiences that analyse content, Copilot features are not available in Excel on iOS (controls table); that switch removes Copilot from Word, PowerPoint, Outlook and OneNote too.
+- The roadmap says Copilot edits and transforms Excel workbooks on the phone using natural language. Microsoft documents that if you turn off connected experiences that analyse content, Copilot features are not available in Excel on iOS (controls table); that switch removes Copilot from Word, PowerPoint, Outlook and OneNote too.
 
 **Security & identity**
 - No change to sign-in or permissions is documented for this item.
@@ -159,7 +163,7 @@ Microsoft has not stated whether Edit with Copilot is on for licensed iPhone use
 
 **Change & support**
 - Expect questions from users who see Edit with Copilot on iPhone and colleagues who do not: the service description ties Edit with Copilot to the Microsoft 365 Copilot licence.
-- Copilot interactions are recorded in Microsoft Purview Audit under the CopilotInteraction operation (controls table), which helps when a workbook change needs explaining.
+- When tenant auditing is enabled, Copilot interactions are recorded in Microsoft Purview Audit under the CopilotInteraction operation (controls table), which helps when a workbook change needs explaining.
 
 ## Cost and licensing
 
@@ -172,7 +176,7 @@ Microsoft has not stated whether Edit with Copilot is on for licensed iPhone use
 - **Users:** Excel users on iPhone; the service description ties Edit with Copilot to the Microsoft 365 Copilot licence.
 - **Platforms:** the record lists iOS. Microsoft's privacy controls page lists Excel among the iOS apps with its most recent privacy controls.
 - **Clouds:** the record lists Worldwide (Standard Multi-Tenant). The service description shows Edit with Copilot in Word, Excel, PowerPoint, and OneNote as not currently available in GCC, GCCH and DoD.
-- **Rollout:** the record lists Launched, General Availability, October CY2026. A rollout mechanism for iPhone is not published.
+- **Rollout:** the record lists Launched, General Availability, October CY2026. Microsoft's Copilot release notes describe a safe deployment model that gradually rolls Copilot features out to a subset of users within a tenant before expanding across the organisation.
 - **Audit search role:** Microsoft's Copilot reporting page names Audit Reader as a role that can search audit logs.
 
 ## Governance guidance
@@ -183,7 +187,6 @@ Microsoft has not stated whether Edit with Copilot is on for licensed iPhone use
 
 ### At rollout
 - Tell licensed iPhone users that Copilot can change their workbooks directly and may finish a task after they leave the app, and that they own the result.
-- Ask owners of shared finance and reporting workbooks to check version history after Copilot edits made on phones.
 
 ### After rollout
 - Search Microsoft Purview Audit for CopilotInteraction records when a workbook change needs explaining.
@@ -219,16 +222,12 @@ cost: Medium. Microsoft's Copilot service description lists Edit with Copilot in
 impact: Medium. Excel users on iPhone who hold a Microsoft 365 Copilot licence notice it, along with the owners of workbooks they edit with Copilot.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Copilot reads the content of the workbook the iPhone user has open. | Found: Searched: "Copilot in Excel" "open workbook" content reads. Read Copilot overview, privacy page and release notes; these describe file grounding and Excel analysis generally, but do not state this iPhone feature's open-workbook read mechanism. | Fix: Replace 'Copilot reads and changes the content of the workbook the user has open' with 'The roadmap says Copilot edits and transforms Excel workbooks on the phone using natural language.' The roadmap supports editing but does not specify the read mechanism.
-- [contradicted, blocker] Scope: Rollout / absence: A rollout mechanism for iPhone is not published. | Found: Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization. | Fix: Replace 'A rollout mechanism for iPhone is not published' with 'Microsoft's Copilot release notes describe a safe deployment model that gradually rolls Copilot features out to a subset of users within a tenant before expanding across the organisation.' This reports the published general mechanism without inventing an iPhone-specific schedule. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [unsupported, major] title / behaviour: Edit with Copilot on iPhone changes workbooks through chat. | Found: Searched: "Edit with Copilot" "iPhone"; "Edit with Copilot" "iOS". Read roadmap and release notes. The roadmap specifies natural language, not the editing interface; the explicit edit-through-chat entry names Windows, Web and Mac. | Fix: Replace the title with 'Excel on iPhone: Edit with Copilot changes workbooks using natural-language requests and keeps working when users leave the app'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Microsoft's service description calls Microsoft 365 Copilot an add-on plan with specific licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Keep the attribution to the service description, but add: 'The licensing options page also says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible plans, and that Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users still need licences for the Microsoft 365 apps and services where they use it.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. That page now gives additional entitlement routes rather than only prerequisites. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [supported, minor] controls[1].governs; controls[1].note; Risk assessment; Governance controls; rationale: risk / applicability: Turning off connected experiences that analyse content makes Copilot unavailable in Excel, OneNote, Outlook, PowerPoint and Word on iOS. | Found: Microsoft Copilot features won't be available ... Excel ... OneNote ... Outlook ... PowerPoint ... Word ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Qualify the policy statements and row note: 'In the most current versions of Excel, OneNote, Outlook, PowerPoint and Word on iOS, turning off connected experiences that analyse content makes Copilot features unavailable.' | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Cloud Policy reaches the analysing-content setting through Customization > Policy Management > Policy configurations > Create > Configure Settings. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Start with the basics page ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: Use 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. The iOS privacy preferences page supplies the final setting label and remains an appropriate docs link; the Cloud Policy overview is already cited. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [supported, minor] Risk assessment: Change & support / applicability: Copilot interactions in Excel are recorded in Microsoft Purview Audit. | Found: If your organization enables auditing, you don't need to take extra steps to configure auditing support for Copilot and AI applications. ... Excel | Copilot in Microsoft Excel. | Fix: Qualify the sentence: 'When tenant auditing is enabled, Copilot interactions are recorded in Microsoft Purview Audit under the CopilotInteraction operation.' | Source: https://learn.microsoft.com/purview/audit-copilot
-- [supported, minor] Governance guidance: At rollout / behaviour: Workbook owners can review version history to check changes to shared Excel files. | Found: During a review of the version history within a Microsoft Office document, such as a Word or Excel file, versions can be compared to determine what the differences are. | Fix: Cite https://learn.microsoft.com/sharepoint/version-overview beside the version-history recommendation if retaining it; its documented context is files in SharePoint and OneDrive. Removing the recommendation also resolves this missing citation. | Source: https://learn.microsoft.com/sharepoint/version-overview
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: Every control the governance checklist tells readers to check appears in the controls table. | Found: Ask owners of shared finance and reporting workbooks to check version history after Copilot edits made on phones. The table contains licence assignment, connected experiences, audit search and a missing feature-only switch, but no version-history row. | Fix: Remove the 'At rollout' checklist bullet asking owners to check version history; it has no corresponding controls-table row.
+- [supported, minor] controls[1].ui / admin-path: The Cloud Policy route is Customization > Policy Management > Policy configurations > Create > Configure Settings > Allow the use of connected experiences in Office that analyze content. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Start with the basics page ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: Use 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content' in both tables. Keep the iOS preferences docs link, which gives the policy itself; the Cloud Policy overview giving the route is already cited. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] Open questions: Purview controls / behaviour: Microsoft documents Purview controls excluding labeled files from Copilot processing. | Found: To set this up, create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Content contains > Sensitivity labels condition to exclude items from being processed. | Fix: Add https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about to sources for the existing open-question premise. Do not add an assertion about its iPhone-specific behavior. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] Open questions: Anthropic subprocessor / behaviour: Microsoft documents an Anthropic subprocessor setting in Microsoft 365 admin center. | Found: Go to the Microsoft 365 admin center and select Copilot > Settings. ... On the User access page, select AI providers operating as Microsoft subprocessors. ... select Disable Anthropic as a Microsoft subprocessor. | Fix: Add https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor to sources for the existing open-question premise. Do not add an assertion about this setting's iPhone-specific behavior. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 -->

@@ -5,7 +5,7 @@ roadmapId: 574094
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Teams plans to show the conversation beside a PDF, Markdown or HTML file opened from a chat or channel message. Rollout is planned from late December 2026; Microsoft says no admin action is required."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Desktop","Mac","Web"]
@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "on"
 action: "prepare"
 licensing:
-  model: "unknown"
-  notes: "Not yet published. Neither the roadmap record nor Message Center post MC1562279 names a licence or charge for this view."
+  model: "included"
+  notes: "Manage Teams licenses states that, except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. No licence requirement specific to this view is published at the time of writing (November 2026)."
 audiences: ["m365-admin","change-adoption","end-user"]
 tags: ["teams","user-experience","microsoft-365-files","markdown","channels","gcc","gcc-high","dod"]
 sources:
@@ -37,6 +37,9 @@ sources:
   - title: "Microsoft Teams add-on licenses"
     url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing"
     kind: "learn"
+  - title: "Manage Teams licenses"
+    url: "https://learn.microsoft.com/microsoftteams/user-access"
+    kind: "learn"
 videos: []
 related: []
 controls:
@@ -47,8 +50,8 @@ controls:
     note: "Not documented at the time of writing (November 2026); the roadmap record and MC1562279 mention no setting."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
-roadmapModified: "2026-10-22T22:58:40"
+updated: "2026-12-05"
+roadmapModified: "2026-12-04T23:16:37"
 changes:
   - date: "2026-11-21"
     note: "First briefing: Teams side-by-side file and conversation view, rolling out from late December 2026 per MC1562279."
@@ -56,19 +59,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
-version: 1
+  - date: "2026-12-05"
+    note: "Licensing corrected to included: each Teams user needs a Teams licence, with no licence specific to this view published; roadmap status updated to Rolling out."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
-  version: 1
+  status: "verified"
+  date: "2026-12-05"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "26c8b292e055dc8e32ea8e0675e1f7d9"
+  hash: "508a29255e52e54109747155000c73ff"
 ---
 
 ## What's changing
@@ -79,7 +86,7 @@ Microsoft Learn has no page for this feature at the time of writing (November 20
 
 MC1562279 says the update is for Teams on Windows, Mac and the web. Files opened from a file list, with no originating message, do not show the conversation pane. The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, with release phases General Availability and Targeted Release.
 
-The roadmap status is In development with a target of December CY2026. MC1562279 says Microsoft will begin rolling out in late December 2026 and expects to complete by early January 2027, in all four clouds. These are Microsoft's targets, not commitments.
+The roadmap status is Rolling out with a target of December CY2026. MC1562279 says Microsoft will begin rolling out in late December 2026 and expects to complete by early January 2027, in all four clouds. These are Microsoft's targets, not commitments.
 
 ## Why it matters
 
@@ -105,7 +112,7 @@ The practical work is communication. Users who open PDFs, Markdown or HTML files
 
 ## Cost and licensing
 
-No licence or charge for this view is named in the roadmap record or in MC1562279, and the Teams add-on licensing page lists no add-on for it. A licence entitlement for this feature is therefore not yet published, and the briefing makes no statement that it is free.
+No licence or charge for this view is named in the roadmap record or in MC1562279, and the Teams add-on licensing page lists no add-on for it. Manage Teams licenses states that, except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. No licence requirement specific to this view is published at the time of writing (November 2026).
 
 The cost the sources do show is indirect: time to brief the help desk and update internal user guidance, as MC1562279 recommends.
 
@@ -150,18 +157,12 @@ Microsoft Learn documents no admin setting for this side-by-side view at the tim
 ## Open questions
 
 - Is there, or will there be, an admin setting or policy to turn the side-by-side view off for some users? Watch Message center and the Teams messaging policies page on Learn.
-- Which licence, if any, does the view depend on? Watch the roadmap item and Learn.
+- Will Microsoft publish a licence requirement specific to this view?
 - How do file permissions and sensitivity labels apply to the files shown in the pane? Watch the Learn page for the feature once published.
 - Will the Targeted Release phase reach tenants before general availability in late December 2026, and by how much?
 
 <!-- rationale
 risk: Low. The record describes a new layout for files users already open from messages, with no new data source, agent or action described; the exposure that remains is a user-interface change nobody has switched on or off.
-cost: Low. The only cost the sources show is admin time to brief the help desk and users; no licence or meter for this view is yet published.
+cost: Low. The only cost the sources show is admin time to brief the help desk and users; no licence requirement or meter specific to this view is yet published.
 impact: Medium. Users on Teams for Windows, Mac and the web who open PDF, Markdown or HTML files from chat or channel messages will see a new pane, so the help desk may field questions.
--->
-
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Open questions / licensing; rationale: cost / licensing: Licensing is classified as unknown because no entitlement specific to this new view is published. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to 'included'. Replace licensing.notes and the entitlement sentence in Cost and licensing with: 'Manage Teams licenses states that, except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. No licence requirement specific to this view is published at the time of writing (November 2026).' Add https://learn.microsoft.com/microsoftteams/user-access to sources. Replace the licensing open question with 'Will Microsoft publish a licence requirement specific to this view?' In the cost rationale, replace 'no licence or meter for this view is yet published' with 'no licence requirement or meter specific to this view is yet published'. | Source: https://learn.microsoft.com/microsoftteams/user-access
 -->

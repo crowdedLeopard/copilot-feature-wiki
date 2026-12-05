@@ -4,12 +4,12 @@ slug: "microsoft-teams-enhanced-intelliframe-with-ai-data-channel-for-intelligen
 roadmapId: 564969
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Teams Rooms on Windows with Teams Rooms Pro and certified AI cameras get faster speaker framing and in-room people labels from on-device AI. Microsoft says it is on by default and needs no admin action."
+summary: "Teams Rooms on Windows with Teams Rooms Pro and certified AI cameras get faster speaker framing and in-room people labels from on-device AI. Microsoft says it is on by default from early February 2027 and needs no admin action."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Teams and Surface Devices"]
-targetDate: "January CY2027"
+targetDate: "February CY2027"
 previewDate: null
 risk: "medium"
 cost: "low"
@@ -31,9 +31,6 @@ sources:
   - title: "What is Microsoft Multi-Stream IntelliFrame and Intelligent Camera?"
     url: "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe"
     kind: "learn"
-  - title: "Cloud IntelliFrame"
-    url: "https://learn.microsoft.com/microsoftteams/devices/cloud-intelliframe"
-    kind: "learn"
   - title: "Enable People Recognition on Teams Rooms"
     url: "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition"
     kind: "learn"
@@ -46,11 +43,8 @@ sources:
   - title: "Set-CsTeamsAIPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy"
     kind: "learn"
-  - title: "Grant-CsTeamsAIPolicy"
-    url: "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy"
-    kind: "learn"
 videos: []
-related: ["voice-and-face-recognition","meeting-policy"]
+related: ["voice-and-face-recognition","microsoft-teams-intelliframe-people-labels-in-teams-rooms-on-windows","meeting-policy"]
 controls:
   - governs: "Whether a room identifies in-room people by face (people recognition)"
     scope: "other"
@@ -75,11 +69,11 @@ controls:
     scope: "other"
     ui: null
     api: null
-    note: "No dedicated control is documented at the time of writing (November 2026)."
+    note: "No dedicated control is documented at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-12-04"
-roadmapModified: "2026-09-25T22:37:50"
+updated: "2026-12-05"
+roadmapModified: "2026-12-04T23:14:30"
 changes:
   - date: "2026-11-23"
     note: "New briefing: enhanced IntelliFrame with an AI data channel, targeted for January CY2027, on by default per MC1442614."
@@ -99,19 +93,23 @@ changes:
     note: "Corrected the enrolment default to note that voice and face enrolment is disabled in tenants with Education licences; the Teams AI policy command now links to its cmdlet reference."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
-version: 3
+  - date: "2026-12-05"
+    note: "Roadmap target moved to February CY2027; MC1442614 now gives a Worldwide rollout from early to late February 2027 (previously mid-January to early February)."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
-  status: "verified"
-  date: "2026-12-04"
-  version: 3
+  status: "held"
+  date: "2026-12-05"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 76
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
-  hash: "69581e4b3533dd9b68bc515976dd166b"
+  contradicted: 1
+  attempts: 1
+  hash: "a2d59a7d844576efd40be25bdd3c340d"
 ---
 
 ## What's changing
@@ -122,13 +120,13 @@ MC1442614 says meetings in supported Teams Rooms will use the enhanced capabilit
 
 Microsoft Learn does not yet describe this AI data channel feature, so what follows about its behaviour comes from the roadmap item and the notice. Learn does document the existing multi-stream IntelliFrame, which matches a participant on video to their enrolled face profile and displays a name label below their video frame, and the recognition settings that govern it.
 
-The roadmap item is In development with a target of January CY2027. MC1442614 was updated on 2026-09-25 and gives a general availability rollout for Worldwide beginning mid-January 2027 (previously mid-October 2026) and expected to complete by early February 2027 (previously mid-November 2026). The roadmap lists the Worldwide (Standard Multi-Tenant) cloud only.
+The roadmap item is In development with a target of February CY2027. MC1442614 was updated on 2026-12-04 and gives a general availability rollout for Worldwide beginning early February 2027 (previously mid-January) and expected to complete by late February 2027 (previously early February). The roadmap lists the Worldwide (Standard Multi-Tenant) cloud only.
 
 ## Why it matters
 
 For a service owner, the change is a new behaviour in rooms you may already run: cameras start doing AI processing that feeds framing and name labels for everyone in the meeting. Microsoft says it is on by default, so if nobody acts, eligible rooms change in the rollout window and the first people to notice will be room users and remote attendees.
 
-The part that needs a decision is people recognition. Learn documents it as depending on face enrolment by users and on a recognition setting for the room, and it puts compliance duties on the organisation. Settle those settings and the room communications before mid-January 2027, not after the first complaint.
+The part that needs a decision is people recognition. Learn documents it as depending on face enrolment by users and on a recognition setting for the room, and it puts compliance duties on the organisation. Settle those settings and the room communications before early February 2027, not after the first complaint.
 
 ## Risk assessment
 
@@ -148,7 +146,7 @@ The part that needs a decision is people recognition. Learn documents it as depe
 
 **Change & support**
 
-- MC1442614 targets the Worldwide rollout beginning mid-January 2027, when remote participants and room users would start seeing improved framing and labels. MC1442614 recommends informing AV and meeting room support teams.
+- MC1442614 targets the Worldwide rollout beginning early February 2027, when remote participants and room users would start seeing improved framing and labels. MC1442614 recommends informing AV and meeting room support teams.
 - Eligibility depends on Pro licensing, an IC 2.0 camera and a supported app version, so expect questions from rooms that do not get it.
 
 ## Cost and licensing
@@ -163,7 +161,7 @@ Neither the roadmap item nor MC1442614 names a separate charge or meter for the 
 
 **Clouds and platforms:** the roadmap record lists Worldwide (Standard Multi-Tenant) and the platform Teams and Surface Devices. Release phase is General Availability.
 
-**Rollout:** the roadmap target is January CY2027. MC1442614 gives mid-January to early February 2027 for Worldwide.
+**Rollout:** the roadmap target is February CY2027. MC1442614 gives early February to late February 2027 for Worldwide.
 
 **Prerequisites for people labels:** the IntelliFrame page says the Teams AI policy must allow voice and face enrolment, users must be face-enrolled, and the meeting must be scheduled with attendees on the invite; ad hoc or 1:1 meetings have no face identification.
 
@@ -197,7 +195,7 @@ Neither the roadmap item nor MC1442614 names a separate charge or meter for the 
 <tbody>
 <tr><td data-label="Control"><strong>Whether a room identifies in-room people by face (people recognition)</strong><br><small class="controls__note">Portal path is the device setting; the PowerShell call is the meeting-policy alternative, which Learn says will be retired. Documented for IntelliFrame people recognition, not confirmed for the AI data channel.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management Portal</strong><br>Rooms › Settings › Recognition › Configure with device settings › Face Recognition <a href="https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -RoomPeopleNameUserOverride On</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users can enrol their face and voice profiles</strong><br><small>User</small><br><small class="controls__note">Enrolment is enabled by default except in tenants with Education licences, where voice and face enrolment is disabled; users still opt in. A custom policy can be assigned to specific users with New-CsTeamsAIPolicy and Grant-CsTeamsAIPolicy.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAIPolicy -Identity Global -EnrollFace Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Tenant-wide or per-room switch for the enhanced IntelliFrame AI data channel</strong><br><small class="controls__note">No dedicated control is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Tenant-wide or per-room switch for the enhanced IntelliFrame AI data channel</strong><br><small class="controls__note">No dedicated control is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -207,13 +205,19 @@ The recognition page documents two ways to set recognition and recommends device
 
 ## Open questions
 
-- Does the enhanced IntelliFrame run when a room's Face Recognition device setting is Off, and do the recognition settings or meeting policy govern the new people labels? MC1442614 says labels are on by default, while the recognition page lists the setting as Off. Watch Message center and the Teams Rooms Learn pages.
+- Does the enhanced IntelliFrame run when a room's Face Recognition device setting is Off, and do the recognition settings or meeting policy govern the new people labels? MC1442614 says the feature is enabled by default, while the recognition page lists the setting as Off. Watch Message center and the Teams Rooms Learn pages.
 - What AI metadata crosses the data channel, what is its destination after transmission, and is any of it retained? Watch the notice and the IntelliFrame page for a data handling section.
 - Which cameras and Teams Rooms on Windows app versions count as supported for this feature? MC1442614 points to aka.ms/teamsdevices.
-- Will Microsoft add a tenant-wide or per-room switch for the AI data channel before the January 2027 rollout?
+- Will Microsoft add a tenant-wide or per-room switch for the AI data channel before the February 2027 rollout?
 
 <!-- rationale
 risk: Medium. The people labels depend on face recognition, and Microsoft says the feature is enabled by default; Learn documents recognition and enrolment settings but does not yet describe the AI data channel itself.
 cost: Low. The roadmap item says the capabilities are available with Teams Rooms Pro and neither it nor MC1442614 names a separate charge; the indirect cost is Pro licences and certified cameras for rooms that lack them.
 impact: Medium. Only rooms with Teams Rooms Pro and certified AI-capable cameras change, but in-room and remote participants in those rooms all see the new framing and labels.
+-->
+
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; Governance controls table; Governance guidance: Before rollout / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -RoomPeopleNameUserOverride On is the meeting-policy alternative for enabling a room's people recognition. | Found: Enabling people recognition requires the tenant CsTeamsMeetingPolicy roomPeopleNameUserOverride to be "On" and roomAttributeUserOverride to be Attribute for allowing individual voice and face profiles to be used for recognition in meetings. | Fix: Replace controls[0].api.call and its rendered table call with 'Set-CsTeamsMeetingPolicy -Identity <policy name> -RoomPeopleNameUserOverride On -RoomAttributeUserOverride Attribute'. The cited reference requires both settings; the omitted parameter directly enables use of the recognition profiles. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
 -->

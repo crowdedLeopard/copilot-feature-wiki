@@ -131,19 +131,23 @@ changes:
     note: "Status updated to Rolling out; licensing now cites the Teams Phone licensing page (Teams Phone and a PSTN solution required; feature-specific terms unpublished), and the summary names the explicit-consent condition."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 6
+  - date: "2026-12-05"
+    note: "Removed two open questions Microsoft already answers: Learn states the call queue limitation on explicit consent without qualification, and documents which Teams admin roles manage calling policies."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+version: 7
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 6
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 64
-  confirmed: 62
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "b8c57171b99018f885ba57e77a5a40eb"
+  contradicted: 0
+  attempts: 0
+  hash: "bb8d601d28f1e7209e1410f82391e57a"
 ---
 
 ## What's changing
@@ -176,7 +180,7 @@ If the setting is off, which the notice says is its default, nothing is describe
 
 **Autonomy & actions**
 
-- No autonomous behaviour is described. Learn states that explicit consent is not supported for call queue calls; it does not say whether that limit applies to this capability.
+- No autonomous behaviour is described. Learn states that explicit consent is not supported for call queue calls.
 
 **Change & support**
 
@@ -237,22 +241,13 @@ Cloud recording for calling and Transcription are separate existing settings. Th
 
 ## Open questions
 
-- Which Teams admin roles can edit the calling policy setting? Watch the Learn page Configure call recording, transcription, and captions in Teams.
 - Does the keypad prompt behave the same on every Teams client, given that the roadmap lists Android, iOS and Mobile? Watch the roadmap item and Message center.
 - When will the change reach GCC, GCC High and DoD, which the roadmap record lists while the notice's rollout schedule names only Worldwide? Watch the roadmap item and Message center.
 - Is the PSTN keypad consent choice recorded in the Purview audit log under the same filter as other call consent data?
-- Does the call queue limitation on explicit consent apply to this capability?
 - Will Microsoft publish feature-specific licensing terms? Watch Message center and the Teams Phone licensing pages.
 
 <!-- rationale
 risk: Low. The existing explicit consent setting is disabled by default and Microsoft's notice says no new setting is added, so only tenants that already require consent see different behaviour on one-to-one PSTN calls.
 cost: Low. The only cost the sources show is admin and communication time; no licence or meter is named for this capability and feature-specific licensing is not yet published.
 impact: Low. Only PSTN participants in one-to-one calls, and the Teams users who call them, in tenants whose calling policy already requires explicit consent, notice the change.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Autonomy & actions; Open questions / absence: Microsoft has not said whether the call queue limitation on explicit consent applies to this capability. | Found: Explicit consent is not supported for call queue calls. ... This parameter manages recording consent for Teams 1:1 VoIP and PSTN calls. | Fix: Remove 'it does not say whether that limit applies to this capability' from Risk assessment and remove 'Does the call queue limitation on explicit consent apply to this capability?' from Open questions. Retain 'Learn states that explicit consent is not supported for call queue calls.' The documented limitation is unqualified and the extension uses that same calling-policy consent control. | Source: https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions
-- [contradicted, blocker] Open questions: Which Teams admin roles can edit the calling policy setting? / absence: Which Teams administrator roles can edit the existing calling-policy setting remains an unpublished question. | Found: Teams Administrator ... Manage voice, including calling policies ... Teams Communications Administrator ... Manage voice, including calling policies ... Teams Telephony Administrator ... Manage voice and telephony, including calling policies | Fix: Remove the question 'Which Teams admin roles can edit the calling policy setting? Watch the Learn page Configure call recording, transcription, and captions in Teams.' Microsoft documents calling-policy management for Teams Administrator, Teams Communications Administrator and Teams Telephony Administrator at https://learn.microsoft.com/microsoftteams/using-admin-roles. | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
 -->

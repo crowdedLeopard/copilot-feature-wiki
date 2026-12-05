@@ -115,18 +115,20 @@ changes:
     note: "Added Microsoft's published Work IQ Tool API rate (0.1 Copilot Credits per call), narrowed the pricing open question, simplified a billing checklist step, and set the preview date to December CY2026 as the roadmap now gives it."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 114 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 114 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 114
-  confirmed: 114
+  confirmed: 113
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "6e7635ae56e9ee76e001c0150faf1b0b"
 ---
 
@@ -245,4 +247,10 @@ The spending policy call is a Microsoft Graph /beta/ call and supports delegated
 risk: Medium. Listen wakes a developer's HTTPS endpoint on mail, chat, file and meeting conditions, and the agent then reads that user's context through Work IQ. The guide lists the approval step before visible actions among components the developer builds.
 cost: Variable. The meter is Copilot Credits: Listen uses existing Work IQ rates, and fetching events and related content is charged as standard Work IQ tool calls. Notifications are not charged during the preview.
 impact: Low. In the documented preview, the people who notice are developers and admins setting it up; each subscription covers one user's own events.
+-->
+
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].note; Governance controls: spending row and final paragraph / command: The spending-policy update call supports delegated permissions only. | Found: Delegated (work or school account) | CopilotCostManagement-Policy.ReadWrite.All | Not supported. ... Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | Fix: Replace 'Beta, delegated only.' in the row note and rendered table with 'Beta; supports delegated work or school accounts and application permissions, using CopilotCostManagement-Policy.ReadWrite.All.' Replace 'supports delegated permissions only' in the final Governance controls paragraph with 'supports delegated work or school accounts and application permissions'. Reference: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
 -->

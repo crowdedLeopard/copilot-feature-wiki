@@ -128,18 +128,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 95 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 95
+  confirmed: 94
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "63b6ae5dba77b6f8a7e31613b5f27c50"
 ---
 
@@ -241,8 +243,10 @@ cost: Low. Microsoft has not published a separate licence specific to the dashbo
 impact: Medium. Managers, Insights analysts and Global Administrators get a new dashboard; Microsoft's page says consumption insights are currently available only to those roles.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence to view / licensing: Microsoft Copilot plans include manager and advanced analysis experiences for employees assigned a Copilot licence, without stating the tenant-level qualification for accessing advanced analysis. | Found: At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard. This minimum threshold can be achieved through a combination of licenses. | Fix: Keep the inclusion statement, but add to licensing.notes and the Licence to view bullet: 'Access to advanced analysis requires at least 50 assigned Viva Insights licences, which can be met by a combination of Microsoft Copilot licences containing the Viva Insights service plan and Viva Insights licences.' Cite https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements. Do not extend this threshold to the Consumption Dashboard itself: the passage names advanced analysis and the Microsoft Copilot Dashboard. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Governance controls / role: The settings page names AI Administrator as the role for controlling Viva Insights web-app access. | Found: Enable or disable the Viva Insights web app ... Applies to: AI Administrator | Fix: Keep the AI Administrator role, but add: 'The settings page names AI Administrator; the VFAM feature table lists Global admin for Viva Insights web app (https://learn.microsoft.com/viva/feature-access-management#viva-features-management).' | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] controls[2].note; Governance controls / role: The web-app settings page identifies AI Administrator as the role for managing access. | Found: Manage access to the Viva Insights web app for individual users and groups. Applies to: AI Administrator | Fix: Keep AI Administrator, but add to controls[2].note: 'The settings page names AI Administrator; the VFAM feature table lists Global admin for Viva Insights web app (https://learn.microsoft.com/viva/feature-access-management#viva-features-management).' Both pages were read and give different role descriptions. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

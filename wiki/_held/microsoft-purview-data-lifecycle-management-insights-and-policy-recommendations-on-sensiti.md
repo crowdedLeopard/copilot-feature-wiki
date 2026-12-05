@@ -4,13 +4,13 @@ slug: "microsoft-purview-data-lifecycle-management-insights-and-policy-recommend
 roadmapId: 562343
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "Microsoft plans insights on sensitive OneDrive and SharePoint data and retention policy recommendations in Purview Data Lifecycle Management. Preview is targeted for January CY2027; Learn does not describe it yet."
+summary: "Microsoft plans insights on sensitive OneDrive and SharePoint data and retention policy recommendations in Purview Data Lifecycle Management. Preview is now targeted for March CY2027; Learn does not describe it yet."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "February CY2027"
-previewDate: "January CY2027"
+targetDate: "April CY2027"
+previewDate: "March CY2027"
 risk: "low"
 cost: "low"
 impact: "low"
@@ -34,6 +34,9 @@ sources:
   - title: "Create and configure retention policies"
     url: "https://learn.microsoft.com/purview/create-retention-policies"
     kind: "learn"
+  - title: "PowerShell cmdlets for retention policies and retention labels"
+    url: "https://learn.microsoft.com/purview/retention-cmdlets"
+    kind: "learn"
   - title: "New-RetentionCompliancePolicy"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy"
     kind: "learn"
@@ -41,13 +44,13 @@ sources:
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
     kind: "learn"
 videos: []
-related: ["microsoft-purview-data-lifecycle-management-retention-capabilities-based-on-files-last-acc","microsoft-purview-data-lifecycle-management-archive-sharepoint-files-under-retention","microsoft-purview-data-lifecycle-management-hard-delete-capability-for-onedrive-and-sharep"]
+related: ["microsoft-purview-data-lifecycle-management-retention-capabilities-based-on-files-last-acc","microsoft-purview-data-lifecycle-management-archive-sharepoint-files-under-retention","microsoft-purview-data-lifecycle-management-hard-delete-capability-for-onedrive-and-sharep","role-groups"]
 controls:
   - governs: "Switch or role scoping for the insights and recommendations"
     scope: "tenant"
     ui: null
     api: null
-    note: "No setting is documented on Learn at the time of writing (November 2026). The feature is described only in the roadmap item."
+    note: "No setting is documented on Learn at the time of writing (December 2026). The feature is described only in the roadmap item."
   - governs: "Creating retention policies for SharePoint and OneDrive content (existing path)"
     scope: "tenant"
     ui:
@@ -61,8 +64,8 @@ controls:
     note: "Not a control over the insights. Needs Compliance Administrator or Retention Management. For policies that include SharePoint sites, the administrator must be unrestricted; administrators assigned administrative units cannot configure them."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
-roadmapModified: "2026-09-21T23:04:49"
+updated: "2026-12-05"
+roadmapModified: "2026-12-04T23:14:00"
 changes:
   - date: "2026-11-21"
     note: "New briefing: roadmap-only description of Data Lifecycle Management insights and retention policy recommendations; Learn does not yet describe the feature."
@@ -74,19 +77,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
-version: 2
+  - date: "2026-12-05"
+    note: "Preview target moved from January to March CY2027 and general availability target from February to April CY2027; Learn still does not describe the feature."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 45 statements contradicted, 2 unconfirmed; taken offline until corrected"
+version: 3
 verification:
-  status: "verified"
-  date: "2026-11-28"
-  version: 2
+  status: "held"
+  date: "2026-12-05"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
-  unconfirmed: 0
+  claims: 45
+  confirmed: 43
+  unconfirmed: 2
   contradicted: 0
-  attempts: 0
-  hash: "15bab5c0be1b2b34387dc7f3bbd3a657"
+  attempts: 1
+  hash: "de2e910ceb56660fac44e92cb645adc5"
 ---
 
 ## What's changing
@@ -97,7 +104,7 @@ Microsoft Learn does not describe this feature yet, so what follows about its be
 
 For background, Learn describes retention policies as the cornerstone of Data Lifecycle Management: they cover Exchange, SharePoint, OneDrive, Teams and Viva Engage, and can retain content, permanently delete it after a set period, or do both.
 
-The roadmap item is In development, with a preview targeted for January CY2027 and a target of February CY2027. It lists General Availability and Preview as release phases, Worldwide (Standard Multi-Tenant) as the cloud and Web as the platform. These are Microsoft's targets, not commitments.
+The roadmap item is In development, with a preview targeted for March CY2027 and a target of April CY2027, both later than the January and February CY2027 targets the record gave before. It lists General Availability and Preview as release phases, Worldwide (Standard Multi-Tenant) as the cloud and Web as the platform. These are Microsoft's targets, not commitments.
 
 ## Why it matters
 
@@ -141,7 +148,7 @@ Roles documented for retention policies in general are the Compliance Administra
 - Check the licences you hold against the retention policy list in the Purview service description.
 
 ### At rollout
-- Watch Message center and the Data Lifecycle Management pages on Learn for documentation of the insights and recommendations before the January CY2027 preview target.
+- Watch Message center and the Data Lifecycle Management pages on Learn for documentation of the insights and recommendations before the March CY2027 preview target.
 - Agree who reviews a recommendation and who may create the resulting policy through the retention policy path or the New-RetentionCompliancePolicy cmdlet.
 
 ### After rollout
@@ -155,12 +162,12 @@ Roles documented for retention policies in general are the Compliance Administra
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Switch or role scoping for the insights and recommendations</strong><br><small>Tenant</small><br><small class="controls__note">No setting is documented on Learn at the time of writing (November 2026). The feature is described only in the roadmap item.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Switch or role scoping for the insights and recommendations</strong><br><small>Tenant</small><br><small class="controls__note">No setting is documented on Learn at the time of writing (December 2026). The feature is described only in the roadmap item.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Creating retention policies for SharePoint and OneDrive content (existing path)</strong><br><small>Tenant</small><br><small class="controls__note">Not a control over the insights. Needs Compliance Administrator or Retention Management. For policies that include SharePoint sites, the administrator must be unrestricted; administrators assigned administrative units cannot configure them.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Policies › Retention policies › New retention policy <a href="https://learn.microsoft.com/purview/create-retention-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-RetentionCompliancePolicy -Name &quot;&lt;policy name&gt;&quot; -SharePointLocation &quot;&lt;site URL&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-No setting for the insights or recommendations is documented at the time of writing (November 2026), so the first row records that gap. The second row is the existing way to create the retention policies a recommendation would concern; it is not a control over the insights.
+No setting for the insights or recommendations is documented at the time of writing (December 2026), so the first row records that gap. The second row is the existing way to create the retention policies a recommendation would concern; it is not a control over the insights.
 
 The cmdlet reference says a new policy is not valid until a rule is added, so scripting also needs New-RetentionComplianceRule. Roles for retention policies are the Compliance Administrator role group, or a custom role group with the Retention Management role; Priority Cleanup Admin is a separate role for priority cleanup. For policies that include SharePoint sites, the administrator must be unrestricted; administrators assigned administrative units cannot configure those policies.
 
@@ -170,10 +177,17 @@ The cmdlet reference says a new policy is not valid until a rule is added, so sc
 - Can an administrator turn the insights or recommendations off, or limit them to some sites or accounts, in the portal or by script?
 - Does a recommendation create or change a retention policy on its own, or only suggest one for an administrator to create?
 - Which licence covers the insights and recommendations, and is any meter charged? Watch the Purview service description and Message center.
-- What does each of the preview and general availability targets (January and February CY2027) cover?
+- What does each of the preview and general availability targets (March and April CY2027) cover?
 
 <!-- rationale
 risk: Low. The roadmap describes insights and recommendations, and no source says existing retention behaviour changes; retention policies that delete content remain a separate, existing admin decision.
 cost: Low. The only cost the sources show is admin time; a licence or meter specific to the insights and recommendations is not yet published.
 impact: Low. The roadmap item describes the feature as help for customers to govern sensitive data, which points to compliance administrators; Microsoft has not said who sees the insights.
+-->
+
+<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] What's changing; changes: 2026-12-05 / date: The previous roadmap preview target was January CY2027. | Found: Searched: '"562343" "January" "February"'; read the supplied roadmap record and Learn search results; glob raw/roadmap/**/*562343* found only the current record. No historical Microsoft record states the earlier preview target. | Fix: Remove 'both later than the January and February CY2027 targets the record gave before' from What's changing. Replace the December change note with 'Current preview target: March CY2027; general availability target: April CY2027. Learn does not yet describe the feature.'
+- [unsupported, blocker] What's changing; changes: 2026-12-05 / date: The previous roadmap general availability target was February CY2027. | Found: Searched: '"562343" "January" "February"'; read the supplied roadmap record and Learn search results; glob raw/roadmap/**/*562343* found only the current record. No historical Microsoft record states the earlier general availability target. | Fix: Remove 'both later than the January and February CY2027 targets the record gave before' from What's changing. Replace the December change note with 'Current preview target: March CY2027; general availability target: April CY2027. Learn does not yet describe the feature.'
 -->

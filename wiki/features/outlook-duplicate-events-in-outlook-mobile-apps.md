@@ -4,8 +4,8 @@ slug: "outlook-duplicate-events-in-outlook-mobile-apps"
 roadmapId: 570666
 topic: "modern-work"
 products: ["Outlook"]
-summary: "Outlook for iOS and Android adds a Duplicate event option that creates a new event from an existing one. It reaches users without admin action; Microsoft says no action is required and documents no setting to hide it."
-status: "rolling-out"
+summary: "Outlook for iOS and Android now has a Duplicate event option that creates a new event from an existing one. It reached users without admin action; Microsoft says no action is required and documents no setting to hide it."
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High"]
 platforms: ["Android","iOS"]
@@ -20,7 +20,7 @@ licensing:
   model: "included"
   notes: "Included with the Outlook for iOS and Android app. The Outlook mobile FAQ says commercial users need an Office 365 or Microsoft 365 subscription that includes the Office desktop applications, with smaller-screen use allowed on plans such as Business Basic and E1. Nothing specific to this option is published."
 audiences: ["m365-admin","change-adoption"]
-tags: ["outlook","mobile","ios","exchange","user-experience","gcc","gcc-high"]
+tags: ["outlook","mobile","ios","android","exchange","user-experience","gcc","gcc-high"]
 sources:
   - title: "MC1492166: (Updated) Microsoft Outlook: New event duplication capability"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1492166"
@@ -38,44 +38,48 @@ sources:
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=570666"
     kind: "roadmap"
 videos: []
-related: ["outlook-enhanced-user-interface-updates-for-iphone-and-ipad","outlook-copilot-chat-sheet-ux-update-for-mobile","outlook-purview-data-loss-prevention-support-for-calendar-events-in-outlook-mobile-apps"]
+related: ["outlook-calendar-support-for-copying-cutting-and-pasting-events-and-appointments","outlook-purview-data-loss-prevention-support-for-calendar-events-in-outlook-mobile-apps","outlook-keep-invitations-after-responding-in-outlook-mobile","outlook-enhanced-user-interface-updates-for-iphone-and-ipad"]
 controls:
   - governs: "Whether users see the Duplicate event option in Outlook for iOS and Android"
     scope: "tenant"
     ui: null
     api: null
-    note: "No admin centre setting or app configuration key for this option is documented at the time of writing (November 2026)."
+    note: "No admin centre setting or app configuration key for this option is documented at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-11-27"
-roadmapModified: "2026-10-19T23:15:15"
+updated: "2026-12-05"
+roadmapModified: "2026-12-04T23:15:31"
 changes:
   - date: "2026-11-27"
     note: "New briefing: Duplicate event option in Outlook for iOS and Android, rolling out to early December 2026 per MC1492166, with no documented admin setting."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
-version: 1
+  - date: "2026-12-05"
+    note: "Status moved to Launched; added the December 04, 2026 Android release note entry and re-checked licensing and the absence of an admin setting."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
+version: 2
 verification:
-  status: "verified"
-  date: "2026-11-27"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-05"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 37
-  unconfirmed: 0
+  claims: 46
+  confirmed: 45
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
-  hash: "0da7295625783f7b38c613b5bcf343d7"
+  hash: "ae6d65119355da688f294e770dc1e6ab"
 ---
 
 ## What's changing
 
-Outlook for iOS and Android gains a **Duplicate event** option that creates a new calendar event from an existing one. Microsoft's notice MC1492166 says that from the event details, users can select Duplicate event "to quickly create a new event based on an existing event without re-entering the same details".
+Outlook for iOS and Android now has a **Duplicate event** option that creates a new calendar event from an existing one. Microsoft's notice MC1492166 says that from the event details, users can select Duplicate event "to quickly create a new event based on an existing event without re-entering the same details".
 
-The option arrives without admin action: MC1492166 says a new Duplicate event option will appear in Outlook event details and that no action is required. The Outlook mobile release notes dated November 20, 2026 list it as a feature update for both iOS ("You can now duplicate an event by going to the Event Details and selecting Duplicate Event") and Android. Microsoft has not described which details the copy keeps (attendees, online meeting link, attachments, recurrence) or whether saving it invites the original attendees.
+The option arrives without admin action: MC1492166 says a new Duplicate event option will appear in Outlook event details and that no action is required. The Outlook mobile release notes list it as a feature update for iOS on November 20, 2026 ("You can now duplicate an event by going to the Event Details and selecting Duplicate Event"), and for Android on both November 20, 2026 and December 04, 2026 ("Open an event and select Duplicate event from the event details"). Microsoft has not described which details the copy keeps (attendees, online meeting link, attachments, recurrence) or whether saving it invites the original attendees.
 
-The roadmap item is Rolling out, released as General Availability, with a target of October CY2026, for Worldwide (Standard Multi-Tenant), GCC and GCC High. MC1492166, updated on November 6, 2026, is the later statement: rollout began in late September 2026 and is expected to complete by early December 2026 (previously late October). The post sets no act-by date.
+The roadmap item is Launched, released as General Availability, with a target of October CY2026, for Worldwide (Standard Multi-Tenant), GCC and GCC High. MC1492166, updated on November 6, 2026, says rollout began in late September 2026 and is expected to complete by early December 2026 (previously late October). The post sets no act-by date.
 
 ## Why it matters
 
@@ -95,8 +99,8 @@ The point to check is what the copy carries. If a duplicated meeting keeps the o
 - Nothing happens on its own: the user selects Duplicate event. Whether saving the copy sends invitations to the original attendees is not documented, and that is the step most likely to surprise recipients.
 
 **Change & support**
-- A new option in event details on iOS and Android, rolling out between late September and early December 2026, so some users will see it before colleagues do. Expect occasional questions about duplicated meetings and repeated invitations.
-- Microsoft Learn documents no admin setting for the option at the time of writing (November 2026); see Governance controls.
+- A new option in event details on iOS and Android, rolling out from late September 2026 with completion expected by early December 2026, so some users will have seen it before colleagues did. Expect occasional questions about duplicated meetings and repeated invitations.
+- Microsoft Learn documents no admin setting for the option at the time of writing (December 2026); see Governance controls.
 
 ## Cost and licensing
 
@@ -116,7 +120,7 @@ The option is part of the Outlook for iOS and Android app, so it comes with the 
 ## Governance guidance
 
 ### Before rollout
-- Tell the service desk that Outlook for iOS and Android is gaining a Duplicate event option in event details (MC1492166), rolling out until early December 2026.
+- Tell the service desk that Outlook for iOS and Android now has a Duplicate event option in event details (MC1492166), with rollout expected to complete by early December 2026.
 - Test duplicating a meeting that has attendees and a Teams meeting link on a test iOS device and a test Android device, and record what the copy keeps and whether saving it sends invitations.
 
 ### At rollout
@@ -132,11 +136,11 @@ The option is part of the Outlook for iOS and Android app, so it comes with the 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users see the Duplicate event option in Outlook for iOS and Android</strong><br><small>Tenant</small><br><small class="controls__note">No admin centre setting or app configuration key for this option is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users see the Duplicate event option in Outlook for iOS and Android</strong><br><small>Tenant</small><br><small class="controls__note">No admin centre setting or app configuration key for this option is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no admin setting for the Duplicate event option at the time of writing (November 2026). The Outlook for iOS and Android app configuration reference, which lists the app settings administrators can deliver through Microsoft Intune or another unified endpoint management tool, includes calendar keys such as calendar sync and calendar sharing, but no key for duplicating events. MC1492166 states that no action is required.
+Microsoft Learn documents no admin setting for the Duplicate event option at the time of writing (December 2026). The Outlook for iOS and Android app configuration reference, which lists the app settings administrators can deliver through Microsoft Intune or another unified endpoint management tool, includes calendar keys such as calendar sync and calendar sharing, but no key for duplicating events. MC1492166 states that no action is required.
 
 ## Open questions
 
@@ -149,4 +153,11 @@ Microsoft Learn documents no admin setting for the Duplicate event option at the
 risk: Low. The user chooses to duplicate an event they already have open, and Microsoft describes the result as a new event based on an existing one, which saves retyping rather than reaching new data.
 cost: None. Duplicate event is an option inside Outlook for iOS and Android, which commercial users are licensed to use through the Microsoft 365 and Office 365 subscriptions the Outlook mobile FAQ lists; no separate licence or meter is published for it.
 impact: Medium. Outlook mobile users who open event details see a new option as the rollout reaches them; nothing they already use changes.
+-->
+
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing / date: The November 20, 2026 Android release notes list event duplication, quoted as opening an event and selecting Duplicate event. | Found: ## November 20, 2026 ### Android #### Feature Updates - **Calendar:** You can now duplicate an event in the event details. | Fix: Replace the combined Android dates and quotation with: 'For Android, the November 20, 2026 entry says "You can now duplicate an event in the event details", and the December 04, 2026 entry says "Open an event and select Duplicate event from the event details".' | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile
+- [unsupported, minor] rationale: impact / behaviour: Nothing users already use changes. | Found: Searched: "Outlook mobile" "Duplicate event" existing behavior changes. Read MC1492166 and mobile release notes; they announce the new option but do not state that all existing behaviour remains unchanged. | Fix: Remove '; nothing they already use changes' from the impact rationale, leaving: 'Medium. Outlook mobile users who open event details see a new option as the rollout reaches them.'
 -->

@@ -91,19 +91,23 @@ changes:
     note: "Target moved from January to March CY2027; added Learn's registered versus suspected bot lobby sections and the differing PowerShell values on the two Learn pages."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 70 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 7
+  - date: "2026-12-05"
+    note: "Corrected after verification: removed the unsupported statement that the target moved from January CY2027, and the Data exposure bullet now uses Learn's wording that external bots may store meeting data outside the organisation's compliance boundaries."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+version: 8
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 7
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 68
-  unconfirmed: 2
+  claims: 64
+  confirmed: 64
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "328228beb87f3eaa5d39e163a04cc764"
+  attempts: 0
+  hash: "385fb622b06f4c0ac217a3f78b5ddb7f"
 ---
 
 ## What's changing
@@ -114,7 +118,7 @@ Microsoft Learn does not describe this feature yet, so what follows about its be
 
 The nearest documented behaviour is the existing meeting policy setting **Manage external bots and their access to meetings**. Learn says Teams detects external bots from signals collected during the join process. Under the default option, **When detected, require approval before joining**, detected bots are placed in the meeting lobby regardless of the meeting's lobby configuration and must be explicitly admitted by organisers (also presenters, depending on the meeting setting). Learn now also describes bots registered through the Teams Bot Identification Program: they appear in the lobby's **Waiting** section, while unverified bots found by detection appear under **Suspected threats**, and registration identifies a bot but doesn't automatically grant it permission to join. Treat this as background, not as a description of the new list.
 
-The roadmap item is In development, with a target of March CY2027 (moved from January CY2027 since this page was last updated), General Availability, for Worldwide (Standard Multi-Tenant) and GCC, on Android, Desktop, iOS, Mac and Web.
+The roadmap item is In development, with a target of March CY2027, General Availability, for Worldwide (Standard Multi-Tenant) and GCC, on Android, Desktop, iOS, Mac and Web.
 
 ## Why it matters
 
@@ -126,7 +130,7 @@ Microsoft has not stated what happens on arrival, and no source says existing be
 
 **Data exposure**
 
-- Per the roadmap, an allowed bot is treated like a regular external participant, with meeting policies enforced as appropriate. Whatever a listed bot captures is governed by its vendor, so review each bot's data handling before listing it.
+- Per the roadmap, an allowed bot is treated like a regular external participant, with meeting policies enforced as appropriate. External bots may store meeting data in third-party systems outside the organisation's compliance boundaries, so review each bot's data handling before listing it.
 - Learn states that some bots may not be detected and may continue to join meetings according to existing meeting access settings. The roadmap does not say whether the new list depends on detection.
 
 **Security & identity**
@@ -203,11 +207,4 @@ For the approval option, Learn advises configuring meeting lobby settings so tha
 risk: Low. This is a new control over external bots and Microsoft has not stated its default, so exposure is rated on today's behaviour continuing, where the default meeting policy option holds detected bots in the lobby until they are explicitly admitted.
 cost: Low. The only cost the sources show is admin time to vet bots, build the list and brief organisers; no licence or meter for the list is published beyond the Teams licence each user needs.
 impact: Low. Teams admins and security teams see the control; organisers and bot users notice only where a policy blocks or admits a bot, and Microsoft has not said whether anything changes before an admin configures it.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What's changing: final paragraph / date: The target moved from January CY2027 since the previous update. | Found: Searched: '"580451" "January"' and 'Teams allowed list external meeting notetaker bots 580451 default configure scope March January 2027'; read current roadmap record and Learn results. No previous roadmap record or Microsoft passage establishes January CY2027. | Fix: Remove '(moved from January CY2027 since this page was last updated)' from What's changing. Retain 'The roadmap item is In development, with a target of March CY2027'.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Whatever a listed bot captures is governed by its vendor. | Found: Searched: 'Teams external notetaker bots vendor governs captured meeting data data handling third party privacy'; read manage-external-bots and teams-bot-identification. Provider governance text found for synthetic-media detection concerns a different feature, not all listed notetaker bots. | Fix: Replace 'Whatever a listed bot captures is governed by its vendor, so review each bot's data handling before listing it.' with 'External bots may store meeting data in third-party systems outside the organisation's compliance boundaries, so review each bot's data handling before listing it.' Source: https://learn.microsoft.com/microsoftteams/manage-external-bots.
 -->

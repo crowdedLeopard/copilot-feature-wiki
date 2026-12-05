@@ -4,10 +4,10 @@
   "title": "Copilot in Word for the web: drafts take emails and meetings into account without the user referencing them",
   "status": "held",
   "date": "2026-12-05",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,47 +16,47 @@
     "reason": "failed",
     "since": "2026-12-05",
     "reasons": [
-      "1 blocking finding (claim 68)"
+      "1 blocking finding (claim 63)"
     ]
   },
   "counts": {
-    "claims": 74,
-    "confirmed": 70,
+    "claims": 78,
+    "confirmed": 75,
     "unconfirmed": 2,
-    "contradicted": 2,
+    "contradicted": 1,
     "blocker": 1,
     "major": 2,
-    "minor": 3
+    "minor": 1
   },
-  "summary": "Hold: the briefing understates the documented reach of Work IQ by saying its applicability to drafting in Word is unconfirmed, although Microsoft describes it as available in all Microsoft 365 Copilot experiences. The roadmap facts and printed licence-assignment and DLP commands check out, but claims about delegated-source visibility and an exclusive document-writing action boundary remain unsupported.",
+  "summary": "Hold: the extended Purview navigation path skips the rule-creation steps needed to reach the sensitivity-label condition. The roadmap facts, licence assignment command and Copilot DLP command are supported, but the descriptions of today's source selection and silent DLP filtering need narrowing.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope; rationale: risk",
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk and impact",
       "type": "record",
-      "claim": "Microsoft plans for Word drafting to take emails into account without explicit references.",
+      "claim": "Microsoft plans for Word drafting to take emails and meetings into account without explicit references.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Copilot takes emails and meetings into account while drafting content in Word ... You will no longer need to reference certain types of organizational data",
+      "quote": "Copilot takes emails and meetings into account while drafting content in Word. You will no longer need to reference certain types of organizational data for Copilot to generate contextually relevant content.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Scope; rationale: risk",
+      "where": "summary; What's changing; Scope: Data",
       "type": "record",
-      "claim": "Microsoft plans for Word drafting to take meetings into account without explicit references.",
+      "claim": "People still need explicit references.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Copilot takes emails and meetings into account while drafting content in Word ... You will no longer need to reference certain types of organizational data",
+      "quote": "People and chats will still need to be referenced explicitly.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Scope",
+      "where": "summary; What's changing; Scope: Data",
       "type": "record",
-      "claim": "People still need to be referenced explicitly.",
+      "claim": "Chats still need explicit references.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "People and chats will still need to be referenced explicitly.",
@@ -65,20 +65,9 @@
     },
     {
       "n": 4,
-      "where": "summary; What's changing; Scope",
+      "where": "front matter: status; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "Chats still need to be referenced explicitly.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "People and chats will still need to be referenced explicitly.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: status; What's changing; Risk assessment; Scope; Open questions",
-      "type": "record",
-      "claim": "The supplied roadmap record still says In development, not Rolling out.",
+      "claim": "The supplied roadmap record remains In development rather than Rolling out.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -86,10 +75,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: targetDate; What's changing; Risk assessment; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap target is March CY2025, which has passed by the run date.",
+      "claim": "The roadmap target is March CY2025, which is past at the run date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"March CY2025\"",
@@ -97,40 +86,18 @@
       "fix": null
     },
     {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 7,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap lists no US Government clouds.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "title; front matter: platforms; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap scope is the web platform, described in the briefing as Word for the web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Word\"], \"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -141,21 +108,43 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: previewDate",
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 9,
+      "where": "Scope: Clouds",
+      "type": "record",
+      "claim": "No US Government cloud is listed in the supplied record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; front matter: platforms; What's changing; Scope: Platforms; rationale: impact",
+      "type": "record",
+      "claim": "The listed platform is Web, for the Word feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Word\"], \"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
-      "claim": "The supplied roadmap record was last modified in March 2025.",
+      "claim": "The roadmap record was last modified in March 2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2025-03-04T00:30:04\"",
@@ -163,10 +152,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "Scope: Users",
       "type": "record",
-      "claim": "The roadmap description does not name a required licence.",
+      "claim": "The roadmap does not name a licence requirement.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "You will no longer need to reference certain types of organizational data for Copilot to generate contextually relevant content. People and chats will still need to be referenced explicitly.",
@@ -174,32 +163,21 @@
       "fix": null
     },
     {
+      "n": 13,
+      "where": "Scope: Rollout",
+      "type": "record",
+      "claim": "No Message Center post was supplied with the task.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: the supplied task and pre-check for Message Center evidence. Read both in full; neither supplies a post or a message_center_post block.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 14,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "Microsoft has not stated the arrival default for this specific automatic Word drafting change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Word automatic emails meetings drafting 405753 default admin disable PowerShell policy. Read record, Copilot overview, 2025 release notes, privacy and admin settings; no item-specific default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this particular automatic email-and-meeting Word drafting feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot in Word drafting content email meeting grounding automatic context Microsoft 365 roadmap; Word drafting automatic emails. Read 2025 release notes and search excerpts of 2026 release notes; they describe explicit references or other features, not item 405753's specific behaviour.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap does not specify which emails or meeting content Copilot selects.",
+      "claim": "The record does not specify which emails are selected.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "You will no longer need to reference certain types of organizational data for Copilot to generate contextually relevant content.",
@@ -207,10 +185,32 @@
       "fix": null
     },
     {
+      "n": 15,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The record does not specify which meetings or which meeting content are selected.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot takes emails and meetings into account while drafting content in Word",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The record does not say whether users see the automatically selected sources before drafting.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You will no longer need to reference certain types of organizational data for Copilot to generate contextually relevant content. People and chats will still need to be referenced explicitly.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 17,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap does not say whether users see the automatically selected emails or meetings before drafting.",
+      "claim": "The record does not say whether users can remove automatically selected sources before drafting.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "You will no longer need to reference certain types of organizational data for Copilot to generate contextually relevant content. People and chats will still need to be referenced explicitly.",
@@ -219,23 +219,23 @@
     },
     {
       "n": 18,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap does not say whether users can remove automatically selected sources before drafting.",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default for this particular automatic Word drafting change is not stated.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "You will no longer need to reference certain types of organizational data for Copilot to generate contextually relevant content. People and chats will still need to be referenced explicitly.",
+      "source": null,
+      "quote": "Searched: Word automatic context meetings emails default sources remove; 405753 Copilot Word. Read the roadmap, Copilot overview, admin settings and 2025 release notes; none specifies this item's arrival default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Draft with Copilot currently supports explicit file references.",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this specific automatic Word drafting feature.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
-      "quote": "Type a forward slash (/) to pick as many as ten files, meetings, or emails for Copilot to cite while drafting your document.",
+      "source": null,
+      "quote": "Searched: 405753 Copilot Word; Word emails meetings automatically drafting Copilot; Copilot in Word draft automatic references emails meetings. Read 2025 release notes, overview and admin settings; found manual references, not this specific change.",
       "severity": null,
       "fix": null
     },
@@ -243,10 +243,10 @@
       "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Draft with Copilot currently supports attaching emails as references.",
+      "claim": "Users can reference files when drafting with Copilot in Word.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
-      "quote": "Draft with Copilot now supports attaching rich content from the Microsoft cloud-including emails and meetings-resulting in more contextually relevant content.",
+      "quote": "Type a forward slash (/) to pick as many as ten files, meetings, or emails for Copilot to cite while drafting your document.",
       "severity": null,
       "fix": null
     },
@@ -254,7 +254,7 @@
       "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Draft with Copilot currently supports attaching meetings as references.",
+      "claim": "Users can attach emails as references in Draft with Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
       "quote": "Draft with Copilot now supports attaching rich content from the Microsoft cloud-including emails and meetings-resulting in more contextually relevant content.",
@@ -265,29 +265,40 @@
       "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Ignite 2024 Word blog described Copilot finding related files, emails and meetings as possible drafting sources.",
+      "claim": "Users can attach meetings as references in Draft with Copilot.",
       "status": "supported",
-      "source": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-365-copilot-in-word-at-ignite-2024/4303448",
-      "quote": "When you draft with Copilot in Word in Word, Copilot will look for related files, emails, and meetings that might be useful.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Draft with Copilot now supports attaching rich content from the Microsoft cloud-including emails and meetings-resulting in more contextually relevant content.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Why it matters",
-      "type": "record",
-      "claim": "The change is described against a baseline where users explicitly reference email and meeting sources.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Ignite 2024 Word blog described Copilot looking for related files, emails and meetings as possible sources.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "You will no longer need to reference certain types of organizational data for Copilot to generate contextually relevant content.",
+      "source": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-365-copilot-in-word-at-ignite-2024/4303448",
+      "quote": "Copilot will look for related files, emails, and meetings that might be useful. This helps you see more information that could be important, gives you more options for what to include",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
+      "where": "Why it matters: first sentence",
+      "type": "behaviour",
+      "claim": "Today the user decides which emails and meetings a Word draft is built from.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot in Word draft automatic references emails meetings frequently asked questions current behavior. Read 2025 release notes, Ignite 2024 Word blog and overview; manual reference support does not establish exclusive user selection today.",
+      "severity": "major",
+      "fix": "Replace the sentence with: 'Today, users can explicitly reference emails and meetings when drafting with Copilot in Word.' Keep the existing release-notes citation."
+    },
+    {
+      "n": 25,
       "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
       "type": "behaviour",
-      "claim": "Copilot only surfaces organisational data for which the individual user has at least view permissions.",
+      "claim": "Copilot only surfaces organisational data the individual user can at least view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy",
       "quote": "Microsoft Copilot only surfaces organizational data to which individual users have at least view permissions.",
@@ -295,10 +306,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Why it matters; Risk assessment: Security & identity",
+      "n": 26,
+      "where": "Why it matters",
       "type": "applicability",
-      "claim": "Copilot grounding preserves the user's existing access boundary rather than granting wider data access.",
+      "claim": "Using organisational context does not grant users wider access permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy",
       "quote": "Semantic Index honors the user identity-based access boundary so that the grounding process only accesses content that the current user is authorized to access.",
@@ -306,32 +317,32 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 27,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "This Word change makes overshared mailbox or meeting content available through delegated access more visible.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Word Copilot delegated mailbox. Read privacy, roadmap, release notes and requirements excerpts. Requirements permit delegated mailbox use generally, qualified by app, licence and tenant; none establishes this Word change's delegated-source behaviour.",
-      "severity": "major",
-      "fix": "Remove 'Oversharing of mailboxes or meeting content through delegated access becomes more visible, not wider.' Retain the preceding statement about existing view permissions."
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Writing into the user's document is the only action this feature performs.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Copilot in Word drafting content email meeting grounding automatic context Microsoft 365 roadmap; Draft add content Copilot Word references user selects emails meetings sources keep discard. Read record, release notes, privacy and Ignite blog; no exhaustive action boundary is stated.",
-      "severity": "major",
-      "fix": "Remove 'Copilot chooses its sources but only writes into the user's document.' Retain 'The roadmap describes no sending, scheduling or other action.'"
+      "claim": "Copilot prompts use the initiating user's security context rather than a new identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "All Microsoft 365 Copilot prompts run in the security context of the user who initiates the prompt.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 28,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap describes drafting, not sending, scheduling or other actions.",
+      "claim": "The record describes no email-sending action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You will no longer need to reference certain types of organizational data for Copilot to generate contextually relevant content. People and chats will still need to be referenced explicitly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The record describes no scheduling or other action beyond content generation.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Copilot takes emails and meetings into account while drafting content in Word",
@@ -339,285 +350,32 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The Copilot overview calls Microsoft 365 Copilot (Premium) the full add-on licensed experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 30,
-      "where": "front matter: licensing.notes; controls[1].governs; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "Premium includes grounding in organisational emails, files and meetings.",
+      "where": "Why it matters; Risk assessment; controls[2].note; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Copilot DLP policies can exclude the content of files and emails with chosen sensitivity labels.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Grounding responses in organizational data (emails, files, meetings, calendars, teams, or organizational relationships) through Microsoft Graph, Work IQ, Copilot Search, and semantic indexing.",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Content contains > Sensitivity labels condition to exclude items from being processed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included within the licensed Copilot product rather than a separately published entitlement for this change.",
+      "where": "controls[2].governs; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The sensitivity-label exclusion capability covers Copilot in Word.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience ... Grounding responses in organizational data (emails, files, meetings, calendars, teams, or organizational relationships)",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "This feature is available in Microsoft 365 Copilot, Copilot Chat, Cowork, and Copilot in Word, Excel, and PowerPoint.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Basic) describes in-app Copilot access without the Copilot add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Cost and licensing: Licence",
-      "type": "behaviour",
-      "claim": "The overview lists Word document drafting among Basic capabilities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Word: Draft, rewrite, and summarize documents",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Cost and licensing: Licence",
-      "type": "behaviour",
-      "claim": "The overview lists Word document rewriting among Basic capabilities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Word: Draft, rewrite, and summarize documents",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Cost and licensing: Licence",
-      "type": "behaviour",
-      "claim": "The overview lists Word document summarisation among Basic capabilities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Word: Draft, rewrite, and summarize documents",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Cost and licensing: Licence; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not specified whether this particular automatic drafting change reaches Basic users.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Word automatic email meeting context license Basic meter billing. Read overview, license options and 2025 release notes. They distinguish general Basic and Premium grounding but do not identify this roadmap change's Basic availability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Microsoft Copilot is available with Microsoft 365 E7.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Microsoft Copilot is available as an add-on for eligible commercial, US Government and education Microsoft 365 plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
-      "type": "absence",
-      "claim": "Licensing specific to this Word change has not been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Word automatic email meeting context license Basic meter billing; Copilot in Word drafting content email meeting grounding automatic context Microsoft 365 roadmap. Read overview and updated license options; these publish product licensing, not a separate rule for item 405753.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "No meter specific to this automatic Word drafting feature is documented as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Word automatic email meeting context license Basic meter billing. Read overview, license options, pay-as-you-go meters and the billing FAQ excerpt; none names a meter for this feature. The meters page covers Chat agents and SharePoint agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Cost and licensing: Indirect costs; Governance guidance; rationale: cost",
-      "type": "licensing",
-      "claim": "The Purview service description includes file-and-email Copilot DLP in Microsoft 365 E5/A5, the listed related Purview suites and Office 365 E5/A5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails | Not included | Not included | Not included | Included | Included",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "licensing",
-      "claim": "Microsoft 365 Business Basic, Standard and Premium do not include this file-and-email Copilot DLP entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Feature | Microsoft 365 Business Basic/Standard/Premium ... Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails | Not included",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "licensing",
-      "claim": "Microsoft 365 E3 does not include this file-and-email Copilot DLP entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E3/A3/A1/G3/F3/F1 ... Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails | Not included | Not included | Not included | Included | Included",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "licensing",
-      "claim": "Office 365 E3 does not include this file-and-email Copilot DLP entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Office 365 E3/E1/A3/A1/G3/G1/F3 ... Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails | Not included | Not included | Not included | Included | Included",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[0]; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "No standalone UI or API switch for only automatic email-and-meeting context in Word, leaving Draft with Copilot available, is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Word automatic grounding context admin switch Microsoft Graph PowerShell policy disable Work IQ; Microsoft Copilot Word automatic emails meetings default enabled disable context policy admin setting 405753. Read admin settings, privacy and overview; no dedicated switch or call.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Billing > Licenses > product > Assign licenses reaches licence assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Billing > Licenses page. ... Select a product. ... On the product details page, select Assign licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the specified licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. ... Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[1].note; Scope: Roles; Governance controls table",
-      "type": "role",
-      "claim": "Licence assignment requires at least License Administrator or User Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "You must be at least a License or User Administrator to assign licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[1].note; Why it matters; Governance controls table",
-      "type": "applicability",
-      "claim": "Copilot licence assignment governs access to the licensed experience rather than this Word behaviour alone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "You have the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The printed Purview path reaches the Copilot DLP policy location but stops before choosing the label condition and exclusion action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on.",
-      "severity": "minor",
-      "fix": "Extend controls[2].ui.path and the rendered path to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. The cited page documents that condition and action."
-    },
-    {
-      "n": 51,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "The printed New-DLPComplianceRule call creates a sensitivity-label rule that blocks Copilot content processing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
-      "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls table",
-      "type": "admin-path",
-      "claim": "Content contains > Sensitivity labels with Prevent Copilot and Cowork from processing content configures labelled-item exclusion.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Content contains > Sensitivity labels | Prevent Copilot and Cowork from processing content | Detects when a file or an email in Exchange has a chosen sensitivity label.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[2].governs; Why it matters; Risk assessment: Data exposure; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "Label-based Copilot DLP applies to Copilot in Word and prevents processing labelled file and email content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "This feature is available in Microsoft 365 Copilot, Copilot Chat, Cowork, and Copilot in Word, Excel, and PowerPoint. ... Content contains > Sensitivity labels condition to exclude items from being processed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
       "where": "Risk assessment: Data exposure; Governance controls",
       "type": "behaviour",
-      "claim": "Items excluded by the sensitivity-label condition can still appear as citations.",
+      "claim": "An item excluded by the sensitivity-label rule can still appear in response citations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "Identified items still appear in the citations of the response, but Copilot and Cowork don't access or use the content of the item in the response.",
@@ -625,10 +383,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls table",
+      "n": 33,
+      "where": "controls[2].note; Risk assessment: Data exposure",
       "type": "date",
-      "claim": "Label-based Copilot DLP covers emails sent on or after 1 January 2025.",
+      "claim": "The sensitivity-label rule's documented email coverage is emails sent on or after 1 January 2025.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "Emails sent on or after January 1, 2025.",
@@ -636,10 +394,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 34,
       "where": "controls[2].note; Risk assessment; Governance guidance; Governance controls; Open questions",
       "type": "applicability",
-      "claim": "Calendar invitations are not supported by the label-based Copilot DLP coverage.",
+      "claim": "Calendar invitations are not supported by this sensitivity-label DLP coverage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "Calendar invites aren't supported.",
@@ -647,32 +405,43 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Risk assessment: Data exposure; Governance controls",
-      "type": "availability",
-      "claim": "External-email exclusion is in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Block external email from being processed (preview) ... This feature is in preview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
+      "n": 35,
       "where": "Risk assessment: Data exposure; Governance controls",
       "type": "admin-path",
-      "claim": "The same Copilot policy location offers Email is received from > External users to exclude external email from grounding.",
+      "claim": "The same Copilot policy location offers the Email is received from > External users condition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Email is received from > External users condition",
+      "quote": "create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Email is received from > External users condition.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 36,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "availability",
+      "claim": "External-email blocking is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Block external email from being processed (preview). This feature is in preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The external-user condition excludes externally received emails from Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "When the policy detects that an email was received from a sender outside your organization's accepted domains, Copilot excludes that email from grounding, summarization, and citation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "External-email exclusion applies to Microsoft 365 Copilot and Copilot Chat.",
+      "claim": "External-email blocking applies to Microsoft 365 Copilot and Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "It applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data.",
@@ -680,10 +449,296 @@
       "fix": null
     },
     {
+      "n": 39,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "DLP silently drops items in this drafting scenario.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: create DLP policy sensitivity labels Copilot locations. Read Copilot DLP conditions, citations and policy-tip sections. Labelled items may remain in citations; the page does not establish silent filtering for automatic Word drafting.",
+      "severity": "major",
+      "fix": "Replace 'especially where a DLP policy silently drops items' with 'especially where a DLP policy excludes source content'."
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; controls[1].governs; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Premium includes grounding responses in organisational emails, files, meetings and other work context.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Grounding responses in organizational data (emails, files, meetings, calendars, teams, or organizational relationships) through Microsoft Graph, Work IQ, Copilot Search, and semantic indexing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The entitlement model is included within the named Premium product licence rather than a separately published feature entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience ... Grounding responses in organizational data (emails, files, meetings, calendars, teams, or organizational relationships)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Basic) describes users without the Copilot add-on licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Basic experience provides access to capabilities inside Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Licence",
+      "type": "behaviour",
+      "claim": "The overview lists drafting documents as a Basic Word capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Word: Draft, rewrite, and summarize documents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Licence",
+      "type": "behaviour",
+      "claim": "The overview lists rewriting documents as a Basic Word capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Word: Draft, rewrite, and summarize documents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Licence",
+      "type": "behaviour",
+      "claim": "The overview lists summarising documents as a Basic Word capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Word: Draft, rewrite, and summarize documents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Licence; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published an explicit Basic-user eligibility statement for this particular roadmap change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 405753 Copilot Word; Word Copilot drafting pricing credits automatic context licensing. Read overview, licence options and service description. Premium automatic Graph grounding is documented; no item-specific Basic eligibility statement was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The licence-options page states Copilot is available with Microsoft 365 E7.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The licence-options page lists an add-on option for eligible commercial Microsoft 365 plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The licence-options page lists an add-on option for eligible US Government Microsoft 365 plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The licence-options page lists an add-on option for eligible education Microsoft 365 plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "No licence specific to this automatic Word change is published, beyond the documented product-level entitlement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 405753 Copilot Word; Word Copilot drafting pricing credits automatic context licensing. Read overview, licence options and Copilot service description; they document the product entitlement, not a separate licence for this change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented specifically for this Word feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word Copilot drafting pricing credits automatic context licensing. Read overview, licence options, service description and user-subscription/usage-based-billing search excerpt; no meter for this specific drafting change was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Indirect costs; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot file-and-email DLP is included in Microsoft 365 E5/A5 and the related Purview suites listed in the service-description table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5 Information Protection and Governance ... Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails ... Included",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "Copilot file-and-email DLP is included in Office 365 E5/A5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Office 365 E5/A5 ... Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails ... Included",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "Copilot file-and-email DLP is not included in Microsoft 365 Business plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 Business Basic/Standard/Premium ... Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails ... Not included",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "Copilot file-and-email DLP is not included in Microsoft 365 E3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E3/A3/A1/G3/F3/F1 ... Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails ... Not included",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "Copilot file-and-email DLP is not included in Office 365 E3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Office 365 E3/E1/A3/A1/G3/G1/F3 ... Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails ... Not included",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 60,
+      "where": "controls[1].ui; Governance controls: licence assignment row",
+      "type": "admin-path",
+      "claim": "Licence assignment is at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page. Select a product. On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[1].api; Governance controls: licence assignment row",
+      "type": "command",
+      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId and an empty RemoveLicenses assigns the chosen licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[1].note; Scope: Roles",
+      "type": "role",
+      "claim": "Assigning licences requires at least License Administrator or User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[2].ui; Governance controls: DLP row",
+      "type": "admin-path",
+      "claim": "The printed Purview path reaches the label condition and processing action directly after the Copilot location.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-spo-odb-external",
+      "quote": "On the Define policy settings page, the Create or customize advanced DLP rules option should already be selected. Select Next. On the Customize advanced DLP rules page, select + Create rule. ... Select Add condition ... Select Add > Sensitivity labels",
+      "severity": "blocker",
+      "fix": "Shorten controls[2].ui.path and the rendered path to 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork', which the existing cited Copilot page documents. Keep the existing note specifying Content contains > Sensitivity labels and Prevent Copilot and Cowork from processing content; do not present those rule settings as navigation directly from Locations."
+    },
+    {
+      "n": 64,
+      "where": "controls[2].api; Governance controls: DLP row",
+      "type": "command",
+      "claim": "The printed New-DLPComplianceRule call adds the label-processing restriction using AdvancedRule and ExcludeContentProcessing=Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+      "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
       "where": "Scope: Roles; Governance guidance: Before rollout",
       "type": "role",
-      "claim": "Purview Data Security AI Admin can create or edit Copilot-location DLP policies.",
+      "claim": "Purview Data Security AI Admin can create or edit a Copilot-location DLP policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy ... Purview Data Security AI Admin - Role for editing Data Loss Prevention policies related to Copilot",
@@ -691,10 +746,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 66,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "Purview Compliance Administrator can create or edit Copilot-location DLP policies.",
+      "claim": "Purview Compliance Administrator is among the roles that can create or edit the Copilot-location policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location: ... Purview Compliance Administrator",
@@ -702,40 +757,29 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 67,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "Microsoft Entra AI Admin can create or edit Copilot-location DLP policies.",
+      "claim": "Microsoft Entra AI Admin is among the roles that can create or edit the Copilot-location policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy ... Microsoft Entra AI Admin - Role for managing all aspects of Microsoft 365 Copilot and AI-related enterprise services",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy ... Microsoft Entra AI Admin - Role for managing all aspects of Microsoft 365 Copilot and AI-related enterprise services in Microsoft 365.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "In Word the Copilot content-processing DLP policy is evaluated at file open.",
+      "n": 68,
+      "where": "controls[0]; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No separate tenant UI or API switch is documented for only automatic email-and-meeting context in Word while preserving Draft with Copilot.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "In Word, Excel, and PowerPoint the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy to prevent Copilot from processing content is evaluated at file open.",
+      "source": null,
+      "quote": "Searched: Word Copilot disable automatic grounding email meetings admin Graph policy; Copilot Word drafting context email meetings automatic admin Graph powershell disable grounding. Read overview, admin settings and privacy controls; no such selective switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "The Copilot DLP policy can be created in simulation mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Policy simulation mode is available for Microsoft 365 Copilot and Cowork.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
+      "n": 69,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "The Copilot overview says Work IQ can be turned on or off.",
@@ -746,43 +790,32 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 70,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "With Work IQ off, Copilot responses are not enriched with work context such as emails, files or meetings.",
+      "claim": "The overview says that with Work IQ off, responses are not enriched with emails, files or meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ. ... those responses aren't enriched with work-specific context such as emails, files, meetings",
+      "quote": "When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ. Users can still receive responses, but those responses aren't enriched with work-specific context such as emails, files, meetings",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
+      "n": 71,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "The cited Copilot overview does not identify who operates the Work IQ on/off control.",
+      "claim": "The overview does not identify who sets its Work IQ on/off control.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ on/off and Copilot controls in the fetched Copilot overview; read its Premium and controls sections. It says 'You can turn Work IQ on or off' without identifying the operator or giving the toggle's path.",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You can turn Work IQ on or off. When Work IQ is on ... When Work IQ is off ...",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 72,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Microsoft has not confirmed whether the general Work IQ grounding control applies to drafting in Word.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq",
-      "quote": "For Microsoft 365 Copilot licensed users, Work IQ is available in all Microsoft 365 Copilot experiences and agents.",
-      "severity": "blocker",
-      "fix": "Remove 'or whether it applies to drafting in Word' from 'It does not say who sets this or whether it applies to drafting in Word.' Keep 'It does not say who sets this.' The general grounding behaviour in the cited Copilot overview and the all-experiences scope at https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq cover the licensed Word experience; this does not establish a dedicated switch for this change alone."
-    },
-    {
-      "n": 69,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Turning off connected experiences that analyse content disables Copilot features in Word altogether on the documented devices.",
+      "claim": "Disabling connected experiences that analyse content makes Copilot features unavailable in Word.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy",
       "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps: ... Word",
@@ -790,70 +823,81 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Governance controls",
-      "type": "availability",
-      "claim": "The privacy-control passage applies to current apps on Windows, Mac, iOS and Android.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy",
-      "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Governance controls",
-      "type": "availability",
-      "claim": "That privacy-control passage does not list the web platform.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy",
-      "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "DLP activity can be reviewed to identify files restricted from Copilot processing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/deploymentmodels/depmod-sc-agents-step2",
-      "quote": "Review the DLP activity explorer to identify which files are restricted before enforcing the policy.",
-      "severity": "minor",
-      "fix": "Remove the After rollout bullet 'Review DLP activity for the Copilot location to see which items Copilot was stopped from processing.' This also resolves the missing monitoring row. If that instruction is retained, narrow 'items' to 'files' and cite https://learn.microsoft.com/purview/deploymentmodels/depmod-sc-agents-step2."
-    },
-    {
       "n": 73,
-      "where": "Governance guidance: After rollout; Governance controls table",
-      "type": "consistency",
-      "claim": "The checklist's instruction to review DLP activity has a corresponding controls-table row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Review DLP activity for the Copilot location to see which items Copilot was stopped from processing. | The table contains only the standalone-switch gap, licence assignment, and labelled-content exclusion.",
-      "severity": "minor",
-      "fix": "Remove the After rollout bullet 'Review DLP activity for the Copilot location to see which items Copilot was stopped from processing.' Do not add a control row as part of this correction."
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The privacy page states that this control applies to current apps on Windows, Mac, iOS and Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy",
+      "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 74,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap products are Microsoft Copilot (Microsoft 365) and Word.",
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The privacy page does not list the web in that control's platform coverage.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Word\"]",
+      "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy",
+      "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Copilot processing policy is evaluated at file open in Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "In Word, Excel, and PowerPoint the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy to prevent Copilot from processing content is evaluated at file open.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "A Copilot DLP policy can be created in simulation mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Policy simulation mode is available for Microsoft 365 Copilot and Cowork.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Governance guidance: Before rollout, first bullet",
+      "type": "admin-path",
+      "claim": "Billing > Licenses is the admin-center starting point for reviewing who holds a Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page. Select a product. ... If a license is assigned directly to a user, the user appears individually in the list of assignments for that product.",
+      "severity": "minor",
+      "fix": "Extend the first checklist bullet's path to 'Microsoft 365 admin center > Billing > Licenses > product'. Add: 'Group-based assignments show the group rather than its individual members.' The cited assignment page states both qualifications."
+    },
+    {
+      "n": 78,
+      "where": "Why it matters: second paragraph",
+      "type": "absence",
+      "claim": "No source states that existing Draft with Copilot behaviour will be preserved unchanged on this feature's arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word automatic context meetings emails default sources remove; Copilot in Word draft automatic references emails meetings current behavior. Read roadmap, overview and 2025 release notes; no preservation guarantee for this change was found.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-05T02:09:55.825Z",
+    "at": "2026-12-05T03:38:15.723Z",
     "summary": {
       "links": 11,
-      "unreachable": 7,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -869,23 +913,23 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
@@ -899,18 +943,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -919,35 +963,30 @@
         "side": "ui",
         "governs": "Which users hold a Microsoft 365 Copilot licence, which includes grounding in emails and meetings",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Billing",
           "Licenses",
           "product",
           "Assign licenses"
         ],
-        "missing": [
-          "Billing",
-          "Licenses",
-          "product",
-          "Assign licenses"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which users hold a Microsoft 365 Copilot licence, which includes grounding in emails and meetings",
         "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-MgUserLicense",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which labelled files and emails Copilot may not process, including in Copilot in Word",
         "docs": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Data Loss Prevention",
           "Policies",
@@ -955,26 +994,21 @@
           "Custom",
           "Custom policy",
           "Locations",
-          "Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+          "Microsoft Copilot, Copilot Chat, and Copilot Cowork",
+          "Content contains",
+          "Sensitivity labels",
+          "Prevent Copilot and Cowork from processing content"
         ],
-        "missing": [
-          "Data Loss Prevention",
-          "Policies",
-          "+ Create policy",
-          "Custom",
-          "Custom policy",
-          "Locations",
-          "Microsoft Copilot, Copilot Chat, and Copilot Cowork"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which labelled files and emails Copilot may not process, including in Copilot in Word",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "New-DLPComplianceRule",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -983,6 +1017,12 @@
     {
       "date": "2026-12-03",
       "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-05",
+      "status": "held",
       "version": 1,
       "model": "gpt-6.1-sol"
     }

@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Developer","Web"]
-targetDate: "September CY2025"
+targetDate: "May CY2027"
 previewDate: null
 risk: "low"
 cost: "low"
@@ -87,8 +87,8 @@ controls:
     note: "The request body sets configuration. Least privileged permission ExternalConnection.ReadWrite.OwnedBy."
 confidence: "medium"
 created: "2026-11-26"
-updated: "2026-11-26"
-roadmapModified: "2025-07-25T22:15:54"
+updated: "2026-12-05"
+roadmapModified: "2026-12-04T23:11:53"
 changes:
   - date: "2026-11-26"
     note: "New briefing: planned Graph API full sync for custom Copilot connectors, with today's per-item delete route and app permissions as controls."
@@ -98,19 +98,23 @@ changes:
     note: "Corrected four held statements: replaced the stale-items and partner-operations claims with the item guide and supported-operations table, removed the claim that allowed apps could run the full sync, and restated the controls note; added two sources."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 69 statements not yet confirmed"
-version: 2
+  - date: "2026-12-05"
+    note: "Target moved to May CY2027 in the roadmap record; replaced the unsupported claim that the change sits in connector code, and noted that ingestedItemsCount is a beta property."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
-  version: 2
+  date: "2026-12-05"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 67
-  unconfirmed: 1
+  claims: 63
+  confirmed: 62
+  unconfirmed: 0
   contradicted: 1
   attempts: 0
-  hash: "18fb949fed46430eec598edb2987292c"
+  hash: "68deb835f9287d394a42e5dede2e69f2"
 ---
 
 ## What's changing
@@ -119,7 +123,7 @@ Microsoft plans to let administrators and developers run a full refresh, or sync
 
 Custom connectors (synced connectors built with the Copilot connectors API, formerly Microsoft Graph connectors) push each item into the index as an **externalItem**. Microsoft's guide to managing items documents adding, updating and deleting items one at a time by item ID, describes a full crawl as "capturing all additions and deletions", and leaves the refresh strategy to the connector's owner. Connectors built on the Copilot connectors SDK already have a connector agent that detects items deleted from the source during periodic full crawls. Microsoft Learn does not describe this feature yet: at the time of writing (November 2026) the beta **externalConnection** reference lists no full-sync operation, so what follows about its behaviour is the roadmap's description.
 
-The roadmap item is **In development** with a target of **September CY2025**, release phases General Availability and Targeted Release, for Worldwide (Standard Multi-Tenant), on the Developer and Web platforms. The target month has passed and the record, last modified in July 2025, still shows In development.
+The roadmap item is **In development** with a target of **May CY2027**, release phases General Availability and Targeted Release, for Worldwide (Standard Multi-Tenant), on the Developer and Web platforms.
 
 ## Why it matters
 
@@ -141,7 +145,7 @@ Microsoft has not stated what happens on arrival. The roadmap describes the full
 - The roadmap says deletions happen automatically during the full sync. How an item is judged deleted, and what happens if a sync run ends early, is not described; test on a non-production connection first.
 
 **Change & support**
-- The change sits in connector code. For partner connections, the supported-operations table lists connection deletion and name and description editing.
+- The roadmap describes a full-sync operation called through Graph APIs. For partner connections, the supported-operations table lists connection deletion and name and description editing.
 
 ## Cost and licensing
 
@@ -156,7 +160,7 @@ Microsoft has not stated what happens on arrival. The roadmap describes the full
 - **Roles:** the connectors prerequisites page says configuring and deploying Copilot connectors needs the AI administrator role, and Microsoft's connectors overview says an AI administrator registers the application and grants admin consent for its Graph permissions in the Microsoft Entra admin center. The connectors FAQ says creating a custom connector needs the Global administrator role. The pages differ.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the record lists.
 - **Platforms:** Developer and Web.
-- **Rollout:** General Availability and Targeted Release phases; target September CY2025, status In development.
+- **Rollout:** General Availability and Targeted Release phases; target May CY2027, status In development.
 
 ## Governance guidance
 
@@ -166,7 +170,7 @@ Microsoft has not stated what happens on arrival. The roadmap describes the full
 - Review which applications hold ExternalItem.ReadWrite.All or ExternalItem.ReadWrite.OwnedBy, and which app IDs each connection's **configuration** property allows (rows 2 and 3).
 
 ### At rollout
-- Run the first full sync against a test connection and compare the connection's **ingestedItemsCount** before and after; Microsoft says the value refreshes every 15 minutes.
+- Run the first full sync against a test connection and, for beta testing, compare its **ingestedItemsCount** before and after; Microsoft says the value refreshes every 15 minutes. This property is documented in the beta externalConnection reference, and Microsoft does not support beta APIs in production applications.
 - Spot-check items deleted at source with the index browser (see [Search and validate indexed content](https://learn.microsoft.com/microsoft-365/copilot/connectors/indexed-content)) to confirm they are gone and that live items remain.
 
 ### After rollout
@@ -194,7 +198,7 @@ Microsoft Learn does not document an admin-centre setting for the planned full s
 - How does the full sync decide an item was deleted, and are items removed if a sync run ends early or fails part-way?
 - Will administrators be able to start or watch a full sync from **Copilot > Connectors** in the Microsoft 365 admin center, or is it API-only?
 - Does an item quota still apply to API-built connections, given that the API overview and the licensing page read differently?
-- With the September CY2025 target passed and the status still In development, when will it ship? Watch Message center and the roadmap item.
+- Will the May CY2027 target hold, given the status is still In development? Watch Message center and the roadmap item.
 
 <!-- rationale
 risk: Low. The roadmap describes an option that developers and admins call to bring a custom connection's index in line with its source, deletions included; no source says existing connections change on arrival.
@@ -202,12 +206,8 @@ cost: Low. Microsoft's connector prerequisites page says indexing of synced conn
 impact: Low. Connector developers and AI administrators notice it; users only see search and Copilot results that drop items already deleted in the source system.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support / behaviour: The planned change sits in connector code. | Found: Searched: Copilot connectors custom connector code full sync Graph API developer adoption. Read roadmap, item guide, API overviews and SDK overview; none requires implementing the planned operation inside connector code. | Fix: Replace 'The change sits in connector code.' with 'The roadmap describes a full-sync operation called through Graph APIs.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Roles / role: The cited overview says an AI administrator grants admin consent for the required Graph permissions in the Microsoft Entra admin center. | Found: an AI administrator must register an application and grant admin consent for required Microsoft Graph permissions in the Microsoft Entra admin center. | Fix: The cited overview supports this statement, but another Microsoft overview names a search administrator. Add: 'A separate Microsoft overview names a search administrator for application registration and consent (https://learn.microsoft.com/microsoft-365-copilot/extensibility/overview-graph-connector#create-your-own-custom-microsoft-graph-connection), adding another role-documentation discrepancy.' | Source: https://learn.microsoft.com/plugins/overview-copilot-connector
-- [supported, minor] Governance guidance: At rollout / behaviour: The ingestedItemsCount property reports the number of items ingested into a connection. | Found: ingestedItemsCount | Int64 | The number of items ingested into a connection. APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported. | Fix: Replace the first At rollout bullet with: 'Run the first full sync against a test connection and, for beta testing, compare its ingestedItemsCount before and after; Microsoft says the value refreshes every 15 minutes. This property is documented only in the beta externalConnection reference, and Microsoft does not support beta APIs in production applications.' The v1.0 reference does not list this property. | Source: https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-beta
-- [contradicted, minor] Governance guidance; Governance controls / consistency: The checklist's connection inventory and indexed-content monitoring checks have no matching control rows. | Found: List custom connections under Copilot > Connectors > Your Connections; compare the connection's ingestedItemsCount; Spot-check items deleted at source with the index browser. The table contains only full refresh, per-item deletion, and additional allowed applications. | Fix: The Before rollout connection-inventory step and the At rollout item-count and index-browser checks have no matching controls-table rows. Record this checklist/table mismatch; no additional control rows are requested by this correction.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The governance checklist asks readers to check ingestedItemsCount and use the index browser, but neither check appears in the controls table. | Found: compare its ingestedItemsCount before and after ... Spot-check items deleted at source with the index browser ... Controls table: Full refresh; Removing from the index an item; Additional applications allowed to manage a connection. | Fix: The two At rollout checks, comparing ingestedItemsCount and validating items with the index browser, have no corresponding controls-table row. No additional row is requested by this correction.
 -->

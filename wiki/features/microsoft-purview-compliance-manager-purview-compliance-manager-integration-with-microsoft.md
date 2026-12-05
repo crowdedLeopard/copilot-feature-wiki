@@ -4,12 +4,12 @@ slug: "microsoft-purview-compliance-manager-purview-compliance-manager-integrati
 roadmapId: 536576
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "Compliance Manager is planned to map Microsoft Foundry agents to AI regulation assessments and show pass/fail status and improvement actions. Roadmap target is January CY2027; compliance admins choose whether to use it."
+summary: "Compliance Manager is planned to map Microsoft Foundry agents to AI regulation assessments and show pass/fail status and improvement actions. Roadmap target is August CY2027; compliance admins choose whether to use it."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "January CY2027"
+targetDate: "August CY2027"
 previewDate: "December CY2025"
 risk: "low"
 cost: "medium"
@@ -34,6 +34,9 @@ sources:
   - title: "Learn about regulations in Compliance Manager"
     url: "https://learn.microsoft.com/purview/compliance-manager-regulations"
     kind: "learn"
+  - title: "Working with improvement actions in Compliance Manager"
+    url: "https://learn.microsoft.com/purview/compliance-manager-improvement-actions"
+    kind: "learn"
   - title: "Role-based access control for Microsoft Foundry"
     url: "https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry"
     kind: "learn"
@@ -41,16 +44,16 @@ sources:
     url: "https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources"
     kind: "learn"
 videos: []
-related: ["microsoft-purview-data-loss-prevention-inline-dlp-for-prompts-for-microsoft-foundry-apps-a","microsoft-purview-insider-risk-management-insider-risk-management-for-agents","microsoft-purview-purview-sdk-embedded-in-agent-framework-sdk","microsoft-purview-dspm-copilot-readiness-and-data-explorer"]
+related: ["microsoft-purview-data-loss-prevention-inline-dlp-for-prompts-for-microsoft-foundry-apps-a","microsoft-purview-insider-risk-management-insider-risk-management-for-agents","microsoft-purview-purview-sdk-embedded-in-agent-framework-sdk"]
 controls:
   - governs: "Creation of an assessment that includes Foundry agents"
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Compliance Manager > Assessments > Add assessment"
+      path: "Compliance Manager > Assessments > Add assessment > Base your assessment on a regulation > Select regulation > regulation > Add name and group > Select services > Select services > service > Review and finish > Create assessment"
       docs: "https://learn.microsoft.com/purview/compliance-manager-assessments"
     api: null
-    note: "Learn lists Compliance Manager Administration, Compliance Manager Assessor or Global Administrator for creating assessments. Foundry agents are added during assessment creation."
+    note: "Assessments page: Compliance Manager Administration, Compliance Manager Assessor or Global Administrator; setup page: Assessor can't create assessments, Contribution can. Foundry agents are added during assessment creation."
   - governs: "Who holds the Foundry role needed to add agents to an assessment"
     scope: "other"
     ui:
@@ -66,14 +69,14 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Settings > Compliance Manager > Testing source"
+      path: "Settings > Compliance Manager > Testing source > Turn off automatic testing for all actions"
       docs: "https://learn.microsoft.com/purview/compliance-manager-setup"
     api: null
-    note: "Needs the Compliance Manager Administrator or Global Administrator role. Testing source governs automatic testing for eligible improvement actions generally; Learn's Foundry passage does not identify a Foundry-specific conversion route."
+    note: "Needs Compliance Manager Administrator or Global Administrator. Other options: Turn on automatic testing for all actions; Turn on automatic testing per action. No Foundry-specific route is identified."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
-roadmapModified: "2026-10-19T23:15:15"
+updated: "2026-12-05"
+roadmapModified: "2026-12-04T23:13:34"
 changes:
   - date: "2026-11-21"
     note: "New briefing: Compliance Manager assessments for Microsoft Foundry agents, with roles, licensing and settings from Learn."
@@ -85,19 +88,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
-version: 2
+  - date: "2026-12-05"
+    note: "Correction: target date now August CY2027 as on the roadmap; added the setup page's differing assessment-creation roles; extended the assessment and Testing source paths; removed the role-holders checklist step."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
-  version: 2
+  date: "2026-12-05"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 64
-  confirmed: 63
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "2df520e400fa1c44f9af297f680bdd5c"
+  hash: "d52dc8871d8bb4b24f92bcfa3dc69959"
 ---
 
 ## What's changing
@@ -106,7 +113,7 @@ Microsoft Purview Compliance Manager is planned to integrate with Microsoft Foun
 
 Microsoft Learn already describes a Compliance Manager integration with Azure AI Foundry (the page uses the earlier product name). It says the integration syncs evaluation results into Compliance Manager for AI models and agents. Learn describes 75 actions from Foundry, 15 of which are automated evaluation actions for metrics such as reliability, BLEU score, coherence and fluency. Compliance Manager regularly syncs those 15 actions and shows pass/fail status and detailed metrics. Users can convert automated actions to manual actions through Compliance Manager settings, and can update actions manually if the organisation has no Foundry access.
 
-The roadmap and Learn differ on timing: the roadmap item has status In development, a target of January CY2027 and a preview date of December CY2025, with release phases General Availability and Preview, while the Learn page describes the integration without a status label. Dates are Microsoft's targets. The roadmap lists Worldwide (Standard Multi-Tenant) and the Web platform.
+The roadmap and Learn differ on timing: the roadmap item has status In development, a target of August CY2027 and a preview date of December CY2025, with release phases General Availability and Preview, while the Learn page describes the integration without a status label. Dates are Microsoft's targets. The roadmap lists Worldwide (Standard Multi-Tenant) and the Web platform.
 
 ## Why it matters
 
@@ -121,10 +128,10 @@ Microsoft has not stated what happens on arrival, so no source says existing beh
 
 **Security & identity**
 - Adding Foundry agents to an assessment needs the Azure AI Project Manager or Azure AI User role on the relevant Foundry accounts. Foundry's own page says these were renamed Foundry Project Manager and Foundry User, so check assignments under both names.
-- Creating or modifying an assessment needs Compliance Manager Administration, Compliance Manager Assessor or Global Administrator, per Learn.
+- Creating or modifying an assessment needs Compliance Manager Administration, Compliance Manager Assessor or Global Administrator, per Learn. Microsoft's [setup page](https://learn.microsoft.com/purview/compliance-manager-setup#role-types) gives different creation permissions: Compliance Manager Assessor can edit data but cannot create assessments; Compliance Manager Contribution can create assessments.
 
 **Autonomy & actions**
-- Learn describes syncing evaluation results and improvement actions. Users can convert automated actions to manual ones, which changes whether status is machine-synced or entered by a person.
+- Learn describes syncing evaluation results and improvement actions. Users can convert automated actions to manual ones, which changes whether status is machine-synced or entered by a person (see [testing type](https://learn.microsoft.com/purview/compliance-manager-improvement-actions#testing-type)).
 
 **Change & support**
 - Status shown depends on which of the 15 evaluation actions have synced. A passing control based on partial automation could be read as full compliance, so agree with auditors what the score covers.
@@ -147,7 +154,6 @@ Per Learn, prerequisites are the Azure AI Project Manager or Azure AI User role 
 ## Governance guidance
 
 ### Before rollout
-- List who holds Compliance Manager Administration, Compliance Manager Assessor or Global Administrator, the roles Learn names for creating assessments (see the assessment-creation row in the table).
 - Check who holds Foundry User or Foundry Project Manager (formerly Azure AI User and Azure AI Project Manager) on the Foundry accounts you want assessed, using the Foundry role row.
 
 ### At rollout
@@ -166,9 +172,9 @@ Per Learn, prerequisites are the Azure AI Project Manager or Azure AI User role 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Creation of an assessment that includes Foundry agents</strong><br><small>Tenant</small><br><small class="controls__note">Learn lists Compliance Manager Administration, Compliance Manager Assessor or Global Administrator for creating assessments. Foundry agents are added during assessment creation.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Compliance Manager › Assessments › Add assessment <a href="https://learn.microsoft.com/purview/compliance-manager-assessments" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Creation of an assessment that includes Foundry agents</strong><br><small>Tenant</small><br><small class="controls__note">Assessments page: Compliance Manager Administration, Compliance Manager Assessor or Global Administrator; setup page: Assessor can't create assessments, Contribution can. Foundry agents are added during assessment creation.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Compliance Manager › Assessments › Add assessment › Base your assessment on a regulation › Select regulation › regulation › Add name and group › Select services › Select services › service › Review and finish › Create assessment <a href="https://learn.microsoft.com/purview/compliance-manager-assessments" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who holds the Foundry role needed to add agents to an assessment</strong><br><small class="controls__note">The GUID is the Foundry User role (formerly Azure AI User). &lt;foundry-resource-id&gt; is the Azure resource ID of the relevant Foundry account. Learn's Compliance Manager page also accepts Azure AI Project Manager.</small></td><td data-label="Admin UI"><strong>Azure portal</strong><br>Foundry resource › Access control (IAM) <a href="https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Azure CLI</strong><br><code>az role assignment create --role 53ca6127-db72-4b80-b1b0-d745d6d5456d --assignee &lt;user&gt; --scope &lt;foundry-resource-id&gt;</code> <a href="https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether improvement actions are tested automatically</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Compliance Manager Administrator or Global Administrator role. Testing source governs automatic testing for eligible improvement actions generally; Learn's Foundry passage does not identify a Foundry-specific conversion route.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Compliance Manager › Testing source <a href="https://learn.microsoft.com/purview/compliance-manager-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether improvement actions are tested automatically</strong><br><small>Tenant</small><br><small class="controls__note">Needs Compliance Manager Administrator or Global Administrator. Other options: Turn on automatic testing for all actions; Turn on automatic testing per action. No Foundry-specific route is identified.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Compliance Manager › Testing source › Turn off automatic testing for all actions <a href="https://learn.microsoft.com/purview/compliance-manager-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -184,7 +190,7 @@ Microsoft Learn documents no API for creating assessments or for the testing sou
 - Which Copilot or Agent licences qualify for the six free months of Foundry assessments, and what is charged afterwards?
 - Does the Foundry integration cover agents in every Foundry project, or only agents an administrator adds when creating an assessment?
 - Is converting automated actions to manual done through the Testing source setting, or another Compliance Manager setting?
-- When will Learn show the integration as generally available, given the roadmap target of January CY2027?
+- When will Learn show the integration as generally available, given the roadmap target of August CY2027?
 
 <!-- rationale
 risk: Low. The feature syncs evaluation results into Compliance Manager; the roadmap does not state a default, so this rates today's behaviour continuing.
@@ -192,13 +198,8 @@ cost: Medium. Learn says premium AI regulation templates need a purchased licenc
 impact: Low. Compliance Manager administrators and the Foundry account owners who hold the required roles notice it.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Risk assessment: Security & identity; Governance guidance / role: The assessments page lists Compliance Manager Administration, Compliance Manager Assessor or Global Administrator for creating and modifying assessments. | Found: To create and modify an assessment, a user must hold a role of Compliance Manager Administration, Compliance Manager Assessor, or Global Administrator. | Fix: After the role list add: 'Microsoft's setup page gives different creation permissions: Compliance Manager Assessor can edit data but cannot create assessments; Compliance Manager Contribution can create assessments.' Cite https://learn.microsoft.com/purview/compliance-manager-setup#role-types. | Source: https://learn.microsoft.com/purview/compliance-manager-assessments
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Manual testing means a person sets action status rather than relying on automatically detected status. | Found: Improvement actions set for manual testing are actions that you manually test and implement. You set the necessary implementation and test status states | Fix: Cite https://learn.microsoft.com/purview/compliance-manager-improvement-actions#testing-type for the sentence describing manually entered versus automatically synced action status. | Source: https://learn.microsoft.com/purview/compliance-manager-improvement-actions#testing-type
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance / admin-path: Microsoft Purview portal > Compliance Manager > Assessments > Add assessment opens the assessment-creation wizard. | Found: From your Assessments page, select Add assessment to begin the assessment creation wizard. | Fix: The path opens the right wizard but stops before its creation choices. Extend it to 'Compliance Manager > Assessments > Add assessment > Base your assessment on a regulation > Select regulation > regulation > Add name and group > Select services > Select services > service > Review and finish > Create assessment'. Preserve the note that Foundry agents are added during creation; the page gives no Foundry-specific picker label. See https://learn.microsoft.com/purview/compliance-manager-assessments#create-assessments. | Source: https://learn.microsoft.com/purview/compliance-manager-assessments
-- [supported, minor] controls[1].ui; Governance controls table; Governance guidance / admin-path: Azure portal > Foundry resource > Access control (IAM) reaches Foundry role-assignment management. | Found: In the Azure portal, open your Foundry resource and go to Access control (IAM). Create a role assignment for Foundry User, set Members to User, group, or service principal, select your user principal | Fix: Complete the assignment route as 'Foundry resource > Access control (IAM) > Role assignments > Add > Add role assignment > Role > Job function roles > Foundry User > Members > User, group, or service principal > Select members > user'. Cite https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal for the intermediate steps; retain the Foundry RBAC citation for the role. | Source: https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry
-- [supported, minor] controls[2].ui; Governance controls table; Governance guidance / admin-path: Microsoft Purview portal > Settings > Compliance Manager > Testing source reaches automatic-testing settings. | Found: select the Settings icon at the top of the page, then select Compliance Manager. [...] Select Testing source from the left navigation. [...] Turn off automatic testing for all actions. | Fix: Extend the path to 'Settings > Compliance Manager > Testing source > Turn off automatic testing for all actions'. In the note name the documented alternatives 'Turn on automatic testing for all actions' and 'Turn on automatic testing per action' to preserve the row's general on/off scope. See https://learn.microsoft.com/purview/compliance-manager-setup#testing-source-for-automated-testing. | Source: https://learn.microsoft.com/purview/compliance-manager-setup
-- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: The checklist asks readers to take stock of Compliance Manager role holders, but its referenced table row governs assessment creation rather than permissions. | Found: List who holds Compliance Manager Administration, Compliance Manager Assessor or Global Administrator [...] (see the assessment-creation row in the table). [...] Creation of an assessment that includes Foundry agents | Fix: Remove the first Before rollout bullet beginning 'List who holds Compliance Manager Administration': the assessment-creation row does not document the permissions control. Do not add a control row.
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance / admin-path: Azure portal > Foundry resource > Access control (IAM) reaches the page for managing the required Foundry role. | Found: In the Azure portal, open your Foundry resource and go to Access control (IAM). Create a role assignment for Foundry User, set Members to User, group, or service principal, select your user principal, and then select Review + assign. | Fix: Extend controls[1].ui.path to 'Foundry resource > Access control (IAM) > Role assignments > Add > Add role assignment > Role > Job function roles > Foundry User > Members > User, group, or service principal > Select members > user > Review + assign'. Add https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal to sources for the IAM wizard steps; the existing Foundry RBAC page gives the resource and role. | Source: https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry
 -->

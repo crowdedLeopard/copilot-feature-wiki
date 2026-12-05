@@ -93,16 +93,18 @@ changes:
     note: "New briefing: custom MailTips planned for Outlook for iOS and Android, with the Exchange Online settings that control MailTip text and reach."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 66 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-05"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
-  unconfirmed: 0
+  claims: 66
+  confirmed: 65
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "6efd68ced050d8dbdd2527e76100163d"
@@ -201,9 +203,12 @@ cost: Low. The Exchange Online service description lists MailTips among its feat
 impact: Medium. Outlook for iOS and Android users who address a recipient that carries a custom MailTip would see it; tenants with few custom MailTips will notice little.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A MailTip does not stop the message. | Found: Searched: MailTips don't prevent sending; MailTips do not prevent sending messages informative; MailTips block sending informational; MailTips prevent sending. Read Exchange Online MailTips and returned policy-tip excerpts; no explicit nonblocking statement found. | Fix: Replace the Autonomy & actions bullet with 'MailTips are informative messages displayed to users while they compose a message.' This is stated at https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note; Risk assessment: Data exposure; Governance controls table / behaviour: Limited returns only Automatic Replies, Oversize Message, Restricted Recipient and Mailbox Full, excluding custom MailTips. | Found: This example configures the organizational relationship so that only the Automatic Replies, Oversize Message, Restricted Recipient, and Mailbox Full MailTips are returned. Set-OrganizationRelationship "Contoso Online" -MailTipsAccessLevel Limited | Fix: Replace the enumerated Limited lists in the row note and Data exposure bullet with 'Limited excludes custom MailTips.' The cited procedure supports its list, but https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips-over-organization-relationships instead lists Mailbox Full as unavailable with Limited and External Recipients as available. Both pages agree that Limited excludes custom MailTips. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/manage-mailtips-for-organization-relationships
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The EAC mailbox MailTip path is Recipients > Mailboxes > mailbox > Others > Manage mail tip. | Found: In the EAC, go to Recipients > Mailboxes. Select any of the following recipient tabs based on the recipient type: - Mailboxes - Resources - Contacts In the User mailbox details flyout that opens, go to Others > Manage mail tip. | Fix: Use 'Recipients > Mailboxes > Mailboxes > mailbox > Others > Manage mail tip' in controls[0].ui.path and the rendered table. The second Mailboxes is the recipient-type tab selected before the individual mailbox; all printed steps are otherwise correct. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips
+- [supported, minor] controls[3].note; Risk assessment: Data exposure; Governance controls table / behaviour: Limited returns only Automatic Replies, Oversize Message, Restricted Recipient and Mailbox Full. | Found: This example configures the organizational relationship so that only the Automatic Replies, Oversize Message, Restricted Recipient, and Mailbox Full MailTips are returned. | Fix: Replace the enumerated Limited lists in controls[3].note, the Data exposure bullet and the rendered table with 'Limited excludes custom MailTips.' The cited procedure supports its list, but https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/mailtips-over-organization-relationships lists Mailbox Full as unavailable with Limited and External Recipients as available. Both pages agree on the replacement. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/manage-mailtips-for-organization-relationships
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The EAC mailbox MailTip path is Recipients > Mailboxes > mailbox > Others > Manage mail tip. | Found: In the EAC, go to Recipients > Mailboxes. ... Select any of the following recipient tabs ... Mailboxes ... In the User mailbox details flyout that opens, go to Others > Manage mail tip. | Fix: Set controls[0].ui.path and the rendered mailbox path to 'Recipients > Mailboxes > Mailboxes > mailbox > Others > Manage mail tip'. The omitted second Mailboxes is the recipient-list tab; the printed steps otherwise lead to the correct control. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/configure-custom-mailtips
+- [supported, minor] controls[3].api; Governance controls table; Governance guidance: Before rollout / command: Set-OrganizationRelationship <Identity> -MailTipsAccessLevel Limited sets the partner-sharing MailTips access level. | Found: For each organizational relationship, you can determine which set of MailTips are returned to senders in the other organization. ... Set-OrganizationRelationship "Contoso Online" -MailTipsAccessLevel Limited | Fix: Add to controls[3].note and its rendered note: 'This configures existing organization relationships. Microsoft is rolling out Cross-Tenant Access Policies to replace them for MailTips sharing between Microsoft 365 tenants; plan migration after rollout reaches your tenant and before EWS deprecation.' Cite https://learn.microsoft.com/exchange/sharing/migrate-to-m365-xtap. That page still confirms existing organization relationships and says they take precedence until disabled; the command remains supported. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/mailtips/manage-mailtips-for-organization-relationships
 -->
