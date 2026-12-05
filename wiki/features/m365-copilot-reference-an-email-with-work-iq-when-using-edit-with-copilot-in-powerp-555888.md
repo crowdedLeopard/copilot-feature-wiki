@@ -34,6 +34,9 @@ sources:
   - title: "License options for Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
     kind: "learn"
+  - title: "Microsoft Copilot"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
+    kind: "learn"
   - title: "Learn about using Microsoft Purview Data Loss Prevention to protect interactions with Microsoft 365 Copilot, Copilot Chat, and Cowork"
     url: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
     kind: "learn"
@@ -109,19 +112,23 @@ changes:
     note: "Corrected the external-email DLP note: the preview condition applies to Microsoft 365 Copilot and Copilot Chat, including email reasoning experiences; removed the open question on it; extended the DLP path to the Sensitivity labels condition."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-05"
+    note: "Corrected the Basic entitlement statement: Microsoft's service description lists Edit with Copilot in PowerPoint as a Premium feature requiring a Microsoft 365 Copilot license; removed the open question on Basic users."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
+  claims: 75
   confirmed: 75
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "d5bc1974c6578c3776be6c6e9e98d3df"
+  contradicted: 0
+  attempts: 0
+  hash: "9e370d031d0be820d6c7b8c6fe4afce0"
 ---
 
 ## What's changing
@@ -156,7 +163,7 @@ Users choose to use it by referencing an email in a prompt, and Microsoft Learn 
 
 ## Cost and licensing
 
-The [License options for Microsoft Copilot](https://learn.microsoft.com/copilot/plan/copilot-license-options) page says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans. The [Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) lists grounding responses in organisational data, including emails, through Microsoft Graph and Work IQ under Microsoft 365 Copilot (Premium), the add-on licensed experience. The same page says Microsoft 365 Copilot (Basic) users, who don't have the add-on licence, can use Copilot in Word, Excel, PowerPoint, and OneNote; whether they can reference an email in PowerPoint is not stated.
+The [License options for Microsoft Copilot](https://learn.microsoft.com/copilot/plan/copilot-license-options) page says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans. The [Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) lists grounding responses in organisational data, including emails, through Microsoft Graph and Work IQ under Microsoft 365 Copilot (Premium), the add-on licensed experience. The same page says Microsoft 365 Copilot (Basic) users, who don't have the add-on licence, can use Copilot in Word, Excel, PowerPoint, and OneNote; [Microsoft's service description](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot) lists Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot license.
 
 No meter or charge specific to this feature is published at the time of writing (November 2026). The overview describes the Work IQ API as a distinct usage-based billing offering for custom apps, agents and integrations, separate from Work IQ included with Microsoft 365 Copilot (Premium). Indirect cost is user guidance and any DLP policy work.
 
@@ -200,7 +207,6 @@ Neither row is a switch for this capability. Licence assignment governs entitlem
 
 ## Open questions
 
-- Can users with Microsoft 365 Copilot (Basic) reference an email in PowerPoint, or does it need the Premium add-on? Watch the Microsoft Copilot overview.
 - Will Microsoft add an admin setting to turn email referencing off in PowerPoint without removing Copilot? Watch Message center and the Copilot settings page.
 - Does the presentation record which email it was built from, for later review? Watch the release notes.
 
@@ -208,10 +214,4 @@ Neither row is a switch for this capability. Licence assignment governs entitlem
 risk: Medium. Email content a user can already read can be turned into slides and shared more widely; Purview DLP can keep labelled emails out of Copilot, but no feature-specific tenant switch is documented.
 cost: Medium. Microsoft lists grounding in emails through Work IQ under Microsoft 365 Copilot (Premium), the add-on licensed experience; no charge specific to this feature is published.
 impact: Medium. Licensed users who build decks in PowerPoint on desktop notice it, and only when they reference an email in a prompt.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing; Open questions: Basic entitlement / absence: Whether Basic users can reference an email in PowerPoint with Edit with Copilot is not stated. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote ... ^2^ Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace 'whether they can reference an email in PowerPoint is not stated' with 'Microsoft's service description lists Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot license.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and remove the Open questions bullet asking whether Basic users can use this Edit with Copilot capability. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

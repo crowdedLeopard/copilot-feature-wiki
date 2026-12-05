@@ -4,7 +4,7 @@ slug: "m365-copilot-chat-history-landing-page-filtering-ui-refresh"
 roadmapId: 543423
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)"]
-summary: "The Chat History page in Copilot Chat has a simplified filter layout with a clearer way to remove filters. It has launched; Microsoft documents no admin setting for it, and no admin action is needed beyond telling users."
+summary: "The Chat History page in Copilot Chat has a simplified filter layout with a clearer way to remove filters. It has launched; Microsoft documents no admin setting for it, and its release notes entry describes no admin step."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "medium"
-defaultState: "on"
+defaultState: "unknown"
 action: "none"
 licensing:
   model: "included"
@@ -41,7 +41,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting"
     kind: "learn"
 videos: []
-related: ["m365-copilot-infinite-scroll-chat-history","m365-copilot-app-navigation-pane-update","m365-copilot-simplified-design-for-the-m365-copilot-app"]
+related: ["m365-copilot-infinite-scroll-chat-history","m365-copilot-app-navigation-pane-update"]
 controls:
   - governs: "Tenant-wide or per-user switch for the refreshed Chat History filters"
     scope: "tenant"
@@ -57,19 +57,23 @@ changes:
     note: "New briefing: simplified Chat History filters in Copilot Chat, launched and listed in the March 10, 2026 release notes; no admin setting documented."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 35 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected: default state is now Not stated, the data exposure line uses Microsoft's own description, and the claim that the change leaves retention unaltered is removed."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 36 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 35
-  confirmed: 32
-  unconfirmed: 3
+  claims: 36
+  confirmed: 35
+  unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "d7df0a9e2257b0a913a010838cc8c650"
+  attempts: 0
+  hash: "1dd3a53cdb4fe6ceb701f02c20cbabcb"
 ---
 
 ## What's changing
@@ -82,14 +86,14 @@ The roadmap item is **Launched**, in **General Availability**, for **Web**, in t
 
 ## Why it matters
 
-This is a usability change to a page each user sees only for their own conversations. Microsoft describes no new data, permission or setting, and the refresh reached users as a released update with no admin step. Expect few service owners to notice it; plan at most a line in Copilot adoption material or a helpdesk note for users who look for the old filter layout.
+This is a usability change to a page each user sees only for their own conversations. Microsoft describes no new data, permission or setting; the refresh is listed as a released update, and its release notes entry describes no admin step. Microsoft has not explicitly stated the default state of this refresh. Expect few service owners to notice it; plan at most a line in Copilot adoption material or a helpdesk note for users who look for the old filter layout.
 
 What a user can find in Chat History depends on what is kept, not on how the filters look. Microsoft's privacy page says admins can use Microsoft Purview to set retention policies for Copilot interaction data, and that users can delete their own Copilot activity history from the My Account portal. Organisations that want older conversations gone should look there, not at this change.
 
 ## Risk assessment
 
 **Data exposure**
-- No change: the release notes describe the page as the user's own chat history. Filtering makes past conversations quicker to find but shows nothing the user could not already open.
+- No change: the release notes describe the page as the user's own chat history. Microsoft describes the refresh as making it easier for individuals to manage and revisit their own chat history.
 
 **Security & identity**
 - No change: Microsoft describes no new sign-in, permission or identity behaviour for this feature.
@@ -138,7 +142,7 @@ What a user can find in Chat History depends on what is kept, not on how the fil
 </tbody>
 </table>
 
-Microsoft documents this as a change to the product's design, not as a feature with its own setting. The Copilot settings in the Microsoft 365 admin center and the Copilot policy settings that Microsoft Graph exposes include nothing for Chat History filtering at the time of writing (December 2026). How long conversations are kept is governed through Microsoft Purview retention, which this change does not alter.
+Microsoft documents this as a change to the product's design, not as a feature with its own setting. The Copilot settings in the Microsoft 365 admin center and the Copilot policy settings that Microsoft Graph exposes include nothing for Chat History filtering at the time of writing (December 2026). How long conversations are kept is governed through Microsoft Purview retention.
 
 ## Open questions
 
@@ -152,10 +156,8 @@ cost: Low. Listed under Microsoft 365 Copilot Chat, which Microsoft describes as
 impact: Medium. Noticed by Copilot Chat users who filter their past conversations on the Chat History page; nobody else sees a difference.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; summary; Why it matters / default: The filtering refresh is on by default and reaches its intended users without administrator action. | Found: Searched: '"Copilot" "Chat History" "filtering" "default"' and '"Copilot" "Chat History" "filtering" "setting"'; read roadmap, release-notes, configure-copilot-admin-center, copilotpolicysetting and manage-copilot-chat. No feature-specific default statement found. | Fix: Set defaultState to "unknown" and add "Microsoft has not explicitly stated the default state of this refresh." Replace "the refresh reached users as a released update with no admin step" with "the refresh is listed as a released update, and its release notes entry describes no admin step." The general safe deployment statement does not explicitly establish this feature's default.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Filtering shows nothing the user could not already open. | Found: Searched: 'Copilot Chat History filtering refresh 543423 retention permissions sign-in actions'; read release-notes and microsoft-365-copilot-privacy. The entry says users revisit their own chat history, but does not compare all accessible content before and after the refresh. | Fix: Replace "Filtering makes past conversations quicker to find but shows nothing the user could not already open" with "Microsoft describes the refresh as making it easier for individuals to manage and revisit their own chat history."
-- [unsupported, major] Governance controls / behaviour: The filtering refresh does not alter conversation retention. | Found: Searched: 'Copilot Chat History filtering refresh 543423 retention permissions sign-in actions'; read release-notes, microsoft-365-copilot-privacy and retention-policies-copilot search excerpts. None explicitly states the refresh leaves retention unchanged. | Fix: Remove the clause ", which this change does not alter". Keep "How long conversations are kept is governed through Microsoft Purview retention."
+- [unsupported, major] Why it matters: first sentence / behaviour: The Chat History page is a page each user sees only for their own conversations. | Found: Searched: 'Microsoft 365 Copilot Chat History landing page only own conversations other users filtering privacy'; '"Copilot Chat" "history" "only you"'; '"Copilot" "chat history" "other users"'. Read release-notes, privacy and content-sharing excerpts; none states this exclusivity. | Fix: Replace the first sentence of Why it matters with: 'This is a usability change that Microsoft describes as making it easier for individuals to manage and revisit their own chat history.' The wording is supported by https://learn.microsoft.com/microsoft-365/copilot/release-notes.
 -->

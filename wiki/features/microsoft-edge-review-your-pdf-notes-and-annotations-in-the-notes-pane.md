@@ -65,19 +65,23 @@ changes:
     note: "New briefing on the planned Notes pane in the Edge PDF viewer, targeted for January CY2027."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected the risk note on Always open PDF files externally: it treats PDFs as downloads, and if Edge is the default PDF reader, PDFs continue to open in Edge."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "91552a90ccada80250fb4573cf0705f7"
+  contradicted: 0
+  attempts: 0
+  hash: "a7380219e46fd003258a2cd847152e1f"
 ---
 
 ## What's changing
@@ -106,7 +110,7 @@ Microsoft has not stated what happens on arrival, and no source says existing PD
 - No change: the roadmap describes editing, deleting and adding comments as things users do from the pane, and describes no automated action.
 
 **Change & support**
-- A new pane in a viewer many staff use daily will generate how-to questions. The Edge policy reference lists no policy for this pane at the time of writing (December 2026), so the closest documented lever is to stop PDFs opening in Edge altogether with **Always open PDF files externally**, which removes the whole viewer.
+- A new pane in a viewer many staff use daily will generate how-to questions. The Edge policy reference lists no policy for this pane at the time of writing (December 2026), so the closest documented lever is **Always open PDF files externally**, which treats PDFs as downloads for the default application; if Edge is the default PDF reader, PDFs continue to open in Edge.
 
 ## Cost and licensing
 
@@ -161,10 +165,4 @@ Microsoft Edge policies are set through Group Policy on Windows, the registry va
 risk: Low. The roadmap describes a pane that lists annotations already in the open PDF and names no new data source, service or automated action.
 cost: Low. The only cost the sources show is time to update user guidance; Microsoft has published no licence or meter for the Notes pane.
 impact: Medium. People who annotate PDFs in Edge on Windows and macOS would notice the pane; other users see no change.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support / applicability: Always open PDF files externally stops PDFs opening in Edge altogether and removes the whole viewer. | Found: If Microsoft Edge is the default PDF reader, PDF files aren't downloaded and continue to open in Microsoft Edge. | Fix: Replace 'so the closest documented lever is to stop PDFs opening in Edge altogether with **Always open PDF files externally**, which removes the whole viewer' with 'so the closest documented lever is **Always open PDF files externally**, which treats PDFs as downloads for the default application; if Edge is the default PDF reader, PDFs continue to open in Edge'. The exception is documented at https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally
 -->

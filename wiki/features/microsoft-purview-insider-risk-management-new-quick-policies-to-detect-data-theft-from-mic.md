@@ -99,17 +99,19 @@ changes:
     note: "New briefing: the departing-users quick policy for Fabric and non-Microsoft 365 apps, its pay-as-you-go processing-unit meter and where to control it."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-05"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 55
+  claims: 64
+  confirmed: 61
   unconfirmed: 1
-  contradicted: 3
+  contradicted: 2
   attempts: 0
   hash: "4d97b07337a23c0de9bc42adba15d732"
 ---
@@ -214,12 +216,11 @@ cost: Variable. Insider Risk Management indicators for Box, Dropbox, Google Driv
 impact: Low. Insider risk administrators and analysts see the new template and any alerts it raises; monitored users see no change in their apps.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] rationale: risk / absence: Nothing is monitored until an administrator creates the policy and turns on the indicators. | Found: if a user copies data to personal cloud storage services or portable storage devices and you select these indicators only in global settings, you can review the user's potentially risky activity in the Activity explorer. | Fix: Replace the risk rationale with: 'Low. The new quick policy requires an administrator to create and configure it. All global indicators are disabled by default.' This preserves the supported opt-in assessment without claiming that policy creation is required for all monitoring or billing. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
-- [supported, minor] controls[3].note; Why it matters; Cost and licensing: Caps; Governance controls; Open questions / behaviour: The Usage center can pause some features but lists Insider Risk Management as not pausable. | Found: The Microsoft Purview Usage center feature is in preview. | Feature name | Pausable | Detailed report available | | Insider Risk Management | No | Yes | | Fix: At the first mention in Why it matters, change 'Microsoft's Usage center' to 'Microsoft's Usage center (preview)'. Keep the statement that Insider Risk Management cannot be paused there. | Source: https://learn.microsoft.com/purview/purview-billing-usage
-- [unsupported, minor] rationale: impact / behaviour: Monitored users see no change in their apps. | Found: Searched: 'Insider Risk Management quick policies monitored users experience source apps unchanged' and 'Insider Risk Management passive monitoring not impact user experience cloud apps policy'; read policies, policy templates and Defender app connectors. | Fix: Remove 'monitored users see no change in their apps' from the impact rationale. Retain: 'Low. Insider risk administrators and analysts see the new template and any alerts it raises.'
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: The governance checklist includes controls that have no corresponding controls-table row. | Found: Configure email notifications for policy warnings and high-severity alerts on the new policy. Whether the Fabric and non-Microsoft 365 data theft quick policy is created Who can create and manage Insider Risk Management policies Billed pay-as-you-go processing by data source and indicator | Fix: The checklist steps to check the billing link, Defender app connections, departure trigger and email notifications have no corresponding controls-table rows. Record these as the missing checklist controls; do not add rows during correction.
-- [contradicted, minor] Governance controls: first sentence and table / consistency: The prose asserts an absent separate on/off switch without representing that gap in the controls table. | Found: The quick policy itself has no separate on/off switch Whether the Fabric and non-Microsoft 365 data theft quick policy is created | Fix: Remove 'The quick policy itself has no separate on/off switch:' and start the sentence 'The quick policy exists only once an administrator creates it'. The standard requires a both-null row for an asserted missing control, but correction must not add rows.
+- [supported, minor] Risk assessment: Autonomy & actions; Scope: Prerequisites; Governance guidance; Open questions / applicability: The Microsoft Entra account-deletion check can be used instead of the HR connector for departure-triggered scoring. | Found: If you choose not to use the HR connector, select the User account deleted from Microsoft Entra option when configuring trigger events in the policy workflow. | Fix: Add: 'The policy templates page allows the Microsoft Entra account-deletion trigger without an HR connector, but the setup page lists the HR connector as required for departing-user data theft.' Cite https://learn.microsoft.com/purview/insider-risk-management-configure alongside https://learn.microsoft.com/purview/insider-risk-management-policy-templates. | Source: https://learn.microsoft.com/purview/insider-risk-management-policy-templates
+- [unsupported, minor] rationale: impact / behaviour: Monitored users see no change in their apps. | Found: Searched: Insider Risk Management policy monitored users notification source apps user experience. Read policies, configure and Defender app connectors; results describe detection and optional user notifications, not an assurance that users see no app changes. | Fix: Remove 'monitored users see no change in their apps' from the impact rationale.
+- [contradicted, minor] rationale: risk / default: Nothing is monitored until an administrator creates the policy and turns on the indicators. | Found: if ... you select these indicators only in global settings, you can review the user's potentially risky activity in the Activity explorer. If you don't define this user in an Insider Risk Management policy, the policy doesn't evaluate the user as a potential risk | Fix: Replace the risk rationale with: 'Low. The quick policy requires an unrestricted administrator to create it before it can generate policy alerts. Global indicators are disabled by default.' This limits the claim to the new policy, rather than incorrectly making its creation a prerequisite for global activity collection. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
+- [contradicted, minor] Governance guidance: Before rollout; At rollout / consistency: Every checklist control has a corresponding controls-table row. | Found: Confirm with FinOps that pay-as-you-go is linked ... Confirm which cloud apps are connected ... Check that the HR connector or the Microsoft Entra account-deletion check is in place ... Configure email notifications ... [Table: creation, indicators, roles, usage report] | Fix: Remove the checklist bullets that instruct readers to configure or check Azure billing linkage, Defender app connections, departure-signal configuration and email notifications: none has its own control row. Retain the existing prerequisite and notification facts in Scope and Risk assessment; do not add control rows.
 -->

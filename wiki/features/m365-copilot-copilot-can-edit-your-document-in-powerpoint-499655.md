@@ -147,15 +147,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 79
+  claims: 92
+  confirmed: 92
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -255,8 +257,9 @@ cost: Low. Microsoft's service description ties Edit with Copilot to the Microso
 impact: Medium. PowerPoint desktop users who hold a Microsoft 365 Copilot licence notice it when they open Copilot; brand managers and SharePoint administrators have set-up work.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The service description describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Keep the attribution to the service description, but append in licensing.notes and Cost and licensing: 'The updated licensing page also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users still need licences for the Microsoft 365 apps and services where they use Copilot.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options, which states this newer purchase option. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 - [supported, minor] front matter: defaultState; Why it matters / default: Editing with Copilot in PowerPoint is on by default. | Found: It can be accessed by opening Copilot Chat using the Copilot icon at the bottom-right corner of the screen. It is on by default in the prompt box. | Fix: Keep defaultState as on. Add https://support.microsoft.com/en-us/topic/edit-with-copilot-in-powerpoint-008f17aa-8e5f-4cda-ba6c-0588000bdad7, titled 'Edit with Copilot in PowerPoint', to sources and cite it for the default in Why it matters. | Source: https://support.microsoft.com/en-us/topic/edit-with-copilot-in-powerpoint-008f17aa-8e5f-4cda-ba6c-0588000bdad7
 -->

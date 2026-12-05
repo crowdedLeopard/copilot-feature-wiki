@@ -100,15 +100,17 @@ changes:
     note: "Corrected which roles can configure Insider Risk Management and assign role group members; removed unsupported statements about identity, report actions and end users, and the Azure subscription checklist step."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 62
+  claims: 65
+  confirmed: 64
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -206,8 +208,8 @@ cost: Low. The report itself adds no documented charge; it explains spend on the
 impact: Low. Only Insider Risk Management administrators and whoever tracks Purview spend will notice; the report is aimed at administrators reviewing billed usage.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Open questions: export or API retrieval / consistency: The open question groups documented chart/CSV export with unresolved API retrieval, making the question broader than the remaining gap. | Found: Page: 'Can the report data be exported or retrieved by API for FinOps tooling?' Learn: 'To export data in a report, select Export to download either an image of the report chart or a .csv file with the report values.' | Fix: Replace 'Can the report data be exported or retrieved by API for FinOps tooling? Watch the IRM reports page.' with 'Can the report data be retrieved by API for FinOps tooling? Watch the IRM reports page.' The reports page already documents chart and CSV export. | Source: https://learn.microsoft.com/purview/insider-risk-management-reports
+- [contradicted, minor] Open questions: export or API retrieval / consistency: The open question treats chart or CSV export as unresolved alongside API retrieval. | Found: Briefing: Can the report data be exported or retrieved by API for FinOps tooling? Learn: To export data in a report, select Export to download either an image of the report chart or a .csv file with the report values. | Fix: Replace the question with 'Can the report data be retrieved by API for FinOps tooling? Watch the IRM reports page.' Chart and CSV export are already documented at https://learn.microsoft.com/purview/insider-risk-management-reports. | Source: https://learn.microsoft.com/purview/insider-risk-management-reports
 -->

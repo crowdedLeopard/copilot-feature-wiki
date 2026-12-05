@@ -114,15 +114,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-01"
+  status: "verified-with-gaps"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -226,4 +228,10 @@ Microsoft Graph Tenant Configuration Management (preview) lists a [copilotChatSi
 risk: Medium. A generative AI chat reaches the everyday Office apps of DoD users, including users without the Copilot add-on; it stays in the government cloud, but the documented app-side switch also removes other Office features.
 cost: Low. The roadmap item makes the pane available to Copilot Chat users with a Microsoft 365 licence; the Microsoft 365 Copilot add-on is needed only for the Premium experience. The known cost is admin and help desk time.
 impact: High. Every DoD user with an eligible Microsoft 365 licence is in scope across desktop, Mac, mobile and web, and Basic and Premium users see different experiences.
+-->
+
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] licensing.notes; Cost and licensing: Premium add-on; sources: License options / licensing: The License options page lists Microsoft 365 G5, G3 and F1 and Office 365 G5, G3, G1 and F3 as eligible government prerequisite plans. | Found: Microsoft 365 | Microsoft 365 G5Microsoft 365 G3Microsoft 365 F1 | Office 365 | Office 365 G5Office 365 G3Office 365 G1Office 365 F3 | Fix: The Learn search excerpt retains this table, but the live page dated 4 December no longer prints it and says Copilot can be purchased without a qualifying subscription. Replace the listed-plan sentence in licensing.notes and the Premium add-on paragraph with: 'Microsoft Copilot is available as an add-on for eligible US Government Microsoft 365 subscription plans. Microsoft also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use it.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options and update its source title to 'What you need to use Microsoft Copilot'. Keep the existing Work IQ qualification and the statement that the roadmap does not require the add-on for the pane. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
 -->

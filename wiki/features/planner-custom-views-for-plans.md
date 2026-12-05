@@ -17,7 +17,7 @@ impact: "medium"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
+  model: "included"
   notes: "Planner is included with several Microsoft 365 and Office 365 plans, and Microsoft says Planner capabilities depend on each user's licence. Which licences include custom views is not yet published."
 audiences: ["m365-admin","service-owner","change-adoption","end-user"]
 tags: ["planner","views","user-experience","licensing","gcc","gcc-high","dod"]
@@ -37,7 +37,7 @@ sources:
   - title: "Prerequisites for making Planner changes in Windows PowerShell"
     url: "https://learn.microsoft.com/planner/prerequisites-for-powershell"
     kind: "learn"
-  - title: "Whether Planner is available to the organisation at all (coarse alternative, not specific to custom views) (PowerShell)"
+  - title: "Turn off Planner for your organization"
     url: "https://learn.microsoft.com/planner/disable-planner"
     kind: "learn"
 videos: []
@@ -65,19 +65,23 @@ changes:
     note: "New briefing: planned custom views for Planner plans on the web, with licensing and the available Planner controls."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 39 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected the description of the IsPlannerAllowed switch: it is a coarse alternative that turns off basic plans in Planner in Teams and on the web, not the only off switch. Licensing model set to included."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 37
-  unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "90c2fd7f674c8e81540bee01c852bc6d"
+  claims: 49
+  confirmed: 48
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "b76452c787a54c710cdd893944e18538"
 ---
 
 ## What's changing
@@ -107,7 +111,7 @@ The point to watch is licensing. Microsoft's Planner documentation says what eac
 
 **Change & support**
 - Users may ask why the option is missing if custom views depend on a licence they do not hold. Planner capabilities already vary by licence, so prepare the helpdesk once Microsoft publishes the entitlement.
-- Microsoft Learn documents no tenant or per-user setting for custom views at the time of writing (December 2026); the only documented off switch is the organisation-wide Planner switch, which turns Planner off entirely.
+- Microsoft Learn documents no tenant or per-user setting for custom views at the time of writing (December 2026); the documented IsPlannerAllowed switch is a coarse alternative, which turns off basic plans in the Planner app in Teams and on the web; premium-plan controls are documented separately.
 
 ## Cost and licensing
 
@@ -166,11 +170,8 @@ cost: Low. The only cost the sources show is admin and change-management time; w
 impact: Medium. Team leads and project managers who run triage and tracking in Planner on the web are the ones who will notice; other users see no change unless they use saved views.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support; conflicts with controls[1].note and Governance controls / applicability: The organisation-wide Planner switch turns Planner off entirely. | Found: This article applies to: ... Basic plans in the Planner app in Teams and Web ... premium plans, see Disable Project for the web or Roadmap from Microsoft 365. | Fix: Replace 'which turns Planner off entirely' with 'which turns off basic plans in the Planner app in Teams and on the web; premium-plan controls are documented separately' in Risk assessment. The source is https://learn.microsoft.com/planner/disable-planner. | Source: https://learn.microsoft.com/planner/disable-planner
-- [contradicted, blocker] Risk assessment: Change & support / absence: The organisation-wide Planner switch is the only documented off switch. | Found: You can turn off or turn on the app at the org level on the Manage apps page in the Teams admin center. ... go to Teams apps > Manage apps. ... search for the Planner app, select it, and then select Block. | Fix: Replace 'the only documented off switch is the organisation-wide Planner switch' with 'the documented IsPlannerAllowed switch is a coarse alternative'. This removes the false exclusivity without adding a Teams-only control unrelated to the web feature. | Source: https://learn.microsoft.com/microsoftteams/manage-planner-app
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown. | Found: Users with a qualifying Microsoft 365 license have access to a rich set of capabilities for individual and team work management. ... The capabilities available to users in Planner depend on their assigned licenses. | Fix: Set licensing.model to included under the standard's product-level licensing rule. Keep the notes' existing general Planner entitlement and the qualification 'Which licences include custom views is not yet published'; this does not establish that every Planner licence includes custom views. | Source: https://learn.microsoft.com/planner/planner-for-admins
+- [unsupported, minor] rationale: impact / default: Other users see no change unless they use saved views. | Found: Searched: Planner custom saved views availability on by default existing plans unchanged users roles permissions save views. Read roadmap record, Planner for admins and service description; none guarantees an unchanged experience for users who do not use saved views. | Fix: Remove '; other users see no change unless they use saved views' from the impact rationale. Keep the first clause as the impact judgement: 'Medium. Team leads and project managers who run triage and tracking in Planner on the web are the ones who will notice.' This removes the unsupported default-behaviour guarantee and agrees with defaultState: unknown.
 -->

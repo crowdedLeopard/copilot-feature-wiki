@@ -103,15 +103,17 @@ changes:
     note: "Corrected: Copilot's permission model now cited from Microsoft's security page; removed the unsupported claim that chart values reach the page's whole audience; noted the Learn page's public preview label and the beta API status; completed the spending policy path."
   - date: "2026-11-30"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-30"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
+  claims: 70
+  confirmed: 69
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -213,11 +215,11 @@ cost: Low. Creating and editing pages is listed as everyday Copilot in SharePoin
 impact: Medium. Page authors with a Microsoft 365 Copilot licence notice it; readers see the charts they publish.
 -->
 
-<!-- verifier-findings (2026-11-30, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; What's changing; Why it matters / default: Everyday Copilot in SharePoint capabilities are available to licensed users without an opt-in step. | Found: Everyday Copilot in SharePoint capabilities are included with this license at no extra cost, and no opt-in step is required. | Fix: Keep defaultState on. Add to What's changing: 'The Microsoft Support overview still describes public-preview access as requiring tenant or site opt-in, while Learn's get-started page says everyday capabilities require no opt-in.' Cite https://support.microsoft.com/en-us/topic/ai-in-sharepoint-an-overview-c0b1efc3-81d0-4981-8be9-7ba3a75fae15, which says the IT admin must opt into Public Preview. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
-- [supported, minor] controls[0].note; Governance guidance; Governance controls / applicability: Restricted Content Discovery limits the site's content in organisation-wide search and Copilot discovery. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Add to Governance controls: 'The SharePoint service description still describes Restricted Content Discovery with an exception for recent interaction, whereas the dedicated Restricted Content Discovery page says recently interacted files are included.' Cite https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description#sharepoint-advanced-management, whose RCD row says 'unless a user had a recent interaction'. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
-- [supported, minor] rationale: risk / applicability: Site permissions are a control over access to SharePoint pages. | Found: Site permissions apply generally across a SharePoint site. View Pages | Fix: Add https://learn.microsoft.com/sharepoint/understanding-permission-levels#site-permissions-and-permission-levels to sources for the rationale's reference to site permissions. | Source: https://learn.microsoft.com/sharepoint/understanding-permission-levels#site-permissions-and-permission-levels
-- [contradicted, minor] Governance guidance: At rollout; controls[2] / consistency: The checklist tells readers to review spending-policy limits, but the table's spending-policy row only shows service access selection. | Found: Review spending policies that include Advanced work in SharePoint, and their limits Whether users can spend Copilot Credits on advanced work in SharePoint | Fix: Remove ', and their limits' from the At rollout checklist item; the printed row ends at Advanced work in SharePoint and does not show the limits control.
+- [supported, minor] front matter: defaultState; What's changing; Why it matters; Governance controls / default: Everyday capabilities are available to licensed users without an opt-in step, supporting defaultState on. | Found: Everyday Copilot in SharePoint capabilities are included with this license at no extra cost, and no opt-in step is required. | Fix: Keep defaultState on. Add to What's changing: 'The Microsoft Support overview still describes public-preview access as requiring tenant or site opt-in, while Learn's get-started page says everyday capabilities require no opt-in.' Cite https://support.microsoft.com/en-us/topic/ai-in-sharepoint-an-overview-c0b1efc3-81d0-4981-8be9-7ba3a75fae15, which states: 'your organization's IT admin must opt into the Copilot in SharePoint Public Preview (at the tenant or site level)'. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
+- [supported, minor] controls[0].note; Governance guidance; Governance controls / applicability: Restricted Content Discovery also limits site content in organisation-wide search and Copilot discovery. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Add to Governance controls: 'The SharePoint service description still describes Restricted Content Discovery with an exception for recent interaction, whereas the dedicated Restricted Content Discovery page says recently interacted files are included.' Cite https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description#sharepoint-advanced-management, whose RCD row says 'unless a user had a recent interaction'. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] rationale: risk / applicability: Site permissions are a control over access to SharePoint pages. | Found: Site permissions apply generally across a SharePoint site. ... Read | View pages and items in existing lists and document libraries and download documents. | Fix: Add https://learn.microsoft.com/sharepoint/understanding-permission-levels#site-permissions-and-permission-levels to sources for the rationale's reference to site permissions. | Source: https://learn.microsoft.com/sharepoint/understanding-permission-levels
+- [contradicted, minor] Governance guidance: At rollout; controls[2] / consistency: The checklist asks readers to review spending-policy limits, but the controls table only shows service access selection. | Found: Review spending policies that include Advanced work in SharePoint, and their limits ... Whether users can spend Copilot Credits on advanced work in SharePoint | Fix: Remove ', and their limits' from the At rollout checklist item; the printed spending-policy row ends at Advanced work in SharePoint and does not show the limits control.
 -->

@@ -107,10 +107,12 @@ changes:
     note: "Corrected: cost rationale no longer calls Insider Risk Management an add-on; removed the autonomy claim, the retired data risk graphs note and two checklist steps without controls; policy path gains the Name and description step."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-29"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

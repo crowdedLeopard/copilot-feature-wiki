@@ -46,6 +46,9 @@ sources:
   - title: "Microsoft Purview service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
     kind: "learn"
+  - title: "Plan for Communication Compliance"
+    url: "https://learn.microsoft.com/purview/communication-compliance-plan"
+    kind: "learn"
   - title: "Who can configure Insider Risk Management policies and settings, including analytics and data sharing (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember"
     kind: "learn"
@@ -97,7 +100,7 @@ controls:
     note: "Notifications go to the Insider Risk Management Admins role group."
 confidence: "high"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-05"
 roadmapModified: "2026-02-06T23:15:31"
 changes:
   - date: "2026-11-30"
@@ -110,19 +113,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-05"
+    note: "Corrected: Communication Compliance has its own username pseudonymisation setting, so the open pseudonymisation question now covers only DLP alerts and Defender."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "5d9b08ef4e110f21dfa7a97e6c52cb2e"
+  contradicted: 0
+  attempts: 0
+  hash: "2173ca31ac50a241ceee963e6d8af204"
 ---
 
 ## What's changing
@@ -146,7 +153,8 @@ Microsoft documents this as something an administrator enables, and no source sa
 **Data exposure**
 - Turning on **Data sharing** gives anyone with DLP alert permissions Insider Risk Management context in DLP alert investigation, including a **User activity summary** of exfiltration activities for the past 90 to 120 days. Review DLP alert role-group membership before turning it on.
 - DLP user activity summaries show only data from exfiltration indicators. Microsoft says HR, browsing and other sensitive indicators are not shared with DLP alerts.
-- Microsoft has not stated whether usernames shown in DLP, Communication Compliance and Defender keep Insider Risk Management's default pseudonymisation.
+- Microsoft has not stated whether usernames shown in DLP and Defender keep Insider Risk Management's default pseudonymisation.
+- Communication Compliance has its own username privacy setting, independent of other compliance solutions. When **Show anonymized versions of usernames** is selected, users in the *Communication Compliance Analysts* role group see pseudonyms across the Communication Compliance experience; Communication Compliance Investigators always see real usernames.
 
 **Security & identity**
 - The analytics page lists the Insider Risk Management and Insider Risk Management Admins role groups, or a Microsoft 365 Global admin, for enabling user-level analytics. The permissions page also grants Microsoft Entra Compliance Administrator and Microsoft Purview Organization Management and Compliance Administrator the same solution permissions as Insider Risk Management Admins. Administrators restricted by administrative units cannot access analytics insights.
@@ -210,7 +218,7 @@ Both settings in the first two rows have to be on for insights to reach DLP, Com
 ## Open questions
 
 - Does user analytics cover every eligible user, as the analytics page says, or only users in a policy whose exfiltration activity brought them into scope, as the data sharing page's prerequisites say? Watch both Learn pages.
-- Are users pseudonymised when their insider risk severity and activity summary appear in DLP alerts, Communication Compliance and the Defender Users page?
+- Are users pseudonymised when their insider risk severity and activity summary appear in DLP alerts and the Defender Users page?
 - Which Defender XDR advanced hunting table, if any, holds user-level analytics? The roadmap lists advanced hunting, but the analytics page does not.
 - Which users count as eligible for user analytics?
 - Will Microsoft publish a PowerShell or Graph way to read or set the **Analytics** and **Data sharing** settings?
@@ -221,10 +229,8 @@ cost: Low. Insider Risk Management is included in the Microsoft 365 E5/A5/G5 and
 impact: Low. Only security and compliance analysts notice: DLP alerts, Communication Compliance alerts and Defender user pages gain insider risk severity and activity context.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Open questions / absence: Microsoft has not stated how usernames are pseudonymised in Communication Compliance when shared insider risk context is displayed. | Found: Users in the Communication Compliance Investigators role group always see user names, not the anonymized versions. For example, a user 'Grace Taylor' appears with a randomized pseudonym such as 'AnonIS8-988' in all areas of the Communication Compliance experience. | Fix: Remove Communication Compliance from the undocumented-pseudonymisation statement and its Open questions bullet. Add: 'Communication Compliance has its own username privacy setting, independent of other compliance solutions. When Show anonymized versions of usernames is selected, analysts see pseudonyms across the Communication Compliance experience; Communication Compliance Investigators always see real usernames.' Cite https://learn.microsoft.com/purview/communication-compliance-plan#privacy. | Source: https://learn.microsoft.com/purview/communication-compliance-plan
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Risk assessment: Security & identity; Scope / role: The analytics page allows Insider Risk Management, Insider Risk Management Admins or Microsoft 365 Global admin to enable user-level analytics. | Found: To enable insider risk user-level analytics, you must be a member of the Insider Risk Management, Insider Risk Management Admins, or Microsoft 365 Global admin role group. | Fix: Keep the analytics page's role list. Add: 'The Microsoft privacy guide separately says that, by default, global administrators do not have access to Insider Risk Management and Communication Compliance features.' Cite https://learn.microsoft.com/purview/insider-risk-solution-privacy, which states that default. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-analytics
+- [supported, minor] Data exposure / behaviour: With Show anonymized versions of usernames selected, Communication Compliance Analysts see pseudonyms across the Communication Compliance experience. | Found: User names are anonymized to prevent users in Communication Compliance Analysts role group from seeing who is associated with policy alerts. ... However, user names are displayed when adding new users to existing policies or when assigning users to new policies. | Fix: Add to this sentence: 'However, user names are displayed when adding new users to existing policies or when assigning users to new policies.' This qualification is stated at https://learn.microsoft.com/purview/communication-compliance-plan. | Source: https://learn.microsoft.com/purview/communication-compliance-plan
 -->

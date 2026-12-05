@@ -5,7 +5,7 @@ slug: "m365-archive"
 summary: "Microsoft 365 Archive is a cold storage tier inside SharePoint for inactive sites and files, billed pay-as-you-go per GB. Administrators use it to decide which content leaves active storage quota and Copilot, and who may archive."
 created: "2026-12-05"
 updated: "2026-12-05"
-version: 2
+version: 3
 tags: ["m365-archive","sharepoint","sharepoint-advanced-management","pay-as-you-go","data-lifecycle-management","retention","cost-management","powershell"]
 covers: []
 sources:
@@ -44,6 +44,12 @@ sources:
     kind: "learn"
   - title: "site: archive"
     url: "https://learn.microsoft.com/graph/api/site-archive?view=graph-rest-beta"
+    kind: "learn"
+  - title: "Common settings for retention policies and retention label policies"
+    url: "https://learn.microsoft.com/purview/retention-settings"
+    kind: "learn"
+  - title: "New-SPOFileArchivePolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/new-spofilearchivepolicy"
     kind: "learn"
 related: ["sharepoint-advanced-management-inactive-files-policy","microsoft-purview-archive-sharepoint-files-under-retention-policies","sharepoint-site-attestation","retention","copilot-credits","backup-and-recovery","auditing"]
 controls:
@@ -113,7 +119,7 @@ controls:
       kind: "powershell"
       call: "New-SPOFileArchivePolicy -Name <name> -PolicyType SelectedSites -LastAccessDateCriteria <months> -IsWhatIfMode $true"
       docs: "https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files"
-    note: "Preview, PowerShell only. Needs a SharePoint Advanced Management entitlement. Threshold 6 to 48 months, default 24. AllSites is the tenant-wide type."
+    note: "Preview, PowerShell only. Needs a SharePoint Advanced Management entitlement. Threshold 6 to 48 months; the preview guide says the default is 24 months, the cmdlet reference says 18. AllSites is the tenant-wide type."
   - governs: "Whether an inactive files policy runs"
     scope: "other"
     ui: null
@@ -133,18 +139,22 @@ changes:
     note: "Corrected: a billing policy budget does not stop Archive or its billing at 100%; SharePoint Storage marked as public preview; site reactivation and earlier-flow toggle paths completed; two checklist items without controls removed."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 118 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-05"
+    note: "Corrected: Purview archiving of retained SharePoint files now states its Microsoft 365 E5 licence; folder archiving limited to 20,000 items; the differing 24- and 18-month policy defaults noted; site reactivation price question extended."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 148 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 118
-  confirmed: 117
+  claims: 148
+  confirmed: 148
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "723b0a37d65ca78338a78696573a4cc8"
+  contradicted: 0
+  attempts: 0
+  hash: "4f401a2485ad68cf41496d48c30eacee"
 ---
 
 ## What it is
@@ -154,8 +164,8 @@ Microsoft 365 Archive is a cold storage tier within SharePoint for inactive site
 ### Three ways content is archived
 
 - **Site archive.** A SharePoint Administrator or Global Administrator archives whole sites from the SharePoint admin center, PowerShell or Microsoft Graph. Everything in the site is archived: libraries, lists and list data, permissions and metadata. For a group-connected site only the site is archived and the rest of the group stays active; archiving a team in Teams is a separate feature.
-- **File archive.** Users with edit permissions archive individual files, or every file in a folder, on sites where file-level archive is enabled. File-level archiving is enabled by default for all SharePoint sites when Microsoft 365 Archive is enabled.
-- **Policy archive.** SharePoint Advanced Management inactive files policies (preview, PowerShell only) archive files by their last human access date. Microsoft Purview retention policies or labels can also archive retained SharePoint files; see [the Purview briefing](/features/microsoft-purview-archive-sharepoint-files-under-retention-policies/).
+- **File archive.** Users with edit permissions archive individual files, or all files in a folder containing at most 20,000 items, on sites where file-level archive is enabled. File-level archiving is enabled by default for all SharePoint sites when Microsoft 365 Archive is enabled.
+- **Policy archive.** SharePoint Advanced Management inactive files policies (preview, PowerShell only) archive files by their last human access date. Microsoft Purview retention policies or labels can also archive supported retained SharePoint files; this file-level archive action requires a Microsoft 365 E5 licence ([Archiving retained SharePoint files](https://learn.microsoft.com/purview/retention-settings#archiving-retained-sharepoint-files)). See [the Purview briefing](/features/microsoft-purview-archive-sharepoint-files-under-retention-policies/).
 
 ### Archive states
 
@@ -209,7 +219,7 @@ The setup page's licensing prerequisite is pay-as-you-go billing: an Azure subsc
 <tr><td data-label="Control"><strong>Whether users can archive files manually on one site</strong><br><small>Site</small><br><small class="controls__note">Existing archived files on the site can still be reactivated.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSite -Identity &lt;site_url&gt; -AllowFileArchive $false</code> <a href="https://learn.microsoft.com/microsoft-365/archive/archive-manage" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether new sites allow manual file archiving</strong><br><small>Tenant</small><br><small class="controls__note">True by default; the value is copied to each new site's AllowFileArchive property.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -AllowFileArchiveOnNewSitesByDefault $false</code> <a href="https://learn.microsoft.com/microsoft-365/archive/archive-manage" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Where users are sent to request reactivation of archived content</strong><br><small>Tenant</small><br><small class="controls__note">Shows a Request to reactivate button. In a multi-geo tenant, set it in each geo location.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -ArchiveRedirectUrl &lt;url&gt;</code> <a href="https://learn.microsoft.com/microsoft-365/archive/archive-end-user" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Scope, inactivity threshold and simulation mode of an inactive files policy</strong><br><small>Site</small><br><small class="controls__note">Preview, PowerShell only. Needs a SharePoint Advanced Management entitlement. Threshold 6 to 48 months, default 24. AllSites is the tenant-wide type.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-SPOFileArchivePolicy -Name &lt;name&gt; -PolicyType SelectedSites -LastAccessDateCriteria &lt;months&gt; -IsWhatIfMode $true</code> <a href="https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Scope, inactivity threshold and simulation mode of an inactive files policy</strong><br><small>Site</small><br><small class="controls__note">Preview, PowerShell only. Needs a SharePoint Advanced Management entitlement. Threshold 6 to 48 months; the preview guide says the default is 24 months, the cmdlet reference says 18. AllSites is the tenant-wide type.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-SPOFileArchivePolicy -Name &lt;name&gt; -PolicyType SelectedSites -LastAccessDateCriteria &lt;months&gt; -IsWhatIfMode $true</code> <a href="https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether an inactive files policy runs</strong><br><small class="controls__note">Preview. -State Inactive stops the policy without reactivating files it archived.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOFileArchivePolicy -PolicyId &lt;policy ID&gt; -State Active</code> <a href="https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -231,16 +241,14 @@ The setup page's licensing prerequisite is pay-as-you-go billing: an Azure subsc
 
 ## Open questions
 
-- The `Set-SPOSiteArchiveState` reference still says reactivations after seven days will be charged, while the pricing page says the SharePoint reactivation fee ended on 31 March 2025: which applies to site reactivation?
+- The `Set-SPOSiteArchiveState` reference still says reactivations after seven days will be charged, while the pricing page says the SharePoint reactivation fee ended on 31 March 2025: which applies to site reactivation? The Manage Microsoft 365 Archive guide also describes a reactivation confirmation showing an estimated price; the pricing page says the SharePoint fee ended on 31 March 2025.
 - Will the user Archive action and the reactivation request link get an admin centre setting, or stay PowerShell-only?
 - Will inactive files policies get an admin centre or API surface beyond the planned SharePoint Admin Agent support?
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What it is: Policy archive / applicability: Microsoft Purview retention policies or labels can archive retained SharePoint files, without the sentence specifying a licensing qualification. | Found: For SharePoint, you can add an archive action to retention policies and retention labels. ... File-level archive requires a Microsoft 365 E5 license. | Fix: Replace the Purview sentence with 'Microsoft Purview retention policies or labels can also archive supported retained SharePoint files; this file-level archive action requires a Microsoft 365 E5 licence.' Retain the briefing link and cite https://learn.microsoft.com/purview/retention-settings#archiving-retained-sharepoint-files. | Source: https://learn.microsoft.com/purview/retention-settings
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[7].note / default: The default inactivity threshold is 24 months. | Found: The policy commands accept an inactivity threshold from 6 through 48 months. The default is 24 months. | Fix: Replace 'default 24' with 'The preview guide says the default is 24 months; the New-SPOFileArchivePolicy reference says the service applies 18 months when the parameter is omitted.' Cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/new-spofilearchivepolicy for the differing default. | Source: https://learn.microsoft.com/microsoft-365/archive/manage-inactive-files
-- [supported, minor] What it is: File archive / behaviour: Users with edit permissions can archive every file in a folder. | Found: Users with edit permissions can archive all files in a folder by using the 'Archive all files' action. ... A folder can contain a maximum of 20,000 items when using Archive all files. | Fix: Qualify 'every file in a folder' as 'all supported files in a folder containing at most 20,000 items, subject to permissions on the files', as documented at https://learn.microsoft.com/microsoft-365/archive/archive-end-user. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-end-user
-- [supported, minor] Open questions: reactivation fees / cost: The Set-SPOSiteArchiveState reference still says reactivations after seven days are charged, in disagreement with the cited pricing page. | Found: If a site is reactivated after seven days, any reactivations will be charged and will take time. | Fix: Keep the existing disclosure and extend it with 'The Manage Microsoft 365 Archive guide also describes a reactivation confirmation showing an estimated price; the pricing page says the SharePoint fee ended on 31 March 2025.' The additional conflicting passage is at https://learn.microsoft.com/microsoft-365/archive/archive-manage#reactivate-a-site. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate
+- [supported, minor] controls[0].note; What to check / behaviour: Connecting the billing policy turns Archive on in the new setup flow. | Found: Connecting the policy turns on Archive in this flow. | Fix: Keep the setup-page statement, but add to controls[0].note: 'The overview gives a different GCC sequence: after connecting the billing policy, enable SharePoint Site Archive from Settings.' The differing text is at https://learn.microsoft.com/microsoft-365/archive/archive-overview. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-setup
+- [supported, minor] controls[1].ui; What to check / admin-path: The earlier setup path is Microsoft 365 admin center > Settings > Org settings > Pay-as-you-go services > Settings > Storage services > Archive > SharePoint site archive > status toggle. | Found: Under Storage services, select Archive. On the Microsoft 365 Archive panel, in the SharePoint site archive section, select the status toggle to turn on Microsoft 365 Archive for SharePoint sites. | Fix: Change controls[1].ui.path and its rendered table path to 'Settings > Org settings > Pay-as-you-go services > Settings > Storage services > Archive > Microsoft 365 Archive > SharePoint site archive > status toggle'. The omitted Microsoft 365 Archive panel is a heading, not an intervening choice. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-setup
+- [supported, minor] Governance controls: Roles / command: The Graph beta site: unarchive operation can reactivate a site from an application. | Found: Unarchive an archived SharePoint site. Application | Sites.Archive.All | Sites.FullControl.All POST /sites/{site-id}/unarchive | Fix: Add https://learn.microsoft.com/graph/api/site-unarchive?view=graph-rest-beta to sources; it documents the application reactivation operation and permissions. This is the only additional uncited Microsoft page relied on for a supported claim. | Source: https://learn.microsoft.com/graph/api/site-unarchive?view=graph-rest-beta
 -->

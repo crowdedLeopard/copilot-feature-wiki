@@ -118,10 +118,12 @@ changes:
     note: "Corrected: removed the claims that turning the indicators on links an Azure subscription and that nothing is charged by default; extended the pay-as-you-go path; added the Users dashboard exception for triggering events; trimmed the impact rationale."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -230,9 +232,9 @@ cost: Variable. The Fabric indicators need Purview pay-as-you-go billing, which 
 impact: Low. Insider Risk Management administrators and analysts work with the indicators.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note; Cost and licensing; Governance guidance; Governance controls; Open questions / behaviour: The Usage center lists Insider Risk Management as not pausable. | Found: The Microsoft Purview Usage center feature is in preview. ... | Feature name | Pausable | Detailed report available | ... | Insider Risk Management | No | Yes | | Fix: Change the first prose statement to 'The Purview Usage center (preview) lists Insider Risk Management as not pausable.' Add '(preview)' after 'Usage center' in controls[3].note. | Source: https://learn.microsoft.com/purview/purview-billing-usage
-- [supported, minor] Governance guidance: Before rollout, Azure subscription bullet / admin-path: The checklist points to Settings > Account details to link the billing subscription. | Found: This can also be done from Settings > Account details. ... Select your active Azure subscription from the list. ... Select the resource group. | Fix: Replace 'link it under Settings > Account details' with 'link it in the Microsoft Purview portal under Settings > Account details > active Azure subscription > resource group', matching controls[1].ui. | Source: https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement
+- [supported, minor] controls[3].note; Cost and licensing; Governance guidance; Governance controls; Open questions / behaviour: The Purview Usage center lists Insider Risk Management as not pausable. | Found: The Microsoft Purview Usage center feature is in preview. | Feature name | Pausable | Detailed report available | | Insider Risk Management | No | Yes | | Fix: Change the first prose statement to 'The Purview Usage center (preview) lists Insider Risk Management as not pausable.' Add '(preview)' after 'Usage center' in controls[3].note and its rendered table note. | Source: https://learn.microsoft.com/purview/purview-billing-usage
+- [supported, minor] Governance guidance: Before rollout, Azure subscription bullet / admin-path: The checklist points to Settings > Account details to link the billing subscription. | Found: This can also be done from Settings > Account details. Select your active Azure subscription from the list. Select the resource group. | Fix: Replace 'link it under Settings > Account details' with 'link it in the Microsoft Purview portal under Settings > Account details > active Azure subscription > resource group', matching controls[1].ui. | Source: https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement
 -->

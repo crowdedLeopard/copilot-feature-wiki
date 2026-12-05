@@ -18,13 +18,16 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "unknown"
-  notes: "Not yet published. Microsoft Learn has no Ink Canvas feature or licensing page at the time of writing (December 2026), and the roadmap item does not say which licence, or which Copilot licence or meter, covers it."
+  notes: "Not yet published. Microsoft Learn has not published which user licence covers Ink Canvas at the time of writing (December 2026), and the roadmap item does not say which licence, or which Copilot licence or meter, covers it."
 audiences: ["m365-admin","compliance","change-adoption"]
 tags: ["ink-canvas","sharepoint-embedded","data-subject-requests","powershell","copilot","retention"]
 sources:
   - title: "Microsoft 365 Roadmap: Introducing Ink Canvas for capturing and developing ideas with pen and touch"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=571190"
     kind: "roadmap"
+  - title: "Office 365 Data Subject Requests for the GDPR and CCPA"
+    url: "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365"
+    kind: "learn"
   - title: "Microsoft Ink Canvas PowerShell"
     url: "https://learn.microsoft.com/powershell/inkcanvas/"
     kind: "learn"
@@ -90,12 +93,15 @@ controls:
     note: "Deletion cannot be undone; -DryRun previews it. -CanvasId deletes one canvas. The SharePoint admin center deletes whole containers, not single canvases."
   - governs: "Export of a user's canvases as HTML for an access request"
     scope: "user"
-    ui: null
+    ui:
+      surface: "Ink Canvas (user)"
+      path: "App gallery > Export canvas"
+      docs: "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365"
     api:
       kind: "powershell"
       call: "Export-InkCanvas -UserId <user object GUID> -OutputPath <directory>"
       docs: "https://learn.microsoft.com/powershell/module/inkcanvasadmin/export-inkcanvas"
-    note: "-All with -OutputPath exports every user's canvases; -CheckpointPath lets a bulk export resume."
+    note: "-All with -OutputPath exports every user's canvases; -CheckpointPath lets a bulk export resume. The UI is user-side and exports a canvas; the PowerShell call exports the specified user's canvases."
   - governs: "Reassignment of a leaver's canvases to another user"
     scope: "user"
     ui: null
@@ -117,26 +123,30 @@ changes:
     note: "Corrected: cost is now variable, citing SharePoint Embedded's published meters and storage-entitlement rule; fixed the Get-InkCanvas -OutputPath example; named the five cmdlets that take -ContainerTypeId."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-05"
+    note: "Corrected: cites Microsoft's data subject request guide for Ink Canvas's in-app export and deletion tools, adds the user-side Export canvas path to the export row, narrows the licensing gap and drops the app-registration checklist step."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-05"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 74
-  confirmed: 71
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 3
-  attempts: 2
-  hash: "ddac1978d465cfcecda2e8516f438f41"
+  contradicted: 1
+  attempts: 3
+  hash: "d509198b71900327263e0502e852ce37"
 ---
 
 ## What's changing
 
-Microsoft plans Ink Canvas, a space in Microsoft 365 for capturing and developing ideas with pen, touch and Copilot. Microsoft Learn does not describe the feature itself yet, so what follows about its behaviour is the roadmap's one-line description; what Copilot does on a canvas, and how users open Ink Canvas, are not described.
+Microsoft plans Ink Canvas, a space in Microsoft 365 for capturing and developing ideas with pen, touch and Copilot. Microsoft's data subject request guide describes Ink Canvas's gallery and in-app export and deletion tools ([Office 365 Data Subject Requests for the GDPR and CCPA](https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365)); its Copilot behaviour is not yet described.
 
-What Microsoft has documented is the admin side. A PowerShell module, InkCanvasAdmin, lists Ink Canvas canvases "stored in SharePoint Embedded (SPE) containers" and returns each canvas's ID, owner, container ID, size and timestamps. Its cmdlets export, delete and transfer canvases, and Microsoft describes them as covering "GDPR/CCPA Data Subject Request (DSR) compliance operations". The transfer cmdlets copy a canvas into the target user's SharePoint Embedded container and then delete it from the source user's container.
+On the admin side, a PowerShell module, InkCanvasAdmin, lists Ink Canvas canvases "stored in SharePoint Embedded (SPE) containers" and returns each canvas's ID, owner, container ID, size and timestamps. Its cmdlets export, delete and transfer canvases, and Microsoft describes them as covering "GDPR/CCPA Data Subject Request (DSR) compliance operations". The transfer cmdlets copy a canvas into the target user's SharePoint Embedded container and then delete it from the source user's container.
 
 The roadmap item is **In development**, with general availability targeted for **April CY2027** on Desktop and Web, in the Worldwide (Standard Multi-Tenant) cloud. The admin cmdlet reference is already published on Microsoft Learn while the feature itself is still in development.
 
@@ -166,7 +176,7 @@ Microsoft has not stated what happens on arrival: whether Ink Canvas appears for
 
 ## Cost and licensing
 
-**Licence:** not yet published. Microsoft Learn has no Ink Canvas feature or licensing page at the time of writing (December 2026), and the roadmap item names only "Microsoft 365". Because the roadmap description includes Copilot, check whether any part of Ink Canvas needs a Microsoft 365 Copilot licence or draws on a meter when Microsoft publishes it.
+**Licence:** not yet published. Microsoft Learn has not published which user licence covers Ink Canvas at the time of writing (December 2026), and the roadmap item names only "Microsoft 365". Because the roadmap description includes Copilot, check whether any part of Ink Canvas needs a Microsoft 365 Copilot licence or draws on a meter when Microsoft publishes it.
 
 **Meter and storage:** SharePoint Embedded publishes storage, archived storage, API transaction and egress meters ([Choose a billing model](https://learn.microsoft.com/sharepoint/dev/embedded/plan/choose-billing-model)). Which tenant pays for Ink Canvas's container type is not yet published. SharePoint Embedded storage does not count against Microsoft 365 storage entitlements ([What is SharePoint Embedded?](https://learn.microsoft.com/sharepoint/dev/embedded/overview)).
 
@@ -184,7 +194,6 @@ Microsoft has not stated what happens on arrival: whether Ink Canvas appears for
 ## Governance guidance
 
 ### Before rollout
-- Register the app the InkCanvasAdmin module needs, with the Sites.FullControl.All and FileStorageContainer.Selected application permissions, and decide who owns it and where its client secret is held.
 - Install the module (Install-Module -Name InkCanvasAdmin) and Node.js 20 or later on the workstation of the Global Administrator or SharePoint Administrator who will run it.
 - Add Export-InkCanvas to the data subject access procedure and Remove-InkCanvas, run first with -DryRun, to the erasure procedure.
 - Add Invoke-TransferAllInkCanvases to the leaver checklist, noting that the receiving user must have opened Ink Canvas once.
@@ -208,7 +217,7 @@ Microsoft has not stated what happens on arrival: whether Ink Canvas appears for
 <tr><td data-label="Control"><strong>Whether Ink Canvas is available in the tenant or to chosen users</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no availability setting for Ink Canvas at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Inventory of Ink Canvas canvases and the containers that hold them</strong><br><small>Tenant</small><br><small class="controls__note">The admin center page lists the tenant's active SharePoint Embedded containers (filter by Application name; SharePoint Embedded Administrator role). The cmdlet lists canvases; Global Administrator or SharePoint Administrator.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>SharePoint Embedded › Active containers <a href="https://learn.microsoft.com/sharepoint/dev/embedded/admin/manage-containers-sharepoint-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Get-InkCanvas -All</code> <a href="https://learn.microsoft.com/powershell/module/inkcanvasadmin/get-inkcanvas" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Permanent deletion of a user's canvases for an erasure request</strong><br><small>User</small><br><small class="controls__note">Deletion cannot be undone; -DryRun previews it. -CanvasId deletes one canvas. The SharePoint admin center deletes whole containers, not single canvases.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Remove-InkCanvas -UserId &lt;user object GUID&gt; -All</code> <a href="https://learn.microsoft.com/powershell/module/inkcanvasadmin/remove-inkcanvas" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Export of a user's canvases as HTML for an access request</strong><br><small>User</small><br><small class="controls__note">-All with -OutputPath exports every user's canvases; -CheckpointPath lets a bulk export resume.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Export-InkCanvas -UserId &lt;user object GUID&gt; -OutputPath &lt;directory&gt;</code> <a href="https://learn.microsoft.com/powershell/module/inkcanvasadmin/export-inkcanvas" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Export of a user's canvases as HTML for an access request</strong><br><small>User</small><br><small class="controls__note">-All with -OutputPath exports every user's canvases; -CheckpointPath lets a bulk export resume. The UI is user-side and exports a canvas; the PowerShell call exports the specified user's canvases.</small></td><td data-label="Admin UI"><strong>Ink Canvas (user)</strong><br>App gallery › Export canvas <a href="https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Export-InkCanvas -UserId &lt;user object GUID&gt; -OutputPath &lt;directory&gt;</code> <a href="https://learn.microsoft.com/powershell/module/inkcanvasadmin/export-inkcanvas" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Reassignment of a leaver's canvases to another user</strong><br><small>User</small><br><small class="controls__note">Copies each canvas to the target's container, then deletes it from the source. The target must have opened Ink Canvas once. Set-InkCanvasOwner moves a single canvas.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Invoke-TransferAllInkCanvases -FromUserId &lt;source user object GUID&gt; -ToUserId &lt;target user object GUID&gt;</code> <a href="https://learn.microsoft.com/powershell/module/inkcanvasadmin/invoke-transferallinkcanvases" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -237,9 +246,7 @@ impact: Medium. The roadmap targets desktop and web, and the people who notice a
 <!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; licensing.notes; Cost and licensing / absence: Microsoft Learn does not describe Ink Canvas itself yet, beyond its admin references. | Found: In the app gallery, a user can select the Export canvas button to export canvases stored in SPE as standalone HTML. The export converts canvas objects to HTML with embedded SVG. | Fix: Replace the blanket documentation absence in What's changing with 'Microsoft's data subject request guide describes Ink Canvas's gallery and in-app export and deletion tools; its Copilot behaviour is not yet described.' Cite https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365. In licensing.notes and Cost and licensing, replace 'Microsoft Learn has no Ink Canvas feature or licensing page' with 'Microsoft Learn has not published which user licence covers Ink Canvas'. | Source: https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365
-- [contradicted, blocker] controls[3].ui / absence: HTML export for an access request has no documented user interface. | Found: In the app gallery, a user can select the Export canvas button to export canvases stored in SPE as standalone HTML. | Fix: Set controls[3].ui to surface 'Ink Canvas (user)', path 'App gallery > Export canvas', docs 'https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365'. Append to the row's note: 'The UI is user-side and exports a canvas; the PowerShell call exports the specified user's canvases.' Cite that guide in sources. | Source: https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365
+- [contradicted, blocker] controls[2].ui; Governance controls: deletion row / absence: No UI control for deleting a user's canvases for an erasure request is documented. | Found: The user can use the lasso or select tool to select a specific region to delete in the app. The user can also delete the entire canvas using the Delete canvas button. | Fix: Change controls[2].governs to 'Deletion of a user's canvases for an erasure request'. Replace controls[2].ui with surface 'Ink Canvas (user)', path 'App gallery > canvas > Delete canvas', docs 'https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365'. Replace 'Deletion cannot be undone' in the note with 'Remove-InkCanvas deletion cannot be undone'. Append: 'The UI deletes a canvas; Microsoft does not state here that UI deletion is permanently irreversible.' | Source: https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; controls[4].note; Risk assessment: Autonomy & actions / behaviour: The transfer cmdlets copy canvases into the target user's container and then delete them from the source. | Found: Each canvas is copied to the target user's SharePoint Embedded container and then deleted from the source user's container. | Fix: Keep the cmdlet-reference description, but append 'The Office 365 data subject request guide instead describes adding an owner; the cmdlet references describe copying and deleting.' Cite https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365 for the conflicting guidance. | Source: https://learn.microsoft.com/powershell/module/inkcanvasadmin/invoke-transferallinkcanvases
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist tells administrators to configure app-registration permissions without a corresponding controls row. | Found: Register the app the InkCanvasAdmin module needs, with the Sites.FullControl.All and FileStorageContainer.Selected application permissions. The table contains availability, inventory, erasure, export and reassignment rows, but no app-registration row. | Fix: The Before rollout step beginning 'Register the app' has no controls row. Remove that checklist bullet; keep the already verified app-registration requirements in Scope and Governance controls.
+- [supported, minor] controls[4].note; What's changing / behaviour: Set-InkCanvasOwner moves a single canvas rather than merely adding an owner. | Found: Transfers ownership of a single Ink Canvas canvas from a source user to a target user. The canvas is copied to the target user's SharePoint Embedded container and then deleted from the source user's container. | Fix: Keep the transfer description, but append: 'The data subject request guide describes Set-InkCanvasOwner as adding an owner, whereas its cmdlet reference describes copying the canvas to the target and deleting it from the source.' Both pages are already cited: https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365 and https://learn.microsoft.com/powershell/module/inkcanvasadmin/set-inkcanvasowner. | Source: https://learn.microsoft.com/powershell/module/inkcanvasadmin/set-inkcanvasowner
 -->

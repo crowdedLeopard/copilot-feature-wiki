@@ -4,8 +4,8 @@ title: "SharePoint agents: who can use them, what they can read and how they are
 slug: "sharepoint-agents"
 summary: "SharePoint agents are AI agents that answer from the content of SharePoint sites and libraries. Administrators decide who may use them (licence or pay-as-you-go), which sites they can draw on, and how usage is reported."
 created: "2026-11-25"
-updated: "2026-12-03"
-version: 3
+updated: "2026-12-05"
+version: 4
 tags: ["sharepoint-agents","agents","copilot-in-sharepoint","copilot-chat","agent-governance","cost-management","admin-controls"]
 covers: []
 sources:
@@ -82,7 +82,7 @@ controls:
       kind: "graph"
       call: "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
-    note: "For agents created with SharePoint it affects Copilot Chat only. The API is beta and needs a Microsoft Agent 365 licence."
+    note: "Blocking a legacy .agent file agent affects Copilot Chat only, not OneDrive, SharePoint or Teams. The API is beta and needs a Microsoft Agent 365 licence."
   - governs: "Whether a site's content is discoverable by Microsoft Copilot and its agent features show"
     scope: "site"
     ui:
@@ -132,18 +132,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 90 statements confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 95 statements contradicted, 1 unconfirmed; taken offline until corrected"
+  - date: "2026-12-05"
+    note: "Removed the unsupported statement that SharePoint agents need no activation, and narrowed the Copilot Chat-only block limitation to legacy .agent file agents, as the access page now states."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-05"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 94
-  unconfirmed: 1
+  claims: 100
+  confirmed: 100
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "4a7ca2649b3e9f08b8be85262da03d80"
+  attempts: 0
+  hash: "f8507de5f9da6441002e1d8381b9cd85"
 ---
 
 ## What it is
@@ -164,7 +168,7 @@ There are three questions an administrator can ask of it, and each has a differe
 
 Because an agent answers from whatever the asking user can already open, it turns existing permissions into a search-and-summarise surface. A site that is shared too widely becomes easier to draw from. The controls that matter are therefore permissions, which decide what an agent can read for each user, and Restricted Content Discovery, which limits tenant-wide discovery of a site's content and removes AI entry points but does not change permissions or stop Copilot from summarising an already-open document, rather than a switch on the agent itself.
 
-The licence decides who may ask. Agents in SharePoint don't require activation; Learn says access is managed through Copilot licence assignment or, where pay-as-you-go billing is set up, through the security group on the billing policy. For legacy `.agent` files, the unlicensed-user route is a metered charge, so billing set-up is part of governing the mechanism; usage of upgraded agents by unlicensed users is consolidated under Copilot app pay-as-you-go.
+The licence decides who may ask. Learn says access is managed through Copilot licence assignment or, where pay-as-you-go billing is set up, through the security group on the billing policy. For legacy `.agent` files, the unlicensed-user route is a metered charge, so billing set-up is part of governing the mechanism; usage of upgraded agents by unlicensed users is consolidated under Copilot app pay-as-you-go.
 
 ## Cost and licensing
 
@@ -185,7 +189,7 @@ Each interaction uses 12 messages to answer one complex prompt. Tenant graph gro
 
 ## Risks and limits
 
-- **Blocking is narrow.** Blocking an agent created in SharePoint in the Microsoft 365 admin center affects its availability in Copilot Chat only; Learn says it doesn't yet apply to OneDrive, SharePoint or Teams. An agent you believe blocked can still be used in those places.
+- **Blocking is narrow.** Blocking a legacy `.agent` file agent affects Copilot Chat only, not OneDrive, SharePoint or Teams. An agent you believe blocked can still be used in those places.
 - **Switching off the SharePoint service plan reaches further than agents.** Turning off 'Microsoft Copilot for SharePoint' for a user also disables Copilot in OneDrive and the SharePoint page authoring Copilot for that user.
 - **Restricted Content Discovery hides content, not access.** It leaves permissions unchanged, so users can still open content directly. It applies to SharePoint sites, not OneDrive, and on a site with more than 500,000 items an update could take more than a week to take effect.
 - **Agents inherit oversharing.** Responses depend on the user's permissions to the agent's data sources, so a broadly shared site is a broadly available knowledge source.
@@ -203,7 +207,7 @@ Each interaction uses 12 messages to answer one complex prompt. Tenant graph gro
 <tbody>
 <tr><td data-label="Control"><strong>Which users can use SharePoint agents through their Copilot licence</strong><br><small>User</small><br><small class="controls__note">Turning it off also disables Copilot in OneDrive and SharePoint page authoring for that user. The disabledPlans property on an addLicenses entry turns service plans off; removeLicenses is required and can be empty.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › user or group › Microsoft Copilot for SharePoint <a href="https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/v1.0/users/{id}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which unlicensed users can use SharePoint agents, via a pay-as-you-go billing policy and the users it covers</strong><br><small>Group</small><br><small class="controls__note">Applies only to legacy .agent files. The Copilot-node set-up page enters at Copilot &gt; Cost management &gt; Classic Billing &amp; usage and sets Connection status to Connected.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Billing and usage › Pay-as-you-go services › SharePoint agents › Manage billing policy connections › billing policy <a href="https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether an agent is blocked for the whole organisation</strong><br><small>Agent</small><br><small class="controls__note">For agents created with SharePoint it affects Copilot Chat only. The API is beta and needs a Microsoft Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › select an agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether an agent is blocked for the whole organisation</strong><br><small>Agent</small><br><small class="controls__note">Blocking a legacy .agent file agent affects Copilot Chat only, not OneDrive, SharePoint or Teams. The API is beta and needs a Microsoft Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › select an agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a site's content is discoverable by Microsoft Copilot and its agent features show</strong><br><small>Site</small><br><small class="controls__note">Does not change permissions. SharePoint sites only. See the Restricted Content Discovery concept page.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Sites › Active sites › select the site › Settings › Restrict content from Microsoft Copilot <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSite -Identity &lt;site-url&gt; -RestrictContentOrgWideSearch $true</code> <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>The Agent Insights report on agents across SharePoint and OneDrive sites</strong><br><small>Tenant</small><br><small class="controls__note">Needs the SharePoint Advanced Management add-on or a Microsoft Copilot licence. Report periods are 1, 7, 14 or 28 days.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Reports › Agent Insights › Create a report › Report duration <a href="https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Start-SPOCopilotAgentInsightsReport -ReportPeriodInDays &lt;28&gt;</code> <a href="https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Audit data collection that feeds Agent Insights without a SharePoint Advanced Management licence</strong><br><small>Tenant</small><br><small class="controls__note">Reports can be generated 24 hours after it is enabled. The cmdlet reference makes -ReportEntity mandatory and labels the Copilot-agents scenario Private Preview; the SharePoint page omits the parameter.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Start-SPOAuditDataCollectionForActivityInsights -ReportEntity CopilotAppInsights</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/start-spoauditdatacollectionforactivityinsights?view=sharepoint-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -222,17 +226,9 @@ Each interaction uses 12 messages to answer one complex prompt. Tenant graph gro
 - Review whether a pay-as-you-go billing policy is connected to SharePoint agents, and which security group it names.
 - Run the Agent Insights report to see which sites hold the most agents, then decide where Restricted Content Discovery applies.
 - List the `.agent` files you rely on and plan their upgrade before the end of March 2027.
-- Confirm in All agents whether an agent is blocked, and remember a block reaches only Copilot Chat for SharePoint-created agents.
+- Confirm in All agents whether an agent is blocked, and remember a block of a legacy `.agent` file agent reaches only Copilot Chat, not OneDrive, SharePoint or Teams.
 
 ## Open questions
 
-- Will blocking an agent in All agents extend to OneDrive, SharePoint and Teams? Learn says it doesn't yet apply there.
+- Will blocking a legacy `.agent` file agent extend to OneDrive, SharePoint and Teams? Learn says it currently affects Copilot Chat only.
 - Is there a PowerShell or API route to create or connect a pay-as-you-go billing policy for SharePoint agents? The pages read describe the admin centre steps only.
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters / default: Agents in SharePoint do not require activation. | Found: Searched: "agents in SharePoint" "activation"; "SharePoint" "agents" "require activation"; "SharePoint agents" "activation is not". Read current manage-access-agents-in-sharepoint and agent-actions; neither states that SharePoint agents require no activation. | Fix: Remove 'Agents in SharePoint don't require activation;' from Why it matters. Retain the independently supported sentence about managing access through Copilot licence assignment or the security group on a pay-as-you-go billing policy.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Risks and limits; What to check; Open questions / applicability: Blocking an agent created with SharePoint affects Copilot Chat only, not OneDrive, SharePoint or Teams. | Found: However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat. | Fix: Replace the scope statement wherever repeated with: 'Blocking a legacy .agent file agent affects Copilot Chat only, not OneDrive, SharePoint or Teams.' The updated access page explicitly narrows this limitation to .agent files: https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint. The actions page also says blocking Agent Builder agents affects other host products; upgraded agents use Agent Builder. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
--->

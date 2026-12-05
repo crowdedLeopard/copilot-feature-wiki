@@ -1,0 +1,608 @@
+{
+  "slug": "m365-copilot-floating-copilot-icon-in-file-previewer-for-onedrive",
+  "roadmapId": 513432,
+  "title": "OneDrive and SharePoint on the web: floating Copilot button in the file previewer",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "3 blocking findings (claims 20, 23, 31)"
+    ]
+  },
+  "counts": {
+    "claims": 45,
+    "confirmed": 42,
+    "unconfirmed": 0,
+    "contradicted": 3,
+    "blocker": 3,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "Hold: Microsoft documents the licence and service-plan control for Copilot in OneDrive, so the briefing overstates what is unpublished and unconfigurable. Its uncertainty about DLP coverage also overlooks Microsoft's stated coverage of stored and actively open files in Copilot Chat.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing; front matter: status; Scope",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target date is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap preview date is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap title names OneDrive only.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Copilot (Microsoft 365): Floating Copilot icon in File Previewer for OneDrive\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: products; What's changing",
+      "type": "record",
+      "claim": "The record lists OneDrive, SharePoint and Microsoft Copilot (Microsoft 365) as products.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"OneDrive\", \"SharePoint\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-03-05T00:15:18.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-05T00:15:18\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "The roadmap describes moving the OneDrive previewer Copilot entry point from the command bar to the bottom-right corner.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A new Copilot icon button provides a quick, visible entry point to Copilot directly within the file previewer in OneDrive. Positioned at the bottom-right corner (instead of the command bar)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The button surfaces contextual prompts tailored to the file type.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "this button surfaces contextual prompts tailored to the file type",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The button gives access to Copilot chat without leaving the preview experience.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "offers seamless access to Copilot chat, making it easier to get insights and take action without leaving the preview experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "The floating bottom-right Copilot button replaces the command-bar entry point in both OneDrive and SharePoint file previewers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "The file previewer in OneDrive and SharePoint now shows a floating Copilot button at the bottom right corner instead of the command bar.",
+      "severity": "minor",
+      "fix": "Keep the release-note statement. Add 'The OneDrive FAQ still describes file Q&A as available from OneDrive Web only, whereas the July 29, 2026 release notes explicitly describe the floating button and chat access in both previewers.' Cite https://support.microsoft.com/en-us/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947, whose wording is 'Currently, you can use Copilot to ask questions on your files from OneDrive Web only.'"
+    },
+    {
+      "n": 14,
+      "where": "What's changing: second paragraph",
+      "type": "date",
+      "claim": "The July 29, 2026 release notes describe the floating-button change as shipped.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "July 29, 2026\nUpdates released between July 15, 2026, and July 29, 2026.\nFloating Copilot icon in File Previewer for OneDrive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "The release-note entry says the button offers file-type prompts and quick access to Copilot chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "This button offers prompts tailored to the file type and quick access to Copilot chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft's release note says users previously had to open Copilot separately for file insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Previously, users had to open Copilot separately to get insights on files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: second paragraph",
+      "type": "date",
+      "claim": "The related suggested-prompts change appears in the May 19, 2026 release notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "May 19, 2026\nUpdates released between May 5, 2026, May 19, 2026\nDiscover Copilot actions in OneDrive file preview",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Suggested prompts next to the previewer's Copilot button include document summaries and generating FAQs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "When previewing a file, users now see suggested Copilot prompts—such as summarizing documents or generating FAQs—next to the Copilot button.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; Why it matters: first paragraph",
+      "type": "default",
+      "claim": "The changed entry point is on for its intended users without a separate administrator enablement step.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947",
+      "quote": "Copilot in OneDrive is bundled as a part of Microsoft Copilot and is always on for licensed users.",
+      "severity": "minor",
+      "fix": "Keep defaultState as on, add this FAQ to sources, and qualify the arrival statement as 'Copilot in OneDrive is always on for licensed users.'"
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft has not published which licence covers the previewer button or whether it is offered to Copilot Chat users without a Copilot licence.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/en-us/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947",
+      "quote": "You'll need a Microsoft 365 Personal or Family subscription, or have a work or school account with a Copilot licence.\nCopilot in OneDrive is bundled as a part of Microsoft Copilot and is always on for licensed users.",
+      "severity": "blocker",
+      "fix": "Set licensing.model to included. Replace the unpublished-licence claims and the corresponding open question with 'For work or school accounts, Copilot in OneDrive requires a Copilot licence and is bundled as part of Microsoft Copilot.' Cite the FAQ. Retain cost low for this placement change, but replace the cost rationale's unpublished-licence clause with 'Copilot in OneDrive is bundled as part of Microsoft Copilot.'"
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft's requirements page says Microsoft Copilot users need a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft's requirements page says a Microsoft Copilot licence is not required for Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "A Microsoft Copilot license isn't required for Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0]; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no administrator setting or command controlling the floating previewer button's availability.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/en-us/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947",
+      "quote": "Copilot in OneDrive can be disabled in your service plan by your administrator by unchecking Microsoft Copilot for SharePoint from the Microsoft 365 admin center > Turn apps and services on or off.\nNote that this will disable Copilot in both OneDrive and SharePoint.",
+      "severity": "blocker",
+      "fix": "Narrow controls[0].governs to 'Separate switch for the floating button, independent of Copilot in OneDrive access'; keep its ui and api null. Replace the blanket absence in its note and prose with 'No separate previewer-button switch is documented. Microsoft documents disabling Copilot in OneDrive and SharePoint through the Microsoft Copilot for SharePoint service plan.' Cite the FAQ. Narrow the open question to whether Microsoft will add a separate button-only switch. Searches of the Copilot settings page, Set-SPOTenant reference and Graph-related results found no separate button-only control."
+    },
+    {
+      "n": 24,
+      "where": "Governance controls: first paragraph",
+      "type": "absence",
+      "claim": "The cited Copilot settings article lists no OneDrive or SharePoint previewer-specific setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive file previewer floating Copilot button disable admin setting Set-SPOTenant Graph; read Configure Microsoft Copilot settings in the Microsoft 365 admin center in full; no previewer-specific setting is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Microsoft Purview portal > Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the policy location for excluding labelled content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Go to Data Loss Prevention > Policies and select + Create policy.\nSelect the Custom template, then Custom policy.\nOn the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on.",
+      "severity": "minor",
+      "fix": "Keep the printed route, which reaches the correct location, and append the remaining rule configuration to the row's note: 'Enable this location, then configure Content contains > Sensitivity labels with the Prevent Copilot and Cowork from processing content action.' The cited page's Supported conditions and actions table gives these labels."
+    },
+    {
+      "n": 26,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "New-DLPComplianceRule with the printed Name, Policy, AdvancedRule and RestrictAccess ExcludeContentProcessing Block arguments creates the Copilot content-exclusion rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+      "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].scope; Governance controls table",
+      "type": "applicability",
+      "claim": "The Copilot sensitivity-label exclusion policy can have tenant-wide scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+      "quote": "For the entire tenant, use this value: {Type:\"Tenant\",Identity:\"All\"}.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "A policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location uses Content contains > Sensitivity labels to exclude labelled items from processing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Content contains > Sensitivity labels condition to exclude items from being processed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Microsoft lists label-based content exclusion for Microsoft 365 Copilot, Copilot Chat, Cowork and Copilot in Word, Excel and PowerPoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "This feature is available in Microsoft 365 Copilot, Copilot Chat, Cowork, and Copilot in Word, Excel, and PowerPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The DLP article does not explicitly name the OneDrive or SharePoint previewer as an experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive SharePoint previewer Copilot chat DLP sensitivity labels policy applicability; read the DLP article in full. It names Copilot Chat and stored or actively open files, but not the previewer experience.",
+      "severity": "minor",
+      "fix": "Replace the row's caveat and the corresponding Risk assessment caveat with 'The policy applies to Microsoft 365 Copilot, Copilot Chat and Cowork and supports stored and actively open file items.' The previewer's chat belongs to the class the page names."
+    },
+    {
+      "n": 31,
+      "where": "Open questions: DLP coverage; Why it matters",
+      "type": "applicability",
+      "claim": "Whether the Copilot-location DLP policy applies to chat opened from the OneDrive or SharePoint previewer remains undocumented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "A rule configured to protect items with sensitivity labels applies to Microsoft 365 Copilot, Copilot Chat, and Cowork and supports the following content:\nFile items, which are stored and items that are actively open.",
+      "severity": "blocker",
+      "fix": "Remove the DLP-applicability open question. State 'The Copilot-location sensitivity-label rule applies to Microsoft 365 Copilot, Copilot Chat and Cowork and supports stored and actively open file items.' Keep the suggested validation test as operational advice, not as evidence that coverage is unpublished."
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft states that Microsoft 365 Copilot prompts run in the security context of the initiating user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "All Microsoft 365 Copilot prompts run in the security context of the user who initiates the prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The user needs permission to an item's content for it to appear in a Copilot response.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "for a user to see an item in a prompt response, they must first have the necessary permissions to access the content of the item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft's description of this button documents no new identity, connection or consent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive floating Copilot previewer new identity consent autonomous actions; read the roadmap description and release-note entry. They describe placement, prompts and chat, with no new identity, connection or consent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft describes prompts and chat, not the button autonomously acting on a file.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive floating Copilot previewer new identity consent autonomous actions; read the roadmap and floating-button release-note entry. The described flow is clicking the button and using prompts or starting a chat; autonomous file actions are not described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Purview Compliance Administrator is one of the roles permitted to create or edit a Copilot-location DLP policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location:\nPurview Compliance Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Purview Data Security AI Admin is another listed role for editing Copilot-related DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Purview Data Security AI Admin - Role for editing Data Loss Prevention policies related to Copilot and viewing AI content in Data Security Posture Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls: Integrated Apps paragraph",
+      "type": "applicability",
+      "claim": "Manage Copilot Chat describes Integrated Apps blocking as covering the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "Excluded items can still appear in response citations without Copilot using their content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Identified items still appear in the citations of the response, but Copilot and Cowork don't access or use the content of the item in the response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "DLP policy updates can take up to four hours to reach the Copilot experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Updates to a DLP policy can take up to four hours to reflect in the Microsoft Copilot, Copilot Chat, and Copilot Cowork experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls: Integrated Apps paragraph",
+      "type": "absence",
+      "claim": "Manage Copilot Chat does not explicitly name OneDrive or the file previewer in its description of Integrated Apps blocking.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive file previewer floating Copilot button disable admin setting Set-SPOTenant Graph; read Manage Copilot Chat in full. The Integrated Apps blocking description names the Copilot app, Teams, Outlook and web, not OneDrive or the previewer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "The floating-button release-note entry does not identify the users or licence required for the button.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive SharePoint floating Copilot button file previewer licensing license users; read the complete July 29, 2026 floating-button entry. It describes placement, prompts and chat access, but supplies no user-entitlement statement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes",
+      "type": "absence",
+      "claim": "The general requirements page does not identify the previewer button as belonging to one of its two licensed experiences.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot in OneDrive license Microsoft 365 Copilot required file preview; read Microsoft Copilot requirements in full. It separates Copilot and Copilot Chat and mentions some OneDrive requirements, but not the previewer button.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "The DLP exclusion acts on the labelled item's content rather than being a button-hiding control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Copilot and Cowork don't process the content of the item or use it in the response summary, but the item could be available in the citations of the response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters: second paragraph",
+      "type": "applicability",
+      "claim": "Copilot responses are subject to the applicable Copilot-location Purview policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP policy scoping for Microsoft 365 Copilot, Copilot Chat, and Cowork is based on the user who submits the prompt, not the owner of a file or email that the experience accesses.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T14:08:34.160Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=513432",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Copilot processes files that carry chosen sensitivity labels",
+        "docs": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "reachable": true,
+        "segments": [
+          "Data Loss Prevention",
+          "Policies",
+          "+ Create policy",
+          "Custom",
+          "Custom policy",
+          "Locations",
+          "Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether Copilot processes files that carry chosen sensitivity labels",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "New-DLPComplianceRule",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

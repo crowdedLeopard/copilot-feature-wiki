@@ -1,0 +1,494 @@
+{
+  "slug": "m365-copilot-meetings-search-using-categories-added-in-outlook",
+  "roadmapId": 413720,
+  "title": "Microsoft Copilot (Microsoft 365): find meetings by the categories users added in Outlook",
+  "status": "held",
+  "date": "2026-12-05",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-05",
+    "reasons": [
+      "1 blocking finding (claim 10)"
+    ]
+  },
+  "counts": {
+    "claims": 34,
+    "confirmed": 33,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: licence assignment is not the only way to control access to Copilot. Microsoft also documents blocking the Copilot app for licensed users through Integrated Apps; the feature-specific switch remains undocumented, and the roadmap facts and licence-assignment controls check out.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This roadmap item concerns Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; rationale: risk and impact",
+      "type": "record",
+      "claim": "Copilot supports searching for meetings by specifying categories users have added in Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This unblocks customers from searching for meetings specifying the categories they have added in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; summary; What's changing; Scope; changes",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap specifies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-03-06T00:00:43.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-06T00:00:43\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary",
+      "type": "applicability",
+      "claim": "Who holds a Microsoft 365 Copilot licence is the only lever for controlling access to this search.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "Blocking Copilot through Integrated Apps is a tenant-wide control that you can scope to specific users or groups, including licensed users. This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users.",
+      "severity": "blocker",
+      "fix": "Replace the summary with: 'Copilot users can find meetings using Outlook categories. The item is listed as launched; Microsoft documents no switch specific to this search. Microsoft 365 Copilot licence assignment governs Premium entitlement.' Do not describe licence assignment as the only access control; https://learn.microsoft.com/copilot/manage/manage-copilot-chat documents broader app blocking, including for licensed users."
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated the feature's default state or what happens on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot meetings search Outlook categories 413720 default shared delegated calendars admin switch licensing price'; 'Copilot meetings categories default'. Read roadmap, Copilot overview, admin settings and both Copilot release-note pages; none states this feature's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The feature is an included option within the licensed Microsoft 365 Copilot product, rather than a separately published entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "licensing.notes; controls[1].governs and note; Why it matters; Cost and licensing; Scope; rationales",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Premium) includes grounding in meetings and calendars through Microsoft Graph.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Grounding responses in organizational data (emails, files, meetings, calendars, teams, or organizational relationships) through Microsoft Graph, Work IQ, Copilot Search, and semantic indexing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "licensing.notes; Why it matters; Cost and licensing",
+      "type": "licensing",
+      "claim": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) users do not have Microsoft Graph access for Copilot Chat grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) can't use organizational data via Microsoft Graph when interacting with Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education Microsoft 365 plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft has published no licensing requirement specific to meeting search by Outlook category.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot meetings Outlook categories search licensing price meter 413720'; 'Copilot category search license billing meter default shared delegated calendars'. Read licence options, overview, service description and both release-note pages; no category-search-specific entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter or separate charge specific to this meeting-category search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot meetings Outlook categories search licensing price meter 413720'; 'Copilot category search license billing meter default shared delegated calendars'. Read licence options, overview and service description; search also returned USL/UBB guidance, but no category-search meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].ui and api; summary; Governance controls; changes",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant switch specific to this search in the admin UI or API.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot meetings Outlook categories admin settings Exchange PowerShell Graph'; 'Copilot meeting category search tenant switch disable Exchange PowerShell Graph policy'. Read configure-copilot-admin-center and copilotPolicySetting; neither lists a category-search switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Licence assignment is at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page.\n2. Select a product.\n3. On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence through Microsoft Graph PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Assigning licences requires at least License Administrator or User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Neither the current nor the 2025 Microsoft 365 Copilot release notes lists meeting search by Outlook category.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched both complete release-note pages for '413720', 'categor', and meeting/category co-occurrences. No roadmap ID or meeting-category search entry; category entries concern other features, including email filtering and triage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this specific feature, so its feature-specific behaviour is known from the roadmap description.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot meetings Outlook categories'; '413720'; 'Copilot category search license billing meter default shared delegated calendars'. Read both Copilot release-note pages and surrounding product documentation; results describe neighbouring features, not this category-search item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope: Surfaces; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not named the Copilot surfaces that accept this category search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot meetings Outlook categories'; 'Copilot meetings search Outlook categories 413720 default shared delegated calendars admin switch licensing price'. Read roadmap and both release-note pages; platform names are listed, but this feature's Copilot app surfaces are not specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified which calendars category search covers, including shared or delegated calendars.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot meetings search Outlook categories 413720 default shared delegated calendars admin switch licensing price'; 'Copilot category search license billing meter default shared delegated calendars'. Read roadmap and release notes: delegate search is documented for 413718, not category search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Copilot meeting retrieval grounds responses in calendar and meeting data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Microsoft Copilot accesses content and context through Microsoft Graph. It can generate responses anchored in your organizational data, such as user documents, emails, calendar, chats, meetings, and contacts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Copilot surfaces only organisational data the user has at least view permission to, preserving underlying mailbox and calendar access boundaries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Microsoft Copilot only surfaces organizational data to which individual users have at least view permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "applicability",
+      "claim": "Using an Outlook category as a meeting-search filter does not bypass Copilot's existing data-access boundary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Microsoft Copilot presents only data that each individual can access using the same underlying controls for data access used in other Microsoft 365 services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft documents no new permission, identity or consent specific to this search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot meetings search Outlook categories 413720 default shared delegated calendars admin switch licensing price'; 'Copilot meetings Outlook categories admin settings Exchange PowerShell Graph'. Read roadmap, privacy, admin settings and release notes; no feature-specific permission or consent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes search and does not say the feature creates, edits or recategorises meetings.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This unblocks customers from searching for meetings specifying the categories they have added in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Outlook categories have user-defined names and colours and are applied by users to meetings, rather than being a central category list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office/dev/add-ins/outlook/categories",
+      "quote": "The user defines the master list of color-coded categories for their mailbox, and can then apply one or more of those categories to any message or appointment item.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/office/dev/add-ins/outlook/categories ('Get and set categories') to sources to support the statements about user-defined category names, colours and mailbox category lists."
+    },
+    {
+      "n": 32,
+      "where": "Governance controls; controls[1].note",
+      "type": "licensing",
+      "claim": "Removing the Microsoft 365 Copilot licence removes Premium entitlement broadly rather than disabling only category search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance guidance: After rollout; Open questions",
+      "type": "admin-path",
+      "claim": "Microsoft Copilot settings are reached through Copilot > Settings in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "In the left navigation, expand Copilot, and then select Settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source describes a change to existing Copilot behaviour for users who do not search by category.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot meetings Outlook categories'; 'Copilot meetings categories default'. Read roadmap and both Copilot release-note pages; no statement of changed existing behaviour for non-users of category search.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-05T14:08:35.504Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=413720",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users hold a Microsoft 365 Copilot licence, which brings meeting and calendar grounding",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users hold a Microsoft 365 Copilot licence, which brings meeting and calendar grounding",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

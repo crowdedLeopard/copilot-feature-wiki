@@ -2,63 +2,44 @@
   "slug": "outlook-mark-as-read-improvements",
   "roadmapId": 577546,
   "title": "Outlook: mark as read changes for the Unread filter and popout windows in new Outlook and Outlook on the web",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-05",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
-  "notes": [
-    "claim 36: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-05",
-    "reasons": [
-      "4 blocking findings (claims 24, 25, 33, 34)"
-    ]
-  },
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 40,
-    "confirmed": 34,
-    "unconfirmed": 4,
-    "contradicted": 2,
-    "blocker": 4,
-    "major": 1,
-    "minor": 2
+    "claims": 38,
+    "confirmed": 38,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
   },
-  "summary": "Hold: the controls table says the reading-pane settings have no documented user interface, but Microsoft documents them in new Outlook settings. The statement that no admin action is required and the assurance that staff time is the only cost also go beyond the evidence.",
+  "summary": "The briefing passes: its planned read-state changes and release details match the roadmap, and Microsoft documents the user settings and PowerShell parameters it gives. It correctly separates existing reading-pane controls from the planned popout behaviour and leaves the feature-specific default, rollout window and charges unconfirmed.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products; What's changing",
+      "where": "title; summary; What's changing; Cost and licensing",
       "type": "record",
-      "claim": "This roadmap change is an Outlook mark-as-read improvement.",
+      "claim": "Microsoft plans an Outlook update to when messages are marked as read.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"title\": \"Outlook: Mark as read improvements\", \"products\": [\"Outlook\"]",
+      "quote": "Outlook: Mark as read improvements. Mark as read will be updated to better match user expectations.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing; summary",
+      "where": "summary; What's changing; controls[0].note; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "Microsoft plans to update mark-as-read behaviour to better match user expectations.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Mark as read will be updated to better match user expectations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "What's changing; summary; controls[0].note; Risk assessment; Governance guidance",
-      "type": "record",
-      "claim": "Under the planned change, the Unread filter will mark items read in accordance with the existing reading-pane setting.",
+      "claim": "The planned Unread filter behaviour follows the existing reading-pane mark-as-read setting.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When using the Unread filter, items will also be marked as read in coherence with the existing \"Mark as read when using the reading pane\" setting.",
@@ -66,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "What's changing; summary; controls[0].note; controls[2].note; Governance controls",
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; Risk assessment; controls[0].note; controls[2].note",
       "type": "record",
-      "claim": "Under the planned change, opening an item in a popout will mark it read regardless of the reading-pane setting.",
+      "claim": "Under the planned update, opening an item in a popout marks it read regardless of the reading-pane setting.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Additionally, opening an item in a popout will now mark it as read regardless of that setting.",
@@ -77,19 +58,30 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "title; summary; front matter: platforms; What's changing; Scope",
+      "n": 4,
+      "where": "title; summary; What's changing; Scope: Clients; rationale: impact",
       "type": "record",
-      "claim": "The record identifies new Outlook for Windows and lists Desktop and Web platforms.",
+      "claim": "The roadmap identifies new Outlook for Windows and a web surface for this Outlook change.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "#newoutlookforwindows; \"platforms\": [\"Desktop\", \"Web\"]",
+      "quote": "#newoutlookforwindows; \"products\": [\"Outlook\"]; \"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope: Clients",
+      "type": "record",
+      "claim": "The listed platforms are Desktop and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "front matter: status; What's changing; Scope: Release phase",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
@@ -100,9 +92,9 @@
     },
     {
       "n": 7,
-      "where": "front matter: targetDate; What's changing; Scope",
+      "where": "front matter: targetDate; What's changing; Scope: Release phase",
       "type": "record",
-      "claim": "The roadmap target is November CY2026.",
+      "claim": "The roadmap target is November CY2026, not a committed rollout date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"November CY2026\"",
@@ -111,9 +103,9 @@
     },
     {
       "n": 8,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "where": "front matter: releasePhase; What's changing; Scope: Release phase",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The listed release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -122,9 +114,9 @@
     },
     {
       "n": 9,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "front matter: clouds; What's changing; Scope: Cloud",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -144,64 +136,75 @@
     },
     {
       "n": 11,
-      "where": "Scope; Open questions",
+      "where": "Scope: Clients; Open questions",
       "type": "record",
-      "claim": "Classic Outlook for Windows is not mentioned in the record.",
+      "claim": "Classic Outlook for Windows is not mentioned in this roadmap record.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "When using the Unread filter, items will also be marked as read in coherence with the existing \"Mark as read when using the reading pane\" setting. Additionally, opening an item in a popout will now mark it as read regardless of that setting. #newoutlookforwindows",
+      "quote": "#newoutlookforwindows; \"platforms\": [\"Desktop\", \"Web\"]; \"products\": [\"Outlook\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft has not stated whether this change arrives on by default.",
+      "claim": "Microsoft Learn does not yet describe these specific mark-as-read improvements.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Outlook 577546 default'; 'Outlook mark as read improvements 577546 licensing price meter rollout default popout policy'. Read the roadmap, Set-MailboxMessageConfiguration, policy mapping, and new Outlook release notes; no default for this change was stated.",
+      "quote": "Searched: Outlook mark as read improvements 577546 Unread filter popout default rollout setting licensing meter; \"Outlook\" \"Unread filter\" \"mark as read\". Read the cmdlet and policy-mapping pages; checked Standard and Targeted Release notes for mark-as-read and Unread filter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published a rollout window or rollout mechanics for this change.",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether this specific change arrives on by default.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Outlook mark as read improvements 577546 licensing price meter rollout default popout policy'. Read the roadmap and searched new Outlook release notes for mark-as-read, Unread and popouts; no rollout window for this change was found.",
+      "quote": "Searched: Outlook mark as read improvements 577546 Unread filter popout default rollout setting licensing meter; Outlook mark as read improvements pricing license meter rollout default November 2026. Read the roadmap, reading-pane support page and Standard and Targeted Release notes; no feature default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing",
+      "where": "What's changing; Why it matters; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this particular Unread-filter and popout change.",
+      "claim": "Microsoft has not published a rollout window or arrival mechanism for this specific change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'new Outlook Outlook web reading pane mark as read settings Mail Message handling delay popout Unread filter 577546'; 'Outlook mark as read improvements licence meter charge'. Read policy mapping, the cmdlet reference and release notes; no description of this specific change was found.",
+      "quote": "Searched: Outlook mark as read improvements pricing license meter rollout default November 2026; Outlook mark as read improvements 577546 Unread filter popout default rollout setting licensing meter. Read roadmap and Standard and Targeted Release notes; no rollout window for this item.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "controls[0].api; What's changing; Scope; Governance guidance; Governance controls",
-      "type": "command",
-      "claim": "Set-MailboxMessageConfiguration -Identity <MailboxIdParameter> -PreviewMarkAsReadBehavior <Delayed | OnSelectionChange | Never> configures reading-pane mark-as-read behaviour.",
+      "where": "What's changing; controls[0].governs",
+      "type": "behaviour",
+      "claim": "PreviewMarkAsReadBehavior is an existing setting governing marking items read in the reading pane.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps",
-      "quote": "[-Identity] <MailboxIdParameter>; [-PreviewMarkAsReadBehavior <PreviewMarkAsReadBehavior>]; Delayed: This value uses the delay interval specified by the PreviewMarkAsReadDelaytime parameter. OnSelectionChange; Never",
+      "quote": "The PreviewMarkAsReadBehavior parameter specifies the options for marking an item as Read in the reading pane for the user in Outlook on the web.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "controls[0].note; What's changing; Governance controls",
+      "where": "What's changing; controls[0].governs; controls[0].api",
+      "type": "behaviour",
+      "claim": "PreviewMarkAsReadBehavior accepts Delayed, OnSelectionChange and Never.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps",
+      "quote": "You can use the following values: Delayed: This value uses the delay interval specified by the PreviewMarkAsReadDelaytime parameter. OnSelectionChange. Never.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; controls[0].note",
       "type": "default",
-      "claim": "PreviewMarkAsReadBehavior defaults to OnSelectionChange.",
+      "claim": "The documented default of PreviewMarkAsReadBehavior is OnSelectionChange.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps",
       "quote": "The default value is OnSelectionChange.",
@@ -209,21 +212,54 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "controls[1].api; Governance guidance; Governance controls",
-      "type": "command",
-      "claim": "Set-MailboxMessageConfiguration -Identity <MailboxIdParameter> -PreviewMarkAsReadDelaytime <integer 0 to 30> sets the reading-pane delay in seconds.",
+      "n": 18,
+      "where": "controls[0].ui; Governance controls table: reading-pane behaviour",
+      "type": "admin-path",
+      "claim": "New Outlook documents the user route Settings > Mail > Message handling > Mark as read.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps",
-      "quote": "[-Identity] <MailboxIdParameter>; [-PreviewMarkAsReadDelaytime <Int32>]; The PreviewMarkAsReadDelaytime parameter specifies the time in seconds to wait before marking an item as Read for the user in Outlook on the web. Valid input for this parameter is an integer between 0 and 30.",
+      "source": "https://support.microsoft.com/en-us/outlook/use-and-configure-the-reading-pane-to-preview-messages-in-outlook",
+      "quote": "Mark messages as read in new Outlook. At the top of the window select Settings > Mail > Message handling. Under Mark as read select the option you want, then select Save.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
+      "where": "controls[0].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "Set-MailboxMessageConfiguration -Identity <MailboxIdParameter> -PreviewMarkAsReadBehavior <Delayed | OnSelectionChange | Never> sets the mailbox reading-pane behaviour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps",
+      "quote": "The Identity parameter specifies the mailbox that you want to modify. Type: MailboxIdParameter. You can use the following values: Delayed: This value uses the delay interval specified by the PreviewMarkAsReadDelaytime parameter. OnSelectionChange. Never.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].ui; Governance controls table: reading-pane delay",
+      "type": "admin-path",
+      "claim": "The documented new Outlook route to the Mark as read options is Settings > Mail > Message handling > Mark as read.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/outlook/use-and-configure-the-reading-pane-to-preview-messages-in-outlook",
+      "quote": "At the top of the window select Settings > Mail > Message handling. Under Mark as read select the option you want, then select Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "Set-MailboxMessageConfiguration -Identity <MailboxIdParameter> -PreviewMarkAsReadDelaytime <integer 0 to 30> sets the mailbox reading-pane delay in seconds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps",
+      "quote": "The PreviewMarkAsReadDelaytime parameter specifies the time in seconds to wait before marking an item as Read for the user in Outlook on the web. Valid input for this parameter is an integer between 0 and 30.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "controls[1].note",
       "type": "default",
-      "claim": "PreviewMarkAsReadDelaytime defaults to five seconds.",
+      "claim": "The documented default reading-pane delay is 5 seconds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps",
       "quote": "Valid input for this parameter is an integer between 0 and 30. The default value is 5 seconds.",
@@ -231,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 23,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
       "claim": "PreviewMarkAsReadDelaytime is meaningful only when PreviewMarkAsReadBehavior is Delayed.",
@@ -242,43 +278,43 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "controls[0].scope; controls[1].scope; Scope; Governance controls",
-      "type": "applicability",
-      "claim": "The cmdlet configures these settings for a specified mailbox rather than as a tenant-wide setting.",
+      "n": 24,
+      "where": "controls[1].note",
+      "type": "absence",
+      "claim": "The cited reading-pane support page does not enumerate the new Outlook delay-option labels.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps",
-      "quote": "The Set-MailboxMessageConfiguration cmdlet configures Outlook on the web settings for the specified mailbox. The Identity parameter specifies the mailbox that you want to modify.",
+      "source": null,
+      "quote": "Searched: new Outlook delay labels in the complete cited Reading Pane support page. Its new Outlook section says only: Under Mark as read select the option you want, then select Save. The explicit Wait n seconds label appears in the classic Outlook section instead.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Permissions must be assigned before an administrator can run Set-MailboxMessageConfiguration.",
+      "n": 25,
+      "where": "controls[0].scope; controls[1].scope; Scope: Configuration; Governance controls",
+      "type": "applicability",
+      "claim": "These reading-pane settings are configured for individual mailboxes rather than as tenant-wide settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps",
-      "quote": "You need to be assigned permissions before you can run this cmdlet.",
+      "quote": "Use the Set-MailboxMessageConfiguration cmdlet to configure the Outlook on the web settings that are applied to specific mailboxes. The Identity parameter specifies the mailbox that you want to modify.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Governance controls; What's changing",
+      "n": 26,
+      "where": "Scope: Configuration; Governance controls; controls[0].api; controls[1].api",
       "type": "applicability",
-      "claim": "Microsoft maps classic reading-pane Mark as Read policies to these two cmdlet parameters for new Outlook.",
+      "claim": "Microsoft maps classic reading-pane Mark as Read policies to these same cmdlet parameters for new Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook",
-      "quote": "Configures Mark as Read behavior in the Outlook reading pane. Use the Set-MailboxMessageConfiguration cmdlet together with the following parameters: PreviewMarkAsReadBehavior; PreviewMarkAsReadDelaytime",
+      "quote": "Configures Mark as Read behavior in the Outlook reading pane. Use the Set-MailboxMessageConfiguration cmdlet together with the following parameters: PreviewMarkAsReadBehavior; PreviewMarkAsReadDelaytime.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 27,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "All ADMX policies and most Cloud Policy service policies apply only to classic Outlook, so classic reading-pane Group Policy is not the new Outlook control.",
+      "claim": "All ADMX policies and most Cloud Policy service policies apply only to classic Outlook, rather than setting new Outlook's reading-pane behaviour.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook",
       "quote": "All ADMX policies and most policies from Cloud Policy service for Microsoft 365 (Cloud policies) apply only to classic Outlook.",
@@ -286,43 +322,32 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "controls[0].ui; Governance controls: first table row",
-      "type": "absence",
-      "claim": "No UI control for reading-pane mark-as-read behaviour is documented.",
-      "status": "contradicted",
-      "source": "https://support.microsoft.com/en-us/outlook/use-and-configure-the-reading-pane-to-preview-messages-in-outlook",
-      "quote": "Mark messages as read in new Outlook: At the top of the window select Settings > Mail > Message handling. Under Mark as read select the option you want, then select Save.",
-      "severity": "blocker",
-      "fix": "Replace controls[0].ui null with surface 'New Outlook for Windows', path 'Settings > Mail > Message handling > Mark as read', and docs https://support.microsoft.com/en-us/outlook/use-and-configure-the-reading-pane-to-preview-messages-in-outlook. Keep scope user. This is a user setting, not an admin-centre route."
-    },
-    {
-      "n": 25,
-      "where": "controls[1].ui; Governance controls: second table row",
-      "type": "absence",
-      "claim": "No UI control for the reading-pane mark-as-read delay is documented.",
-      "status": "contradicted",
-      "source": "https://support.microsoft.com/en-us/outlook/use-and-configure-the-reading-pane-to-preview-messages-in-outlook",
-      "quote": "Mark messages as read in new Outlook: At the top of the window select Settings > Mail > Message handling. Under Mark as read select the option you want, then select Save.",
-      "severity": "blocker",
-      "fix": "Replace controls[1].ui null with surface 'New Outlook for Windows', path 'Settings > Mail > Message handling > Mark as read', and docs https://support.microsoft.com/en-us/outlook/use-and-configure-the-reading-pane-to-preview-messages-in-outlook. Add to the note: 'Microsoft documents the user route to Mark as read options, but this support page does not enumerate their delay labels.' Do not invent a more specific UI label."
-    },
-    {
-      "n": 26,
-      "where": "controls[2].ui and api; Risk assessment; Open questions",
-      "type": "absence",
-      "claim": "No separate UI or API setting governing whether popout opening marks mail read is documented.",
+      "n": 28,
+      "where": "Scope: Configuration",
+      "type": "role",
+      "claim": "Permissions must be assigned before Set-MailboxMessageConfiguration can be run.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Exchange PowerShell Outlook popout mark as read disable policy PreviewMarkAsReadBehavior'; 'new Outlook popout mark as read disable setting'. Read Set-MailboxMessageConfiguration, policy mapping and Reading Pane support; documented settings cover the reading pane, not a popout read-state switch.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps",
+      "quote": "You need to be assigned permissions before you can run this cmdlet. Although this article lists all parameters for the cmdlet, you might not have access to some parameters if they aren't included in the permissions assigned to you.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "n": 29,
+      "where": "controls[2]; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not yet document a UI or automation setting specifically controlling whether opening an item in a popout marks it read.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"popout\" \"mark\" \"read\" setting; Exchange Online new Outlook popout mark read disable policy PowerShell. Read Reading Pane support and policy mapping; searched Set-MailboxMessageConfiguration for popout and mark/read parameters. No popout read-state control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "This new option inside Outlook uses the product's existing licensing model, recorded as included.",
+      "claim": "The included licensing model reflects an option inside Outlook under the product's existing desktop or web entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "For example, a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps.",
@@ -330,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Desktop Outlook with a Microsoft 365 organisational address needs a plan including desktop Microsoft 365 apps.",
+      "claim": "Microsoft's licensing page says organisational use of Outlook for Windows requires a plan including the desktop Microsoft 365 apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -341,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Business Basic provides the web and mobile versions of Outlook.",
+      "claim": "Business Basic provides access through the web and mobile versions of Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "The Business Basic plan provides access to productivity tools through the web and mobile versions of Outlook and Microsoft 365.",
@@ -352,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Scope",
+      "n": 33,
+      "where": "Scope: Users",
       "type": "licensing",
-      "claim": "Frontline-licensed accounts cannot be added to new Outlook and their users must use web and mobile versions instead.",
+      "claim": "The licensing FAQ says Microsoft 365 Frontline accounts cannot be added to new Outlook and require web or mobile versions instead.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook? No. Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
@@ -363,122 +388,67 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
       "type": "absence",
-      "claim": "No licensing requirement specific to this mark-as-read change is published.",
+      "claim": "Microsoft has published no licensing requirement specific to these mark-as-read improvements.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Outlook mark as read improvements licence meter charge'; 'Outlook mark as read improvements 577546 licensing price meter rollout default popout policy'. Read Understand licensing in new Outlook for Windows and the roadmap; no feature-specific licensing requirement was found.",
+      "quote": "Searched: \"Outlook\" \"mark as read improvements\" licensing; Outlook mark as read improvements pricing license meter rollout default November 2026. Read Understand licensing in new Outlook for Windows and the roadmap; found product entitlements but no feature-specific licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Cost and licensing: Meter",
+      "n": 35,
+      "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
       "claim": "Microsoft publishes no meter or charge specific to this change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Outlook mark as read improvements licence meter charge'; 'Outlook mark as read improvements 577546 licensing price meter rollout default popout policy'. Read the Outlook licensing page and roadmap; no feature-specific meter or charge was found.",
+      "quote": "Searched: \"Outlook\" \"mark as read\" \"meter\" pricing; Outlook mark as read improvements pricing license meter rollout default November 2026. Read Outlook licensing and pricing-search excerpts; no meter or charge stated for this feature.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "rationale: cost",
-      "type": "cost",
-      "claim": "The only cost of the change is staff time for communications and helpdesk questions.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Outlook mark as read improvements licence meter charge'. Read the Outlook licensing page and roadmap. Neither states that staff time is the only cost; finding no published feature-specific charge does not establish that assurance.",
-      "severity": "blocker",
-      "fix": "Replace the cost rationale with: 'Low. Plan for time to brief users and answer helpdesk questions about read state. Microsoft has not published a meter or charge specific to this change.'"
-    },
-    {
-      "n": 34,
-      "where": "summary",
-      "type": "default",
-      "claim": "No admin action is required for this change.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Outlook 577546 default'; 'Outlook mark as read improvements 577546 licensing price meter rollout default popout policy'. Read the roadmap and release notes; neither states that no admin action is required.",
-      "severity": "blocker",
-      "fix": "Remove 'No admin action is required;' from the summary. Retain the advice to tell users who triage by unread state."
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "The change reads or shares no new data.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'new Outlook mark as read permissions data'. Read the roadmap, cmdlet reference and policy mapping. They describe read-state changes but do not state that no new data is read or shared.",
-      "severity": "major",
-      "fix": "Replace the Data exposure bullet with 'The roadmap describes changes to when messages are marked as read.' Remove 'it reads no new data' from the risk rationale."
-    },
-    {
       "n": 36,
-      "where": "rationale: risk",
+      "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The change grants no new access.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'new Outlook mark as read permissions data'. Read the roadmap and policy mapping. Neither states that this change grants no new access.",
-      "severity": "minor",
-      "fix": "Replace the risk rationale, also resolving the unsupported data assurance, with: 'Low. The roadmap describes an update to when messages are marked as read; the main concern is users relying on unread state to track unfinished work.'"
+      "claim": "Users can manually mark an email unread in new Outlook.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox",
+      "quote": "To mark an email as unread, right-click the email and select Mark as Unread from the drop-down menu.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 37,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap description names no change to sign-in, permissions or delegation.",
+      "claim": "The roadmap item describes no change to sign-in, permissions or delegation.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "When using the Unread filter, items will also be marked as read in coherence with the existing \"Mark as read when using the reading pane\" setting. Additionally, opening an item in a popout will now mark it as read regardless of that setting.",
+      "quote": "Mark as read will be updated to better match user expectations. When using the Unread filter, items will also be marked as read in coherence with the existing \"Mark as read when using the reading pane\" setting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Users can manually mark an email unread again.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox",
-      "quote": "To mark an email as unread, right-click the email and select Mark as Unread from the drop-down menu.",
-      "severity": "minor",
-      "fix": "Cite https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox for the After rollout advice to mark an item unread by hand."
-    },
-    {
-      "n": 39,
-      "where": "Why it matters; Risk assessment; Governance guidance: Before rollout and At rollout",
+      "where": "Governance controls; Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Under the roadmap's plan, choosing Never for reading-pane marking would not prevent a popout-opened message being marked read.",
+      "claim": "The planned popout marking is not prevented by the reading-pane settings, including Never.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Additionally, opening an item in a popout will now mark it as read regardless of that setting.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-22T22:58:40.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-22T22:58:40\"",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-05T09:46:53.610Z",
+    "at": "2026-12-05T14:08:34.494Z",
     "summary": {
-      "links": 4,
+      "links": 6,
       "unreachable": 0,
-      "uiPaths": 0,
+      "uiPaths": 2,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
       "apiCallsNotOnPage": 0,
@@ -504,9 +474,33 @@
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
         "ok": true,
         "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/en-us/outlook/use-and-configure-the-reading-pane-to-preview-messages-in-outlook",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/en-us/outlook/officeweb/organize-your-inbox",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "When an item in the reading pane is marked as read for a mailbox (Delayed, OnSelectionChange or Never)",
+        "docs": "https://support.microsoft.com/en-us/outlook/use-and-configure-the-reading-pane-to-preview-messages-in-outlook",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Mail",
+          "Message handling",
+          "Mark as read"
+        ],
+        "missing": []
+      },
       {
         "index": 0,
         "side": "api",
@@ -515,6 +509,20 @@
         "reachable": true,
         "token": "Set-MailboxMessageConfiguration",
         "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Seconds to wait before an item in the reading pane is marked as read",
+        "docs": "https://support.microsoft.com/en-us/outlook/use-and-configure-the-reading-pane-to-preview-messages-in-outlook",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Mail",
+          "Message handling",
+          "Mark as read"
+        ],
+        "missing": []
       },
       {
         "index": 1,
@@ -528,5 +536,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-05",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

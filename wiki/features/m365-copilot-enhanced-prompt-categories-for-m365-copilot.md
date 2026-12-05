@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "The Copilot Dashboard is available to Microsoft 365 or Office 365 business and enterprise customers with Exchange Online; Copilot Chat insights need at least one Microsoft 365 Copilot licence. Nothing specific to the enhanced categories is published."
+  notes: "The Copilot Dashboard is available to Microsoft 365 or Office 365 business and enterprise customers with Exchange Online; tenants with at least one Microsoft 365 Copilot licence get Copilot Chat insights. Nothing specific to the enhanced categories is published."
 audiences: ["m365-admin","service-owner","change-adoption","compliance"]
 tags: ["copilot-analytics","viva-insights","copilot-chat","m365-copilot","adoption","privacy"]
 sources:
@@ -33,6 +33,9 @@ sources:
     kind: "learn"
   - title: "Add-VivaModuleFeaturePolicy"
     url: "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy"
+    kind: "learn"
+  - title: "Customize Viva Insights privacy settings"
+    url: "https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings"
     kind: "learn"
   - title: "Microsoft 365 Roadmap item 581736"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=581736"
@@ -66,7 +69,7 @@ controls:
     note: "No setting to keep the legacy categories is documented at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-05"
 roadmapModified: "2026-11-30T23:56:15"
 changes:
   - date: "2026-12-01"
@@ -81,19 +84,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 57 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-05"
+    note: "Corrected: licensing notes now say tenants with at least one Microsoft 365 Copilot licence get Copilot Chat insights; replaced an unsupported 'takes no action' line; linked the privacy settings page; trimmed the impact rationale."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 64
-  confirmed: 61
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "71781a67487f6bb160cabc62e6563a9b"
+  confirmed: 64
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "eaade31dd53a6134cb4943b2ae67976c"
 ---
 
 ## What's changing
@@ -120,7 +127,7 @@ The finer breakdown also says more about what employees ask Copilot. The data is
 - Access is granted through the Viva Insights web app controls, and some leaders are enabled automatically from the Microsoft Entra ID manager hierarchy.
 
 **Autonomy & actions**
-- No change: this is a reporting view and takes no action.
+- The roadmap describes a more detailed classification of Copilot Chat prompts in the dashboard.
 
 **Change & support**
 - Reports, exports and internal guidance that use the four legacy category names will need updating. Microsoft has not published a mapping from old categories to new ones, or said whether the legacy category metrics in exports and advanced analysis change too.
@@ -170,7 +177,7 @@ No meter is documented for the dashboard on that page, and no licence, price or 
 
 Microsoft Learn documents no setting to keep the four legacy categories or to turn off the enhanced categories at the time of writing (December 2026). The dashboard-wide controls are the only levers: turning the Viva Insights web app off removes the Copilot Dashboard, Copilot Analytics reports and advanced analysis together. Access changes take effect in 24 hours, and the AI Administrator does not get dashboard access automatically.
 
-The minimum group size path shown applies to tenants without a Viva Insights licence; tenants with one change it in the Viva Insights web app's privacy settings. Leaders are enabled automatically by default; the AI Administrator can turn this off for the tenant with Add-VivaModuleFeaturePolicy and the AutoCxoIdentification feature. The [exclusion list](https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard), managed through [Viva Feature Access Management](/concepts/viva-feature-access-management/), hides chosen users from the dashboard's aggregates once its policy is turned on.
+The minimum group size path shown applies to tenants without a Viva Insights licence; tenants with one change it in the [Viva Insights web app's privacy settings](https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings). Leaders are enabled automatically by default; the AI Administrator can turn this off for the tenant with Add-VivaModuleFeaturePolicy and the AutoCxoIdentification feature. The [exclusion list](https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard), managed through [Viva Feature Access Management](/concepts/viva-feature-access-management/), hides chosen users from the dashboard's aggregates once its policy is turned on.
 
 ## Open questions
 
@@ -183,15 +190,11 @@ The minimum group size path shown applies to tenants without a Viva Insights lic
 <!-- rationale
 risk: Low. The change re-labels prompt counts inside an existing dashboard whose access, minimum group size and exclusion list administrators already control; the finer breakdown of what people ask is the point to check with privacy stakeholders.
 cost: Low. The Copilot Dashboard comes with Microsoft 365 or Office 365 business and enterprise subscriptions, and no separate licence or meter is published for the new categories; the cost is admin time to brief report readers.
-impact: Low. Only people with access to the Copilot Dashboard (leaders, analysts, AI and Viva Insights administrators) see the new categories; Copilot Chat users see no change.
+impact: Low. Only people with access to the Copilot Dashboard (leaders, analysts, AI and Viva Insights administrators) see the new categories.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes / licensing: Copilot Chat insights need at least one Microsoft 365 Copilot licence. | Found: N/A | Yes (at least 50) | All features included: - Readiness page ... Microsoft Copilot and Copilot Chat insights | Fix: In licensing.notes, replace 'Copilot Chat insights need at least one Microsoft 365 Copilot licence' with 'tenants with at least one Microsoft 365 Copilot licence get Copilot Chat insights'. This states the documented sufficient condition without incorrectly excluding the at-least-50-Viva-Insights-licences route. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
-- [unsupported, major] Risk assessment: Autonomy and actions / behaviour: The change takes no action. | Found: Searched: "Copilot Dashboard" "prompt categories" "Copilot Chat" experience actions export mapping. Read roadmap, Dashboard, settings, metrics and export excerpts; none explicitly states that the change takes no action. | Fix: Replace 'No change: this is a reporting view and takes no action.' with 'The roadmap describes a more detailed classification of Copilot Chat prompts in the dashboard.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls: licensed tenants / admin-path: Tenants with a Viva Insights licence change minimum group size using the Viva Insights web app privacy settings. | Found: To get the most out of the Viva Insights experience, you might want to set up a few optional controls in the Privacy settings page. ... Minimum group size ... Set the minimum group size, which is the minimum aggregation threshold for insights. | Fix: Link 'the Viva Insights web app's privacy settings' in Governance controls to https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings, which the cited dashboard settings page directs licensed tenants to. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings
-- [unsupported, minor] rationale: impact / behaviour: Copilot Chat users see no change. | Found: Searched: "Copilot Dashboard" "prompt categories" "Copilot Chat" experience actions export mapping. Read roadmap, Dashboard, metrics and returned excerpts; no statement confirms that the Copilot Chat user experience remains unchanged. | Fix: Remove '; Copilot Chat users see no change' from the impact rationale.
+- [supported, minor] Governance guidance: Before rollout, access-review bullet / admin-path: The shortened access-review path reaches the page on which dashboard access can be reviewed and removed. | Found: Under Microsoft Copilot Dashboard, select Manage access settings for Microsoft Copilot Dashboard. ... To remove access for individual users, at the top, select Users. ... Select the users or groups from the list ... Select Remove selected users or Remove selected groups. | Fix: Extend the parenthesized path to 'Microsoft 365 admin center > Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > Remove selected users', and state that the users to remove are selected from the list before choosing Remove selected users. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

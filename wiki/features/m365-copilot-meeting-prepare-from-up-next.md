@@ -43,6 +43,15 @@ sources:
   - title: "Release notes for Outlook mobile"
     url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile"
     kind: "learn"
+  - title: "Use preferences to manage privacy controls for Office on iOS devices"
+    url: "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences"
+    kind: "learn"
+  - title: "Manage Copilot Pages and Copilot Notebooks in your organization"
+    url: "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
+    kind: "learn"
+  - title: "Use policy settings to manage privacy controls for Microsoft 365 Apps for enterprise"
+    url: "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls"
+    kind: "learn"
   - title: "Which users hold the Microsoft 365 Copilot licence that meeting preparation requires (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -81,7 +90,7 @@ controls:
     note: "Neither the Copilot settings page nor the Outlook for iOS and Android app configuration keys document such a switch at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-11-30"
+updated: "2026-12-05"
 roadmapModified: "2026-09-02T22:56:59"
 changes:
   - date: "2026-11-30"
@@ -92,19 +101,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 40 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 43 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-05"
+    note: "Corrected: Outlook on iOS and Android privacy settings are configured only through Cloud Policy; narrowed statements on data access and meeting-preparation content; removed two sharing-review checklist items."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-05"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 39
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "da3268137f1c0e5b8e22a5e3eab70765"
+  claims: 54
+  confirmed: 54
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "ce9f8feea189085c284a904c0a23267e"
 ---
 
 ## What's changing
@@ -117,7 +130,7 @@ Microsoft has not stated whether the option appears for users without any admin 
 
 ## Why it matters
 
-This is a new doorway into an existing Copilot feature rather than new data access. Copilot meeting preparation summarises context, tasks and documents, and Microsoft states that Copilot presents only data each individual can access, using the same controls as other Microsoft 365 services. The exposure is therefore whatever is already overshared: a document linked to a meeting on a broadly shared site can appear in a prep summary on a phone. Expect more licensed users to meet Copilot meeting preparation on mobile, prompted by a reminder, rather than seeking it out.
+The roadmap describes a new reminder and entry point for Copilot meeting preparation, but does not describe changes to data access. Copilot meeting preparation summarises context, tasks and documents, and Microsoft states that Copilot presents only data each individual can access, using the same controls as other Microsoft 365 services. The exposure is therefore whatever is already overshared: a document linked to a meeting on a broadly shared site can appear in a prep summary on a phone. Expect more licensed users to meet Copilot meeting preparation on mobile, prompted by a reminder, rather than seeking it out.
 
 Microsoft has not stated what happens on arrival, and no source says behaviour changes for users without a Microsoft 365 Copilot licence. No admin setting for the Prepare option alone is documented, so the decision for most tenants is about communication, not configuration.
 
@@ -157,14 +170,12 @@ Microsoft has not stated what happens on arrival, and no source says behaviour c
 ### Before rollout
 - Confirm which Outlook mobile users hold a Microsoft 365 Copilot licence in the Microsoft 365 admin center, since Microsoft limits meeting preparation to them.
 - Check whether a Cloud Policy configuration turns off **Allow the use of connected experiences in Office that analyze content** for mobile users; for those users Copilot features are unavailable in Outlook.
-- Identify broadly shared sites that hold documents for sensitive meetings, using /concepts/oversharing/, because prep summaries can draw on anything the user can open.
 
 ### At rollout
 - Tell licensed mobile users what the Prepare option on the Up Next card does and that summaries reflect only content they can already open.
 - Brief the helpdesk that meeting preparation needs a Microsoft 365 Copilot licence, so unlicensed users asking about it are not treated as a fault.
 
 ### After rollout
-- Collect user reports of prep summaries that surface documents people should not see, and correct sharing on the source site.
 - Watch Message center and the Outlook mobile release notes for an admin setting specific to the Prepare option.
 
 ## Governance controls
@@ -180,7 +191,7 @@ Microsoft has not stated what happens on arrival, and no source says behaviour c
 </tbody>
 </table>
 
-Microsoft documents no setting for the Up Next Prepare option alone at the time of writing (November 2026). Licence assignment decides who holds the Microsoft 365 Copilot licence that the release notes require for meeting preparation; it is not specific to this option. The **Allow the use of connected experiences in Office that analyze content** policy makes Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word on Windows, Mac, iOS and Android for the users in its scope, along with other connected experiences that analyze content. On Android, Microsoft says this policy must be applied through Cloud Policy; on iOS, preferences or Cloud Policy. Assigning licences needs at least License Administrator or User Administrator; Office Apps Administrator is the recommended Cloud Policy role.
+Microsoft documents no setting for the Up Next Prepare option alone at the time of writing (November 2026). Licence assignment decides who holds the Microsoft 365 Copilot licence that the release notes require for meeting preparation; it is not specific to this option. The **Allow the use of connected experiences in Office that analyze content** policy makes Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word on Windows, Mac, iOS and Android, when running the most current version of these apps, for the users in its scope, along with other connected experiences that analyze content. For Outlook on Android and iOS, Microsoft requires Cloud Policy to configure these privacy settings. Assigning licences needs at least License Administrator or User Administrator; Office Apps Administrator is the recommended Cloud Policy role.
 
 ## Open questions
 
@@ -190,20 +201,14 @@ Microsoft documents no setting for the Up Next Prepare option alone at the time 
 - Can users turn the Prepare reminders off in Outlook mobile settings?
 
 <!-- rationale
-risk: Low. The option is a new way into Copilot meeting preparation, and Microsoft states Copilot presents only data each user can already access.
+risk: Low. The roadmap describes a reminder and one-tap Prepare option, and Microsoft states Copilot presents only data each user can already access.
 cost: Low. Microsoft's release notes say Copilot meeting preparation in Outlook needs a Microsoft 365 Copilot licence; no separate charge for the Prepare option is published, so the known cost is communication time.
 impact: Medium. Outlook mobile users who hold a Microsoft 365 Copilot licence notice a new option on a card they see for upcoming meetings.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence; rationale: risk / behaviour: This is a new doorway into an existing Copilot feature rather than new data access. | Found: Searched: Outlook mobile Copilot meeting Prepare Up Next sending booking editing data access permissions; "Outlook" "Up Next" "Prepare". Read roadmap, Copilot release notes and privacy page; no statement establishes unchanged experience or data scope. | Fix: Replace the first sentence of Why it matters with 'The roadmap describes a new reminder and entry point for Copilot meeting preparation, but does not describe changes to data access.' Replace the risk rationale's opening clause with 'The roadmap describes a reminder and one-tap Prepare option'.
-- [contradicted, blocker] Governance controls: final paragraph / applicability: The content-analysis privacy policy can be applied to Outlook on iOS using preferences or Cloud Policy. | Found: Privacy settings for Outlook for iOS and OneDrive for iOS can only be configured by using Cloud Policy. | Fix: Replace 'On Android, Microsoft says this policy must be applied through Cloud Policy; on iOS, preferences or Cloud Policy.' with 'For Outlook on Android and iOS, Microsoft requires Cloud Policy to configure these privacy settings.' Add https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences to sources for the Outlook-specific exception. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences
-- [unsupported, major] Governance guidance: Before rollout / behaviour: Prep summaries can draw on anything the user can open. | Found: Searched: "Outlook" "meeting preparation" "all" "documents". Read Copilot release notes and privacy page; relevant context and documents, and an access ceiling, do not establish that every accessible item is eligible for meeting preparation. | Fix: Replace 'because prep summaries can draw on anything the user can open' with 'because Microsoft describes meeting preparation as summarising relevant context and documents, and Copilot presents only data the user can access'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft 365 Apps admin center > Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content reaches the policy. | Found: Select **Customization** from the left pane. Select **Policy Management**. Create a new policy configuration or edit an existing one. From the **Choose the scope** dropdown list, choose either **All users** or select the group | Fix: Add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration to sources for the shared Cloud Policy edit route through Choose the scope and Configure Settings. The cited Android privacy page documents the final policy label; its missing navigation words do not establish a wrong path. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
-- [supported, minor] controls[1].governs; controls[1].note; Scope; Governance guidance; Governance controls / applicability: Turning off connected experiences that analyze content makes Copilot unavailable in Excel, OneNote, Outlook, PowerPoint and Word on Windows, Mac, iOS and Android. | Found: If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps: | Fix: Add 'when running the most current version of these apps' to the Governance controls sentence describing the policy's effect across Windows, Mac, iOS and Android, as qualified at https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
-- [supported, minor] controls[1].note; Risk assessment: Change & support; Governance controls / applicability: The policy also governs other connected experiences that analyze content, not just Copilot or the Prepare option. | Found: You can use the *Allow the use of connected experiences in Office that analyze content* policy setting to control whether these types of connected experiences are available to your users. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls to sources for the policy's effect on other connected experiences that analyze content. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The governance checklist directs source-site sharing review and correction without a corresponding control row. | Found: Identify broadly shared sites that hold documents for sensitive meetings; correct sharing on the source site. The controls table lists licence assignment, the connected-experiences policy and a missing Prepare-specific switch, but no source-site sharing control. | Fix: Remove the Before rollout bullet beginning 'Identify broadly shared sites' and the After rollout bullet beginning 'Collect user reports of prep summaries': their sharing-review and sharing-correction instructions have no matching control row. Do not add an unverified control row.
+- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Accessible, overshared meeting-related documents can surface in a meeting-preparation summary. | Found: Copilot will only summarize related meeting content that you have access to. The summary provided to you is unique and other participants may see a different summary based on their access and permissions. | Fix: Add https://support.microsoft.com/topic/prepare-for-your-meeting-with-copilot-f23326fc-7721-45f1-875e-23e77aaf3d89 to sources for the meeting-preparation-specific access and summary statement. | Source: https://support.microsoft.com/topic/prepare-for-your-meeting-with-copilot-f23326fc-7721-45f1-875e-23e77aaf3d89
+- [supported, minor] controls[2].ui; controls[2].api; controls[2].note; summary; Governance controls / absence: No tenant or user switch, including an Outlook app configuration key, is documented for the Up Next Prepare option alone. | Found: Searched: Outlook mobile Prepare Up Next Copilot reminders disable app configuration permission sign in send booking edit. Read Copilot settings and Outlook iOS/Android Intune app configuration; searched the full latter page for Up Next, Prepare, 529850 and Copilot, with no matches. | Fix: Add https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune to sources for the app-configuration reference explicitly mentioned in controls[2].note.
 -->

@@ -103,15 +103,17 @@ changes:
     note: "Corrected Why it matters and Risk assessment: exclusion stops the sync app uploading new folders and files but does not remove existing cloud content; removed unsupported claims about developer folders, version history and Purview."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-05"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
+  claims: 63
+  confirmed: 62
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -214,9 +216,9 @@ cost: Low. The OneDrive service description lists sync and IT admin features in 
 impact: Low. Only users who exclude folders, or devices given a folder rule, notice a change; developers with tool folders inside OneDrive are the main group.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing; Cost and licensing; rationale: cost / licensing: Folder exclusion is an included option inside the licensed OneDrive product. | Found: OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan. ... Sync features | Yes | Yes | Yes | Yes | Yes | Yes | Fix: Keep model included. Prepend to the licensing notes and Cost and licensing: 'OneDrive is included in Microsoft 365 and Office 365 plans and SharePoint plans, and can also be purchased as a standalone plan.' Keep the existing narrower statement about no folder-exclusion-specific terms. | Source: https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits this optional folder-exclusion capability. | Found: action: prepare; defaultState: user-opt-in. Assessment scale: review is 'an optional capability, or a new control, that changes nothing until an admin or maker chooses it. Check fit.' | Fix: Change action from prepare to review: this low-risk optional capability offers a configuration decision, rather than requiring tenants to prepare for changed existing syncing behaviour.
+- [supported, minor] front matter: licensing.model; Cost and licensing / licensing: Folder exclusion is an included option inside the licensed OneDrive product. | Found: OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan. | Fix: Keep model included. Prepend to licensing.notes and Cost and licensing: 'OneDrive is included in Microsoft 365 and Office 365 plans and SharePoint plans, and can also be purchased as a standalone plan.' Retain the narrower statement about no folder-exclusion-specific terms. | Source: https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits this low-risk optional folder-exclusion capability. | Found: action: prepare; defaultState: user-opt-in; risk: low. The assessment scale defines review as 'an optional capability, or a new control, that changes nothing until an admin or maker chooses it. Check fit.' | Fix: Change action from prepare to review: this low-risk optional capability offers a configuration decision, and no source says it changes existing folder syncing without a user choice or administrator rule.
 -->

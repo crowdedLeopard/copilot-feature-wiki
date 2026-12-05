@@ -109,7 +109,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 75 statements contradicted, 2 unconfirmed; taken offline until corrected"
   - date: "2026-12-05"
     note: "Corrected the licensing checklist step to allow agent-only licences, dropped an unsupported claim about Zendesk content changes and the identity-mapping risk wording, and added two Learn sources for the admin paths."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 2
+verification:
+  status: "verified-with-gaps"
+  date: "2026-12-05"
+  version: 2
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 75
+  confirmed: 74
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "e2a7a7e360b7ac742277b8186b5671a4"
 ---
 
 ## What's changing
@@ -210,4 +224,10 @@ Microsoft documents a **Copilot Visibility** toggle on **Your Connections** for 
 risk: Low. Nothing is indexed until an AI administrator creates a connection, and the default shows articles only to people with access in Zendesk. Choosing Everyone is what would widen access.
 cost: Low. Microsoft says indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences; Copilot grounding needs the Microsoft 365 Copilot add-on or Microsoft 365 E7. The real cost is admin and Zendesk set-up time.
 impact: Low. Only tenants that deploy the connector see a change, and staged rollout can limit it to a pilot group; users then find help articles in Copilot and Microsoft Search.
+-->
+
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist's connection-state and service-health monitoring step has no corresponding controls-table row. | Found: Watch the Connection state column for Failed; permanent crawl failures also appear on the service health dashboard under Issues. The table covers creation, access permissions, identity mapping, properties and staged rollout, not monitoring. | Fix: The After rollout monitoring step has no controls-table row. Remove the bullet beginning 'Watch the Connection state column' to resolve the checklist/table mismatch without adding a control row.
 -->

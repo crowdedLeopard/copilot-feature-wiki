@@ -103,15 +103,17 @@ changes:
     note: "Corrected the domain exclusion scope to files uploaded to external domains using the Microsoft Edge browser, and narrowed the data exposure line to the page's wording on which excluded activities don't generate alerts."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-29"
+  status: "verified-with-gaps"
+  date: "2026-12-05"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -211,4 +213,10 @@ All exclusion settings sit under one tenant-wide **Global exclusions** page and 
 risk: Low. Exclusions only remove activity from risk scoring; the exposure is that a broad keyword or path now matching removable-media copies or browsing hides activity an analyst would want to see.
 cost: Low. Insider Risk Management is included in the plans the Microsoft Purview service description lists, such as Microsoft 365 E5; reviewing exclusion lists is an indirect administrative cost, and Microsoft has not published a separate price or meter for these exclusions.
 impact: Low. Only Insider Risk Management administrators and the analysts who triage its alerts notice the change, through which activities are scored and alerted.
+-->
+
+<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters; Scope; controls[].scope; controls[0].note; Governance controls / applicability: Global exclusions apply across all IRM policies in the tenant and therefore affect policy-scoped users. | Found: These types of exclusions apply to every trigger and indicator for all policies that you create within a tenant. | Fix: Add https://learn.microsoft.com/purview/insider-risk-management-settings-detection-groups to sources and cite it for the statement that global exclusions apply to all policies within a tenant. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-detection-groups
 -->

@@ -37,14 +37,14 @@ sources:
   - title: "Manage flows in Microsoft Teams"
     url: "https://learn.microsoft.com/power-automate/teams/teams-app-home"
     kind: "learn"
+  - title: "Use app centric management to manage access to apps"
+    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
+    kind: "learn"
   - title: "Whether the Workflows app is allowed or blocked for the organisation (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
     kind: "learn"
   - title: "Whether the Workflows app is allowed or blocked for the organisation (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps"
-    kind: "learn"
-  - title: "Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one) (Teams admin center)"
-    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
     kind: "learn"
 videos: []
 related: ["m365-ai-workflows-in-teams-workflows-app-and-sharepoint-document-libraries","app-management"]
@@ -75,7 +75,7 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app id> -AppAssignmentType UsersAndGroups -OperationType Add -Groups <group id>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps"
-    note: "App availability changes take up to 24 hours to take effect; in rare cases, changes can take up to six days to reflect in the client. Governs the app, not the AI option within it."
+    note: "This route requires app-centric management. App availability changes take up to 24 hours to take effect; in rare cases, changes can take up to six days to reflect in the client. Governs the app, not the AI option within it."
 confidence: "low"
 created: "2026-12-05"
 updated: "2026-12-05"
@@ -89,19 +89,23 @@ changes:
     note: "Corrected the Workflows app block command, the availability timing (up to six days in rare cases), the admin role wording, the summary's licensing wording, and narrowed unsupported claims about data passed to AI, review and posting."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-05"
+    note: "Added that the Users and groups availability route requires app-centric management, and how non-migrated and migrated tenants allow the Workflows app."
+  - date: "2026-12-05"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-05"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
+  claims: 50
+  confirmed: 49
   unconfirmed: 0
   contradicted: 1
-  attempts: 2
-  hash: "2a2c78139cc8e4c8094cee03e961be49"
+  attempts: 3
+  hash: "0ba213296db77a3416375aef0ffe5eae"
 ---
 
 ## What's changing
@@ -160,7 +164,7 @@ Microsoft has not stated whether the option appears for all workflow builders on
 
 ### At rollout
 - Ask workflow owners who adopt the option to test each AI-generated field with several real inputs before turning the workflow on.
-- Limit Workflows app availability to specific users or groups through the app's Users and groups tab if you want a pilot.
+- Limit Workflows app availability to specific users or groups through the app's Users and groups tab if you want a pilot; this route requires app-centric management.
 
 ### After rollout
 - Ask the help desk to log reports of incorrect automated posts from workflows in the first weeks, and trace each to its workflow owner.
@@ -175,11 +179,13 @@ Microsoft has not stated whether the option appears for all workflow builders on
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide switch for AI-generated workflow field values</strong><br><small>Tenant</small><br><small class="controls__note">No switch for this option is documented as of December 2026. Use the Workflows app controls below, which act on the whole app.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether the Workflows app is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Acts on the whole Workflows app. The reference's examples describe both true and false as unblocking; use the admin UI to block the app rather than treating either example as a verified blocking command.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one)</strong><br><small>Group</small><br><small class="controls__note">App availability changes take up to 24 hours to take effect; in rare cases, changes can take up to six days to reflect in the client. Governs the app, not the AI option within it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType UsersAndGroups -OperationType Add -Groups &lt;group id&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one)</strong><br><small>Group</small><br><small class="controls__note">This route requires app-centric management. App availability changes take up to 24 hours to take effect; in rare cases, changes can take up to six days to reflect in the client. Governs the app, not the AI option within it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType UsersAndGroups -OperationType Add -Groups &lt;group id&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 Microsoft Learn documents no setting that turns AI-generated field values on or off separately (December 2026). The documented app controls act on the whole Workflows app in Teams: Learn states the app must be enabled for flow creation in Teams to work, so blocking it removes more than the AI option. Microsoft recommends the Teams Administrator role for managing apps in the Teams admin center; some administrators with higher-privilege roles can also manage apps. App availability changes take up to 24 hours to take effect; in rare cases, changes can take up to six days to reflect in the client.
+
+To allow the Workflows app, tenants not migrated to unified app management must allow it in both the Teams admin center and Microsoft 365 admin center > Integrated apps; migrated tenants can allow it in either admin centre.
 
 ## Open questions
 
@@ -198,5 +204,5 @@ impact: Medium. People who build workflows in the Teams Workflows app notice it,
 <!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].ui; Governance guidance: At rollout; Governance controls table / admin-path: Administrators can set Workflows app access using the stated Manage apps > app > Users and groups > Availability > Edit availability > Available to route without migration qualifications. | Found: All organizations don't have the app centric management feature available. If your organization isn't migrated to unified app management, allow apps and Copilot agents in Teams admin center and under the Integrated apps page in Microsoft 365 admin center. | Fix: Keep the documented controls[2].ui path, but prepend to controls[2].note and the At rollout pilot instruction: 'This route requires app-centric management.' Add to Governance controls: 'To allow the Workflows app, tenants not migrated to unified app management must allow it in both the Teams admin center and Microsoft 365 admin center > Integrated apps; migrated tenants can allow it in either admin centre.' These qualifications are stated at https://learn.microsoft.com/microsoftteams/app-centric-management. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
+- [contradicted, blocker] Governance controls: final paragraph / admin-path: Microsoft 365 admin center > Integrated apps is the navigation route to the Integrated apps page. | Found: From the left navigation bar, select ... Show all, and then select Settings to expand it. Under Settings, select Integrated apps. | Fix: Replace 'Microsoft 365 admin center > Integrated apps' with 'Microsoft 365 admin center > Show all > Settings > Integrated apps'. Add https://learn.microsoft.com/microsoft-365/admin/manage/manage-addins-in-the-admin-center?view=o365-worldwide to sources for this navigation route; retain the existing unified-app-management qualification. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/manage-addins-in-the-admin-center?view=o365-worldwide
 -->
