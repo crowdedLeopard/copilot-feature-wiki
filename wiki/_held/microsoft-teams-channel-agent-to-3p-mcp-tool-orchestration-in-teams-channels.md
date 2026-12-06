@@ -91,18 +91,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 81 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-28"
+  status: "held"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 85
+  claims: 81
+  confirmed: 80
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "a5c41ccd048d20deb8ad820e0bfbe855"
 ---
 
@@ -209,4 +211,10 @@ The Channel Agent page also describes a toggle at Teams admin center > Teams app
 risk: Medium. Channel Agent would call third-party servers (GitHub, Asana, Atlassian) and Learn documents no setting specific to that; the notice says nothing changes unless admins enable it.
 cost: Medium. Microsoft's notice MC1182703 requires a Microsoft 365 Copilot licence for each user; no separate meter or price for this feature is stated.
 impact: Low. Microsoft's notice says there is no impact unless tenant admins enable it, and rollout is paused, so only an opted-in group of Copilot-licensed users would notice.
+-->
+
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].ui; controls[1].note; Governance guidance: At rollout / admin-path: The page gives Teams admin center > Teams apps > Manage apps > Channel Agent > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to as its user-availability control, omitting the prerequisite for non-unified tenants. | Found: If your organization isn't migrated to unified app management, allow apps and Copilot agents in Teams admin center and under the Integrated apps page in Microsoft 365 admin center. | Fix: Keep the printed Teams admin center path, whose labels are supported by the app-centric page and the Channel Agent setup page. Add to controls[1].note and the pilot instruction: 'For tenants not migrated to unified app management, allow the app in both Teams admin center and the Integrated apps page in Microsoft 365 admin center; for migrated tenants, either admin centre can be used.' Cite https://learn.microsoft.com/microsoftteams/app-centric-management. This is a prerequisite, not a replacement path or a request for another control row. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
 -->

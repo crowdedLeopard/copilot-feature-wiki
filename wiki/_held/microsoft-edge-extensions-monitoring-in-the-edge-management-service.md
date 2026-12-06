@@ -117,19 +117,23 @@ changes:
     note: "Corrected policy precedence (GPO/MDM wins by default, reversible with EdgeManagementPolicyOverridesPlatformPolicy; Intune policies have no priority), kept the two monitoring toggles distinct, and dropped a console-only claim."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 74 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Removed the claim that there is no spending control to set, and dropped the policy-precedence check from the Before rollout checklist; the precedence explanation remains in the notes."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 72
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 2
-  hash: "c564fd5c70ee9700f5da2facad973ffd"
+  claims: 87
+  confirmed: 85
+  unconfirmed: 0
+  contradicted: 2
+  attempts: 3
+  hash: "a02209d208e435610b5363537832bb66"
 ---
 
 ## What's changing
@@ -168,7 +172,7 @@ The price of the view is data. Extensions monitoring requires **Enable monitorin
 
 Microsoft has not published a licence for extensions monitoring. The management service's own page (Get started with configuration policies) lists as prerequisites Microsoft Edge 115.0.1901.7 or greater, the Microsoft Edge Administrator role and a supported operating system, and names no licence. Microsoft's Edge for Business recommended configuration page lists configuring the Microsoft Edge management service among the steps "to get the most out of your E3 license"; that is a recommendation, not a statement of which licence entitles a tenant to the service.
 
-No meter or charge for this feature is published at the time of writing (December 2026), so there is no spending control to set. The indirect cost is administrator time to review the inventory, the per-version risk scores and the request queue. Learn also notes that creating an Intune-type configuration policy needs an Intune licence, while extension requests are available only with Cloud policies.
+No meter or charge for this feature is published at the time of writing (December 2026). The indirect cost is administrator time to review the inventory, the per-version risk scores and the request queue. Learn also notes that creating an Intune-type configuration policy needs an Intune licence, while extension requests are available only with Cloud policies.
 
 ## Scope
 
@@ -183,7 +187,7 @@ No meter or charge for this feature is published at the time of writing (Decembe
 
 ### Before rollout
 - Decide with the privacy owner which option of the **Enable version monitoring** toggle to use, since it sets DiagnosticData to optional data across the tenant and one option also sends URL data.
-- Check Group Policy and MDM for existing DiagnosticData and ExtensionSettings values on Windows devices, and check the effective precedence: by default, conflicting GPO or MDM settings override management service settings; EdgeManagementPolicyOverridesPlatformPolicy can reverse that precedence.
+- Check Group Policy and MDM for existing DiagnosticData and ExtensionSettings values on Windows devices.
 - Decide which Cloud configuration policies should accept requests for blocked extensions, and who answers them.
 
 ### At rollout
@@ -231,7 +235,7 @@ impact: Low. Edge administrators see the new page; users notice only if administ
 <!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing / cost: Because no meter or charge is published, there is no spending control to set. | Found: Searched: "Edge management service" "Extensions monitoring" "spending"; "Edge management service" "extensions monitoring" "pricing". Read feature, prerequisites and recommended configuration pages. No passage states that an unpublished meter means there is no spending control. | Fix: Remove ', so there is no spending control to set'. Keep the supported sentence: 'No meter or charge for this feature is published at the time of writing (December 2026).'
+- [contradicted, blocker] Risk assessment: Autonomy & actions; controls[2].note / behaviour: The Force option automatically installs the selected extension. | Found: On Windows instances, apps and extensions from outside the Microsoft Edge Add-ons website can only be forced installed if the instance is joined to a Microsoft Active Directory domain or joined to Microsoft Azure Active Directory®. | Fix: Add to the Force sentence and controls[2].note: 'On Windows, force-installing extensions from outside the Microsoft Edge Add-ons website requires the device to be joined to a Microsoft Active Directory domain or Microsoft Azure Active Directory.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings, which is already a source. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; controls table / consistency: The checklist asks administrators to check effective policy-source precedence, but that control has no dedicated table row. | Found: check the effective precedence ... EdgeManagementPolicyOverridesPlatformPolicy can reverse that precedence. The table's five rows govern inventory, requests, extension installation, diagnostic data and blocked-extension feedback. | Fix: The Before rollout step 'check the effective precedence' has no corresponding control row for EdgeManagementPolicyOverridesPlatformPolicy; it is mentioned only in the installation row's note. Remove that checklist instruction while retaining the documented precedence explanation.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells administrators to set email notifications, but the controls table has no row for that control. | Found: set the email notification for incoming requests if the team works from email. ... Whether users covered by a configuration policy can request blocked extensions | Fix: Remove ', and set the email notification for incoming requests if the team works from email' from the At rollout checklist bullet. Keep the existing note that email notifications can be configured on the Requests tab; do not add a control row.
 -->

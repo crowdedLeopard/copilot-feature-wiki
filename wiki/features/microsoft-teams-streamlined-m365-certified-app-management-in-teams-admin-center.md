@@ -95,15 +95,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -200,9 +202,11 @@ cost: Low. The only cost the sources show is admin time to review apps; a Teams 
 impact: Low. Teams administrators notice first; users see a change only when an admin alters which third-party apps are available.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: Each user needs a Teams licence before using Teams. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Qualify the licensing sentence and repeated notes as: 'Except for joining Teams meetings anonymously, each user in your organization needs a Teams licence before using Teams.' The exception does not change the licence needed to use the apps discussed here. | Source: https://learn.microsoft.com/microsoftteams/user-access
-- [supported, minor] Governance guidance: After rollout / record: Microsoft says further unified-management changes will come with at least 60 days' notice. | Found: 3. Phase 3 – Automatic Unification (Future) ... We will inform customers of the timeline and additional details at least 60 days in advance before this phase begins. | Fix: Replace the last After rollout bullet with: 'Re-read MC796790 and the Learn page for the unified management phases; Microsoft says it will announce the timeline and additional details for Phase 3 automatic availability unification at least 60 days before that phase begins.'
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The bulk third-party app control is at Teams admin center > Teams apps > Manage apps > Actions > Org-wide app settings > Third-party apps. | Found: On Manage apps page, under the Actions menu, select Org-wide app settings. ... Under Third-party apps, a single control manages the bulk availability of both the new and existing third-party agents and apps. | Fix: Complete the path as 'Teams apps > Manage apps > Actions > Org-wide app settings > Third-party apps > Let users install and use available apps by default'. The final toggle label is documented at https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability, already in sources. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: Each user needs a Teams licence before using Teams. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Replace the licensing sentence and repeated notes with 'Except for joining Teams meetings anonymously, each user in your organisation needs a Teams licence before using Teams.' The exception does not change entitlement for the apps discussed here. | Source: https://learn.microsoft.com/microsoftteams/user-access
+- [supported, minor] Cost and licensing: second paragraph / licensing: Third-party SaaS subscriptions can be bought from AppSource or the Manage apps page. | Found: A license is available for purchase from AppSource and in the Microsoft Teams admin center. ... We’re retiring the embedded purchasing, subscription management, and license management experiences for third-party apps in Microsoft Teams and the Teams admin center. | Fix: Replace the last clause with 'Learn says some third-party Teams apps need a paid SaaS subscription. The same page says Microsoft is retiring embedded purchasing, subscription management and licence management in Teams and Teams admin center, and directs purchasing to Microsoft Marketplace and subscription and licence management to Microsoft 365 admin center.' The page still documents AppSource and Manage apps purchases but gives no retirement date. | Source: https://learn.microsoft.com/microsoftteams/purchase-third-party-apps
+- [supported, minor] Governance guidance: After rollout / record: Microsoft says further unified-management changes will come with at least 60 days' notice. | Found: 3. Phase 3 – Automatic Unification (Future) ... We will inform customers of the timeline and additional details at least 60 days in advance before this phase begins. | Fix: Replace the last After rollout bullet with 'Re-read MC796790 and the Learn page for the unified management phases; Microsoft says it will announce the timeline and additional details for Phase 3 automatic availability unification at least 60 days before that phase begins.'
 -->

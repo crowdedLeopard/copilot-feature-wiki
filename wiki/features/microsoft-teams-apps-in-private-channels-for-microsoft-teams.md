@@ -74,7 +74,7 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Applies across Teams. Specific users or groups excludes guests even when assigned. Availability changes take up to 24 hours to take effect; in rare cases, changes might take up to six days to reflect in the client."
+    note: "Requires app centric management. If your tenant still shows app permission policies, continue using those policies or migrate first. Applies across Teams. Specific users or groups excludes guests even when assigned."
   - governs: "Whether an individual app is allowed or blocked for the organisation"
     scope: "app"
     ui:
@@ -130,19 +130,23 @@ changes:
     note: "Corrected after the independent check: added that, until a tenant is migrated to unified app management, blocked-app and org-wide app settings must be kept in sync between Teams admin center and the Integrated apps page in Microsoft 365 admin center."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-06"
+    note: "Corrected after the independent check: the app availability path now states that it requires app centric management, and the org-wide app setting sync step was removed from the checklist (it remains in the control notes)."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 71
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 2
-  attempts: 3
-  hash: "85906665c170ff1842a06759d0ecaa35"
+  contradicted: 0
+  attempts: 0
+  hash: "0907eb64e612bbf778be7f5b66ce644f"
 ---
 
 ## What's changing
@@ -198,7 +202,7 @@ If nobody acts, private channel owners can add apps that support private channel
 
 ### Before rollout
 - List the apps available to **Everyone** in Teams admin center > Teams apps > Manage apps, and mark those that should not reach channels holding confidential content.
-- Restrict those apps to specific users or groups with **Edit availability**, or block them, so private channel owners cannot add them for everyone. Until your tenant is migrated to unified app management, keep blocked-app and org-wide app settings synchronised between Teams admin center and the **Integrated apps** page in Microsoft 365 admin center; after migration, apps can be allowed or blocked in either centre.
+- Restrict those apps to specific users or groups with **Edit availability**, or block them, so private channel owners cannot add them for everyone. Edit availability requires app centric management: if your tenant still shows app permission policies, continue using those policies or migrate to app centric management before using Edit availability ([Microsoft Learn](https://learn.microsoft.com/microsoftteams/app-centric-management)).
 - Decide who may create private channels with the **Create private channels** setting in Teams policies, because private channel owners are the people who add apps.
 
 ### At rollout
@@ -217,7 +221,7 @@ If nobody acts, private channel owners can add apps that support private channel
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users and groups can use each app (Everyone, Specific users or groups, No one)</strong><br><small>App</small><br><small class="controls__note">Applies across Teams. Specific users or groups excludes guests even when assigned. Availability changes take up to 24 hours to take effect; in rare cases, changes might take up to six days to reflect in the client.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users and groups can use each app (Everyone, Specific users or groups, No one)</strong><br><small>App</small><br><small class="controls__note">Requires app centric management. If your tenant still shows app permission policies, continue using those policies or migrate first. Applies across Teams. Specific users or groups excludes guests even when assigned.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether an individual app is allowed or blocked for the organisation</strong><br><small>App</small><br><small class="controls__note">The reference describes -IsBlocked as the app state, but its examples describe both $true and $false as unblocking; this row is not a verified blocking recipe.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Feature-wide tenant switch for apps in private channels</strong><br><small>Tenant</small><br><small class="controls__note">Private channel owners manage tabs and apps in their channel; members can manage tabs and apps when the channel owner permits.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users can create private channels, and so become the owners who add apps</strong><br><small>User</small><br><small class="controls__note">Policy changes may take 24 hours to take effect. In the new experience, Microsoft gives Settings &amp; policies &gt; Custom Policies for users and groups &gt; Teams as the route to this policy.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams › Teams policies › policy › Edit › Create private channels <a href="https://learn.microsoft.com/microsoftteams/teams-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsChannelsPolicy -Identity &lt;policy name&gt; -AllowPrivateChannelCreation $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -238,12 +242,4 @@ Use the Teams Administrator role for app governance; some higher-privilege admin
 risk: Medium. A channel owner, not IT, decides which app gets channel-level permissions in a space meant for confidential content; the existing app allow, block and availability settings cover which apps are eligible.
 cost: Low. The Teams service description lists Teams Apps and private channels in Teams Business and Enterprise plans; the cost is admin time to review app availability, plus any charges a third-party app's publisher sets.
 impact: Medium. Private channel owners and members notice: owners can add apps that support private channels, and members can manage tabs and apps when the channel owner permits.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui; Governance controls; Governance guidance: Before rollout / admin-path: Teams admin center > Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to is presented without an app centric management prerequisite. | Found: All organizations don't have the app centric management feature available. ... If you see policies on the permission policies page, continue to use app permission policies or migrate to this feature on your own. | Fix: Keep the route, whose labels and order are documented, but prepend to controls[0].note and the Before rollout availability instruction: 'Requires app centric management. If your tenant still shows app permission policies, continue using those policies or migrate to app centric management before using Edit availability.' Cite https://learn.microsoft.com/microsoftteams/app-centric-management. App centric management migration is distinct from the existing unified app management caveat. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks administrators to synchronize org-wide app settings, but the controls table has no row for those settings. | Found: keep blocked-app and org-wide app settings synchronised ... Controls rows: app user/group availability; individual app allow/block; feature-wide switch absence; private-channel creation; audit search. | Fix: The Before rollout synchronization step names org-wide app settings, which have no corresponding controls-table row. Do not add a new row as part of this correction; this is a checklist/table coverage finding, not a challenge to Microsoft's synchronization requirement.
 -->

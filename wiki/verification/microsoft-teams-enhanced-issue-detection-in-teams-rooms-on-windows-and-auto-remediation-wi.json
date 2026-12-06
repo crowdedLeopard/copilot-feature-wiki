@@ -1,0 +1,787 @@
+{
+  "slug": "microsoft-teams-enhanced-issue-detection-in-teams-rooms-on-windows-and-auto-remediation-wi",
+  "roadmapId": 557167,
+  "title": "Microsoft Teams Rooms on Windows: nightly audio, camera and display checks with automatic fixes in Pro Management",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "3 blocking findings (claims 32, 39, 50)"
+    ]
+  },
+  "counts": {
+    "claims": 61,
+    "confirmed": 55,
+    "unconfirmed": 2,
+    "contradicted": 4,
+    "blocker": 3,
+    "major": 2,
+    "minor": 2
+  },
+  "summary": "Hold for corrections to administrator permissions and the nightly-reboot guidance. The role requirement excludes the documented full-access Teams Rooms Pro Manager role and omits the restriction on Administrative Unit-scoped Teams Administrators. A Nightly Reboot disabled incident indicates potentially impaired remediation, not that all remediation is impossible.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Teams and Surface Devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Teams and Surface Devices\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-05-18T22:30:51.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-18T22:30:51\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Why it matters; Scope",
+      "type": "behaviour",
+      "claim": "Teams Rooms on Windows assesses room audio output quality during nightly maintenance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Teams Rooms on Windows now intelligently assess room audio output quality, black or empty camera output, and that the Teams application is displayed correctly during the nightly maintenance window.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The nightly checks assess black or empty camera output.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Teams Rooms on Windows now intelligently assess room audio output quality, black or empty camera output, and that the Teams application is displayed correctly during the nightly maintenance window.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The nightly checks assess whether the Teams application is displayed correctly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Teams Rooms on Windows now intelligently assess room audio output quality, black or empty camera output, and that the Teams application is displayed correctly during the nightly maintenance window.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Pro Management automatically remediates these issues through configuration changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Teams Rooms Pro Management automatically remediates these issues through configuration changes or device resets.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Pro Management can automatically reset devices to remediate these issues.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Teams Rooms Pro Management automatically remediates these issues through configuration changes or device resets.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes common issues resolved through software, configuration changes or device resets during nightly maintenance.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams Rooms Pro Management automatically remediates common issues that can be resolved through software, configuration changes, or device resets during nightly maintenance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope: App version",
+      "type": "date",
+      "claim": "The release notes introduce the feature under app version 5.6.135.0 dated 5/27/2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "### 5.6.135.0 (5/27/2026)\nIntroduced in this update:\nEnhanced issue detection in Teams Rooms on Windows and auto-remediation with Teams Rooms Pro Management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The enhanced diagnostics arrive enabled without an administrator turning them on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+      "quote": "| Enhanced diagnostics | Toggle | Enabled by default. |",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoftteams/rooms/device-settings-available to sources and cite its Device table for defaultState on; it explicitly states that Enhanced diagnostics is enabled by default."
+    },
+    {
+      "n": 17,
+      "where": "What's changing: Camera (Enhanced)",
+      "type": "behaviour",
+      "claim": "Camera (Enhanced) triggers on black or empty video output.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "This ticket triggers when the camera quality produces black or empty video output.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: Camera (Enhanced)",
+      "type": "behaviour",
+      "claim": "Camera (Enhanced) has severity Important.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "Camera (Enhanced) | As part of enhanced diagnostics that run during the nightly maintenance window\nHardware and peripherals | Important | 1440 | 1440",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: Audio (Enhanced); Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Audio (Enhanced) plays a test tone through the conferencing speaker during nightly diagnostics to verify playback.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "As part of enhanced diagnostics that run during the nightly maintenance window, this signal identifies problems affecting audio output and playback quality. A test tone is played through the conferencing speaker to verify successful playback.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: Audio (Enhanced)",
+      "type": "behaviour",
+      "claim": "Audio (Enhanced) has severity Important.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "A test tone is played through the conferencing speaker to verify successful playback. | Hardware and peripherals | Important | 1440 | 1440",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: Display (Enhanced); Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Display (Enhanced) checks Teams window positioning and scaling on front-of-room displays and the console against recommended configuration tolerances.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "this signal validates that Teams application windows are positioned and scaled correctly on front-of-room (FoR) displays and console. It evaluates whether window bounds and scaling align within expected tolerances, based on recommended configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing: Display (Enhanced)",
+      "type": "behaviour",
+      "claim": "Display (Enhanced) has severity Warning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "It evaluates whether window bounds and scaling align within expected tolerances, based on recommended configuration. | Display | Warning | 1440 | 1440",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing: Each is evaluated once a day",
+      "type": "behaviour",
+      "claim": "Camera (Enhanced) has a 1,440-minute polling frequency.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "This ticket triggers when the camera quality produces black or empty video output. | Hardware and peripherals | Important | 1440 | 1440",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing: Each is evaluated once a day",
+      "type": "behaviour",
+      "claim": "Audio (Enhanced) has a 1,440-minute polling frequency.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "A test tone is played through the conferencing speaker to verify successful playback. | Hardware and peripherals | Important | 1440 | 1440",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing: Each is evaluated once a day",
+      "type": "behaviour",
+      "claim": "Display (Enhanced) has a 1,440-minute polling frequency.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "It evaluates whether window bounds and scaling align within expected tolerances, based on recommended configuration. | Display | Warning | 1440 | 1440",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Why it matters; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "An activated unhealthy signal generates an incident with a unique incident ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "When a signal activates and is marked as unhealthy, an incident is generated with a unique incident ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Remediation workflow output is recorded in the incident.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "When triggered, these workflows attempt to run remediations to resolve the issue. Output from these is recorded in the incident for reference.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].ui; Risk assessment; Governance guidance; Governance controls; rationale: risk",
+      "type": "admin-path",
+      "claim": "The tenant-wide disable path is Teams Rooms Pro Management portal > Settings > Signals > signal > Disable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signal-settings",
+      "quote": "In the left navigation of the Microsoft Teams Rooms Pro Management portal, go to Settings > Signals.\nOn the Signal settings page, select one or more signals from the list.\nSelect Disable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn has not documented PowerShell or an API to enable or disable Pro Management signals as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'MicrosoftTeams PowerShell Microsoft Graph Teams Rooms Pro Management signal settings enable disable signals API'. Read signal-settings, signals and portal documentation; returned PowerShell excerpts govern meetings or legacy Skype accounts, not signal settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].scope; controls[0].note; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling a signal turns it off for all applicable devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signal-settings",
+      "quote": "Disabling a signal turns it off for all applicable devices, closing active tickets of the respective signal and prevent further tickets or remediation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Global Administrator can view and modify Settings > Signals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "| Features | Permissions | Global Administrator | Teams Administrator | Teams Devices Administrator | Global Reader |\n| Settings -> Signals | View | ✔ | ✔ |  |  |\n|  | Modify | ✔ | ✔ |  |  |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Teams Administrator can view and modify signal settings without a qualification on its assignment scope.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "Teams Administrator or Teams Devices Administrator assigned to an Administrative Unit (AU), can't access the Teams Rooms Pro Management portal, as AUs aren't currently supported.",
+      "severity": "blocker",
+      "fix": "Qualify the Teams Administrator statements and control note: 'Teams Administrator assignments scoped to an Administrative Unit cannot access the Teams Rooms Pro Management portal.' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac."
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Pro Management portal already receives room-device telemetry and uses it for these health signals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "The Pro Management Portal monitors your Teams devices through granular signals, which are telemetry-based monitors for components that are important to the function of Teams devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "rationale: risk; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The new checks read no new organisational data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms enhanced health diagnostics reads no organizational data privacy camera output'. Read release notes, signals and returned privacy excerpts; none states that these enhanced checks read no new organisational data.",
+      "severity": "major",
+      "fix": "Remove 'and read no new organisational data' from the risk rationale. Retain the documented description of the speaker, camera and display checks without asserting a complete data-access boundary."
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Anyone in or near the room at night will hear the Audio (Enhanced) test tone.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms enhanced diagnostics organizational data camera audio test tone audible volume'. Read signals and returned audio excerpts; Microsoft documents speaker playback, not guaranteed audibility for everyone in or near the room.",
+      "severity": "major",
+      "fix": "Replace the sentence with: 'The Audio (Enhanced) check plays a test tone through the room's conferencing speaker during the nightly maintenance window.'"
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Disabling NightlyReboot is unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/nightly-reboot-disabled-signal",
+      "quote": "Updates or remediations don't run as expected.\nDisabling the NightlyReboot task isn't supported. Teams Rooms on Windows devices run overnight maintenance operations that can require an operating system restart.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "An Intune policy or Group Policy setting can repeatedly disable the NightlyReboot task.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/nightly-reboot-disabled-signal",
+      "quote": "A management policy, such as a Microsoft Intune policy or Group Policy setting, repeatedly disables the task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Change & support; Scope: Prerequisite; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Monitoring indicates missing device telemetry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "This is triggered when Teams Room Pro management portal doesn't receive telemetry from a device\nIn this state, the Teams Room Pro management portal is unable to report the health of the device, deploy updates, operate automatic remediations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "A Nightly Reboot disabled incident means remediation cannot run on the room.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "A Teams Rooms device has been running continuously for two or more days, and the nightly Reboot task is disabled. This can affect scheduling of updates or effectiveness of remediations by the agent.",
+      "severity": "blocker",
+      "fix": "Replace the final After rollout bullet with: 'Watch for Nightly Reboot disabled incidents, which can affect update scheduling or remediation effectiveness, and Monitoring incidents, which mean automatic remediation cannot operate on that room.' Cite https://learn.microsoft.com/microsoftteams/rooms/signals."
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.model; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The enhanced signals are included with Microsoft Teams Rooms Pro.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Features with the ![](../media/mtr-pro-icon.png) icon are available only with Teams Rooms Pro license.\nEnhanced issue detection in Teams Rooms on Windows and auto-remediation with Teams Rooms Pro Management ![](../media/mtr-pro-icon.png)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft Teams Rooms Pro includes Microsoft Teams Rooms Pro Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "The following table shows the services included in each Teams Rooms license.\n| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro |\n| Microsoft Teams Rooms Pro Management |  | ✔ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft documents no separate charge or meter for these enhanced signals.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms Pro Camera Enhanced Audio Enhanced Display Enhanced pricing billing charge meter'. Read rooms-licensing, rooms-release-note and signals; results describe Pro entitlement and device management, not a separate enhanced-signal charge or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Devices",
+      "type": "absence",
+      "claim": "The Android tabs of the signals page do not list the enhanced signals.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Camera (Enhanced), Audio (Enhanced) and Display (Enhanced) in the fetched signals page; read every Android table. These names appear in the Windows table, not the Android video-bar, touch-console or panel tables.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Timing",
+      "type": "behaviour",
+      "claim": "The update-management page gives the typical update maintenance window as 12:00am to 5:00am room local time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/update-management",
+      "quote": "Updates are typically applied during our nightly maintenance window – which is room local time 12:00am – 5:00am.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The License Type column in the portal's Rooms and Inventory views shows device licensing status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "Use your credentials to log into the Pro Management Portal.\nGo to Rooms and Inventory views.\nIn both views, locate the License Type column to see device licensing status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Tickets closed by disabling a signal cannot be reactivated when it is enabled again.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signal-settings",
+      "quote": "Enabling a signal turns it on for all applicable devices. The signal will be evaluated at the next cycle. Tickets previously closed through disabling can't be reactivated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance guidance: At rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist asks readers to check policy controls over NightlyReboot, but the controls table has no corresponding row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check that no Group Policy or Intune policy disables the NightlyReboot scheduled task on room devices\nThe sole controls-table row governs whether each enhanced signal raises tickets and triggers automatic remediation.",
+      "severity": "minor",
+      "fix": "The At rollout checklist step about Group Policy or Intune disabling NightlyReboot has no corresponding controls-table row; remove that checklist step while retaining the documented NightlyReboot explanation in Risk assessment."
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Reset to default restores a signal's service-recommended default state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signal-settings",
+      "quote": "Resetting a signal to default will enable or disable the signal to its default value, as recommended by the Pro service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls: Suppress ticket",
+      "type": "behaviour",
+      "claim": "The device Status tab's Suppress ticket function silences notifications about a particular signal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal",
+      "quote": "The device Status tab provides a consolidated view of the status of a device\nUsing the Suppress ticket functionality, will silence any notification about that particular signal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].note; Governance controls table",
+      "type": "role",
+      "claim": "Changing signal settings requires Global Administrator or Teams Administrator.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "Teams Rooms Pro Manager: Has full access to the Microsoft Teams Rooms Pro Management portal.",
+      "severity": "blocker",
+      "fix": "Replace 'Needs Global Administrator or Teams Administrator' in the control note and rendered table with 'Requires a role with modify rights on Settings > Signals.' Retain the role-table examples with the Administrative Unit qualification, rather than treating those two roles as an exhaustive requirement."
+    },
+    {
+      "n": 51,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "Cost none describes inclusion in Teams Rooms Pro licences already held.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "The following table shows the services included in each Teams Rooms license.\n| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro |\n| Microsoft Teams Rooms Pro Management |  | ✔ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].note; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling a signal closes that signal's active tickets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signal-settings",
+      "quote": "Disabling a signal turns it off for all applicable devices, closing active tickets of the respective signal and prevent further tickets or remediation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].note; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling a signal prevents further tickets or remediation for that signal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signal-settings",
+      "quote": "Disabling a signal turns it off for all applicable devices, closing active tickets of the respective signal and prevent further tickets or remediation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Change & support; Scope: Prerequisite; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Automatic remediation cannot operate while the device is in the Monitoring signal state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "In this state, the Teams Room Pro management portal is unable to report the health of the device, deploy updates, operate automatic remediations or enable execution of remote tasks (for example, collect logs).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A disabled NightlyReboot task can affect maintenance or remediation effectiveness.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "A Teams Rooms device has been running continuously for two or more days, and the nightly Reboot task is disabled. This can affect scheduling of updates or effectiveness of remediations by the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Teams Rooms Basic devices need Teams Rooms Pro to use this enhanced-diagnostics capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Features with the ![](../media/mtr-pro-icon.png) icon are available only with Teams Rooms Pro license.\nEnhanced issue detection in Teams Rooms on Windows and auto-remediation with Teams Rooms Pro Management ![](../media/mtr-pro-icon.png)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams Rooms Basic does not include the Microsoft Teams Rooms Pro Management service plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro |\n| Microsoft Teams Rooms Pro Management |  | ✔ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "What's changing: Each is evaluated once a day",
+      "type": "behaviour",
+      "claim": "Camera (Enhanced) has a 1,440-minute watching period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "This ticket triggers when the camera quality produces black or empty video output. | Hardware and peripherals | Important | 1440 | 1440",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "What's changing: Each is evaluated once a day",
+      "type": "behaviour",
+      "claim": "Audio (Enhanced) has a 1,440-minute watching period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "A test tone is played through the conferencing speaker to verify successful playback. | Hardware and peripherals | Important | 1440 | 1440",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "What's changing: Each is evaluated once a day",
+      "type": "behaviour",
+      "claim": "Display (Enhanced) has a 1,440-minute watching period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+      "quote": "It evaluates whether window bounds and scaling align within expected tolerances, based on recommended configuration. | Display | Warning | 1440 | 1440",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The enhanced-issue-detection release-note entry names no step to turn the checks on.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms Camera Enhanced Audio Enhanced Display Enhanced default enabled signal settings configuration changes resets remediation'. Read the feature entry under release-notes version 5.6.135.0; it describes automatic checks and remediation without an enablement step.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T20:12:59.231Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=557167",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/signals",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/signal-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/update-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/nightly-reboot-disabled-signal",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal#room-detail-status-and-changes",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether each enhanced signal raises tickets and triggers automatic remediation on all applicable devices",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/signal-settings",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Signals",
+          "signal",
+          "Disable"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

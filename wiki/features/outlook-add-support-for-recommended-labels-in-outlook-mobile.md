@@ -43,7 +43,7 @@ sources:
   - title: "Sensitivity labeling and protection in Outlook for iOS and Android in Exchange Online"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/sensitive-labeling-and-protection-outlook-for-ios-android"
     kind: "learn"
-  - title: "Whether a sensitivity label is recommended or applied automatically to email that matches its conditions (PowerShell)"
+  - title: "Client-side sensitivity label conditions and recommendation settings (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label?view=exchange-ps"
     kind: "learn"
   - title: "Which users and mailboxes receive the labels, and so see recommendations (PowerShell)"
@@ -52,7 +52,7 @@ sources:
 videos: []
 related: ["sensitivity-labels","outlook-data-loss-prevention-dlp-policy-tips-and-override-for-outlook-mobile","microsoft-purview-compliance-portal-dlp-policy-tip-support-in-outlook-mobile-491016","sensitive-information-types","classifiers"]
 controls:
-  - governs: "Whether a sensitivity label is recommended or applied automatically to email that matches its conditions"
+  - governs: "Client-side sensitivity label conditions and recommendation settings"
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
@@ -62,7 +62,7 @@ controls:
       kind: "powershell"
       call: "Set-Label -Identity <ComplianceRuleIdParameter> -Conditions <MultiValuedProperty>"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label?view=exchange-ps"
-    note: "Needs the label's Emails scope. On this page the admin picks sensitive info types or trainable classifiers, and can choose to recommend the label instead of applying it."
+    note: "Needs the label's Emails scope. The PowerShell call configures automatic-labelling conditions; the cited reference does not document using it to choose recommended versus automatic mode."
   - governs: "Which users and mailboxes receive the labels, and so see recommendations"
     scope: "user"
     ui:
@@ -83,19 +83,23 @@ changes:
     note: "New briefing for the Android roadmap item: recommended and automatic sensitivity labels in Outlook for Android, with the label and publishing-policy controls and the gap in Learn's version table."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 57 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: the Set-Label row now describes label conditions and notes the reference does not document choosing recommended versus automatic mode; removed unsupported 'no new data reach' and 'no change to sign-in' statements; completed the auto-labelling policies path."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 54
-  unconfirmed: 3
+  claims: 62
+  confirmed: 61
+  unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "6bd2ee655ff884b15c27495db422cac8"
+  attempts: 0
+  hash: "59b3e4c1b77f5d667c29a18876ec9ac3"
 ---
 
 ## What's changing
@@ -115,11 +119,11 @@ The roadmap item ties the behaviour to automatic or recommended labelling that a
 ## Risk assessment
 
 **Data exposure**
-- No new data reach: the feature checks the message being written against conditions an administrator set on the label (sensitive info types or trainable classifiers). Where a label applies encryption or markings, mobile email gains protection it lacked when unlabelled.
+- The feature checks the message being written against conditions an administrator set on the label (sensitive info types or trainable classifiers). Where a label applies encryption or markings, mobile email gains protection it lacked when unlabelled.
 - Users can reject a recommended or automatic client-side label, so sensitive mail can still leave unlabelled. Service-side auto-labelling policies label email processed by Exchange Online without the user interacting.
 
 **Security & identity**
-- No change to sign-in or identity. Where an applied label encrypts, Exchange Online applies the encryption after send, not the Android app.
+- Where an applied label encrypts, Exchange Online applies the encryption after send, not the Android app.
 
 **Autonomy & actions**
 - An automatic label is applied without user action, according to the roadmap item. A label that restricts forwarding or encrypts changes what recipients can do with the message; the label's **Auto-labeling for files and emails** setting decides whether it is recommended or applied (row 1).
@@ -169,7 +173,7 @@ The roadmap item ties the behaviour to automatic or recommended labelling that a
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a sensitivity label is recommended or applied automatically to email that matches its conditions</strong><br><small>Tenant</small><br><small class="controls__note">Needs the label's Emails scope. On this page the admin picks sensitive info types or trainable classifiers, and can choose to recommend the label instead of applying it.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Sensitivity labels › label › Edit label › Auto-labeling for files and emails <a href="https://learn.microsoft.com/purview/apply-sensitivity-label-automatically" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;ComplianceRuleIdParameter&gt; -Conditions &lt;MultiValuedProperty&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-label?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Client-side sensitivity label conditions and recommendation settings</strong><br><small>Tenant</small><br><small class="controls__note">Needs the label's Emails scope. The PowerShell call configures automatic-labelling conditions; the cited reference does not document using it to choose recommended versus automatic mode.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Sensitivity labels › label › Edit label › Auto-labeling for files and emails <a href="https://learn.microsoft.com/purview/apply-sensitivity-label-automatically" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-Label -Identity &lt;ComplianceRuleIdParameter&gt; -Conditions &lt;MultiValuedProperty&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-label?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users and mailboxes receive the labels, and so see recommendations</strong><br><small>User</small><br><small class="controls__note">The Create policy configuration selects the labels and the users and groups. AddExchangeLocation adds mailboxes when ExchangeLocation isn't All. Allow 24 hours for changes.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Publishing policies › Publish label <a href="https://learn.microsoft.com/purview/create-sensitivity-labels" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-LabelPolicy -Identity &lt;PolicyIdParameter&gt; -AddExchangeLocation &lt;mailbox&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -178,7 +182,7 @@ Neither control is specific to Android: the auto-labelling setting lives on the 
 
 Learn lists the Information Protection role groups, or a role group with the Sensitivity Label Administrator role, for creating and configuring labels. The PowerShell cmdlets run in Security & Compliance PowerShell.
 
-Service-side auto-labelling policies, configured in the Microsoft Purview portal under **Information Protection > Policies > Auto-labeling policies**, label email processed by Exchange Online without depending on the app version, but Learn says they don't support recommended labelling and are licensed separately from client-side labelling.
+Service-side auto-labelling policies, configured in the Microsoft Purview portal under **Solutions > Information Protection > Policies > Auto-labeling policies**, label email processed by Exchange Online without depending on the app version, but Learn says they don't support recommended labelling and are licensed separately from client-side labelling.
 
 ## Open questions
 
@@ -194,12 +198,11 @@ cost: Low. Client-side auto-labelling is included with Microsoft 365 E5, E5 Comp
 impact: Medium. Android users in organisations that use recommended or automatic labels start to see label prompts or labels applied to the email they write.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].api / command: Set-Label -Identity <ComplianceRuleIdParameter> -Conditions <MultiValuedProperty> selects whether a matching label is recommended or automatically applied. | Found: Searched: 'Set-Label Conditions recommended automatic labeling mode recommend settings'; read Set-Label and apply-sensitivity-label-automatically. Conditions is documented for automatic labeling, but no passage documents this call selecting recommendation versus automatic mode. | Fix: Keep the call, but narrow controls[0].governs to 'Client-side sensitivity label conditions and recommendation settings' and add to its note: 'The PowerShell call configures automatic-labelling conditions; the cited reference does not document using it to choose recommended versus automatic mode.' Apply the same wording to the rendered row.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: This feature introduces no new data reach. | Found: Searched: 'Outlook Android recommended sensitivity labeling no new data access identity sign in'; read the roadmap, apply-sensitivity-label-automatically and the Outlook mobile sensitivity-label page. None states that this feature introduces no new data access. | Fix: Remove 'No new data reach:' from the Data exposure bullet; retain the description of checking the message against configured label conditions.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature makes no change to sign-in or identity. | Found: Searched: 'Outlook Android recommended sensitivity labeling no new data access identity sign in'; read the roadmap, apply-sensitivity-label-automatically and the Outlook mobile sensitivity-label page. None states that sign-in or identity is unchanged. | Fix: Remove 'No change to sign-in or identity.' Retain the independently documented statement about Exchange Online encryption.
+- [unsupported, major] Risk assessment: Data exposure, first bullet / behaviour: This Android feature checks the message against label conditions using sensitive information types or trainable classifiers. | Found: Searched: Outlook Android recommended automatic sensitivity labels sensitive information types trainable classifiers 557254. Read auto-labeling, versions and mobile-labeling pages; the label editor supports both, but no passage confirms this new Android feature's detection engines. | Fix: Replace the first sentence of the first Data exposure bullet with 'The roadmap says the feature recommends or automatically applies a label when the message contains sensitive information and administrators have enabled automatic or recommended labelling.' Keep Android condition-type support as an open question.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / admin-path: Service-side policies are configured under Microsoft Purview portal > Information Protection > Policies > Auto-labeling policies. | Found: Microsoft Purview portal → Information Protection → Policies → Auto-labeling policies | Fix: Complete the prose route with the documented navigation entry: 'Microsoft Purview portal > Solutions > Information Protection > Policies > Auto-labeling policies'. The Solutions > Information Protection entry is documented at https://learn.microsoft.com/purview/create-sensitivity-labels. | Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically
+- [supported, minor] summary; What's changing; Scope / record: The same capability for iOS is a separate roadmap item, 557253. | Found: Record 557253: "title": "Outlook: Add support for Recommended Labels in Outlook mobile"; "platforms": ["iOS"]. Its description matches record 557254. | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=557253 to sources, titled 'Outlook: Add support for Recommended Labels in Outlook mobile', with kind 'roadmap'.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft Purview portal > Solutions > Information Protection > Publishing policies > Publish label opens the configuration used to publish labels to users and groups. | Found: Solutions > Information Protection > Publishing policies. ... select Publish label to start the Create policy configuration. ... On the Choose sensitivity labels to publish page, select the Choose sensitivity labels to publish link. | Fix: Extend controls[1].ui.path to 'Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish > Choose sensitivity labels to publish'. Keep the note that the Create policy configuration selects the labels and users and groups; the cited instructions leave the remaining wizard prompts to the UI. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
 -->

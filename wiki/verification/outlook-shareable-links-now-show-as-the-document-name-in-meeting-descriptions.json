@@ -4,37 +4,39 @@
   "title": "Outlook for Android: shareable file links show the document name in meeting descriptions",
   "status": "held",
   "date": "2026-12-06",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
-  "notes": [],
+  "notes": [
+    "claim 46: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
   "hold": {
     "reason": "failed",
     "since": "2026-12-06",
     "reasons": [
-      "1 blocking finding (claim 29)"
+      "1 blocking finding (claim 47)"
     ]
   },
   "counts": {
-    "claims": 47,
-    "confirmed": 45,
-    "unconfirmed": 1,
-    "contradicted": 1,
+    "claims": 48,
+    "confirmed": 46,
+    "unconfirmed": 2,
+    "contradicted": 0,
     "blocker": 1,
-    "major": 1,
+    "major": 0,
     "minor": 1
   },
-  "summary": "Hold: the statement that the feature acts only when a user changes permissions conflicts with the automatic display change described by Microsoft. The claim about what attendees see also extends beyond the documented Android scope. The roadmap facts, licensing requirements and listed sharing controls are otherwise supported.",
+  "summary": "Hold: the no-cost rating goes beyond the published evidence, which gives Outlook mobile licensing requirements but does not expressly establish that this change has no additional cost. The roadmap facts and sharing controls are supported; the claim that only people adding links notice the change also needs narrowing.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters; Governance guidance; rationale: impact",
+      "where": "title; summary; What's changing; Risk assessment; rationale: impact",
       "type": "record",
-      "claim": "Outlook for Android displays shareable links in meeting descriptions as the document name instead of a URL.",
+      "claim": "Outlook for Android shows shareable links in meeting descriptions as the document name.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "In Outlook for Android, shareable links now automatically show as the document name in meeting descriptions.",
@@ -48,7 +50,7 @@
       "claim": "Users can manage shareable-link permissions directly from the meeting description.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Additionally, users can manage the link permissions on the shareable links directly from the meeting description",
+      "quote": "Additionally, users can manage the link permissions on the shareable links directly from the meeting description, ensuring a more secure file sharing process.",
       "severity": null,
       "fix": null
     },
@@ -56,7 +58,7 @@
       "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft describes the permission-management change as making file sharing more secure.",
+      "claim": "Microsoft describes managing permissions there as making file sharing more secure.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "ensuring a more secure file sharing process.",
@@ -76,17 +78,6 @@
     },
     {
       "n": 5,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is April CY2026.",
@@ -97,29 +88,7 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: platforms; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "Android is the only platform listed on the roadmap item; iOS, Windows, Mac and the web are not listed.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
+      "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap gives no preview date.",
@@ -130,10 +99,65 @@
       "fix": null
     },
     {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; Scope; Open questions",
+      "type": "record",
+      "claim": "Android is the only platform listed in the roadmap record; iOS, Windows, Mac and web are not listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 10,
-      "where": "front matter: defaultState; What's changing; Why it matters",
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-06-09T23:15:32.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-09T23:15:32\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; What's changing; Why it matters; Risk assessment",
       "type": "default",
-      "claim": "The display change is on automatically without administrator action.",
+      "claim": "The document-name display is on and automatic without an administrator enabling this change.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "In Outlook for Android, shareable links now automatically show as the document name in meeting descriptions.",
@@ -141,87 +165,21 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "controls[0]; summary; Risk assessment; Governance controls; Open questions",
+      "n": 13,
+      "where": "What's changing",
       "type": "absence",
-      "claim": "No feature-specific administrator switch, app configuration key, PowerShell command or API to disable the Android display and permission control is documented.",
+      "claim": "Microsoft Learn does not yet describe the Android meeting-description experience.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Outlook Android meeting description shareable links document name disable app configuration PowerShell Graph'; 'Exchange PowerShell Set-OrganizationConfig Outlook Android shareable links meeting description disable permissions'. Read Shareable links and Outlook app configuration; no switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "This Outlook for Android option takes the qualifying subscription already required by the product, so the licensing model is included.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "Commercial Outlook mobile users require a subscription including Office desktop applications, such as Microsoft 365 Apps for enterprise or Office 365 Enterprise E3 or E5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications: Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5",
+      "quote": "Searched: \"Outlook\" \"Android\" \"shareable links\" \"meeting\"; Outlook Android shareable links meeting descriptions document name disable app configuration permissions options. Opened Shareable links in Outlook and Release notes for Outlook mobile; neither describes it.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "E1, F1, A1, Business Basic and Exchange Online-only subscribers may use Outlook mobile on integrated screens of 10.1 inches diagonally or less.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "allowed to use the Outlook mobile app on devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no feature-specific meter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Outlook Android shareable links meeting description licensing price meter link permission options DefaultSharingLinkType'; 'Outlook Android shareable links meeting descriptions separate license pricing charge'. Opened Outlook mobile FAQ and Shareable links in Outlook; no feature meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate charge for this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Outlook Android shareable links meeting descriptions separate license pricing charge'. Opened Outlook mobile FAQ and Shareable links in Outlook; neither publishes a separate charge for Android meeting-description links.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate licence for this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Outlook Android shareable links meeting descriptions separate license pricing charge'. Read Outlook mobile FAQ licensing passage and Shareable links in Outlook; the FAQ gives product subscriptions, not a separate licence for this option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Why it matters; rationale: risk",
+      "where": "What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "Shareable links in Outlook point to files stored on OneDrive or SharePoint.",
+      "claim": "The Shareable links in Outlook page describes shareable links as links to OneDrive or SharePoint files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/email-management/shareable-links-functionality",
       "quote": "if you add a link that points to files that are stored on OneDrive or Microsoft SharePoint, Outlook recognizes the link as shareable",
@@ -229,10 +187,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The existing Shareable links documentation describes shortening pasted document URLs to the file name.",
+      "claim": "The cited Outlook page documents automatically shortening a shared document URL to its file name.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/email-management/shareable-links-functionality",
       "quote": "If you paste the URL for a shared document into the body of an email message, Outlook automatically shortens it to display the name of the file.",
@@ -240,10 +198,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The existing Shareable links documentation describes options to manage who can access a link.",
+      "claim": "The cited Outlook page documents options to manage who can access a shareable link.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/email-management/shareable-links-functionality",
       "quote": "Select the permission information that's displayed in the link to manage which users can access it and the level of their access",
@@ -251,65 +209,54 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Governance guidance",
+      "n": 17,
+      "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this Android meeting-description experience.",
+      "claim": "The Shareable links in Outlook page does not mention Outlook for Android.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Outlook Android meeting description shareable links document name disable app configuration PowerShell Graph'; 'Outlook Android shareable links meeting description licensing price meter link permission options DefaultSharingLinkType'. Read Shareable links and mobile configuration; no account.",
+      "quote": "Searched: Android in the complete fetched Shareable links in Outlook page; no mention. Its instructions instead name Message and File > Office Account > Connected Services.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Shareable links page uses desktop menus, including Message and File > Office Account, and does not mention Android.",
+      "claim": "The cited Outlook page uses desktop labels including Message and File > Office Account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/email-management/shareable-links-functionality",
-      "quote": "Navigate to the Message tab, select Link > Insert Link ... File > Office Account > Connected Services",
+      "quote": "Navigate to the Message tab, select Link > Insert Link ... signed in to an account that's associated with the domain under File > Office Account > Connected Services.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Why it matters",
-      "type": "record",
-      "claim": "The new Android experience lets an organiser manage link permissions from the meeting rather than opening the storage application.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "users can manage the link permissions on the shareable links directly from the meeting description",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Why it matters; Risk assessment; Governance guidance; Governance controls; rationale: risk",
+      "n": 19,
+      "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "applicability",
-      "claim": "Organisation-level SharePoint and OneDrive sharing restrictions set the maximum external sharing available for the linked files, regardless of where their links are presented.",
+      "claim": "Organisation-level SharePoint and OneDrive sharing settings bound sharing of the linked files, including when links are used in Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-      "quote": "These settings control sharing at the organization level. ... Each site has its own sharing setting that you can set independently, though it must be at the same or more restrictive setting as the organization.",
+      "quote": "These settings control sharing at the organization level. You can configure more restrictive settings for specific sites if needed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 20,
       "where": "Risk assessment: Data exposure",
-      "type": "applicability",
+      "type": "behaviour",
       "claim": "Anyone with the link is available only when the external sharing setting is Anyone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-      "quote": "Anyone with the link ... This option is available only if your external sharing setting is set to Anyone.",
+      "quote": "This option is available only if your external sharing setting is set to Anyone.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 21,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The client documented by the Shareable links page does not offer Recipients of this message for a link in a meeting invitation.",
+      "claim": "The cited desktop Outlook page says Recipients of this message is unavailable for links added in meeting invitations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/email-management/shareable-links-functionality",
       "quote": "Q5: Why doesn't the Recipients of this message option appear for a link that's added in a meeting invitation? A5: The option isn't available currently.",
@@ -317,54 +264,43 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 22,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not specified the link types and permission options offered by the Android meeting-description control.",
+      "claim": "Microsoft has not specified which link types and permission options the Android meeting-description control offers.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Outlook Android shareable links meeting description licensing price meter link permission options DefaultSharingLinkType'. Read Shareable links in Outlook, the roadmap record and mobile configuration; no Android-specific options list.",
+      "quote": "Searched: Outlook Android shareable links meeting descriptions document name disable app configuration permissions options; \"Outlook\" \"Android\" \"shareable links\" \"meeting\". Opened Shareable links in Outlook, Outlook app configuration and Outlook mobile release notes; no Android option list.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 23,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap description specifies no new sign-in, identity or permission model.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "shareable links now automatically show as the document name in meeting descriptions. Additionally, users can manage the link permissions on the shareable links directly from the meeting description",
+      "quote": "In Outlook for Android, shareable links now automatically show as the document name in meeting descriptions. Additionally, users can manage the link permissions on the shareable links directly from the meeting description, ensuring a more secure file sharing process.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The feature acts only when a user changes a link's permissions.",
-      "status": "contradicted",
-      "source": "roadmap record",
-      "quote": "In Outlook for Android, shareable links now automatically show as the document name in meeting descriptions.",
-      "severity": "blocker",
-      "fix": "Replace the bullet with: 'The document-name display changes automatically; users can manage link permissions directly from the meeting description.' The existing 'only' also conflicts with What's changing and defaultState: on."
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Change & support; rationale: impact",
-      "type": "behaviour",
-      "claim": "Attendees see a document name instead of a URL, without a restriction to Outlook for Android.",
-      "status": "unsupported",
+      "n": 24,
+      "where": "controls[0]; summary; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No feature-specific Android switch, app configuration key or automation to disable document-name display or link-permission management is documented.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: 'Outlook Android meeting description shareable links document name disable app configuration PowerShell Graph'. Read the roadmap and Shareable links in Outlook; the roadmap specifies Android, not rendering for attendees across clients.",
-      "severity": "major",
-      "fix": "Replace 'Attendees see a document name instead of a URL' and the matching rationale clause with 'In Outlook for Android, shareable links in meeting descriptions show the document name instead of a URL'."
+      "quote": "Searched: Outlook Android shareable links disable Exchange PowerShell app configuration key default link type. Opened Shareable links in Outlook and Outlook app configuration, searched keys for shareable/sharing link/document name/meeting description; no feature switch. Exchange results disable the app.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[1].ui; Governance guidance; Governance controls table",
+      "n": 25,
+      "where": "controls[1].ui; Governance guidance; rendered controls",
       "type": "admin-path",
-      "claim": "SharePoint admin center > Policies > Sharing > External sharing reaches the organisation-level sharing setting.",
+      "claim": "SharePoint admin center > Policies > Sharing > External sharing reaches the organisation sharing level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "In the SharePoint admin center, expand Policies, and then select Sharing. ... Under External sharing, set your sharing level for SharePoint and OneDrive.",
@@ -372,10 +308,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[1].api; Governance controls table",
+      "n": 26,
+      "where": "controls[1].api; rendered controls",
       "type": "command",
-      "claim": "Set-SPOTenant -SharingCapability ExistingExternalUserSharingOnly sets the organisation's sharing level to existing guests.",
+      "claim": "Set-SPOTenant -SharingCapability ExistingExternalUserSharingOnly sets sharing to existing directory guests.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
       "quote": "-SharingCapability ... Determines what level of sharing is available for OneDrive and SharePoint sites. ... ExistingExternalUserSharingOnly - Only guests already in your organization's directory.",
@@ -383,8 +319,8 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[1].note; Scope: Roles; Governance controls",
+      "n": 27,
+      "where": "controls[1].note; Scope; Governance controls",
       "type": "role",
       "claim": "A SharePoint Administrator can change organisation-level SharePoint and OneDrive sharing settings.",
       "status": "supported",
@@ -394,10 +330,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "Site sharing settings can be equally or more restrictive than the organisation setting, not more permissive.",
+      "n": 28,
+      "where": "controls[1].note; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Site sharing settings must be at the same level as the organisation or more restrictive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "Each site has its own sharing setting that you can set independently, though it must be at the same or more restrictive setting as the organization.",
@@ -405,21 +341,21 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[2].ui; Governance guidance; Governance controls table",
+      "n": 29,
+      "where": "controls[2].ui; Governance guidance; rendered controls",
       "type": "admin-path",
-      "claim": "Policies > Sharing > File and folder links in the SharePoint admin center reaches the section for the default sharing link type.",
+      "claim": "SharePoint admin center > Policies > Sharing > File and folder links > Specific people reaches the default Specific people link option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-      "quote": "In the SharePoint admin center, expand Policies, and then select Sharing. ... File and folder links | Specifies options to show by default when a user creates a sharing link. ... Specific people",
-      "severity": "minor",
-      "fix": "The path stops at the correct section. To end at the option recommended by the checklist, change controls[2].ui.path to 'Policies > Sharing > File and folder links > Specific people' and make the rendered table match."
+      "quote": "In the SharePoint admin center, expand Policies, and then select Sharing. ... File and folder links | Specifies options to show by default when a user creates a sharing link. ... Specific people | This option is most restrictive",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[2].api; controls[2].note; Governance controls table",
+      "n": 30,
+      "where": "controls[2].api; controls[2].note; rendered controls",
       "type": "command",
-      "claim": "Set-SPOTenant -DefaultSharingLinkType Direct selects Specific people as the default sharing link type.",
+      "claim": "Set-SPOTenant -DefaultSharingLinkType Direct selects the Specific people default sharing link.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
       "quote": "-DefaultSharingLinkType ... Lets administrators choose the default link type in the sharing dialog box in OneDrive for Business and SharePoint Online. ... Direct - Sets the default sharing link for this site to the Specific people link",
@@ -427,9 +363,9 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[2].note; Governance controls table",
-      "type": "default",
+      "n": 31,
+      "where": "controls[2].note; rendered controls",
+      "type": "behaviour",
       "claim": "DefaultSharingLinkType None uses the widest sharing scope permitted by other sharing settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
@@ -438,43 +374,43 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 32,
       "where": "controls[2].note; Governance guidance",
       "type": "absence",
-      "claim": "Microsoft has not confirmed whether the Android meeting-description control uses the tenant's default link type.",
+      "claim": "Microsoft has not confirmed that Outlook for Android uses the default link type setting in meeting descriptions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Outlook Android shareable links meeting description licensing price meter link permission options DefaultSharingLinkType'. Read Shareable links, sharing settings and Set-SPOTenant; the default is described for sharing dialogs, not Android meeting descriptions.",
+      "quote": "Searched: \"Outlook\" \"Android\" \"meeting descriptions\" \"default\"; Outlook Android shareable links disable Exchange PowerShell app configuration key default link type. Opened Shareable links in Outlook and Set-SPOTenant; default use is described for desktop insertion and OneDrive/SharePoint dialogs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[3].ui; Governance guidance; Governance controls table",
+      "n": 33,
+      "where": "controls[3].ui; Governance guidance; rendered controls",
       "type": "admin-path",
-      "claim": "SharePoint admin center > Policies > Sharing > More external sharing settings > Limit external sharing by domain reaches the domain restriction control.",
+      "claim": "SharePoint admin center > Policies > Sharing > More external sharing settings > Limit external sharing by domain reaches domain restrictions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-      "quote": "expand Policies, and then select Sharing. ... Expand More external sharing settings and then select the options you want to use. ... Limit external sharing by domain",
+      "quote": "In the SharePoint admin center, expand Policies, and then select Sharing. ... Expand More external sharing settings and then select the options you want to use. ... Limit external sharing by domain",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[3].api; Governance controls table",
+      "n": 34,
+      "where": "controls[3].api; rendered controls",
       "type": "command",
-      "claim": "Set-SPOTenant -SharingDomainRestrictionMode AllowList -SharingAllowedDomainList \"<domains>\" limits external sharing to listed email domains.",
+      "claim": "Set-SPOTenant -SharingDomainRestrictionMode AllowList -SharingAllowedDomainList \"<domains>\" limits external sharing to listed domains.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
-      "quote": "Set-SPOTenant -SharingDomainRestrictionMode \"AllowList\" -SharingAllowedDomainList \"contoso.com fabrikam.com\"",
+      "quote": "Set-SPOTenant -SharingDomainRestrictionMode \"AllowList\" -SharingAllowedDomainList \"contoso.com fabrikam.com\" ... This example enables users to share with external collaborators from those domains only.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[3].note; Governance controls table",
+      "n": 35,
+      "where": "controls[3].note; rendered controls",
       "type": "behaviour",
-      "claim": "The external sharing domain restriction accepts up to 5,000 domains.",
+      "claim": "The organisation-level domain restriction permits listing up to 5,000 domains.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "To use this setting, list the domains (maximum of 5,000) in the box, using the format domain.com.",
@@ -482,10 +418,10 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[3].note; Governance controls table",
+      "n": 36,
+      "where": "controls[3].note; rendered controls",
       "type": "applicability",
-      "claim": "Allowed or blocked domains in Microsoft Entra also affect SharePoint and OneDrive site sharing.",
+      "claim": "Microsoft Entra allowed or blocked domains affect SharePoint and OneDrive site sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
       "quote": "Allowed or blocked domains in Microsoft Entra ID also affect SharePoint and OneDrive site sharing (always)",
@@ -493,18 +429,18 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[3].note; Governance controls table",
+      "n": 37,
+      "where": "controls[3].note; rendered controls",
       "type": "applicability",
-      "claim": "Entra allowed or blocked domains affect file and folder sharing when Azure B2B collaboration is enabled.",
+      "claim": "Microsoft Entra allowed or blocked domains affect file and folder sharing when Azure B2B collaboration is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
-      "quote": "and file and folder sharing (if Azure B2B collaboration is enabled)",
+      "quote": "Allowed or blocked domains in Microsoft Entra ID also affect SharePoint and OneDrive site sharing (always) and file and folder sharing (if Azure B2B collaboration is enabled).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 38,
       "where": "Scope: Roles",
       "type": "role",
       "claim": "Running Set-SPOTenant requires a SharePoint Online administrator.",
@@ -515,21 +451,54 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Shareable links page answers No to whether shareable links functionality can be turned off.",
+      "n": 39,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "This Outlook for Android option falls under Outlook mobile's existing product licensing requirements.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/email-management/shareable-links-functionality",
-      "quote": "Q6: Can I turn off the shareable links functionality? A6: No.",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The FAQ requires a subscription including desktop Office for commercial use, with Microsoft 365 Apps for enterprise and Office 365 Enterprise E3 and E5 among the qualifying plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5, or the corresponding versions of those plans for Government or Education.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "E1, F1, A1, Business Basic and Exchange Online-only subscribers may use Outlook mobile on integrated screens no larger than 10.1 inches diagonally.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no feature-specific meter, separate charge or separate licence for this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Android shareable links meeting descriptions licensing price meter subscription; \"Outlook\" \"shareable links\" \"cost\" \"Android\". Opened Outlook mobile FAQ, Shareable links in Outlook and mobile release notes; product licences are stated, but no feature-specific price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "Governance controls",
       "type": "command",
-      "claim": "Set-SPOTenant -DefaultLinkPermission sets the default sharing-link permission to View or Edit, with Edit the default.",
+      "claim": "Set-SPOTenant -DefaultLinkPermission sets the default link permission to View or Edit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
       "quote": "-DefaultLinkPermission ... Lets administrators choose the default permission of the link in the sharing dialog box in OneDrive for Business and SharePoint Online. ... The valid values are View and Edit (default).",
@@ -537,19 +506,63 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 44,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "Edit is the documented default for DefaultLinkPermission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+      "quote": "The valid values are View and Edit (default).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "Open questions",
       "type": "behaviour",
-      "claim": "The documented desktop email experience checks whether recipients can access a shareable link.",
+      "claim": "The desktop Outlook experience checks whether email recipients can access a shareable link.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/email-management/shareable-links-functionality",
       "quote": "After you select your options and select Apply, Outlook checks whether the recipients of your message will be able to access the shareable link.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 46,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Only people who use Outlook for Android and put file links in meeting descriptions notice the change.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"Android\" \"shareable links\" \"meeting\"; Outlook Android shareable links meeting descriptions document name disable app configuration permissions options. Opened Shareable links in Outlook and mobile release notes; neither limits who notices it to people inserting links.",
+      "severity": "minor",
+      "fix": "Replace the impact rationale with: \"Low. The change concerns shareable file links in Outlook for Android meeting descriptions, which now show the document name instead of a URL.\""
+    },
+    {
+      "n": 47,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The change has no additional direct cost, justifying a cost rating of none.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook Android shareable links meeting descriptions licensing price meter subscription; \"Outlook\" \"shareable links\" \"cost\" \"Android\". Opened Outlook mobile FAQ, Shareable links in Outlook and mobile release notes; no passage expressly establishes no additional cost for this change.",
+      "severity": "blocker",
+      "fix": "Set cost to \"low\" and replace the cost rationale with: \"Low. The identified cost is admin time to review sharing defaults and inform Android users; Microsoft has not published a feature-specific charge or meter.\" Keep the documented product licensing requirements and the narrower absence statement."
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Shareable links in Outlook page answers No to whether shareable links functionality can be turned off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/email-management/shareable-links-functionality",
+      "quote": "Q6: Can I turn off the shareable links functionality? A6: No.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-06T14:12:24.118Z",
+    "at": "2026-12-06T20:13:09.658Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -623,7 +636,8 @@
         "segments": [
           "Policies",
           "Sharing",
-          "File and folder links"
+          "File and folder links",
+          "Specific people"
         ],
         "missing": []
       },
@@ -662,5 +676,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-06",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

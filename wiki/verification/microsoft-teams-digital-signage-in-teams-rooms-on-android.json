@@ -1,0 +1,1016 @@
+{
+  "slug": "microsoft-teams-digital-signage-in-teams-rooms-on-android",
+  "roadmapId": 548647,
+  "title": "Microsoft Teams Rooms on Android: digital signage on idle front-of-room displays",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "1 blocking finding (claim 75)"
+    ]
+  },
+  "counts": {
+    "claims": 78,
+    "confirmed": 74,
+    "unconfirmed": 2,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 2,
+    "minor": 2
+  },
+  "summary": "Hold: the indirect-cost-only rating is not qualified for deployments without new provider subscriptions, although Microsoft requires separate subscriptions for Appspace and XOGO. The roadmap facts, licensing entitlement and portal controls are supported; the blanket statements about taking no actions and all settings being confined to the portal need narrowing.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing",
+      "type": "record",
+      "claim": "The roadmap platform is Android.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap was modified at 2026-05-18T22:30:51.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-18T22:30:51\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "Teams Rooms on Android can display signage on front-of-room displays when not in use for meetings or presentations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "IT Admins can now set up Teams Rooms on Android to show dynamic signage content on the front-of-room display when the device is not in use for meetings or presentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Teams Rooms on Windows already has digital signage.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "As with Teams Rooms on Windows, IT Admins can now set up Teams Rooms on Android to show dynamic signage content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Pro Management portal supports tenant-level and individual-device or device-group signage configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "You can assign a signage source and settings for multiple devices or device groups at the tenant level or for individual devices at a device level:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Signage is full-screen content such as how-to guides, company news and upcoming events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "relevant information like how to guides, company or organizational news, upcoming events, and more in signage mode.\nWhen your Teams Rooms devices are in signage mode, signage content appears in full screen on the front-of-room displays.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "Tapping the touch console returns the user to the home screen.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Tapping the touch console during signage mode seamlessly returns the user to the home screen.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "An administrator can show the room name alongside signage using the Teams info banner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "select Preferences > toggle On or Off Show Teams info banner as desired. Turn On to show room information including room name and calendar preview alongside signage content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Teams info banner can show the calendar preview alongside signage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Turn On to show room information including room name and calendar preview alongside signage content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk and impact",
+      "type": "default",
+      "claim": "The default is admin-opt-in: signage needs tenant enablement, a source and device assignment before anything appears.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "2. Enable digital signage for the tenant.\n3. Add signage sources for the tenant, including enabling native third-party integrations as desired.\n4. Assign a source and settings to devices, or device groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Signage mode activates only when content is available for the device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Signage mode activates only when content is available for the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Without assigned content, the device stays on the Teams Rooms home screen.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "If no content is assigned, the device remains on the Teams Rooms home screen instead of displaying a blank screen.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; controls[1]; Governance guidance",
+      "type": "availability",
+      "claim": "Supported sources are Appspace, XOGO and web URLs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Supported signage sources include web URLs and integrations with third-party digital signage providers.\nThe following third-party integrations are supported:\n- AppSpace\n- XOGO",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Android release notes introduce digital signage in version 1449/1.0.96.2026087210, dated April 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "### 1449/1.0.96.2026087210 (April 2026)\nIntroduced in this update:\n- Digital signage",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "Android devices require version 1449/1.0.96.2026087210 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Teams Rooms on Android version 1449/1.0.96.2026087210 or later installed on your Teams Rooms on Android devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The feature is included with Teams Rooms Pro, supporting the included licensing model.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The feature supports select third-party digital signage partners like Appspace and XOGO, and is included with Teams Rooms Pro.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Learn requires a Teams Rooms Pro license assigned to the resource accounts signed in to the devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Teams Rooms Pro license assigned to resource accounts signed in to your Teams Rooms devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Access to the Teams Rooms Pro Management portal is a prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Teams Rooms Pro Management portal access for device configuration and management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Appspace and XOGO require a separate provider subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Supported third-party providers require a separate subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Microsoft directs customers to the provider for licensing and pricing information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Contact the provider for licensing and pricing information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Risk assessment; controls[3].note; Cost and licensing; rationale: risk",
+      "type": "behaviour",
+      "claim": "Some Teams Rooms on Android and Teams panel models do not enter sleep mode as expected with signage enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "On Microsoft Teams Room on Android and Teams panels, when digital signage is enabled, some device models do not go into sleep mode when expected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Learn gives no workaround for the Android and panel sleep-mode issue.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "No workaround at this time. Only enable digital signage if the device not entering sleep mode is ok. Issue will be addressed in a future update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Scope; Governance guidance; Open questions",
+      "type": "availability",
+      "claim": "Signage is not available on Cisco devices running Teams Rooms on Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Digital signage is not available on Cisco devices for Microsoft Teams Room on Android or Teams panels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Signage is not available on Cisco Teams panel devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Digital signage is not available on Cisco devices for Microsoft Teams Room on Android or Teams panels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment; controls[1].note; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Supported providers receive the room name for devices assigned to their service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Supported third-party providers receive the room name and room email address for devices assigned to their service to enable the integration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment; controls[1].note; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Supported providers receive the room email address for devices assigned to their service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Supported third-party providers receive the room name and room email address for devices assigned to their service to enable the integration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "A web URL source must be accessible without authentication in an InPrivate window.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Accessible within a browser InPrivate window without requiring authentication or permission from the resource account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment",
+      "type": "availability",
+      "claim": "SharePoint URLs are not supported as custom signage sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "SharePoint and OneDrive for Business URLs aren't supported as custom signage sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment",
+      "type": "availability",
+      "claim": "OneDrive for Business URLs are not supported as custom signage sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "SharePoint and OneDrive for Business URLs aren't supported as custom signage sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment; Scope; controls[0].note",
+      "type": "role",
+      "claim": "Microsoft 365 Global Admins have both signage management permissions by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "By default, Microsoft 365 Global Admins and Teams Rooms Pro Managers have the digital signage tenant management and digital signage room management permissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment; Scope; controls[0].note",
+      "type": "role",
+      "claim": "Teams Rooms Pro Managers have both signage management permissions by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "By default, Microsoft 365 Global Admins and Teams Rooms Pro Managers have the digital signage tenant management and digital signage room management permissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope; controls[4].note; Governance guidance",
+      "type": "role",
+      "claim": "Delegated signage roles can be scoped to rooms, devices or device groups under Assign scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Under Assign scope, search and/or select rooms, devices, and/or device groups that this role can manage",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Digital signage tenant management grants tenant enablement, source management, assignment and default-setting management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Enable, disable, and reset digital signage for the tenant.\nAdd and delete signage sources.\nAssign signage source and settings to any device or device groups in the tenant.\nSet default signage source and settings for the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope; Governance controls",
+      "type": "role",
+      "claim": "Digital signage room management grants management of signage for specific rooms, devices or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Enable, disable, and reset digital signage for specific room, device, and/or device group.\nModify signage settings for a room, device and/or device group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Room management selects from sources already added to the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Select an existing signage source from the list of sources that was added to the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "Assigning a supported provider source automatically registers the device in that provider's content management system.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "If you're assigning one of the trusted third-party providers as a signage source to a device, this step automatically registers that specific device onto the third-party content management system.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment; Governance controls; Why it matters",
+      "type": "behaviour",
+      "claim": "Content for a provider source is managed in the provider's content management system.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "You can manage and update the content that plays in the device directly from the third party content management system.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Signage takes no actions.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms digital signage autonomous actions web content scripts configuration only Pro Management portal'; opened Configure digital signage on Teams Rooms and its release notes. Neither states that signage takes no actions.",
+      "severity": "major",
+      "fix": "Replace 'No change: signage displays content on idle screens and takes no actions.' with 'Signage displays content on idle screens.'"
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Apply now does not interrupt a room in use; settings are retried in the maintenance window.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "When the Apply now option for applying settings is selected and the room is in use, the settings won't be applied immediately to avoid disruption to the device. Rather, we retry to apply the settings during the maintenance window.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Export all shows signage-setting changes after a two-hour delay.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "There's a 2-hour delay before changes to digital signage settings appear in the Export all report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "Customers must contact the third-party provider first for signage-content problems.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "For issues with getting a valid integration ID, how your Teams Rooms devices appear on the third party content management system, or specific problems with the signage content displayed on your devices, you must contact your third party provider for assistance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "Microsoft support handles issues configuring signage settings in the Pro Management portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "For other issues with configuring digital signage settings using the Teams Rooms Pro Management portal, you may contact Microsoft support.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope; Open questions",
+      "type": "availability",
+      "claim": "Digital signage is not yet available in GCC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Currently, digital signage isn't yet available on the following clients and environments:\n- Government Community Cloud (GCC)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope; Open questions",
+      "type": "availability",
+      "claim": "Digital signage is not yet available in GCC High.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Currently, digital signage isn't yet available on the following clients and environments:\n- Government Community Cloud High (GCC-H)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope; Open questions",
+      "type": "availability",
+      "claim": "Digital signage is not yet available in DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Currently, digital signage isn't yet available on the following clients and environments:\n- Department of Defense (DoD)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope; Open questions",
+      "type": "availability",
+      "claim": "Digital signage is not yet available in the Multitenant Management portal (MTMA).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Currently, digital signage isn't yet available on the following clients and environments:\n- Multitenant Management portal (MTMA)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].note; Scope",
+      "type": "behaviour",
+      "claim": "The device must be online for signage settings to apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "the device must be online, connected, and signed into the Teams Rooms app or Teams panel app for settings to be applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].note; Scope",
+      "type": "behaviour",
+      "claim": "The device must be connected for signage settings to apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "the device must be online, connected, and signed into the Teams Rooms app or Teams panel app for settings to be applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].note; Scope",
+      "type": "behaviour",
+      "claim": "The device must be signed in to the Teams Rooms app for signage settings to apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "the device must be online, connected, and signed into the Teams Rooms app or Teams panel app for settings to be applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Tenant enablement is at Teams Rooms Pro Management portal > Settings > Digital signage > Digital signage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "In the Teams Pro Management Portal, go to Settings > Digital signage.\nTurn on Digital signage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].api; Governance controls table and prose; Open questions",
+      "type": "absence",
+      "claim": "No Microsoft API or PowerShell operation for tenant signage enablement is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"digital signage\" \"Graph\" \"API\" Teams Rooms sources settings', '\"digital signage\" \"PowerShell\" \"Teams\"'; read digital-signage and teamworkDeviceConfiguration; searched Teams module reference for signage; no enablement operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Tenant source creation starts at Teams Rooms Pro Management portal > Settings > Digital signage > Add source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "go to Settings > Digital signage.\nFrom the Digital signage tenant management page, select Add source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[1].api; Governance controls table and prose",
+      "type": "absence",
+      "claim": "No Microsoft API or PowerShell operation for configuring signage sources is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"digital signage\" \"Graph\" \"API\" Teams Rooms sources settings', '\"digital signage\" \"PowerShell\" \"Teams\"'; read digital-signage and Graph teamworkDeviceConfiguration and teamworkFeaturesConfiguration; searched Teams module reference; no source-setting call found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Individual-device signage is enabled at Teams Rooms Pro Management portal > Rooms > device > Settings > Digital signage > Digital signage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Go to Rooms > choose a specific device > select Settings > Digital signage > toggle ON Digital signage > modify signage settings as desired > choose a signage source from any of the sources added to the tenant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[2].api; Governance controls table and prose",
+      "type": "absence",
+      "claim": "No Microsoft API or PowerShell operation for individual-device signage settings and source assignment is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"digital signage\" \"Graph\" \"API\" Teams Rooms sources settings', '\"digital signage\" \"PowerShell\" \"Teams\"'; read digital-signage and Graph teamworkDeviceConfiguration and teamworkDisplayConfiguration; searched Teams module reference; no signage-setting call found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[3].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The tenant screen-timeout preference is at Settings > Digital signage > Preferences > Allow screen timeout when device is idle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Display period - From the digital signage tenant management page, select Preferences:\nScreen timeout - Toggle On or Off Allow screen timeout when device is idle as desired.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[3].api; Governance controls table and prose",
+      "type": "absence",
+      "claim": "No Microsoft API or PowerShell operation for the signage screen-timeout preference is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Graph Teams Rooms digital signage health signal role permission screen timeout automation', '\"digital signage\" \"PowerShell\" \"Teams\"'; read digital-signage and teamworkDisplayConfiguration; searched Teams module reference; no preference-setting call found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "A signage role permission is selected at Settings > Roles > Create role > Role permissions > Digital signage room management: Modify.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "go to Settings > Roles > select Create role\nUnder Role permissions, select Digital signage tenant management: View, Modify and/or Digital signage room management: Modify as desired",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[4].api; Governance controls table",
+      "type": "absence",
+      "claim": "No Microsoft API or PowerShell operation for Pro Management signage-role delegation is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Graph Teams Rooms digital signage health signal role permission screen timeout automation'; read digital-signage and rooms-pro-rbac search excerpts and searched the Teams module reference; no signage-role call found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[5].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The device signage-health signal is at Rooms > device > Status > Show all signals > Display > Digital signage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "go to Rooms > choose the specific device > select Status > toggle On Show all signals > expand Display > select Digital signage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[5].api; Governance controls table",
+      "type": "absence",
+      "claim": "No Microsoft API or PowerShell operation exposing the provider signage-health signal is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Graph Teams Rooms digital signage health signal role permission screen timeout automation'; read digital-signage and Health signals search excerpts and searched the Teams module reference; no signage-health call found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[5].governs; Governance guidance",
+      "type": "applicability",
+      "claim": "The signage-health signal monitors rooms using supported third-party sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "When using a supported third party digital signage provider as the signage source of a room, you can proactively monitor the health of digital signage in the room using the new digital signage health signal",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[5].note; Governance guidance",
+      "type": "applicability",
+      "claim": "The signage-health signal is unavailable for custom web URL sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "The digital signage health signal isn't available for devices with a web URL (custom option) signage source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Signage issues can also be inspected through Incidents in the Pro Management portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Alternatively, go to Incidents > expand Display > select Digital signage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Export all can be used to inspect device signage settings and application results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "To find the setting application results, go to Rooms > select Export all and filter through the devices and settings in the CSV file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter or charge for signage itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms digital signage pricing billing meter charge Teams Rooms Pro license'; opened digital-signage and rooms-licensing. The former lists Teams Rooms Pro and separate provider subscriptions; neither publishes a separate Microsoft signage meter or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "Learn does not list the individual models affected by the signage sleep-mode issue.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms Android digital signage sleep mode affected device models'; opened digital-signage and searched rooms-release-note for digital signage. The sleep issue says 'some device models' without naming affected models.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Graph beta device-management APIs under teamworkDevice are marked for deprecation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/teamworkdeviceconfiguration?view=graph-rest-beta",
+      "quote": "The Microsoft Graph beta APIs related to device management under the teamworkDevice resource type will be deprecated by November 2025 and will no longer be supported after that date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "All signage settings live in the Teams Rooms Pro Management portal.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms digital signage autonomous actions web content scripts configuration only Pro Management portal'; read digital-signage, release-note passages and Graph configuration references. They document portal configuration but do not state this universal exclusivity.",
+      "severity": "major",
+      "fix": "Replace 'All signage settings live in the Teams Rooms Pro Management portal.' with 'Microsoft documents signage configuration in the Teams Rooms Pro Management portal.'"
+    },
+    {
+      "n": 75,
+      "where": "front matter: cost; rationale: cost",
+      "type": "consistency",
+      "claim": "The unqualified low cost rating means indirect costs only, despite the rationale naming separate provider subscriptions.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "cost: \"low\"\nCost rationale: 'Appspace and XOGO need a separate subscription, priced by the provider.' The standard defines low as 'indirect cost only: admin time, communications, training.'",
+      "severity": "blocker",
+      "fix": "Keep cost low only by qualifying its rationale: 'Low for web URL deployments using existing Teams Rooms Pro licences: admin setup and content production. Appspace and XOGO deployments require a separate provider subscription, with pricing supplied by the provider.'"
+    },
+    {
+      "n": 76,
+      "where": "Governance guidance: After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist asks readers to inspect Export all, but the controls table has no reporting row for it.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Recheck assignments with Export all, allowing for its two-hour delay.' The six table rows cover tenant enablement, sources, room settings, screen timeout, roles and signage health, not Export all.",
+      "severity": "minor",
+      "fix": "The 'Recheck assignments with Export all' checklist step has no corresponding table row. Replace that bullet with 'Recheck each device at Rooms > device > Settings > Digital signage to view its latest settings.' This uses the existing per-device control row."
+    },
+    {
+      "n": 77,
+      "where": "controls[3].governs; Governance controls table; Governance guidance",
+      "type": "behaviour",
+      "claim": "Allow screen timeout when device is idle determines whether signage adheres to or bypasses the operating system's screen-timeout settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+      "quote": "Turn On to adhere to the operating system's screen time out settings ... Turn Off to bypass the operating system's screen time out settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Scope; Open questions",
+      "type": "behaviour",
+      "claim": "The Multitenant Management portal is used by partners to manage customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multi-tenant-management-partner",
+      "quote": "Multitenant management (MTM) in the Teams Rooms Pro Management helps partner organizations manage multiple customers in one place with their own domain credentials.",
+      "severity": "minor",
+      "fix": "Add 'Multitenant customer management for partners' at https://learn.microsoft.com/microsoftteams/rooms/multi-tenant-management-partner to sources to support the reference to the portal being used by partners."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T20:12:57.831Z",
+    "summary": {
+      "links": 4,
+      "unreachable": 0,
+      "uiPaths": 6,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/teamworkdeviceconfiguration?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=548647",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether digital signage is enabled for the tenant",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Digital signage",
+          "Digital signage"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which content sources signage can use (Appspace, XOGO or a web URL)",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Digital signage",
+          "Add source"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether signage is on for an individual room, and its source and settings",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+        "reachable": true,
+        "segments": [
+          "Rooms",
+          "device",
+          "Settings",
+          "Digital signage",
+          "Digital signage"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether idle displays follow the operating system's screen timeout during signage",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Digital signage",
+          "Preferences",
+          "Allow screen timeout when device is idle"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Which admins can manage digital signage, and for which rooms or device groups",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Roles",
+          "Create role",
+          "Role permissions",
+          "Digital signage room management: Modify"
+        ],
+        "missing": []
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "Health of signage from a third-party provider on a device",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/digital-signage",
+        "reachable": true,
+        "segments": [
+          "Rooms",
+          "device",
+          "Status",
+          "Show all signals",
+          "Display",
+          "Digital signage"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

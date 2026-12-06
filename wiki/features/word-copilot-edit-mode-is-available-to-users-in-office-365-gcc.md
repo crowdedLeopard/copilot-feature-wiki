@@ -87,15 +87,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-06"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -200,9 +202,10 @@ cost: Medium. The service description says a Microsoft 365 Copilot licence, an a
 impact: Medium. Users who hold a Microsoft 365 Copilot licence and work in Word on the web in a government tenant would notice it; unlicensed users would not.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity; Governance guidance: Before rollout / admin-path: The prose abbreviates licence assignment and removal to Billing > Licenses, and licence review to the Licenses page. | Found: Select a product. On the product details page, select Assign licenses.; Select a product. Select the check boxes of the users or groups for whom you want to unassign licenses. Select Unassign licenses. | Fix: Replace '(Billing > Licenses)' in Security & identity with '(Microsoft 365 admin center > Billing > Licenses > product > Assign licenses; to remove a licence, select the users or groups on the product page and select Unassign licenses)'. The structured assignment path can remain unchanged. Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
-- [supported, minor] controls[1].ui; rendered controls table / admin-path: The Anthropic path follows the documented non-federal GCC route through the terms acknowledgement to the user-access section. | Found: Review the information in the Terms and conditions section, and if they're acceptable, select the I acknowledge and agree to the above terms checkbox. Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save. | Fix: Set controls[1].ui.path and the rendered path to 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Terms and conditions > I acknowledge and agree to the above terms > Choose which users can access Anthropic models > All users or users and groups'. The present path omits a heading and stops on the right section, so it is not a blocker. Source: https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc. | Source: https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc
+- [supported, minor] Cost and licensing; Scope: Users and licences; sources / licensing: The licence options page lists eligible US Government plans. | Found: Microsoft 365 | Microsoft 365 G5Microsoft 365 G3Microsoft 365 F1; Office 365 | Office 365 G5Office 365 G3Office 365 G1Office 365 F3 | Fix: Learn search still returns the government plan table, but the live page updated December 4 is now titled 'What you need to use Microsoft Copilot' and no longer contains it. Replace the final Cost and licensing sentence about listed government plans with 'The Copilot requirements page says Microsoft Copilot is available as an add-on for eligible US Government Microsoft 365 subscription plans.' Remove 'The licence options page lists the US Government plans that are eligible for the add-on.' from Scope, and update this source's title to 'What you need to use Microsoft Copilot'. Keep the existing URL and add-on model. The live page also says 'You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription'; do not present the removed table as a current prerequisite list. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
+- [supported, minor] Risk assessment: Security & identity; Governance guidance: Before rollout / admin-path: The prose directs licence assignment, removal and review to Billing > Licenses or the Licenses page. | Found: Select a product. Select the check boxes of the users or groups for whom you want to unassign licenses. Select Unassign licenses. | Fix: Replace '(Billing > Licenses)' with '(Microsoft 365 admin center > Billing > Licenses > product > Assign licenses; to remove a licence, select users or groups on the product page and select Unassign licenses)'. In Before rollout, replace 'using the Licenses page in the Microsoft 365 admin center' with 'using Microsoft 365 admin center > Billing > Licenses > product; for group-based assignments, view members under Teams & groups > Active teams & groups'. The structured assignment path is correct. Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [supported, minor] controls[1].ui; rendered controls table / admin-path: The non-federal GCC Anthropic path proceeds through Copilot > Settings > View all, the subprocessor page, Anthropic, terms acknowledgement and the user-access section. | Found: Review the information in the Terms and conditions section, and if they’re acceptable, select the I acknowledge and agree to the above terms checkbox. Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save. | Fix: Set controls[1].ui.path and its rendered equivalent to 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Terms and conditions > I acknowledge and agree to the above terms > Choose which users can access Anthropic models > All users or users and groups'. The present path omits a heading and ends on the correct section, not at a wrong setting. Source: https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc. | Source: https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc
 -->

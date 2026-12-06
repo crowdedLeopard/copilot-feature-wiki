@@ -65,18 +65,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-06"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 64
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "2bb0ba7455993cb9906c79ece10e14ef"
 ---
 
@@ -169,9 +171,12 @@ cost: Medium. Microsoft documents Microsoft Copilot as an add-on licence in GCC 
 impact: Medium. Licensed Copilot users in GCC High tenants who build or revise decks will notice it; users without the licence will not, and Microsoft has not stated a default.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The licence options page lists eligible prerequisite plans for purchasing Microsoft Copilot in GCC, GCC High and DoD. | Found: You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. The Copilot experiences available to each user depend on the Microsoft 365 apps and services license. | Fix: Remove the statements that the licence options page lists eligible plans and GCC/GCC High/DoD plan lists. Replace them with: 'The updated licensing page says Microsoft Copilot is available as an add-on for eligible US Government subscription plans. Microsoft 365 Copilot can also be purchased without a qualifying Microsoft 365 subscription; users need licenses for the Microsoft 365 apps and services where they use Copilot.' Apply this wording to licensing.notes, Cost and licensing and the cost rationale. Rename this source to 'What you need to use Microsoft Copilot'. The live page updated December 4 has no eligible-plan table; search excerpts still show the superseded table. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: licence-removal roles / role: License Administrator is a supported role for unassigning licences. | Found: Add or remove licenses for the user to enable or disable their use of Microsoft cloud offerings. The following least privileged roles are supported for this operation: Directory Writers; License Administrator; User Administrator. | Fix: Add https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0 to sources as 'user: assignLicense'; it explicitly supports both named licence-removal roles. | Source: https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the governance checklist tells readers to inspect appears in the controls table. | Found: Checklist: 'For group-based assignments, inspect the group's members under Teams & groups > Active teams & groups.' The sole table row governs licence assignment and gives no group-membership control. | Fix: Remove 'For group-based assignments, inspect the group's members under Teams & groups > Active teams & groups.' from Before rollout; that separate group-membership check has no controls-table row.
+- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: Microsoft Copilot is available as an add-on for eligible government subscription plans. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. | Fix: Keep the add-on model, but add to licensing.notes and Cost and licensing: 'The updated licensing page also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users still need licenses for the Microsoft 365 apps and services where they use Copilot.' | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
+- [supported, minor] Governance controls: licence-removal roles / role: License Administrator is a supported role for unassigning licences. | Found: Add or remove licenses for the user to enable or disable their use of Microsoft cloud offerings ... The following least privileged roles are supported for this operation: Directory Writers; License Administrator; User Administrator | Fix: Add https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0 to sources as 'user: assignLicense'; its supported delegated roles explicitly include License Administrator and User Administrator for adding or removing licences. | Source: https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the governance checklist tells readers to inspect appears in the controls table. | Found: Checklist: 'For group-based assignments, inspect the group's members under Teams & groups > Active teams & groups.' The sole table row governs licence assignment, not group membership. | Fix: Remove 'For group-based assignments, inspect the group's members under Teams & groups > Active teams & groups.' from Before rollout; this separate group-membership check has no controls-table row.
 -->

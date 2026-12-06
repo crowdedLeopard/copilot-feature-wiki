@@ -63,7 +63,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "SharePoint admin center"
-      path: "Policies > Sharing > File and folder links"
+      path: "Policies > Sharing > File and folder links > Specific people"
       docs: "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off"
     api:
       kind: "powershell"
@@ -90,19 +90,23 @@ changes:
     note: "New briefing: document-name display and link-permission management for shareable links in Outlook for Android meeting descriptions, with the SharePoint sharing settings that govern linked files."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected the Autonomy & actions bullet, and limited the document-name display in the Change & support bullet and impact rationale to Outlook for Android; the default link type path now ends at Specific people."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 48 statements contradicted, 2 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 45
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "f6ebe44006892f774a5733306f665135"
+  claims: 48
+  confirmed: 46
+  unconfirmed: 2
+  contradicted: 0
+  attempts: 2
+  hash: "8db2fd5791c384798e147fc9c4a45b1d"
 ---
 
 ## What's changing
@@ -129,10 +133,10 @@ If nobody acts, Android users see document names instead of URLs and can adjust 
 - No change documented: the roadmap describes no new sign-in, identity or permission model.
 
 **Autonomy & actions**
-- No change: the feature acts only when a user changes a link's permissions.
+- The document-name display changes automatically; users can manage link permissions directly from the meeting description.
 
 **Change & support**
-- Attendees see a document name instead of a URL, which may prompt questions from users who expect to copy the address.
+- In Outlook for Android, shareable links in meeting descriptions show the document name instead of a URL, which may prompt questions from users who expect to copy the address.
 - No admin switch for the feature is documented; see the controls table.
 
 ## Cost and licensing
@@ -175,7 +179,7 @@ If nobody acts, Android users see document names instead of URLs and can adjust 
 <tbody>
 <tr><td data-label="Control"><strong>Whether the document-name display and link-permission control can be turned off in Outlook for Android</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no switch or app configuration key for this feature at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Organisation-wide level of external sharing for SharePoint and OneDrive files</strong><br><small>Tenant</small><br><small class="controls__note">SharePoint Administrator. Applies to the files links point to, not to Outlook itself. Sites can be set more restrictively, not more permissively.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Policies › Sharing › External sharing <a href="https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -SharingCapability ExistingExternalUserSharingOnly</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which sharing link type is selected by default when a user creates a link</strong><br><small>Tenant</small><br><small class="controls__note">Direct sets the Specific people link. With None, the default is the widest scope other sharing settings permit. Not confirmed to govern the Android meeting-description control.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Policies › Sharing › File and folder links <a href="https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -DefaultSharingLinkType Direct</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which sharing link type is selected by default when a user creates a link</strong><br><small>Tenant</small><br><small class="controls__note">Direct sets the Specific people link. With None, the default is the widest scope other sharing settings permit. Not confirmed to govern the Android meeting-description control.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Policies › Sharing › File and folder links › Specific people <a href="https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -DefaultSharingLinkType Direct</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which external domains users may share files with</strong><br><small>Tenant</small><br><small class="controls__note">Up to 5,000 domains. Microsoft Entra allowed or blocked domains also affect site sharing, and file and folder sharing when Azure B2B collaboration is enabled.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Policies › Sharing › More external sharing settings › Limit external sharing by domain <a href="https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -SharingDomainRestrictionMode AllowList -SharingAllowedDomainList &quot;&lt;domains&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -192,14 +196,13 @@ Microsoft Learn documents no switch for this feature in Outlook for Android at t
 <!-- rationale
 risk: Low. The display change is cosmetic, and shareable links point to OneDrive and SharePoint files, whose available sharing is set by the organisation’s SharePoint sharing settings.
 cost: None. The change is part of Outlook for Android, which commercial users already need a qualifying Microsoft 365 or Office 365 subscription to use; Microsoft publishes no separate licence or meter for it.
-impact: Low. Only people who use Outlook for Android and put file links in meeting descriptions notice it, and attendees see a document name instead of a long URL.
+impact: Low. Only people who use Outlook for Android and put file links in meeting descriptions notice it, and in Outlook for Android, shareable links in meeting descriptions show the document name instead of a URL.
 -->
 
 <!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Autonomy & actions / behaviour: The feature acts only when a user changes a link's permissions. | Found: In Outlook for Android, shareable links now automatically show as the document name in meeting descriptions. | Fix: Replace the bullet with: 'The document-name display changes automatically; users can manage link permissions directly from the meeting description.' The existing 'only' also conflicts with What's changing and defaultState: on.
-- [unsupported, major] Risk assessment: Change & support; rationale: impact / behaviour: Attendees see a document name instead of a URL, without a restriction to Outlook for Android. | Found: Searched: 'Outlook Android meeting description shareable links document name disable app configuration PowerShell Graph'. Read the roadmap and Shareable links in Outlook; the roadmap specifies Android, not rendering for attendees across clients. | Fix: Replace 'Attendees see a document name instead of a URL' and the matching rationale clause with 'In Outlook for Android, shareable links in meeting descriptions show the document name instead of a URL'.
+- [unsupported, blocker] front matter: cost; rationale: cost / cost: The change has no additional direct cost, justifying a cost rating of none. | Found: Searched: Outlook Android shareable links meeting descriptions licensing price meter subscription; "Outlook" "shareable links" "cost" "Android". Opened Outlook mobile FAQ, Shareable links in Outlook and mobile release notes; no passage expressly establishes no additional cost for this change. | Fix: Set cost to "low" and replace the cost rationale with: "Low. The identified cost is admin time to review sharing defaults and inform Android users; Microsoft has not published a feature-specific charge or meter." Keep the documented product licensing requirements and the narrower absence statement.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance guidance; Governance controls table / admin-path: Policies > Sharing > File and folder links in the SharePoint admin center reaches the section for the default sharing link type. | Found: In the SharePoint admin center, expand Policies, and then select Sharing. ... File and folder links | Specifies options to show by default when a user creates a sharing link. ... Specific people | Fix: The path stops at the correct section. To end at the option recommended by the checklist, change controls[2].ui.path to 'Policies > Sharing > File and folder links > Specific people' and make the rendered table match. | Source: https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off
+- [unsupported, minor] rationale: impact / behaviour: Only people who use Outlook for Android and put file links in meeting descriptions notice the change. | Found: Searched: "Outlook" "Android" "shareable links" "meeting"; Outlook Android shareable links meeting descriptions document name disable app configuration permissions options. Opened Shareable links in Outlook and mobile release notes; neither limits who notices it to people inserting links. | Fix: Replace the impact rationale with: "Low. The change concerns shareable file links in Outlook for Android meeting descriptions, which now show the document name instead of a URL."
 -->

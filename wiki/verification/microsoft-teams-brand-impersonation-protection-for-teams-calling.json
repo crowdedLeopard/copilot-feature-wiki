@@ -1,0 +1,687 @@
+{
+  "slug": "microsoft-teams-brand-impersonation-protection-for-teams-calling",
+  "roadmapId": 543239,
+  "title": "Microsoft Teams: brand impersonation protection for calls from external users",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "1 blocking finding (claim 29)",
+      "3 major findings"
+    ]
+  },
+  "counts": {
+    "claims": 50,
+    "confirmed": 46,
+    "unconfirmed": 3,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 3,
+    "minor": 3
+  },
+  "summary": "Hold: the tenant domain block list is presented as an unconditional barrier, although Microsoft documents user policies that override it. The page also assumes callers trigger a warning and calls can continue, neither of which Microsoft has documented for this protection.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Scope; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft plans to identify brand impersonation by external users during their initial contact with enterprise users through Teams calling.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Identify if an external user is impersonating a brand commonly targeted by phishing attacks, during their initial contact with an enterprise user via Teams calling.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Mac platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This roadmap item concerns Microsoft Teams brand impersonation protection for calling.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Teams: Brand Impersonation Protection for Teams Calling\", \"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-05-12T23:00:33.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-12T23:00:33\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this calling protection itself; its description rests on the roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams brand impersonation protection calling external first contact default admin setting licensing price inspection account types; opened Teams admin release notes, Calling policies in Teams and Set-CsTeamsCallingPolicy. Release notes describe messaging, not this calling protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not specify what the recipient sees when impersonation is identified.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Identify if an external user is impersonating a brand commonly targeted by phishing attacks, during their initial contact with an enterprise user via Teams calling.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not say whether an identified call is blocked or only labelled.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Identify if an external user is impersonating a brand commonly targeted by phishing attacks, during their initial contact with an enterprise user via Teams calling.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Microsoft has not stated whether this protection enforces by default on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams calling brand impersonation protection default enable disable admin center PowerShell; opened Calling policies in Teams, Teams admin release notes and Set-CsTeamsCallingPolicy. No default for brand impersonation protection in calls was stated; roadmap also gives none.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0]; summary; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No admin UI setting or PowerShell parameter for enabling, disabling or tuning this particular protection is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams calling brand impersonation protection default enable disable admin center PowerShell; Teams brand impersonation protection calls Set-CsTeamsCallingPolicy parameter VoicePhishingDetection. Opened calling policies and cmdlet reference; no brand-specific setting was described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost; changes",
+      "type": "licensing",
+      "claim": "The licensing model is unknown because no licence specific to this protection is published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "The Microsoft Teams Enterprise license includes native calling features, and the Teams Phone license unlocks even more features.",
+      "severity": "minor",
+      "fix": "Set licensing.model to included. Replace the licensing notes and opening licensing sentence with: 'Microsoft Teams Enterprise includes native calling features. Microsoft has not published licensing specific to brand impersonation protection for Teams calls.' Retain the cited Teams Calling features URL and narrow the cost rationale and change note to feature-specific licensing."
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Teams Enterprise includes native calling features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "The Microsoft Teams Enterprise license includes native calling features, and the Teams Phone license unlocks even more features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Federated calling is included with Microsoft Teams Enterprise and connects users in federated tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "| Federated calling | Lets users securely connect, communicate, and collaborate with users in federated tenants. | ![Image of a checkmark for yes]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The Teams Calling features licence table does not list brand impersonation protection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams brand impersonation protection for Teams calling licensing price meter prerequisites administrator role; opened and read Teams Calling features including its licensing table. It lists Federated calling, but no brand impersonation protection entry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for this protection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams brand impersonation protection for Teams calling licensing price meter prerequisites administrator role. Read Teams Calling features and licensing search excerpts; no meter for this protection appeared. SMS and PSTN billing results describe different capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Scope: Prerequisites and roles",
+      "type": "absence",
+      "claim": "Prerequisites and configuration roles specific to this protection are not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams brand impersonation protection for Teams calling licensing price meter prerequisites administrator role. Read Calling policies in Teams, calling overview search excerpts and Set-CsTeamsCallingPolicy; no prerequisites or roles for this brand-specific protection appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft does not document new data reading or storage, or what is inspected to identify brand impersonation in calls.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams brand impersonation protection calling external first contact default admin setting licensing price inspection account types. Read roadmap description, Teams admin release notes and calling policy reference; none described inspection or storage for this protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified which external account types this check covers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams brand impersonation protection calling external first contact default admin setting licensing price inspection account types; Teams brand impersonation protection calls prerequisites roles meter price external accounts Scam Suspected. Roadmap says external user without account types.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not linked the Scam Suspected label or Defender detection visibility to this particular protection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams brand impersonation protection calls prerequisites roles meter price external accounts Scam Suspected. Opened End user reporting for Teams Calling and calling policy reference; Scam Suspected reporting is described without linking it to brand impersonation detection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not describe VoicePhishingDetection as part of brand impersonation protection for calling.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams brand impersonation protection calls Set-CsTeamsCallingPolicy parameter VoicePhishingDetection. Read the VoicePhishingDetection description and searched the cmdlet reference for brand and impersonation; it describes live-call vishing, not brand impersonation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Allow all external domains is the default external-domain setting and permits finding, calling, chatting and meeting with external domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Allow all external domains: The default setting in Teams, and it lets users in your organization find, call, chat, and set up meetings with people external to your organization in any domain.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The external-domain control is at Teams admin center > Users > External access > Teams and Skype for Business users in external organizations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "In the Teams admin center, go to Users > External access. Next to Teams and Skype for Business users in external organizations, choose Block only specific external domains. Select Block external domains.",
+      "severity": "minor",
+      "fix": "For the block-list control, extend controls[1].ui.path to 'Users > External access > Teams and Skype for Business users in external organizations > Block only specific external domains > Block external domains'. The current path reaches the correct page but stops before the choice and button."
+    },
+    {
+      "n": 27,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-CsTenantFederationConfiguration -BlockedDomains @{Add=$x} adds a domain object to the tenant blocked-domain list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "Set-CsTenantFederationConfiguration -BlockedDomains @{Add=$x}\nAfter the domain object has been created, the second command then uses the Set-CsTenantFederationConfiguration cmdlet and the Add method to add fabrikam.com to any domains already on the blocked domains list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The $x domain object is created with New-CsEdgeDomainPattern.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+      "quote": "$x = New-CsEdgeDomainPattern -Domain \"fabrikam.com\"\nSet-CsTenantFederationConfiguration -BlockedDomains @{Add=$x}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "Adding a domain to the tenant external-access block list stops users communicating with that domain.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Custom policy assigned to user: The value for Allow or block external domains setting in the custom policy takes precedence over organization settings.",
+      "severity": "blocker",
+      "fix": "Replace the unconditional block-list statements with: 'The tenant blocked-domain list applies when users inherit organization settings; a custom external access policy can override the organization domain list.' Add to controls[1].note: 'The cmdlet reference says the blocked list is ignored unless AllowedDomains is AllowAllKnownDomains.' Qualify the After rollout bullet with 'for users who inherit organization settings'. Cite the existing external-access and Set-CsTenantFederationConfiguration pages."
+    },
+    {
+      "n": 30,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Report call is at Teams admin center > Voice > Calling policies > policy > Report call.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+      "quote": "In the left navigation of the Teams Admin Center, go to Voice > Calling policies. Select a policy. Turn on the setting: Report call.",
+      "severity": "minor",
+      "fix": "Keep the cited path, but add this qualification to the reporting note: 'Microsoft also documents Report a call on the Calling settings page, under General, at https://admin.teams.microsoft.com/one-policy/settings/calling.' Cite https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure, which gives that alternative route."
+    },
+    {
+      "n": 31,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -ReportCall Enabled is the documented calling-policy operation for the reporting toggle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "Use this cmdlet to update values in existing Teams Calling Policies.\n[-Identity] <string>\n[-ReportCall <String>]\nEnabled: Report call toggle is shown in calling settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "End user reporting for Teams Calling is documented as preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+      "quote": "# End user reporting for Teams Calling (Preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].note; Cost and licensing; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "Suspicious-call reporting is documented for organizations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR, not as licensing for brand impersonation protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+      "quote": "In organizations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR, admins can decide whether users can report malicious or suspicious calls in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "The Defender portal reporting setting must also be enabled for reported calls to appear correctly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+      "quote": "If user reporting of calls is turned on in the Teams admin center, it also needs to be turned on in the Defender portal for user reported calls to show up correctly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "The cmdlet reference says ReportCall has no effect until the feature is fully released.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "### -ReportCall\nControls if the Report call toggle should show up in calling settings for a tenant.\nThis feature has not been fully released yet, so the setting will have no effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users can report a call incorrectly flagged Scam Suspected as not a security concern.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+      "quote": "In the Teams call history, locate the call that incorrectly flagged as \"Scam Suspected\".\nHover over the call without selecting it.\nSelect ... > Report as not a security concern.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Security administrators can review users' reported calls through Defender when reporting is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+      "quote": "Security admins can also get visibility into the Teams calls that users are reporting.\nIf user reporting of calls is turned on in the Teams admin center, it also needs to be turned on in the Defender portal for user reported calls to show up correctly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Enabling security-team management lets Security Administrators manage blocked external domains through the Defender Tenant Allow/Block List.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Microsoft Teams Administrators can let Security Administrators manage blocked external domains in the Microsoft Defender for Office security portal. This feature utilizes the Tenant Allow/Block List functionality specifically for Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "Allow my security team to manage blocked domains is under Teams admin center > Users > External Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Teams admin center:\nIn the left navigation, select Users > External Access.\nTurn on Allow my security team to manage blocked domains.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Security-team management of blocked domains is in public preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "This feature is currently in Public Preview and corresponds to Message center post MC1133508.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "licensing",
+      "claim": "Security-team management of blocked domains requires Microsoft Defender for Office 365 Plan 1 or Plan 2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "Prerequisites:\n- Microsoft Defender for Office 265 Plan 1 or Plan 2.\n- Teams external access tenant setting configured as one of the following options:\n  - Block only specific external domains\n  - Allow all external domains",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The blocked-domain lists in Teams admin center and the Defender portal are the same list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "The blocked domain lists in both the Teams admin center and Microsoft Defender security portal are the same.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "People from blocked domains can still join meetings anonymously when anonymous access is allowed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+      "quote": "People from blocked domains can still join meetings anonymously if anonymous access is allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsCallingPolicy documents VoicePhishingDetection for AI-based detection of vishing in live inbound Teams calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "### -VoicePhishingDetection\nThe Voice Phishing Detection policy enables AI-based detection of voice phishing (vishing) attempts during live inbound Microsoft Teams calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The VoicePhishingDetection reference says that setting has no effect until the feature is fully released.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "### -VoicePhishingDetection\nBannerAndAudio: Both visual and voice alerts when a voice phishing attempt is detected.\nThis feature has not been fully released yet, so the setting will have no effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Brand impersonation identification produces a warning to the recipient at first contact.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams brand impersonation calling warning call blocked user continue initial contact. Opened Teams admin release notes, calling policy reference and End user reporting for Teams Calling; none states that brand impersonation identification produces a warning.",
+      "severity": "major",
+      "fix": "Remove the factual premise 'A warning at first contact helps the user who answers'. Replace the warning sentence in Change & support with: 'Confirm what recipients see when brand impersonation is identified before briefing users on the interface.' Do not reuse the separate VoicePhishingDetection alerts as evidence for this feature."
+    },
+    {
+      "n": 47,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "This protection is not a block.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams brand impersonation calling warning call blocked user continue initial contact. Read roadmap, calling policy reference and Teams admin release notes. The roadmap says identify, not whether calls are blocked; no calling-protection passage resolves that.",
+      "severity": "major",
+      "fix": "Remove 'but it is not a block'. In Autonomy & actions replace 'No change:' with 'Not stated:' and use: 'The roadmap describes identification but does not say whether this protection blocks or ends a call.' This also resolves the conflict with What's changing and Open questions."
+    },
+    {
+      "n": 48,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Users will still decide whether to carry on with a call identified as brand impersonation.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams brand impersonation calling warning call blocked user continue initial contact. Read roadmap, Teams admin release notes and End user reporting for Teams Calling; none describes the recipient's continuation choices for a brand-impersonation call.",
+      "severity": "major",
+      "fix": "Remove 'Users will still decide whether to carry on with the call.' Keep the existing open question about whether the call still connects; Microsoft has not documented this decision flow."
+    },
+    {
+      "n": 49,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that existing calling behaviour changes automatically on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams calling brand impersonation protection default enable disable admin center PowerShell. Read roadmap, Calling policies in Teams, Teams admin release notes and Set-CsTeamsCallingPolicy. None states automatic enforcement or a replacement of existing calling behaviour for this protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The January 9, 2025 Teams admin release notes describe brand impersonation identification during initial external contact through Teams messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "## January 09, 2025\nBrand impersonation protection for Teams messaging: This feature enables you to identify if an external user is impersonating a brand commonly targeted by phishing attacks, particularly during their initial contact with an enterprise user via Teams messages.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T20:12:50.732Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=543239",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/teams-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which external domains users can find, call, chat and meet with",
+        "docs": "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "External access",
+          "Teams and Skype for Business users in external organizations"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which external domains users can find, call, chat and meet with",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration",
+        "reachable": true,
+        "token": "Set-CsTenantFederationConfiguration",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can report suspicious Teams calls as a security concern",
+        "docs": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
+        "reachable": true,
+        "segments": [
+          "Voice",
+          "Calling policies",
+          "Report call"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can report suspicious Teams calls as a security concern",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsCallingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}
