@@ -77,15 +77,17 @@ changes:
     note: "Corrected after the independent check: identity, data-processing and licensing statements now follow Microsoft's Dynamics 365 agent guidance and Customer Service licensing page; removed schedulers as recipients; updated report references."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 65
+  claims: 62
+  confirmed: 60
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -190,9 +192,9 @@ cost: Low. The only cost the sources show is admin and supervisor time to config
 impact: Medium. Supervisors, schedulers and service representatives in contact centres would notice first, because their breaks, shifts and channel assignments are what the agent is described as changing.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist tells readers to check the intraday performance and adherence history reports, but neither has a controls-table row. | Found: Check the existing preview intraday performance report and adherence history report ... Table rows: Whether the Intraday Agent is available and which of its actions are allowed; Whether supervisors can use the existing workforce alerts (informational, not the agent). | Fix: Remove the After rollout bullet beginning 'Check the existing preview intraday performance report and adherence history report': it asks readers to check two reporting controls that have no corresponding table rows.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells readers to take stock of workforce-management installation and use, but the controls table has no corresponding row. | Found: Check whether workforce management is already installed and in use in your environments ... Table rows cover Intraday Agent availability/actions and existing workforce alerts, not workforce-management installation or enablement. | Fix: Remove the Before rollout bullet beginning 'Check whether workforce management is already installed and in use in your environments': the installation/enablement control it asks readers to check has no table row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to check the intraday performance and adherence history reporting controls, but the controls table has no corresponding rows. | Found: Check the existing preview intraday performance report and adherence history report ... Controls table: Intraday Agent availability/actions; existing workforce alerts. | Fix: Remove the After rollout bullet beginning 'Check the existing preview intraday performance report and adherence history report': it asks readers to check reporting controls that have no corresponding controls-table rows.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks readers to take stock of workforce-management installation and use, but the controls table has no corresponding row. | Found: Check whether workforce management is already installed and in use in your environments ... Controls table: Intraday Agent availability/actions; existing workforce alerts. | Fix: Remove the Before rollout bullet beginning 'Check whether workforce management is already installed and in use in your environments': the installation/enablement control it asks readers to check has no corresponding controls-table row.
 -->

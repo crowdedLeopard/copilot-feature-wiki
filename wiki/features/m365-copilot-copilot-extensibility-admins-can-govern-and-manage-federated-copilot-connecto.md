@@ -100,15 +100,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-01"
+  status: "verified-with-gaps"
+  date: "2026-12-06"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 100
+  claims: 98
+  confirmed: 98
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -210,4 +212,10 @@ The manage page also lists Agents > Tools for tool-level and connector-level blo
 risk: Medium. Federated connectors can read, and where a connector provides the tools, change data in third-party systems, but the admin center settings and initial tool approval cover much of that exposure, although users can allow a tool for the conversation or persistently.
 cost: Low. Each user needs a Microsoft 365 Copilot add-on licence (or Microsoft 365 E7), and Learn says connector grounding is included with it at no extra charge; the remaining cost is admin time.
 impact: Medium. Admins configure it, and licensed users who connect a source see it in Copilot Chat, agents and the Office apps, so a change to the settings is noticed by those users.
+-->
+
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Security & identity; Governance guidance / behaviour: Users authenticate to each source with their own credentials. | Found: Users authenticate by using their own credentials when prompted to connect to the data sources. | Fix: Replace 'Users authenticate to each source with their own credentials' with 'For sources that require authentication, users authenticate with their own credentials.' The overview qualifies this with 'when prompted'; https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors also documents 'No Auth | Users don't need to authenticate.' Cite that page for this qualification. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview
 -->

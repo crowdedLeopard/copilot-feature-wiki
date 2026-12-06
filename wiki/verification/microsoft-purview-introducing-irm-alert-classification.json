@@ -3,7 +3,7 @@
   "roadmapId": 576710,
   "title": "Microsoft Purview Insider Risk Management: alert classification replaces dismissal reasons",
   "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "date": "2026-12-06",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -11,26 +11,24 @@
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "pass",
-  "notes": [
-    "claim 57: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
+  "notes": [],
   "hold": null,
   "counts": {
-    "claims": 65,
-    "confirmed": 63,
+    "claims": 66,
+    "confirmed": 64,
     "unconfirmed": 1,
     "contradicted": 1,
     "blocker": 0,
-    "major": 0,
-    "minor": 2
+    "major": 1,
+    "minor": 1
   },
-  "summary": "The briefing passes: its rollout dates, licensing background and role-group controls are supported. The risk rationale should say that no detection change is described, rather than asserting that detection is unchanged; the checklist also names alert filters without a corresponding control row.",
+  "summary": "The rollout dates, automatic arrival, licensing and role-group controls are supported. Microsoft does not guarantee that detection remains unchanged, so that assertion should be narrowed. The checklist also names alert filters without a corresponding controls row.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Governance guidance; rationale: impact",
+      "where": "summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "Microsoft plans alert classifications of True positive, Benign (operational) and False positive.",
+      "claim": "Microsoft plans a True positive alert classification.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Insider risk management will be introducing the ability to classify alerts as True positive, Benign (operational), and False positive.",
@@ -39,39 +37,61 @@
     },
     {
       "n": 2,
-      "where": "What's changing; Scope",
+      "where": "summary; What's changing; Governance guidance; Open questions",
       "type": "record",
-      "claim": "Classification will be available on all alerts.",
+      "claim": "The roadmap names the third classification Benign (operational).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This will be available on all alerts",
+      "quote": "Insider risk management will be introducing the ability to classify alerts as True positive, Benign (operational), and False positive.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing; Risk assessment: Data exposure; Scope",
+      "where": "summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "Authorised analysts with the appropriate permissions can classify alerts.",
+      "claim": "Microsoft plans a False positive alert classification.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "where authorized analysts with the appropriate permissions can choose from a list of predefined classification reasons.",
+      "quote": "Insider risk management will be introducing the ability to classify alerts as True positive, Benign (operational), and False positive.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "An analyst chooses from predefined classification reasons.",
+      "claim": "The roadmap says classification will be available on all alerts.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "authorized analysts with the appropriate permissions can choose from a list of predefined classification reasons.",
+      "quote": "This will be available on all alerts where authorized analysts with the appropriate permissions can choose from a list of predefined classification reasons.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
+      "where": "What's changing; Risk assessment: Data exposure; Scope",
+      "type": "record",
+      "claim": "The roadmap assigns classification to authorised analysts with the appropriate permissions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "authorized analysts with the appropriate permissions can choose from a list of predefined classification reasons",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Analysts will choose predefined classification reasons.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "authorized analysts with the appropriate permissions can choose from a list of predefined classification reasons",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "What's changing; Why it matters",
       "type": "record",
       "claim": "Microsoft describes classification as supporting reporting.",
@@ -82,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "What's changing; Why it matters; Risk assessment: Change & support",
       "type": "record",
       "claim": "Microsoft describes classification as supporting tuning.",
@@ -93,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
       "where": "title; summary; What's changing; Why it matters; rationale: impact",
       "type": "record",
       "claim": "Classification replaces existing dismissal reasons.",
@@ -104,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -115,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The roadmap preview target is December CY2026.",
+      "claim": "The roadmap targets preview in December CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"December CY2026\"",
@@ -126,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 12,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap general availability target is January CY2027.",
+      "claim": "The roadmap targets general availability in January CY2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
@@ -137,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 13,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -148,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -159,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 15,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
-      "claim": "The roadmap release phases are General Availability and Preview.",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -170,21 +190,21 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing: current alert statuses",
+      "n": 16,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Today's alert statuses are Confirmed, Dismissed, Needs review and Resolved.",
+      "claim": "Current alert statuses are Confirmed, Dismissed, Needs review and Resolved.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "| **Status** | Status of the alert. The options are *Confirmed*, *Dismissed*, *Needs review*, and *Resolved*. |",
+      "quote": "Status of the alert. The options are *Confirmed*, *Dismissed*, *Needs review*, and *Resolved*.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing: current dismissal behaviour",
+      "n": 17,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "An analyst dismisses an alert as benign.",
+      "claim": "A dismissed alert is treated as benign.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "**Dismissed**: An alert you dismiss as benign in the triage process.",
@@ -192,87 +212,87 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing: dismissal reasons",
-      "type": "behaviour",
-      "claim": "Activity is expected for this user is a documented dismissal reason.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "Reason classification choices include *Activity is expected for this user*",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing: dismissal reasons",
-      "type": "behaviour",
-      "claim": "Activity is impactful enough for me to investigate further is a documented dismissal reason.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "*Activity is impactful enough for me to investigate further*",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 18,
-      "where": "What's changing: dismissal reasons",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Alerts for this user contain too much activity is a documented dismissal reason.",
+      "claim": "An existing dismissal reason is Activity is expected for this user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "*Alerts for this user contain too much activity*.",
+      "quote": "Reason classification choices include *Activity is expected for this user*, *Activity is impactful enough for me to investigate further*, and *Alerts for this user contain too much activity*.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance: Before rollout",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Alerts dashboard supports filtering by Alert dismissal reason.",
+      "claim": "An existing dismissal reason is Activity is impactful enough for me to investigate further.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "| **Alert dismissal reason** | The reason for dismissing the alert. | ... The attributes that you select are added to the filter bar.",
+      "quote": "Reason classification choices include *Activity is expected for this user*, *Activity is impactful enough for me to investigate further*, and *Alerts for this user contain too much activity*.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing: Learn documentation gap",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this planned independent alert-classification feature.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "An existing dismissal reason is Alerts for this user contain too much activity.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management alert classification Classify True positive Benign classification reasons permissions existing dismissal reasons migration. Opened activities, permissions and Defender IRM investigation pages; found dismissal and older status mappings, not the planned feature.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "Reason classification choices include *Activity is expected for this user*, *Activity is impactful enough for me to investigate further*, and *Alerts for this user contain too much activity*.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing: workflow independence",
-      "type": "record",
-      "claim": "MC1568697 says classification is managed independently of workflow status.",
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Alert dismissal reason is an Alerts dashboard filter that can be included in a saved filter view.",
       "status": "supported",
-      "source": "Message Center post MC1568697",
-      "quote": "Alert classification will be managed independently from the alert's workflow status, such as Needs review, Confirmed, Dismissed, or Resolved.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
+      "quote": "**Alert dismissal reason** | The reason for dismissing the alert. ... After applying the filters as described in the preceding procedure, select **Save**, enter a name for the filter set, and then select **Save**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "What's changing: classification and status",
-      "type": "record",
-      "claim": "Changing classification does not itself change the alert status.",
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not yet describe this new alert-classification feature.",
       "status": "supported",
-      "source": "Message Center post MC1568697",
-      "quote": "Changing an alert's classification will not automatically change its status",
+      "source": null,
+      "quote": "Searched: Insider Risk Management alert classification True positive Benign permissions configuration; opened activities, permissions, configure and Defender IRM investigation. Results describe existing dismissal and Defender mapping, not the announced independent classification feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing: status and classification",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Changing status will not overwrite classification.",
+      "claim": "MC1568697 says alert classification is managed independently of workflow status.",
+      "status": "supported",
+      "source": "Message Center post MC1568697",
+      "quote": "Alert classification will be managed independently from the alert’s workflow status, such as Needs review, Confirmed, Dismissed, or Resolved.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Changing classification will not change workflow status.",
+      "status": "supported",
+      "source": "Message Center post MC1568697",
+      "quote": "Changing an alert’s classification will not automatically change its status",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Changing workflow status will not overwrite classification.",
       "status": "supported",
       "source": "Message Center post MC1568697",
       "quote": "changing its status will not overwrite its classification.",
@@ -280,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Why it matters; Governance guidance: At rollout",
+      "n": 26,
+      "where": "What's changing; Why it matters; Governance guidance",
       "type": "record",
-      "claim": "The existing Confirm and Dismiss actions will be consolidated under Manage.",
+      "claim": "Confirm and Dismiss will be consolidated under Manage.",
       "status": "supported",
       "source": "Message Center post MC1568697",
       "quote": "The existing Confirm and Dismiss actions will be consolidated under a Manage action",
@@ -291,8 +311,8 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Why it matters; Governance guidance: At rollout",
+      "n": 27,
+      "where": "What's changing; Why it matters; Governance guidance",
       "type": "record",
       "claim": "A separate Classify action will add or update classification.",
       "status": "supported",
@@ -302,8 +322,8 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Governance guidance: At rollout",
+      "n": 28,
+      "where": "What's changing; Governance guidance",
       "type": "record",
       "claim": "The Alerts queue will have a Classification column.",
       "status": "supported",
@@ -313,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Open questions: classification labels",
+      "n": 29,
+      "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The notice's steps say True positive, False positive and Benign Positive, unlike the roadmap's Benign (operational).",
+      "claim": "The notice's steps name True positive, False positive and Benign Positive.",
       "status": "supported",
       "source": "Message Center post MC1568697",
       "quote": "Choose True positive, False positive, or Benign Positive, and select the applicable reason.",
@@ -324,32 +344,32 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Open questions: predefined reasons",
-      "type": "absence",
-      "claim": "The selectable list of predefined reasons for the new classifications is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management alert classification Classify True positive Benign classification reasons permissions existing dismissal reasons migration. Opened activities and permissions; reviewed MC1568697, which defines categories but does not enumerate the selectable reasons.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing; Why it matters; Open questions: past alerts",
-      "type": "absence",
-      "claim": "Migration of past dismissal reasons is not documented or specified by the notice.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management alert classification existing dismissal reasons migration; new alert classification detection changes data sources automated actions reclassify existing alerts. Opened activities and Defender IRM investigation; read MC1568697. No migration rule found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 30,
-      "where": "What's changing: public preview rollout",
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "The predefined classification reasons are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management alert classification predefined reasons dismissal migration; opened activities, permissions, configure and Defender IRM investigation; read roadmap and MC1568697. None lists the new Purview classification reason choices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described migration of recorded dismissal reasons or reclassification of existing alerts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management alert classification dismissal migration existing alerts reclassification; opened activities, configure and Defender IRM investigation; read roadmap and MC1568697. No migration or automatic reclassification rule was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice targets preview rollout from early December 2026 to mid-December 2026.",
+      "claim": "MC1568697 targets public preview rollout from early to mid-December 2026.",
       "status": "supported",
       "source": "Message Center post MC1568697",
       "quote": "Public Preview: We will begin rolling out early December 2026 and expect to complete by mid-December 2026.",
@@ -357,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing: global rollout; Scope",
+      "n": 33,
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice targets global rollout from mid-January 2027 to late January 2027.",
+      "claim": "MC1568697 targets global rollout from mid- to late January 2027.",
       "status": "supported",
       "source": "Message Center post MC1568697",
       "quote": "Global: We will begin rolling out on mid-January 2027 and expect to complete by late January 2027.",
@@ -368,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing: act-by date",
+      "n": 34,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The supplied notice sets no act-by date.",
+      "claim": "The notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1568697",
       "quote": "Act by: none",
@@ -379,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 35,
       "where": "What's changing; Why it matters; Scope; rationale: risk",
       "type": "record",
-      "claim": "The notice says no configuration changes are required before rollout.",
+      "claim": "Microsoft says no configuration changes are required before rollout.",
       "status": "supported",
       "source": "Message Center post MC1568697",
       "quote": "No configuration changes are required before this update rolls out.",
@@ -390,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 36,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Microsoft asks admins to notify analysts and investigators about the Classification field and updated alert actions.",
+      "claim": "Microsoft asks admins to notify IRM analysts and investigators of the new field and actions.",
       "status": "supported",
       "source": "Message Center post MC1568697",
       "quote": "Admins should notify Insider Risk Management analysts and investigators about the new Classification field and the updated alert actions.",
@@ -401,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 37,
       "where": "front matter: defaultState; Why it matters",
       "type": "default",
-      "claim": "The update arrives without an administrator enabling it, supporting defaultState on.",
+      "claim": "The default state is on: the replacement alert experience arrives without admin enablement.",
       "status": "supported",
       "source": "Message Center post MC1568697",
       "quote": "No configuration changes are required before this update rolls out. Admins should notify Insider Risk Management analysts and investigators about the new Classification field and the updated alert actions.",
@@ -412,43 +432,76 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "No new data source is described for this change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management new alert classification detection changes data sources automated actions reclassify existing alerts. Opened activities and Defender IRM investigation; read roadmap and MC1568697. No new classification data source described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "No automated action is described for the new classification capability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management new alert classification detection changes data sources automated actions reclassify existing alerts. Opened activities, settings and Defender IRM investigation; roadmap and MC1568697 describe analyst choices, not automated classification actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 38,
-      "where": "controls[0].note; Risk assessment; Scope; Governance controls; Open questions",
+      "where": "summary",
       "type": "absence",
-      "claim": "The precise role groups or additional permissions for the planned independent classification feature are not yet documented.",
+      "claim": "No admin switch for this classification feature is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Insider Risk Management\" \"classification\" \"permissions\" \"Classify\". Opened permissions, activities, configure and Defender IRM investigation. They document current alert access and dismissal, not permissions for the new independent Purview classification action.",
+      "quote": "Searched: Insider Risk Management alert classification permissions Classify settings configuration; opened activities, permissions and configure; read the Learn settings search excerpt and MC1568697. No feature enablement switch was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "controls[0].note; Risk assessment: Security & identity; Scope",
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "No new data source is described for the classification update.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management alert classification detection data sources automated existing alerts; opened activities, configure and Defender IRM investigation; read roadmap and MC1568697. No added data source for this update was described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "No automated action is described for the new classification feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management alert classification detection data sources automated existing alerts; opened activities, configure and Defender IRM investigation; read roadmap and MC1568697. The update describes analyst choices, not automated classification actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source describes this classification update changing detection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management alert classification detection data sources automated existing alerts; opened activities, configure and Defender IRM investigation; read roadmap and MC1568697. No detection change for this update was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source describes this update changing who sees which alerts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management alert classification permissions Classify settings; opened permissions, activities, configure and Defender IRM investigation; read roadmap and MC1568697. No changed alert-visibility rule for the update was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "rationale: risk; Why it matters",
+      "type": "behaviour",
+      "claim": "The update changes how decisions are recorded, not what is detected.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management alert classification detection data sources automated existing alerts; opened activities, configure and Defender IRM investigation; read roadmap and MC1568697. They describe analyst outcomes but do not guarantee unchanged detection.",
+      "severity": "major",
+      "fix": "In rationale: risk, replace 'and it changes how decisions are recorded, not what is detected' with 'and no change to detection is described'. In Why it matters, replace 'The effect is on how analysts record their decisions and how that record is used.' with 'The described effect is on how analysts record their decisions and how that record is used.'"
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity; Scope; Governance guidance",
       "type": "role",
-      "claim": "Today's dismissal requires Insider Risk Management, Insider Risk Management Analysts or Insider Risk Management Investigators membership.",
+      "claim": "Dismissing alerts requires membership of IRM, IRM Analysts or IRM Investigators.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
       "quote": "To dismiss alerts, you must be a member of the *Insider Risk Management*, *Insider Risk Management Analysts*, or *Insider Risk Management Investigators* role group.",
@@ -456,87 +509,142 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[0].governs; Risk assessment: Security & identity; Governance controls",
-      "type": "role",
-      "claim": "The Insider Risk Management, Analysts and Investigators groups have the Access & investigate alerts action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers ... Access & investigate alerts | Yes | No | Yes | Yes | No | No",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Insider Risk Management is included in the named Microsoft 365 E5/A5/G5, Purview suites and Insider Risk Management plans, supporting the included model for a new product option.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management | ... | Insider Risk Management | Included |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing: planning page",
-      "type": "licensing",
-      "claim": "The planning page says Insider Risk Management is part of a wide selection of Microsoft 365 subscriptions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-plan",
-      "quote": "**Licensing:** Microsoft offers Insider Risk Management as part of a wide selection of Microsoft 365 licensing subscriptions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No licence specific to alert classification is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management alert classification licensing price meter prerequisites Microsoft Defender. Opened service description, plan and configure; read roadmap and MC1568697. General IRM licensing and metered indicators are documented, not a classification-specific licence or meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Scope: prerequisites",
-      "type": "absence",
-      "claim": "Prerequisites specific to the classification update are not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management alert classification licensing price meter prerequisites Microsoft Defender. Opened configure, plan, permissions and activities; read MC1568697. Existing product prerequisites are documented, but no additional classification prerequisites are stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 45,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Microsoft Purview portal > Settings > Roles and groups > Roles groups > role group > Edit > Choose users reaches role-group membership.",
+      "where": "Risk assessment: Security & identity; Governance controls; controls[0].note",
+      "type": "role",
+      "claim": "IRM, IRM Analysts and IRM Investigators have Access & investigate alerts permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Select **Settings** ... select **Roles and groups**, then select **Roles groups** ... Select the *Insider Risk Management* role group, then select **Edit**. ... Select **Choose users**",
+      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | Insider Risk Management Analysts | Insider Risk Management Investigators | Insider Risk Management Auditors | Insider Risk Management Approvers |\n| Access & investigate alerts | Yes | No | Yes | Yes | No | No |",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management Analysts\" -Member <user-UPN> adds membership using documented parameters and a supported UPN identifier.",
+      "where": "Risk assessment: Security & identity; Scope; Governance controls; controls[0].note; Open questions",
+      "type": "absence",
+      "claim": "The exact role groups and any additional permission for the new Classify action are not yet documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember?view=exchange-ps",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... The Member parameter specifies who you want to add ... User ID or user principal name (UPN)",
+      "source": null,
+      "quote": "Searched: Insider Risk Management alert classification permissions Classify settings; opened permissions, activities, configure and Defender IRM investigation. Existing alert-management roles are documented, but no explicit role or additional permission for the new Classify action was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Governance controls: assignment permissions; controls[0].note",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included, as a new option within licensed Insider Risk Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| Insider Risk Management | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "IRM is Included in the named Microsoft 365 E5/A5/G5, Purview suites, Defender + Purview Suite FLW and IRM suites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "| Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Insider Risk Management |\n| Insider Risk Management | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Learn's planning page says IRM is offered within a wide selection of Microsoft 365 subscriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-plan",
+      "quote": "Microsoft offers Insider Risk Management as part of a wide selection of Microsoft 365 licensing subscriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to alert classification is published or named in the roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management alert classification license pricing billing meter prerequisites; opened service description, plan, configure and Purview billing models; read roadmap and MC1568697. No classification-specific licence was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to alert classification is published or named in the roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management alert classification license pricing billing meter prerequisites; opened service description, configure and Purview billing models. IRM metering covers processing non-Microsoft 365 policy indicators; no classification-action meter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The cost rating is low: the known incremental work is analyst and admin preparation, not a documented new charge.",
+      "status": "supported",
+      "source": "Message Center post MC1568697",
+      "quote": "Admins should notify Insider Risk Management analysts and investigators about the new Classification field and the updated alert actions. Organizations should also review their investigation procedures and internal guidance",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Additional prerequisites for this classification update are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management alert classification license pricing billing meter prerequisites; opened configure, plan, permissions and billing models; read roadmap and MC1568697. Product prerequisites exist, but no additional classification-specific prerequisite was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Role membership is edited in Microsoft Purview portal at Settings > Roles and groups > Roles groups > role group > Edit > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Select **Settings** in the upper-right corner of the page, select **Roles and groups**, then select **Roles groups** in the left navigation pane. ... Select the *Insider Risk Management* role group, then select **Edit**. ... Select **Choose users**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management Analysts\" -Member <user-UPN> adds a user to that role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember?view=exchange-ps",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... The Member parameter specifies who you want to add to the role group. ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].note; Governance controls",
       "type": "role",
-      "claim": "Insider Risk Management members can perform the role-group configuration steps.",
+      "claim": "Assigning IRM role-group membership requires a role authorised to assign those groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "To make **Insider Risk Management** available as a menu option in Microsoft Purview and to continue with these configuration steps, you must be assigned to one of the following roles or role groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The Insider Risk Management role group can perform role-group configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "to continue with these configuration steps, you must be assigned to one of the following roles or role groups: ... *Insider Risk Management* role group",
@@ -544,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Governance controls: assignment permissions; controls[0].note",
+      "n": 58,
+      "where": "Governance controls",
       "type": "role",
-      "claim": "Insider Risk Management Admins members can perform the role-group configuration steps.",
+      "claim": "The Insider Risk Management Admins role group can perform role-group configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "to continue with these configuration steps, you must be assigned to one of the following roles or role groups: ... *Insider Risk Management Admins* role group",
@@ -555,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Governance controls: assignment permissions; controls[0].note",
+      "n": 59,
+      "where": "Governance controls",
       "type": "role",
-      "claim": "The Microsoft Purview Compliance Administrator group can assign users to Insider Risk Management role groups.",
+      "claim": "The Microsoft Purview Compliance Administrator group can assign users to IRM role groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "Members of the following roles can assign users to Insider Risk Management role groups ... Microsoft Purview *Compliance Administrator*",
@@ -566,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Governance controls: assignment permissions; controls[0].note",
+      "n": 60,
+      "where": "Governance controls",
       "type": "role",
-      "claim": "The Microsoft Purview Organization Management group can assign users to Insider Risk Management role groups.",
+      "claim": "The Microsoft Purview Organization Management group can assign users to IRM role groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "Members of the following roles can assign users to Insider Risk Management role groups ... Microsoft Purview *Organization Management*",
@@ -577,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Governance controls: assignment permissions; controls[0].note",
+      "n": 61,
+      "where": "Governance controls",
       "type": "role",
-      "claim": "The Microsoft Entra ID Global Administrator role can assign users to Insider Risk Management role groups.",
+      "claim": "The Entra ID Global Administrator role can assign users to IRM role groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "Members of the following roles can assign users to Insider Risk Management role groups ... Microsoft Entra ID *Global Administrator*",
@@ -588,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Governance controls: assignment permissions; controls[0].note",
+      "n": 62,
+      "where": "Governance controls",
       "type": "role",
-      "claim": "The Microsoft Entra ID Compliance Administrator role can assign users to Insider Risk Management role groups.",
+      "claim": "The Entra ID Compliance Administrator role can assign users to IRM role groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "Members of the following roles can assign users to Insider Risk Management role groups ... Microsoft Entra ID *Compliance Administrator*",
@@ -599,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Governance controls: propagation time",
+      "n": 63,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Role-group permissions can take up to 30 minutes to apply.",
+      "claim": "Role-group permission changes can take up to 30 minutes to apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "After configuring your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
@@ -610,174 +718,75 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Open questions: Microsoft Defender",
-      "type": "record",
-      "claim": "The notice says classification consistency is maintained for alerts shared between Microsoft Purview and Microsoft Defender.",
-      "status": "supported",
-      "source": "Message Center post MC1568697",
-      "quote": "This provides more precise investigation outcomes and maintains classification consistency for alerts shared between Microsoft Purview and Microsoft Defender.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Open questions: Microsoft Defender",
-      "type": "record",
-      "claim": "MC1568697 does not describe the new feature's Microsoft Defender user experience.",
-      "status": "supported",
-      "source": "Message Center post MC1568697",
-      "quote": "Steps to view: ... In the Microsoft Purview portal, go to Insider Risk Management > Alerts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "summary; Why it matters; Governance controls",
-      "type": "absence",
-      "claim": "No admin switch is documented for this classification update.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management alert classification enable disable setting PowerShell Microsoft Graph classification. Opened activities, settings, permissions and Defender IRM investigation; no switch for this update found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "rationale: risk",
-      "type": "behaviour",
-      "claim": "The update changes how decisions are recorded, not what is detected.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management new alert classification detection changes data sources automated actions reclassify existing alerts. Opened activities and Defender IRM investigation; read roadmap and MC1568697. They describe recording outcomes but do not guarantee unchanged detection.",
-      "severity": "minor",
-      "fix": "Replace 'and it changes how decisions are recorded, not what is detected' with 'and no change to detection is described'."
-    },
-    {
-      "n": 58,
-      "where": "Governance guidance: Before rollout and After rollout",
-      "type": "consistency",
-      "claim": "The checklist's instructions to inventory and update Alerts dashboard filters have a corresponding control row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "List the saved filters ... including the Alert dismissal reason filter on the Alerts dashboard. ... Compare alert filters and reporting ... The controls table contains only role-group membership.",
-      "severity": "minor",
-      "fix": "The Alerts dashboard filter steps have no table row. Replace the Before rollout bullet with 'List reports and written procedures that use dismissal reasons.' Replace the After rollout bullet with 'Compare reporting with the new classifications, and update any that relied on dismissal reasons.' Do not add a control row."
-    },
-    {
-      "n": 59,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source describes this classification update as changing what is detected.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management new alert classification detection changes data sources automated actions reclassify existing alerts. Opened activities, settings and Defender IRM investigation; read roadmap and MC1568697. No detection change described for this update.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source says this classification update changes who sees which alerts.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management alert classification Classify True positive Benign classification reasons permissions; \"Insider Risk Management\" \"classification\" \"permissions\" \"Classify\". Opened permissions, activities and Defender IRM investigation; read MC1568697.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
-      "type": "behaviour",
-      "claim": "Alerts dashboard filter sets can be saved for reuse.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-      "quote": "After applying the filters as described in the preceding procedure, select **Save**, enter a name for the filter set, and then select **Save**. ... To reapply a saved filter set, select the card for the filter set.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to alert classification is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management alert classification licensing price meter prerequisites Microsoft Defender. Opened service description, plan and configure; read MC1568697. Configure describes metered indicators, not a classification-specific meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap record names no classification licence.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Alert classification will help tenants to better classify risk within alerts to support reporting and tuning needs. This will replace existing dismissal reasons.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 64,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap record names no classification meter.",
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Learn documents no administrative setting for the new classification itself.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Alert classification will help tenants to better classify risk within alerts to support reporting and tuning needs. This will replace existing dismissal reasons.",
+      "source": null,
+      "quote": "Searched: Insider Risk Management alert classification permissions Classify settings configuration; opened activities, permissions and configure; read the Learn settings search excerpt and MC1568697. No administrative classification setting was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "The notice does not specify whether existing alerts are reclassified.",
+      "where": "Open questions",
+      "type": "record",
+      "claim": "MC1568697 promises consistent classification for alerts shared with Defender but does not describe the new Defender UI.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management new alert classification detection changes data sources automated actions reclassify existing alerts. Opened activities and Defender IRM investigation; read MC1568697 in full. No existing-alert reclassification rule found.",
+      "source": "Message Center post MC1568697",
+      "quote": "This provides more precise investigation outcomes and maintains classification consistency for alerts shared between Microsoft Purview and Microsoft Defender. ... In the Microsoft Purview portal, go to Insider Risk Management > Alerts.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance guidance: Before rollout and After rollout",
+      "type": "consistency",
+      "claim": "The checklist's instructions to inventory and update Alerts dashboard filters have a corresponding control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "List the saved filters, reports and written procedures ... including the Alert dismissal reason filter ... Compare alert filters and reporting ... The controls table contains only role-group membership.",
+      "severity": "minor",
+      "fix": "Replace the Before rollout filter-inventory bullet with 'List reports and written procedures that use dismissal reasons.' Replace the After rollout filter-update bullet with 'Compare reporting with the new classifications, and update any that relied on dismissal reasons.' Do not add a control row."
     }
   ],
   "precheck": {
-    "at": "2026-11-26T02:11:18.085Z",
+    "at": "2026-12-06T02:10:54.782Z",
     "summary": {
       "links": 8,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-activities",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember?view=exchange-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-plan",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-configure",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
@@ -801,7 +810,7 @@
         "side": "ui",
         "governs": "Which users can triage alerts, through Insider Risk Management role group membership",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Roles and groups",
@@ -810,23 +819,16 @@
           "Edit",
           "Choose users"
         ],
-        "missing": [
-          "Settings",
-          "Roles and groups",
-          "Roles groups",
-          "role group",
-          "Edit",
-          "Choose users"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which users can triage alerts, through Insider Risk Management role group membership",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember?view=exchange-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "Add-RoleGroupMember",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -836,6 +838,12 @@
       "date": "2026-11-20",
       "status": "verified-with-gaps",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

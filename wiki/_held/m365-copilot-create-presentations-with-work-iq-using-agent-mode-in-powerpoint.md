@@ -74,18 +74,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 51
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "6b4b30e7e98b4453031224d8c7af33ed"
 ---
 
@@ -180,4 +182,10 @@ The one row is the existing way to decide who holds the Microsoft 365 Copilot li
 risk: Medium. The feature gathers a user's files, meetings and emails into new slides, and Microsoft says Work IQ requests run in that user's context, so existing permissions decide what can be exposed.
 cost: Low. The roadmap item names no meter or price; the known cost is the Microsoft 365 Copilot licence Microsoft ties to the full Copilot experience in PowerPoint, plus admin time. A licence rule specific to this feature is not yet published.
 impact: Medium. People who use Copilot in PowerPoint on the web see it directly; the roadmap item lists the Web platform and Worldwide (Standard Multi-Tenant) only.
+-->
+
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Not yet published; Scope; Open questions; rationale: cost / licensing: A licence rule for Agent Mode in PowerPoint is not published, including whether Basic-experience users can use the Work IQ option. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote^2^ | Yes ... ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace the licence-unknown wording and the Basic-entitlement open question with: 'Microsoft's service description requires a Microsoft 365 Copilot licence for Edit with Copilot in PowerPoint; the release notes identify creating presentations from Work IQ as an Edit with Copilot operation.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot alongside the already cited release notes. Keep the included model and the narrower unpublished feature-specific credit-rate statement. Remove 'whether Basic-experience users get the Work IQ option is not stated' from Scope and 'A licence rule specific to this feature is not yet published' from the cost rationale. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

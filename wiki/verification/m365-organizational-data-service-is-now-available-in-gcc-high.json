@@ -1,0 +1,1024 @@
+{
+  "slug": "m365-organizational-data-service-is-now-available-in-gcc-high",
+  "roadmapId": 570431,
+  "title": "Microsoft 365 Organizational Data Service: HR data import planned for GCC High",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "2 blocking findings (claims 31, 43)"
+    ]
+  },
+  "counts": {
+    "claims": 75,
+    "confirmed": 72,
+    "unconfirmed": 0,
+    "contradicted": 3,
+    "blocker": 2,
+    "major": 0,
+    "minor": 6
+  },
+  "summary": "Hold: the briefing says GCC High availability of consuming apps is unpublished, but Microsoft explicitly excludes Viva Glint and documents supported Viva Insights features. It also omits the restriction that custom-attribute access policies apply only to attributes shared with Workforce Insights.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap describes bringing Organizational Data Service to GCC High, reported as a plan while its status remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft 365: Organizational Data Service is now available in GCC-High; status: In development",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The item's current record status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is September CY2026, which has passed as of the December 2026 run.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap specifies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists GCC High as the cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Mac as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The record was last modified on 1 September 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-01T22:59:38\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap identifies Microsoft 365 as the product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "The service ingests HR and organizational attributes from multiple sources through one centralized ingestion point.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/organizational-data",
+      "quote": "Ingest organization data from multiple sources through a single unified ingestion point.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Organizational information includes reporting structures, job functions, locations, skills and other employee attributes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/organizational-data",
+      "quote": "Companies use organizational information such as reporting structures, job functions, locations, skills, certifications, and employee attributes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The service checks data quality before distributing data to supported apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/organizational-data",
+      "quote": "Improve data quality by detecting, communicating, and helping resolve organizational data issues before the data is served across supported apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The documented service distributes organizational data to Microsoft 365, Copilot and Viva apps, including Microsoft 365 Profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/applications",
+      "quote": "Once you import organizational data into Microsoft 365 Organizational Data Service, it can be securely distributed to supported applications such as Microsoft 365 Profile, Microsoft Copilot, People Skills, Insights, Viva Glint, and other connected apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no page specific to the Organizational Data Service GCC High release at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Organizational Data Service GCC High government connector availability'; '\"Organizational Data Service\" \"GCC\"'. Opened organizational-data, get-started, applications and Viva Insights supported-environments; no GCC High release page found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk and impact",
+      "type": "default",
+      "claim": "The service is admin-opt-in: provisioning and an administrator-created upload or connector are needed before imported HR data reaches apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Complete provisioning. In the Microsoft 365 admin center, go to Setup > Migration and imports > Organizational Data in Microsoft 365 and complete the provisioning process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope; Governance guidance: At rollout",
+      "type": "role",
+      "claim": "A Microsoft 365 Global Administrator completes service provisioning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Microsoft 365 Global Administrator | | Complete provisioning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope; rationale: impact",
+      "type": "role",
+      "claim": "Only Global Administrators and Organizational Data Source Administrators can upload data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Only Global Administrators and Organizational Data Source Administrators can upload data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The getting-started page lists five connector options: CSV, Workday, SAP SuccessFactors, Azure Blob Storage and API-based import.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "CSV Import; Workday Connector; SAP SuccessFactors Connector; Azure Blob Storage Connector; API-based Connector (Public Preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The API-based connector is marked Public Preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "API-based Connector (Public Preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The Workday connector pulls data with Workday credentials provided by the customer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Microsoft pulls data directly from Workday's Simple Object Access Protocol (SOAP) APIs using Workday credentials that you provide.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The SAP SuccessFactors connector pulls data with SAP SuccessFactors credentials provided by the customer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Microsoft pulls data directly from SAP SuccessFactors's public APIs using SAP SuccessFactors credentials that you provide.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].governs; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Organizational Data Source Administrators can update organizational data for specified applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Data upload and management: Permissions to upload, update, and delete organizational data for the specified applications; Data export: Permissions to export organizational data from the authorized applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Organizational Data Source Administrators can connect human capital management systems.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "This admin can also connect to human capital management (HCM) systems such as Workday and SAP SuccessFactors",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The Azure Blob Storage connector refreshes on each new file drop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "On-demand refresh on each new file drop. Supports PGP encryption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The Workday connector supports periodic refresh.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Workday Connector | Microsoft pulls data directly from Workday's Simple Object Access Protocol (SOAP) APIs using Workday credentials that you provide. Supports periodic refresh.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The SAP SuccessFactors connector supports periodic refresh.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Option to import using middleware such as SAP Cloud Platform Integration. Supports periodic refresh.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Uploaded organizational data can be used by non-Microsoft services with Microsoft Graph access, as well as Viva and Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/orgdata-data-usage",
+      "quote": "The organizational data you upload can be used by Viva, Microsoft 365 services, and non-Microsoft services that have access through the Microsoft Graph API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Risk assessment: Data exposure; rationale: risk",
+      "type": "default",
+      "claim": "Reserved attributes have fixed policies, including Public (internal) for Microsoft_JobTitle, Microsoft_ManagerID, Microsoft_HireDate and Microsoft_CompanyOfficeCity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies",
+      "quote": "Reserved attributes are assigned fixed access policies as follows: Microsoft_ManagerID | Public (internal); Microsoft_JobTitle | Public (internal); Microsoft_CompanyOfficeCity | Public (internal); Microsoft_HireDate | Public (internal)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "applicability",
+      "claim": "Public (internal) makes data visible to all users in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies",
+      "quote": "Public (internal) - Visibility: Data is visible to all users in the tenant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "Custom attributes default to Staging, whose default policy settings do not release data to users until configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies",
+      "quote": "Staging is the default policy for custom attributes. The default settings for Staging don't release the data to any users. Admin configuration is required to make custom attributes available to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure; controls[1].note; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "The custom-attribute access policy controls are presented as covering custom attributes generally.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies",
+      "quote": "Access policies for custom attributes apply only to custom attributes that are shared with Workforce Insights.",
+      "severity": "blocker",
+      "fix": "Qualify the custom-attribute statements in the risk bullet, controls[1].note and At rollout checklist with: 'Access policies for custom attributes apply only to custom attributes shared with Workforce Insights.' Keep the Staging default and configure-before-applying advice within that scope."
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Users have access to data describing themselves, such as performance ratings, in addition to policy permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies",
+      "quote": "In Microsoft 365, users have access to data that describes themselves, such as performance ratings. This access is available in addition to any permissions granted by a policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft's precedence page advises against uploading sensitive personal data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+      "quote": "Also avoid uploading sensitive personal data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Uploading nulled values overwrites associated user data with blank fields as soon as the update is processed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/orgdata-data-usage",
+      "quote": "As soon as the update is processed, the associated user data is overwritten with blank fields, meaning their data is effectively deleted immediately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Change & support; controls[2].governs",
+      "type": "behaviour",
+      "claim": "Giving organizational data precedence changes the overlapping profile values returned by profile cards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+      "quote": "If you assign data precedence to organizational data, when an experience like Profile cards in Microsoft 365 queries the Microsoft 365 User Profile to get the jobTitle property for that end user, \"Senior Software Engineer\" is returned instead of \"Software Engineer.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Licensing is mixed and varies by the application consuming organizational data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Licensing requirements vary based on the Microsoft 365 or Viva app that will consume organizational data from Microsoft 365 Organizational Data Service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Profile requires at least one Exchange Online license in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Microsoft 365 Profile | At least one Exchange Online license in the tenant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Insights requires a Viva Insights license or a Microsoft 365 license that includes Insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Insights | A Microsoft Viva Insights license, or a Microsoft 365 license that includes Insights",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The getting-started page lists a Viva Glint license or a Microsoft 365 license including Viva Glint for that consuming app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Viva Glint | A Microsoft Viva Glint license, or a Microsoft 365 license that includes Viva Glint",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The getting-started page lists Microsoft 365 Copilot or Viva for People Skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "People Skills | Microsoft 365 Copilot or Viva.",
+      "severity": "minor",
+      "fix": "Retain this as general service documentation, but append to the People Skills bullet: 'The People Skills overview excludes government licenses from the Foundation and Microsoft Copilot in Productivity Apps service plans.' Cite https://learn.microsoft.com/copilot/manage/people-skills-overview."
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The getting-started page lists no license for Organizational Data Service itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Organizational Data Service pricing billing meter license'. Opened get-started and read Step 1: licensing requirements are listed only for Profile, Insights, Viva Glint and People Skills, not for the service itself.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is documented for Organizational Data Service itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Organizational Data Service pricing billing meter license'; '\"Organizational Data Service\" \"meter\" \"price\"'. Opened get-started and graph/metered-api-list; reviewed pricing search results. No service-specific meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing; Governance guidance: Before rollout; Open questions",
+      "type": "absence",
+      "claim": "Which consuming apps are available in GCC High is not yet published.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/glint/setup/viva-glint-tenant-provision",
+      "quote": "Microsoft Viva Glint is available for commercial tenants and Government Community Cloud (GCC) but isn't available for Government Community Cloud High (GCC High) entities.",
+      "severity": "blocker",
+      "fix": "Replace the blanket absence with: 'Microsoft says Viva Glint is not available for GCC High entities. Viva Insights publishes GCC High feature availability, including support for its Organizational data page; the destination-app support specific to this Organizational Data Service release remains to be confirmed.' Cite https://learn.microsoft.com/viva/glint/setup/viva-glint-tenant-provision and https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments. In the Before rollout checklist and consuming-app Open question, remove Viva Glint from the apps whose GCC High availability is to be confirmed."
+    },
+    {
+      "n": 44,
+      "where": "Scope: Residency",
+      "type": "behaviour",
+      "claim": "Uploaded data is stored in the geographic location corresponding to the tenant's configured default mailbox location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/orgdata-data-usage",
+      "quote": "When you upload organizational data, your data is stored in the geographic location corresponding to the default mailbox location as configured in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Retention",
+      "type": "behaviour",
+      "claim": "Organizational data is retained while the end user is active, validly licensed and has no deletion request.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/orgdata-data-usage",
+      "quote": "Organizational data is stored as long as the end user is active and has a valid license and no deletion request has been made by the end user or the Organizational Data Source Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Retention",
+      "type": "behaviour",
+      "claim": "A removed tenant's data is purged within 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/orgdata-data-usage",
+      "quote": "When a tenant is removed from Microsoft 365, all tenant data is purged within 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Only Global Administrators or Organizational Data Source Administrators can initiate data exports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/orgdata-data-usage",
+      "quote": "Only users assigned the Global Administrator or Organizational Data Source Administrator role can initiate export actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The getting-started page assigns responsibility for assigning the Organizational Data Source Administrator role to the Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Microsoft 365 Global Administrator | | Assign the Organizational Data Source Administrator role. In Entra ID, assign the Organizational Data Source Administrator role to the person responsible for managing organizational data imports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Tenant-scope role assignment is reached through Identity > Roles & admins > role > Add assignments in the Microsoft Entra admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Browse to Identity > Roles & admins. Select a role name to open the role. Don't add a check mark next to the role. Select Add assignments",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].note; Scope: Roles",
+      "type": "role",
+      "claim": "Assigning roles in the Microsoft Entra admin center requires at least Privileged Role Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a Privileged Role Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].api; controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns a role, with principalId and roleDefinitionId in the body.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments { \"@odata.type\": \"#microsoft.graph.unifiedRoleAssignment\", \"principalId\": \"<Object ID of user or group>\", \"roleDefinitionId\": \"<ID of role definition>\", \"directoryScopeId\": \"/\" }",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The access policy route through Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies is documented.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies",
+      "quote": "On the Microsoft 365 Organizational Data Service page, select Settings. Under the Organization-wide access policy section, select Edit access policies.",
+      "severity": "minor",
+      "fix": "Use 'Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies > policy > Edit access policy > Users'. The cited getting-started page supports the entry route and the cited access-policy page supplies the remaining steps."
+    },
+    {
+      "n": 53,
+      "where": "controls[1].api; Open questions",
+      "type": "absence",
+      "claim": "No documented automation operation was found for Organizational Data Service attribute access policies.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Organizational Data Service access policies custom attributes Microsoft Graph API beta policy update'; '\"Organizational Data Service\" \"access\" \"Graph\" \"policy\"'. Opened set-access-policies; results show UI policy editing and unrelated Graph policies, not an update API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].note",
+      "type": "role",
+      "claim": "Global Administrators or Organizational Data Source Administrators centrally create and manage access policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies",
+      "quote": "The Microsoft 365 Global Administrator or the Organizational Data Source Administrator create and manage these policies centrally in Microsoft 365 Organizational Data Service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Data precedence is reached through Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Data prioritization > Edit data prioritization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+      "quote": "On the left, select Settings. Under Data prioritization, select Edit data prioritization. Use the arrows in the table to re-order the list of connectors based on how you'd like to prioritize the data.",
+      "severity": "minor",
+      "fix": "Keep 'Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Data prioritization > Edit data prioritization'. Add to the row note: 'Use the arrows in the table to re-order the list of connectors.' The arrows are the unlabeled control omitted from this otherwise supported route."
+    },
+    {
+      "n": 56,
+      "where": "controls[2].api; controls[2].note",
+      "type": "command",
+      "claim": "PATCH /v1.0/admin/people/profilePropertySettings/{profilePropertySettingId} updates precedence through prioritizedSourceUrls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/profilepropertysetting-update?view=graph-rest-1.0",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/admin/people/profilePropertySettings/00000000-0000-0000-0000-000000000001; prioritizedSourceUrls | String collection | A collection of prioritized profile source URLs ordered by data precedence within an organization. Required.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/graph/profilepriority-configure-profilepropertysetting to sources: it explicitly places Organizational Data Service within the sources this Graph precedence operation governs. Keep the existing method, path and prioritizedSourceUrls note."
+    },
+    {
+      "n": 57,
+      "where": "controls[2].note; Governance controls prose",
+      "type": "role",
+      "claim": "People Administrator is the least-privileged supported role for the Graph precedence operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/profilepropertysetting-update?view=graph-rest-1.0",
+      "quote": "For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation.",
+      "severity": "minor",
+      "fix": "Keep 'Admin centre: Global Administrator', which the precedence page states. In the Graph note and prose, use: 'For delegated Graph access using a work or school account, People Administrator is the least privileged supported role.'"
+    },
+    {
+      "n": 58,
+      "where": "controls[2].note",
+      "type": "availability",
+      "claim": "The profilePropertySetting update API is listed as available in US Government L4.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/profilepropertysetting-update?view=graph-rest-1.0",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |; | ✅ | ✅ | ✅ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[3].ui; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Audit log search is reached through Audit > Search in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Sign in to the Microsoft Purview portal. Select the Audit solution card. If the Audit solution card isn't displayed, select View all solutions and then select Audit from the Core section. On the Search page, configure the following search criteria as applicable:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[3].api; controls[3].note",
+      "type": "command",
+      "claim": "POST /v1.0/security/auditLog/queries creates an audit search query and accepts recordTypeFilters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/security/auditLog/queries; recordTypeFilters | Collection(string) of microsoft.graph.security.auditLogRecordType | The operation type or types indicated by the record.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[3].note; Governance controls prose",
+      "type": "availability",
+      "claim": "The Graph audit query API is unavailable in US Government L4 and L5 (DOD).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |; | ✅ | ❌ | ❌ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[3].note; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "OrganizationalDataInM365 and WorkplaceAnalytics are the Purview record types for service metadata and ingestion events respectively.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/orgdata-data-usage",
+      "quote": "Select Record Type: OrganizationalDataInM365 for metadata events; Select Record Type: WorkplaceAnalytics for ingestion events",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls prose; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "An administrator chooses destination Microsoft apps when creating an import.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/applications",
+      "quote": "When creating an import in Microsoft 365 Organizational Data Service, you can choose which Microsoft apps receive your organizational data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: At rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist tells administrators to choose destination apps, but no controls row covers this decision.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Choose only the destination apps you intend to use when creating the import. The table covers role assignment, attribute access policies, data precedence and audit search, but not destination-app selection.",
+      "severity": "minor",
+      "fix": "Remove the At rollout checklist bullet 'Choose only the destination apps you intend to use when creating the import.' The documented destination-app choice can remain in the Governance controls prose; do not add a control row."
+    },
+    {
+      "n": 65,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "Microsoft 365 global attributes automatically become available to Profile and apps built on it, including Copilot and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/applications",
+      "quote": "These public organizational attributes are automatically available to Microsoft 365 Profile and the apps built on top of it, including profile cards, Org Explorer, Microsoft Search, Copilot, agents, and the downstream applications onboarded to Microsoft 365 Organizational Data Service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls prose",
+      "type": "applicability",
+      "claim": "Organizational data access policies govern user access to data in Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies",
+      "quote": "These policies impact user access to data in: Microsoft 365 Copilot and agents including Workforce Insights",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls prose",
+      "type": "applicability",
+      "claim": "Organizational data access policies govern user access to data in People Skills services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies",
+      "quote": "Microsoft 365 People Skills services including People Search, People Card, and Org Explorer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls prose",
+      "type": "applicability",
+      "claim": "Organizational data access policies govern user access to data in Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies",
+      "quote": "Microsoft 365 apps including Microsoft Teams, Microsoft Office, and more",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls prose",
+      "type": "applicability",
+      "claim": "Insights is not subject to these Microsoft 365 and Copilot access policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies",
+      "quote": "Insights and Viva Glint aren't subject to the same access policies configured for Microsoft 365 and Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls prose",
+      "type": "applicability",
+      "claim": "Viva Glint is not subject to these Microsoft 365 and Copilot access policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies",
+      "quote": "Insights and Viva Glint aren't subject to the same access policies configured for Microsoft 365 and Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "Insights and Viva Glint instead have administrators explicitly grant access to specific users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies",
+      "quote": "Insights and Viva Glint work differently: Admins explicitly grant access to specific users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends regular refreshed organizational data uploads, for example weekly, to keep profile data current.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+      "quote": "To ensure that the data in the Microsoft 365 User Profile remains up to date and accurate, we recommend that you upload refreshed organizational data regularly (for example, weekly).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Staging, Selected internal and Manager level are configurable policies that can be configured before being applied to attributes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies",
+      "quote": "Staging, Selected internal, and Manager level. Once you've configured your access policies, you can apply the policies to your attributes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[2].note; Governance controls prose",
+      "type": "role",
+      "claim": "Admin-center data precedence changes require a Microsoft 365 Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+      "quote": "How to assign data precedence: Applies to: Microsoft 365 Global Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[0].governs; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Organizational Data Source Administrators can delete organizational data for specified applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Data upload and management: Permissions to upload, update, and delete organizational data for the specified applications",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T02:10:50.046Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 2,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=570431",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/organizational-data",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/applications",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/orgdata-data-usage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/profilepropertysetting-update?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-search",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Who can import, change, delete and export organisational data (Organizational Data Source Administrator role)",
+        "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "reachable": true,
+        "segments": [
+          "Identity",
+          "Roles & admins",
+          "role",
+          "Add assignments"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Who can import, change, delete and export organisational data (Organizational Data Source Administrator role)",
+        "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "reachable": true,
+        "token": "/v1.0/roleManagement/directory",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users can see which organisational data attributes, for which population (access policies)",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Data management",
+          "Microsoft 365 Organizational Data Service",
+          "Settings",
+          "Organization-wide access policy",
+          "Edit access policies"
+        ],
+        "missing": [
+          "Data management"
+        ]
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether Microsoft Entra ID or Organizational Data Service supplies profile values (data precedence)",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Data management",
+          "Microsoft 365 Organizational Data Service",
+          "Settings",
+          "Data prioritization",
+          "Edit data prioritization"
+        ],
+        "missing": [
+          "Viva",
+          "Data management"
+        ]
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether Microsoft Entra ID or Organizational Data Service supplies profile values (data precedence)",
+        "docs": "https://learn.microsoft.com/graph/api/profilepropertysetting-update?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/admin/people",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Searching audit records of organisational data events",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Search"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Searching audit records of organisational data events",
+        "docs": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/security/auditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

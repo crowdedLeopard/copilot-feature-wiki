@@ -3,7 +3,7 @@
   "roadmapId": 578862,
   "title": "Viva Insights: Access Management for Copilot Analytics roles and permissions",
   "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "date": "2026-12-06",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,19 +14,107 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 78,
-    "confirmed": 78,
+    "claims": 85,
+    "confirmed": 85,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 3
+    "minor": 5
   },
-  "summary": "The briefing accurately separates the planned Copilot Analytics migration from the documented Agent 365 preview and today's access controls. The actionable paths and commands are supported; minor corrections concern citation coverage, a shortened partition path, and conflicting background licensing guidance.",
+  "summary": "The briefing accurately distinguishes the planned Copilot Analytics change from the documented Agent 365 Business Analytics preview; the changed preview documentation does not contradict that distinction. The controls and roadmap facts are supported, with minor corrections needed to acknowledge conflicting licensing and administrator-role guidance, cite command references, and complete the partition path.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; Cost and licensing",
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "Roadmap item 578862 is a Microsoft Viva change concerning Access Management for Copilot Analytics.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Viva: Access Management for Copilot Analytics\"; \"products\": [\"Microsoft Viva\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; summary; What's changing; Scope; controls[5].note",
+      "type": "record",
+      "claim": "The roadmap targets January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Cost and licensing; controls[5]",
       "type": "record",
       "claim": "Microsoft plans an in-product Access Management experience for Viva Insights - Copilot Analytics.",
       "status": "supported",
@@ -36,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 10,
       "where": "What's changing; Scope; rationale: risk",
       "type": "record",
-      "claim": "Global administrators are named as managers of the new access experience.",
+      "claim": "The roadmap names Global administrators as managers of the new access experience.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The new Access Management experience brings role assignment and permissions into one place for Global administrators, AI administrators and Viva Insights administrators",
@@ -47,32 +135,32 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 11,
       "where": "What's changing; Scope; rationale: risk",
       "type": "record",
-      "claim": "AI administrators are named as managers of the new access experience.",
+      "claim": "The roadmap names AI administrators as managers of the new access experience.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "for Global administrators, AI administrators and Viva Insights administrators",
+      "quote": "The new Access Management experience brings role assignment and permissions into one place for Global administrators, AI administrators and Viva Insights administrators",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
-      "where": "What's changing; Why it matters; Scope; rationale: risk",
+      "n": 12,
+      "where": "What's changing; Why it matters; Scope; Risk assessment",
       "type": "record",
-      "claim": "Viva Insights administrators are named as managers of the new access experience.",
+      "claim": "The roadmap names Viva Insights administrators as managers of the new access experience.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "for Global administrators, AI administrators and Viva Insights administrators",
+      "quote": "The new Access Management experience brings role assignment and permissions into one place for Global administrators, AI administrators and Viva Insights administrators",
       "severity": null,
       "fix": null
     },
     {
-      "n": 5,
-      "where": "summary; What's changing; controls[3].note",
+      "n": 13,
+      "where": "summary; What's changing; Why it matters; Governance controls",
       "type": "record",
-      "claim": "The new experience replaces managing this access across VFAM and in-product Manager Settings.",
+      "claim": "The roadmap describes consolidating access management previously spread across VFAM settings in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "instead of managing access across Viva Feature Access Management (VFAM) settings in the Microsoft 365 admin center and in-product Manager Settings.",
@@ -80,10 +168,21 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "summary; What's changing; Risk assessment",
+      "n": 14,
+      "where": "summary; What's changing; Why it matters; controls[3].note",
       "type": "record",
-      "claim": "Admins create access policies that combine a permission set with a partition.",
+      "claim": "The roadmap describes consolidating access management previously handled through in-product Manager Settings.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "instead of managing access across Viva Feature Access Management (VFAM) settings in the Microsoft 365 admin center and in-product Manager Settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing; Risk assessment; controls[5]",
+      "type": "record",
+      "claim": "The planned access policies combine a permission set with a partition.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admins create access policies that combine a permission set, which defines what users can do, with a partition, which defines the population and datasets users can see.",
@@ -91,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 16,
       "where": "What's changing; Risk assessment",
       "type": "record",
-      "claim": "A permission set defines what users can do.",
+      "claim": "The planned permission set defines what users can do.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "a permission set, which defines what users can do",
@@ -102,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 17,
       "where": "What's changing; Risk assessment",
       "type": "record",
-      "claim": "A partition defines the population and datasets users can see.",
+      "claim": "The planned partition defines the population users can see.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "a partition, which defines the population and datasets users can see.",
@@ -113,200 +212,101 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "Access policies can be assigned to individual users.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Policies can be assigned to individual users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Risk assessment; Scope",
-      "type": "record",
-      "claim": "Access policies can be assigned to Microsoft Entra security groups.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Policies can be assigned to individual users, Microsoft Entra security groups",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "For group managers, organisational attributes can be assignment targets.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "or, for group managers, organizational attributes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Why it matters",
-      "type": "record",
-      "claim": "Existing role assignments continue to work.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Existing role assignments continue to work",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "summary; What's changing; Why it matters; Scope; rationales",
-      "type": "record",
-      "claim": "Users are automatically moved to system-defined access policies.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "users are automatically moved to system-defined access policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: status; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap status is In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: targetDate; summary; What's changing; Scope; controls[5].note",
-      "type": "record",
-      "claim": "January CY2027 is the roadmap target, not a committed rollout date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The planned release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is listed on the roadmap.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 18,
-      "where": "front matter: clouds; What's changing; Scope",
+      "where": "What's changing; Risk assessment",
       "type": "record",
-      "claim": "GCC is listed on the roadmap.",
+      "claim": "The planned partition defines the datasets users can see.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "quote": "a partition, which defines the population and datasets users can see.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "Web is the listed platform.",
+      "claim": "Planned policies can be assigned to individual users.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "Policies can be assigned to individual users, Microsoft Entra security groups or, for group managers, organizational attributes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "front matter: previewDate",
+      "where": "What's changing; Scope; Risk assessment",
       "type": "record",
-      "claim": "The record gives no preview date.",
+      "claim": "Planned policies can be assigned to Microsoft Entra security groups.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "Policies can be assigned to individual users, Microsoft Entra security groups or, for group managers, organizational attributes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing; controls[5].ui and controls[5].api; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet document the new Copilot Analytics Access Management UI or automation.",
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "For group managers, planned policies can be assigned through organizational attributes.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Analytics access policies PowerShell Graph; Copilot Analytics Access Management default licensing prerequisites VFAM migration. Opened introduction, dashboard settings, identification and Business Analytics manage/access; only the latter documents the new UI.",
+      "source": "roadmap record",
+      "quote": "Policies can be assigned to individual users, Microsoft Entra security groups or, for group managers, organizational attributes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "front matter: defaultState; What's changing",
-      "type": "absence",
-      "claim": "The new Copilot Analytics control's default enforcement state is not stated.",
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap says existing role assignments continue to work.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Insights Copilot Analytics Access Management default enforcement licensing prerequisites migration. Read roadmap, Copilot Analytics introduction, dashboard settings and Business Analytics access; no new Copilot Analytics control enforcement default is stated.",
+      "source": "roadmap record",
+      "quote": "Existing role assignments continue to work, and users are automatically moved to system-defined access policies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing; controls[5].note",
-      "type": "behaviour",
-      "claim": "Agent 365 Business Analytics Access management is a Frontier preview feature.",
+      "where": "summary; What's changing; Why it matters; Scope; Risk assessment; rationales",
+      "type": "record",
+      "claim": "The roadmap says users are automatically moved to system-defined access policies.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "This feature is part of the Frontier preview program.",
+      "source": "roadmap record",
+      "quote": "Existing role assignments continue to work, and users are automatically moved to system-defined access policies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Business Analytics access uses permission sets, partitions and access policies.",
+      "where": "What's changing; controls[5].note; Governance controls",
+      "type": "absence",
+      "claim": "Learn does not yet describe this new Access Management experience specifically for Copilot Analytics.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "Access in Business Analytics is built from three components: permission sets, partitions, and access policies.",
+      "source": null,
+      "quote": "Searched: \"Copilot Analytics\" \"Access management\" \"permission\". Read Business Analytics manage/access and Copilot Analytics introduction; neither documents this Copilot Analytics rollout.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "What's changing",
+      "where": "front matter: defaultState; What's changing",
       "type": "default",
-      "claim": "Every Business Analytics tenant starts with Chief Officer, Group Manager and Analyst permission sets.",
+      "claim": "The new control's default enforcement state is unknown, separately from the documented automatic migration.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "Every tenant starts with the following system-defined items. They're labeled System-defined in the app and can't be deleted. ... Three permission sets: Chief Officer, Group Manager, and Analyst.",
+      "source": null,
+      "quote": "Searched: Copilot Analytics access management new permission sets partitions default enforcement prerequisites license price. Read roadmap, Copilot Analytics introduction and Business Analytics manage/access; no initial enforcement state for this control.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "What's changing",
-      "type": "default",
-      "claim": "Business Analytics starts with three corresponding system-defined access policies paired with Global.",
+      "where": "What's changing; controls[5].note",
+      "type": "availability",
+      "claim": "Learn documents Access management in Agent 365 Business Analytics as a Frontier preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "Three access policies: Chief Officer, Group Manager, and Analyst. Each system-defined policy pairs the permission set of the same name with the Global partition.",
+      "quote": "# Manage access in Agent 365 Business Analytics (Frontier)\n\nImportant\n\nThis feature is part of the Frontier preview program.",
       "severity": null,
       "fix": null
     },
@@ -314,10 +314,10 @@
       "n": 27,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Business Analytics Global partition is read-only.",
+      "claim": "Business Analytics access is built from permission sets, partitions, and access policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "The Global partition is read-only and can't be deleted.",
+      "quote": "Access in Business Analytics is built from three components: permission sets, partitions, and access policies.",
       "severity": null,
       "fix": null
     },
@@ -325,18 +325,73 @@
       "n": 28,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "A Business Analytics user's effective access combines all valid assignments.",
+      "claim": "Business Analytics tenants start with a system-defined Chief Officer permission set.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-      "quote": "the user's effective access is the combination of all of their valid assignments.",
+      "quote": "Every tenant starts with the following system-defined items. ... Three permission sets: Chief Officer, Group Manager, and Analyst.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Business Analytics tenants start with a system-defined Group Manager permission set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "Every tenant starts with the following system-defined items. ... Three permission sets: Chief Officer, Group Manager, and Analyst.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Business Analytics tenants start with a system-defined Analyst permission set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "Every tenant starts with the following system-defined items. ... Three permission sets: Chief Officer, Group Manager, and Analyst.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Business Analytics has corresponding Chief Officer, Group Manager, and Analyst system-defined access policies, each paired with the Global partition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "Three access policies: Chief Officer, Group Manager, and Analyst. Each system-defined policy pairs the permission set of the same name with the Global partition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The system-defined Global partition in Business Analytics is read-only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "The Global partition is read-only and can't be deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "In Business Analytics, a user's effective access combines all their valid assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "the user's effective access is the combination of all of their valid assignments. A capability that's turned on by any assignment is available to the user",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Business Analytics permission sets can include identification.",
+      "claim": "A Business Analytics permission set can include identification capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
       "quote": "Identification | Whether users can view identifiable data, such as individual names, where your policies allow it.",
@@ -344,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 35,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Business Analytics permission sets can include export.",
+      "claim": "A Business Analytics permission set can include export capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
       "quote": "Export | Whether users can export data from the app",
@@ -355,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 36,
       "where": "What's changing; Why it matters; controls[2].governs",
       "type": "applicability",
-      "claim": "VFAM policies enable or disable features for users and groups.",
+      "claim": "VFAM policies enable or disable Viva features for users or groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/control-access-admin-center",
       "quote": "Policies are used to enable or disable specific features or types of data processing for users or groups in your tenant.",
@@ -366,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 37,
       "where": "Why it matters; controls[1].governs; rationale: risk",
       "type": "applicability",
-      "claim": "Insights Administrator and Insights Analyst roles govern their respective current Viva Insights access.",
+      "claim": "The Insights Administrator and Insights Analyst roles govern access to distinct Viva Insights product areas.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/user-roles",
       "quote": "Each role only gives access to actions, pages, reports, and data that correspond with that role.",
@@ -377,32 +432,32 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Why it matters; Risk assessment; Open questions",
-      "type": "role",
-      "claim": "Current Copilot Analytics identification policies are managed by Global or AI Administrators.",
+      "n": 38,
+      "where": "Why it matters; controls[3].governs; Governance guidance",
+      "type": "applicability",
+      "claim": "Manager settings govern managers' access to aggregated insights about their teams in Copilot Analytics.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
-      "quote": "Only a Microsoft 365 Global Administrator or an AI Administrator can create and manage identification access policies.",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
+      "quote": "set up and edit Manager settings to allow all measured people managers or a specified group of managers to access aggregated insights about their team in the Microsoft Copilot Dashboard, Copilot Analytics reports, and the Consumption Dashboard",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risk assessment; controls[4].governs; rationale: risk",
+      "n": 39,
+      "where": "Risk assessment; controls[4].governs",
       "type": "applicability",
-      "claim": "Current partitions control which employees analysts can query.",
+      "claim": "Partitions provide row-level control over which employees analysts can query.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/partitions",
-      "quote": "A partition is both a row-level and a column-level control for data access. ... Employees analysts can run queries about.",
+      "quote": "A partition is both a row-level and a column-level control for data access. ... Employees analysts can run queries about. Each employee is one row of your organizational data file.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment; controls[4].governs; rationale: risk",
+      "n": 40,
+      "where": "Risk assessment; controls[4].governs",
       "type": "applicability",
-      "claim": "Current partitions control which attributes analysts can use.",
+      "claim": "Partitions provide column-level control over which attributes analysts can use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/partitions",
       "quote": "Attributes analysts can use to build queries and rules. Each attribute is one column of your organizational data file.",
@@ -410,10 +465,21 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment",
+      "n": 41,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Membership in a security group assigned to an access policy can confer analytics access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/a365-business-analytics/manage/access",
+      "quote": "A user can receive access from more than one source, such as a system-defined policy, a custom policy, or membership in a security group that's assigned to a policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Global Administrators automatically inherit Insights Administrator privileges.",
+      "claim": "Microsoft 365 Global Administrators automatically inherit Insights Administrator privileges.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/user-roles",
       "quote": "Users with the Microsoft 365 Global Administrator role in Microsoft Entra ID automatically inherit Insights Administrator privileges.",
@@ -421,65 +487,76 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment",
+      "n": 43,
+      "where": "Risk assessment: Security & identity; controls[0].note",
+      "type": "role",
+      "claim": "The AI Administrator can manage the Viva Insights web app control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level using the Viva Insights web app feature access management control",
+      "severity": "minor",
+      "fix": "Keep the AI Administrator attribution to the dashboard settings page. Add: 'The general VFAM feature table separately lists Global admin for the Viva Insights web app control.' Cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management; this conflicts with the feature-specific page's AI Administrator guidance."
+    },
+    {
+      "n": 44,
+      "where": "Why it matters; Open questions",
+      "type": "role",
+      "claim": "A Microsoft 365 Global Administrator can create and manage current Copilot Analytics identification policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
+      "quote": "Only a Microsoft 365 Global Administrator or an AI Administrator can create and manage identification access policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters; Open questions",
+      "type": "role",
+      "claim": "An AI Administrator can create and manage current Copilot Analytics identification policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
+      "quote": "Only a Microsoft 365 Global Administrator or an AI Administrator can create and manage identification access policies. Either role can perform every step",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Security & identity; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not published whether Viva Insights administrators can grant identification or export in the new Copilot Analytics experience.",
+      "claim": "Microsoft has not published whether the new Copilot Analytics experience will let Viva Insights administrators grant identification or export.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Analytics Access Management permission sets policies Viva Insights administrators identification export licensing price. Opened identification-copilot-analytics and Business Analytics manage/access; one gives today's Global/AI roles and the other governs a different preview app.",
+      "quote": "Searched: Copilot Analytics access policy migration VFAM identification export Viva Insights administrator. Read identification-copilot-analytics, export-copilot-metrics excerpts and Business Analytics manage/access; no grant-capability detail for this new Copilot Analytics role.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment",
+      "n": 47,
+      "where": "Risk assessment: Change & support; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not described how existing Copilot Analytics VFAM policies map to the new access policies.",
+      "claim": "Microsoft has not stated how existing Copilot Analytics VFAM policies map to the planned access policies.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Analytics Access Management default licensing prerequisites VFAM migration. Read roadmap, introduction, dashboard settings and Business Analytics access; role migration is stated, but no Copilot Analytics VFAM mapping is given.",
+      "quote": "Searched: Copilot Analytics access policy migration VFAM identification export Viva Insights administrator. Read roadmap, identification-copilot-analytics and Business Analytics manage/access; no mapping of Copilot Analytics VFAM policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The described feature is administrative access management rather than an agent acting on data.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Admins create access policies that combine a permission set, which defines what users can do, with a partition, which defines the population and datasets users can see.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "n": 48,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The cited introduction gives a Microsoft 365 or Office 365 business or enterprise subscription entitlement for the Copilot Dashboard.",
+      "claim": "The introduction gives a Microsoft 365 or Office 365 business or enterprise subscription entitlement with an active Exchange Online account for the Copilot Dashboard, supporting product-level included licensing rather than a new Access Management licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/copilot-analytics-introduction",
       "quote": "The Copilot Dashboard is available in the Viva Insights web app for any customer with a Microsoft 365 or Office 365 subscription for business or enterprise, who has an active Exchange Online account.",
       "severity": "minor",
-      "fix": "Keep the entitlement attributed to the introduction, and add: 'The Viva Insights environment requirements page separately says at least 50 assigned Viva Insights licences are required to access advanced analysis and the Copilot Dashboard, including a combination of Copilot and Viva Insights licences.' Cite https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements. This is conflicting background guidance, not a published Access Management licence."
+      "fix": "Keep the entitlement attributed to the introduction and keep the distinction from a feature-specific Access Management licence. Add: 'The environment requirements page separately says at least 50 assigned Viva Insights licences are required to access advanced analysis and the Copilot Dashboard; a combination of Copilot and Viva Insights licences can meet that threshold.' Cite https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements to acknowledge the conflicting background guidance."
     },
     {
-      "n": 41,
+      "n": 49,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The introduction requires an active Exchange Online account for that Dashboard entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/copilot-analytics-introduction",
-      "quote": "who has an active Exchange Online account.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Dashboard feature and metric availability depends on assigned Copilot and Viva Insights licences.",
+      "claim": "Copilot Dashboard features and metrics depend on the number of assigned Copilot and Viva Insights licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/copilot-analytics-introduction",
       "quote": "The dashboard's availability of features and metrics, however, depend on the number of assigned Copilot and Viva Insights licenses.",
@@ -487,84 +564,73 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 50,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No separate Access Management licence is published.",
+      "claim": "Microsoft has not published a separate licence specific to this Access Management change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Insights Access Management Copilot Analytics licensing. Opened introduction, assign-licenses and Business Analytics access; read environment-requirements excerpt. Product licensing is stated, but no separate Access Management licence.",
+      "quote": "Searched: Copilot Analytics access management new permission sets partitions default enforcement prerequisites license price. Read Copilot Analytics introduction, environment requirements and Business Analytics manage/access; no separate feature licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 51,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "No separate price for Access Management is published.",
+      "claim": "Microsoft has not published a separate price for this Access Management change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Analytics Access Management permission sets policies Viva Insights administrators identification export licensing price. Opened introduction, assign-licenses and Business Analytics access; no Access Management price is stated.",
+      "quote": "Searched: Copilot Analytics access management new permission sets partitions default enforcement prerequisites license price. Read Copilot Analytics introduction, environment requirements and Business Analytics manage/access; no separate feature price.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 52,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No separate Access Management meter is documented.",
+      "claim": "Microsoft has not published a separate meter for this Access Management change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Insights Copilot Analytics Access Management default enforcement licensing prerequisites migration; Copilot Analytics Access Management licensing price. Opened introduction, assign-licenses and Business Analytics access; none documents an Access Management meter.",
+      "quote": "Searched: Viva Insights Copilot Analytics Access Management permission sets access policies default licensing PowerShell Graph. Read Copilot Analytics introduction, environment requirements and Business Analytics manage/access; no separate feature meter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 53,
       "where": "Scope: Prerequisites",
       "type": "absence",
-      "claim": "Prerequisites specific to the new Copilot Analytics Access Management experience are not yet published.",
+      "claim": "Prerequisites specific to the planned Copilot Analytics Access Management experience are not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Analytics Access Management default licensing prerequisites VFAM migration. Read introduction, dashboard settings, assign-licenses and environment-requirements excerpt; product prerequisites exist, but none identifies prerequisites for this new experience.",
+      "quote": "Searched: Copilot Analytics access management new permission sets partitions default enforcement prerequisites license price. Read introduction, environment requirements and Business Analytics manage/access; no prerequisites specific to this rollout.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 54,
       "where": "controls[0].ui; rendered controls table",
       "type": "admin-path",
-      "claim": "The printed Microsoft 365 admin center route reaches Users > Add for Viva Insights web app access.",
+      "claim": "Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > Add enables individual access to the Viva Insights web app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Settings ... Microsoft Viva ... Viva Insights ... Set up and management ... Microsoft Copilot Dashboard ... Manage access settings for Microsoft Copilot Dashboard ... select Users ... select Add.",
+      "quote": "Under Microsoft Copilot Dashboard, select Manage access settings for Microsoft Copilot Dashboard. ... At the top, select Users. Search for the people you'd like to add, and select them from the list. ... At the bottom, select Add.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 55,
       "where": "controls[0].api; rendered controls table",
       "type": "command",
-      "claim": "The printed Add-VivaModuleFeaturePolicy call disables the Viva Insights web app for everyone.",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId \"Viva Insights web app\" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone disables the Viva Insights web app for everyone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Example: Turn off the Viva Insights web app for all users in your tenant ... ModuleId : VivaInsights ... FeatureId : Viva Insights web app ... Name : DisableFeatureForAll ... IsFeatureEnabled : false ... Everyone",
+      "quote": "Example: Turn off the Viva Insights web app for all users in your tenant\n\nModuleId : VivaInsights\nFeatureId : Viva Insights web app\nName : DisableFeatureForAll\nIsFeatureEnabled : false\nEveryone",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources: its syntax verifies the command and each printed parameter for this call and controls[2].api. Keep both calls unchanged."
+      "fix": "Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources. Its syntax and parameter descriptions support all printed parameters in controls[0].api and controls[2].api; keep both calls unchanged."
     },
     {
-      "n": 49,
-      "where": "controls[0].note; Risk assessment; Governance controls",
-      "type": "role",
-      "claim": "The AI Administrator manages Viva Insights web app access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "Applies to: AI Administrator ... The AI admin can turn the Viva Insights web app on or off",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
+      "n": 56,
       "where": "controls[0].note; Governance controls",
       "type": "default",
       "claim": "The existing Viva Insights web app is on by default.",
@@ -575,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[0].note; Governance controls",
+      "n": 57,
+      "where": "controls[0].note; rendered controls table",
       "type": "applicability",
-      "claim": "The Viva Insights web app access control supports tenant, group and user scope.",
+      "claim": "The Viva Insights web app control can be set at tenant, group, or user level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level",
@@ -586,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 58,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "Turning off that control disables the whole app, including Dashboard, Analytics reports, advanced analysis and admin tools.",
+      "claim": "Turning off the web app control disables the entire app, including the Copilot Dashboard, Copilot Analytics reports, advanced analysis, and admin tools.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "Turning this control off disables the entire app, which includes the Microsoft Copilot Dashboard, Copilot Analytics reports, and advanced analysis and admin tools.",
@@ -597,21 +663,32 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 59,
       "where": "Governance controls",
       "type": "role",
-      "claim": "The AI Administrator lacks automatic web app access and must add themselves.",
+      "claim": "The AI Administrator does not automatically receive access to the Viva Insights web app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "The AI Administrator does not have automatic access to the Viva Insights web app. To gain access, the admin must also add themselves using the process below.",
+      "quote": "The AI Administrator does not have automatic access to the Viva Insights web app.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[1].ui; rendered controls table",
+      "n": 60,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The AI Administrator must add themselves to gain access to the web app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "To gain access, the admin must also add themselves using the process below.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[1].ui; rendered controls table; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Settings > Viva > Viva Insights > Add-on Plan > role > Add users assigns an Insights role.",
+      "claim": "Microsoft 365 admin center > Settings > Viva > Viva Insights > Add-on Plan > role > Add users reaches assignment of an Insights role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
       "quote": "Go to the Settings tab and select Viva, then Viva Insights. ... Under Add-on Plan, select the role you want to assign: Insights Admin or Insights Analyst. ... Select Add users or Add groups.",
@@ -619,21 +696,21 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[1].api; rendered controls table",
+      "n": 62,
+      "where": "controls[1].api; controls[1].note; rendered controls table",
       "type": "command",
-      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns a directory role using principalId and roleDefinitionId.",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns an Entra directory role using roleDefinitionId and principalId in the request body.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
-      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... \"principalId\": \"<Object ID of user or group>\", \"roleDefinitionId\": \"<ID of role definition>\", \"directoryScopeId\": \"/\"",
+      "quote": "Use the Create unifiedRoleAssignment API to assign the role. ... POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... \"principalId\": \"<Object ID of user or group>\", \"roleDefinitionId\": \"<ID of role definition>\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 63,
       "where": "controls[1].note; Governance controls",
       "type": "role",
-      "claim": "The documented Microsoft 365 admin center assignment steps require a Global Administrator.",
+      "claim": "The documented Microsoft 365 admin center role-assignment steps must be performed by a Global Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
       "quote": "These steps must be performed by the Microsoft 365 Global Administrator.",
@@ -641,21 +718,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Current Insights role assignments can be inspected at Settings > Viva > Viva Insights > Add-on Plan > role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
-      "quote": "To find out which roles are assigned for Viva Insights, in the Microsoft 365 admin center go to the Settings tab and select Viva, then Viva Insights. Under Add-on Plan, select which role you want to verify.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
+      "n": 64,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Organisations using PIM can choose to assign Insights roles there instead.",
+      "claim": "Organizations using PIM may instead assign the Insights roles in Microsoft Entra PIM.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
       "quote": "If your organization uses PIM, you might choose to assign roles in Microsoft Entra PIM rather than the Microsoft 365 admin center.",
@@ -663,21 +729,21 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 65,
       "where": "controls[2].ui; rendered controls table",
       "type": "admin-path",
-      "claim": "Settings > Viva > Settings > Manage feature access > Create a policy > Access setting reaches the VFAM enable/disable option.",
+      "claim": "Microsoft 365 admin center > Settings > Viva > Settings > Manage feature access > Create a policy > Access setting reaches the VFAM on/off setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. ... Select the Access setting option and choose On or Off",
+      "quote": "select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. ... Select the Access setting option and choose On or Off to enable or disable the feature.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 66,
       "where": "controls[2].api; rendered controls table",
       "type": "command",
-      "claim": "The printed Add-VivaModuleFeaturePolicy call creates a disabled tenant-wide policy for the selected VivaInsights feature.",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId <featureID> -Name <policy name> -IsFeatureEnabled $false -Everyone creates a tenant-wide disabled policy for the specified Viva Insights feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
       "quote": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Reflection -Name UsersAndGroups -IsFeatureEnabled $false ... If you want to disable the feature for all users, use the -Everyone parameter instead.",
@@ -685,109 +751,32 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[2].note",
-      "type": "behaviour",
-      "claim": "The VFAM Create a policy pane includes app, feature and access setting selections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
-      "quote": "Name the policy and select the app and feature for which you'd like to set the policy. ... Select the Access setting option and choose On or Off",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[2].note",
-      "type": "command",
-      "claim": "Get-VivaModuleFeature -ModuleId VivaInsights lists available feature IDs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "to see which features are supported in Viva Insights, run the following cmdlet: Get-VivaModuleFeature -ModuleId VivaInsights ... make note of its featureID.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Get-VivaModuleFeaturePolicy can be used to inventory current Viva Insights VFAM policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "start by getting the specific UID for the access policy - you can get that by running Get-VivaModuleFeaturePolicy",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[3].ui; rendered controls table",
-      "type": "admin-path",
-      "claim": "Viva Insights Admin portal > Settings > Manager Settings > Use AAD groups > Add group configures manager assignment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
-      "quote": "Sign in to the Viva Insights Admin portal ... select Settings, and then Manager Settings. ... Select Use AAD groups. ... Select Add group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[3].note; Why it matters; controls[3].governs",
-      "type": "role",
-      "claim": "Viva Insights Administrators or AI admins configure managers' access to team-scoped insights.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
-      "quote": "As a Viva Insights Administrator or AI admin, you can set up and edit Manager settings to allow all measured people managers or a specified group of managers to access aggregated insights about their team",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[3].api; rendered controls table",
-      "type": "absence",
-      "claim": "An API or PowerShell operation for assigning Manager settings groups is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Insights Manager settings configure PowerShell Microsoft Graph API groups. Opened manager-settings and dashboard settings. Results describe Entra group configuration and item insights, not Viva Insights Manager settings assignment automation.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 67,
-      "where": "controls[4].ui; controls[4].note; rendered controls table",
-      "type": "admin-path",
-      "claim": "Settings > Partitions > Create new partition > Partition setup reaches the partition creation form in the web app admin experience.",
+      "where": "controls[2].note; rendered controls table",
+      "type": "command",
+      "claim": "Get-VivaModuleFeature -ModuleId VivaInsights lists supported Viva Insights feature IDs.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/partitions",
-      "quote": "In the Viva Insights web app's admin experience, select Partitions under Settings. ... Select Create new partition. ... Under Partition setup ... Filter which employee data ... you'd select Add condition",
-      "severity": "minor",
-      "fix": "Extend controls[4].ui.path to 'Settings > Partitions > Create new partition > Partition setup > Add condition', reaching the first data-boundary control rather than stopping at the form heading. Keep the note explaining attribute, analyst and dataset selection."
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "to see which features are supported in Viva Insights, run the following cmdlet:\n\nGet-VivaModuleFeature -ModuleId VivaInsights\n\nFind the feature that you'd like to create an access policy for and make note of its featureID.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 68,
-      "where": "controls[4].note; controls[4].governs",
-      "type": "role",
-      "claim": "The Insights Administrator configures partitions.",
+      "where": "controls[2].note; rendered controls table",
+      "type": "behaviour",
+      "claim": "The policy creation pane lets the administrator choose the app, feature, and access setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/partitions",
-      "quote": "Applies to: Insights Administrator",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "Name the policy and select the app and feature for which you'd like to set the policy. ... Select the Access setting option and choose On or Off to enable or disable the feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "controls[4].api; rendered controls table",
-      "type": "absence",
-      "claim": "A public operation for creating or changing Viva Insights partitions is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Insights partitions create update Microsoft Graph API PowerShell. Opened partitions and read privacy-settings excerpt. Results document partition UI and unrelated Graph user insights operations, not Viva Insights partition configuration automation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "VFAM supports up to ten user/group policies per feature.",
+      "claim": "VFAM allows at most 10 user/group policies per feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
       "quote": "You can assign a maximum of 10 policies per feature to users and groups.",
@@ -795,10 +784,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 70,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Each user/group VFAM policy supports up to twenty users or groups.",
+      "claim": "Each VFAM user/group policy can be assigned to at most 20 users or groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
       "quote": "Each policy can be assigned to a maximum of 20 users or groups.",
@@ -806,21 +795,21 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 71,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "One additional tenant-wide VFAM policy per feature is supported.",
+      "claim": "VFAM permits one additional tenant-wide policy per feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/manage-access-policies",
-      "quote": "You can assign one additional policy per feature to the entire tenant by using the -Everyone parameter",
+      "quote": "You can assign one additional policy per feature to the entire tenant by using the -Everyone parameter, which will function as a global default state for that feature across your organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
+      "n": 72,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Viva Insights feature access policy changes take effect for users within 24 hours.",
+      "claim": "VFAM access changes for the discussed Viva Insights controls take effect for users within 24 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/control-access-admin-center",
       "quote": "Changes to access policies take effect for the user within 24 hours, unless noted for a specific feature. Changes for Copilot in Viva Engage might take up to 48 hours.",
@@ -828,7 +817,29 @@
       "fix": null
     },
     {
+      "n": 73,
+      "where": "controls[3].ui; rendered controls table",
+      "type": "admin-path",
+      "claim": "Viva Insights Admin portal > Settings > Manager Settings > Use AAD groups > Add group reaches group-based manager assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
+      "quote": "Sign in to the Viva Insights Admin portal with your admin credentials. ... On the left, select Settings, and then Manager Settings. ... Select Use AAD groups. ... Select Add group.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 74,
+      "where": "controls[3].api; rendered controls table",
+      "type": "absence",
+      "claim": "No automation operation for configuring these Manager settings is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Insights\" \"Manager settings\" PowerShell Microsoft Graph. Read manager-settings, manage-settings-copilot-dashboard and returned Graph/Exchange excerpts; no operation for configuring these manager assignments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Manager settings changes apply after one hour.",
@@ -839,59 +850,125 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "controls[4].note",
-      "type": "behaviour",
-      "claim": "The partition form lets the admin filter employee data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/partitions",
-      "quote": "Filter which employee data you want your partition to include by adding one or more conditions.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 76,
-      "where": "controls[4].note",
-      "type": "behaviour",
-      "claim": "The partition form lets the admin add employee attributes.",
+      "where": "controls[4].ui; rendered controls table",
+      "type": "admin-path",
+      "claim": "Viva Insights web app > Settings > Partitions > Create new partition > Partition setup reaches the partition creation form.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/partitions",
-      "quote": "Add employee attributes.",
-      "severity": null,
-      "fix": null
+      "quote": "In the Viva Insights web app's admin experience, select Partitions under Settings. ... Select Create new partition. ... Under Partition setup ... you'd select Add condition",
+      "severity": "minor",
+      "fix": "Extend controls[4].ui.path and its rendered equivalent to 'Settings > Partitions > Create new partition > Partition setup > Add condition'. Keep the surface and note unchanged; the current path stops on the correct form, before its employee-filter control."
     },
     {
       "n": 77,
-      "where": "controls[4].note",
-      "type": "behaviour",
-      "claim": "The partition form lets the admin assign analysts.",
+      "where": "controls[4].api; rendered controls table",
+      "type": "absence",
+      "claim": "No automation operation for creating or configuring Viva Insights partitions is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/partitions",
-      "quote": "Pick which analysts you want to assign to work in this partition.",
+      "source": null,
+      "quote": "Searched: \"Viva Insights\" \"partitions\" \"API\". Read partitions and returned Graph/Power Query excerpts; the connector's partition identifiers retrieve query data, not create or configure partitions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 78,
-      "where": "controls[4].note; controls[4].governs",
-      "type": "applicability",
-      "claim": "The partition form lets the admin select the dataset included in the partition.",
+      "where": "controls[5].ui and api; rendered controls table; Open questions",
+      "type": "absence",
+      "claim": "Neither the admin UI route nor an automation operation is yet documented for the new Copilot Analytics Access Management experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Insights manager settings partitions access management Microsoft Graph API beta PowerShell. Read Business Analytics manage/access, Copilot Analytics introduction and returned Graph/Exchange excerpts; no UI route or automation operation for this rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-VivaModuleFeaturePolicy can be used to take stock of existing Viva Insights feature access policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/get-vivamodulefeaturepolicy",
+      "quote": "Use the Get-VivaModuleFeaturePolicy cmdlet to view the access policies for a specified feature in a Viva module in Viva. ... This cmdlet provides details about the policies, including the policy's identifier, name, and creation date.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/powershell/module/exchange/get-vivamodulefeaturepolicy to sources for the existing policy-inventory advice. Keep the advice unchanged."
+    },
+    {
+      "n": 80,
+      "where": "controls[4].note; rendered controls table",
+      "type": "role",
+      "claim": "The Insights Administrator configures partitions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/partitions",
+      "quote": "Applies to: Insights Administrator ... As the Insights Administrator, you assign analysts to one or more buckets.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "controls[4].note; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Partition setup lets the administrator assign analysts to the partition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/partitions",
+      "quote": "Pick which analysts you want to assign to work in this partition. The analysts you assign here can create queries based on employee data you defined in step 4.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[4].note and governs; rendered controls table",
+      "type": "behaviour",
+      "claim": "Partition setup lets the administrator select the dataset included in the partition.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/partitions",
       "quote": "Select which dataset to include in the partition, such as Glint survey data. All filters and attributes you selected in the previous steps apply to this dataset.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 83,
+      "where": "controls[3].note; rendered controls table",
+      "type": "role",
+      "claim": "Manager settings can be managed by a Viva Insights Administrator or AI admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
+      "quote": "Applies to: Viva Insights Administrator, AI admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "Existing Manager settings include a minimum team size that determines managers' eligibility for insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
+      "quote": "Only managers whose team size meets or exceeds the Minimum team size setting can access insights in the Viva Insights web app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot Analytics identification capabilities can reveal named employees rather than only anonymized metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
+      "quote": "Identification is the set of capabilities that lets your organization move from anonymized metrics to known users - surfacing named employees (identified outputs) when added precision is needed and permitted.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T03:50:37.929Z",
+    "at": "2026-12-06T02:10:54.873Z",
     "summary": {
       "links": 12,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 5,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -902,13 +979,13 @@
       },
       {
         "url": "https://learn.microsoft.com/a365-business-analytics/manage/access",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/copilot-analytics-introduction",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/user-roles",
@@ -917,18 +994,18 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/advanced/admin/partitions",
@@ -937,13 +1014,13 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/control-access-admin-center",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/manage-access-policies",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
@@ -962,7 +1039,7 @@
         "side": "ui",
         "governs": "Whether the Viva Insights web app that hosts Copilot Analytics is available",
         "docs": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Microsoft Viva",
@@ -973,16 +1050,25 @@
           "Users",
           "Add"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Microsoft Viva",
+          "Viva Insights",
+          "Set up and management",
+          "Microsoft Copilot Dashboard",
+          "Manage access settings for Microsoft Copilot Dashboard",
+          "Users",
+          "Add"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether the Viva Insights web app that hosts Copilot Analytics is available",
         "docs": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-VivaModuleFeaturePolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
@@ -1014,7 +1100,7 @@
         "side": "ui",
         "governs": "Which Viva Insights features each user or group can use (VFAM policies)",
         "docs": "https://learn.microsoft.com/viva/control-access-admin-center",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Viva",
@@ -1023,30 +1109,42 @@
           "Create a policy",
           "Access setting"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Manage feature access",
+          "Create a policy",
+          "Access setting"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which Viva Insights features each user or group can use (VFAM policies)",
         "docs": "https://learn.microsoft.com/viva/manage-access-policies",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-VivaModuleFeaturePolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Which managers get team-scoped insights (Manager settings)",
         "docs": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Manager Settings",
           "Use AAD groups",
           "Add group"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Manager Settings",
+          "Use AAD groups",
+          "Add group"
+        ]
       },
       {
         "index": 4,
@@ -1070,6 +1168,12 @@
       "date": "2026-11-26",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

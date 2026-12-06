@@ -4,7 +4,7 @@ slug: "outlook-remember-your-online-archive-folder-pane-state"
 roadmapId: 579188
 topic: "modern-work"
 products: ["Outlook"]
-summary: "Outlook on the web and the new Outlook for Windows will remember whether a user's online archive is expanded or collapsed in the folder pane. A convenience change for users with an archive mailbox; there is nothing for administrators to configure."
+summary: "Outlook on the web and the new Outlook for Windows will remember whether a user's online archive is expanded or collapsed in the folder pane. A convenience change; no administrator setting for remembering the archive display state is documented."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -70,7 +70,7 @@ controls:
     note: "The roadmap item describes this as client behaviour; no administrator setting for it is documented."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-11-27"
+updated: "2026-12-06"
 roadmapModified: "2026-11-11T00:56:01"
 changes:
   - date: "2026-11-27"
@@ -87,19 +87,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 64 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-06"
+    note: "Corrected: replaced the claim that there is nothing for administrators to configure with 'no administrator setting for remembering the archive display state is documented', and gave the full Exchange admin center route in the final checklist step."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+version: 4
 verification:
-  status: "held"
-  date: "2026-12-05"
-  version: 3
+  status: "verified"
+  date: "2026-12-06"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
-  unconfirmed: 1
+  claims: 62
+  confirmed: 62
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "3c20a06ecbc062bf0aa549372d9cefb1"
+  attempts: 0
+  hash: "1e70c12f19b6f6fe9a6743051a57f881"
 ---
 
 ## What's changing
@@ -114,7 +118,7 @@ The item is **In development**, with a General Availability target of **February
 
 This is a user-interface convenience. The roadmap describes a display-state change and does not describe new access to archive content. For a service owner, the practical effect is fewer small complaints from users with large archives who find the archive folder tree reopening, or closing, every time they return to the mailbox.
 
-Microsoft has not stated what happens on arrival. No source says anything beyond the folder pane's display will change, so there is nothing to configure ahead of the target date. The one thing worth knowing for the help desk is that the two clients keep separate states, so differing views between Outlook on the web and the new Outlook are expected, not a sync fault.
+Microsoft has not stated what happens on arrival. No source says anything beyond the folder pane's display will change, and no administrator setting for remembering the archive display state is documented. The one thing worth knowing for the help desk is that the two clients keep separate states, so differing views between Outlook on the web and the new Outlook are expected, not a sync fault.
 
 ## Risk assessment
 
@@ -157,7 +161,7 @@ Microsoft has not stated what happens on arrival. No source says anything beyond
 
 ### After rollout
 - Send users who report a missing archive, rather than one that stays collapsed, to the steps in Microsoft's troubleshooting page for archive mailboxes that do not appear in Outlook.
-- Check in the Exchange admin center under Recipients > Mailboxes that the users who report archive problems have an archive enabled.
+- Check in the Exchange admin center under Recipients > Mailboxes > mailbox > Others > Mailbox archive > Manage mailbox archive that Mailbox archive is enabled for users reporting archive problems.
 
 ## Governance controls
 
@@ -188,12 +192,4 @@ Enabling or disabling an archive needs the Mail Recipients role. Disabling an ar
 risk: Low. The roadmap describes a display-state change and does not describe new access to archive content.
 cost: Low. Microsoft publishes no licence or meter for this change; the online archive itself comes with the Exchange Online plans that include archiving or the Exchange Online Archiving add-on. The only cost is a line in user communications.
 impact: Low. Only users who have an online archive and use Outlook on the web or the new Outlook for Windows will notice, and only as the archive staying expanded or collapsed between visits.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary; Why it matters: second paragraph / absence: There is nothing for administrators to configure for this change. | Found: Searched: Outlook remember online archive folder pane state 579188 expanded collapsed default administrator policy settings; Exchange PowerShell Set-OwaMailboxPolicy Set-MailboxMessageConfiguration online archive folder pane expanded collapsed. No source states there is no configuration or admin act | Fix: Replace 'there is nothing for administrators to configure' in the summary with 'no administrator setting for remembering the archive display state is documented'. Replace 'so there is nothing to configure ahead of the target date' in Why it matters with 'and no administrator setting for remembering the archive display state is documented'.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: After rollout, final bullet / admin-path: Administrators can check archive enablement starting under Exchange admin center > Recipients > Mailboxes. | Found: navigate to Recipients > Mailboxes. [...] select the user [...] select Others, and under Mailbox archive, select Manage mailbox archive | Fix: Replace the final checklist bullet with: 'Check in the Exchange admin center under Recipients > Mailboxes > mailbox > Others > Mailbox archive > Manage mailbox archive that Mailbox archive is enabled for users reporting archive problems.' The full route is documented at https://learn.microsoft.com/purview/enable-archive-mailboxes. | Source: https://learn.microsoft.com/purview/enable-archive-mailboxes
 -->

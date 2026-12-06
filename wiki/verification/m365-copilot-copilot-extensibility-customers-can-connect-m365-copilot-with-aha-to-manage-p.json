@@ -1,0 +1,954 @@
+{
+  "slug": "m365-copilot-copilot-extensibility-customers-can-connect-m365-copilot-with-aha-to-manage-p",
+  "roadmapId": 515159,
+  "title": "Microsoft 365 Copilot: Aha! connector for indexing Aha! features and ideas",
+  "status": "verified-with-gaps",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 69,
+    "confirmed": 68,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "The briefing passes: the deployment controls, default access, licensing and roadmap details are supported by Microsoft documentation. The claim that Copilot can summarise Aha! content across releases lacks a stating passage, and two setup paths omit the Roll out heading.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "This is a Microsoft Copilot (Microsoft 365) feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is December CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-02-11T00:15:04.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-11T00:15:04\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap describes connecting Copilot with Aha! to manage product features and customer ideas.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers can connect M365 Copilot with Aha! to manage product features and customer ideas with Copilot Connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Risk assessment; rationale: impact",
+      "type": "behaviour",
+      "claim": "The Aha! product management connector indexes features and ideas for discovery in Microsoft 365 Copilot and any Microsoft Search client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-overview",
+      "quote": "After you configure the connector, it automatically crawls Aha! features and ideas and makes them discoverable through Microsoft 365 Copilot and any Microsoft Search client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Developers can use the Aha! connector as a knowledge source for declarative agents built with Copilot Studio, Agent Builder or Microsoft 365 Agents Toolkit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-overview",
+      "quote": "Developers can use the Aha! connector as a knowledge source in declarative agents they build with Copilot Studio, Agent Builder in Microsoft 365 Copilot, or the Microsoft 365 Agents Toolkit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Indexed feature properties include assigned user, created date, description, epic name, status and tags.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-overview",
+      "quote": "Features: Includes properties such as assigned user, created date, description, epic name, status, tags, and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Indexed idea properties include assigned user, categories, created date, description, status and votes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-overview",
+      "quote": "Ideas: Includes properties such as assigned user, categories, created date, description, status, votes, and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The connector does not index comments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-overview",
+      "quote": "The connector doesn't index comments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The connector does not index customised fields.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-overview",
+      "quote": "The connector doesn't index customized fields.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "The Aha! Copilot connector documentation describes no operation that creates or changes Aha! records from Copilot.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Aha Copilot connector write actions create update features ideas; read aha-overview, aha-deployment, aha-admin-setup and release-notes search excerpts. Workflow/plugin capabilities name no Aha! write operation; federated write actions describe a different connector class.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The feature is admin-opt-in: an administrator must create the connection before its content reaches users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+      "quote": "To add the Aha! connector for your organization: ... Choose Create to deploy the connection. The Aha! Copilot connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].ui; Governance controls table; What's changing",
+      "type": "admin-path",
+      "claim": "An Aha! connection is created in Microsoft 365 admin center at Copilot > Connectors > Gallery > Aha! > Create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Aha! ... Roll out ... Choose Create to deploy the connection.",
+      "severity": "minor",
+      "fix": "Include the omitted section heading in controls[0].ui.path and its rendered row: 'Copilot > Connectors > Gallery > Aha! > Roll out > Create'. The intervening URL and credential fields need not be path steps."
+    },
+    {
+      "n": 19,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft documents no API that deploys the Microsoft-built Aha! gallery connection with its source authentication and crawler.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Aha Copilot connector Microsoft Graph API create connection OAuth gallery connector; read aha-deployment, Graph connection guide, connectors API overview excerpts and externalConnection v1.0/beta. Generic connection creation does not deploy the Aha! ingestion connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; What's changing; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Deployment requires the Aha! instance URL and an Aha! OAuth application's client ID and client secret.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+      "quote": "You have the Aha! instance URL (for example, https://contoso.aha.io). You created an Aha! OAuth application and have the client ID and client secret.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "Indexing begins immediately after the connection is created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+      "quote": "Choose Create to deploy the connection. The Aha! Copilot connector starts indexing content right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "The default incremental crawl interval is 15 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+      "quote": "Default values: Incremental crawl: Every 15 minutes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "The default full crawl interval is every day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+      "quote": "Default values: ... Full crawl: Every day",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; What's changing; Why it matters; Governance guidance; rationale: risk",
+      "type": "default",
+      "claim": "The default access permission limits indexed results to people who have access in the Aha! data source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+      "quote": "Access permissions: Only users with access to the content in the data source. ... Only people with access to this data source (default)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Aha! identities are mapped using Microsoft Entra IDs for access control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-overview",
+      "quote": "Data source identities are mapped using Microsoft Entra IDs to ensure secure access control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Access permissions are configured in Microsoft 365 admin center at Copilot > Connectors > Gallery > Aha! > Custom setup > Customize user settings > Access permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Aha! ... choose Custom setup. ... Customize user settings ... Access permissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].api; Governance controls table; Governance controls prose",
+      "type": "absence",
+      "claim": "Microsoft documents no API for setting the Aha! gallery connection's access-permission mode.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph externalConnection access permissions view update admin center built in connectors Aha; read manage-access-permissions, Graph guide, update reference excerpt and externalConnection v1.0/beta. Item ACL APIs do not set the connector's permission mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Everyone is an available permission option that exposes indexed results to all users and can cause oversharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "Incorrect access permission settings, such as granting access to Everyone, can lead to oversharing of sensitive content. ... Visible to everyone: The connector grants access to all users in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; controls[4].note; Why it matters; Governance guidance; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Changing access permissions after creation requires deleting and recreating the connection with Custom setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "Recreate the connection using the Custom setup flow and explicitly configure access permissions. ... Updating access permissions after you create the connection isn't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Initial staged rollout is configured in Microsoft 365 admin center at Copilot > Connectors > Gallery > Aha! > Rollout to limited audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+      "quote": "choose Copilot > Connectors. ... Choose the Gallery tab. ... choose Aha! ... Roll out ... choose the toggle next to Rollout to limited audience",
+      "severity": "minor",
+      "fix": "Include the omitted section heading in controls[2].ui.path and its rendered row: 'Copilot > Connectors > Gallery > Aha! > Roll out > Rollout to limited audience'."
+    },
+    {
+      "n": 31,
+      "where": "controls[2].api; Governance controls table; Governance controls prose",
+      "type": "absence",
+      "claim": "Microsoft documents no API for configuring the Aha! connection's initial staged-rollout audience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph beta externalConnection staged rollout limited audience users groups API; read staged-rollout, Graph guide and externalConnection v1.0/beta. External groups manage item ACLs, not the rollout audience; no rollout property or operation was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].note; Scope; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Staged rollout supports up to 100 users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].note; Scope; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Staged rollout supports up to 15 Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].note; controls[3].governs; Governance guidance",
+      "type": "applicability",
+      "claim": "Staged rollout limits connector results in Search and Copilot experiences according to the chosen audience and its permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Staged rollout settings are applicable to all Search and Copilot experiences. ... only the users and groups you specified see connector data in results, depending on their permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[3].ui; Governance controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Existing staged-rollout settings are edited in Microsoft 365 admin center at Copilot > Connectors > Your Connections > connector > Staged Rollout > Edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "go to Copilot > Connectors > Your Connections. ... Find the connector that you want to modify. ... In the Staged Rollout column, next to Staged, choose Edit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[3].api; Governance controls table; Governance controls prose",
+      "type": "absence",
+      "claim": "Microsoft documents no API for modifying an existing Aha! connection's staged-rollout audience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph beta externalConnection staged rollout limited audience users groups API; read staged-rollout, Graph connection guide and externalConnection v1.0/beta. No operation or property changes the staged-rollout audience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3].note; Governance controls prose; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "End Staging removes the pilot restriction and shows connection results to all organisation users who have access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "Choose End Staging, and when prompted, choose Remove. ... When you remove staged rollout, the connection results start appearing to all users in the organization who have access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[4].ui; Governance controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Applied permissions can be viewed in Microsoft 365 admin center at Copilot > Connectors > Your Connections > connector > Permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "go to Copilot > Connectors > Your Connections. ... Select the connector you want to review to open the details pane. ... Under Permissions, you can view the permissions set for the connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[4].api; Governance controls table; Governance controls prose",
+      "type": "absence",
+      "claim": "Microsoft documents no API that displays an Aha! admin-centre connection's applied access-permission mode.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph externalConnection access permissions view update admin center built in connectors Aha; read manage-access-permissions, Graph guide and externalConnection v1.0/beta properties. The resource has no property for the applied connector permission mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[5].ui; Governance controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "An Aha! connection can be deleted in Microsoft 365 admin center at Copilot > Connectors > Your Connections > connector > Delete.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "go to Copilot > Connectors > Your Connections. ... Select the connector ... In the connector pane, choose Delete to delete the existing connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[5].api; Governance controls table",
+      "type": "command",
+      "claim": "Microsoft Graph DELETE /v1.0/external/connections/{connectionsId} deletes an external connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0",
+      "quote": "Deletes an externalConnection object. ... DELETE /external/connections/{connectionsId} ... DELETE https://graph.microsoft.com/v1.0/external/connections/contosohr",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[5].note; Governance controls table; Governance controls prose",
+      "type": "applicability",
+      "claim": "The cited Graph guide says applications can manage connections they created or were explicitly authorised to manage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
+      "quote": "You can only view and manage the connections that you created or were explicitly authorized to manage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "admin-path",
+      "claim": "The Aha! OAuth application is registered under Settings > Personal > Developer > OAuth applications, with its client ID and secret recorded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-admin-setup",
+      "quote": "In Aha!, go to Settings > Personal > Developer > OAuth applications. ... Choose Register OAuth application ... Record the Client ID and Client secret for use in connector setup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The Aha! connector authenticates using an Aha! OAuth application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+      "quote": "The Aha! connector uses OAuth 2.0 for authentication. ... Create an Aha! OAuth application in the Aha! developer console.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "behaviour",
+      "claim": "Connector network and API access must be enabled, including allowing Microsoft 365 Copilot connector IP addresses when network restrictions are enforced.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-admin-setup",
+      "quote": "Confirm that no network restrictions or API access limitations block the connector. If your organization enforces network-level restrictions, add Microsoft 365 Copilot connector IP addresses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft estimates ingestion of up to 10,000 items takes up to one hour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+      "quote": "Approximate number of items | Approximate time to complete ingestion ... Up to 10,000 | Up to 1 hour",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft estimates ingestion of 2,000,000 or more items takes one to two weeks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+      "quote": "Approximate number of items | Approximate time to complete ingestion ... 2,000,000 or more | 1–2 weeks (varies by environment load)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A permanent crawl failure marks a connection Failed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "If a permanent failure occurs, the connection is marked as Failed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Permanent crawl failures generate notifications in the service health dashboard under Issues.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "notifications are sent to the service health dashboard under the Issues section for your organization to act on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Roles; Governance controls prose",
+      "type": "role",
+      "claim": "The prerequisites page requires the AI administrator role to configure and deploy connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What's changing; Scope: Roles",
+      "type": "role",
+      "claim": "An Aha! admin configures the Aha! environment before connector deployment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+      "quote": "Before you deploy the Aha! connector, make sure that the Aha! environment is configured ... Configure the environment | Aha! admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The Aha! deployment page lists Microsoft 365 admin as the deployment role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+      "quote": "Deploy the connector in the Microsoft 365 admin center | Microsoft 365 admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed because different licences enable Search, Copilot grounding and agent-only connector use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "License | Synced connectors - Microsoft Search | Synced connectors - Copilot grounding and agents | Federated connectors ... Microsoft 365 (any plan) | ✅ | ❌ | ❌ ... Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users",
+      "type": "licensing",
+      "claim": "Any Microsoft 365 plan supports synced connector results in Microsoft Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 (any plan) | ✅ | ❌ | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users",
+      "type": "licensing",
+      "claim": "Microsoft 365 with the Microsoft 365 Copilot add-on, or Microsoft 365 E7, supports synced connector Copilot grounding and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ ... Microsoft 365 E7 | ✅ | ✅ | ✅",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users",
+      "type": "licensing",
+      "claim": "Copilot Studio licensing with Microsoft 365, or Microsoft 365 Copilot pay-as-you-go, supports synced connector agents without Copilot grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Microsoft 365 + Copilot Studio license | ✅ | Agents only (no Copilot grounding) | ❌ ... Microsoft 365 Copilot pay-as-you-go | ✅ | Agents only (no Copilot grounding) | ❌",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Connector grounding is included without extra charges for organisations with Microsoft 365 Copilot licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Advanced features such as semantic search require at least one Microsoft 365 Copilot licence in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Advanced features such as semantic search require at least one Microsoft 365 Copilot license in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The connector prerequisites page points to Copilot Studio's billing rates for usage billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "For information about usage billing rates, see Billing rates and management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Aha! service setup page names no required Aha! plan.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Aha Microsoft 365 Copilot connector pricing meter license plan; read aha-admin-setup and aha-deployment in full. They require API/network access and OAuth credentials but name no Aha! plan; the Databricks plan result concerns a different connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no price or meter specific to the Aha! Copilot connector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Aha Microsoft 365 Copilot connector pricing meter license plan; \"Aha\" \"connector\" \"price\". Read aha-overview, aha-deployment, aha-admin-setup and prerequisites. Results name general product billing, not an Aha!-specific Copilot connector price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Once Aha! content is indexed, Copilot can summarise it across releases.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Aha Copilot connector write actions create update features ideas summarize releases; \"Aha\" \"Copilot\" \"summarize\" releases. Read aha-overview and deployment; release-notes excerpts describe searching and retrieving Aha! data, not cross-release summarisation.",
+      "severity": "major",
+      "fix": "Replace 'Once indexed, Copilot can summarise that across releases for anyone the connection lets see it.' with 'Once indexed, Aha! features and ideas are discoverable in Copilot by users with appropriate permissions.' See https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-overview."
+    },
+    {
+      "n": 64,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Default indexed feature data includes descriptions, assigned users and their emails, release names, scores and statuses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+      "quote": "The following properties are indexed by default for Aha! Features. ... assignToUser ... assignToUserEmail ... description ... releaseName ... score ... status",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Default indexed idea data includes descriptions, assigned users and their emails, scores, statuses and vote counts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+      "quote": "The following properties are indexed by default for Aha! Ideas. ... assignToUser ... assignToUserEmail ... description ... score ... status ... votes | ... The number of votes submitted for the idea.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "The Aha! deployment page states identity mapping uses Microsoft Entra IDs but does not explain the matching procedure.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Aha\" \"connector\" \"identity\" mapping email permissions; read aha-deployment and aha-overview. Deployment says 'Map Aha! identities to Microsoft Entra IDs for secure access control' but supplies no matching field or procedure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Open questions",
+      "type": "applicability",
+      "claim": "The connector management page describes a Copilot Visibility toggle for partner connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Admins can control the visibility of partner connectors in Copilot and Copilot Search via a simple toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Scope: Roles; Governance controls prose",
+      "type": "role",
+      "claim": "The connector management page requires the AI administrator role to access and manage connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[3].note; Scope: Roles; Governance controls prose",
+      "type": "role",
+      "claim": "The staged-rollout page requires the AI administrator role to access staged rollout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You must be an AI administrator to access this feature.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T02:10:48.707Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 6,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=515159",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-admin-setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether an Aha! connection is created for the organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Aha!",
+          "Create"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who can see indexed Aha! content in search and Copilot",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Aha!",
+          "Custom setup",
+          "Customize user settings",
+          "Access permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users see the connection's results during staged rollout",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/aha-deployment",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Gallery",
+          "Aha!",
+          "Rollout to limited audience"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which users and groups see the connection's results during staged rollout, after creation",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "Staged Rollout",
+          "Edit"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Which access permission an existing connection applies",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "Permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "Deleting an Aha! connection",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "Delete"
+        ],
+        "missing": []
+      },
+      {
+        "index": 5,
+        "side": "api",
+        "governs": "Deleting an Aha! connection",
+        "docs": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/external/connections",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

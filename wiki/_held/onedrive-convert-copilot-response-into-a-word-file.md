@@ -86,18 +86,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-01"
+  status: "held"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 42
+  claims: 47
+  confirmed: 46
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "bfb9943a004870eaeb7775973b92f06c"
 ---
 
@@ -187,4 +189,12 @@ Microsoft Learn documents no switch that turns this option on or off separately 
 risk: Low. The roadmap describes a user turning a Copilot response they already see into a Word file; Microsoft has not documented where that file is saved or how it is labelled, so confirm both before relying on existing OneDrive controls.
 cost: Low. The roadmap item requires the Copilot licence that Copilot in OneDrive already needs; Microsoft publishes no separate price or meter for this option, so the known cost is communication and support time.
 impact: Low. Only users with a Microsoft Copilot licence who use Copilot in OneDrive on the web see the option, and each chooses whether to use it.
+-->
+
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing / licensing: The Microsoft Copilot requirements page says users need a qualifying prerequisite licence. | Found: Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the requirements-page sentence with: "Microsoft's Microsoft Copilot requirements page says users need a Microsoft Copilot licence and licences for the Microsoft 365 apps and services where they plan to use Copilot; Copilot can be purchased without a qualifying Microsoft 365 subscription." Keep the existing link to https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing / licensing: The licence-options page lists eligible prerequisite plans. | Found: Search excerpt: "The following plans are eligible prerequisite licenses for Microsoft Copilot." Current fetch: "You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription." | Fix: Remove the clause ", and lists the eligible prerequisite plans". The Learn search excerpt still contains the former plan tables, but the current fetched https://learn.microsoft.com/copilot/plan/copilot-license-options instead permits purchase without a qualifying subscription and directs readers to app and service licences. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
 -->

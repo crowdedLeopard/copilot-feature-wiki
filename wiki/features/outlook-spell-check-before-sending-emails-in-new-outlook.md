@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Understand licensing in new Outlook for Windows says the Windows app needs a plan that includes the desktop versions of the Microsoft 365 apps; Business Basic gives the web and mobile versions of Outlook. Nothing specific to this option is published."
+  notes: "Understand licensing in new Outlook for Windows says single-account use of the Windows app needs a plan with the desktop Microsoft 365 apps; with a qualifying account added, secondary accounts such as Business Basic or E1 can be added. Business Basic gives web and mobile Outlook. Nothing specific to this option is published."
 audiences: ["m365-admin","change-adoption"]
 tags: ["outlook","new-outlook","exchange","powershell","user-experience","gcc","gcc-high","dod"]
 sources:
@@ -64,26 +64,30 @@ controls:
     note: "Set-OwaMailboxPolicy -SpellCheckerEnabled is documented as functional only in Exchange Server 2010."
 confidence: "medium"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-06"
 roadmapModified: "2026-09-15T23:00:36"
 changes:
   - date: "2026-12-05"
     note: "New briefing: planned user option to check spelling before sending in new Outlook, with the Outlook on the web CheckBeforeSend mailbox setting as today's nearest control."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 41 statements contradicted, 6 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected the licence statement to cover new Outlook's multi-account rule, replaced the unsupported Security & identity bullet, and narrowed the risk rationale to what the roadmap names."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-05"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-06"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 34
-  unconfirmed: 6
-  contradicted: 1
-  attempts: 1
-  hash: "7d71f96285d0bc8988a0eb4458fb1e4c"
+  claims: 45
+  confirmed: 44
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "e43c52d11bc55440eed231837b531c96"
 ---
 
 ## What's changing
@@ -106,7 +110,7 @@ If nobody acts, the roadmap describes no change for users who do not turn the op
 - No change described: the roadmap item describes a check of the message being sent and names no new data source or destination.
 
 **Security & identity**
-- No change: the option is described as a user setting and involves no new sign-in, permission or account.
+- The roadmap describes a user setting but does not specify authentication or permission requirements.
 
 **Autonomy & actions**
 - The check runs at send time on the user's own message. The roadmap does not say whether a user can send despite flagged errors; confirm this in Targeted Release before briefing users.
@@ -116,7 +120,7 @@ If nobody acts, the roadmap describes no change for users who do not turn the op
 
 ## Cost and licensing
 
-- **Licence:** Understand licensing in new Outlook for Windows says that to use the Outlook for Windows desktop app (classic or new) with a Microsoft 365 organisational address, the user needs a plan that includes the desktop versions of the Microsoft 365 apps. The same page says Business Basic provides the web and mobile versions of Outlook, and that frontline licence holders are required to use the web and mobile versions.
+- **Licence:** Understand licensing in new Outlook for Windows says that, for single-account use with a Microsoft 365 organisational address, the Outlook for Windows desktop app (classic or new) needs a plan that includes the desktop versions of the Microsoft 365 apps. In new Outlook with multiple accounts, once an account with a qualifying desktop-app licence is added, secondary accounts licensed for products that don't include the desktop apps, such as Business Basic or E1, can be added. The same page says Business Basic provides the web and mobile versions of Outlook, and that frontline licence holders are required to use the web and mobile versions.
 - **This option:** Microsoft publishes no separate licence, price or meter for checking spelling before sending at the time of writing (December 2026).
 - **Indirect cost:** user communication and helpdesk time for users who relied on the classic Outlook option.
 
@@ -167,20 +171,14 @@ The CheckBeforeSend row is a per-mailbox setting documented for Outlook on the w
 - Can a user send a message anyway when the check finds errors?
 
 <!-- rationale
-risk: Low. The roadmap describes a spelling check on the message being sent, chosen by each user; it adds no new data source, sharing or automated action.
-cost: Low. Microsoft publishes no separate licence or meter for this option; the only cost shown is telling users and helpdesk where to find it. New Outlook for Windows itself needs a plan that includes the desktop apps.
+risk: Low. The roadmap describes a spelling check on the message being sent, chosen by each user; the roadmap names no new data source or destination.
+cost: Low. Microsoft publishes no separate licence or meter for this option; the only cost shown is telling users and helpdesk where to find it. For single-account use, new Outlook for Windows itself needs a plan that includes the desktop apps.
 impact: Low. Only users who turn the check on notice it, as an extra step when they select Send. Helpdesk may field questions from users who relied on the classic Outlook option.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Licence / licensing: A user needs a plan including desktop Microsoft 365 apps to use the Outlook desktop app with a Microsoft 365 organisational address. | Found: Beginning from July 2024, Outlook checks the license of all accounts added to the app. Therefore, if any account logged into the app has a license to use the desktop applications, you can add other types of accounts to the app. | Fix: Qualify the first Licence sentence: 'For single-account use with a Microsoft 365 organisational address, Outlook for Windows needs a plan that includes the desktop Microsoft 365 apps. In new Outlook with multiple accounts, a qualifying desktop-app licence on any signed-in account allows secondary accounts such as Business Basic or E1.' Keep the existing frontline restriction. Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The planned option involves no new sign-in. | Found: Searched: '"new Outlook" spelling before sending data processing permissions sign-in'. Read the roadmap, policy management and release notes; none states authentication requirements for this planned option. | Fix: Replace the Security & identity bullet with 'The roadmap describes a user setting but does not specify authentication or permission requirements.'
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The planned option involves no new permission. | Found: Searched: '"new Outlook" spelling before sending data processing permissions sign-in'. Read the roadmap, policy management and release notes; none states that this planned option introduces no permission requirement. | Fix: Replace the Security & identity bullet with 'The roadmap describes a user setting but does not specify authentication or permission requirements.'
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The planned option involves no new account. | Found: Searched: '"new Outlook" spelling before sending data processing permissions sign-in'. Read the roadmap, policy management and release notes; none describes the account requirements or identity used for this planned option. | Fix: Replace the Security & identity bullet with 'The roadmap describes a user setting but does not specify authentication or permission requirements.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The feature adds no new data source. | Found: Searched: '"new Outlook" spelling before sending data processing permissions sign-in'. Read the roadmap, new Outlook policy management and release notes; none states the data-access implementation of this planned option. | Fix: Replace 'it adds no new data source, sharing or automated action' with 'the roadmap names no new data source or destination'. This preserves the narrower, checked statement in the Data exposure bullet.
-- [unsupported, minor] rationale: risk / behaviour: The feature adds no new sharing. | Found: Searched: '"new Outlook" spelling before sending data processing permissions sign-in'. Read the roadmap, new Outlook policy management and release notes; none describes whether this planned option sends message text to another component or service. | Fix: Replace 'it adds no new data source, sharing or automated action' with 'the roadmap names no new data source or destination'; do not turn the roadmap's silence into a guarantee of no sharing.
-- [unsupported, minor] rationale: risk / behaviour: The feature adds no automated action beyond the spelling check described elsewhere. | Found: Searched: 'new Outlook spell check before sending CheckBeforeSend licensing admin policy'; '"new Outlook" "spell check before sending" "default"'. Read the roadmap and release notes; the roadmap describes an automatic check, not a complete account of subsequent actions. | Fix: Replace 'it adds no new data source, sharing or automated action' with 'the roadmap names no new data source or destination'. Remove the categorical automation assurance.
+- [supported, minor] Cost and licensing: Licence; front matter: licensing.notes; rationale: cost / licensing: Single-account use of Outlook for Windows with a Microsoft 365 organisational email address requires a plan that includes the desktop Microsoft 365 apps. | Found: To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps. | Fix: Retain the account qualification in the shorter statements. In licensing.notes, replace the first clause with 'Single-account use with a Microsoft 365 organisational address needs a plan with the desktop Microsoft 365 apps'. In rationale: cost, use 'For single-account use with a Microsoft 365 organisational address, new Outlook for Windows itself needs a plan that includes the desktop apps.' | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
+- [unsupported, minor] rationale: impact / behaviour: Users who enable the new option encounter an extra step when they select Send. | Found: Searched: new Outlook spell check before sending emails 571310 CheckBeforeSend settings default; "new Outlook" "spelling" "before sending". Read roadmap, release notes and spelling reference; no extra user interaction is specified. | Fix: Replace 'Only users who turn the check on notice it, as an extra step when they select Send.' with 'The roadmap describes a spelling check that users choose to run before sending.'
 -->

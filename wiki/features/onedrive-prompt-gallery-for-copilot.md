@@ -81,15 +81,17 @@ changes:
     note: "Corrected: licensing model set to included; the licence control now says the Microsoft Copilot in SharePoint licence item must also be enabled; removed the unsupported caps statement; narrowed the impact rationale."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-26"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
   contradicted: 0
   attempts: 0

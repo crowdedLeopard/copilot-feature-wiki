@@ -3,7 +3,7 @@
   "roadmapId": 552591,
   "title": "Microsoft Copilot Chat: upload .eml and .msg email files as chat context",
   "status": "verified-with-gaps",
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,13 @@
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: the email-file capability, roadmap facts, upload control and app-blocking route are supported by the sources checked. The sensitive-prompt DLP discussion should flag that this protection is in preview and rollout may not have reached every tenant.",
+  "summary": "The briefing's upload capability, roadmap details, licensing and governance controls are supported. Add the qualification that sensitive-prompt blocking is in preview and rolling out, and administrators should check whether their tenant has received it.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment: Autonomy & actions",
+      "where": "title; summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "Users can upload .eml and .msg files as context in Copilot Chat and the Microsoft Copilot app.",
+      "claim": "Users can upload .eml and .msg files.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users will now be able to upload .eml and .msg files and share it as context with Copilot Chat and M365 Copilot App.",
@@ -37,9 +37,31 @@
     },
     {
       "n": 2,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Uploaded email files can be shared as context with Copilot Chat.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will now be able to upload .eml and .msg files and share it as context with Copilot Chat and M365 Copilot App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Scope: Users",
+      "type": "record",
+      "claim": "Uploaded email files can be shared as context with the Microsoft Copilot app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will now be able to upload .eml and .msg files and share it as context with Copilot Chat and M365 Copilot App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "summary; What's changing",
       "type": "behaviour",
-      "claim": "Outlook uses .eml and .msg formats for saved individual messages.",
+      "claim": "Outlook uses .eml and .msg for saved individual messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/answers/a/12130055",
       "quote": "You can also save individual messages as .eml or .msg files (classic Outlook supports this), or by saving emails as PDF via the Print function if you want standalone documents.",
@@ -47,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 5,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Microsoft Copilot app was formerly called the Microsoft 365 Copilot app.",
+      "claim": "The Microsoft Copilot app was formerly named the Microsoft 365 Copilot app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "The Microsoft 365 Copilot app is now called Microsoft Copilot.",
@@ -58,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Copilot can summarise an uploaded saved email message.",
+      "claim": "Users can ask Copilot to summarise an uploaded email message.",
       "status": "supported",
       "source": "https://support.microsoft.com/topic/file-formats-supported-by-microsoft-365-copilot-1afb9a70-2232-4753-85c2-602c422af3a8",
       "quote": "| Summarizing Information | .docx, .doc, .pptx, .pdf, .html, .loop, .md, .eml, .msg | Formats suitable for content extraction and summarization |",
@@ -69,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Copilot can read and reason over the file a user supplies as prompt context.",
+      "claim": "Copilot reads and reasons over files supplied as prompt context.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
       "quote": "This adds the file to the prompt for Copilot Chat to reason over, just as if they had uploaded the file.",
@@ -80,7 +102,18 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "Users can upload a locally saved email file without opening Outlook, including a message saved from an attachment.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Copilot (Microsoft 365): Upload Local Files now Support .eml and .msg file types",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: status; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -91,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 10,
       "where": "front matter: releasePhase; What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -102,21 +135,21 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 11,
       "where": "front matter: targetDate; What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The launched item's roadmap date is February CY2026.",
+      "claim": "The roadmap gives February CY2026 as the general-availability target.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"February CY2026\", \"status\": \"Launched\"",
+      "quote": "\"targetDate\": \"February CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
+      "n": 12,
       "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the cloud listed for this item.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the cloud listed in the roadmap.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -124,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 13,
       "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
-      "claim": "The listed platforms are Desktop and Web.",
+      "claim": "Desktop is a listed platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
@@ -135,21 +168,21 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: previewDate",
+      "n": 14,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "Web is a listed platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Users can upload a file using the '+' button in the chat box.",
+      "claim": "Users can upload files by selecting the '+' button in the chat box.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
       "quote": "Users upload a file by selecting the '+' button in the chat box.",
@@ -157,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Users can upload a file by dragging it into the chat box.",
+      "claim": "Users can drag and drop files into the chat box.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
       "quote": "They can also drag and drop a file into the chat box.",
@@ -168,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Risk assessment: Data exposure; Cost and licensing; rationale: cost",
+      "n": 17,
+      "where": "What's changing; Risk assessment: Data exposure; Cost and licensing; Governance guidance; rationale: cost",
       "type": "behaviour",
-      "claim": "Files uploaded to Copilot Chat are stored in the user's OneDrive for Business.",
+      "claim": "Uploaded files are stored in the user's OneDrive for Business under enterprise data protection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
       "quote": "Uploaded files are stored in a user's OneDrive for Business as part of enterprise data protection.",
@@ -179,32 +212,21 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
-      "type": "applicability",
-      "claim": "Enterprise data protection covers the uploaded files in the work or school Copilot Chat experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
-      "quote": "Uploaded files are stored in a user's OneDrive for Business as part of enterprise data protection.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
+      "n": 18,
       "where": "What's changing",
       "type": "absence",
-      "claim": "At December 2026, Microsoft Learn does not list .eml or .msg as accepted Copilot Chat upload types.",
+      "claim": "No Microsoft Learn page found lists .eml or .msg among the file types Microsoft Copilot Chat accepts.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot Chat\" \"eml\" \"msg\"; \"File formats supported\" \"Copilot\" \".eml\" \".msg\". Read privacy-and-protections and searched the full 2025 and 2026 Copilot release notes for .eml, .msg and 552591; no matches. Support, not Learn, lists these uploads.",
+      "quote": "Searched: \"Copilot Chat\" \"eml\" \"msg\"; \"Copilot Chat\" \"file types\" \".eml\"; \"552591\" \"Copilot\". Read privacy-and-protections, current and 2025 Copilot release notes; searched release-note text for .eml, .msg and 552591. Dragon Copilot results concern a different product.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 19,
       "where": "What's changing",
       "type": "licensing",
-      "claim": "Microsoft Support lists .eml and .msg for summarisation in Copilot Chat for work or school users with a Copilot licence.",
+      "claim": "Microsoft Support lists .eml and .msg for summarizing information in Copilot Chat for work or school users with a Copilot licence.",
       "status": "supported",
       "source": "https://support.microsoft.com/topic/file-formats-supported-by-microsoft-365-copilot-1afb9a70-2232-4753-85c2-602c422af3a8",
       "quote": "The following file formats are supported when you use Microsoft Copilot (Work and School) with a Copilot license. These file formats apply to Microsoft Copilot Chat, Pages, Notebooks, and Create.",
@@ -212,65 +234,32 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 20,
       "where": "Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "A saved email can preserve an outside sender's message content.",
+      "claim": "Saved email files can preserve embedded links and attachments as well as the sender's message.",
       "status": "supported",
       "source": "https://learn.microsoft.com/answers/a/12251248",
-      "quote": "This format is native to Outlook and is designed to preserve everything from the original email.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Saved email files can contain embedded links.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/answers/a/12251248",
-      "quote": "When you try to save an email as an `.eml` file, especially one with embedded content like images or links, the save process sometimes fails.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Why it matters; Risk assessment: Change & support; rationale: risk",
-      "type": "behaviour",
-      "claim": "A saved .msg message can contain attachments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/answers/a/12251248",
-      "quote": "The most reliable way to save emails with all their rich content and attachments is to use the `.msg` file format.",
+      "quote": "The most reliable way to save emails with all their rich content and attachments is to use the .msg file format. This format is native to Outlook and is designed to preserve everything from the original email.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "Why it matters; Risk assessment: Change & support; Open questions",
+      "where": "Why it matters; Risk assessment: Change & support; Open questions; Governance guidance: After rollout",
       "type": "absence",
-      "claim": "Microsoft has not documented Copilot Chat's handling of attachments embedded inside uploaded email files.",
+      "claim": "Microsoft has not documented how Copilot handles attachments embedded in uploaded .msg or .eml files.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot\" \"uploaded\" \"email\" \"embedded attachments\"; Copilot Chat upload .eml .msg embedded attachments file size count limits default allowfileupload. Read Support file formats, privacy-and-protections, DLP and concept-email; SDK attachment processing does not document Copilot processing.",
+      "quote": "Searched: \"Copilot\" \"eml\" \"embedded attachments\" limits. Read supported-file-formats, privacy-and-protections, current release notes and MIP concept-email; the SDK documents attachment handling, not Copilot's handling of an uploaded email container.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "A saved message file can be supplied directly to Copilot Chat rather than opened in Outlook, including a file received as an attachment.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/topic/file-formats-supported-by-microsoft-365-copilot-1afb9a70-2232-4753-85c2-602c422af3a8",
-      "quote": "Just upload a file, and Copilot can help you summarize, rewrite text, analyze information, or generate new content based on what you shared.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
       "where": "Why it matters; Risk assessment: Data exposure; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Copilot-location DLP does not inspect the contents of a file uploaded directly into a prompt, including a saved email file.",
+      "claim": "Purview DLP does not scan sensitive content inside files uploaded directly into prompts, including uploaded email files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "DLP can't scan the contents of files that you upload directly into prompts, so evaluation of the uploaded file for sensitive data doesn't occur.",
@@ -278,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 23,
       "where": "Why it matters; Risk assessment: Data exposure; Governance controls",
       "type": "behaviour",
-      "claim": "For directly uploaded files, DLP evaluates the text typed into the prompt instead.",
+      "claim": "For a prompt with an uploaded file, DLP checks only the text typed into the prompt itself.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "DLP only checks the text you type into the prompt itself.",
@@ -289,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 24,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Copilot Chat prompts and responses are logged and stored in Exchange for auditing and eDiscovery.",
@@ -300,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 25,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Terms from uploaded files may be sent to Bing to ground responses when web search is allowed.",
+      "claim": "When web search is allowed, terms from uploaded files may be sent to Bing to ground responses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
       "quote": "Additional terms from uploaded files or content actively viewed in Edge may also be sent to the Bing search service to ground responses if Copilot Chat needs them to understand the user's prompt.",
@@ -311,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 26,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Entire uploaded files are not included in generated Bing search queries.",
+      "claim": "Entire uploaded files are not included in the generated query sent to Bing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
       "quote": "The following information is not included in the generated query sent to the Bing search service: ... Entire files uploaded into Copilot Chat",
@@ -322,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 27,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "External emails can carry untrusted instructions or prompt-injection content.",
+      "claim": "External email can carry untrusted instructions or prompt-injection content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "Contoso wants employees to keep using Microsoft 365 Copilot for productivity, but is concerned that external email could carry untrusted instructions or prompt-injection content.",
@@ -333,21 +322,21 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 28,
       "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The Purview control excluding external email from Copilot grounding is in preview.",
+      "type": "applicability",
+      "claim": "Purview has a preview rule that excludes external email from Copilot grounding.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Block external email from being processed (preview). This feature is in preview.",
+      "quote": "This feature is in preview. It applies to Microsoft 365 Copilot and Copilot Chat, including email summarization and reasoning experiences that use email data.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 29,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The external-email rule evaluates mailbox email metadata rather than the email body.",
+      "claim": "The external-email rule evaluates email metadata, comparing the sender domain with the tenant's accepted domains.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "The policy evaluates email metadata only - specifically, the sender domain compared against your tenant's accepted domains. The body of the email isn't inspected.",
@@ -355,32 +344,32 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 30,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not explicitly established whether the external-email grounding rule evaluates uploaded email files.",
+      "claim": "Microsoft has not confirmed whether the external-email grounding rule applies to uploaded email files.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot\" \"external email\" \"uploaded files\" DLP. Read DLP external-email, supported-conditions and files-uploaded sections: received-email sender metadata is covered, but handling uploaded .eml/.msg metadata is not stated.",
+      "quote": "Searched: \"Copilot\" \"external email\" \"uploaded\" DLP. Read dlp-microsoft365-copilot-location-learn-about, including external-email metadata, supported conditions and files uploaded in prompts; none explicitly documents sender-metadata evaluation of uploaded .eml or .msg files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft has not described a mailbox action performed by this email-file upload capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"uploaded\" \"email files\" \"mailbox\" actions. Read roadmap description, supported-file-formats, privacy-and-protections and current release notes; Outlook inbox-triage actions are separate from uploaded-file context.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "Microsoft has not described a mailbox action performed by this email-file upload feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Chat\" \"mailbox\" \"uploaded\" \"actions\". Read roadmap, Support file formats, privacy-and-protections and release-note search excerpts. Outlook mailbox triage is documented separately; no mailbox operation is attributed to this file-format change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
       "where": "front matter: licensing.model and notes; Cost and licensing; Scope: Users; rationale: cost",
       "type": "licensing",
-      "claim": "Copilot Chat is included with eligible Microsoft 365 subscriptions; the included licensing model describes the existing Chat entitlement.",
+      "claim": "Copilot Chat is included with eligible Microsoft 365 subscriptions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
@@ -388,18 +377,7 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Some Copilot Chat features are subject to fair use limits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Some features are subject to fair use limits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
+      "n": 33,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Licensed Microsoft Copilot capabilities require a Microsoft Copilot licence.",
@@ -410,7 +388,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 34,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Users need licences for the Microsoft 365 apps and services where they plan to use Copilot.",
@@ -421,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 35,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Microsoft Copilot service description calls Copilot an add-on with specific licensing prerequisites.",
+      "claim": "The service description calls Copilot an add-on with specific licensing prerequisites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
@@ -432,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 36,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The requirements page permits purchasing Copilot without a qualifying Microsoft 365 subscription.",
+      "claim": "The requirements page permits purchase of Copilot without a qualifying Microsoft 365 subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription.",
@@ -443,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 37,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The licence-options page also permits purchasing Copilot without a qualifying Microsoft 365 subscription.",
+      "claim": "The licence-options page also permits purchase without a qualifying Microsoft 365 subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
       "quote": "You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription.",
@@ -454,32 +432,32 @@
       "fix": null
     },
     {
+      "n": 38,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Some Copilot Chat features are subject to fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Some features are subject to fair use limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing; Open questions; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "Microsoft has not published file-size or count limits specific to uploaded email files.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot upload .eml .msg supported file types default enabled attachments limits; \"Copilot\" \"eml\" \"embedded attachments\" limits. Read supported-file-formats and current release notes; results for Security Copilot, Dragon and agents have different scopes.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 40,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published file-size limits specific to uploaded email files.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat upload .eml .msg embedded attachments file size count limits default allowfileupload. Read Support file formats and privacy-and-protections; search returned Enterprise upload-limit Q&A and limits for other products, not an email-specific size limit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published upload-count or per-chat limits specific to email files.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Chat upload .eml .msg embedded attachments file size count limits default allowfileupload. Read Support file formats and privacy-and-protections; Enterprise upload-limit Q&A names no email-specific count or per-chat limit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
       "where": "Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Uploaded files use the storage allocated to the user's OneDrive for Business.",
+      "claim": "Uploaded files use the user's OneDrive for Business storage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
       "quote": "Files uploaded to Copilot Chat (OneDrive): This folder in the user's OneDrive stores files that users upload to Copilot Chat.",
@@ -487,7 +465,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 41,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Purview DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat.",
@@ -495,21 +473,21 @@
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "*Purview DLP for prompts is available to all users of Microsoft Copilot and Copilot Chat",
       "severity": "minor",
-      "fix": "After the prompt-DLP licensing sentence, add: 'Sensitive-prompt blocking is in preview and rolling out; check whether rollout has reached your tenant.' The qualification is stated at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#block-sensitive-information-types-in-prompts."
+      "fix": "After the prompt-DLP licensing sentence, add: 'Sensitive-prompt blocking is in preview and rolling out; check whether rollout has reached your tenant.' This qualification is stated at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#block-sensitive-information-types-in-prompts."
     },
     {
-      "n": 44,
+      "n": 42,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "DLP restricting Copilot processing of labelled files and emails requires E5, A5 or a related Purview suite entitlement.",
+      "claim": "DLP that restricts Copilot processing labelled files and emails needs E5, A5 or a related Purview suite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails: Included under Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW ... Microsoft 365 E5/A5/F5 Information Protection and Governance; Office 365 E5/A5.",
+      "quote": "Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW ... | Office 365 E5/A5 ... Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails | Not included | Not included | Not included | Included | Included",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 43,
       "where": "Scope: Roles",
       "type": "role",
       "claim": "AI Administrator can manage Copilot settings.",
@@ -520,76 +498,43 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "Uploaded Copilot Chat files remain subject to configured retention policies in OneDrive.",
+      "n": 44,
+      "where": "controls[0].ui; Governance controls: upload row and prose",
+      "type": "admin-path",
+      "claim": "The Cloud Policy route is Microsoft 365 Apps admin center > Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
-      "quote": "Files uploaded to Copilot Chat (OneDrive): This folder in the user's OneDrive stores files that users upload to Copilot Chat. ... Retention and deletion of this data follow your configured Microsoft Purview retention policies.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Under Customization, select Policy Management. ... select Create. ... On the Start with the basics page ... On the Choose the scope page ... On the Configure Settings page, select the policies that you want to include in the policy configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].api; Governance controls: upload row; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply a setting baseline in applyOnce mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "POST /admin/configurationManagement/configurationMonitors ... mode | monitorMode | The monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue. ... An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].note; Governance controls",
+      "type": "availability",
+      "claim": "Tenant Configuration Management's Copilot settings are in preview on Microsoft Graph beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "This article lists the Copilot resource types supported in preview for monitoring and snapshots through the Tenant Configuration Management (TCM) APIs in Microsoft Graph beta. These resources also support remediation and applyOnce.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "Files uploaded to Copilot Chat are discoverable through Microsoft Purview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
-      "quote": "Microsoft 365 services store Copilot interaction data. You can audit, discover, and retain this data by using Microsoft Purview. ... Files uploaded to Copilot Chat (OneDrive)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The Cloud Policy route is Microsoft 365 Apps admin center > Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings > policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Under Customization, select Policy Management. ... select Create. ... Start with the basics ... Choose the scope ... On the Configure Settings page, select the policies that you want to include in the policy configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[0].api; Governance guidance: At rollout",
-      "type": "command",
-      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply the upload setting when the body selects applyOnce and the documented Copilot baseline resource.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... Create a new configurationMonitor object ... applies a desired-state baseline once in applyOnce mode.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The Tenant Configuration Management implementation is in preview and uses Microsoft Graph beta.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "Supported Copilot resources for Tenant Configuration Management (preview). ... supported in preview for monitoring and snapshots through the Tenant Configuration Management (TCM) APIs in Microsoft Graph beta.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[0].note",
-      "type": "command",
-      "claim": "The request-body mode property must select applyOnce to apply the desired state once.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
-      "quote": "| mode | monitorMode | The monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue. Optional; defaults to monitorOnly. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
       "where": "controls[0].note; Governance controls; Governance guidance: At rollout",
       "type": "command",
-      "claim": "The upload control's Tenant Configuration Management resource is microsoft.copilot.allowfileupload and its deciding property is value.",
+      "claim": "The upload control uses resource microsoft.copilot.allowfileupload and its string-valued value property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "\"resourceType\": \"microsoft.copilot.allowfileupload\", \"resourceVersion\": 1, \"properties\": { \"value\": \"0\" }",
@@ -597,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[0].note",
+      "n": 48,
+      "where": "controls[0].note; Governance controls: upload row",
       "type": "command",
-      "claim": "The string value \"1\" prevents uploads in both Copilot and Copilot Chat.",
+      "claim": "Setting the upload control's value to \"1\" blocks uploads in Copilot and Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "0 allows uploads in both Microsoft 365 Copilot and Microsoft 365 Copilot Chat. 1 prevents uploads in both.",
@@ -608,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[0].note",
+      "n": 49,
+      "where": "controls[0].note; Governance controls: upload row",
       "type": "command",
-      "claim": "The string value \"2\" allows uploads only in Copilot Work mode, disabling Web mode and Copilot Chat uploads.",
+      "claim": "Setting the upload control's value to \"2\" allows uploads only in Copilot Work mode, blocking Web mode and Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "2 disables uploads in Microsoft 365 Copilot Web mode and Microsoft 365 Copilot Chat while allowing uploads in Microsoft 365 Copilot Work mode.",
@@ -619,32 +564,54 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[0].note",
+      "n": 50,
+      "where": "controls[0].note; Governance controls: upload row",
       "type": "role",
-      "claim": "Applying the Copilot resource requires a signed-in user with at least AI Administrator.",
+      "claim": "AI Administrator is the required least-privileged user role for applying the upload control through TCM.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "For remediation and applyOnce, AI Administrator is the least-privileged Microsoft Entra role for the signed-in user. This role requirement applies to the user, not to the TCM service principal.",
+      "quote": "For remediation and applyOnce, AI Administrator is the least-privileged Microsoft Entra role for the signed-in user.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[0].note",
+      "n": 51,
+      "where": "controls[0].note; Governance controls: upload row",
       "type": "role",
-      "claim": "Office Apps Administrator is a supported role for managing Cloud Policy in the UI.",
+      "claim": "Office Apps Administrator is a supported role for managing the Cloud Policy UI.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Office Apps Administrator (Recommended): This role can manage Office apps cloud services, including policy and settings management",
+      "quote": "Office Apps Administrator (Recommended) | This role can manage Office apps cloud services, including policy and settings management",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 52,
+      "where": "summary; controls[0].scope; Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "The TCM file-upload setting is tenant-wide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The file-upload control does not offer a per-file-type option to allow documents while blocking email files.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"allow file upload\" \"file types\". Read the complete allowfileupload parameters at graph/utcm-copilot-resources: only string value 0, 1 or 2 is documented, controlling uploads by Copilot mode rather than file extension.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "TCM fails for a Copilot setting that is also configured in a group-level Cloud Policy.",
+      "claim": "TCM operations fail for the upload setting if that setting is configured in a group-level Cloud Policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
       "quote": "Before using TCM, ensure that the target setting isn't configured in any group-level policy in that admin center. If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
@@ -652,43 +619,10 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "summary; controls[0].scope; Governance controls; Why it matters",
-      "type": "applicability",
-      "claim": "The TCM file-upload setting is tenant-wide and covers Copilot and Copilot Chat uploads, including this new file-format capability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "All resources on this page ... are singletons. ... each tenant has only one instance of each setting. ... 1 prevents uploads in both.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The allowfileupload control governs file uploads generally rather than a particular extension.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "Controls whether users can upload files to Copilot. ... value ... Controls file uploads. ... Allowed Values: 0, 1, 2.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "This upload setting cannot allow document uploads while blocking only email-file uploads.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
-      "quote": "0 allows uploads in both Microsoft 365 Copilot and Microsoft 365 Copilot Chat. 1 prevents uploads in both. 2 disables uploads in Microsoft 365 Copilot Web mode and Microsoft 365 Copilot Chat while allowing uploads in Microsoft 365 Copilot Work mode.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[1].ui",
+      "n": 55,
+      "where": "controls[1].ui; Governance controls: app row",
       "type": "admin-path",
-      "claim": "An administrator can block the Copilot app through Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app.",
+      "claim": "The app-block route is Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "Select Settings, and then select Integrated Apps. ... Select the Available Apps list. ... Select an app from the Available Apps list to open the overview pane. ... Select Block app.",
@@ -696,32 +630,32 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[1].api",
+      "n": 56,
+      "where": "controls[1].api; Governance controls: app row",
       "type": "absence",
-      "claim": "Microsoft has not documented an API equivalent for blocking the built-in Copilot app with the Integrated Apps control.",
+      "claim": "No API for the Integrated Apps control that blocks the Copilot host app was found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Graph Integrated Apps block Copilot app API; \"Graph\" \"Integrated apps\" \"Copilot app\" block API. Read Integrated Apps, manage-copilot-chat and API search excerpts; copilotPackage:block concerns packages, not the built-in Copilot app.",
+      "quote": "Searched: Microsoft Copilot app Integrated apps block app Graph API automation; \"Copilot\" \"Integrated Apps\" \"block\" \"Graph\" API. Read manage-copilot-chat, teams-apps-work-on-outlook-and-m365 and copilotPackage: block; the latter blocks a catalog package, not the Copilot host app.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[1].note; Scope: Roles",
+      "n": 57,
+      "where": "controls[1].note; Scope: Roles; Governance controls: app row",
       "type": "role",
-      "claim": "The documented Integrated Apps blocking controls are available only to Global Administrators.",
+      "claim": "The Integrated Apps block requires Global Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins. Check your credentials before you proceed.",
+      "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "controls[1].governs and note; Governance controls",
+      "n": 58,
+      "where": "controls[1].governs and note; Governance controls: app row and prose",
       "type": "applicability",
-      "claim": "Blocking the Copilot app removes access to the whole app, including Copilot Chat, rather than just file uploads.",
+      "claim": "Blocking the Copilot app blocks the app, including Copilot Chat, rather than only file uploads.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
       "quote": "If you block the Copilot app using the Integrated app control, you block the Copilot app tenant-wide across the Microsoft Copilot app, Outlook, and the web, including for users assigned a Microsoft 365 Copilot license.",
@@ -729,19 +663,85 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 59,
+      "where": "Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Files uploaded to Copilot Chat remain subject to configured retention policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "Files uploaded to Copilot Chat (OneDrive): This folder in the user's OneDrive stores files that users upload to Copilot Chat. ... Retention and deletion of this data follow your configured Microsoft Purview retention policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Microsoft Purview can discover Copilot-related data, including uploaded files stored in OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "Microsoft 365 services store Copilot interaction data. You can audit, discover, and retain this data by using Microsoft Purview. ... Files uploaded to Copilot Chat (OneDrive): This folder in the user's OneDrive stores files that users upload to Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
       "where": "front matter: defaultState; Open questions",
       "type": "default",
-      "claim": "Microsoft has not stated the arrival default specifically for .eml and .msg uploads, so defaultState is unknown.",
+      "claim": "The default state of the email-file upload change is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot\" \"email files\" \"default\" upload; Copilot Chat upload .eml .msg embedded attachments file size count limits default allowfileupload. Read roadmap, Support file formats, privacy-and-protections and TCM resources; no email-upload arrival default is stated.",
+      "quote": "Searched: \"Copilot\" \"email files\" \"default\" upload; \"Copilot Chat\" \"email files\" \"on by default\". Read roadmap record, supported-file-formats, allowfileupload resource and current release notes; no email-upload rollout default or required tenant change is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modified timestamp is 2026-04-13T23:15:13.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-13T23:15:13\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "summary; Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The Copilot Chat file-upload disable control already existed before the email-file upload change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Disable file upload in Copilot Chat [Windows, Web] ... Admins gain control to turn off file uploads for Copilot Chat, helping maintain compliance when sharing sensitive content.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-05T03:38:20.161Z",
+    "at": "2026-12-06T02:10:54.467Z",
     "summary": {
       "links": 21,
       "unreachable": 0,
@@ -924,6 +924,12 @@
       "date": "2026-12-05",
       "status": "held",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-05",
+      "status": "verified-with-gaps",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

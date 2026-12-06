@@ -34,6 +34,9 @@ sources:
   - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
     kind: "learn"
+  - title: "Learn about using Microsoft Purview Data Loss Prevention to protect interactions with Microsoft 365 Copilot, Copilot Chat, and Cowork"
+    url: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
+    kind: "learn"
   - title: "Which users hold a Microsoft 365 Copilot licence, the requirement the release notes name (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -61,31 +64,35 @@ controls:
     note: "Governs the Microsoft 365 Copilot licence as a whole, not Finder alone."
 confidence: "medium"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-06"
 roadmapModified: "2026-02-11T00:15:04"
 changes:
   - date: "2026-12-05"
     note: "New briefing: Copilot in Finder for OneDrive files on Mac, with licence requirement and sync app builds from the OneDrive release notes."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 43 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: removed the unsupported 'without opening them' wording and the no-extra-cost assurance; Data exposure now cites Microsoft's Copilot DLP sensitivity-label rules for stored and open files."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-05"
-  version: 1
+  status: "verified"
+  date: "2026-12-06"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 40
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "f19d914ed5a14ebed3e91d19b32262c6"
+  claims: 53
+  confirmed: 53
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "fa4d9166d9e5ddbb3e45bc7a764ae2f1"
 ---
 
 ## What's changing
 
-Microsoft 365 Copilot now appears in Finder on Mac, so users can ask Copilot about their OneDrive files without opening them in an app. Microsoft's OneDrive Sync release notes call this **Copilot Actions in Finder and OneDrive Activity Center** and list four things it does: summarise documents, generate FAQs, compare files, and answer questions about files saved in OneDrive.
+Microsoft 365 Copilot now appears in Finder on Mac, so users can ask Copilot about their OneDrive files. Microsoft's OneDrive Sync release notes call this **Copilot Actions in Finder and OneDrive Activity Center** and list four things it does: summarise documents, generate FAQs, compare files, and answer questions about files saved in OneDrive.
 
 The feature ships in the OneDrive sync app for Mac. The release notes list it under "New features gradually rolling out" in Production ring build 26.007.0112.0002 (January 30, 2026), and again in Deferred ring build 26.040.0301.0001 (June 1, 2026). They describe it as available to users with a Microsoft 365 Copilot licence ("can now use"); each user then chooses whether to call on Copilot for a file. Microsoft Learn documents no admin setting that turns it on or off at the time of writing (December 2026).
 
@@ -93,14 +100,14 @@ The roadmap item is **Launched**, with a target of December CY2025, released as 
 
 ## Why it matters
 
-This is a new place to start a Copilot conversation: the file manager rather than Word, Excel or Copilot Chat. For a tenant that already licenses Microsoft 365 Copilot it adds no cost, but it does add a surface users will meet without being told, and helpdesks will be asked what it is and whether it is safe for sensitive files.
+This is a new place to start a Copilot conversation: the file manager rather than Word, Excel or Copilot Chat. For a tenant that already licenses Microsoft 365 Copilot, the release notes name that licence as the entitlement, but it does add a surface users will meet without being told, and helpdesks will be asked what it is and whether it is safe for sensitive files.
 
 If nobody acts, licensed Mac users can use it as their sync app updates, and the documented lever an administrator holds is the Copilot licence itself. The work is communication and a quick test of how it treats your most sensitive labelled files, not configuration.
 
 ## Risk assessment
 
 **Data exposure**
-- The release notes describe Copilot in Finder acting on files saved in OneDrive: summaries, FAQs, comparisons and answers. Microsoft describes no reach beyond those files. How sensitivity label exclusions and DLP for Copilot apply on this surface is not described for Finder; see Open questions.
+- The release notes describe Copilot in Finder acting on files saved in OneDrive: summaries, FAQs, comparisons and answers. Microsoft describes no reach beyond those files. Microsoft documents Copilot DLP sensitivity-label rules for stored and actively open file items; identified items may still appear in citations, but their content is not used in the response ([Microsoft Purview DLP for Microsoft 365 Copilot](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about)). Finder-specific policy messaging is not described.
 
 **Security & identity**
 - No change described: Microsoft describes no new sign-in, permission or identity for the feature.
@@ -159,20 +166,12 @@ The Microsoft 365 Copilot licence is the gate the release notes name for this fe
 ## Open questions
 
 - Will Microsoft add a OneDrive for Mac preference key, or a Copilot setting in the Microsoft 365 admin center, to turn off Copilot actions in Finder? Watch the Deploy and configure the OneDrive sync app for Mac page.
-- Do DLP policies for Microsoft 365 Copilot and sensitivity label exclusions apply to Copilot actions started from Finder and the OneDrive Activity Center?
+- How does Finder display existing Copilot DLP restrictions to users?
 - Are prompts and responses from Finder recorded in Microsoft Purview Audit and Copilot usage reports in the same way as other Microsoft 365 Copilot interactions?
 - Does the feature cover SharePoint library files synced through the OneDrive sync app, or only files saved in OneDrive?
 
 <!-- rationale
 risk: Low. Copilot in Finder works on files saved in OneDrive for users who already hold a Microsoft 365 Copilot licence, and the actions described produce summaries and answers rather than changing or sharing files.
-cost: None. The OneDrive release notes tie the feature to the Microsoft 365 Copilot licence and describe no other charge, so tenants pay nothing beyond licences they already hold.
+cost: None. The feature is available under the Microsoft 365 Copilot licence users already hold; no feature-specific price or meter is published at the time of writing (December 2026).
 impact: Medium. Mac users who hold a Microsoft 365 Copilot licence see Copilot in Finder and the OneDrive Activity Center once their OneDrive sync app build includes it.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: first paragraph / behaviour: Users can ask about their OneDrive files without opening them in an app. | Found: Searched: 'Copilot Finder OneDrive permissions sign in identity SharePoint files summarize without opening'; '"Copilot" "Finder" "opening"'. Read sync-release-notes; results about Outlook attachments and Windows sharing do not establish the Finder workflow. | Fix: Remove 'without opening them in an app' from the first paragraph of What's changing.
-- [unsupported, blocker] Why it matters: first paragraph; rationale: cost / cost: Tenants pay nothing beyond licenses they already hold because the release notes describe no other charge. | Found: Searched: 'Copilot Finder OneDrive Activity Center licensing pricing meter default availability'; '"Copilot" "Finder" "price" "meter"'. Read sync-release-notes, copilot-license-options and pay-as-you-go-meters excerpt; entitlement is stated, an assurance of no other charge is not. | Fix: Replace 'For a tenant that already licenses Microsoft 365 Copilot it adds no cost' with 'For a tenant that already licenses Microsoft 365 Copilot, the release notes name that licence as the entitlement'. Replace the cost rationale with 'None. The feature is available under the Microsoft 365 Copilot licence users already hold; no feature-specific price or meter is published at the time of writing (December 2026).'
-- [contradicted, blocker] Risk assessment: Data exposure; Open questions: DLP and sensitivity label exclusions / absence: Whether Copilot DLP and sensitivity-label exclusions apply to these Finder file interactions is not documented. | Found: A rule configured to protect items with sensitivity labels applies to Microsoft 365 Copilot, Copilot Chat, and Cowork and supports the following content: - File items, which are stored and items that are actively open. | Fix: Replace the Data exposure sentence about unconfirmed protection with 'Microsoft documents Copilot DLP sensitivity-label rules for stored and actively open file items; identified items may still appear in citations, but their content is not used in the response (https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about). Finder-specific policy messaging is not described.' Replace the corresponding Open questions bullet with 'How does Finder display existing Copilot DLP restrictions to users?' Add that Microsoft page to sources. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

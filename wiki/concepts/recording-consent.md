@@ -4,8 +4,8 @@ title: "Explicit recording and transcription consent in Teams: who must agree be
 slug: "recording-consent"
 summary: "A Teams meeting and calling policy setting that mutes participants until they agree to be recorded and transcribed. Administrators use it to decide whose meetings and 1:1 calls require consent, and see each choice in the Purview audit log."
 created: "2026-12-05"
-updated: "2026-12-05"
-version: 1
+updated: "2026-12-06"
+version: 2
 tags: ["recording-consent","teams","meeting-policy","calling-policy","pstn","meeting-transcripts","privacy","powershell"]
 covers: []
 sources:
@@ -39,11 +39,17 @@ sources:
   - title: "Use Microsoft Teams administrator roles to manage Teams"
     url: "https://learn.microsoft.com/microsoftteams/using-admin-roles"
     kind: "learn"
+  - title: "Manage Microsoft Teams meeting recording and transcription options for sensitive meetings"
+    url: "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options"
+    kind: "learn"
   - title: "Set-CsTeamsCallingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy"
     kind: "docs"
   - title: "Set-CsTeamsMeetingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
+    kind: "docs"
+  - title: "Set-CsTeamsMeetingConfiguration"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration"
     kind: "docs"
   - title: "New-CsTeamsRecordingAndTranscriptionCustomMessage"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamsrecordingandtranscriptioncustommessage"
@@ -125,8 +131,8 @@ controls:
     api:
       kind: "powershell"
       call: "Set-CsTeamsMeetingConfiguration -LegalURL <String>"
-      docs: "https://learn.microsoft.com/microsoftteams/meeting-recording"
-    note: "If unset, Teams shows the Microsoft Entra ID privacy policy, or Microsoft's privacy policy where there is none."
+      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration"
+    note: "If unset, Teams shows the Microsoft Entra ID privacy policy where available, otherwise Microsoft's privacy policy. External tenant users and anonymous users see Microsoft's privacy policy instead of the Entra ID policy."
 confidence: "high"
 dependents: 4
 changes:
@@ -134,18 +140,22 @@ changes:
     note: "New concept page: how explicit recording and transcription consent works in Teams meeting and calling policies, its limits and where to set it."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 76 statements contradicted, 1 unconfirmed; taken offline until corrected"
+  - date: "2026-12-06"
+    note: "Corrected: removed the claim that a room device consents for everyone in the room; fixed the privacy URL fallback for external and anonymous users; added that administrators managing calling policies need a valid Teams licence."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
 verification:
-  status: "held"
-  date: "2026-12-05"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-06"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 71
-  unconfirmed: 1
-  contradicted: 4
-  attempts: 1
-  hash: "4765742ea9f1adf8397107bb7f4b65d7"
+  claims: 94
+  confirmed: 93
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "419ad0197c649b9a73a2482f6b330179"
 ---
 
 ## What it is
@@ -180,7 +190,7 @@ The recording it governs has its own conditions. For 1:1 calls, Microsoft states
 ## Risks and limits
 
 - **Off by default.** Until a policy sets it, nobody is asked; everyone in the organiser's meeting is included in the recording and transcript.
-- **Auto-consented endpoints.** Teams Rooms on Android and Windows, Cloud Video Interop and Direct Guest Join devices, and PSTN endpoints in 1:1 calls are consented automatically and logged as 'not applicable' or 'auto consent'. A room device consents for everyone in the room.
+- **Auto-consented endpoints.** Teams Rooms on Android and Windows, Cloud Video Interop and Direct Guest Join devices, and PSTN endpoints in 1:1 calls are consented automatically and logged as 'not applicable' or 'auto consent'.
 - **Unsupported endpoints are view-only.** CarPlay, old native clients and Teams Displays cannot give consent, so those users cannot speak once recording starts.
 - **Call queue calls are not covered.** Microsoft states explicit consent is not supported for call queue calls.
 - **Compliance recording.** Microsoft's recording overview marks participant consent as not supported for third-party compliance recording, while the Audio Conferencing consent page lists compliance recording among the recording types explicit consent includes. Confirm with your recording provider before relying on either.
@@ -200,11 +210,11 @@ The recording it governs has its own conditions. For 1:1 calls, Microsoft states
 <tr><td data-label="Control"><strong>Whether users can transcribe 1:1 and PSTN calls at all</strong><br><small>User</small><br><small class="controls__note">Existing control; off by default.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -AllowTranscriptionForCalling $false</code> <a href="https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a meeting policy shows custom recording and consent notifications</strong><br><small>User</small><br><small class="controls__note">Applies to meetings organised by users with the policy; not supported in 1:1 calls.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Show customized in-meeting notification for recording and transcription <a href="https://learn.microsoft.com/microsoftteams/recording-transcription-custom-message" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -EnableRecordingAndTranscriptionCustomMessage $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which custom notification and consent text a meeting policy displays</strong><br><small>User</small><br><small class="controls__note">The message set cmdlet's reference states the feature is not fully released and the setting has no effect. Messages are limited to 200 characters.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Customize notification <a href="https://learn.microsoft.com/microsoftteams/recording-transcription-custom-message" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -RecordingAndTranscriptionCustomMessageIdentifier &lt;Guid&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which privacy policy URL the recording and transcription notice links to</strong><br><small>Tenant</small><br><small class="controls__note">If unset, Teams shows the Microsoft Entra ID privacy policy, or Microsoft's privacy policy where there is none.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting settings › Email invitation › Privacy and security URL <a href="https://learn.microsoft.com/microsoftteams/customize-meeting-invitations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingConfiguration -LegalURL &lt;String&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-recording" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which privacy policy URL the recording and transcription notice links to</strong><br><small>Tenant</small><br><small class="controls__note">If unset, Teams shows the Microsoft Entra ID privacy policy where available, otherwise Microsoft's privacy policy. External tenant users and anonymous users see Microsoft's privacy policy instead of the Entra ID policy.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting settings › Email invitation › Privacy and security URL <a href="https://learn.microsoft.com/microsoftteams/customize-meeting-invitations" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingConfiguration -LegalURL &lt;String&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Teams Administrator and Teams Communications Administrator can manage both meeting and calling policies; Teams Telephony Administrator can manage calling policies. A policy reaches users only once assigned, directly or through a group; users without a custom policy get the Global policy.
+Teams Administrator and Teams Communications Administrator can manage both meeting and calling policies; Teams Telephony Administrator can manage calling policies. For calling-policy management, the administrator account must have a valid Teams license. A policy reaches users only once assigned, directly or through a group; users without a custom policy get the Global policy.
 
 The meeting and calling consent settings are independent and should be set together. Consent applies only where recording or transcription is allowed in the first place, which is why the calling recording and transcription rows are here.
 
@@ -226,16 +236,11 @@ The meeting and calling consent settings are independent and should be set toget
 - Which documentation is correct about compliance recording and consent?
 - When will custom message sets created in PowerShell take effect?
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risks and limits: Auto-consented endpoints / behaviour: A room device consents for everyone in the room. | Found: Searched: Teams Rooms explicit recording consent everyone in room consent; "Teams Rooms" "consent" "room" "participants" recording. Read participant-agreement-recording-transcription and returned Learn excerpts; they describe endpoint auto-consent, not consent for every room occupant. | Fix: Remove 'A room device consents for everyone in the room.' Keep the documented statement that Teams Rooms endpoints are automatically consented.
-- [contradicted, blocker] controls[6].note / behaviour: If the custom URL is unset, Teams shows the Microsoft Entra ID privacy policy, falling back to Microsoft's only where there is none. | Found: The Microsoft Entra ID's privacy policy isn't shown to external tenant users or anonymous users. If you don't create a privacy and security URL in Teams meeting settings or PowerShell, the Microsoft Privacy policy is shown instead. | Fix: Replace the row note with: 'If unset, Teams shows the Microsoft Entra ID privacy policy where available, otherwise Microsoft's privacy policy. External tenant users and anonymous users see Microsoft's privacy policy instead of the Entra ID policy.' | Source: https://learn.microsoft.com/microsoftteams/meeting-recording
-- [contradicted, blocker] Governance controls: roles / role: Teams Administrator can manage calling policies, with no account-license qualification stated. | Found: Teams Administrator ... Manage voice, including calling policies, phone number inventory and assignment, and voice application policies. ... Teams administrator account must have a valid Teams license. | Fix: Keep the role name and add after the roles sentence: 'For calling-policy management, the administrator account must have a valid Teams license.' This one qualification also corrects the other calling-policy roles in that sentence. | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
-- [contradicted, blocker] Governance controls: roles / role: Teams Communications Administrator can manage calling policies, with no account-license qualification stated. | Found: Teams Communications Administrator ... Manage voice, including calling policies, phone number inventory and assignment, and resource account creation and management. ... Teams administrator account must have a valid Teams license. | Fix: Add once after the roles sentence: 'For calling-policy management, the administrator account must have a valid Teams license.' | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
-- [contradicted, blocker] Governance controls: roles / role: Teams Telephony Administrator can manage calling policies, with no account-license qualification stated. | Found: Teams Telephony Administrator ... Manage voice and telephony, including calling policies ... Teams administrator account must have a valid Teams license. | Fix: Add once after the roles sentence: 'For calling-policy management, the administrator account must have a valid Teams license.' | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: Meeting consent is configured in Teams admin center at Meetings > Meeting Policies > policy > Recording & Transcription > Require participant agreement for recording and transcription. | Found: Within your chosen policy, navigate to the Recording & Transcription section. Toggle the Require participant agreement for recording and transcription setting On or Off. | Fix: Keep the path. Add to the row note: 'The participant agreement page documents admin-center configuration, but the Audio Conferencing page says PowerShell must be used for Audio Conferencing consent.' The conflicting page is https://learn.microsoft.com/microsoftteams/conferencing-recording-consent. | Source: https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription
-- [supported, minor] controls[1].api / command: Set-CsTeamsCallingPolicy -Identity <policy name> -ExplicitRecordingConsent <String> configures consent for 1:1 Teams and PSTN calls. | Found: This setting controls whether users must provide or obtain explicit consent before recording a 1:1 PSTN or Teams call. This feature has not been released yet and will have no changes if it is enabled or disabled. | Fix: Keep the call and add to its note: 'The calling-policy PowerShell reference says this feature has not been released and enabling or disabling it has no effect, while the call recording guide documents consent as operational.' Name https://learn.microsoft.com/microsoftteams/call-recording-transcription-captions as the conflicting guide. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy
-- [supported, minor] sources; controls[6].api / command: The privacy-URL command is supported by a Microsoft reference page that is not listed in the concept page's sources. | Found: Set-CsTeamsMeetingConfiguration ... [-LegalURL <String>] ... URL to a website containing legal information and meeting disclaimers. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration to sources and use it as controls[6].api.docs. Keep the existing command; the automatic pre-check's missing literal cmdlet name does not establish that it is invalid. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration
+- [supported, minor] controls[0].ui / admin-path: Meeting consent, including Audio Conferencing, is configured in Teams admin center > Meetings > Meeting Policies > policy > Recording & Transcription > Require participant agreement for recording and transcription. | Found: Under Meetings, select Meeting Policies. ... Within your chosen policy, navigate to the Recording & Transcription section. ... Toggle the Require participant agreement for recording and transcription setting On or Off. | Fix: Keep the path. Add to controls[0].note: 'The participant agreement page documents Teams admin center configuration, but the Audio Conferencing page says PowerShell must be used for Audio Conferencing: https://learn.microsoft.com/microsoftteams/conferencing-recording-consent.' | Source: https://learn.microsoft.com/microsoftteams/participant-agreement-recording-transcription
+- [supported, minor] controls[1].api / command: Set-CsTeamsCallingPolicy -Identity <policy name> -ExplicitRecordingConsent <String> controls explicit consent for 1:1 calls. | Found: This setting controls whether users must provide or obtain explicit consent before recording a 1:1 PSTN or Teams call. ... This feature has not been released yet and will have no changes if it is enabled or disabled. | Fix: Keep the call and add to controls[1].note: 'The call configuration guide describes consent as available, but the Set-CsTeamsCallingPolicy reference says ExplicitRecordingConsent has not been released and enabling or disabling it has no effect: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy.' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy
+- [supported, minor] controls[4].api / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -EnableRecordingAndTranscriptionCustomMessage $true enables custom notification strings. | Found: This feature has not been fully released yet, so the setting will have no effect. This policy controls whether custom strings can be shown for recording and transcription in user's Teams meetings. It need to work with RecordingAndTranscriptionCustomMessageIdentifier. | Fix: Add to controls[4].note: 'The UI guide describes custom messages as available, but the Set-CsTeamsMeetingPolicy reference says EnableRecordingAndTranscriptionCustomMessage and RecordingAndTranscriptionCustomMessageIdentifier are not fully released and have no effect: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy.' Keep the existing warning in controls[5].note. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
+- [contradicted, minor] What to check: Search Purview Audit / consistency: Every control the checklist asks readers to review appears in the controls table. | Found: Search Purview Audit for consent records from a test meeting before relying on them as evidence. ... The controls table lists consent policies, call recording, call transcription, custom notifications and the privacy URL, but no audit-search row. | Fix: The checklist step 'Search Purview Audit for consent records from a test meeting before relying on them as evidence' has no controls-table row. Remove that checklist bullet; retain the documented audit filters in 'Watching it'.
 -->

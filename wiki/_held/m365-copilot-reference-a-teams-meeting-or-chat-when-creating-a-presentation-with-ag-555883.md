@@ -76,18 +76,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-06"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 54
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "70300a7175a3ca90a2d8970581df5175"
 ---
 
@@ -174,4 +176,13 @@ The table lists the only control a page read ties to this feature's availability
 risk: Medium. Teams meeting and chat content becomes source material for presentation files, and Microsoft's pages say Copilot only surfaces data the user can already view, so existing permissions are the main control.
 cost: Medium. Microsoft Copilot is included with Microsoft 365 E7 or requires an add-on for eligible plans, so users without that entitlement may need an add-on licence. No separate meter or charge for this referencing feature is published.
 impact: Medium. People who build decks in PowerPoint on the web with Copilot will notice it, and they choose it by naming a meeting or chat in a prompt.
+-->
+
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: 'This is the product-level requirement'; licensing.notes / licensing: The product-level licensing requirement is presented as E7 or a Copilot add-on without the app-and-service licensing qualification. | Found: The Copilot experiences available to each user depend on the Microsoft 365 apps and services license. Make sure users have licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: In licensing.notes and the Cost and licensing paragraph, qualify the product-level entitlement with: 'Users also need licenses for the Microsoft 365 apps and services where they plan to use Copilot.' Keep the existing E7/add-on statement and cite https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing. | Source: https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing
+- [contradicted, blocker] Open questions: Copilot Chat users / absence: Microsoft has not stated which license covers this feature for tenants with Copilot Chat users who lack a Microsoft Copilot license. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote^2^ ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace the Copilot Chat licensing question with: 'Microsoft's service description requires a Microsoft 365 Copilot license for Edit with Copilot in PowerPoint, the experience formerly marketed as Agent Mode. No separate license rule for its Teams-reference option is published.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office. Keep licensing.model as mixed; do not apply the standalone PowerPoint Agent's Anthropic requirements to this in-app feature. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] licensing.notes; Cost and licensing; rationale: cost / licensing: Microsoft Copilot is available as an add-on for eligible commercial, US Government, and education Microsoft 365 plans. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. | Fix: After the existing licensing-options sentence, add: 'The licensing page also permits purchasing Microsoft 365 Copilot without a qualifying Microsoft 365 subscription; the service description still describes it as an add-on with specific licensing prerequisites.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot alongside the existing licensing source for that discrepancy. | Source: https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing
 -->

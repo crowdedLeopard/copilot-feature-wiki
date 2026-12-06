@@ -92,26 +92,30 @@ controls:
     note: "Learn's documented route to change access permissions is to delete and recreate the connection."
 confidence: "high"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-06"
 roadmapModified: "2026-02-11T00:15:04"
 changes:
   - date: "2026-12-05"
     note: "First briefing for this roadmap item: Learn documents the Miro connector's deployment, Miro-side setup, default access permissions and licensing."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected the After rollout step on crawl-failure emails: Microsoft 365 suite must also be selected under Include these services in service health's email settings."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-05"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-06"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 69
+  claims: 76
+  confirmed: 74
   unconfirmed: 0
   contradicted: 2
-  attempts: 1
-  hash: "8b5e8a86d99ae42f8ea62eb222564568"
+  attempts: 0
+  hash: "61c06326eabb00c6503ecc71b7fdb045"
 ---
 
 ## What's changing
@@ -182,7 +186,7 @@ Indirect costs are admin time in two places: Microsoft 365 setup by an administr
 - Tell pilot users that Copilot reads board text, sticky notes, shapes and frames, but not comments.
 
 ### After rollout
-- Check the connection state on **Your Connections** and subscribe to service health email for **Issues in your environment that require action**, which carries connector crawl failures.
+- Check the connection state on **Your Connections**. For crawl-failure emails, open the email tab in service health's customize section, check **Issues in your environment that require action**, select **Microsoft 365 suite** under **Include these services**, and save.
 - Review the staged rollout group before choosing **End Staging**, after which results appear to all users who have access.
 - Delete the connection and recreate it if the access permissions turn out to be wrong.
 
@@ -219,10 +223,10 @@ cost: Low. Learn states that indexing synced connector data incurs no extra cost
 impact: Low. Only tenants whose admins create a Miro connection are affected, and a staged rollout can limit results to a named group of users first.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: After rollout, service health email / applicability: Subscribing to Issues in your environment that require action is sufficient to receive connector crawl-failure emails. | Found: In Include these services, select Microsoft 365 suite. This selection ensures that admins receive all notifications for the Microsoft 365 suite, including Copilot connector notifications, when they subscribe to service health notifications. | Fix: Replace the After rollout bullet with: "Check the connection state on Your Connections. For crawl-failure emails, open the email tab in service health's customize section, check Issues in your environment that require action, select Microsoft 365 suite under Include these services, and save." This is the procedure at https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector#email-notifications-subscription. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; Governance controls table / consistency: The governance checklist asks readers to check app scopes and installation, connection state and service health email, but the controls table has no corresponding rows. | Found: Checklist: "confirm the Miro app's scopes and its company-level installation"; "Check the connection state ... subscribe to service health email". Table: access permissions, identity mapping, staged rollout, deletion only. | Fix: The Before rollout step for Miro app scopes/company-level installation and the After rollout steps for connection-state monitoring and service-health email have no corresponding controls-table rows. No additional row is requested by this correction.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks administrators to confirm Miro app scopes and All teams installation, but neither Miro-side control has a controls-table row. | Found: Before rollout: confirm the Miro app's scopes and its company-level installation for All teams. The table contains only access permissions, identity mapping, staged rollout and deletion. | Fix: The Before rollout step about confirming Miro app scopes and company-level All teams installation has no corresponding controls-table row; retain the advice without treating the table as complete.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs administrators to configure crawl-failure email notifications, but the controls table has no notification-settings row. | Found: After rollout: For crawl-failure emails ... check Issues in your environment that require action ... select Microsoft 365 suite. The four table rows contain no email notification setting. | Fix: The After rollout step about crawl-failure email subscriptions has no corresponding controls-table row; retain the verified instructions without treating the table as complete.
+- [supported, minor] controls[3].governs; Governance controls / behaviour: Deleting a connection removes the items indexed through it. | Found: To remove all items that were indexed via a connection, you can delete a connection. | Fix: Add https://learn.microsoft.com/graph/connecting-external-content-manage-connections to sources and cite it for the statement that deleting a connection removes its indexed items. | Source: https://learn.microsoft.com/graph/connecting-external-content-manage-connections
 -->

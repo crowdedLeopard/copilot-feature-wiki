@@ -1,0 +1,532 @@
+{
+  "slug": "access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields",
+  "roadmapId": 561328,
+  "title": "Access: cascading combo and list boxes with LinkMasterFields and LinkChildFields",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "1 blocking finding (claim 36)"
+    ]
+  },
+  "counts": {
+    "claims": 41,
+    "confirmed": 38,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "Hold: the briefing assigns configuration of the new properties to form designers, but neither the roadmap nor the documentation establishes who configures them or how. The roadmap facts and product-level licensing are supported; the update-channel advice also needs its supporting reference and should not imply a precise availability schedule.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Microsoft plans LinkMasterFields and LinkChildFields support on Access combo boxes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Access: Cascading combo and list boxes with LinkMasterFields/LinkChildFields",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Microsoft plans LinkMasterFields and LinkChildFields support on Access list boxes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Combo boxes and list boxes now support LinkMasterFields/LinkChildFields properties",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes cascading dropdowns in which Country filters City.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "enabling cascading dropdowns (e.g., Country filters City)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap says the cascading dropdowns work without writing VBA code.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "without writing VBA code.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The item is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The preview date is July CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"July CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is September CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Risk assessment; Scope",
+      "type": "record",
+      "claim": "The listed release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope; Why it matters",
+      "type": "record",
+      "claim": "The listed platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The roadmap lists no US Government cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "Both roadmap months have passed as of December 6, 2026, while the record still says In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"targetDate\": \"September CY2026\", \"previewDate\": \"July CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; Why it matters; What's changing",
+      "type": "default",
+      "claim": "Microsoft has not stated what this change does on arrival, so its default state is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access combo list box LinkMasterFields LinkChildFields default existing forms compatibility versions release channel. Read roadmap, ComboBox reference and SubForm.LinkMasterFields; no default for combo/list linking.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included under the general Microsoft 365 Apps entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
+      "quote": "It includes familiar apps like Access, Excel, OneDrive, OneNote, Outlook, PowerPoint, Publisher, Skype for Business, Teams, and Word.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Access is among the apps in Microsoft 365 Apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
+      "quote": "It includes familiar apps like Access, Excel, OneDrive, OneNote, Outlook, PowerPoint, Publisher, Skype for Business, Teams, and Word.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Using Microsoft 365 Apps requires a Microsoft 365 account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
+      "quote": "To use Microsoft 365 Apps, a user must have a Microsoft 365 account and assigned a license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Using Microsoft 365 Apps requires an assigned licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
+      "quote": "To use Microsoft 365 Apps, a user must have a Microsoft 365 account and assigned a license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap names no separate licence for these properties.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Combo boxes and list boxes now support LinkMasterFields/LinkChildFields properties, enabling cascading dropdowns (e.g., Country filters City) without writing VBA code.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to this feature is published at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access cascading combo list boxes LinkMasterFields LinkChildFields licensing price meter. Read About Microsoft 365 Apps and ComboBox reference; results describe subform properties, not a feature-specific entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No price specific to this feature is published at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access cascading combo list boxes LinkMasterFields LinkChildFields licensing price meter. Read About Microsoft 365 Apps and ComboBox reference; no feature-specific price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter specific to this feature is published at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access cascading combo list boxes LinkMasterFields LinkChildFields licensing price meter. Read About Microsoft 365 Apps and ComboBox reference; no feature-specific meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; front matter: changes",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the new combo/list-box linking feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access combo list boxes LinkMasterFields LinkChildFields cascading properties admin policy license default compatibility. Read ComboBox and SubForm.LinkMasterFields; results concern existing subform/object properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The ComboBox object reference lists neither LinkMasterFields nor LinkChildFields.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access LinkChildFields combo release notes and Access combo list boxes LinkMasterFields LinkChildFields cascading. Read the entire ComboBox properties list: LeftPadding is followed by LimitToList; neither linking property appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The Current Channel release notes carry no entry for the new linking properties.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access LinkChildFields combo release notes. Opened officeupdates/current-channel and searched its full fetched text for LinkMasterFields, LinkChildFields, cascad, combo and list box; only unrelated Excel combo-box fixes matched.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn documents the two properties as linking form/report records to subform, subreport or embedded-object records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office/vba/api/access.subform.linkmasterfields",
+      "quote": "Use the LinkMasterFields property (along with the LinkChildFields property) to specify how Microsoft Access links records in a form or report to records in a subform, subreport, or embedded object, such as a chart.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether existing controls or forms change on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access combo list box LinkMasterFields LinkChildFields default existing forms compatibility versions release channel. Read roadmap and ComboBox reference; neither describes migration or changes to existing forms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "The supporting Access versions for these new properties are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access combo list box LinkMasterFields LinkChildFields default existing forms compatibility versions release channel. Read roadmap, ComboBox reference and searched Current Channel notes; no version requirements for this feature found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Supported file formats for the new properties are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access combo list box LinkMasterFields LinkChildFields default existing forms compatibility versions release channel. Read roadmap and ComboBox reference; no file-format requirements for the new properties found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "The form types and bound, unbound or multi-select cases supported by the new properties are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access LinkMasterFields LinkChildFields combo list boxes form designer set properties; Access combo list box LinkMasterFields LinkChildFields default existing forms compatibility versions release channel. Read ComboBox and roadmap; no new-property scope found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated how older Access versions handle these new properties.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access combo list box LinkMasterFields LinkChildFields default existing forms compatibility versions release channel. Read roadmap and ComboBox reference; results describe subform properties, not older-version handling of combo/list linking.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap mentions no new data source, sharing or data access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Combo boxes and list boxes now support LinkMasterFields/LinkChildFields properties, enabling cascading dropdowns (e.g., Country filters City) without writing VBA code.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap mentions no new permissions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Combo boxes and list boxes now support LinkMasterFields/LinkChildFields properties, enabling cascading dropdowns (e.g., Country filters City) without writing VBA code.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap mentions no new sign-in or identity behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Combo boxes and list boxes now support LinkMasterFields/LinkChildFields properties, enabling cascading dropdowns (e.g., Country filters City) without writing VBA code.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].ui and controls[0].api; summary; Governance controls",
+      "type": "absence",
+      "claim": "No tenant administrator switch for combo/list-box LinkMasterFields and LinkChildFields is documented on the UI or API surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Access LinkMasterFields LinkChildFields combo list box administrator switch Cloud Policy Group Policy PowerShell Graph; \"Access\" \"LinkMasterFields\" \"policy\". Read Cloud Policy overview and ComboBox reference; no relevant switch or operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap mentions no automated action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Combo boxes and list boxes now support LinkMasterFields/LinkChildFields properties, enabling cascading dropdowns (e.g., Country filters City) without writing VBA code.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note; summary; Risk assessment: Autonomy & actions; Governance controls; Governance guidance",
+      "type": "role",
+      "claim": "The roadmap establishes that form designers or database owners set the new properties on each combo or list box.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Access LinkMasterFields LinkChildFields combo list boxes form designer set properties. Read roadmap, ComboBox and SubForm.LinkMasterFields; only subform/object setup is documented, and the roadmap does not identify who sets the new properties.",
+      "severity": "blocker",
+      "fix": "Replace controls[0].note with 'No admin setting is documented. The roadmap plans LinkMasterFields and LinkChildFields support on combo boxes and list boxes.' In Governance controls remove 'the roadmap describes it as a property set on each combo or list box, so the decision sits with whoever designs the form'. In Autonomy & actions use 'The roadmap describes combo and list box properties and mentions no automated action.' Remove 'It is a form design option' from the summary and remove the helpdesk bullet asserting this is a design change made by the database owner, not a fault. Retain the testing advice as the wiki's advice, not a documented configuration mechanism."
+    },
+    {
+      "n": 37,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Few organisations manage Access centrally.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Access databases organisations centrally managed desktop application enterprise deployment. Read About Microsoft 365 Apps, which describes central deployment and configuration tools but provides no prevalence statement.",
+      "severity": "major",
+      "fix": "Remove 'that few organisations manage centrally' from the first sentence of Why it matters."
+    },
+    {
+      "n": 38,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Apps lets administrators control how often users receive feature updates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
+      "quote": "Microsoft 365 Apps lets you control how often users receive feature updates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Change & support; Scope; Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "Update channels affect when the new property can reach devices, so users on different channels may receive it at different times.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/updates/overview-update-channels",
+      "quote": "Because of these criteria, some features that are in Current Channel aren't included right away in the next available feature update for Monthly Enterprise Channel.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-365-apps/updates/overview-update-channels to sources. Replace 'so the update channel a device is on decides when the property can reach it once released' with 'so a device's update channel affects when new features can reach it; Microsoft also documents gradual feature rollout within Current Channel.' Replace the Risk assessment channel bullet with 'Microsoft documents different feature availability across Microsoft 365 Apps update channels; the first channel and version for this property are not yet stated.'"
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "A deployment can exclude or remove Access from client computers, which controls the app rather than the individual property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
+      "quote": "But, you can configure the deployment to exclude or remove certain Office applications, such as Access, from client computers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance guidance: Before rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist asks readers to check the update-channel control, but that control has no row in the table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check which update channel the devices of Access designers are on ... | controls: Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes",
+      "severity": "minor",
+      "fix": "Remove the Before rollout bullet 'Check which update channel the devices of Access designers are on, so you know when the property can first reach them.' It names a control absent from the table; do not add an unverified control row."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T02:10:48.940Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=561328",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office/vba/api/access.subform.linkmasterfields",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office/vba/api/access.combobox",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/current-channel",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

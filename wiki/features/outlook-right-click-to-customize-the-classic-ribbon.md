@@ -56,7 +56,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (November 2026). Customisation is each user's choice in the client."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-12-05"
+updated: "2026-12-06"
 roadmapModified: "2026-10-06T22:56:31"
 changes:
   - date: "2026-11-28"
@@ -69,19 +69,23 @@ changes:
     note: "Corrected: What's changing now cites the 4 December 2026 release notes that announce ribbon customisation, and the Autonomy & actions bullet keeps to what the roadmap and MC1485120 describe."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 37 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Corrected: Why it matters and the impact rationale no longer say that users who never right-click keep their current layout; they describe customisation as the user choice MC1485120 describes."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-05"
-  version: 2
+  status: "verified"
+  date: "2026-12-06"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 36
-  unconfirmed: 1
+  claims: 41
+  confirmed: 41
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "a92bf84fbb9af40f7fe53a4dbbcc0b1e"
+  attempts: 0
+  hash: "cf5b2c1633d3dce11e75f3f74f026465"
 ---
 
 ## What's changing
@@ -96,7 +100,7 @@ The roadmap item is **Rolling out**, General Availability, with a target of Octo
 
 This is a personalisation change: each user decides what their own ribbon shows, and Microsoft asks nothing of administrators. Its main effect on a tenant is on support. Once users can hide and reorder commands, two people's ribbons may no longer match, so training material, screenshots and helpdesk scripts that say "select X on the Home tab" may not match what a given user sees.
 
-If nobody acts, users who never right-click the ribbon keep the layout they have, and users who find the **Customize** option can change theirs. Microsoft Learn documents no admin setting to turn the option off or to push a standard layout at the time of writing (November 2026), so the response is communication, not configuration.
+Microsoft describes customisation as a user choice: users right-click the Home or View ribbon and select **Customize** to choose its commands and groups. Microsoft Learn documents no admin setting to turn the option off or to push a standard layout at the time of writing (November 2026), so the response is communication, not configuration.
 
 ## Risk assessment
 
@@ -167,11 +171,5 @@ Microsoft Learn documents no admin setting, in the Exchange admin center or in E
 <!-- rationale
 risk: Low. The change lets each user rearrange or hide ribbon commands on the Home and View tabs; neither the roadmap item nor MC1485120 describes any new data access.
 cost: Low. It comes with the Outlook clients users already have; the only cost the sources show is helpdesk and communication time. No feature-specific licence is published.
-impact: Low. The ribbon only changes for users who choose to customise it; the helpdesk notices when someone hides a command and cannot find it again.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters: If nobody acts; rationale: impact / default: Users who never right-click the ribbon keep the layout they have when the change arrives. | Found: Searched: new Outlook ribbon Customize default layout unchanged user right click policy disabled commands Share to Teams; "new Outlook" "ribbon" "Customize" "default". Read MC1485120, roadmap and release notes; none states that existing layouts are preserved without user action. | Fix: Replace 'If nobody acts, users who never right-click the ribbon keep the layout they have, and users who find the **Customize** option can change theirs.' with 'Microsoft describes customisation as a user choice: users right-click the Home or View ribbon and select **Customize** to choose its commands and groups.' In the impact rationale, replace 'The ribbon only changes for users who choose to customise it' with 'Users choose which commands and groups appear on their Home and View tabs'.
+impact: Low. Users choose which commands and groups appear on their Home and View tabs; the helpdesk notices when someone hides a command and cannot find it again.
 -->

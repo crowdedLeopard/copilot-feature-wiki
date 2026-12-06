@@ -73,15 +73,17 @@ changes:
     note: "Extended the role-group path to Edit > Choose users and reworded the risk rationale; added Microsoft's notice MC1568697: rollout window, no configuration required, and classification managed separately from alert status."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 65 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 66 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 63
+  claims: 66
+  confirmed: 64
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -181,9 +183,10 @@ cost: Low. Insider Risk Management is listed as included in Microsoft 365 E5-lev
 impact: Medium. Analysts and investigators who triage alerts will see new classification choices in place of dismissal reasons; other users do not notice.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] rationale: risk; Why it matters / behaviour: The update changes how decisions are recorded, not what is detected. | Found: Searched: Insider Risk Management alert classification detection data sources automated existing alerts; opened activities, configure and Defender IRM investigation; read roadmap and MC1568697. They describe analyst outcomes but do not guarantee unchanged detection. | Fix: In rationale: risk, replace 'and it changes how decisions are recorded, not what is detected' with 'and no change to detection is described'. In Why it matters, replace 'The effect is on how analysts record their decisions and how that record is used.' with 'The described effect is on how analysts record their decisions and how that record is used.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The update changes how decisions are recorded, not what is detected. | Found: Searched: Insider Risk Management new alert classification detection changes data sources automated actions reclassify existing alerts. Opened activities and Defender IRM investigation; read roadmap and MC1568697. They describe recording outcomes but do not guarantee unchanged detection. | Fix: Replace 'and it changes how decisions are recorded, not what is detected' with 'and no change to detection is described'.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist's instructions to inventory and update Alerts dashboard filters have a corresponding control row. | Found: List the saved filters ... including the Alert dismissal reason filter on the Alerts dashboard. ... Compare alert filters and reporting ... The controls table contains only role-group membership. | Fix: The Alerts dashboard filter steps have no table row. Replace the Before rollout bullet with 'List reports and written procedures that use dismissal reasons.' Replace the After rollout bullet with 'Compare reporting with the new classifications, and update any that relied on dismissal reasons.' Do not add a control row.
+- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist's instructions to inventory and update Alerts dashboard filters have a corresponding control row. | Found: List the saved filters, reports and written procedures ... including the Alert dismissal reason filter ... Compare alert filters and reporting ... The controls table contains only role-group membership. | Fix: Replace the Before rollout filter-inventory bullet with 'List reports and written procedures that use dismissal reasons.' Replace the After rollout filter-update bullet with 'Compare reporting with the new classifications, and update any that relied on dismissal reasons.' Do not add a control row.
 -->

@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "The SharePoint service description lists the SharePoint mobile app among SharePoint's features. Microsoft publishes no separate licence, add-on or charge for the redesign at the time of writing (December 2026)."
+  notes: "The SharePoint service description lists the SharePoint mobile app among SharePoint's features, and states that to access SharePoint, users need to be assigned a licence that includes SharePoint. Microsoft publishes no separate licence, add-on or charge for the redesign at the time of writing (December 2026)."
 audiences: ["m365-admin","service-owner","change-adoption","security"]
 tags: ["sharepoint","mobile","user-experience","intune-app-protection","sharepoint-news","notifications","gcc","gcc-high","dod"]
 sources:
@@ -40,8 +40,11 @@ sources:
   - title: "SharePoint service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description"
     kind: "learn"
-  - title: "Which apps, including SharePoint, an Intune app protection policy covers on iOS and Android (Microsoft Graph)"
-    url: "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0"
+  - title: "App Protection Policies Overview"
+    url: "https://learn.microsoft.com/intune/app-management/protection/overview"
+    kind: "learn"
+  - title: "targetApps action"
+    url: "https://learn.microsoft.com/graph/api/intune-mam-targetedmanagedappprotection-targetapps?view=graph-rest-1.0"
     kind: "learn"
   - title: "Whether SharePoint mobile app users receive push notifications, including news (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant"
@@ -58,13 +61,13 @@ controls:
     scope: "app"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Apps > Protection > Create policy > iOS/iPadOS > Apps > Target policy to"
+      path: "Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Target policy to"
       docs: "https://learn.microsoft.com/intune/app-management/protection/create-policy"
     api:
       kind: "graph"
-      call: "POST /v1.0/deviceAppManagement/iosManagedAppProtections"
-      docs: "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0"
-    note: "Core Microsoft Apps includes SharePoint. The Graph call creates an iOS policy; its request body sets properties such as pinRequired and saveAsBlocked. Needs DeviceManagementApps.ReadWrite.All."
+      call: "POST /v1.0/deviceAppManagement/managedAppPolicies/{managedAppPolicyId}/targetApps"
+      docs: "https://learn.microsoft.com/graph/api/intune-mam-targetedmanagedappprotection-targetapps?view=graph-rest-1.0"
+    note: "Core Microsoft Apps includes SharePoint. The Graph targetApps action sets apps and appGroupType in the request body; appGroupType can be allCoreMicrosoftApps. Needs DeviceManagementApps.ReadWrite.All."
   - governs: "Whether SharePoint mobile app users receive push notifications, including news"
     scope: "tenant"
     ui:
@@ -78,26 +81,30 @@ controls:
     note: "SharePoint Administrator or above. Not available in the US government environments."
 confidence: "medium"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-06"
 roadmapModified: "2026-09-16T22:57:03"
 changes:
   - date: "2026-12-05"
     note: "New briefing on the planned SharePoint mobile app redesign, with the notification and Intune app protection controls that apply to the app."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected the Graph call for app protection targeting to the targetApps action, the Intune licence requirement for app protection users, the SharePoint licence statement and the Intune admin path."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 59 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
-  date: "2026-12-05"
-  version: 1
+  date: "2026-12-06"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 46
+  claims: 59
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "57782448e62c6994f64bac46f81713b7"
+  contradicted: 1
+  attempts: 2
+  hash: "26586e435818c0fcda2177bf8cf76b24"
 ---
 
 ## What's changing
@@ -131,9 +138,9 @@ For security owners, the item is a prompt to confirm that the controls already a
 
 ## Cost and licensing
 
-- **Licence:** the [SharePoint service description](https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description) lists the SharePoint mobile app under SharePoint. Microsoft publishes no separate licence, add-on or charge for the redesign at the time of writing (December 2026).
+- **Licence:** the [SharePoint service description](https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description) lists the SharePoint mobile app under SharePoint, and states that to access SharePoint, users need to be assigned a licence that includes SharePoint. Microsoft publishes no separate licence, add-on or charge for the redesign at the time of writing (December 2026).
 - **Indirect costs:** updating user guides and screenshots, briefing the help desk, and retesting app protection policies on test devices.
-- **Related:** the Microsoft Graph API for Intune requires an active Intune licence for the tenant, which matters only if you script app protection policies.
+- **Related:** the Microsoft Graph API for Intune requires an active Intune licence for the tenant. Users need a Microsoft Intune licence assigned to their Microsoft Entra account to use app protection policies on an Intune-managed app ([App protection policies overview](https://learn.microsoft.com/intune/app-management/protection/overview)).
 
 ## Scope
 
@@ -165,7 +172,7 @@ For security owners, the item is a prompt to confirm that the controls already a
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant setting to keep the previous SharePoint mobile app design or defer the redesign</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting to defer or opt out of the redesign at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which apps, including SharePoint, an Intune app protection policy covers on iOS and Android</strong><br><small>App</small><br><small class="controls__note">Core Microsoft Apps includes SharePoint. The Graph call creates an iOS policy; its request body sets properties such as pinRequired and saveAsBlocked. Needs DeviceManagementApps.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Protection › Create policy › iOS/iPadOS › Apps › Target policy to <a href="https://learn.microsoft.com/intune/app-management/protection/create-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceAppManagement/iosManagedAppProtections</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which apps, including SharePoint, an Intune app protection policy covers on iOS and Android</strong><br><small>App</small><br><small class="controls__note">Core Microsoft Apps includes SharePoint. The Graph targetApps action sets apps and appGroupType in the request body; appGroupType can be allCoreMicrosoftApps. Needs DeviceManagementApps.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Protection › Create policy › iOS/iPadOS › Basics › Apps › Target policy to <a href="https://learn.microsoft.com/intune/app-management/protection/create-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceAppManagement/managedAppPolicies/{managedAppPolicyId}/targetApps</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-targetedmanagedappprotection-targetapps?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether SharePoint mobile app users receive push notifications, including news</strong><br><small>Tenant</small><br><small class="controls__note">SharePoint Administrator or above. Not available in the US government environments.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Settings › Notifications › Allow notifications <a href="https://learn.microsoft.com/sharepoint/notifications" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -NotificationsInSharePointEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -185,12 +192,8 @@ cost: Low. Microsoft publishes no separate licence or charge for the redesign; t
 impact: Medium. People who use the SharePoint app on iOS or Android devices will see a different layout; the roadmap lists no other platforms.
 -->
 
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].api; Governance controls table / command: POST /v1.0/deviceAppManagement/iosManagedAppProtections sets which apps an Intune app protection policy covers. | Found: Create a new iosManagedAppProtection object. ... POST /deviceAppManagement/iosManagedAppProtections | Fix: Replace controls[1].api.call with 'POST /v1.0/deviceAppManagement/managedAppPolicies/{managedAppPolicyId}/targetApps' and its docs with https://learn.microsoft.com/graph/api/intune-mam-targetedmanagedappprotection-targetapps?view=graph-rest-1.0. Replace the note's creation/PIN/save sentence with 'The Graph targetApps action sets apps and appGroupType in the request body; appGroupType can be allCoreMicrosoftApps.' Keep the Core Microsoft Apps and permission statements. Apply the same replacement in the rendered table and cite the targetApps page. | Source: https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0
-- [contradicted, blocker] Cost and licensing: Related / licensing: The Intune licence requirement matters only if administrators script app protection policies. | Found: The following list provides the user requirements to use app protection policies on an Intune-managed app: ... The user must have a license for Microsoft Intune assigned to their Microsoft Entra account. | Fix: Delete ', which matters only if you script app protection policies'. Add: 'Users need a Microsoft Intune licence assigned to their Microsoft Entra account to use app protection policies on an Intune-managed app.' Cite https://learn.microsoft.com/intune/app-management/protection/overview. | Source: https://learn.microsoft.com/intune/app-management/protection/overview
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and licensing.notes; Cost and licensing / licensing: The redesign is included in the licensing of its existing SharePoint product. | Found: To access SharePoint, users in your organization need to be assigned a license that includes SharePoint. | Fix: Keep licensing.model as included. Add to licensing.notes and the Licence bullet: 'To access SharePoint, users in your organization need to be assigned a licence that includes SharePoint.' Retain the narrower statement that nothing separate for the redesign is published, citing the existing service-description URL. | Source: https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description
-- [supported, minor] controls[1].ui; Governance controls table; Scope; Governance guidance: Before rollout / admin-path: In the Microsoft Intune admin center, Apps > Protection > Create policy > iOS/iPadOS > Apps > Target policy to selects app targets. | Found: Select Apps > Protection. ... Select Create policy and select either iOS/iPadOS or Android. ... On the Basics page ... Select Next to display the Apps page. ... In the Target policy to dropdown box | Fix: Include the omitted wizard page: 'Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Target policy to'. The cited create-policy page puts the name and description on Basics before proceeding to Apps; no added decision or different setting is required. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
+- [contradicted, blocker] Governance guidance: At rollout / applicability: The SharePoint mobile app already enforces the app protection policy's save restrictions, which should still apply after the update. | Found: Save copies of org data ... | Microsoft SharePoint | Android | ✔ | No settings | ✖ | N/A | ✖ | ✖ | N/A | ✖ | ... | Microsoft SharePoint | iOS | ✔ | No settings | ✖ | N/A | ✖ | ✖ | N/A | ✖ | | Fix: Replace the first At rollout bullet with: 'Install the updated app on a test iOS and Android device covered by your app protection policy and confirm the policy's PIN requirements still apply.' Remove 'and save restrictions': https://learn.microsoft.com/intune/app-management/ref-protected-apps marks Save copies of org data as N/A for SharePoint on both platforms. | Source: https://learn.microsoft.com/intune/app-management/ref-protected-apps
 -->

@@ -46,7 +46,7 @@ sources:
   - title: "Microsoft Purview service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
     kind: "learn"
-  - title: "Agent policies, including the default Risky Agents policy and any custom agent policy (Microsoft Purview portal)"
+  - title: "Create and manage Insider Risk Management policies"
     url: "https://learn.microsoft.com/purview/insider-risk-management-policies"
     kind: "learn"
   - title: "Who can configure Insider Risk Management policies and investigate agent alerts (Microsoft Purview portal)"
@@ -65,7 +65,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Insider Risk Management > Policies > Agent policy > policy"
+      path: "Insider Risk Management > Policies > Agent policy > policy > Edit policy"
       docs: "https://learn.microsoft.com/purview/insider-risk-management-policies"
     api: null
     note: "Covers Copilot Studio and Microsoft Foundry agents. For policy updates, the Policies page continues from the policy details page to Edit policy; the agent monitoring page does not confirm that the default Risky Agents policy is editable."
@@ -93,7 +93,7 @@ controls:
     note: "Prerequisite, not agent-specific. Needs the Audit Logs role in Exchange Online; run in Exchange Online PowerShell."
 confidence: "medium"
 created: "2026-11-26"
-updated: "2026-11-26"
+updated: "2026-12-06"
 roadmapModified: "2026-07-13T23:07:14"
 changes:
   - date: "2026-11-26"
@@ -110,19 +110,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-06"
+    note: "Removed the open question on whether agent detections depend on policy indicators; the agent policy path now ends at Edit policy."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+version: 4
 verification:
-  status: "held"
-  date: "2026-12-05"
-  version: 3
+  status: "verified"
+  date: "2026-12-06"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "eb59d7723884f7903d7c4ac0fb014f64"
+  contradicted: 0
+  attempts: 0
+  hash: "6a3a04c5a4f1ceede57c0745430f24b6"
 ---
 
 ## What's changing
@@ -197,7 +201,7 @@ Visibility has a gap that catches scoped teams: Learn says administrative units 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Agent policies, including the default Risky Agents policy and any custom agent policy</strong><br><small>Tenant</small><br><small class="controls__note">Covers Copilot Studio and Microsoft Foundry agents. For policy updates, the Policies page continues from the policy details page to Edit policy; the agent monitoring page does not confirm that the default Risky Agents policy is editable.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Agent policy › policy <a href="https://learn.microsoft.com/purview/insider-risk-management-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Agent policies, including the default Risky Agents policy and any custom agent policy</strong><br><small>Tenant</small><br><small class="controls__note">Covers Copilot Studio and Microsoft Foundry agents. For policy updates, the Policies page continues from the policy details page to Edit policy; the agent monitoring page does not confirm that the default Risky Agents policy is editable.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Agent policy › policy › Edit policy <a href="https://learn.microsoft.com/purview/insider-risk-management-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who can configure Insider Risk Management policies and investigate agent alerts</strong><br><small>Tenant</small><br><small class="controls__note">The Analysts and Investigators role groups can investigate alerts but not configure policies. Admin-unit-scoped members cannot see agent alerts.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Roles groups › Insider Risk Management › Edit › Choose users <a href="https://learn.microsoft.com/purview/insider-risk-management-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;Insider Risk Management&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the unified audit log records activity that Insider Risk Management policies read</strong><br><small>Tenant</small><br><small class="controls__note">Prerequisite, not agent-specific. Needs the Audit Logs role in Exchange Online; run in Exchange Online PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Start recording user and admin activity <a href="https://learn.microsoft.com/purview/audit-log-enable-disable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true</code> <a href="https://learn.microsoft.com/purview/audit-log-enable-disable" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -212,19 +216,10 @@ Role groups decide who configures the policy and who sees agent alerts. Members 
 - How is the agent insider risk score calculated and where is it shown? Watch the Monitoring agents in Insider Risk Management page.
 - Do agent detections use the Insider Risk Management pay-as-you-go meter, and at what volume? Watch the Purview billing models page and the Usage center.
 - Can the default Risky Agents policy be turned off, edited or scoped to particular agents, and will there be an API for it?
-- Do any agent detections depend on policy indicators an administrator must select in Insider Risk Management settings?
 - When will admin units support agent alerts?
 
 <!-- rationale
 risk: Medium. Learn says the Risky Agents policy is automatically present and ready to generate alerts, so agent prompts, responses and file access become alert material that Insider Risk Management role groups can review.
 cost: Low. The cost Microsoft's pages show is the Insider Risk Management subscription and analyst time; some Insider Risk Management indicators bill pay-as-you-go, and a meter or rate specific to agent monitoring is not yet published.
 impact: Low. Insider risk analysts, compliance administrators and the owners of monitored agents notice it; the sources describe no change for people who use the agents.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: policy indicators / absence: Whether agent detections depend on policy indicators an administrator must select in Insider Risk Management settings is left undocumented. | Found: All global indicators are disabled by default; you must select one or more indicators to configure an Insider Risk Management policy. ... Risky Agents indicators (preview) ... These policy indicators cover agent interactions with users and sensitive or risky resources. | Fix: Remove the question 'Do any agent detections depend on policy indicators an administrator must select in Insider Risk Management settings?' The setup guide requires insider risk settings for all policies regardless of template, and Microsoft explicitly documents Risky Agents indicators: https://learn.microsoft.com/purview/insider-risk-management-configure#step-5-required-configure-insider-risk-settings and https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: At rollout / admin-path: Microsoft Purview portal > Insider Risk Management > Policies > Agent policy > policy reaches the agent policy details. | Found: Go to the Insider Risk Management solution. ... Select Policies in the left navigation. ... Switch between the two to locate relevant policy details. ... On the policy details page, select Edit policy. | Fix: For custom-policy updates, complete controls[0].ui.path as 'Insider Risk Management > Policies > Agent policy > policy > Edit policy' at https://learn.microsoft.com/purview/insider-risk-management-policies. Retain the caveat that default Risky Agents policy editability is not confirmed. | Source: https://learn.microsoft.com/purview/insider-risk-management-policies
 -->

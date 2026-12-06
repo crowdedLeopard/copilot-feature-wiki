@@ -58,10 +58,10 @@ controls:
       kind: "powershell"
       call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
       docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    note: "Governs the AI-powered features in Create only; Microsoft has not said whether template access depends on this licence."
+    note: "Governs the AI-powered features in Create only."
 confidence: "medium"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-06"
 roadmapModified: "2026-02-12T00:15:53"
 changes:
   - date: "2026-12-05"
@@ -72,19 +72,9 @@ changes:
     note: "Corrected: removed the claim that nothing is produced in Create until a user picks a template, since Create also starts from a text description; spelled out the full Billing > Licenses paths for checking, assigning and removing licences."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 32 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
-verification:
-  status: "held"
-  date: "2026-12-05"
-  version: 2
-  model: "gpt-6.1-sol"
-  engine: "copilot"
-  claims: 32
-  confirmed: 31
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "584073ee6f7d1a5353a67859dfb1af88"
+  - date: "2026-12-06"
+    note: "Corrected: removed the statements that Microsoft has not said whether users without a Microsoft 365 Copilot licence can use templates in Create; the licence-check step now covers direct and group assignments."
+version: 3
 ---
 
 ## What's changing
@@ -120,7 +110,6 @@ There is no per-feature switch to plan around: Microsoft says built-in Create fe
 - **Licence:** the [Microsoft Copilot service description](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot) says AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license, and that Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. It does not say which licence covers opening a Word, Excel or PowerPoint template in Create without using AI.
 - **Meter:** the service description names no meter for Create.
 - **Indirect costs:** communication to app users and help-desk time explaining what licensed and unlicensed users see.
-- **Not yet published:** whether template access in Create needs any licence beyond the one that gives the user the Microsoft Copilot app.
 
 ## Scope
 
@@ -133,7 +122,7 @@ There is no per-feature switch to plan around: Microsoft says built-in Create fe
 ## Governance guidance
 
 ### Before rollout
-- Confirm which users hold a Microsoft 365 Copilot licence in Microsoft 365 admin center > Billing > Licenses > product, since only they get the AI-powered features in Create.
+- Confirm direct user and group licence assignments in Microsoft 365 admin center > Billing > Licenses > product. For a group assignment, view its members in Microsoft 365 admin center > Teams & groups > Active teams & groups.
 - Decide what to tell users about where to save documents started from Create templates.
 - Brief the help desk that Create has no admin switch of its own and that AI options in it depend on the Microsoft 365 Copilot licence.
 
@@ -153,7 +142,7 @@ There is no per-feature switch to plan around: Microsoft says built-in Create fe
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Create module is available, for the tenant or for chosen users</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn says built-in Create features aren't configured individually (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence, which the AI-powered features in Create require</strong><br><small>User</small><br><small class="controls__note">Governs the AI-powered features in Create only; Microsoft has not said whether template access depends on this licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence, which the AI-powered features in Create require</strong><br><small>User</small><br><small class="controls__note">Governs the AI-powered features in Create only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -163,20 +152,10 @@ Microsoft's admin guidance for the Microsoft Copilot app says built-in Create fe
 
 - Where are Word, Excel and PowerPoint files started from a Create template saved, and do they land in the user's OneDrive? Watch the Microsoft Copilot app documentation.
 - Does the template gallery in Create show organisation templates from a SharePoint organisation assets library, or only Microsoft's templates? Watch Microsoft Learn and Message center.
-- Can users without a Microsoft 365 Copilot licence open templates in Create, and if so which licence covers it? Watch the Microsoft Copilot service description.
 - Will Microsoft add a setting to hide Create for some users or groups? Watch the Configure Microsoft Copilot settings page.
 
 <!-- rationale
 risk: Low. The roadmap describes a place in the app to open Office templates, not new data access, and Microsoft limits the AI-powered features in Create to users with a Microsoft 365 Copilot licence.
 cost: Low. The cost the sources show is communication and support time; the AI-powered features in Create need the Microsoft 365 Copilot add-on licence, which users must already hold to use them.
 impact: Medium. Users of the Microsoft Copilot app on the web in GCC High see a new Create module; administrators see nothing new to configure.
--->
-
-<!-- verifier-findings (2026-12-05, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; Cost and licensing: Not yet published; Open questions / absence: Microsoft has not said whether users without a Microsoft 365 Copilot licence can access templates in Create. | Found: Work or school accounts without a Microsoft Copilot license can still use Create, but quality and performance might vary with service availability. ... | Create from a template | Yes | Yes | | Fix: Replace the broad absence in the control note, licensing paragraph and open question with: 'Microsoft's Create support page says work or school accounts without a Microsoft Copilot license can still use Create and lists Create from a template as available. It does not separately describe entitlement for the GCC High Word, Excel and PowerPoint template gallery.' Cite https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app. Keep the unresolved question limited to that specific gallery rather than all template access. | Source: https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; licensing.notes; What's changing; Cost and licensing; controls[1].note; rationale: risk / licensing: The service description says AI-powered features in Search and Create are only available with a Microsoft 365 Copilot licence. | Found: AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license. | Fix: Keep this explicitly attributed to the service description and add: 'Microsoft's Create support page also says work or school accounts without a Microsoft Copilot license can still use Create, although quality and performance may vary with service availability. The two pages give different licensing guidance.' Cite https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app. Qualify the repeated claims that licence assignment alone determines access to all AI options with this documented disagreement; do not infer a GCC High exception. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [supported, minor] Governance guidance: Before rollout / admin-path: Administrators can confirm which users hold a product licence through Billing > Licenses > product. | Found: Group-based assignments If a license is assigned to a group, the group name appears in the list instead of individual users. To see which users are receiving the license through that group, go to the Teams & groups > Active teams & groups page to view its members. | Fix: Replace the checklist sentence with: 'Confirm direct user and group licence assignments in Microsoft 365 admin center > Billing > Licenses > product. For a group assignment, view its members in Microsoft 365 admin center > Teams & groups > Active teams & groups.' The existing licence-assignment row remains; the cited page explains that group assignments do not list their individual users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->

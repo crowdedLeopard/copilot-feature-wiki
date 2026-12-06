@@ -77,7 +77,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
   - date: "2026-12-05"
     note: "Corrected: removed the incomplete admin-centre route for the Microsoft Copilot for SharePoint service plan; noted that the OneDrive FAQ still lists SharePoint Q&A as coming; the Purview path note now says it ends at the policy location."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 3
+verification:
+  status: "verified-with-gaps"
+  date: "2026-12-06"
+  version: 3
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 49
+  confirmed: 49
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "e4e6909550ba162e25ae6256461341f3"
 ---
 
 ## What's changing
@@ -166,4 +180,10 @@ The DLP rule acts on content, not on the button: Microsoft says excluded items c
 risk: Low. The button is a new way into Copilot chat about a file the user is already previewing, and Microsoft states that Copilot prompts run in the security context of the user who starts them.
 cost: Low. The only cost the sources show is admin time and user communication; Copilot in OneDrive is bundled as part of Microsoft Copilot.
 impact: Medium. People who preview files in OneDrive or SharePoint on the web see the Copilot entry point move from the command bar to a floating button.
+-->
+
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Microsoft Purview route reaches the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Continue controls[1].ui.path to the rule action: 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. Retain the instruction to enable the location, as documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->
