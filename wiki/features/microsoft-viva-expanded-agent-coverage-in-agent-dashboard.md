@@ -4,7 +4,7 @@ slug: "microsoft-viva-expanded-agent-coverage-in-agent-dashboard"
 roadmapId: 573169
 topic: "modern-work"
 products: ["Microsoft Viva"]
-summary: "Microsoft plans to extend the Agent 365 Dashboard in Viva Insights to agents from third-party platforms. Learn does not yet describe it; the view needs Agent 365 licensing. No switch specific to it is documented, so review access."
+summary: "Microsoft plans to extend the Agent 365 Dashboard in Viva Insights to agents from third-party platforms. Learn does not yet describe it; the view needs 50 Copilot licences and agent activity. No switch specific to it is documented, so review access."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -12,13 +12,13 @@ platforms: ["Web"]
 targetDate: "October CY2026"
 previewDate: "October CY2026"
 risk: "low"
-cost: "medium"
+cost: "low"
 impact: "medium"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "per-user"
-  notes: "The Agent 365 Dashboard view needs at least 50 Microsoft Copilot licences with agent activity plus Agent 365 licensing, which Learn describes as per user. No price or licence specific to the third-party expansion is yet published."
+  model: "included"
+  notes: "The current Agent 365 Dashboard view has the same licensing requirements as the Copilot Agent Dashboard: at least 50 Microsoft Copilot licences assigned and agent activity. No price or licence specific to the third-party expansion is yet published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["agent-365","viva-insights","analytics","agents","agent-registry","viva-feature-access-management","adoption","monitoring"]
 sources:
@@ -101,7 +101,7 @@ controls:
     note: "No control specific to third-party coverage is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-26"
+updated: "2026-12-06"
 roadmapModified: "2026-10-08T23:04:12"
 changes:
   - date: "2026-11-20"
@@ -120,19 +120,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 97 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-06"
+    note: "Corrected after the independent check: the Agent 365 Dashboard view's licensing now matches Learn (50 Copilot licences and agent activity), cost set to low and licensing model to included; added the Copilot Agent Dashboard view's January 15, 2027 end date."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
+  claims: 93
   confirmed: 93
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "f3b7d0be671774d216aff91ababde48c"
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "0e6a81f7790f83f184b27c40d6c21d60"
 ---
 
 ## What's changing
@@ -141,7 +145,7 @@ The roadmap item says customers can view reporting for agents from third-party p
 
 Microsoft Learn does not yet describe this expansion: it names no third-party platforms, metrics or setup steps for the dashboard, so what follows about its behaviour is the roadmap's description plus background from Learn's pages on the existing dashboard.
 
-That background: the Agent Dashboard in the Viva Insights web app has two views. Selecting **All agents** at the top right shows the Agent 365 Dashboard, which Learn describes as reporting on agent adoption and sessions for all supported agents used across Microsoft 365 apps, with history starting from when your organisation accepted the Agent 365 licensing terms of use. The Learn page is marked as a preview. Its **Agent creator type** filter already has a **Third party** option, defined as admin-approved agents built by a third party.
+That background: the Agent Dashboard in the Viva Insights web app has two views. The Copilot Agent Dashboard view and its associated export end on January 15, 2027; Microsoft advises exporting historical data before that date. Agent reporting will continue through the Agent 365 Dashboard. Selecting **All agents** at the top right shows the Agent 365 Dashboard, which Learn describes as reporting on agent adoption and sessions for all supported agents used across Microsoft 365 apps, with history starting from when your organisation accepted the Agent 365 licensing terms of use. The Learn page is marked as a preview. Its **Agent creator type** filter already has a **Third party** option, defined as admin-approved agents built by a third party.
 
 Separately, Microsoft Agent 365 can connect supported third-party agent platforms, such as Amazon Bedrock or Google Vertex AI, and sync their agents into the Microsoft 365 agent registry. Learn does not say whether the dashboard's new coverage draws on those connections. A Frontier-preview Agents page in Agent 365 Business Analytics also brings together reporting previously split between the Copilot Agent Dashboard and the Agent 365 Dashboard in the Viva Insights web app.
 
@@ -166,11 +170,11 @@ Microsoft has not stated what the expansion does on arrival. Learn does say the 
 
 **Change & support**
 - Numbers can shift when coverage widens, and the roadmap date has slipped past October CY2026 while the status is In development, so expect questions from leaders about changed figures.
-- Learn's registry observability page says user counts are unavailable for third-party agents when the source platform does not provide Microsoft Entra user identities. Whether the dashboard behaves the same way is not stated.
+- In Frontier preview, registry observability user counts are unavailable for third-party agents when the source platform does not provide Microsoft Entra user identities. Whether the dashboard behaves the same way is not stated.
 
 ## Cost and licensing
 
-The Agent 365 Dashboard view needs the same licensing as the Copilot Agent Dashboard view, which is at least 50 Microsoft Copilot licences assigned and agent activity, plus Agent 365 licensing. If the organisation does not meet this, the **All agents** toggle does not appear. The Business Analytics Agents page (Frontier preview) likewise says that seeing agent sessions and registry insights for third-party agents needs Agent 365 licensing.
+The current Agent 365 Dashboard view has the same licensing requirements as the Copilot Agent Dashboard: at least 50 Microsoft Copilot licences assigned and agent activity. If the organisation does not have at least 50 Microsoft Copilot licences assigned and agent activity, the **All agents** toggle does not appear. The Business Analytics Agents page (Frontier preview) says that seeing agent sessions and registry insights for third-party agents needs Agent 365 licensing.
 
 Learn says Microsoft Agent 365 is licensed on a per-user basis. The Agent 365 service description says it is available as a stand-alone subscription for use with eligible Microsoft 365 subscriptions and is also included with Microsoft 365 E7.
 
@@ -187,7 +191,7 @@ Prerequisites and data: the Viva Insights web app and the Agent Dashboard contro
 ## Governance guidance
 
 ### Before rollout
-- Confirm with your licensing owner that the tenant has at least 50 Microsoft Copilot licences assigned and Agent 365 licensing, since the **All agents** toggle does not appear without it.
+- Confirm with your licensing owner that the tenant has at least 50 Microsoft Copilot licences assigned and agent activity, since the **All agents** toggle does not appear without them.
 - Decide which leaders and analysts should see third-party agent adoption, using the Agent Dashboard and Viva Insights web app access controls in the table below.
 
 ### At rollout
@@ -213,7 +217,7 @@ Prerequisites and data: the Viva Insights web app and the Agent Dashboard contro
 </tbody>
 </table>
 
-The Agent Dashboard control and the Viva Insights web app control must both be enabled for someone to reach the dashboard. Learn lists the AI Administrator for these settings and says Global Administrators can manage all settings. Changes to access policies take effect within 24 hours unless noted for a specific feature.
+The Agent Dashboard control and the Viva Insights web app control must both be enabled for someone to reach the dashboard. Learn lists the AI Administrator for these settings and says Global Administrators can manage all settings. The settings page lists AI Administrator for the web app, while the feature-access-management table lists Global admin for the Viva Insights web app. Changes to access policies take effect within 24 hours unless noted for a specific feature.
 
 Learn documents no control specific to third-party agent coverage in the dashboard at the time of writing (November 2026), which is why the last row is empty. The non-public agents control changes which creator types the Agent 365 view reports. Learn defines public agents as those created by Microsoft and third parties, but does not say whether agents synced from a connected platform count as Third party.
 
@@ -223,25 +227,12 @@ Connections to third-party platforms are managed separately in the Microsoft 365
 
 - Which third-party platforms, agents and metrics will the Agent 365 Dashboard cover, and does coverage depend on Connected platforms connections? Watch the Agent Dashboard page and the roadmap item.
 - What does the expanded coverage do on arrival, and is there a switch specific to it? Microsoft has not stated either.
-- Will third-party agents whose platforms do not supply Microsoft Entra identities appear in active-user figures? The registry observability page says user counts are unavailable in that case.
+- Will third-party agents whose platforms do not supply Microsoft Entra identities appear in active-user figures? In Frontier preview, registry observability user counts are unavailable for third-party agents when the source platform does not provide Microsoft Entra user identities.
 - Do agents synced from a connected platform count as the Third party creator type and as public agents under the non-public agents control?
-- Will any licence, meter or price apply specifically to the third-party coverage, and will the Viva Insights dashboard remain once Agent 365 Business Analytics consolidates the reporting?
+- Will any licence, meter or price apply specifically to the third-party coverage?
 
 <!-- rationale
 risk: Low. This is reporting inside an existing dashboard, but it widens whose agent activity is counted, and no source states what the expansion does on arrival.
-cost: Medium. The Agent 365 view needs Agent 365 licensing, licensed per user, on top of at least 50 Microsoft Copilot licences; no price or licence specific to this expansion is yet published.
+cost: Low. The known cost of this expansion is admin time to review access and explain changed figures; no price or licence specific to the expansion is yet published.
 impact: Medium. Leaders, analysts and admins with Agent Dashboard access would see third-party agent figures.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary; licensing.notes; Cost and licensing; Governance guidance: Before rollout; rationale: cost / licensing: The Viva Insights Agent 365 Dashboard view requires Agent 365 licensing in addition to the Copilot eligibility requirements. | Found: **Copilot Agent Dashboard**: Your organization must have at least 50 Microsoft Copilot licenses assigned and have agent activity. **Agent 365 Dashboard**: The same licensing requirements as the Copilot Agent Dashboard view. | Fix: Remove the additional Agent 365 licensing requirement for this Viva Insights view from the summary, licensing notes, first Cost and licensing sentence, Before rollout checklist and cost rationale. Use: 'The current Agent 365 Dashboard view has the same licensing requirements as the Copilot Agent Dashboard: at least 50 Microsoft Copilot licences assigned and agent activity.' Retain the separately sourced Agent 365 licensing requirement for third-party sessions and registry insights in Business Analytics; do not carry that neighbouring feature's requirement over to this view. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
-- [contradicted, blocker] Cost and licensing; Governance guidance: Before rollout / licensing: The All agents toggle also does not appear without Agent 365 licensing. | Found: **Agent 365 Dashboard**: The same licensing requirements as the Copilot Agent Dashboard view. If your organization doesn't meet this requirement, the **All agents** toggle won't appear in the dashboard. | Fix: Tie the toggle condition only to the published current dashboard requirements: 'If the organisation does not have at least 50 Microsoft Copilot licences assigned and agent activity, the All agents toggle does not appear.' In Before rollout, remove 'and Agent 365 licensing' and explicitly retain 'and agent activity'. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
-- [unsupported, blocker] front matter: licensing.model / licensing: The expansion's licensing model is per-user, on the basis of the additional Agent 365 licensing requirement in the notes. | Found: Searched: "Viva Insights Agent 365 Dashboard licensing Agent 365 license All agents toggle"; opened Agent Dashboard, Agent 365 overview, service description and Business Analytics Agents. No separate per-user licence requirement for this view was stated. | Fix: Set licensing.model to 'included' for the option within the existing licensed dashboard, and replace the notes with: 'The current Agent 365 Dashboard view has the same licensing requirements as the Copilot Agent Dashboard: at least 50 Microsoft Copilot licences assigned and agent activity. No price or licence specific to the third-party expansion is yet published.' Do not describe the expansion as requiring a separate per-user Agent 365 licence.
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The medium cost rating is justified by Agent 365 add-on licensing on top of the current Copilot Dashboard requirements. | Found: Briefing: 'Medium. The Agent 365 view needs Agent 365 licensing, licensed per user, on top of at least 50 Microsoft Copilot licences'; Learn: '**Agent 365 Dashboard**: The same licensing requirements as the Copilot Agent Dashboard view.' | Fix: Set cost to 'low' for the documented indirect cost of this expansion, rather than an unsubstantiated add-on requirement. Replace the cost rationale with: 'Low. The known cost of this expansion is admin time to review access and explain changed figures; no price or licence specific to the expansion is yet published.' Keep the current dashboard's published eligibility in Cost and licensing. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Open questions: dashboard continuity / behaviour: The existing Agent Dashboard in the Viva Insights web app has two views. | Found: It includes two different reporting experiences or views: ... The public preview of the Copilot Agent Dashboard view within the Agent Dashboard will end on January 15, 2027. | Fix: Qualify the two-view background with: 'The Copilot Agent Dashboard view and its associated export end on January 15, 2027; Microsoft advises exporting historical data before that date. Agent reporting will continue through the Agent 365 Dashboard.' Remove the closing question about whether that reporting will remain, which this cited page now answers. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
-- [supported, minor] Risk assessment: Change & support; Open questions / behaviour: Registry observability user counts are unavailable when third-party platforms do not provide Microsoft Entra user identities. | Found: This is a preview feature. ... Users | Not available for third-party agents when the source platform doesn't provide Microsoft Entra user identities. | Fix: Replace the registry user-count statement in Risk assessment and Open questions with: 'In Frontier preview, registry observability user counts are unavailable for third-party agents when the source platform does not provide Microsoft Entra user identities.' Keep the separate dashboard question. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/third-party-agent-observability
-- [supported, minor] Scope; Governance controls; controls[0].note / role: The dashboard settings page lists AI Administrator for dashboard and web app access settings. | Found: Manage access to the Viva Insights web app for individual users and groups ... Applies to: AI Administrator ... Enable or disable the Agent Dashboard ... Applies to: AI Administrator | Fix: Add to the Governance controls role sentence: 'The settings page lists AI Administrator for the web app, while the feature-access-management table lists Global admin for the Viva Insights web app.' The conflicting table was read at https://learn.microsoft.com/viva/feature-access-management, which is already cited; retain the settings page's AI Administrator guidance. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

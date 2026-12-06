@@ -251,17 +251,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 102 statements confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
 version: 36
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "verified-with-gaps"
+  date: "2026-12-06"
   version: 36
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 94
+  claims: 93
+  confirmed: 92
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "3638194bf73c28dc472e60f4fcdccc4c"
 ---
@@ -365,4 +367,10 @@ Platform controls outside the table: data policies govern Power Platform connect
 risk: Medium. The agent picks at run time which attached tools and connector actions to call, and Microsoft Learn documents no switch dedicated to the node itself.
 cost: Variable. The node's usage is billed in Copilot Credits, drawn from an environment's allocation or a linked pay-as-you-go plan; calling the node incurs 0.13 Copilot Credits plus usage-based charges for the work it performs.
 impact: Medium. Makers who build workflows notice it first; the people who feed or receive a workflow's output see decisions made by an agent instead of a fixed rule.
+-->
+
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to review the Workflows credit-usage column, but the controls table does not include that view. | Found: Review the Credit usage (last 30 days) column on the Workflows page ... The consumption row's UI instead gives Power Platform admin center > Licensing > Products > Copilot Studio > Environments > environment > Copilot Credits capacity > Copilot credit consumption details. | Fix: Remove 'the Credit usage (last 30 days) column on the Workflows page and' from the After rollout checklist sentence, leaving 'Review the Agent flow actions line in the Power Platform admin center each month.' This aligns the checklist with the existing consumption-control row without adding rows.
 -->

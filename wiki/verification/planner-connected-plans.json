@@ -1,0 +1,664 @@
+{
+  "slug": "planner-connected-plans",
+  "roadmapId": 569929,
+  "title": "Planner: Connected Plans link related plans across projects",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "4 blocking findings (claims 26, 28, 34, 36)"
+    ]
+  },
+  "counts": {
+    "claims": 47,
+    "confirmed": 43,
+    "unconfirmed": 0,
+    "contradicted": 4,
+    "blocker": 4,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "Hold: licence assignment is presented as a spending control, but Microsoft charges for purchased subscription licences, not just assigned ones. The briefing also overlooks existing Plan 5 entitlements, overstates the scope of the Planner-wide switch, and gives a Teams blocking command whose cited example says it unblocks the app.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "Connected Plans is a Planner roadmap capability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Planner: Connected Plans\", \"products\": [\"Planner\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; summary; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "Microsoft plans to let teams link related plans across projects and initiatives.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Connected Plans let teams link related plans together to organize work across projects and initiatives.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; summary; rationale: risk",
+      "type": "record",
+      "claim": "Connected Plans are intended to enable navigation between plans and make related work easier to find.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Navigate between connected plans and make related work easier to find and manage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Teams and Surface Devices, and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap cloud is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: status; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The supplied roadmap record still says In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is September CY2026, which precedes the December 2026 run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-08-25T23:13:41.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-25T23:13:41\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated the arrival default for connected plans.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner \"connected plans\" create connections permissions members default admin setting; \"Planner\" \"Connected plans\". Read service description, Planner for admins, disable-planner and manage-planner-app; defaults there concern Planner generally, not this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not document the procedure for making a connected-plan connection or which person can make one.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner \"connected plans\" create connections permissions members default admin setting; \"Planner\" \"Connected plans\". Read Planner for admins and the service description: feature entitlement is listed, but no connection procedure or maker role is given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented what a non-member sees of a connected plan's name or tasks.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner \"connected plans\" create connections permissions members default admin setting; \"Planner\" \"Connected plans\". Read Planner for admins and service description; neither describes connected-plan non-member visibility.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Scope: Roles",
+      "type": "absence",
+      "claim": "No role specific to connected plans is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner \"connected plans\" create connections permissions members default admin setting; \"Planner connected plans\" default permissions role tenant setting. Read Planner for admins and service description; no connected-plans role is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[1]; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "A dedicated tenant-wide connected-plans switch is not documented on either the admin UI or automation surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner \"connected plans\" \"Set-PlannerConfiguration\" tenant switch Graph; \"Planner\" \"Connected plans\". Read disable-planner, manage-planner-app, Planner for admins, service description and Graph contentLink; no dedicated connected-plans switch is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "No connected-plans parameter is documented for Set-PlannerConfiguration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner \"connected plans\" \"Set-PlannerConfiguration\" tenant switch Graph; \"Set-PlannerConfiguration\" \"Allow\" \"Calendar\" \"Roster\" \"Copilot\". Read disable-planner and returned calendar, roster, channel and agent guidance; no connected-plans parameter appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "licensing.notes; What's changing; Cost and licensing; Scope; controls[0].note; rationales",
+      "type": "licensing",
+      "claim": "The service description lists connected plans as View only for Planner included in Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot ... Connected plans^3^ | View only | View only | Yes | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "licensing.notes; What's changing; Cost and licensing; Scope; controls[0].note; rationales",
+      "type": "licensing",
+      "claim": "The service description lists connected plans as View only for Planner Plan 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot ... Connected plans^3^ | View only | View only | Yes | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "licensing.notes; What's changing; Cost and licensing; Scope; controls[0]; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description lists connected plans as Yes for Planner and Project Plan 3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot ... Connected plans^3^ | View only | View only | Yes | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "licensing.notes; What's changing; Cost and licensing; Scope; controls[0].note; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description lists connected plans as No for Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot ... Connected plans^3^ | View only | View only | Yes | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "licensing.notes; What's changing; Scope: Plan type",
+      "type": "availability",
+      "claim": "The connected-plans footnote says the feature is currently available only in unified plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Connected plans^3^ ... ^3^Currently available only in unified plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Planner for admins says basic plans are now unified plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Basic plans are now unified plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters",
+      "type": "licensing",
+      "claim": "A unified plan does not require every member to have the same licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "A unified plan doesn't require every member of the plan to have the same license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
+      "type": "licensing",
+      "claim": "Each user's unified-plan capabilities depend on their assigned licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Users can collaborate in the same plan, while the capabilities available to each user depend on their assigned license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.model; Cost and licensing: Licence; front matter: cost",
+      "type": "licensing",
+      "claim": "The additional Planner subscription model described as add-on licensing provides capabilities beyond the Microsoft 365 baseline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Microsoft Planner includes capabilities available through Microsoft 365 and Office 365 suites, with additional capabilities available through Planner Plan 1, Planner and Project Plan 3 subscriptions, and Microsoft 365 Copilot, depending on licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing: Licence; Governance guidance; Governance controls; rationale: cost",
+      "type": "licensing",
+      "claim": "Every person creating connections needs Planner and Project Plan 3, the only licence able to use connected plans.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Existing customers may continue to use their subscriptions in line with applicable renewal and lifecycle policies. ... Plan 5 includes all Planner and Project Plan 3 capabilities, plus the following:",
+      "severity": "blocker",
+      "fix": "Replace the exclusive requirement with 'Connected plans are included with Planner and Project Plan 3; existing Planner and Project Plan 5 subscriptions also include all Plan 3 capabilities.' Use that qualification wherever the page says users must receive Plan 3 or only Plan 3 permits linking, including the cost rationale and rollout licence-assignment advice. Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description#planner-and-project-plan-5."
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The service description names no meter for connected plans themselves.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner Project Plan 3 subscription billing purchased licenses assigned licenses cost; \"Planner\" \"Connected plans\". Read the entire service description: Connected plans is a licence-table row; its metering footnote concerns some Planner APIs, not connected plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing: Caps",
+      "type": "cost",
+      "claim": "Spending is governed by the number of Planner and Project Plan 3 licences assigned through the first control row.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/licenses/buy-licenses?view=o365-worldwide",
+      "quote": "The payment method associated with your subscription or billing profile is charged as soon as you buy more licenses for a subscription. The licenses are immediately available for you to assign to users.",
+      "severity": "blocker",
+      "fix": "Replace the Caps paragraph with 'Licence assignment controls entitlement, not subscription spending. Subscription charges depend on licences purchased; unassigning a licence does not remove it from the subscription.' Cite https://learn.microsoft.com/microsoft-365/commerce/licenses/buy-licenses?view=o365-worldwide. Do not describe the first control row as a spending cap."
+    },
+    {
+      "n": 29,
+      "where": "controls[0].ui; Governance guidance: Before rollout; rendered controls table",
+      "type": "admin-path",
+      "claim": "User licence assignment is at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page. ... Select the row of the user ... In the right pane, select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].api; Governance guidance: At rollout; rendered controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId, and an empty RemoveLicenses assigns the selected licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. ... Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].ui; rendered controls table",
+      "type": "absence",
+      "claim": "An admin UI equivalent of the organisation-wide IsPlannerAllowed setting is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner disable organization admin center IsPlannerAllowed PowerShell configuration parameters. Read disable-planner and manage-planner-app; the former documents PowerShell, while the latter documents a separate Teams-app block, not an IsPlannerAllowed UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].api; Governance controls; rendered controls table",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration -IsPlannerAllowed $false is documented for turning off Planner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "Turn off Planner for your organization using PowerShell ... Set-PlannerConfiguration -IsPlannerAllowed $false ... To turn on Planner back: ... Set-PlannerConfiguration -IsPlannerAllowed $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].note; Scope: Roles",
+      "type": "role",
+      "claim": "The turn-off page documents this as a global admin task using Windows PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "If you're a global admin and you want to turn off Microsoft Planner for your organization, you can use Windows PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].governs; controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "IsPlannerAllowed governs all of Planner, although the row note and prose exclude premium plans in Teams and Web.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "This article applies to: ... Basic plans in the Planner app in Teams and Web ... All plans in other Planner endpoints ... premium plans, see Disable Project for the web or Roadmap from Microsoft 365.",
+      "severity": "blocker",
+      "fix": "Replace controls[2].governs and its rendered row heading with 'Whether basic plans in Planner in Teams and Web, and all plans in other Planner endpoints, are available'. Remove 'all of Planner' wherever it describes IsPlannerAllowed; retain the existing premium-plan qualification. Source: https://learn.microsoft.com/planner/disable-planner."
+    },
+    {
+      "n": 35,
+      "where": "controls[3].ui; rendered controls table",
+      "type": "admin-path",
+      "claim": "Planner can be blocked at Teams admin center > Teams apps > Manage apps > Planner > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "In the left pane of the Teams admin center, go to Teams apps > Manage apps. ... To turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[3].api; rendered controls table",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked $true blocks the Planner app in Teams.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Example 3 ... Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true ... Unblocks Bookings app",
+      "severity": "blocker",
+      "fix": "Remove controls[3] and its rendered table row rather than reverse the Boolean or print an undocumented-automation absence. Retain the existing prose about blocking Planner in Teams, and append 'Microsoft's Update-M365TeamsApp reference does not consistently establish which Boolean blocks an app.' The cited example describes the same $true call as unblocking, and the parameter description does not resolve the conflict."
+    },
+    {
+      "n": 37,
+      "where": "controls[3].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Teams Block action turns off the Planner app for the organisation rather than just connected plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "You can turn off or turn on the app at the org level ... To turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Settings and policies configured for Planner for the web also apply to Planner in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "Settings and policies that you configure for Planner for web will also apply to Planner in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls: documented switches",
+      "type": "behaviour",
+      "claim": "Set-PlannerConfiguration documents a switch for Outlook calendar sync.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/turn-off-outlook-calendar-sync",
+      "quote": "Turn off or on Outlook calendar sync in Planner using PowerShell ... Set-PlannerConfiguration -AllowCalendarSharing $false",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/planner/turn-off-outlook-calendar-sync for the Outlook calendar-sync switch, or remove that example from the sentence."
+    },
+    {
+      "n": 40,
+      "where": "Governance controls: documented switches",
+      "type": "behaviour",
+      "claim": "Set-PlannerConfiguration documents a switch for Roster container creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-roster-containers",
+      "quote": "run the following command to disable the creation of Roster containers in your tenant ... Set-PlannerConfiguration -AllowRosterCreation $false",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/planner/disable-roster-containers for the Roster-container switch, or remove that example from the sentence."
+    },
+    {
+      "n": 41,
+      "where": "Governance controls: documented switches",
+      "type": "behaviour",
+      "claim": "Set-PlannerConfiguration documents a switch for the Planner tab in shared and private channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "run the following command to disable the Planner tab for shared and private channels in your tenant ... Set-PlannerConfiguration -AllowTeamsChannelContainerAccess $false",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels for the channel-tab switch, or remove that example from the sentence."
+    },
+    {
+      "n": 42,
+      "where": "Governance controls: documented switches",
+      "type": "behaviour",
+      "claim": "Set-PlannerConfiguration documents a switch for Planner Agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "To turn off Planner Agent and Planner Agent chat for all users: ... Set-PlannerConfiguration -AllowPlannerCopilot $false",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/planner/turn-off-planner-agent for the Planner Agent switch, or remove that example from the sentence."
+    },
+    {
+      "n": 43,
+      "where": "summary; rationale: impact",
+      "type": "licensing",
+      "claim": "Other licence holders are described generally as view only for connected plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Connected plans^3^ | View only | View only | Yes | No ... Plan 5 includes all Planner and Project Plan 3 capabilities",
+      "severity": "minor",
+      "fix": "Replace 'view only for other licences' in the summary with 'view only with Microsoft 365 or Planner Plan 1'. In the impact rationale, replace 'other Planner users are listed as view only' with 'Microsoft 365 and Planner Plan 1 users are listed as view only'."
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity, Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap description discusses linking and navigation but describes no new sign-in, sharing setting, data source or autonomous action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Connected Plans let teams link related plans together to organize work across projects and initiatives. Navigate between connected plans and make related work easier to find and manage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source describes connected plans as changing existing plans automatically.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner \"connected plans\" create connections permissions members default admin setting; \"Planner\" \"Connected plans\". Read roadmap record, Planner for admins and service description; none states an automatic change to existing plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Platforms",
+      "type": "licensing",
+      "claim": "Planner's Teams integration requires a Microsoft Teams licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Teams integration requires a Microsoft Teams license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].note; Governance controls: turn-off applicability",
+      "type": "applicability",
+      "claim": "The turn-off page covers basic plans in Teams and Web and all plans in other Planner endpoints, referring premium plans to Project for the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "Basic plans in the Planner app in Teams and Web ... All plans in other Planner endpoints (including Planner mobile, and Planner connectors). ... premium plans, see Disable Project for the web or Roadmap from Microsoft 365.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T03:51:23.972Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=569929",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/planner-for-admins",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/disable-planner",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users hold Planner and Project Plan 3, the licence listed as able to use connected plans",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users hold Planner and Project Plan 3, the licence listed as able to use connected plans",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether Planner is turned on for the organisation (all of Planner, not connected plans alone)",
+        "docs": "https://learn.microsoft.com/planner/disable-planner",
+        "reachable": true,
+        "token": "Set-PlannerConfiguration",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether the Planner app is available in Teams (coarse alternative, not specific to connected plans)",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Planner",
+          "Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether the Planner app is available in Teams (coarse alternative, not specific to connected plans)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

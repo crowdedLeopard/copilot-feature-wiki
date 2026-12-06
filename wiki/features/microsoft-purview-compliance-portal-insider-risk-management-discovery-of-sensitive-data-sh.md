@@ -134,15 +134,17 @@ changes:
     note: "Corrected content-capture wording (needs Content contains classifiers set to All; excludes files), the first-data timing, and the meter statement; extended four control paths and removed a mismatched report pointer."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -248,9 +250,9 @@ cost: Variable. Learn says the network indicator needs pay-as-you-go billing, an
 impact: Low. It adds signals for compliance administrators and Insider Risk Management analysts; the roadmap item describes no change to what end users see.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Collection-policy creation starts at Microsoft Purview portal > Data loss prevention > Classifiers > Collection policies > + Create policy. | Found: Open the Data loss prevention solution and navigate to Classifiers > Collection policies. Select + Create policy. | Fix: Keep the path, which correctly reaches policy creation. Add to controls[1].note: 'The wizard then configures conditions, activities, data sources and user scope, content capture, Network and non-Microsoft secure browsers, and Turn on.' These later choices are documented at https://learn.microsoft.com/purview/collection-policies-create-deploy-policy. | Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy
-- [supported, minor] controls[1].api; controls[1].note; Governance controls / command: New-FeatureConfiguration -FeatureScenario KnowYourData -ScenarioConfig <JSON string> creates collection policies in general, with the note explicitly leaving network-specific expression unconfirmed. | Found: KnowYourData for collection policies ... The ScenarioConfig parameter specifies additional information about the feature configuration. ... Includes UploadText and DownloadText activity for all supported classifiers. Captures all AI prompts. | Fix: Clarify controls[1].note as: 'Public Preview, available only in Security & Compliance PowerShell and not in all organizations. ScenarioConfig configures collection-policy activities and content capture; reference examples use Activities and IsIngestionEnabled, but do not document the network enforcement-plane value.' Keep the call as general collection-policy automation, not a verified network-specific configuration. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft Purview portal > Data loss prevention > Classifiers > Collection policies > + Create policy reaches collection-policy creation. | Found: Open the Data loss prevention solution and navigate to Classifiers > Collection policies. Select + Create policy. | Fix: Keep the path, which stops on the correct creation page. Add to controls[1].note: 'In the wizard, configure activities and data sources, choose the content capture option, enable Network and non-Microsoft secure browsers, then enable Turn on.' These steps are documented at https://learn.microsoft.com/purview/collection-policies-create-deploy-policy. | Source: https://learn.microsoft.com/purview/collection-policies-create-deploy-policy
+- [supported, minor] controls[1].note; Governance controls / availability: New-FeatureConfiguration is in Public Preview and is available only in Security & Compliance PowerShell. | Found: This cmdlet is available only in Security & Compliance PowerShell. ... This cmdlet is currently available in Public Preview, isn't available in all organizations, and is subject to change. | Fix: Replace the first sentence of controls[1].note with 'The cmdlet is in Public Preview, available only in Security & Compliance PowerShell, is not available in all organizations, and creates collection policies in general.' Retain the instruction to confirm the network setting before scripting. Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-featureconfiguration
 -->

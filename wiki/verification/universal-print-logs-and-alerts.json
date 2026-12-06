@@ -1,0 +1,1274 @@
+{
+  "slug": "universal-print-logs-and-alerts",
+  "roadmapId": 396782,
+  "title": "Universal Print: send printer, job and billing logs to Azure Monitor for queries and alerts",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "2 blocking findings (claims 39, 79)"
+    ]
+  },
+  "counts": {
+    "claims": 94,
+    "confirmed": 89,
+    "unconfirmed": 1,
+    "contradicted": 4,
+    "blocker": 2,
+    "major": 1,
+    "minor": 5
+  },
+  "summary": "Hold: the workspace daily cap does not stop every source of data, and running the cleanup script without additional switches does not remove stored data or its retention charges. The documented licensing, opt-in configuration and roadmap dates are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This is the Universal Print logs and alerts roadmap change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Universal Print: Logs and alerts\", \"products\": [\"Universal Print\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap general availability target is January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-08-28T21:59:29.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-28T21:59:29\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "Logs and Alerting streams printer health, print job and billing telemetry into the customer's own Azure Monitor Log Analytics workspace.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "Logs and Alerting lets Universal Print stream printer health, print job, and billing telemetry directly into your own Azure Monitor Log Analytics workspace",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The feature is admin-opt-in: no telemetry is sent until an administrator enables it and saves the configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "The deployment (Step 2) creates three custom tables in your workspace; they stay empty until you enable the feature and data starts flowing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Licensing is included in the standard Universal Print subscription, with no additional Universal Print licence required.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "No additional Universal Print license is required beyond your standard Universal Print subscription. You pay Azure Monitor charges for the workspace you own",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: cost, licensing.notes; summary; Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "Cost is variable Azure Monitor ingestion and retention consumption billed to the Azure subscription holding the workspace.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/azure-monitor/logs/cost-logs",
+      "quote": "The default pricing for Log Analytics is a pay-as-you-go model that's based on ingested data volume and data retention. Each Log Analytics workspace is charged as a separate service and contributes to the bill for your Azure subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "There is no separate Universal Print charge for this telemetry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "you pay Azure Monitor's standard ingestion and retention charges directly to Azure — there's no separate Universal Print charge for the telemetry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].note; Why it matters; Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "Billing starts when the administrator enables the feature and selects Save.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "Billing starts as soon as you enable the feature and select Save, and scales with how much data you ingest and how long you retain it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].ui; Governance controls: row 1",
+      "type": "admin-path",
+      "claim": "The Azure portal destination configuration path is Universal Print > Monitor > Logs and alerts > Enable Logs and Alerts > Configure & Enable > Configure log destination.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "Search for and open Universal Print. In the left menu, under Monitor, select Logs and alerts. On the Enable Logs and Alerts card, select Configure & Enable to open the configuration page. Under Configure log destination, choose the resources the deployment created",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].api; Governance controls: automation absence; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented Graph or PowerShell automation to enable the feature or select its workspace and DCR.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Universal Print Logs Alerting enable disable select categories Microsoft Graph PowerShell printSettings API'; 'Universal Print Logs Alerting enable disable PowerShell Graph API alertingSettings'. Opened setup, overview, FAQ and printSettings v1.0/beta; no enabling operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].note; What's changing; Scope; Governance guidance; Governance controls; rationale: risk",
+      "type": "role",
+      "claim": "Enabling the feature requires the Printer Administrator or Global Administrator Microsoft Entra directory role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "Enabling the feature in Step 3 also requires the Printer Administrator (or Global Administrator) directory role in Microsoft Entra ID. This is separate from the Azure RBAC roles above.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Scope: Who configures it",
+      "type": "role",
+      "claim": "The enabling administrator also needs at least Reader on the workspace and DCR.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "The administrator enabling the feature needs at least Reader on the workspace and DCR (or the resource group that holds them), or these resources won't appear in the dropdowns.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].ui; Governance controls: row 2",
+      "type": "admin-path",
+      "claim": "The Azure portal category path is Universal Print > Monitor > Logs and alerts > Enable Logs and Alerts > Configure & Enable > Select log categories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "In the left menu, under Monitor, select Logs and alerts. On the Enable Logs and Alerts card, select Configure & Enable to open the configuration page. Under Select log categories, choose at least one category for Universal Print to send",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].api; Governance controls: automation absence; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented Graph or PowerShell automation to choose telemetry categories.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Universal Print Logs Alerting enable disable select categories Microsoft Graph PowerShell printSettings API'; 'Universal Print Logs Alerting enable disable PowerShell Graph API alertingSettings'. Opened setup, overview, FAQ and printSettings v1.0/beta; no category-setting call found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].governs; What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Administrators select Printer activity, Job Activity and Billing Event telemetry categories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "Printer activity | Changes to printer metadata, health, and availability for all printers; Job Activity | Changes to print job status for all print jobs; Billing Event | Your billing and usage data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "At least one telemetry category must be selected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "Under Select log categories, choose at least one category for Universal Print to send",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Deselecting a category, including Job Activity, stops ingestion of new records for that category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/faq-logs-and-alerting",
+      "quote": "Deselecting a category (for example, Job Activity) stops new records for that category from being ingested",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "Deselecting a category leaves existing records in the workspace.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/faq-logs-and-alerting",
+      "quote": "records already in the workspace are unaffected and remain until they age out.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].ui; Governance controls: row 3; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The Azure portal disable path is Universal Print > Logs and alerts > Overview > Disable Logs and Alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "Open Universal Print > Logs and alerts. On the Overview page, select Disable Logs and Alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].api; Governance controls: automation absence",
+      "type": "absence",
+      "claim": "Microsoft has not documented Graph or PowerShell automation to disable telemetry delivery.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Universal Print Logs Alerting enable disable select categories Microsoft Graph PowerShell printSettings API'; 'Universal Print Logs Alerting enable disable PowerShell Graph API alertingSettings'. Opened setup, overview, FAQ and printSettings v1.0/beta; no disabling operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].governs; Cost and licensing: Spend control",
+      "type": "behaviour",
+      "claim": "Disabling the feature stops publishing new telemetry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "Universal Print stops publishing new telemetry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].governs, note",
+      "type": "behaviour",
+      "claim": "Disabling the feature does not delete the workspace, tables, DCR or already-ingested data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "Your workspace, tables, DCR, and any data already ingested are left in place, so you can re-enable later or query historical data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].note; Cost and licensing: Spend control",
+      "type": "cost",
+      "claim": "Already-ingested data remains billable until it ages out or is deleted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "To stop new charges, disable the feature; data already ingested remains billable until it ages out or you delete it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[3].ui; Governance controls: row 4",
+      "type": "admin-path",
+      "claim": "Workspace access is assigned through Azure portal > Log Analytics workspaces > workspace > Access control (IAM) > Add role assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/azure-monitor/logs/manage-table-access",
+      "quote": "From the Log Analytics workspace, select Access control (IAM). Select Add role assignment.",
+      "severity": "minor",
+      "fix": "The printed path reaches the assignment wizard but stops before role selection. Extend it to 'Log Analytics workspaces > workspace > Access control (IAM) > Role assignments > Add > Add role assignment > Role > Job function roles > Log Analytics Reader > Members > User, group, or service principal > Select members'. Cite https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal for the wizard steps; member selection and Review + assign complete the assignment."
+    },
+    {
+      "n": 31,
+      "where": "controls[3].api; Governance controls: row 4",
+      "type": "command",
+      "claim": "New-AzRoleAssignment -ObjectId <String> -RoleDefinitionName \"Log Analytics Reader\" -Scope <workspace resource ID> assigns the workspace reader role using Az.Resources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/az.resources/new-azroleassignment",
+      "quote": "Az.Resources Module. Assigns the specified RBAC role to the specified principal, at the specified scope. New-AzRoleAssignment -ObjectId <String> -RoleDefinitionName <String> [-Scope <String>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].note; Scope: Who configures it; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Reader or Log Analytics Reader on the workspace permits querying print telemetry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "Running these queries requires Reader (or Log Analytics Reader) on the workspace.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[3].note; Risk assessment: Data exposure; Why it matters",
+      "type": "applicability",
+      "claim": "Workspace Azure RBAC determines who can read print telemetry, including users with existing Reader assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/azure-monitor/logs/manage-table-access",
+      "quote": "The standard Reader or Contributor roles, which include the */read action, override table-level access control and give users access to all log data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[4].ui; Governance controls: row 5",
+      "type": "admin-path",
+      "claim": "Table retention is configured at Azure portal > Log Analytics workspaces > workspace > Tables > table > Manage table > Data retention settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/azure-monitor/logs/data-retention-configure",
+      "quote": "From the Log Analytics workspaces menu, select Tables. Select the context menu for the table you want to configure and select Manage table. Configure the analytics retention and total retention settings in the Data retention settings section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[4].api; Governance controls: row 5",
+      "type": "command",
+      "claim": "Update-AzOperationalInsightsTable with ResourceGroupName, WorkspaceName, TableName UniversalPrintJob_CL, RetentionInDays and TotalRetentionInDays sets that table's retention using Az.OperationalInsights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/az.operationalinsights/update-azoperationalinsightstable",
+      "quote": "Az.OperationalInsights Module. Update-AzOperationalInsightsTable -ResourceGroupName RG-NAME -WorkspaceName WORKSPACE-NAME -TableName TABLE-NAME -RetentionInDays 30 -TotalRetentionInDays 35",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[4].note; Cost and licensing: Retention; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Retention can be changed per table for any of the three Universal Print tables after deployment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "To change retention after deployment — for any of the three tables — edit it on the workspace or per-table in the Azure portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[5].ui; Governance controls: row 6",
+      "type": "admin-path",
+      "claim": "The daily-cap path is Azure portal > Log Analytics workspaces > workspace > Usage and estimated costs > Daily Cap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/azure-monitor/logs/daily-cap",
+      "quote": "From the Log Analytics workspaces menu, select your workspace, and then Usage and estimated costs. Select Daily Cap at the top of the page. Select ON and then set the data volume limit in GB/day.",
+      "severity": "minor",
+      "fix": "Extend controls[5].ui.path and its rendered path to 'Log Analytics workspaces > workspace > Usage and estimated costs > Daily Cap > ON'. Add to its note: 'Set the data volume limit in GB/day.' The cited page documents this final enabling step."
+    },
+    {
+      "n": 38,
+      "where": "controls[5].api; Governance controls: row 6",
+      "type": "command",
+      "claim": "az monitor log-analytics workspace update --resource-group <ResourceGroupName> --workspace-name <WorkspaceName> --set workspaceCapping.dailyQuotaGb=<DailyCapInGb> sets the workspace daily cap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/azure-monitor/app/create-workspace-resource",
+      "quote": "az monitor log-analytics workspace update \\\n  --resource-group \"$resourceGroupName\" \\\n  --workspace-name \"$workspaceName\" \\\n  --set workspaceCapping.dailyQuotaGb=$dailyCapInGb",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Spend control; Governance controls: paragraph after table",
+      "type": "applicability",
+      "claim": "Reaching the daily cap stops collection for the whole workspace and every source writing to it.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/azure/azure-monitor/logs/daily-cap",
+      "quote": "stopping collection of billable log data for tables in the Analytics or Basic table plans for the rest of a 24-hour period whenever your specified threshold is reached. Tables in the Auxiliary table plan are not subject to any daily cap.",
+      "severity": "blocker",
+      "fix": "Replace 'stops collection for the whole workspace once reached' with 'stops collection of billable log data in Analytics and Basic tables in the workspace once reached; Auxiliary tables are exempt'. Replace the Governance controls sentence beginning 'The daily cap applies to every source' with 'The daily cap applies to billable log data in Analytics and Basic tables, including other monitoring sources using those plans in a shared workspace; Auxiliary tables are exempt.' Retain the reset-hour and excess-billing caveats. Source: https://learn.microsoft.com/azure/azure-monitor/logs/daily-cap."
+    },
+    {
+      "n": 40,
+      "where": "controls[5].note; Cost and licensing: Spend control",
+      "type": "cost",
+      "claim": "The daily cap is not precise, and data ingested above it is still billed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/azure-monitor/logs/daily-cap",
+      "quote": "The daily cap can't stop data collection at precisely the specified cap level and some excess data is expected. If data is collected above the cap, it's still billed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[5].note; Cost and licensing: Spend control; Governance controls",
+      "type": "behaviour",
+      "claim": "Collection resumes at the workspace's daily reset hour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/azure-monitor/logs/daily-cap",
+      "quote": "Data collection resumes at the reset time which is a different hour of the day for each workspace. This reset hour can't be configured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing; Governance guidance: At rollout; Risk assessment",
+      "type": "behaviour",
+      "claim": "The deployment creates UniversalPrintPrinterHealth_CL for printer status and health telemetry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "UniversalPrintPrinterHealth_CL | Printer status and health events",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing; Risk assessment; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "The deployment creates UniversalPrintJob_CL for print job lifecycle and metadata.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "UniversalPrintJob_CL | Print job lifecycle and metadata",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing; controls[4].note",
+      "type": "behaviour",
+      "claim": "The deployment creates UniversalPrintBillingSummary_CL for aggregated billing and usage records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "UniversalPrintBillingSummary_CL | Aggregated billing/usage records",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What's changing: Set-up; Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Setup deploys a Log Analytics workspace, the three custom tables and a Data Collection Rule in the customer's Azure subscription before portal enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "Deploy the destination infrastructure in your own subscription — a Log Analytics workspace, the three custom tables, and a Data Collection Rule (DCR).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What's changing: Set-up",
+      "type": "behaviour",
+      "claim": "Microsoft provides PowerShell, Bicep, ARM-template and Azure-portal deployment methods.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "Use whichever deployment method you prefer — a PowerShell script, Bicep, an ARM template, or the Azure portal (no local tools required).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing; Risk assessment: Security & identity; Governance guidance: After rollout",
+      "type": "role",
+      "claim": "Deployment grants the Universal Print service principal Monitoring Metrics Publisher on the DCR to write telemetry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "Each provisions the Log Analytics workspace, the three custom tables, and a Direct-ingestion DCR ... then grants Universal Print's service principal the ingestion role (Monitoring Metrics Publisher on the DCR).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Security & identity; Scope; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Deploying infrastructure into the target resource group requires Owner or Contributor plus User Access Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "Deploy the infrastructure (Step 2) | Owner (simplest), or Contributor + User Access Administrator | The resource group where the workspace will live.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Security & identity; Scope: Prerequisites; Governance guidance",
+      "type": "availability",
+      "claim": "The Azure workspace and DCR must be in the same Microsoft Entra tenant as Universal Print.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "Create the workspace and DCR in the same tenant where Universal Print is used. Universal Print grants its service principal the ingestion role ... in that tenant, so a workspace in a different tenant won't receive data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What's changing: Set-up",
+      "type": "behaviour",
+      "claim": "Telemetry begins at enablement with no historical backfill.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "Telemetry is captured from the moment you enable the feature onward — there's no historical backfill, so events that occurred before you enabled it won't appear in your workspace.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What's changing: Set-up",
+      "type": "behaviour",
+      "claim": "Telemetry usually appears in the workspace within a few minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "Telemetry typically appears in your workspace within a few minutes of the underlying event — a print-job update or a printer-health change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What's changing: Set-up",
+      "type": "behaviour",
+      "claim": "Billing records arrive as a periodic aggregated roll-up rather than in real time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "Billing records are aggregated and arrive on a periodic roll-up rather than in real time",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].note; What's changing; Scope: Rollout; front matter: changes",
+      "type": "availability",
+      "claim": "Learn documents a preview rolling out to allow-listed tenants, despite the roadmap's In development status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "Logs and Alerting is in preview and rolling out to tenants on an allow-list in the Azure Public (commercial) cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "What's changing; Scope: Clouds; Open questions",
+      "type": "availability",
+      "claim": "The current preview is commercial Azure Public only, not government or sovereign clouds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/faq-logs-and-alerting",
+      "quote": "Logs and Alerting is currently available in the Azure Public (commercial) cloud only. Support for government and sovereign clouds — Azure US Government (GCC High, DoD) and Azure China (21Vianet) — isn't available during the current preview",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Azure US Government and Azure China support is planned for a future release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/faq-logs-and-alerting",
+      "quote": "Support for government and sovereign clouds — Azure US Government (GCC High, DoD) and Azure China (21Vianet) — isn't available during the current preview and is planned for a future release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Rollout",
+      "type": "behaviour",
+      "claim": "Microsoft tells tenants that cannot see the feature to contact their Microsoft or Universal Print representative.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "If the feature doesn't appear in your admin portal, contact your Universal Print representative.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Built-in Universal Print Reports provide aggregated portal summaries, whereas Logs and Alerting provides raw per-event telemetry in the customer's workspace.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/faq-logs-and-alerting",
+      "quote": "The built-in Reports in the Universal Print admin portal give you aggregated usage summaries inside the portal. Logs and Alerting instead streams raw, per-event telemetry into your own Log Analytics workspace",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; rationale: risk; Open questions",
+      "type": "behaviour",
+      "claim": "The job table records the submitter's user principal name in CreatedBy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/log-schema-reference",
+      "quote": "CreatedBy | string | User principal name (UPN) of the user who submitted the job.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Data exposure; Why it matters",
+      "type": "behaviour",
+      "claim": "Job records contain printer and printer-share names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/log-schema-reference",
+      "quote": "PrinterShareName | string | Display name of the printer share the job was submitted to. PrinterName | string | Display name of the physical printer that printed the job.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Data exposure; Why it matters",
+      "type": "behaviour",
+      "claim": "Job records include the submitted document size.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/log-schema-reference",
+      "quote": "DocumentSizeInBytes | long | Size of the submitted document in bytes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Data exposure; Why it matters",
+      "type": "behaviour",
+      "claim": "Job records include lifecycle timestamps and per-stage timing information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/log-schema-reference",
+      "quote": "CreatedDateTime | datetime | When the job was created (UTC). Details | dynamic | Per-stage timing and print configuration. Fields are added as the job progresses, so later events carry the richest detail.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Printer-health rows carry location metadata down to city and organisational hierarchy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/log-schema-reference",
+      "quote": "Locality | string | City or locality. Organization | string | Organization the printer belongs to. Individual fields are populated only when the administrator has configured them, so most are optional.",
+      "severity": "minor",
+      "fix": "Qualify the location statements as 'Printer-health rows can carry location metadata down to city and organisational hierarchy when an administrator has configured those fields.' The data reference explicitly makes these fields optional."
+    },
+    {
+      "n": 63,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "Telemetry resides in the Azure region of the selected Log Analytics workspace.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/faq-logs-and-alerting",
+      "quote": "Your telemetry resides in the Log Analytics workspace you choose, in whatever Azure region that workspace was created in",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Universal Print does not keep a separate copy of the streamed telemetry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/faq-logs-and-alerting",
+      "quote": "Universal Print writes to your workspace and doesn't keep a separate copy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature does not act on printers or jobs.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Universal Print Logs Alerting telemetry acts on printers jobs action groups'. Opened overview, setup, FAQ, data reference, troubleshooting and monitor-and-report guide. These document telemetry delivery and alert setup, not an explicit guarantee of no printer or job actions.",
+      "severity": "major",
+      "fix": "Replace 'No change: the feature writes telemetry and does not act on printers or jobs.' with 'The feature writes telemetry to your Log Analytics workspace.' The overview directly states this narrower behaviour."
+    },
+    {
+      "n": 66,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The documented alert rules deliver their actions through the attached Azure Monitor action groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/monitor-and-report-on-print-activity",
+      "quote": "Actions: attach or create an action group to deliver the notification (email, SMS, Teams, or webhook).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Scope: Who configures it",
+      "type": "role",
+      "claim": "Creating alert rules requires permissions to create alert rules and action groups, with Monitoring Contributor given as an example.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/monitor-and-report-on-print-activity",
+      "quote": "To create alert rules you also need permission to create alert rules and action groups in the resource group (for example, Monitoring Contributor).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Cost and licensing: Retention",
+      "type": "behaviour",
+      "claim": "The deployment parameter allows 30 to 730 days of interactive retention for UniversalPrintJob_CL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "-PrintJobRetentionInDays <int> | Interactive retention for UniversalPrintJob_CL (30–730, default 30).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Cost and licensing: Retention",
+      "type": "default",
+      "claim": "The deployment defaults UniversalPrintJob_CL interactive retention to 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "Interactive retention for UniversalPrintJob_CL (30–730, default 30).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Cost and licensing: Retention",
+      "type": "behaviour",
+      "claim": "The deployment parameter allows 30 to 2,556 days of total retention for UniversalPrintJob_CL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "-PrintJobTotalRetentionInDays <int> | Total (interactive + archive) retention for UniversalPrintJob_CL (30–2556, default 365).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Cost and licensing: Retention",
+      "type": "default",
+      "claim": "The deployment defaults UniversalPrintJob_CL total retention to 365 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "Total (interactive + archive) retention for UniversalPrintJob_CL (30–2556, default 365).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[4].note; Cost and licensing: Retention",
+      "type": "default",
+      "claim": "Printer-health and billing tables inherit the workspace's default retention unless changed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "The printer-health and billing tables inherit the workspace default retention (30 days unless you've changed it).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Cost and licensing: Retention",
+      "type": "default",
+      "claim": "The feature overview gives the workspace default retention as 30 days unless changed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "workspace default retention (30 days unless you've changed it)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "The deployment PowerShell script uses PrintJobRetentionInDays and PrintJobTotalRetentionInDays to configure job-table retention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "-PrintJobRetentionInDays <int> | Interactive retention for UniversalPrintJob_CL (30–730, default 30). -PrintJobTotalRetentionInDays <int> | Total (interactive + archive) retention for UniversalPrintJob_CL (30–2556, default 365).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "An Active status under Health information confirms successful telemetry delivery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "A status of Active with the message \"Logs are being sent to your configured data collection endpoint\" confirms telemetry is flowing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Deleting the configured DCR causes telemetry delivery failure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/troubleshoot-logs-and-alerting",
+      "quote": "Not found | The Data Collection Rule or its endpoint can't be found. It might have been deleted or recreated. | Recreate or repoint the DCR ... then save your settings again.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Removing the service principal's Monitoring Metrics Publisher role on the DCR causes permission-denied delivery failures.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/troubleshoot-logs-and-alerting",
+      "quote": "Permission denied | Universal Print no longer has permission to send logs to your Data Collection Rule. | Re-grant the Monitoring Metrics Publisher role to the Universal Print service principal on the DCR, then save your settings again to revalidate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Failed uploads are reported as Error under Health information, with troubleshooting guidance documenting the remedies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/troubleshoot-logs-and-alerting",
+      "quote": "After you enable the feature, the Health information section on the Logs and alerts Overview page reports one of three statuses ... Error | Alerting is enabled, but the most recent upload to your Data Collection Rule failed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance guidance: After rollout, final bullet",
+      "type": "cost",
+      "claim": "Running Microsoft's cleanup script removes the Azure resources and their retention charges.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/clean-up-logs-and-alerting",
+      "quote": "By default the script deletes only the Data Collection Rule. Add one or more of the following switches to remove more: -DeleteWorkspace | The entire Log Analytics workspace (and everything in it).",
+      "severity": "blocker",
+      "fix": "Remove the clause ', and run Microsoft's clean-up script to remove the resources and their retention charges' from the final checklist bullet. Keep 'Use Disable Logs and Alerts (row 3) if you stop using the data.' The default cleanup removes only the DCR, leaving retained data and its charges; do not add an unqualified destructive workspace-deletion instruction."
+    },
+    {
+      "n": 80,
+      "where": "Governance controls: automation absence paragraph",
+      "type": "behaviour",
+      "claim": "The Graph printSettings resource documents only document conversion and printer discovery properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/printsettings?view=graph-rest-beta",
+      "quote": "documentConversionEnabled | Boolean | Specifies whether document conversion is enabled for the tenant. printerDiscoverySettings | printerDiscoverySettings | Specifies settings that affect printer discovery when using Universal Print.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "controls[3].note; Governance controls: paragraph after table",
+      "type": "role",
+      "claim": "Downstream workspace controls require Azure RBAC permissions rather than the Printer Administrator directory role alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+      "quote": "Enabling the feature in Step 3 also requires the Printer Administrator (or Global Administrator) directory role in Microsoft Entra ID. This is separate from the Azure RBAC roles above.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Governance controls: final paragraph",
+      "type": "applicability",
+      "claim": "Log Analytics table-level access mechanisms can restrict who reads a Universal Print custom table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/azure-monitor/logs/manage-table-access",
+      "quote": "Protected tables provide a quick way to restrict all access to sensitive data in specific tables. Granular RBAC lets you finely tune access at the table or row level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Governance guidance: At rollout, final bullet",
+      "type": "consistency",
+      "claim": "The checklist's instruction to set an alert has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Set a workspace Daily Cap and an alert before it is reached'. Controls: enable/destination, categories, disable, workspace access, retention and daily cap; no alert-rule row.",
+      "severity": "minor",
+      "fix": "The 'Set a workspace Daily Cap and an alert before it is reached' checklist step names alert configuration without a corresponding controls-table row. No additional row is requested by this correction."
+    },
+    {
+      "n": 84,
+      "where": "Governance guidance: After rollout, second bullet",
+      "type": "consistency",
+      "claim": "The checklist's instruction to recheck the DCR ingestion-role assignment has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Recheck the Monitoring Metrics Publisher assignment on the DCR'. Controls row 4 governs who reads the workspace, not the service principal's write role on the DCR; no DCR-role row.",
+      "severity": "minor",
+      "fix": "The 'Recheck the Monitoring Metrics Publisher assignment on the DCR' checklist step names a DCR write-role control without a corresponding controls-table row. No additional row is requested by this correction."
+    },
+    {
+      "n": 85,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Each tenant sends telemetry to only one workspace and DCR at a time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/faq-logs-and-alerting",
+      "quote": "No. Each tenant sends telemetry to a single workspace and DCR at a time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "Administrators can query the telemetry using Kusto (KQL).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "Query, visualize, and alert on the data using Kusto (KQL), Azure dashboards, Azure Monitor workbooks, alert rules, or exports to Excel and Power BI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "Administrators can visualize the telemetry in Azure dashboards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "Query, visualize, and alert on the data using Kusto (KQL), Azure dashboards, Azure Monitor workbooks, alert rules, or exports to Excel and Power BI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "Administrators can visualize the telemetry in Azure Monitor workbooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "Query, visualize, and alert on the data using Kusto (KQL), Azure dashboards, Azure Monitor workbooks, alert rules, or exports to Excel and Power BI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "What's changing: first paragraph; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Administrators can configure Azure Monitor alert rules using the print telemetry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "Query, visualize, and alert on the data using Kusto (KQL), Azure dashboards, Azure Monitor workbooks, alert rules, or exports to Excel and Power BI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "Administrators can export telemetry query results for Excel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "Query, visualize, and alert on the data using Kusto (KQL), Azure dashboards, Azure Monitor workbooks, alert rules, or exports to Excel and Power BI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "Administrators can export telemetry queries to Power BI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "Query, visualize, and alert on the data using Kusto (KQL), Azure dashboards, Azure Monitor workbooks, alert rules, or exports to Excel and Power BI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "What's changing: first paragraph; Governance controls",
+      "type": "admin-path",
+      "claim": "The feature's page in the Universal Print admin portal is labelled Logs and alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "Logs and Alerting is the feature name used throughout this documentation. In the Universal Print admin portal, the corresponding page is labeled Logs and alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Azure Monitor cost scales with the volume of data ingested.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "Billing starts as soon as you enable the feature and select Save, and scales with how much data you ingest and how long you retain it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Azure Monitor cost scales with how long the ingested data is retained.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+      "quote": "Billing starts as soon as you enable the feature and select Save, and scales with how much data you ingest and how long you retain it.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T03:51:29.518Z",
+    "summary": {
+      "links": 15,
+      "unreachable": 0,
+      "uiPaths": 6,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=396782",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/overview-logs-and-alerting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/faq-logs-and-alerting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/log-schema-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/troubleshoot-logs-and-alerting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/monitor-and-report-on-print-activity",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/printsettings?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/azure-monitor/logs/manage-table-access",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/az.resources/new-azroleassignment",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/azure-monitor/logs/data-retention-configure",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/az.operationalinsights/update-azoperationalinsightstable",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/azure-monitor/logs/daily-cap",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/azure-monitor/app/create-workspace-resource",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/azure-monitor/logs/cost-logs",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Universal Print sends telemetry, and to which workspace and Data Collection Rule",
+        "docs": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+        "reachable": true,
+        "segments": [
+          "Universal Print",
+          "Monitor",
+          "Logs and alerts",
+          "Enable Logs and Alerts",
+          "Configure & Enable",
+          "Configure log destination"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which telemetry categories are sent (Printer activity, Job Activity, Billing Event)",
+        "docs": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+        "reachable": true,
+        "segments": [
+          "Universal Print",
+          "Monitor",
+          "Logs and alerts",
+          "Enable Logs and Alerts",
+          "Configure & Enable",
+          "Select log categories"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Stopping telemetry delivery without deleting the Azure resources",
+        "docs": "https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting",
+        "reachable": true,
+        "segments": [
+          "Universal Print",
+          "Logs and alerts",
+          "Overview",
+          "Disable Logs and Alerts"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Who can read the Log Analytics workspace that holds the print telemetry",
+        "docs": "https://learn.microsoft.com/azure/azure-monitor/logs/manage-table-access",
+        "reachable": true,
+        "segments": [
+          "Log Analytics workspaces",
+          "Access control",
+          "Add role assignment"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Who can read the Log Analytics workspace that holds the print telemetry",
+        "docs": "https://learn.microsoft.com/powershell/module/az.resources/new-azroleassignment",
+        "reachable": true,
+        "token": "New-AzRoleAssignment",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "How long print job records are kept in the workspace",
+        "docs": "https://learn.microsoft.com/azure/azure-monitor/logs/data-retention-configure",
+        "reachable": true,
+        "segments": [
+          "Log Analytics workspaces",
+          "Tables",
+          "Manage table",
+          "Data retention settings"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "How long print job records are kept in the workspace",
+        "docs": "https://learn.microsoft.com/powershell/module/az.operationalinsights/update-azoperationalinsightstable",
+        "reachable": true,
+        "token": "Update-AzOperationalInsightsTable",
+        "found": true
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "Daily data volume limit for the workspace",
+        "docs": "https://learn.microsoft.com/azure/azure-monitor/logs/daily-cap",
+        "reachable": true,
+        "segments": [
+          "Log Analytics workspaces",
+          "Usage and estimated costs",
+          "Daily Cap"
+        ],
+        "missing": []
+      },
+      {
+        "index": 5,
+        "side": "api",
+        "governs": "Daily data volume limit for the workspace",
+        "docs": "https://learn.microsoft.com/azure/azure-monitor/app/create-workspace-resource",
+        "reachable": true,
+        "token": "az monitor log-analytics",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

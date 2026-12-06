@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
-  notes: "Microsoft's Copilot overview describes a Basic experience in PowerPoint without the Microsoft 365 Copilot add-on licence and a full experience with it. Work IQ is available to licensed users in all Microsoft 365 Copilot experiences. A rule specific to this feature is not yet published."
+  notes: "Microsoft's service description requires a Microsoft 365 Copilot licence for Edit with Copilot in PowerPoint; the release notes identify creating presentations from Work IQ as an Edit with Copilot operation. Work IQ is available to licensed users in all Microsoft 365 Copilot experiences."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["powerpoint","m365-copilot","work-iq","licensing"]
 sources:
@@ -27,6 +27,9 @@ sources:
     kind: "roadmap"
   - title: "Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes"
+    kind: "learn"
+  - title: "Microsoft Copilot (service description)"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
     kind: "learn"
   - title: "Work IQ overview"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/"
@@ -44,7 +47,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
     kind: "learn"
 videos: []
-related: ["work-iq","m365-copilot-reference-a-teams-meeting-or-chat-when-creating-a-presentation-with-ag-555883","m365-copilot-reference-files-saved-in-sharepoint-libraries-and-onedrive-folders-whe-555894","m365-copilot-attach-and-reference-an-image-when-creating-a-presentation-with-copilo-555882"]
+related: ["work-iq","m365-copilot-reference-files-saved-in-sharepoint-libraries-and-onedrive-folders-whe-555894","m365-copilot-attach-and-reference-an-image-when-creating-a-presentation-with-copilo-555882"]
 controls:
   - governs: "Which users hold the Microsoft 365 Copilot licence"
     scope: "user"
@@ -59,7 +62,7 @@ controls:
     note: "Needs at least the License Administrator or User Administrator role. Existing licence control; its page does not mention this feature."
 confidence: "medium"
 created: "2026-11-25"
-updated: "2026-11-25"
+updated: "2026-12-06"
 roadmapModified: "2026-04-21T23:00:01"
 changes:
   - date: "2026-11-25"
@@ -76,19 +79,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Corrected licensing: Microsoft's service description requires a Microsoft 365 Copilot licence for Edit with Copilot in PowerPoint, which the release notes tie to creating presentations from Work IQ; removed the Basic-experience question."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 51
-  confirmed: 50
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "6b4b30e7e98b4453031224d8c7af33ed"
+  contradicted: 0
+  attempts: 0
+  hash: "edb46b167fa23d7326eb122dffc7ac1e"
 ---
 
 ## What's changing
@@ -130,11 +137,11 @@ Microsoft has not stated what happens on arrival or whether an administrator has
 
 **Meter.** The same Work IQ page says usage-based billing applies to custom and third-party agents, and that Work IQ API access is independent of Microsoft 365 Copilot licensing. The roadmap item describes no meter for this feature.
 
-**Not yet published.** A licence or credit rule specific to Agent Mode in PowerPoint is not yet published at the time of writing (November 2026), including whether users on the Basic experience can use the Work IQ option. Indirect costs are admin time to review permissions and user communication.
+**Licence for this feature.** Microsoft's service description requires a Microsoft 365 Copilot licence for Edit with Copilot in PowerPoint; the release notes identify creating presentations from Work IQ as an Edit with Copilot operation. A credit rule specific to Agent Mode in PowerPoint is not yet published at the time of writing (December 2026). Indirect costs are admin time to review permissions and user communication.
 
 ## Scope
 
-- **Users and licences:** Microsoft 365 Copilot licensed users are the clear audience; whether Basic-experience users get the Work IQ option is not stated.
+- **Users and licences:** Microsoft's service description requires a Microsoft 365 Copilot licence for Edit with Copilot in PowerPoint; the release notes identify creating presentations from Work IQ as an Edit with Copilot operation.
 - **Roles:** assigning licences needs at least the License Administrator or User Administrator role.
 - **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant) only.
 - **Platform:** this item is Web. Mac is roadmap item 555872.
@@ -174,18 +181,11 @@ The one row is the existing way to decide who holds the Microsoft 365 Copilot li
 ## Open questions
 
 - Does Microsoft provide an admin setting that turns off creating presentations from Work IQ in Agent Mode, separate from the Copilot licence? Watch the Microsoft 365 Copilot release notes and Message center.
-- Can users on the Microsoft 365 Copilot (Basic) experience use the Work IQ option, or only users with the add-on licence?
 - Where are generated presentations saved, and which sensitivity labels apply to content gathered from labelled files?
 - Which Work IQ sources does Agent Mode in PowerPoint use, and are SharePoint sites excluded through Restricted Content Discovery left out of the results?
 
 <!-- rationale
 risk: Medium. The feature gathers a user's files, meetings and emails into new slides, and Microsoft says Work IQ requests run in that user's context, so existing permissions decide what can be exposed.
-cost: Low. The roadmap item names no meter or price; the known cost is the Microsoft 365 Copilot licence Microsoft ties to the full Copilot experience in PowerPoint, plus admin time. A licence rule specific to this feature is not yet published.
+cost: Low. The roadmap item names no meter or price; the known cost is the Microsoft 365 Copilot licence Microsoft ties to the full Copilot experience in PowerPoint, plus admin time.
 impact: Medium. People who use Copilot in PowerPoint on the web see it directly; the roadmap item lists the Web platform and Worldwide (Standard Multi-Tenant) only.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Not yet published; Scope; Open questions; rationale: cost / licensing: A licence rule for Agent Mode in PowerPoint is not published, including whether Basic-experience users can use the Work IQ option. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote^2^ | Yes ... ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace the licence-unknown wording and the Basic-entitlement open question with: 'Microsoft's service description requires a Microsoft 365 Copilot licence for Edit with Copilot in PowerPoint; the release notes identify creating presentations from Work IQ as an Edit with Copilot operation.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot alongside the already cited release notes. Keep the included model and the narrower unpublished feature-specific credit-rate statement. Remove 'whether Basic-experience users get the Work IQ option is not stated' from Scope and 'A licence rule specific to this feature is not yet published' from the cost rationale. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

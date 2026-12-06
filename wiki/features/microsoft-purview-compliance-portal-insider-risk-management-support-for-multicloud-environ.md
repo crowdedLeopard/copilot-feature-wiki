@@ -109,15 +109,17 @@ changes:
     note: "Corrected after the independent check: removed a wrong statement that the Get started page names no plan, narrowed the threshold and billing wording, dropped a one-sided indicator sentence and added the Defender get-started route."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 63
+  claims: 71
+  confirmed: 69
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -222,10 +224,10 @@ cost: Variable. Learn says Insider Risk Management cloud indicators are billed p
 impact: Low. Administrators and Insider Risk Management analysts configure and review it; it changes nothing until an admin enables the indicators.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance: At rollout; Governance controls table / admin-path: Cloud indicators are configured in the Microsoft Purview portal at Insider Risk Management > Settings > Policy indicators. | Found: In Insider Risk Management, go to Settings > Policy indicators ... Policy indicators are organized into two tabs: ... Built-in indicators | Fix: The path reaches the correct settings page but stops before its tab. Extend it to 'Insider Risk Management > Settings > Policy indicators > Built-in indicators', retaining the note that cloud storage and cloud service indicators are there, as documented at https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist's instruction to review the Insider Risk Management pay-as-you-go report has no corresponding controls row. | Found: Review the pay-as-you-go usage report in Insider Risk Management Reports ... [The table has rows for global indicators, app connections, Usage center and role groups, but not this report.] | Fix: The After rollout instruction to review the pay-as-you-go usage report has no matching controls-table row. Remove that checklist bullet to align the checklist with the existing table; do not add a control row as part of this correction.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist's instruction to add policy indicators and configure their thresholds has no corresponding policy-level controls row. | Found: Add the indicators to a data theft or data leaks policy and set thresholds deliberately to tune alert volume. [The indicator row governs global availability, not policy-level selection and thresholds.] | Fix: The At rollout instruction to add indicators to a policy and set thresholds has no matching policy-level control row. Remove that checklist bullet to align the checklist with the existing table; do not add a control row as part of this correction.
+- [supported, minor] controls[0].ui; Governance guidance: At rollout; Governance controls table / admin-path: The Purview portal path to cloud indicator settings is Insider Risk Management > Settings > Policy indicators. | Found: In the Microsoft Purview portal, go to Insider Risk Management > Settings > Policy indicators. ... Policy indicators are organized into two tabs: ... Built-in indicators | Fix: Extend the path in controls[0].ui, the rendered table and the At rollout instruction to 'Insider Risk Management > Settings > Policy indicators > Built-in indicators', as documented at https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist's policy-level indicator and threshold instruction has no corresponding policy-level control row. | Found: Add the indicators to a data theft or data leaks policy and set thresholds deliberately to tune alert volume. [The indicator row governs global availability; the other rows cover app connections, usage and role membership.] | Fix: Remove the At rollout bullet 'Add the indicators to a data theft or data leaks policy and set thresholds deliberately to tune alert volume.' It has no corresponding policy-level controls-table row; do not add a row as part of this correction.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist's instruction to review the Insider Risk Management pay-as-you-go report has no corresponding report control row. | Found: Review the pay-as-you-go usage report in Insider Risk Management Reports for the indicators driving most usage ... [The table has global indicators, app connections, Usage center and role groups, but no Insider Risk Management Reports row.] | Fix: Remove the After rollout bullet 'Review the pay-as-you-go usage report in Insider Risk Management Reports for the indicators driving most usage, and turn off app indicators that add cost without useful alerts.' It has no corresponding report row; do not add a row as part of this correction.
 -->

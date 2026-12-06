@@ -137,18 +137,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-06"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
+  claims: 71
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "eb7d1cc3b9ab84fc9465786ec696323a"
 ---
 
@@ -251,10 +253,13 @@ cost: Medium. Users need a Teams Premium licence for the Queues app and a Micros
 impact: Low. Only calling reps and supervisor leads in call queues, with the right licences and recorded calls, will see it; most Teams users are unaffected.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].api; controls[1].note; Governance controls: automatic recording row / command: Set-CsCallQueue -Identity <Guid> -AutoRecordingTemplateId <String> is presented as an unqualified recording-template assignment operation. | Found: Voice applications private preview customers only. Saving a call queue configuration through Teams admin center will remove this setting. The AutoRecordingTemplateId parameter indicates the Auto Recording template to apply to the call queue. | Fix: Keep the call, but add to controls[1].note and the rendered recording row: 'The PowerShell reference restricts -AutoRecordingTemplateId to Voice applications private-preview customers and says saving the queue through Teams admin center removes this setting. The setup page separately says automatic recording can be configured via PowerShell; these Microsoft pages disagree.' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue
+- [contradicted, blocker] controls[3].api; Governance controls: Queues availability row / absence: Automation controlling whether the Queues app is available in the Teams client is not yet documented. | Found: This cmdlet allows administrators to modify app state, availability and installation status by adding or removing users and groups or changing assignment type or installation status. ... -Id ... Application ID of Microsoft Teams app. ... -AppAssignmentType ... Noone | Fix: Narrow controls[3].governs and its rendered label to 'Org-wide default availability of Microsoft apps, including the Queues app'. Keep api null for that specific org-wide toggle, and add to its note: 'Per-app availability is separately scriptable in app-centric management using Update-M365TeamsApp -Id <app id> -AppAssignmentType Noone; this does not set the org-wide Microsoft apps toggle.' Cite https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp and https://learn.microsoft.com/microsoftteams/app-centric-management. | Source: https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls: licence assignment row / command: POST /v1.0/users/{id | userPrincipalName}/assignLicense assigns or removes user licences. | Found: POST /users/{id | userPrincipalName}/assignLicense ... addLicenses ... licenses to add. ... removeLicenses ... licenses to remove. | Fix: Keep the call unchanged. Add to controls[0].note: 'The request body uses addLicenses to assign licences and removeLicenses to remove them.' | Source: https://learn.microsoft.com/graph/api/user-assignlicense
-- [supported, minor] controls[3].note; Risk assessment: Change & support; Governance controls / behaviour: Turning off Microsoft apps disables Queues together with Insights and Tasks rather than disabling Copilot alone. | Found: You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks. | Fix: Retain the cited Queues guidance, but add: 'Microsoft's app-centric management guidance qualifies this: org-wide app settings do not override app availability individually saved for Specific users and groups, Everyone or No one.' Cite https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability alongside the Queues page. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
-- [supported, minor] Governance guidance: Before rollout, automatic recording bullet / admin-path: Teams admin center > Voice > Call queue is the starting page for checking automatic recording. | Found: go to Voice > Call queue. Select the call queue you want to have automatic recording for. On the Templates tab, scroll to find the Automatic recording template section. | Fix: Expand the parenthetical path to 'Teams admin center > Voice > Call queue > call queue > Templates > Automatic recording template', matching controls[1].ui. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic
+- [supported, minor] controls[0].api; Governance controls: licence assignment row / command: POST /v1.0/users/{id | userPrincipalName}/assignLicense assigns or removes user licences. | Found: POST /users/{id | userPrincipalName}/assignLicense ... addLicenses ... licenses to add. ... removeLicenses ... licenses to remove. | Fix: Keep the call unchanged. Add to controls[0].note and its rendered table note: 'The request body uses addLicenses to assign licences and removeLicenses to remove them.' | Source: https://learn.microsoft.com/graph/api/user-assignlicense
+- [supported, minor] controls[3].note; Risk assessment: Change & support; Governance controls / behaviour: Turning off Microsoft apps turns off Queues, Insights and Tasks, rather than disabling Copilot alone. | Found: You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks. | Fix: Retain this cited guidance, but qualify controls[3].note and the matching prose: 'For app-centric management, org-wide app settings do not override apps whose availability was individually saved for Specific users and groups, Everyone or No one.' Cite https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
+- [supported, minor] Governance guidance: Before rollout, automatic recording bullet / admin-path: Teams admin center > Voice > Call queue is the starting page for reviewing queue automatic recording. | Found: go to Voice > Call queue. ... Select the call queue you want to have automatic recording for. ... On the Templates tab, scroll to find the Automatic recording template section. | Fix: Expand the parenthetical path to 'Teams admin center > Voice > Call queue > call queue > Templates > Automatic recording template', matching controls[1].ui. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic
 -->

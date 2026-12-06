@@ -1,0 +1,693 @@
+{
+  "slug": "m365-copilot-support-for-summarization-of-very-long-documents",
+  "roadmapId": 478645,
+  "title": "Word: Copilot summarises very long documents, up to about 1,500,000 words",
+  "status": "verified-with-gaps",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 50,
+    "confirmed": 49,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 6
+  },
+  "summary": "The roadmap facts, connected-experiences policy and Copilot DLP command are supported. Minor corrections should keep the length increase attributed to the roadmap, qualify the automatic-summary description and make the DLP route and monitoring guidance clearer.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "Copilot in Word can summarise documents up to about 1,500,000 words.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot in Word can summarize documents up to about 1,500,000 words or 3,000 pages.",
+      "severity": "minor",
+      "fix": "In the summary use 'The roadmap plans Word desktop summaries of up to about 1,500,000 words or 3,000 pages, shown at the top of the document.' In Before rollout replace 'Copilot can now summarise documents of up to about 3,000 pages' with 'the roadmap plans summaries of documents up to about 3,000 pages'."
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap describes summaries of documents up to about 3,000 pages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot in Word can summarize documents up to about 1,500,000 words or 3,000 pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap says the summary will be available at the top of the document.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This summary will be available on top of the document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is May CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; summary; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "Desktop is the record's only listed platform, with no web or mobile entry.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The record was last modified in June 2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-06-05T23:00:34\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; Why it matters; Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes a larger summarisation limit, not a new identity, connection or permission.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot in Word can summarize documents up to about 1,500,000 words or 3,000 pages. This summary will be available on top of the document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes a summary and does not describe Copilot changing the document.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot in Word can summarize documents up to about 1,500,000 words or 3,000 pages. This summary will be available on top of the document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this specific 1,500,000-word summarisation capability yet.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word 1,500,000 words summarization licence price default saved file summary. Read 2025 and archived Copilot release notes, Copilot overview and Support's document-length guidance; no passage describes that specific summary limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "July 2024 release notes recorded an earlier increase to approximately 80,000 words for Word summaries in chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes-archive",
+      "quote": "Summarize longer documents in chat ... Copilot in Word can now summarize longer documents, with the upper limit increased to about four times more words (approx. 80k words).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "July 8, 2025 release notes describe Copilot automatically generating a summary in the Word window on document open.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "July 8, 2025 ... Automatic summary of documents on file-open in Word ... When users open a document, Copilot generates a summary in the Word window.",
+      "severity": "minor",
+      "fix": "After this historical release-note statement add: 'The current support page qualifies this: automatic summaries only show as open with a Microsoft Copilot (work) licence and a document saved in OneDrive or SharePoint; elsewhere users see an option to generate a summary.' Cite https://support.microsoft.com/office/create-a-summary-of-your-document-with-copilot-in-word-79bb7a0a-3bf7-41fe-8c09-56f855b669bf."
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can hide the automatic summary described in the July 2025 release notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "You can hide the summary or open the Copilot chat pane to ask specific questions about the document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not explained how the 1,500,000-word limit relates to the documented automatic summary.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot in Word long document summary 1500000 words 3000 pages default summary hide licensing. Read the release notes, Create a summary of your document with Copilot in Word, and How reference and document lengths affect Copilot responses; no explicit linkage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default on arrival for the specific long-document limit is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word 1,500,000 words summarization licence price default saved file summary. Read roadmap, 2025 release notes and Word summary support page; automatic-summary conditions are documented, but not the rollout default for this specific length increase.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot in Word summarises the document the user has open.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "When users open a document, Copilot generates a summary in the Word window. You can hide the summary or open the Copilot chat pane to ask specific questions about the document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot only surfaces organisational data that individual users have at least view permission to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-privacy",
+      "quote": "Microsoft Copilot only surfaces organizational data to which individual users have at least view permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot honours user usage rights for content encrypted with Microsoft Purview Information Protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-privacy",
+      "quote": "When you have data that's encrypted by Microsoft Purview Information Protection, Microsoft Copilot honors the usage rights granted to the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "Copilot-location DLP sensitivity-label exclusions disable Word skills for labelled open files and protect their contents from summarisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "When a file is open in Word, Excel, or PowerPoint and has a sensitivity label for which DLP policy is configured to prevent processing by Microsoft 365 Copilot and Copilot Chat, the skills in these apps are disabled.",
+      "severity": "minor",
+      "fix": "Qualify the statement that Word skills are disabled with: 'Certain experiences that do not reference file content or do not use large language models are not currently blocked in the user experience.' This qualification does not alter the documented block on processing labelled content for summaries."
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "The Copilot DLP content-processing policy is evaluated at file open in Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "In Word, Excel, and PowerPoint the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy to prevent Copilot from processing content is evaluated at file open.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A sensitivity label applied mid-session is enforced by the Copilot DLP policy the next time the file opens.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "If a sensitivity label is applied mid-session, the policy will be enforced starting the next time the file is opened.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Copilot DLP policy scoping follows the user submitting the prompt, not the file owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP policy scoping for Microsoft 365 Copilot, Copilot Chat, and Cowork is based on the user who submits the prompt, not the owner of a file or email that the experience accesses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Items excluded from processing can still appear in response citations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Identified items still appear in the citations of the response, but Copilot and Cowork don't access or use the content of the item in the response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Group Policy Management exposes the analyse-content policy under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "If you're using the Group Policy Management tool, all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Setting usercontentdisabled to 2 under HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy disables the analyse-content policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled 2=Disabled ... [HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling content-analysis connected experiences removes Copilot features from Word, Excel, OneNote, Outlook and PowerPoint on Windows, Mac, iOS and Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content ... Microsoft Copilot features won't be available ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
+      "severity": "minor",
+      "fix": "Add 'when running the most current version of those apps' to the Governance controls sentence listing Windows, Mac, iOS and Android, preserving the cited page's version qualification."
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The connected-experiences policy can also be implemented using Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "Content-analysis connected experiences are available when this policy is not configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "If you don't configure this policy setting, these connected experiences will be available to your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The Purview route Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the DLP policy location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on.",
+      "severity": "minor",
+      "fix": "The route reaches the right location but stops before the label-processing rule. Extend it to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content', keeping the note that the last condition and action are configured in a rule."
+    },
+    {
+      "n": 33,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "New-DLPComplianceRule with -Name, -Policy, -AdvancedRule and -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"}) creates the Copilot label-exclusion rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+      "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2]; Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "No separate tenant admin UI or automation switch for long-document summaries or the top-of-document summary is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word disable automatic summary administrator; Copilot Word summary Graph API policy; Word summary Graph PowerShell disable. Read configure-copilot-admin-center, privacy policy reference and Word summary support page; user hiding is documented, no separate tenant switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Basic) users can use Copilot in Word without the Microsoft 365 Copilot add-on licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You don't have the Microsoft 365 Copilot add-on license but can use Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Word document summarisation is among the in-app features listed for Microsoft 365 Copilot (Basic).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) license and experience ... In-app features you can use: Word: Draft, rewrite, and summarize documents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Premium) users have the add-on licence and access to the full Copilot in Word experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You have the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "Both Basic and Premium have features subject to fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) ... Some features are subject to fair use limits. Microsoft 365 Copilot (Premium) is the full add-on licensed experience (some features are subject to fair use limits).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects Word's Basic access without the add-on and Premium access with it, rather than asserting a tier for the new limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps ... Microsoft 365 Copilot (Premium) is the full add-on licensed experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Which licence tier receives the specific 1,500,000-word limit is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word long document summaries billing licensing; Copilot Word 1,500,000 words summarization licence price default saved file summary. Read Copilot overview, service-description excerpt, release notes and Word summary support page; no tier is tied to this precise limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to long-document summaries is published at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot long summaries meter pricing; Copilot Word long document summaries billing licensing. Read Copilot overview and Meters for Microsoft Copilot pay-as-you-go services excerpt; meters cover agents, not this Word summary length increase.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No separate charge for the long-document summary length increase is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word long document summaries billing licensing; Copilot long summaries meter pricing. Read overview, service-description excerpt, pay-as-you-go meters excerpt and Word summary support; no separate price for this limit is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Purview Data Security AI Admin can create or edit DLP policies for the Copilot location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy ... Purview Data Security AI Admin - Role for editing Data Loss Prevention policies related to Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Purview Compliance Administrator is among the roles allowed to create or edit Copilot-location DLP policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location: ... Purview Compliance Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Creating Cloud Policy settings for Microsoft 365 apps requires Office Apps admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "For example, creating Cloud Policy settings for Microsoft 365 apps requires the Office Apps admin role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the specific top-of-document long summary is saved inside the file.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word summary cached shared other users saved document. Read Word summary support page: OneDrive/SharePoint summaries are cached, but it does not say they are saved inside the document; privacy page describes interaction storage, not this file-embedding question.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Data exposure; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether other people opening the file see the same specific long-document summary.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word summary cached shared other users saved document. Read Word summary support page and release notes; they describe automatic generation and caching, not whether another opener sees the same summary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "DLP alerts are supported for the Copilot policy location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP alerts and DLP notifications are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Activity explorer can provide visibility into Copilot-location DLP activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP alerts and Activity explorer visibility follow the administrator's assigned administrative units and permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: After rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist tells readers to review DLP alerts and Activity explorer without a monitoring row in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review DLP alerts and Activity explorer for Copilot-location policy matches on long documents. The controls table lists connected experiences, DLP label exclusion and a separate-summary switch, but no monitoring control.",
+      "severity": "minor",
+      "fix": "Remove the After rollout bullet 'Review DLP alerts and Activity explorer for Copilot-location policy matches on long documents.' This removes the checklist instruction lacking a controls row without adding an unchecked path."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T03:51:21.979Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=478645",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-privacy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes-archive",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Copilot features, including summaries, are available in Word on the device",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "reachable": true,
+        "segments": [
+          "User Configuration",
+          "Policies",
+          "Administrative Templates",
+          "Microsoft Office 2016",
+          "Privacy",
+          "Trust Center",
+          "Allow the use of connected experiences in Office that analyze content"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Copilot features, including summaries, are available in Word on the device",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "reachable": true,
+        "token": "Registry: HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy,",
+        "found": false
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether files with chosen sensitivity labels are excluded from processing by Copilot, including Copilot in Word",
+        "docs": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "reachable": true,
+        "segments": [
+          "Data Loss Prevention",
+          "Policies",
+          "Create policy",
+          "Custom",
+          "Custom policy",
+          "Locations",
+          "Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether files with chosen sensitivity labels are excluded from processing by Copilot, including Copilot in Word",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "New-DLPComplianceRule",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

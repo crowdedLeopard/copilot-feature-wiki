@@ -2,33 +2,50 @@
   "slug": "microsoft-purview-compliance-portal-insider-risk-management-generative-ai-apps-activities",
   "roadmapId": 501538,
   "title": "Microsoft Purview Insider Risk Management: generative AI apps indicators as triggers in Risky AI usage policies",
-  "status": "verified-with-gaps",
-  "date": "2026-11-25",
+  "status": "held",
+  "date": "2026-12-06",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 54,
-    "confirmed": 53,
-    "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 0,
-    "major": 0,
-    "minor": 5
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "1 blocking finding (claim 26)"
+    ]
   },
-  "summary": "The briefing accurately distinguishes the planned triggers from today's documented controls and reports the stale roadmap target as a target. Minor corrections should clarify the app-selection route, narrow the policy-creation row, acknowledge differing trigger documentation and name the published billing meter.",
+  "counts": {
+    "claims": 64,
+    "confirmed": 61,
+    "unconfirmed": 0,
+    "contradicted": 3,
+    "blocker": 1,
+    "major": 0,
+    "minor": 6
+  },
+  "summary": "Hold: the briefing sends administrators to the Users dashboard to manually start risk scoring, but Microsoft documents that action on the Policies dashboard. The roadmap facts and principal controls are supported; smaller corrections are needed to the app-selection route, policy-workflow description and billing explanation.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "front matter: products; title; Scope",
       "type": "record",
-      "claim": "Microsoft plans to support generative AI apps indicators as triggers in Risky AI usage policies.",
+      "claim": "The roadmap product is Microsoft Purview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; title",
+      "type": "record",
+      "claim": "Microsoft plans to support generative AI apps indicators as triggers in the Risky AI usage policy.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "With this update, the generative AI apps indicators will be supported as triggers in Risky AI usage policy.",
@@ -36,10 +53,10 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "What's changing; Why it matters",
+      "n": 3,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Triggers define the conditions that bring a user into policy scope.",
+      "claim": "Triggers let customers define the conditions for bringing a user into policy scope.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "With triggers, customers can define the conditions for bringing the user into the scope of a policy",
@@ -47,10 +64,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "What's changing",
       "type": "record",
-      "claim": "The generative AI apps indicators determine the risk score.",
+      "claim": "Generative AI apps indicators determine the risk score.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "while the generative AI apps indicators are used to determine risk score.",
@@ -58,7 +75,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -69,10 +86,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: targetDate; What's changing; changes; Open questions",
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The target is January CY2026, earlier than the 25 November 2026 run date.",
+      "claim": "The roadmap target is January CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2026\"",
@@ -80,10 +97,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap publishes no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -91,7 +108,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: clouds; summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC, GCC High and DoD.",
@@ -102,10 +119,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The listed platform is Web.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -113,10 +130,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The listed release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -124,19 +141,8 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: products; Scope",
-      "type": "record",
-      "claim": "The product is Microsoft Purview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Purview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 11,
-      "where": "front matter: roadmapModified; What's changing",
+      "where": "What's changing; front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap record was last modified in September 2025.",
       "status": "supported",
@@ -147,97 +153,174 @@
     },
     {
       "n": 12,
-      "where": "What's changing; controls[1].note; Governance controls; Risk assessment",
-      "type": "absence",
-      "claim": "Learn does not yet describe setup of generative AI apps indicators as Risky AI usage triggers.",
+      "where": "What's changing; Risk assessment: Change & support; changes",
+      "type": "record",
+      "claim": "The January CY2026 target predates the briefing's 25 November 2026 writing date.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management 501538 triggers; generative AI apps triggers Risky AI usage default existing policies. Opened policy templates, policy indicators and configure; Risky AI usage has a blank triggers cell and no setup steps.",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "absence",
-      "claim": "The sources do not state what these new triggers do on arrival or whether existing Risky AI usage policies change.",
+      "claim": "Microsoft Learn does not yet describe generative AI apps indicators as triggers for Risky AI usage.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management generative AI apps triggers Risky AI usage default existing policies. Read roadmap, templates, indicators and configure; none states the new triggers' arrival default or changes to existing policies.",
+      "quote": "Searched: Risky AI usage policy generative AI apps indicators triggering events. Opened configure, policy-templates and settings-policy-indicators; Risky AI usage has an empty triggering-events cell and no generative-AI trigger workflow.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Triggering events are prerequisites that determine whether a user is active for a policy.",
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated the default on arrival for the new generative AI triggers.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
-      "quote": "Triggering events are prerequisites that determine if a user is active for an Insider Risk Management policy.",
+      "source": null,
+      "quote": "Searched: Risky AI usage existing policies rollout default generative indicators triggers; Risky AI usage trigger default. Read roadmap, configure, policy-templates and settings-policy-indicators. Existing global-indicator defaults do not state the new trigger default.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "A user without a triggering event is not evaluated unless manually added in the Users dashboard.",
+      "where": "Why it matters; rationale: risk; Open questions",
+      "type": "absence",
+      "claim": "No source states that existing Risky AI usage policies change when these triggers arrive.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
-      "quote": "If you add a user to an Insider Risk Management policy but the user doesn't have a triggering event, the policy doesn't evaluate the user's activity unless you manually add the user in the Users dashboard.",
+      "source": null,
+      "quote": "Searched: Risky AI usage existing policies rollout default generative indicators triggers. Read roadmap, configure, policy-templates and settings-policy-indicators; none describes migration or automatic changes to existing Risky AI usage policies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing",
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Policy indicators determine a risk score once a user is in scope.",
+      "claim": "A triggering event determines whether a user is active for an Insider Risk Management policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "Indicators included in Insider Risk Management policies determine a risk score for an in-scope user.",
+      "quote": "Triggering events: Events that determine if a user is active in an Insider Risk Management policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Generative AI apps indicators analyse prompts and responses to detect risky interactions or sharing of confidential information.",
+      "claim": "Policy indicators determine a risk score for an in-scope user and activate after a triggering event.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "Use these indicators in policies to analyze interactions (prompts and responses) entered into these applications and help detect inappropriate or risky interactions or sharing of confidential information.",
+      "quote": "Indicators included in Insider Risk Management policies determine a risk score for an in-scope user. You enable policy indicators from indicators defined in global settings. The policy indicators activate only after a triggering event occurs for a user.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing",
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The generative AI apps indicators section lists Microsoft Copilot experiences, Enterprise AI apps, Other AI applications and Azure AI Content Safety indicators.",
+      "claim": "Generative AI apps indicators analyse prompts and responses entered into AI applications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "Microsoft Copilot experiences; Enterprise AI apps; Other AI applications; Azure AI Content Safety indicators",
+      "quote": "Use these indicators in policies to analyze interactions (prompts and responses) entered into these applications",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "These indicators help detect risky interactions or sharing of confidential information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "help detect inappropriate or risky interactions or sharing of confidential information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn lists Microsoft Copilot experiences as a generative AI apps indicator category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "Microsoft Copilot experiences: Support for user interactions in Copilot in Microsoft Fabric, Microsoft Security Copilot, Microsoft Copilot Studio, any connected or cloud AI application.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn lists Enterprise AI apps as a generative AI apps indicator category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "Enterprise AI apps: Non-Copilot AI applications connected using Microsoft Entra and Microsoft Purview Data Map connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn lists Other AI applications as a generative AI apps indicator category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "Other AI applications: AI applications that users in your organization discover from their browser activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn lists Azure AI Content Safety indicators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "Azure AI Content Safety indicators: Support for Communication Compliance indicators to identify prompts and responses matching classifiers provided by Azure AI Content Safety",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "The indicator settings page says triggering events are customisable only for Data leaks and Data leaks by priority users, not Risky AI usage.",
+      "claim": "The indicator settings page says only Data leaks and Data leaks by priority users have customisable triggering events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "You can only modify triggering events for policies created from the Data leaks or Data leaks by priority users templates. Policies created from all other templates don't have customizable triggering indicators or events.",
       "severity": "minor",
-      "fix": "Keep the attribution to the indicator settings page, then add: 'The Get started workflow also documents Communication Compliance and HR trigger options for Data leaks by risky users and Security policy violations by risky users; it still gives no Risky AI usage trigger setup.' Cite https://learn.microsoft.com/purview/insider-risk-management-configure."
+      "fix": "Retain the attribution to the indicator settings page and add: 'The Get started workflow also documents Communication Compliance and HR trigger options for Data leaks by risky users and Security policy violations by risky users; it still gives no generative AI apps trigger setup for Risky AI usage.' The cited https://learn.microsoft.com/purview/insider-risk-management-configure documents those options."
     },
     {
-      "n": 20,
+      "n": 25,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "A user without a triggering event is not evaluated by the policy unless an administrator manually starts scoring.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "This action starts assigning risk scores to their activity and bypasses the requirement for a user to have a triggering indicator, like a DLP policy match or an Employment End Date from the HR Connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters",
+      "type": "admin-path",
+      "claim": "Administrators manually add users for risk scoring in the Users dashboard.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
+      "quote": "Use Start scoring activity for users on the Policies tab to manually add one or more users to one or more insider risk policies for a specific amount of time.",
+      "severity": "blocker",
+      "fix": "Replace 'unless an administrator adds them manually in the Users dashboard' with 'unless an administrator uses Start scoring activity for users on the Policies dashboard'. The documented route is Microsoft Purview portal > Insider Risk Management > Policies > policy > Start scoring activity for users at https://learn.microsoft.com/purview/insider-risk-management-policies#immediately-start-scoring-user-activity."
+    },
+    {
+      "n": 27,
       "where": "Why it matters; Risk assessment: Autonomy & actions",
       "type": "applicability",
-      "claim": "Detection by the Risky AI usage policy contributes to user risk scoring in Adaptive Protection.",
+      "claim": "Risky AI usage detection contributes to user risk scoring in Adaptive Protection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
       "quote": "Detection of risky activity by this policy also contributes to the user risk scoring in Adaptive Protection.",
@@ -245,10 +328,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Risk assessment: Security & identity; Scope; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "The Risky AI usage template requires the Microsoft Insider risk extension on Edge or Microsoft Purview extension on Chrome on user devices.",
+      "n": 28,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "behaviour",
+      "claim": "Risky AI usage requires the Microsoft Insider risk extension on Edge or Microsoft Purview extension on Chrome on user devices.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
       "quote": "When using this template, you must configure the Microsoft Insider risk extension (on Microsoft Edge browser) or Microsoft Purview extension (on Chrome browser) on the user devices.",
@@ -256,20 +339,20 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 29,
       "where": "Scope",
-      "type": "applicability",
-      "claim": "The Risky AI usage prerequisites include at least one browsing indicator selected in the policy.",
+      "type": "behaviour",
+      "claim": "Risky AI usage requires at least one browsing indicator selected in the policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
-      "quote": "Risky AI usage ... At least one browsing indicator selected in the policy",
+      "quote": "At least one browsing indicator selected in the policy",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 30,
       "where": "Scope",
-      "type": "applicability",
+      "type": "behaviour",
       "claim": "An HR connector is optional for the Risky AI usage template.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
@@ -278,9 +361,9 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 31,
       "where": "Scope",
-      "type": "applicability",
+      "type": "behaviour",
       "claim": "A Communication Compliance policy is optional for the Risky AI usage template.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-policy-templates",
@@ -289,21 +372,32 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 32,
       "where": "Scope",
       "type": "absence",
-      "claim": "Additional prerequisites introduced by the new triggers are not documented.",
+      "claim": "Additional prerequisites introduced by generative AI apps triggers are not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Risky AI usage triggers prerequisites; Insider Risk Management 501538 triggers. Read templates, configure and indicators; prerequisites cover the existing template, not the planned triggers.",
+      "quote": "Searched: Risky AI usage triggers generative prerequisites; Risky AI usage policy generative AI apps indicators triggering events. Opened policy-templates and configure; neither describes prerequisites specific to the new trigger capability.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft has not described trigger data access beyond the existing generative AI apps indicators.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Risky AI usage policy generative AI apps indicators triggering events. Read roadmap, configure, settings-policy-indicators and policy-templates; the roadmap names existing indicators but gives no additional trigger data-access mechanism.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
       "type": "licensing",
-      "claim": "Insider Risk Management requires a supported Microsoft 365 subscription and appropriate user licences.",
+      "claim": "Using Insider Risk Management requires a supported subscription and appropriate licences assigned to users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "To access and use Insider Risk Management, administrators need to verify their organization has a supported subscription and assign the appropriate licenses to users.",
@@ -311,21 +405,43 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "front matter: licensing.model",
+      "n": 35,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The licensing model combines subscription entitlement with pay-as-you-go indicators.",
+      "claim": "The Get started page points to subscription requirements rather than naming a licence specific to this trigger feature.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure#subscriptions-and-licensing",
-      "quote": "This feature uses pay-as-you-go billing or per-user licensing for Microsoft Purview capabilities or both.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "For more information about subscriptions and licensing, see the subscription requirements for Insider Risk Management.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 36,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed: supported subscription licensing and pay-as-you-go for some indicators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
+      "quote": "Some indicators included in Insider Risk Management are only available if you enable the pay-as-you-go billing model for your organization. ... This feature uses pay-as-you-go billing or per-user licensing for Microsoft Purview capabilities or both.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes",
+      "type": "absence",
+      "claim": "No separate licence specific to generative AI apps triggers has been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management generative AI triggers separate price rate licensing. Read configure, settings-policy-indicators and purview-billing-models; these give product and indicator requirements but no separate trigger-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Microsoft Copilot experiences indicator requires pay-as-you-go billing for non-Microsoft 365 AI data.",
+      "claim": "Microsoft Copilot experiences indicators require pay-as-you-go for non-Microsoft 365 AI data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "To use the Microsoft Copilot experiences indicator for non-Microsoft 365 AI data, enable pay-as-you-go billing in your organization.",
@@ -333,10 +449,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 39,
       "where": "Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The Enterprise AI apps indicator requires pay-as-you-go billing.",
+      "claim": "Enterprise AI apps indicators require pay-as-you-go billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "To use the Enterprise AI apps indicator, enable pay-as-you-go billing in your organization.",
@@ -344,10 +460,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 40,
       "where": "Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The Other AI applications indicator requires pay-as-you-go billing.",
+      "claim": "Other AI applications indicators require pay-as-you-go billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "Other AI applications: AI applications that users in your organization discover from their browser activity. ... To use this indicator, enable pay-as-you-go billing in your organization.",
@@ -355,10 +471,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 41,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Detecting risky interactions for Microsoft 365 Copilot data has no pay-as-you-go requirement or charge.",
+      "claim": "Detection of inappropriate or risky interactions for Microsoft 365 Copilot data has no pay-as-you-go requirement or charge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "There aren't any pay-as-you-go billing requirements or charges for Microsoft 365 detecting inappropriate or risky interaction for Microsoft 365 Copilot data.",
@@ -366,10 +482,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[0].note; Cost and licensing",
+      "n": 42,
+      "where": "controls[0].note; Cost and licensing; Governance guidance",
       "type": "behaviour",
-      "claim": "Signals from an app deselected under Choose apps to monitor are not processed.",
+      "claim": "Signals from a deselected app are not processed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "When an app is deselected, signals from that app aren't processed",
@@ -377,10 +493,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 43,
       "where": "controls[0].note; Cost and licensing; Governance guidance",
       "type": "cost",
-      "claim": "No cost is incurred for signals from an app deselected under Choose apps to monitor.",
+      "claim": "No cost is incurred for signals from a deselected app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "When an app is deselected, signals from that app aren't processed and no cost is incurred.",
@@ -388,10 +504,32 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[0].note; Risk assessment: Data exposure; Governance controls",
+      "n": 44,
+      "where": "controls[0].ui; Governance controls table; Risk assessment: Data exposure",
+      "type": "admin-path",
+      "claim": "App selection is reached through Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators > Choose apps to monitor in Microsoft Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "In the Microsoft Purview portal, go to Insider Risk Management > Settings > Policy indicators. ... Expand Generative AI apps indicators. ... For Microsoft Copilot experiences and Enterprise AI apps, select Choose apps to monitor.",
+      "severity": "minor",
+      "fix": "Use 'Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators > Microsoft Copilot experiences > Choose apps to monitor > app'. Add to the note: 'Replace Microsoft Copilot experiences with Enterprise AI apps for the other documented route.' The category is an omitted heading; the final app is selected in the side panel."
+    },
+    {
+      "n": 45,
+      "where": "controls[0].api; Governance controls prose",
+      "type": "absence",
+      "claim": "No PowerShell or API operation for generative AI apps indicator selection is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management Graph API indicators; site:learn.microsoft.com/powershell/module/exchangepowershell InsiderRisk policy indicators. Read settings-policy-indicators and Graph search excerpts; APIs found cover alerts and hunting, not app selection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "This per-app selection applies only to Microsoft Copilot experiences and Enterprise AI apps.",
+      "claim": "Choose apps to monitor applies only to Microsoft Copilot experiences and Enterprise AI apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "For Microsoft Copilot experiences and Enterprise AI apps only, you can review and deselect apps to optimize costs and reduce alert noise.",
@@ -399,29 +537,7 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[0].ui; Governance controls table; Risk assessment: Data exposure",
-      "type": "admin-path",
-      "claim": "App selection is reached in Microsoft Purview portal through Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators > Choose apps to monitor.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "Expand Generative AI apps indicators. ... For Microsoft Copilot experiences and Enterprise AI apps, select Choose apps to monitor. ... From the side panel, you can select or clear the checkbox for each app",
-      "severity": "minor",
-      "fix": "Use 'Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators > Microsoft Copilot experiences > Choose apps to monitor > app' for the Copilot route; state in the note that replacing 'Microsoft Copilot experiences' with 'Enterprise AI apps' gives the other documented route. The omitted category is a heading, not a separately documented selection."
-    },
-    {
-      "n": 36,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No PowerShell or API operation is documented for generative AI apps indicator selection.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: generative AI apps indicators PowerShell API; Insider Risk Management policy indicators configure PowerShell New-InsiderRiskPolicy Set-InsiderRiskPolicy Microsoft Graph API. Read indicator settings and configure; results give portal controls, not a setting operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
+      "n": 47,
       "where": "controls[1].ui; Governance controls table; Governance guidance: At rollout",
       "type": "admin-path",
       "claim": "Insider Risk Management > Policies > Create policy opens the policy workflow in Microsoft Purview portal.",
@@ -429,24 +545,35 @@
       "source": "https://learn.microsoft.com/purview/insider-risk-management-configure",
       "quote": "Go to the Insider Risk Management solution. ... Select Policies in the left navigation. ... Select Create policy to open the policy workflow.",
       "severity": "minor",
-      "fix": "Keep the documented path and narrow the row's governs text to 'Opening the Insider Risk Management policy creation workflow'. Create policy opens creation, not editing, and the row already states that Risky AI usage trigger setup is undocumented."
+      "fix": "Keep the path and change the row's governs text to 'Opening the Insider Risk Management policy creation workflow'. It stops at the documented entry to creation, not editing or the trigger control; retain the note that Risky AI usage trigger setup is undocumented."
     },
     {
-      "n": 38,
-      "where": "controls[1].api; Governance controls",
+      "n": 48,
+      "where": "controls[1].api; Governance controls prose",
       "type": "absence",
-      "claim": "Learn documents no PowerShell or API operation for creating or editing Insider Risk Management policies.",
+      "claim": "No PowerShell or API operation to create or edit Insider Risk Management policies is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management policy PowerShell cmdlet; policy indicators configure PowerShell New-InsiderRiskPolicy Set-InsiderRiskPolicy Microsoft Graph API. Opened configure and policies; results document portal workflows and case/user automation, not policy CRUD.",
+      "quote": "Searched: Insider Risk Management policy management Security Compliance PowerShell New policy Set policy API; Insider Risk Management Graph API indicators. Read configure, policies and API search excerpts; documented APIs cover incident/alert data, not policy creation or editing.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 49,
+      "where": "controls[1].note; Governance controls; Governance guidance: At rollout; Open questions",
+      "type": "absence",
+      "claim": "A generative AI apps trigger configuration step for Risky AI usage is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Risky AI usage policy generative AI apps indicators triggering events. Read configure Step 6, policy-templates and settings-policy-indicators. Triggers for this policy documents other templates; no generative AI apps trigger step is given for Risky AI usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Microsoft Purview portal > Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users is the route to role-group membership.",
+      "claim": "Role membership is configured at Settings > Roles and groups > Roles groups > Insider Risk Management > Edit > Choose users in Microsoft Purview portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "Select Settings ... select Roles and groups, then select Roles groups ... Select the Insider Risk Management role group, then select Edit. ... Select Choose users",
@@ -454,32 +581,32 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 51,
       "where": "controls[2].api; Governance controls table",
       "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management\" -Member \"<user-UPN>\" adds a user to the role group through Security & Compliance PowerShell.",
+      "claim": "Add-RoleGroupMember -Identity \"Insider Risk Management\" -Member \"<user-UPN>\" adds the user to that role group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... -Identity ... Applicable: ... Security & Compliance ... -Member ... User ID or user principal name (UPN)",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[2].note; Risk assessment: Security & identity; Governance controls; Governance guidance",
+      "n": 52,
+      "where": "controls[2].note; Risk assessment: Security & identity; Governance controls",
       "type": "role",
       "claim": "The Insider Risk Management and Insider Risk Management Admins role groups can configure policies and settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | ... | Configure policies and settings | Yes | Yes | No | No | No | No |",
+      "quote": "| Actions | Insider Risk Management | Insider Risk Management Admins | ... | Configure policies and settings | Yes | Yes |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 53,
       "where": "controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "Role-group permissions can take up to 30 minutes to apply.",
+      "claim": "Role-group permission changes can take up to 30 minutes to apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
       "quote": "After configuring your role groups, it might take up to 30 minutes for the role group permissions to apply to assigned users across your organization.",
@@ -487,29 +614,18 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 54,
       "where": "controls[3].ui; Governance controls table; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "Usage center > Pay-as-you-go in Microsoft Purview portal displays pay-as-you-go usage.",
+      "claim": "Usage center > Pay-as-you-go in Microsoft Purview portal shows pay-as-you-go usage, including Insider Risk Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-usage",
-      "quote": "The Usage center in the Microsoft Purview portal helps you understand and manage your usage for both billing models. ... To access the Usage center > Pay-as-you-go",
+      "quote": "To access the Usage center > Pay-as-you-go ... pages ... The Usage center provides detailed information on Total Units Used about your pay-as-you-go billing usage by feature and by workload. ... | Insider Risk Management | No | Yes |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[3].api",
-      "type": "absence",
-      "claim": "No automation equivalent is documented for the Usage center Insider Risk Management usage surface.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview Usage center Insider Risk Management pay as you go usage API PowerShell. Read Usage center and billing models; results describe portal usage and Insider Risk Management reports, not a corresponding automation operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
+      "n": 55,
       "where": "controls[3].note; Cost and licensing",
       "type": "behaviour",
       "claim": "Usage center is in preview.",
@@ -520,10 +636,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 56,
       "where": "controls[3].note; Cost and licensing",
-      "type": "behaviour",
-      "claim": "Usage center lists Insider Risk Management as a pay-as-you-go feature that is not pausable.",
+      "type": "cost",
+      "claim": "Insider Risk Management is marked as not pausable in Usage center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-usage",
       "quote": "| Feature name | Pausable | Detailed report available | ... | Insider Risk Management | No | Yes |",
@@ -531,65 +647,54 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "front matter: licensing.notes",
+      "n": 57,
+      "where": "controls[3].api",
       "type": "absence",
-      "claim": "No licence specific to using generative AI apps indicators as triggers is published.",
+      "claim": "No equivalent automation operation for Insider Risk Management usage management in Usage center is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Risky AI usage trigger license price; Insider Risk Management generative AI billing GCC GCC High DoD triggers pricing meter. Read configure, templates, indicators and billing models; found general subscription and indicator billing, no trigger-specific entitlement.",
+      "quote": "Searched: Purview Usage center API pay-as-you-go. Read purview-billing-usage and purview-billing-models; results document portal usage reports and billing enablement, not an equivalent Usage center operation for Insider Risk Management.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 58,
       "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
       "type": "absence",
-      "claim": "No price or meter specific to using the indicators as triggers is published.",
+      "claim": "A separate price, rate or meter specifically for using generative AI apps indicators as triggers is not published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management generative AI billing GCC GCC High DoD triggers pricing meter; Risky AI usage trigger license price. Read billing models, Usage center and indicators; a general indicator meter is published, but no separate trigger meter or rate.",
+      "quote": "Searched: Insider Risk Management generative AI triggers separate price rate licensing. Read configure, settings-policy-indicators and purview-billing-models; the general indicator meter is published, but no separate trigger-specific price, rate or meter is named.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 59,
       "where": "Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "The sources do not state whether this pay-as-you-go billing applies in GCC, GCC High and DoD.",
+      "claim": "Microsoft has not stated pay-as-you-go billing applicability for these indicators in GCC, GCC High and DoD.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Insider Risk Management GCC pay-as-you-go; Insider Risk Management generative AI billing GCC GCC High DoD triggers pricing meter. Read billing models, Usage center, indicators and GCC High deployment plan; no government-cloud billing statement found.",
+      "quote": "Searched: Insider Risk Management pay-as-you-go billing government clouds DoD GCC High availability; Insider Risk Management pay-as-you-go GCC. Read billing-models, billing-usage, settings-policy-indicators and GCC High deployment plan; no indicator billing applicability for these clouds found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 60,
       "where": "Scope",
       "type": "absence",
-      "claim": "The GCC High deployment plan's Insider Risk Management rows list neither Risky AI usage nor generative AI apps indicators.",
+      "claim": "The GCC High deployment plan lists Insider Risk Management features but neither Risky AI usage nor generative AI apps indicators.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Risky AI usage and generative AI apps indicators in the opened Plan for Microsoft Purview compliance and risk management solutions - GCC High deployments page. Its full Insider Risk Management table contains neither name.",
+      "quote": "Searched: Insider Risk Management pay-as-you-go billing government clouds DoD GCC High availability. Opened the cited plan-for-microsoft-purview-gcc-high-deployments page and read its full feature table; neither Risky AI usage nor generative AI apps indicators is listed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Microsoft has not described additional data read by these new triggers beyond the documented indicators.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management generative AI apps triggers Risky AI usage default existing policies; Insider Risk Management 501538 triggers. Read roadmap, indicators, templates and configure; no new-trigger data-access mechanism is described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
+      "n": 61,
       "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Policy health reports a warning when a triggering event repeatedly occurs for over 15% of users in a policy.",
+      "claim": "Learn documents a policy health warning when a triggering event repeatedly occurs for over 15% of users in a policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-policies",
       "quote": "| Triggering event is repeatedly occurring for over 15% of users in this policy | All policy templates | Adjust the triggering event to help reduce how often users are brought into the policy scope. |",
@@ -597,30 +702,41 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Governance guidance: Before rollout and After rollout",
-      "type": "consistency",
-      "claim": "The governance checklist and controls table satisfy the standard's requirement to represent every control the checklist asks readers to check.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "'Check that the browser extensions ... are deployed' and 'Review policy health' have no corresponding row; the table covers app selection, policy creation, role membership and Usage center.",
-      "severity": "minor",
-      "fix": "Remove the browser-extension deployment check and the policy-health review bullet from Governance guidance; their factual background may remain in Scope and Risk assessment. Do not add control rows during this correction."
-    },
-    {
-      "n": 54,
+      "n": 62,
       "where": "front matter: cost; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Variable cost is warranted because generative AI policy indicators can incur metered pay-as-you-go charges.",
+      "claim": "Variable cost is warranted because generative AI apps indicators incur metered pay-as-you-go charges.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "| Insider Risk Management | Detect risky behavior for non-Microsoft 365 locations when using Cloud and generative AI policy indicators | Data Security processing unit as measured on a daily basis |",
       "severity": "minor",
-      "fix": "Name the published general meter in Cost and licensing and the cost rationale: 'For non-Microsoft 365 locations using cloud and generative AI policy indicators, Microsoft lists Data Security processing units measured daily; pay-as-you-go charges appear on the monthly Azure bill.' Add https://learn.microsoft.com/purview/purview-billing-models to sources. Keep the narrower absence of a separate trigger-specific rate."
+      "fix": "Name the general meter in Cost and licensing and the cost rationale: 'For non-Microsoft 365 locations using cloud and generative AI policy indicators, Microsoft lists Data Security processing units measured daily; pay-as-you-go charges appear on the monthly Azure bill.' Add https://learn.microsoft.com/purview/purview-billing-models to sources. Retain the narrower absence of a separate trigger-specific rate."
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: Before rollout",
+      "type": "consistency",
+      "claim": "The checklist's browser-extension deployment check is represented in the controls table as the standard requires.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "'Check that the browser extensions the Risky AI usage template needs are deployed to user devices.' The controls table covers app selection, policy creation, role membership and Usage center, but no browser-extension deployment control.",
+      "severity": "minor",
+      "fix": "Remove the browser-extension deployment check from Governance guidance: Before rollout. Keep the supported prerequisite description in Scope and Risk assessment; do not add a control row."
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: After rollout",
+      "type": "consistency",
+      "claim": "The checklist's policy-health review is represented in the controls table as the standard requires.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "'Review policy health for a warning that a triggering event repeatedly occurs for over 15% of users, and adjust the trigger if it does.' The controls table has no policy-health review row.",
+      "severity": "minor",
+      "fix": "Remove the policy-health review bullet from Governance guidance: After rollout. Keep its supported factual background in Risk assessment; do not add a control row."
     }
   ],
   "precheck": {
-    "at": "2026-11-25T04:34:58.529Z",
+    "at": "2026-12-06T03:51:34.611Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -746,5 +862,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-11-25",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

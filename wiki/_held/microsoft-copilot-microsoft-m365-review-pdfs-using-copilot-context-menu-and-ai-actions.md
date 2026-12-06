@@ -94,19 +94,9 @@ changes:
     note: "Corrected the default to on for licensed users and the licensing to included with the Microsoft 365 Copilot licence, citing Microsoft's Copilot in OneDrive support pages; action moved to act-now and the Copilot Chat question removed."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 44 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
-verification:
-  status: "held"
-  date: "2026-12-06"
-  version: 3
-  model: "gpt-6.1-sol"
-  engine: "copilot"
-  claims: 44
-  confirmed: 42
-  unconfirmed: 0
-  contradicted: 2
-  attempts: 3
-  hash: "572e865fafb6e0cebf9eef70b14c617a"
+  - date: "2026-12-06"
+    note: "Corrected Risk assessment: replaced the unconfirmed sensitivity-label point with Microsoft's VIEW and EXTRACT rule for encrypted content, added that Purview Audit logs Copilot interactions without prompt text, and removed the two Open questions on labels and audit."
+version: 4
 ---
 
 ## What's changing
@@ -126,7 +116,8 @@ Microsoft's Copilot in OneDrive FAQ says it is always on for licensed users; not
 ## Risk assessment
 
 **Data exposure**
-- The roadmap describes Copilot explaining text a user selects in a PDF, so expect PDF content the user can already open to be sent to Copilot in a prompt. Confirm with Microsoft whether the sensitivity label and Purview protections you rely on for Copilot apply to this entry point before treating labelled PDFs as covered.
+- The roadmap describes Copilot explaining text a user selects in a PDF, so expect PDF content the user can already open to be sent to Copilot in a prompt. Microsoft says Copilot honors Microsoft Purview sensitivity labels and encryption: where content is encrypted, by a sensitivity label or by Azure Rights Management without a label, the user must have both the VIEW and EXTRACT usage rights for Copilot to summarize or return it.
+- Microsoft Purview Audit automatically logs Copilot interactions, but audit records do not contain prompt or response text; use eDiscovery or Data Security Posture Management (DSPM) for AI to view that text.
 
 **Security & identity**
 - No change documented: Microsoft has not described a new identity, permission or consent model for this feature.
@@ -191,18 +182,9 @@ Licence assignment is shown because it decides who holds the Microsoft Copilot l
 ## Open questions
 
 - Is there a tenant-wide or site-level setting that turns these PDF actions off without removing Copilot elsewhere? Watch the Copilot settings page in the Microsoft 365 admin center and the Set-SPOTenant reference.
-- Do sensitivity labels and Microsoft Purview protections for Copilot stop these actions on labelled PDFs? Watch the Microsoft Purview documentation for Copilot.
-- Are prompts and responses from this menu recorded as Copilot interactions in Purview Audit, like other Copilot use? Watch the Purview Audit documentation.
 
 <!-- rationale
 risk: Medium. Users can put selected PDF text to Copilot from OneDrive and SharePoint on the web, and Microsoft Learn documents no switch for this feature at the time of writing.
 cost: Low. PDF context-menu actions are part of Copilot in OneDrive, and Microsoft says users need a Microsoft 365 Copilot licence to use Copilot in OneDrive and SharePoint; the added cost is admin time to test and brief users.
 impact: Medium. People who review PDFs in OneDrive and SharePoint on the web notice a new Copilot menu; Microsoft says Copilot in OneDrive is always on for licensed users.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Open questions: sensitivity labels / applicability: Whether existing sensitivity-label and Microsoft Purview protections apply to this Copilot entry point remains unconfirmed. | Found: When you have data that's encrypted by Microsoft Purview Information Protection, Microsoft Copilot honors the usage rights granted to the user. This encryption can be applied by sensitivity labels | Fix: Replace the Data exposure sentence beginning 'Confirm with Microsoft whether' with 'Microsoft says Copilot in OneDrive honors usage rights for content encrypted by Microsoft Purview Information Protection, including sensitivity-label encryption.' Remove the sensitivity-label Open question. Cite the existing OneDrive FAQ. The already-cited https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing also states that encrypted content requires both VIEW and EXTRACT usage rights; do not imply that a label by itself blocks Copilot. | Source: https://support.microsoft.com/en-us/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947
-- [contradicted, blocker] Open questions: Purview Audit / applicability: Whether this menu's prompts and responses are recorded as Copilot interactions in Purview Audit remains unconfirmed. | Found: Microsoft Purview Audit automatically logs Copilot interactions. ... Audit records don't contain the text of prompts or responses. To view that text, use eDiscovery or Data Security Posture Management (DSPM) for AI. | Fix: Replace the audit Open question with 'Microsoft Purview Audit automatically logs Copilot interactions, but audit records do not contain prompt or response text; use eDiscovery or DSPM for AI to view that text.' Cite the existing https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing. The reference https://learn.microsoft.com/purview/audit-copilot also explicitly lists OneDrive as a Microsoft 365 Copilot AppHost and CopilotInteraction as the operation. | Source: https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing
 -->

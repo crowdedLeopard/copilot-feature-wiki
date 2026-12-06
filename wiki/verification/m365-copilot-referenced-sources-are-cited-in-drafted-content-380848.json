@@ -1,0 +1,730 @@
+{
+  "slug": "m365-copilot-referenced-sources-are-cited-in-drafted-content-380848",
+  "roadmapId": 380848,
+  "title": "Word for the web: Copilot cites referenced sources in the content it drafts",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "2 blocking findings (claims 40, 41)"
+    ]
+  },
+  "counts": {
+    "claims": 55,
+    "confirmed": 52,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the briefing treats entitlement to referenced-source citations as unpublished, although Microsoft documents the full Word experience for Microsoft 365 Copilot Premium users. The feature-specific mixed licensing model is not established; the DLP path also needs its final action, and the external-email restriction should be identified as preview.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk and impact",
+      "type": "record",
+      "claim": "Copilot includes citations in generated text when drafting from referenced sources.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When drafting content that's based on referenced sources, Copilot includes citations in the text it generates, indicating references to information in the content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "This roadmap item covers Word on the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Word\"], \"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is July CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2025-07-24T23:15:15.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-07-24T23:15:15\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Web citation feature appears among updates released between July 8 and July 22, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Updates released between July 8, 2025, and July 22, 2025. ... Include citations in drafted content [Web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; What's changing; Why it matters; Governance guidance",
+      "type": "default",
+      "claim": "Citations are added automatically when the user drafts from referenced content, without enabling a citation option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot",
+      "quote": "When you draft using referenced content, Copilot automatically adds citations that indicate which sources informed the text.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Generated citations appear inline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot",
+      "quote": "Citations appear inline and link back to the original source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Citations link back to the original referenced source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot",
+      "quote": "Citations appear inline and link back to the original source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users reference files, emails or meetings by typing / followed by the source name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot",
+      "quote": "Type / followed by the name of the file, email, or meeting you want to reference. Select it from the dropdown list, or select Add content to browse available files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope: Sources",
+      "type": "behaviour",
+      "claim": "A single drafting prompt can reference up to 20 items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot",
+      "quote": "You can reference up to 20 items in a single prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Scope: Sources",
+      "type": "behaviour",
+      "claim": "Supported referenced file types include Word, PowerPoint, PDF and TXT.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot",
+      "quote": "Supported file types include Word, PowerPoint, PDF, and TXT files stored in OneDrive or SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope: Sources",
+      "type": "behaviour",
+      "claim": "Referenced files must be stored in OneDrive or SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot",
+      "quote": "Files must be stored in OneDrive or SharePoint, and you must have permission to access them. Files stored only on a local device aren't accessible to Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The prompting user must have permission to access referenced content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "All Microsoft 365 Copilot prompts run in the security context of the user who initiates the prompt. This means for a user to see an item in a prompt response, they must first have the necessary permissions to access the content of the item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "Roadmap item 380841 covers the same citation feature on Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "380841: \"title\": \"Microsoft Copilot (Microsoft 365): Referenced sources are cited in drafted content\", \"platforms\": [\"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Roadmap item 380841 is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "380841: \"status\": \"Rolling out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope: Platforms",
+      "type": "availability",
+      "claim": "Roadmap item 380842 is the Windows desktop citation feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Referenced sources cited in drafted content [Windows] ... Roadmap ID: 380842",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Roadmap item 380842 is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "380842: \"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The roadmap's Rolling out status differs from Learn's listing of the Web feature as released in July 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Updates released between July 8, 2025, and July 22, 2025. ... Include citations in drafted content [Web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft's desktop release notes suggest reviewing generated citations for completeness and accuracy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#december-23,-2025",
+      "quote": "Use Copilot commands to review the generated citations for completeness and accuracy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Generative AI responses are not guaranteed to be 100% factual.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "The responses that generative AI produces aren't guaranteed to be 100% factual.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; controls[0].note; Risk assessment; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "The sensitivity-label DLP restriction applies to Copilot in Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Block files and emails with sensitivity labels from being processed ... This feature is available in Microsoft 365 Copilot, Copilot Chat, Cowork, and Copilot in Word, Excel, and PowerPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; controls[0].note; Risk assessment; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "The DLP sensitivity-label condition prevents Copilot from accessing or using the excluded item's content in a response.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Identified items still appear in the citations of the response, but Copilot and Cowork don't access or use the content of the item in the response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note; Why it matters; Risk assessment; Governance guidance; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Items excluded by a sensitivity-label rule still appear in response citations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Identified items still appear in the citations of the response, but Copilot and Cowork don't access or use the content of the item in the response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The sensitivity-label DLP rule supports stored and actively open file items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "A rule configured to protect items with sensitivity labels ... supports the following content: ... File items, which are stored and items that are actively open.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; Risk assessment: Data exposure",
+      "type": "date",
+      "claim": "Email coverage is for emails sent on or after January 1, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Emails sent on or after January 1, 2025.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Calendar invites are not supported by the sensitivity-label DLP rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Calendar invites aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].note; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "DLP cannot scan the contents of files uploaded directly into prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP can't scan the contents of files that you upload directly into prompts, so evaluation of the uploaded file for sensitive data doesn't occur.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure, external-email bullet",
+      "type": "behaviour",
+      "claim": "The Email is received from > External users condition excludes external emails from grounding, summarisation and citation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Block external email from being processed (preview) ... When the policy detects that an email was received from a sender outside your organization's accepted domains, Copilot excludes that email from grounding, summarization, and citation.",
+      "severity": "minor",
+      "fix": "Replace the bullet with: 'A separate DLP condition, Email is received from > External users (preview), excludes external emails from grounding, summarisation and citation.'"
+    },
+    {
+      "n": 33,
+      "where": "controls[0].ui; Governance controls: rendered table",
+      "type": "admin-path",
+      "claim": "The printed Microsoft Purview portal path reaches the sensitivity-label condition for a Copilot DLP rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... Content contains > Sensitivity labels | Prevent Copilot and Cowork from processing content",
+      "severity": "minor",
+      "fix": "Extend controls[0].ui.path to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content', and match the rendered table. The cited page documents the condition and its supported action; the current path stops before that action."
+    },
+    {
+      "n": 34,
+      "where": "controls[0].api; Governance controls: rendered table",
+      "type": "command",
+      "claim": "The printed New-DLPComplianceRule call creates a Copilot DLP rule blocking labelled content processing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+      "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].ui and api; summary; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no separate admin UI or API switch for citations in Copilot-drafted Word content as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Word referenced sources automatic citations disable admin setting Microsoft Graph citations'; 'site:learn.microsoft.com graph Word Copilot citation settings disable citations'. Read Word training, release notes, Copilot overview and Office web privacy controls; no citation switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Basic) users can use Copilot in Word without the Microsoft 365 Copilot add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You don't have the Microsoft 365 Copilot add-on license but can use Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Basic in-app Word feature list includes drafting, rewriting and summarising documents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "In-app features you can use: ... Word: Draft, rewrite, and summarize documents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Microsoft 365 Copilot add-on gives Premium users the full Copilot in Word experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You have the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Grounding in organisational emails, files and meetings through Microsoft Graph is listed in the Premium experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Premium) ... Grounding responses in organizational data (emails, files, meetings, calendars, teams, or organizational relationships) through Microsoft Graph, Work IQ, Copilot Search, and semantic indexing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published which Copilot licence level includes citations from referenced sources in Word.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You have the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": "blocker",
+      "fix": "Replace the repeated licensing gap with: 'The full Copilot in Word experience is included with Microsoft 365 Copilot (Premium). Microsoft has not explicitly stated whether Microsoft 365 Copilot (Basic) includes citations from referenced sources.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview. Narrow the first Open question to 'Do Microsoft 365 Copilot (Basic) users get citations from referenced sources in Word for the web?'"
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Referenced-source citations have a mixed licensing model.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Copilot Word referenced sources citations Basic Premium license billing meter'; 'Copilot Word citations licensing reference files draft Microsoft 365 Copilot add-on license requirements'. Read Copilot overview, Word training and service description; no mixed entitlement for citations.",
+      "severity": "blocker",
+      "fix": "Set licensing.model to 'included'. Use notes: 'Included in the full Copilot in Word experience with Microsoft 365 Copilot (Premium), according to the Microsoft Copilot overview. Microsoft has not explicitly stated whether Basic users receive citations from referenced sources.' Retain the existing overview citation."
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Meter",
+      "type": "licensing",
+      "claim": "Some Copilot features are subject to fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Some features are subject to fair use limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is published specifically for drafting with citations in Word as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Word drafting citations pricing Copilot Credits meter'; 'Copilot Word referenced sources citations Basic Premium license billing meter'. Read overview and service description; billing results describe agents and other capabilities, not Word's automatic drafting citations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence specific to automatic Word citations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Word citations licensing reference files draft Microsoft 365 Copilot add-on license requirements'. Read Copilot overview, licence-options search excerpts and Copilot service description; no separate citation SKU was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].scope; Governance controls",
+      "type": "applicability",
+      "claim": "Copilot DLP scoping is based on the prompting user, not the owner of the accessed file or email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP policy scoping for Microsoft 365 Copilot, Copilot Chat, and Cowork is based on the user who submits the prompt, not the owner of a file or email that the experience accesses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "DLP policy changes can take up to four hours to reach Copilot experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Updates to a DLP policy can take up to four hours to reflect in the Microsoft Copilot, Copilot Chat, and Copilot Cowork experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Rollout",
+      "type": "behaviour",
+      "claim": "Copilot features are gradually introduced to a subset of tenant users before expanding across the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls: privacy paragraph",
+      "type": "applicability",
+      "claim": "Turning off connected experiences that analyse content removes Copilot features from current Word apps on Windows, Mac, iOS and Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available ... Word ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls: privacy paragraph",
+      "type": "applicability",
+      "claim": "Office apps in web browsers have only the Allow the use of additional optional connected experiences in Office privacy control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls",
+      "quote": "For those Office apps in web browsers, the following privacy controls are available: ... Allow the use of additional optional connected experiences in Office",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls: privacy paragraph",
+      "type": "behaviour",
+      "claim": "The optional connected experiences policy for Office for the web is configured through Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/office-web-privacy-controls",
+      "quote": "To configure this policy setting for Office for the web applications, you need to use Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft describes no new data access or data source introduced by this citation feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Word citations new permissions data access optional connected experiences'. Read Word training, citation release-note entries and Copilot privacy passages; the feature cites referenced content, with no new access mechanism documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft describes no new permission, role or identity specific to automatic citations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Word citations new permissions data access optional connected experiences'. Read Word training, citation release-note entries, Copilot overview and privacy passages; no citation-specific permission, role or identity documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Users decide whether to keep or reject content Copilot drafts from referenced sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot",
+      "quote": "Select Done to add the generated content to your document, or Undo to reject the suggested update and keep the original text.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "front matter: action; summary; Governance guidance",
+      "type": "consistency",
+      "claim": "The action rating is none even though the briefing calls for communication and a decision about DLP exclusions.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "action: \"none\" ... tell users to check citations before sharing drafts. ... Decide which sensitivity labels, if any, should keep items out of Copilot processing",
+      "severity": "minor",
+      "fix": "Set action to 'prepare': the standard defines 'none' as awareness only with nothing to configure or decide, whereas this automatic change requires user communication and the briefing asks for a DLP decision."
+    },
+    {
+      "n": 55,
+      "where": "rationale: cost",
+      "type": "licensing",
+      "claim": "Citations belong to the Copilot in Word experience rather than a separately documented product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot",
+      "quote": "Automatic citations ... When you draft using referenced content, Copilot automatically adds citations that indicate which sources informed the text.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T03:51:21.310Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=380848",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/office-web-privacy-controls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which sensitivity-labelled files and emails Copilot may process",
+        "docs": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "reachable": true,
+        "segments": [
+          "Data Loss Prevention",
+          "Policies",
+          "Create policy",
+          "Custom",
+          "Custom policy",
+          "Locations",
+          "Microsoft Copilot, Copilot Chat, and Copilot Cowork",
+          "Content contains",
+          "Sensitivity labels"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which sensitivity-labelled files and emails Copilot may process",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "New-DLPComplianceRule",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

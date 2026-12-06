@@ -37,6 +37,15 @@ sources:
   - title: "Understand how organizational data is used and retained in Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/orgdata-data-usage"
     kind: "learn"
+  - title: "Manage profile source precedence in Microsoft 365"
+    url: "https://learn.microsoft.com/graph/profilepriority-configure-profilepropertysetting"
+    kind: "learn"
+  - title: "Set up a Microsoft Viva Glint tenant"
+    url: "https://learn.microsoft.com/viva/glint/setup/viva-glint-tenant-provision"
+    kind: "learn"
+  - title: "Supported Microsoft 365 environments for Viva Insights features"
+    url: "https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments"
+    kind: "learn"
   - title: "Who can import, change, delete and export organisational data (Organizational Data Source Administrator role) (Microsoft Entra admin center)"
     url: "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal"
     kind: "learn"
@@ -76,7 +85,7 @@ controls:
       path: "Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies"
       docs: "https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies"
     api: null
-    note: "Global Administrator or Organizational Data Source Administrator. Reserved attribute policies are fixed; custom attributes default to Staging."
+    note: "Global Administrator or Organizational Data Source Administrator. Reserved attribute policies are fixed. Custom-attribute policies apply only to custom attributes shared with Workforce Insights, and default to Staging."
   - governs: "Whether Microsoft Entra ID or Organizational Data Service supplies profile values (data precedence)"
     scope: "tenant"
     ui:
@@ -87,7 +96,7 @@ controls:
       kind: "graph"
       call: "PATCH /v1.0/admin/people/profilePropertySettings/{profilePropertySettingId}"
       docs: "https://learn.microsoft.com/graph/api/profilepropertysetting-update?view=graph-rest-1.0"
-    note: "Admin centre: Global Administrator. Graph: the request body sets prioritizedSourceUrls; People Administrator is the least privileged role; listed for US Government L4."
+    note: "Admin centre: Global Administrator; use the arrows in the table to re-order the list of connectors. Graph: body sets prioritizedSourceUrls; People Administrator is the least privileged role for delegated access."
   - governs: "Searching audit records of organisational data events"
     scope: "tenant"
     ui:
@@ -108,19 +117,23 @@ changes:
     note: "New briefing on the planned GCC High release of Microsoft 365 Organizational Data Service, with role, access policy, data precedence and audit controls."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: custom-attribute access policies now limited to attributes shared with Workforce Insights; stated that Viva Glint is not available for GCC High; removed the destination-app checklist step; clarified data precedence roles."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 72
+  claims: 94
+  confirmed: 94
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "e76593b0a2943ddca6d95f4297d398d5"
+  contradicted: 0
+  attempts: 0
+  hash: "66bed472c23da8b6c70cb032ec737a62"
 ---
 
 ## What's changing
@@ -141,7 +154,7 @@ For regulated tenants the questions are which HR attributes are allowed into Mic
 
 **Data exposure**
 - Reserved attributes have fixed policies: Microsoft_JobTitle, Microsoft_ManagerID, Microsoft_HireDate and Microsoft_CompanyOfficeCity are Public (internal), visible to all users in the tenant. Leave out any reserved attribute that should not be tenant-wide.
-- Custom attributes default to the Staging policy, which releases data to no users until an administrator configures it.
+- Access policies for custom attributes apply only to custom attributes shared with Workforce Insights. For those attributes, the default is the Staging policy, which releases data to no users until an administrator configures it.
 - Users can see data that describes themselves, such as performance ratings, in addition to any policy. Microsoft's precedence page advises avoiding uploading sensitive personal data.
 
 **Security & identity**
@@ -164,7 +177,7 @@ Microsoft's [getting-started page](https://learn.microsoft.com/microsoft-365-app
 - Viva Glint: a Microsoft Viva Glint licence, or a Microsoft 365 licence that includes Viva Glint.
 - People Skills: Microsoft 365 Copilot or Viva.
 
-The page lists no licence for the service itself. No meter is documented for it. Indirect costs are admin and HR data-owner time. Which of the consuming apps are available in GCC High is not yet published.
+The page lists no licence for the service itself. No meter is documented for it. Indirect costs are admin and HR data-owner time. Microsoft says [Viva Glint is not available for GCC High entities](https://learn.microsoft.com/viva/glint/setup/viva-glint-tenant-provision). Viva Insights publishes [GCC High feature availability](https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments), including support for its Organizational data page; the destination-app support specific to this Organizational Data Service release remains to be confirmed.
 
 ## Scope
 
@@ -179,12 +192,11 @@ The page lists no licence for the service itself. No meter is documented for it.
 - Agree with HR and compliance which attributes may be imported, checking the reserved attributes that carry a fixed Public (internal) policy.
 - Assign the Organizational Data Source Administrator role to named data owners only, in the Microsoft Entra admin center.
 - Decide whether Microsoft Entra ID or Organizational Data Service should supply profile values, and record the decision.
-- Confirm with Microsoft which consuming apps (Profile, Insights, Viva Glint, People Skills) are available in your GCC High tenant.
+- Confirm with Microsoft which consuming apps (Profile, Insights, People Skills) are available in your GCC High tenant.
 
 ### At rollout
 - Complete provisioning as a Global Administrator, then start with a CSV import for a pilot population.
-- Choose only the destination apps you intend to use when creating the import.
-- Set the Staging, Selected internal and Manager level access policies before applying any of them to custom attributes.
+- Set the Staging, Selected internal and Manager level access policies before applying any of them to custom attributes; access policies for custom attributes apply only to custom attributes shared with Workforce Insights.
 
 ### After rollout
 - Search the audit log in the Microsoft Purview portal for record types OrganizationalDataInM365 and WorkplaceAnalytics.
@@ -199,18 +211,18 @@ The page lists no licence for the service itself. No meter is documented for it.
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Who can import, change, delete and export organisational data (Organizational Data Source Administrator role)</strong><br><small>Tenant</small><br><small class="controls__note">Assigning needs at least Privileged Role Administrator. The request body sets roleDefinitionId and principalId.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Identity › Roles &amp; admins › role › Add assignments <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/roleManagement/directory/roleAssignments</code> <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users can see which organisational data attributes, for which population (access policies)</strong><br><small>Tenant</small><br><small class="controls__note">Global Administrator or Organizational Data Source Administrator. Reserved attribute policies are fixed; custom attributes default to Staging.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Data management › Microsoft 365 Organizational Data Service › Settings › Organization-wide access policy › Edit access policies <a href="https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Microsoft Entra ID or Organizational Data Service supplies profile values (data precedence)</strong><br><small>Tenant</small><br><small class="controls__note">Admin centre: Global Administrator. Graph: the request body sets prioritizedSourceUrls; People Administrator is the least privileged role; listed for US Government L4.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Data management › Microsoft 365 Organizational Data Service › Settings › Data prioritization › Edit data prioritization <a href="https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/admin/people/profilePropertySettings/{profilePropertySettingId}</code> <a href="https://learn.microsoft.com/graph/api/profilepropertysetting-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users can see which organisational data attributes, for which population (access policies)</strong><br><small>Tenant</small><br><small class="controls__note">Global Administrator or Organizational Data Source Administrator. Reserved attribute policies are fixed. Custom-attribute policies apply only to custom attributes shared with Workforce Insights, and default to Staging.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Data management › Microsoft 365 Organizational Data Service › Settings › Organization-wide access policy › Edit access policies <a href="https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Microsoft Entra ID or Organizational Data Service supplies profile values (data precedence)</strong><br><small>Tenant</small><br><small class="controls__note">Admin centre: Global Administrator; use the arrows in the table to re-order the list of connectors. Graph: body sets prioritizedSourceUrls; People Administrator is the least privileged role for delegated access.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Data management › Microsoft 365 Organizational Data Service › Settings › Data prioritization › Edit data prioritization <a href="https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/admin/people/profilePropertySettings/{profilePropertySettingId}</code> <a href="https://learn.microsoft.com/graph/api/profilepropertysetting-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Searching audit records of organisational data events</strong><br><small>Tenant</small><br><small class="controls__note">Record types OrganizationalDataInM365 and WorkplaceAnalytics. The Graph reference marks this API unavailable in US Government L4 and L5 (DOD). Body sets recordTypeFilters.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/security/auditLog/queries</code> <a href="https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Which apps receive the data is chosen when an administrator creates an import; Microsoft's [applications page](https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/applications) describes this, and Microsoft 365 global attributes go automatically to Microsoft 365 Profile and the apps built on it, including Copilot and agents. Access policies cover Microsoft 365 Copilot, People Skills services and Microsoft 365 apps; Insights and Viva Glint do not use them and grant access to named users instead. Changing data precedence needs a Global Administrator in the admin centre, or the People Administrator role for the Graph call. The Graph reference lists the audit query API as unavailable in the US Government L4 and L5 (DOD) deployments.
+Which apps receive the data is chosen when an administrator creates an import; Microsoft's [applications page](https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/applications) describes this, and Microsoft 365 global attributes go automatically to Microsoft 365 Profile and the apps built on it, including Copilot and agents. Access policies cover Microsoft 365 Copilot, People Skills services and Microsoft 365 apps; Insights and Viva Glint do not use them and grant access to named users instead. Changing data precedence needs a Global Administrator in the admin centre; for delegated Graph access using a work or school account, People Administrator is the least privileged supported role. The Graph reference lists the audit query API as unavailable in the US Government L4 and L5 (DOD) deployments.
 
 ## Open questions
 
 - When will Microsoft 365 Organizational Data Service reach GCC High tenants, given the September CY2026 target has passed? Watch the roadmap item and Message center.
-- Which consuming apps (Microsoft 365 Profile, Insights, Viva Glint, People Skills, Copilot) will receive the data in GCC High?
+- Which consuming apps (Microsoft 365 Profile, Insights, People Skills, Copilot) will receive the data in GCC High?
 - Are all five connector options, including the API-based connector in preview, offered in GCC High?
 - Will access policies for organisational data get an API, for tenants that manage settings by script?
 
@@ -220,16 +232,8 @@ cost: Low. Microsoft ties licensing to the apps that consume the data (for Micro
 impact: Low. Global Administrators and Organizational Data Source Administrators notice it first; users only see imported values after an import is set up and distributed to apps.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; controls[1].note; Governance guidance: At rollout / applicability: The custom-attribute access policy controls are presented as covering custom attributes generally. | Found: Access policies for custom attributes apply only to custom attributes that are shared with Workforce Insights. | Fix: Qualify the custom-attribute statements in the risk bullet, controls[1].note and At rollout checklist with: 'Access policies for custom attributes apply only to custom attributes shared with Workforce Insights.' Keep the Staging default and configure-before-applying advice within that scope. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies
-- [contradicted, blocker] Cost and licensing; Governance guidance: Before rollout; Open questions / absence: Which consuming apps are available in GCC High is not yet published. | Found: Microsoft Viva Glint is available for commercial tenants and Government Community Cloud (GCC) but isn't available for Government Community Cloud High (GCC High) entities. | Fix: Replace the blanket absence with: 'Microsoft says Viva Glint is not available for GCC High entities. Viva Insights publishes GCC High feature availability, including support for its Organizational data page; the destination-app support specific to this Organizational Data Service release remains to be confirmed.' Cite https://learn.microsoft.com/viva/glint/setup/viva-glint-tenant-provision and https://learn.microsoft.com/viva/insights/advanced/setup-maint/supported-environments. In the Before rollout checklist and consuming-app Open question, remove Viva Glint from the apps whose GCC High availability is to be confirmed. | Source: https://learn.microsoft.com/viva/glint/setup/viva-glint-tenant-provision
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The getting-started page lists Microsoft 365 Copilot or Viva for People Skills. | Found: People Skills | Microsoft 365 Copilot or Viva. | Fix: Retain this as general service documentation, but append to the People Skills bullet: 'The People Skills overview excludes government licenses from the Foundation and Microsoft Copilot in Productivity Apps service plans.' Cite https://learn.microsoft.com/copilot/manage/people-skills-overview. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The access policy route through Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies is documented. | Found: On the Microsoft 365 Organizational Data Service page, select Settings. Under the Organization-wide access policy section, select Edit access policies. | Fix: Use 'Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies > policy > Edit access policy > Users'. The cited getting-started page supports the entry route and the cited access-policy page supplies the remaining steps. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Data precedence is reached through Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Data prioritization > Edit data prioritization. | Found: On the left, select Settings. Under Data prioritization, select Edit data prioritization. Use the arrows in the table to re-order the list of connectors based on how you'd like to prioritize the data. | Fix: Keep 'Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Data prioritization > Edit data prioritization'. Add to the row note: 'Use the arrows in the table to re-order the list of connectors.' The arrows are the unlabeled control omitted from this otherwise supported route. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence
-- [supported, minor] controls[2].api; controls[2].note / command: PATCH /v1.0/admin/people/profilePropertySettings/{profilePropertySettingId} updates precedence through prioritizedSourceUrls. | Found: PATCH https://graph.microsoft.com/v1.0/admin/people/profilePropertySettings/00000000-0000-0000-0000-000000000001; prioritizedSourceUrls | String collection | A collection of prioritized profile source URLs ordered by data precedence within an organization. Required. | Fix: Add https://learn.microsoft.com/graph/profilepriority-configure-profilepropertysetting to sources: it explicitly places Organizational Data Service within the sources this Graph precedence operation governs. Keep the existing method, path and prioritizedSourceUrls note. | Source: https://learn.microsoft.com/graph/api/profilepropertysetting-update?view=graph-rest-1.0
-- [supported, minor] controls[2].note; Governance controls prose / role: People Administrator is the least-privileged supported role for the Graph precedence operation. | Found: For delegated access using work or school accounts, the admin must be assigned a supported Microsoft Entra role. People Administrator is the least privileged role supported for this operation. | Fix: Keep 'Admin centre: Global Administrator', which the precedence page states. In the Graph note and prose, use: 'For delegated Graph access using a work or school account, People Administrator is the least privileged supported role.' | Source: https://learn.microsoft.com/graph/api/profilepropertysetting-update?view=graph-rest-1.0
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist tells administrators to choose destination apps, but no controls row covers this decision. | Found: Choose only the destination apps you intend to use when creating the import. The table covers role assignment, attribute access policies, data precedence and audit search, but not destination-app selection. | Fix: Remove the At rollout checklist bullet 'Choose only the destination apps you intend to use when creating the import.' The documented destination-app choice can remain in the Governance controls prose; do not add a control row.
+- [supported, minor] controls[1].ui; Governance controls: access-policy row / admin-path: Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies reaches the access-policy wizard. | Found: Get-started: Under Settings, select Viva. Under Data management, select Microsoft 365 Organizational Data Service. Access policies: select Settings. Under the Organization-wide access policy section, select Edit access policies. | Fix: The existing route is supported by the cited get-started and access-policy pages. Extend controls[1].ui.path, and the matching table cell, to 'Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Organization-wide access policy > Edit access policies > Configure policies > policy > Edit access policy' to reach individual policy editing, as documented at https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/distribute/set-access-policies
 -->

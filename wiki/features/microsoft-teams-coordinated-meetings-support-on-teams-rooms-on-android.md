@@ -77,19 +77,23 @@ changes:
     note: "New briefing: coordinated meetings planned for Teams Rooms on Android, targeted January CY2027; needs Teams Rooms Pro, Android settings not yet documented."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 40 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: removed the claims that Android pairing and trust work as on Windows and that touch boards join automatically, and reworded the default-state open question."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 37
-  unconfirmed: 3
+  claims: 44
+  confirmed: 44
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "91ded19628ea803cbd01bc23358e3f33"
+  attempts: 0
+  hash: "defab18747e2076b12449fc99384d695"
 ---
 
 ## What's changing
@@ -102,7 +106,7 @@ The roadmap item is **In development**, targeted for **January CY2027**, as Gene
 
 ## Why it matters
 
-For service owners with Android-based rooms, this closes a gap with Windows rooms: a touch board beside the main room system can join the same meeting without someone joining it separately. The planning work is the same as on Windows: which device carries the microphone and camera, which device shows the whiteboard, and which resource accounts trust each other. Microsoft's Windows guidance warns that enabling the microphone on more than one device causes echo and feedback, which is the most likely support call in a badly paired room.
+For service owners with Android-based rooms, this closes a gap with Windows rooms. The roadmap plans coordinated join and leave for Android room devices and touch boards. Use the Windows planning guidance as a starting point for device roles, and confirm Android's trust model before pairing devices. Microsoft's Windows guidance warns that enabling the microphone on more than one device causes echo and feedback, which is the most likely support call in a badly paired room.
 
 The licence is the decision to take before January. Coordinated meeting is a Teams Rooms Pro feature, and a Teams Rooms Basic licence covers a single Teams Rooms system in a room, so rooms that would pair two devices on Basic licences need Pro. Microsoft has not stated what happens on arrival for Android; no source says existing rooms change behaviour.
 
@@ -115,7 +119,7 @@ The licence is the decision to take before January. Coordinated meeting is a Tea
 - On Windows, each paired device signs in with its own Teams Rooms resource account and holds a trusted device accounts list of the UPNs it accepts meeting join requests from. Confirm how the Android version decides which devices to trust before pairing devices, and keep each room's pairings to the devices in that room.
 
 **Autonomy & actions**
-- Coordinated join means one device's join brings the others into the meeting. Expect touch boards to join meetings without anyone touching them, and tell room users so.
+- Confirm how coordinated join works on Android before telling users whether a touch board joins automatically.
 
 **Change & support**
 - On Windows, Microsoft says to enable the microphone on one device only, or participants hear echo and feedback. Expect the same planning to matter on Android and plan audio and camera roles per room.
@@ -149,8 +153,8 @@ The licence is the decision to take before January. Coordinated meeting is a Tea
 
 ### At rollout
 - Watch the Teams Rooms release notes and the Pro Management Portal settings page for the Android coordinated meetings settings before pairing devices.
-- Pair one pilot room first and test that joining on the main device brings in the touch board without echo.
-- Tell room users that the touch board joins meetings on its own once paired.
+- Pair one pilot room first and test coordinated join and audio behaviour.
+- Tell room users how joining works after confirming it in the pilot.
 
 ### After rollout
 - Review support tickets for echo or feedback in paired rooms and correct microphone roles.
@@ -174,19 +178,11 @@ Microsoft Learn documents no admin setting or API for coordinated meetings on Te
 
 - Where will Android coordinated meetings be configured: on the device, in Teams admin center configuration profiles, in the Pro Management Portal, or all three? Watch the Pro Management Portal settings reference.
 - Will Teams Rooms on Android pair only with Android touch boards, or also with Teams Rooms on Windows and Surface Hub?
-- Is the feature off until trusted device accounts are entered on each device, as on Windows, or on by default for already paired devices?
+- What is the default state of coordinated meetings on Android, and what configuration is required before paired devices can use it?
 - Which Android touch boards and Teams Rooms on Android app versions support it? Watch the Teams Rooms release notes.
 
 <!-- rationale
 risk: Low. The change coordinates devices already in the same room and the same meeting; Microsoft describes no new data access, and on Windows each device lists the trusted accounts it accepts meeting join requests from.
 cost: Low. The Teams Rooms licences page lists Coordinated meeting as a Teams Rooms Pro feature, not a Basic one, so Pro rooms pay nothing extra; rooms on Basic would need Pro. Otherwise the cost is admin time to plan and pair devices.
 impact: Low. Only people in rooms where a Teams Rooms on Android device is paired with another device or touch board notice, plus the admins who set the pairing up.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Android planning is the same as Windows, including determining which resource accounts trust each other. | Found: Searched: coordinated meetings Android configuration trusted accounts automatic join; Teams Rooms Android coordinated meetings admin settings configuration profiles PowerShell Microsoft Graph API trusted accounts. Opened coordinated-meetings, device-settings-available and pro-portal-settings. | Fix: Replace 'The planning work is the same as on Windows: which device carries the microphone and camera, which device shows the whiteboard, and which resource accounts trust each other.' with 'Use the Windows planning guidance as a starting point for device roles, and confirm Android's trust model before pairing devices.'
-- [unsupported, major] Why it matters; Risk assessment: Autonomy & actions; Governance guidance: At rollout / behaviour: On Android, joining on the main device automatically brings the paired touch board into the meeting without separate interaction. | Found: Searched: coordinated meetings Android configuration trusted accounts automatic join; Teams Rooms Android coordinated meetings default enabled prerequisites Windows Surface Hub pairing. Read roadmap record; opened coordinated-meetings and teams-devices-feature-comparison. | Fix: In Why it matters, replace the automatic-join explanation with 'The roadmap plans coordinated join and leave for Android room devices and touch boards.' In Autonomy & actions, replace the bullet with 'Confirm how coordinated join works on Android before telling users whether a touch board joins automatically.' In At rollout, change the pilot bullet to 'Pair one pilot room first and test coordinated join and audio behaviour.' Replace the user-notification bullet with 'Tell room users how joining works after confirming it in the pilot.'
-- [unsupported, blocker] Open questions: third question / default: On Windows, coordinated meetings are off until trusted device accounts are entered. | Found: Searched: Teams Rooms Windows coordinated meetings disabled off by default trusted accounts enable default. Opened coordinated-meetings and device-settings-available. Setup requires turning Coordinated Meeting on and entering trusted accounts; neither states this claimed default. | Fix: Replace the third question with 'What is the default state of coordinated meetings on Android, and what configuration is required before paired devices can use it?'
 -->

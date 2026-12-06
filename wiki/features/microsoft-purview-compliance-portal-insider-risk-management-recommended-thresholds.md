@@ -89,15 +89,17 @@ changes:
     note: "Correction: removed the unsupported claim about existing policy thresholds, corrected which role groups access analytics insights, narrowed the thresholds control path to Insider Risk Management > Policies, and dropped two checklist bullets without control rows."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -197,8 +199,9 @@ cost: Low. The only cost the sources show is admin time to tune policies; Inside
 impact: Low. Only administrators and analysts who author Insider Risk Management policies see the recommendations.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft Purview portal > Insider Risk Management > Policies reaches the policies whose workflow contains the threshold control. | Found: Go to the Insider Risk Management solution. ... Select Policies in the left navigation. ... Select Create policy to open the policy workflow. | Fix: The path stops at the correct policy list. Give the existing-policy route in full: "Insider Risk Management > Policies > policy > Edit policy > Indicators > Apply thresholds specific to your users' activity". Cite https://learn.microsoft.com/purview/insider-risk-management-policies for entry to Edit policy and https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators for the preview's Indicators option; add the policies page to sources. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
+- [supported, minor] What's changing; controls[1].note / behaviour: Turning on analytics enables Apply thresholds specific to your users' activity on the Indicators page of the policy workflow. | Found: When you turn on analytics: - The **Apply thresholds specific to your users' activity** option is enabled on the **Indicators** page of the policy workflow. | Fix: Add: "The getting-started instructions instead name a 'Decide whether to use default or custom indicator thresholds' page, with 'Use default thresholds for all indicators' and 'Specify custom thresholds'; Learn's screen labels differ between these pages." Cite https://learn.microsoft.com/purview/insider-risk-management-configure alongside https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Microsoft Purview portal > Insider Risk Management > Policies reaches the policies containing the threshold control. | Found: Go to the **Insider Risk Management** solution. Select **Policies** in the left navigation. Select **Create policy** to open the policy workflow. | Fix: Extend the existing-policy route to "Insider Risk Management > Policies > policy > Edit policy > Indicators > Apply thresholds specific to your users' activity". Add https://learn.microsoft.com/purview/insider-risk-management-policies to sources for entry to Edit policy, and cite https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators for the preview option. Retain the preview qualifier. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
 -->

@@ -88,19 +88,23 @@ changes:
     note: "New briefing: work context suggestions in the Copilot Chat references menu, with licence differences and the SharePoint controls that bear on them."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected the controls note: no dedicated tenant-wide switch is documented, and licensed users can turn off Work IQ to limit references to files; gave the full licence path and removed the report step."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 54
-  unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "00340b2c2f4fb1082e64ff181fbf7501"
+  claims: 54
+  confirmed: 53
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "e45a3d68cd90a03839b53e44d075e182"
 ---
 
 ## What's changing
@@ -152,7 +156,7 @@ Microsoft Learn documents no admin setting that turns the references menu or its
 
 ### Before rollout
 - Tell Copilot Chat users that typing / in the prompt opens suggestions of files, people, meetings, chats and emails they can already access, and that users without a Microsoft Copilot licence see files only.
-- Check which users hold a Microsoft Copilot licence in the Microsoft 365 admin center (Users > Active users), since that decides whether suggestions include people, meetings and emails.
+- Check which users hold a Microsoft Copilot licence in the Microsoft 365 admin center (Users > Active users > user > Licenses and Apps > Licenses), since that decides whether suggestions include people, meetings and emails.
 - Turn on Restrict content from Microsoft Copilot for SharePoint sites whose permissions are still under review, remembering it applies to SharePoint sites and not OneDrive.
 
 ### At rollout
@@ -160,7 +164,6 @@ Microsoft Learn documents no admin setting that turns the references menu or its
 - Allow for propagation: Microsoft says a Restricted Content Discovery change on a site with more than 500,000 items can take more than a week to show in search and Copilot.
 
 ### After rollout
-- Run Start-SPORestrictedContentDiscoverabilityReport to list the sites that still have Restricted Content Discovery applied.
 - Remove the restriction with Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $false once a site's permissions are corrected.
 
 ## Governance controls
@@ -176,7 +179,7 @@ Microsoft Learn documents no admin setting that turns the references menu or its
 </tbody>
 </table>
 
-Microsoft Learn documents no tenant or user setting for the references menu or its suggestions at the time of writing (December 2026). The Copilot settings page in the Microsoft 365 admin center lists no such setting, and the Microsoft Graph copilotAdminSetting resource has only a Teams meetings limited-mode relationship.
+No dedicated tenant-wide switch to turn off references-menu suggestions is documented at the time of writing (December 2026); users with a Microsoft Copilot licence can turn off Work IQ to limit references to files. The Copilot settings page in the Microsoft 365 admin center lists no such setting, and the Microsoft Graph copilotAdminSetting resource has only a Teams meetings limited-mode relationship.
 
 The two rows that do act on what users can be offered are indirect. The licence decides which kinds of content a user can reference. Restricted Content Discovery is a temporary, site-level control for SharePoint sites only: it does not change permissions, users can still open content they have access to, and the page says it doesn't affect experiences that operate on content already in use by the user. By default only SharePoint administrators can manage it.
 
@@ -193,11 +196,8 @@ cost: Low. A Microsoft Copilot licence isn't required for Copilot Chat; users wi
 impact: Medium. Copilot Chat users on desktop and web who use the references menu see the suggestions, and what they see depends on whether they hold a Microsoft Copilot licence.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: first paragraph / absence: Microsoft Learn documents no tenant or user setting for the references menu or its suggestions. | Found: Only files are available to reference when you've turned off Work IQ in chat. At the top right of the chat page, turn off the Work IQ button. From the Files tab, the menu provides suggestions based on their relevance to you. | Fix: Replace the sentence with: 'No dedicated tenant-wide switch to turn off references-menu suggestions is documented at the time of writing (December 2026); users with a Microsoft Copilot licence can turn off Work IQ to limit references to files.' The user-setting qualification is documented at https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-and-copilot-chat-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0. | Source: https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-and-copilot-chat-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, licence-check bullet / admin-path: Microsoft 365 admin center > Users > Active users is the starting page for checking users' Copilot licences. | Found: In the admin center, go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section | Fix: In that bullet, expand the parenthesised path to 'Users > Active users > user > Licenses and Apps > Licenses', matching the existing controls[0].ui row and https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks administrators to run a Restricted Content Discovery report, but the controls table has no reporting row. | Found: After rollout: 'Run Start-SPORestrictedContentDiscoverabilityReport to list the sites that still have Restricted Content Discovery applied.' The table contains licence assignment, site restriction and an undocumented suggestions switch, but no report control. | Fix: Remove the After rollout reporting bullet beginning 'Run Start-SPORestrictedContentDiscoverabilityReport' so the checklist does not prescribe a control absent from the table; do not add a new control row during correction.
+- [unsupported, major] What's changing: second paragraph / behaviour: Tabs cover people, files, meetings, Teams chats and channels, emails, SharePoint sites and lists, and enabled connectors. | Found: Searched: "Copilot" "references menu" "tabs" "SharePoint". Opened the cited Context IQ support article: it names people/files/meetings/emails, Chats, Channels, All and Other tabs, but does not establish tabs for SharePoint sites and lists. | Fix: Replace the sentence with: 'The references menu supports people, files, meetings, Teams chats and channels, emails, SharePoint sites and lists, and connectors enabled in Copilot.' Keep the existing support-article citation.
 -->

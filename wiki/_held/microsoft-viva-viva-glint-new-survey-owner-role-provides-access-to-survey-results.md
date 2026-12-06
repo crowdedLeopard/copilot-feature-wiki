@@ -40,6 +40,12 @@ sources:
   - title: "Viva Glint Activity Audit Log"
     url: "https://learn.microsoft.com/viva/glint/setup/activity-audit-log"
     kind: "learn"
+  - title: "Key roles for Viva Glint"
+    url: "https://learn.microsoft.com/viva/glint/start/role-definitions"
+    kind: "learn"
+  - title: "Introduction to Microsoft Viva Glint"
+    url: "https://learn.microsoft.com/viva/glint/introduction-viva-glint"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 570444"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=570444"
     kind: "roadmap"
@@ -82,7 +88,7 @@ controls:
       path: "Configuration > Service Configuration > Activity Audit Log"
       docs: "https://learn.microsoft.com/viva/glint/setup/activity-audit-log"
     api: null
-    note: "Service Admins only. Keeps a rolling year of activity. No Survey Owner event is listed at the time of writing."
+    note: "Service Admins have access. Keeps a rolling year of activity. No Survey Owner event is listed at the time of writing."
 confidence: "low"
 created: "2026-12-06"
 updated: "2026-12-06"
@@ -92,19 +98,23 @@ changes:
     note: "New briefing on the planned Viva Glint Survey Owner role and the existing results-access controls around it."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 4 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected after the independent check: replaced 'no meter applies' and 'Service Admins only' with what Microsoft states, removed the claim about who the role extends access to, restated Autonomy & actions and reworded two checklist items."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 51
-  unconfirmed: 4
+  claims: 68
+  confirmed: 67
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "75cf063db7a1c89125f75d4b487d1c0d"
+  attempts: 2
+  hash: "ecb14ff61cc5406cadd8453e03cfe59a"
 ---
 
 ## What's changing
@@ -125,13 +135,13 @@ The roadmap describes Survey Owner as an option offered when a new program is se
 
 **Data exposure**
 - Survey Owners are to see results when a survey in the program closes. Microsoft has not documented whether that includes verbatim comments, comment export or all questions, so a Survey Owner may see more than the User Roles you restricted under Reporting setup.
-- Viva Glint Service Admins already have "access to all administrative functionality and all survey data within the app"; the new role extends results access to people outside that small group.
+- Viva Glint Service Admins already have "access to all administrative functionality and all survey data within the app".
 
 **Security & identity**
 - No change to sign-in is described. Who may be named a Survey Owner (any Glint user, or only roles with a given permission) is not yet documented.
 
 **Autonomy & actions**
-- No change: the role is assigned by a person during program setup and acts only through that person's own use of Glint.
+- The roadmap describes Survey Owner designation during program setup; autonomous actions are not described.
 
 **Change & support**
 - Program owners outside the Glint admin team may ask to be added, and HR or works councils that agreed who sees results may need telling before anyone is named.
@@ -141,7 +151,7 @@ The roadmap describes Survey Owner as an option offered when a new program is se
 
 The [Viva Glint licensing](https://learn.microsoft.com/viva/glint/setup/glint-order-teams) page states that "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint" and that individual user licence assignment isn't required. The same page says the total number of active licences should be greater than or equal to the number of active users in the app, with a 45 day grace period if that is exceeded.
 
-No meter applies. A licence, price or charge specific to the Survey Owner role is not yet published. The indirect cost is Glint admin time to agree who may be a Survey Owner and to brief them on confidentiality.
+Microsoft has not published a meter specific to the Survey Owner role at the time of writing (December 2026). A licence, price or charge specific to the Survey Owner role is not yet published. The indirect cost is Glint admin time to agree who may be a Survey Owner and to brief them on confidentiality.
 
 ## Scope
 
@@ -162,11 +172,11 @@ No meter applies. A licence, price or charge specific to the Survey Owner role i
 
 ### At rollout
 - Confirm on the Program Setup page what the Survey Owner field allows and which results it grants once Microsoft documents it.
-- Name Survey Owners only on programs where the agreed owners need closed-survey results.
+- Agree which programs need Survey Owners.
 
 ### After rollout
 - Check the Activity Audit Log for an event that records Survey Owner changes, and keep a manual record if none appears.
-- Review Survey Owners at each survey cycle and remove people who no longer own the program.
+- Review the agreed ownership at each survey cycle.
 
 ## Governance controls
 
@@ -179,7 +189,7 @@ No meter applies. A licence, price or charge specific to the Survey Owner role i
 <tr><td data-label="Control"><strong>Which User Roles can view a program's survey results</strong><br><small class="controls__note">Existing control for role-based results access; not documented to govern what Survey Owners see.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Surveys › Survey Programs › program › Reporting › Program roles › Add role <a href="https://learn.microsoft.com/viva/glint/setup/reporting-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who administers a survey program</strong><br><small class="controls__note">Manage Programs must be enabled for a name to appear in the search box.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Surveys › Survey Programs › program › Program Setup › Administrators <a href="https://learn.microsoft.com/viva/glint/setup/program-set-up" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who holds the Viva Glint Service Admin role, which sees all survey data</strong><br><small>Tenant</small><br><small class="controls__note">Assigned by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Viva Glint › Assign Glint service admin › Add users <a href="https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Review of Glint admin activity, including User Role changes</strong><br><small>Tenant</small><br><small class="controls__note">Service Admins only. Keeps a rolling year of activity. No Survey Owner event is listed at the time of writing.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Service Configuration › Activity Audit Log <a href="https://learn.microsoft.com/viva/glint/setup/activity-audit-log" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Review of Glint admin activity, including User Role changes</strong><br><small>Tenant</small><br><small class="controls__note">Service Admins have access. Keeps a rolling year of activity. No Survey Owner event is listed at the time of writing.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Service Configuration › Activity Audit Log <a href="https://learn.microsoft.com/viva/glint/setup/activity-audit-log" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -202,12 +212,8 @@ impact: Low. Only Glint program administrators and the people they name as Surve
 <!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing: No meter applies / cost: No meter applies. | Found: Searched: 'Viva Glint Survey Owner pricing licensing consumption meter charge'; opened Viva Glint licensing. It states subscription requirements but does not state that the Survey Owner role is unmetered. | Fix: Replace 'No meter applies.' with 'Microsoft has not published a meter specific to the Survey Owner role at the time of writing (December 2026).'
-- [unsupported, blocker] Risk assessment: Data exposure, second bullet / role: The new role extends results access to people outside the Service Admin group. | Found: Searched: 'Viva Glint Survey Owners role sign-in identity autonomous actions permissions comments results'; opened Program Setup, User Roles and Key roles for Viva Glint. None states which existing users or roles are eligible to be Survey Owners. | Fix: Remove '; the new role extends results access to people outside that small group' from the second Data exposure bullet. Keep the documented statement about Service Admin access.
-- [unsupported, blocker] controls[4].note; Governance controls table / role: The Activity Audit Log is accessible only to Service Admins. | Found: Searched: 'Viva Glint Activity Audit Log only Service Admins permission access'; opened Activity Audit Log, User Roles and Key roles for Viva Glint. The log page grants Service Admin access but does not say access is exclusive to that role. | Fix: Replace 'Service Admins only.' in controls[4].note and the rendered table with 'Service Admins have access.' as stated at https://learn.microsoft.com/viva/glint/setup/activity-audit-log.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The Survey Owner role changes no autonomy and acts only through the designated person's own use of Glint. | Found: Searched: 'Viva Glint Survey Owners role sign-in identity autonomous actions permissions comments results'; opened Program Setup and User Roles. No Survey Owner execution mechanism is documented; the roadmap only describes management and results access. | Fix: Replace the Autonomy & actions bullet with 'The roadmap describes Survey Owner designation during program setup; autonomous actions are not described.'
+- [contradicted, blocker] controls[4].api; Governance controls: Activity Audit Log row / absence: No API or automation is documented for reviewing Glint admin activity, including User Role changes. | Found: Assigned User Role | AssignRole | A user is assigned to a new role. Created User Role | RoleCreated | Glint User Role creation activity. | Fix: Set controls[4].api to {"call":"Search-UnifiedAuditLog -Operations RoleCreated,AssignRole,UnassignRole","docs":"https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps"}. Append to its note: 'Automation searches Viva Glint User Role events in the Microsoft 365 unified audit log, not the in-app Activity Audit Log; it requires audit permissions.' Add https://learn.microsoft.com/purview/audit-log-activities#viva-glint-activities to sources. The cmdlet reference and the Viva Glint activities table were both read; the reference documents -Operations as String[] and the table lists these operation names. | Source: https://learn.microsoft.com/purview/audit-log-activities#viva-glint-activities
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: rather than with a Microsoft 365 admin / role: Holding a Microsoft 365 administration role alone does not grant access to configure programs in the Glint app. | Found: Role grants access to the Viva Glint app | Microsoft 365 Global Administrator | No | Viva Glint Tenant Administrator (optional) | No | Viva Glint Service Administrator | Yes | Fix: Add 'Key roles for Viva Glint' at https://learn.microsoft.com/viva/glint/start/role-definitions to sources; it documents the distinction between Microsoft 365 admin center access and Glint app access. | Source: https://learn.microsoft.com/viva/glint/start/role-definitions
-- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls / consistency: Every control the governance checklist tells the reader to use appears in the controls table. | Found: Name Survey Owners only on programs where the agreed owners need closed-survey results. ... Review Survey Owners at each survey cycle and remove people who no longer own the program. The table lists no Survey Owner assignment or removal control. | Fix: Replace 'Name Survey Owners only on programs where the agreed owners need closed-survey results.' with 'Agree which programs need Survey Owners.' Replace 'Review Survey Owners at each survey cycle and remove people who no longer own the program.' with 'Review the agreed ownership at each survey cycle.'
-- [supported, minor] What's changing: employee engagement survey service / behaviour: Viva Glint is Microsoft's employee engagement survey service. | Found: Microsoft Viva Glint is a people-driven platform that provides visibility into the health of your organization. Create a people-science based measurement strategy to assess employee engagement and translate insights into action. | Fix: Add 'Introduction to Microsoft Viva Glint' at https://learn.microsoft.com/viva/glint/introduction-viva-glint to sources. | Source: https://learn.microsoft.com/viva/glint/introduction-viva-glint
+- [supported, minor] controls[1].ui; Governance controls: results access row; Governance guidance: Before rollout / admin-path: Results access is configured in Viva Glint at Configuration > Surveys > Survey Programs > program > Reporting > Program roles > Add role. | Found: In the Program roles section, view which roles have access and use the Add role option to add User Roles to view this survey's results. | Fix: Keep the path. Add https://learn.microsoft.com/viva/glint/setup/employee-raw-data-export to sources: it documents selecting an existing survey from Survey Programs and opening its Program Summary. The cited Onboarding page supplies Configuration > Surveys > Survey Programs, and Reporting setup supplies the final steps. | Source: https://learn.microsoft.com/viva/glint/setup/reporting-setup
+- [supported, minor] controls[2].ui; Governance controls: program administration row / admin-path: Program administrators are configured in Viva Glint at Configuration > Surveys > Survey Programs > program > Program Setup > Administrators. | Found: The Program Setup page is the first section in Program Summary for a Microsoft Viva Glint survey. Administrators: This role can set up, manage, edit, and report on all surveys in the entire program | Fix: Keep the path. Add https://learn.microsoft.com/viva/glint/setup/employee-raw-data-export to sources: its Configure raw survey response exports section says to select the survey and then Program Setup on the Program Summary page. The cited Onboarding page supplies the dashboard navigation prefix. | Source: https://learn.microsoft.com/viva/glint/setup/program-set-up
 -->

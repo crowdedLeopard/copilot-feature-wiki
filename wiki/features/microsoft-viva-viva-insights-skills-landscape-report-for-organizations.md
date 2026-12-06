@@ -131,19 +131,23 @@ changes:
     note: "New briefing: the Skills landscape report, the People Skills data-sharing switch it depends on, and the controls that shape its data."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 85 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected the policy precedence note (user and group policies take priority over tenant-wide ones), reworded the autonomy line, and removed two checklist steps and an unsupported impact clause."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 89 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 80
-  unconfirmed: 2
-  contradicted: 3
-  attempts: 1
-  hash: "114db84c693ac4797ea762a9ef9f59a4"
+  claims: 89
+  confirmed: 89
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "5e1ef50a62a558fadcfe55a8e0076d19"
 ---
 
 ## What's changing
@@ -172,7 +176,7 @@ If nobody acts, an analyst cannot produce the report until the connection is ena
 - Access rests on the Insights Analyst role; analysts assigned to a partition see only the data in that partition.
 
 **Autonomy & actions**
-- No change: the report reads data and takes no action on its own.
+- The report provides skills distribution insights for analyst review.
 
 **Change & support**
 - Employees who chose not to share their skills drop out of the report, so counts can look low; expect analysts to ask admins about licences and data sharing.
@@ -203,10 +207,8 @@ The templates need Power BI Desktop (December 2022 or newer), which the template
 
 ### At rollout
 - Enable **Allow skills in Viva Insights** and allow up to one week before analysts run the query.
-- Ask analysts to keep the report's minimum group size at or above your organisation's Viva Insights policy when loading it into Power BI.
 
 ### After rollout
-- Review analyst query logs in Viva Insights against your data protection impact assessment.
 - Agree with analysts who may receive the report if they publish it beyond Power BI Desktop.
 - Revisit the Skills AI Inferencing policies before turning on inferencing for Microsoft 365 E3 and E5 users, which Microsoft says gives richer workforce analytics for leaders.
 
@@ -225,7 +227,7 @@ The templates need Power BI Desktop (December 2022 or newer), which the template
 </tbody>
 </table>
 
-The data-sharing switch and the Insights Analyst role decide whether the report can run at all. The Feature access management policies shape what data it holds: the **People Skills user experiences** control is the parent of the others, and turning it off deletes affected users' skills data permanently. When policies conflict, the most restrictive applies, and changes take up to 24 hours, with up to 72 hours to reach every experience. A policy naming specific users or groups can include up to 20. Microsoft Learn documents no PowerShell or Graph equivalent for **Allow skills in Viva Insights** at the time of writing (December 2026). The report's minimum group size is set by the analyst when loading the template, and Viva Insights' own minimum group size sits in [privacy settings](https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings).
+The data-sharing switch and the Insights Analyst role decide whether the report can run at all. The Feature access management policies shape what data it holds: the **People Skills user experiences** control is the parent of the others, and turning it off deletes affected users' skills data permanently. User and group policies take priority over tenant-wide policies; within the same scope level, the most restrictive enablement policy applies. Changes take up to 24 hours, with up to 72 hours to reach every experience. A policy naming specific users or groups can include up to 20. Microsoft Learn documents no PowerShell or Graph equivalent for **Allow skills in Viva Insights** at the time of writing (December 2026). The report's minimum group size is set by the analyst when loading the template, and Viva Insights' own minimum group size sits in [privacy settings](https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings).
 
 ## Open questions
 
@@ -237,16 +239,5 @@ The data-sharing switch and the Insights Analyst role decide whether the report 
 <!-- rationale
 risk: Medium. The report aggregates AI-inferred skills that employees have not confirmed, by HR attribute, so it raises works council and privacy questions; existing People Skills and Viva Insights controls cover it.
 cost: None. Microsoft's People Skills licensing table lists the Skill landscape report as available with Microsoft Copilot, Viva Suite and Viva Insights licences, and Power BI Desktop is a free download.
-impact: Low. Only people with the Insights Analyst role can run the report; employees see no new screen, though their skills data feeds it.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The report takes no action on its own. | Found: Searched: Skills landscape report read only automatic actions employees new screen. Opened skills-landscape and people-skills-overview; they describe analysis and optional monthly auto-refresh, not a categorical guarantee of no autonomous action. | Fix: Replace 'No change: the report reads data and takes no action on its own' with 'The report provides skills distribution insights for analyst review', as documented at https://learn.microsoft.com/viva/insights/advanced/analyst/templates/skills-landscape.
-- [contradicted, blocker] Governance controls: policy precedence / applicability: When policies conflict, the most restrictive applies, without a scope-precedence qualification. | Found: Access level precedence Policies are evaluated in this order: 1. Specific people or group policies 2. Tenant-wide (organization-wide) policies Example: This means that if a user is included in both a group-level and an organization-wide policy, the group-level policy takes priority. | Fix: Replace 'When policies conflict, the most restrictive applies' with 'User and group policies take priority over tenant-wide policies; within the same scope level, the most restrictive enablement policy applies', as documented at https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls and https://learn.microsoft.com/viva/feature-access-management. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Employees see no new screen from this change. | Found: Searched: Skills landscape report read only automatic actions employees new screen. Opened skills-landscape and people-skills-overview; they describe analyst report access and employee People Skills experiences, not a guarantee that employees see no new screen. | Fix: Remove 'employees see no new screen, though their skills data feeds it' from the impact rationale. Retain the verified statement that only Insights Analysts can run the report.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist directs analysts to configure minimum group size, but the controls table has no row for it. | Found: Ask analysts to keep the report's minimum group size at or above your organisation's Viva Insights policy when loading it into Power BI. The table lists sharing, analyst role, inferencing, visibility and People Skills user experiences only. | Fix: The minimum-group-size checklist step has no controls row. Remove that checklist bullet; retain the already documented minimum-group-size explanation in Governance controls.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist directs readers to review analyst query logs, but the controls table has no row for query-log review. | Found: Review analyst query logs in Viva Insights against your data protection impact assessment. The table lists sharing, analyst role, inferencing, visibility and People Skills user experiences only. | Fix: The analyst-query-log review step has no controls row. Remove that checklist bullet rather than adding an unverified navigation path or automation.
+impact: Low. Only people with the Insights Analyst role can run the report.
 -->

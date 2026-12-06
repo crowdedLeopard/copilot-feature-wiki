@@ -87,18 +87,20 @@ changes:
     note: "Corrected after verification: workflow runs are blocked when an environment has no Copilot Credits available, not when prepaid capacity alone is used up; build-time billing clarified; overage path added; two unsupported checklist bullets removed."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 7 of 70 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-25"
+  status: "held"
+  date: "2026-12-06"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 70
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 7
+  attempts: 1
   hash: "f6bdf8d0395b9de7f1adcaeace7418d0"
 ---
 
@@ -201,4 +203,16 @@ Data policies are the general control over connectors in Copilot Studio. Learn's
 risk: Medium. Makers could run custom Python, including on parsed files, inside workflows, and Microsoft Learn documents no Code-node-specific admin setting at the time of writing (November 2026).
 cost: Variable. Workflows consume Copilot Studio capacity (Copilot Credits) for each action they execute; a credit rate for the Code node is not yet published.
 impact: Medium. Makers who build workflows notice it first; admins notice through credit consumption and any data-handling questions.
+-->
+
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] summary; What's changing; Governance guidance: At rollout; After rollout / absence: Microsoft Learn does not yet describe the Code node, so its behaviour is known only from the roadmap. | Found: Add a code node to a workflow (preview) The code node runs Python code as a step in your workflow. | Fix: Replace the documentation-gap statements with 'Microsoft Learn now documents the Code node in preview. Preview features are not meant for production use; the roadmap still lists In development and a November CY2026 General Availability target.' Add https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/code-node-workflow to sources. Replace 'once it exists' with 'preview documentation' and remove the instruction to wait for the Code node page before the already-past November target. | Source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/code-node-workflow
+- [contradicted, blocker] front matter: defaultState; Why it matters; Open questions: default / default: The default state is unknown and Microsoft has not stated whether each maker adds the Code node. | Found: In Copilot Studio, go to Workflows and open an existing workflow, or create a new one. In the designer, add a step, and then select Code (preview). | Fix: Set defaultState to 'user-opt-in'. Replace 'Microsoft has not stated what happens on arrival' with 'Makers choose to add Code (preview) as a step in the workflow designer.' Remove the open question about whether each maker adds it; no Code-node-specific admin switch was found. | Source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/code-node-workflow
+- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; Governance guidance: At rollout / absence: Microsoft has not described what data the Code node receives or what Python can touch. | Found: Inputs pass data into your code as name and value pairs. In Enter a value, type a literal value, or type "/" or use the dynamic content picker to select data from an earlier step. | Fix: Replace this gap with 'The preview Code node receives configured name/value inputs, supplied as literal values or dynamic content from earlier workflow steps.' In the rollout guidance, remove the blanket statement that data handling is unpublished. Cite https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/code-node-workflow. | Source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/code-node-workflow
+- [contradicted, blocker] Risk assessment: Data exposure; Open questions: Python runtime / absence: Microsoft has not described where the Python code runs. | Found: The code runs in an isolated sandbox, and its result becomes dynamic content that later workflow steps can use. | Fix: Replace the runtime gap with 'In preview, Python runs in an isolated sandbox.' Remove 'Where does the Python run' from Open questions, retaining the narrower identity question. Cite https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/code-node-workflow. | Source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/code-node-workflow
+- [contradicted, blocker] Risk assessment: Data exposure; Open questions: outbound calls / absence: Microsoft has not stated whether the Code node can call outside services. | Found: No network access: Sockets and DNS are blocked, so libraries such as requests and urllib3 can't reach external services. Use connector actions in earlier or later steps to call services. | Fix: Replace the outbound-call gap with 'The preview sandbox blocks network access, including sockets and DNS; calls to services must use connector actions in earlier or later steps.' Remove the outbound-call open question. Cite https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/code-node-workflow. | Source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/code-node-workflow
+- [contradicted, blocker] Risk assessment: Security & identity / absence: Microsoft has not described which connection a Code node uses. | Found: If prompted, create or select a connection. When the connection is ready, a "Connected to Run Python code" message appears. | Fix: Narrow the sentence to 'Learn documents creating or selecting a connection when prompted, with a Connected to Run Python code message, but does not name the Python execution identity.' Cite https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/code-node-workflow. | Source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/code-node-workflow
+- [contradicted, blocker] summary; licensing.notes; Why it matters; Cost and licensing; Open questions; rationale: cost / absence: The credit rate for executing a Code-node step is unpublished, so Learn does not answer what each run costs. | Found: Every action consumes 0.13 credits: Each step in the workflow consumes 0.13 credits, whether the step is deterministic or AI-powered. | Fix: Replace the execution-rate gap throughout with 'Every workflow action, including a deterministic Code-node step, consumes 0.13 Copilot Credits.' Retain only the narrower gap about a distinct AI code-generation rate. Replace the corresponding open question with the AI-generation question alone. The cited workflow credit-consumption page supports this replacement. | Source: https://learn.microsoft.com/microsoft-copilot-studio/guidance/workflows-credit-consumption
 -->

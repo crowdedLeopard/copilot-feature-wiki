@@ -1,0 +1,705 @@
+{
+  "slug": "planner-track-task-progress-with-the-completion-field",
+  "roadmapId": 569610,
+  "title": "Planner: track task progress with a Completion (%) column",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 49: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page",
+    "claim 50: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "3 blocking findings (claims 33, 47, 48)"
+    ]
+  },
+  "counts": {
+    "claims": 51,
+    "confirmed": 46,
+    "unconfirmed": 4,
+    "contradicted": 1,
+    "blocker": 3,
+    "major": 0,
+    "minor": 9
+  },
+  "summary": "Hold: the briefing overstates the reach of blocking Planner and gives unverified assurances about who receives and sees the new column. The documented paths, commands and task-editing licences are supported, but disabling basic plans is not the same as removing all of Planner.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans a new Completion (%) column in Planner.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The new Completion (%) column in Microsoft Planner provides a more precise view of task progress.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope: Users",
+      "type": "record",
+      "claim": "Users can view and update task completion as a percentage.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can view and update completion as a percentage",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says the column helps teams communicate incremental progress and understand how far work has advanced.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "helping teams communicate incremental progress and quickly understand how far work has advanced.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is October CY2026, a month already past on the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is the only platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-08-26T22:50:58.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-26T22:50:58\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "behaviour",
+      "claim": "The service description lists percent complete among simple task-editing fields.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Simple task editing includes creating and assigning tasks and editing title, bucket, start and due date, priority, status, percent complete, labels, checklists, notes (rich text), attachments and recurrence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The service description lists status separately from percent complete among editable task fields.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "editing title, bucket, start and due date, priority, status, percent complete, labels, checklists",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.model and cost; summary; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Simple task editing, including percent complete, is included with Planner in Microsoft 365, Planner Plan 1, Planner and Project Plan 3 and Microsoft 365 Copilot, subject to the premium-environment qualification described in the body.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Capability | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| **Task authoring and organization** | Task editing^1^ | Yes^2^ | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "licensing.notes; Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "No licensing statement specific to the new Completion (%) column is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner Completion column license pricing meter percent complete; \"Planner\" \"Completion (%)\" column. Opened the Planner service description and Planner for admins; they describe percent-complete task editing, not a separate column entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Risk assessment: Change & support; Scope: Premium plans; Governance guidance",
+      "type": "licensing",
+      "claim": "Microsoft 365 Business Basic users have view-only access in premium plans stored in a separate Planner environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "If your admin has set up a separate environment for Planner, users can view these capabilities but can't edit them. ... Microsoft 365 Business Basic users have view-only access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Risk assessment: Change & support; Scope: Premium plans",
+      "type": "licensing",
+      "claim": "In that separate environment, Microsoft 365 or Office 365 E3 or E5, Microsoft 365 Business Standard and Microsoft 365 Business Premium users can update percent complete on tasks assigned to them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "One exception: users with Microsoft 365 or Office 365 E3 or E5, Microsoft 365 Business Standard, or Microsoft 365 Business Premium can still update the percent complete on tasks assigned to them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is described specifically for this column.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner Completion column license pricing meter percent complete; site:learn.microsoft.com/graph Planner API metered tasks percentComplete pricing. Opened the Planner service description and Graph metered API list; neither names a meter for this column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The Planner service description says some Planner APIs in Microsoft Graph are metered.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Some Planner APIs in Microsoft Graph are metered.",
+      "severity": "minor",
+      "fix": "Replace the Meter paragraph with: 'No meter is described specifically for this column. The Planner service description says some Planner APIs in Microsoft Graph are metered, but the current Graph metered API list names only SharePoint and OneDrive assignSensitivityLabel, not a Planner API.' Cite https://learn.microsoft.com/graph/metered-api-list."
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing: Meter",
+      "type": "applicability",
+      "claim": "Planner integrations through Microsoft Graph are covered by the service description's Planner API entry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Extensibility and product integrations | Planner API in Microsoft Graph^5^ | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft Graph Update plannerTask exposes an updatable percentComplete property representing task completion percentage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/plannertask-update",
+      "quote": "The following table specifies the properties that can be updated. ... | percentComplete | Int32 | Percentage of task completion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Setting Graph percentComplete to 100 makes the task considered completed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/plannertask-update",
+      "quote": "When set to `100`, the task is considered completed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the new column reads and writes Graph percentComplete.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner Completion column percentComplete Graph mapping Status existing tasks; \"Planner\" \"Completion (%)\" column. Opened Update plannerTask, the Planner API overview and the unified-plans blog; none identifies the new column's Graph mapping.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the new Completion (%) column.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"Completion (%)\" column; Planner Completion (%) column default automatically add users admin setting permissions view task percentage. Opened the service description, Planner for admins and Update plannerTask; no Learn page describes this new column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft's unified-plans blog shows Completion (%) as a Conditional Coloring field in Grid view.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/plannerblog/introducing-unified-tasks-and-plans-for-copilot-and-microsoft-365/4573958",
+      "quote": "A screenshot of a plan in Grid view shows the Conditional Coloring window open with a list of options—Task name, Priority, Status, Due date, Start date, Finish date, Assigned to, Label, Completion (%)—to select from the Field drop-down.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether the column appears automatically or must be added by users.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner Completion (%) column default automatically add users admin setting permissions view task percentage; \"Planner\" \"Completion (%)\" column. Opened the roadmap record, Planner service description, Planner for admins and unified-plans blog; no column default is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that this column changes existing task data or Status behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner Completion column percentComplete Graph mapping Status existing tasks. Read the roadmap, Planner service description, Update plannerTask and unified-plans blog; none states a migration of existing data or a change to Status caused by the new column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0]; summary; Governance controls; rationale: impact",
+      "type": "absence",
+      "claim": "Microsoft documents no separate column-level or tenant UI or API switch controlling the Completion (%) column.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner completion percentage column tenant disable hide read only PowerShell Graph configuration; \"Planner\" \"Completion\" column \"admin\". Opened manage-planner-app, disable-planner, Planner for admins and the Planner API overview; no switch for this column is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].ui; rendered controls table; Governance controls",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Manage apps > Planner > Block blocks the Planner app in Teams for the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "In the left pane of the Teams admin center, go to Teams apps > Manage apps. ... To turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].api; rendered controls table",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration -IsPlannerAllowed $false is the documented PowerShell call to turn off Planner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "## Turn off Planner for your organization using PowerShell\nSet-PlannerConfiguration -IsPlannerAllowed $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Scope: Admin roles; Governance controls",
+      "type": "role",
+      "claim": "The PowerShell procedure for turning off Planner is documented for a global admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "If you're a global admin and you want to turn off Microsoft Planner for your organization, you can use Windows PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The disable-Planner procedure applies to basic plans in Teams and on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "This article applies to: ... Basic plans in the Planner app in Teams and Web",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The disable-Planner article directs administrators to Project for the web instructions for premium plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "premium plans, see Disable Project for the web or Roadmap from Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; rendered controls table",
+      "type": "applicability",
+      "claim": "Both the Teams Block action and Set-PlannerConfiguration remove all of Planner.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "This article applies to: ... Basic plans in the Planner app in Teams and Web ... premium plans, see Disable Project for the web or Roadmap from Microsoft 365.",
+      "severity": "blocker",
+      "fix": "Replace 'Both remove all of Planner.' in the row note and rendered table with 'Neither is a column-specific control: the Teams path blocks the Planner app in Teams, while the cmdlet covers basic plans in Teams and on the web; premium plans require the separate Project for the web procedure.' Keep https://learn.microsoft.com/planner/disable-planner as the reference."
+    },
+    {
+      "n": 34,
+      "where": "controls[2].ui; rendered controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Microsoft Purview portal > Audit > Search reaches audit search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Sign in to the Microsoft Purview portal. ... Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].api; rendered controls table",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog -StartDate <ExDateTime> -EndDate <ExDateTime> -Operations TaskModified searches audit records for TaskModified.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+      "quote": "Search-UnifiedAuditLog\n    -EndDate <ExDateTime>\n    -StartDate <ExDateTime>\n    ... [-Operations <String[]>]\nThe Operations parameter filters the log entries by operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "Audit search in the portal needs the Audit Logs or View-Only Audit Logs role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note",
+      "type": "role",
+      "claim": "Access to the audit cmdlet needs the Audit Logs or View-Only Audit Logs role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center.",
+      "severity": "minor",
+      "fix": "Replace the row note with 'Portal search needs the Audit Logs or View-Only Audit Logs role in Microsoft Purview; access to audit cmdlets needs one of those roles in the Exchange admin center. Run Search-UnifiedAuditLog in Exchange Online PowerShell.' Reference https://learn.microsoft.com/purview/audit-search."
+    },
+    {
+      "n": 38,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog is an Exchange Online cmdlet.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "The underlying cmdlet used to search the audit log is an Exchange Online cmdlet, which is Search-UnifiedAuditLog. ... You have to run this cmdlet in Exchange Online PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].governs; Governance controls; Governance guidance",
+      "type": "behaviour",
+      "claim": "TaskModified is a Planner audit operation recording a task modified by a user or app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Modified a task | TaskModified | A task was modified by a user or an app. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].governs; Governance guidance",
+      "type": "behaviour",
+      "claim": "TaskCompleted is a Planner audit operation recording a task marked completed by a user or app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Completed a task | TaskCompleted | A task was marked completed by a user or an app. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The audit activity description for TaskModified does not list the changed fields.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Modified a task | TaskModified | A task was modified by a user or an app. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Set-PlannerConfiguration has a tenant setting governing Copilot in Planner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "To turn off Planner Agent and Planner Agent chat for all users: ... Set-PlannerConfiguration -AllowPlannerCopilot $false",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/planner/turn-off-planner-agent for the sentence listing Planner tenant settings."
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Set-PlannerConfiguration has a setting governing data flow to Dataverse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/allow-data-flow-to-dataverse",
+      "quote": "Set-PlannerConfiguration -AllowDataFlowToDataverse $false ... The AllowDataFlowToDataverse value returned by this command indicates whether users can convert basic plans.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/planner/allow-data-flow-to-dataverse for the sentence listing Planner tenant settings."
+    },
+    {
+      "n": 44,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Set-PlannerConfiguration has a tenant setting governing roster creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-roster-containers",
+      "quote": "run the following command to disable the creation of Roster containers in your tenant ... Set-PlannerConfiguration -AllowRosterCreation $false",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/planner/disable-roster-containers for the sentence listing Planner tenant settings."
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Set-PlannerConfiguration has a tenant setting governing Teams channel access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "run the following command to disable the Planner tab for shared and private channels in your tenant. ... Set-PlannerConfiguration -AllowTeamsChannelContainerAccess $false",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels for the sentence listing Planner tenant settings."
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Set-PlannerConfiguration has a setting governing mobile push notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disabling-direct-push-planner-mobile-notifications",
+      "quote": "## Disable direct-push notifications ... Set-PlannerConfiguration -AllowPlannerMobilePushNotifications $false",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/planner/disabling-direct-push-planner-mobile-notifications for the sentence listing Planner tenant settings."
+    },
+    {
+      "n": 47,
+      "where": "Scope: Admin roles",
+      "type": "role",
+      "claim": "No admin role is needed to receive the column.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Planner Completion (%) column default automatically add users admin setting permissions view task percentage; \"Planner\" \"Completion\" column \"admin\". Opened the service description, Planner for admins and unified-plans blog; none states this column's rollout prerequisites.",
+      "severity": "blocker",
+      "fix": "Remove 'none needed to receive the column.' Keep the sourced sentence 'Turning off Planner itself with PowerShell is documented for a global admin.'"
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Data exposure",
+      "type": "availability",
+      "claim": "Everyone who can already see a plan sees the new percentage column.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Planner task plan members see percent complete permissions assigned tasks completion column administrator; \"Planner\" \"Completion (%)\" \"permissions\" \"data\". Read the roadmap, service description and unified-plans blog; none states who sees the new column.",
+      "severity": "blocker",
+      "fix": "Remove 'Whoever can already see the plan sees the percentage.' The roadmap establishes percentage viewing and editing but does not establish the column's visibility for every existing viewer."
+    },
+    {
+      "n": 49,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The new column reads no new data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"Completion (%)\" \"permissions\" \"data\"; Planner Completion column percentComplete Graph mapping Status existing tasks. Opened the roadmap, service description, Graph update reference and unified-plans blog; none states the new column's data-access boundaries.",
+      "severity": "minor",
+      "fix": "Replace 'it reads no new data' with 'the roadmap describes no new data access'."
+    },
+    {
+      "n": 50,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The new column acts on nothing by itself.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Planner Completion column percentComplete Graph mapping Status existing tasks. Read the roadmap, Graph update reference and unified-plans blog; none describes the new column's autonomous behaviour or side effects.",
+      "severity": "minor",
+      "fix": "Replace 'and acts on nothing by itself' with 'and no autonomous actions'. Together with the data-access correction, write 'Low. The roadmap describes a progress value users enter on tasks; it describes no new data access and no autonomous actions.'"
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description mentions no new permission, connector or identity.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The new Completion (%) column in Microsoft Planner provides a more precise view of task progress. Users can view and update completion as a percentage, helping teams communicate incremental progress and quickly understand how far work has advanced.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T03:51:27.680Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=569610",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/plannertask-update",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://techcommunity.microsoft.com/blog/plannerblog/introducing-unified-tasks-and-plans-for-copilot-and-microsoft-365/4573958",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/disable-planner",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-log-activities",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-search",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether the Planner app is available in Teams (coarse alternative; not specific to the Completion (%) column)",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Planner",
+          "Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether the Planner app is available in Teams (coarse alternative; not specific to the Completion (%) column)",
+        "docs": "https://learn.microsoft.com/planner/disable-planner",
+        "reachable": true,
+        "token": "Set-PlannerConfiguration",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Searching audit records of Planner task changes (TaskModified, TaskCompleted)",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Search"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Searching audit records of Planner task changes (TaskModified, TaskCompleted)",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -74,7 +74,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 32 statements contradicted, 0 unconfirmed; taken offline until corrected"
   - date: "2026-12-06"
     note: "Corrected: removed the statements that Microsoft has not said whether users without a Microsoft 365 Copilot licence can use templates in Create; the licence-check step now covers direct and group assignments."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 33 statements not yet confirmed"
 version: 3
+verification:
+  status: "verified-with-gaps"
+  date: "2026-12-06"
+  version: 3
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 33
+  confirmed: 33
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "baccc54187c85d8bb42ac066651deacf"
 ---
 
 ## What's changing
@@ -158,4 +172,10 @@ Microsoft's admin guidance for the Microsoft Copilot app says built-in Create fe
 risk: Low. The roadmap describes a place in the app to open Office templates, not new data access, and Microsoft limits the AI-powered features in Create to users with a Microsoft 365 Copilot licence.
 cost: Low. The cost the sources show is communication and support time; the AI-powered features in Create need the Microsoft 365 Copilot add-on licence, which users must already hold to use them.
 impact: Medium. Users of the Microsoft Copilot app on the web in GCC High see a new Create module; administrators see nothing new to configure.
+-->
+
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] summary; licensing.notes; What's changing; Why it matters; Risk assessment; Cost and licensing; Scope / licensing: The service description says AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot licence. | Found: AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license. | Fix: After the service-description licensing statement, add: 'Microsoft Support also says work or school accounts without a Microsoft Copilot licence can still use Create, although quality and performance might vary with service availability; its feature table lists Create from a template for work or school accounts. These pages do not give the same account-level description of Create access.' Cite https://support.microsoft.com/Microsoft-365-Copilot/get-started-with-create-in-the-microsoft-365-copilot-app. Keep the restrictive AI-licensing statements explicitly attributed to the service description rather than presenting them as an undisputed rule. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

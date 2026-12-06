@@ -131,15 +131,17 @@ changes:
     note: "Corrected after verification: added the Graph package-block API and GCC endpoint note, fixed the web-search path and scope, removed the exclusive-switch claim, and reconciled conflicting Microsoft guidance."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -256,9 +258,10 @@ cost: Low. Users need the Microsoft 365 Copilot add-on licence; no separate Rese
 impact: Medium. Researcher reaches Copilot-licensed GCC users on desktop, web and mobile, and the FAQ says users cannot remove it themselves.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls / admin-path: Web search is configured through Microsoft 365 Apps admin center > Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow web search in Copilot. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Start with the basics page, enter a name (required) and a description (optional), then select Next. | Fix: Complete the path in controls[1].ui and its rendered row as 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot'. The existing Cloud Policy source supplies the omitted heading and name-entry page; the cited web-search article supplies the final policy. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [supported, minor] controls[1].api; controls[1].note; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors can set web search using applyOnce mode. | Found: Create a new configurationMonitor object that runs periodically in the background at a scheduled frequency to detect configuration drift in monitorOnly mode, or applies a desired-state baseline once in applyOnce mode. | Fix: Keep the call unchanged. Add to controls[1].note and the rendered row: 'The request body sets mode to applyOnce and includes a baseline resource with resourceType microsoft.copilot.allowwebsearch, resourceVersion 1 and properties.value: "0" enables web search in both experiences, "1" disables it in both, and "2" disables Work mode web search, including Researcher.' The resource and property values are documented at https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] Cost and licensing: Licence / licensing: The service description says Microsoft 365 Copilot is an add-on plan with licensing prerequisites. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Keep the attributed service-description statement, then add: 'The license options page also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; available experiences depend on each user's Microsoft 365 apps and services license.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. This is a disagreement between the cited licensing pages, not evidence that this GCC roadmap item's add-on model is wrong. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [supported, minor] controls[1].ui; Governance controls / admin-path: Web search is configured through Microsoft 365 Apps admin center > Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow web search in Copilot. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Start with the basics page, enter a name (required) and a description (optional), then select Next. | Fix: Set controls[1].ui.path and the rendered path to 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot'. The omitted page heading and name-entry page are documented at https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy, already cited; the existing docs link names the final policy. No decision-making step is invented or omitted from the printed route. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] controls[1].api; controls[1].note; Governance controls / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the web-search setting once using applyOnce mode. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors; applies a desired-state baseline once in applyOnce mode. | Fix: Keep the call. Add to controls[1].note and the rendered note: 'The request body sets mode to applyOnce and supplies a baseline resource with resourceType microsoft.copilot.allowwebsearch, resourceVersion 1 and properties.value: "0" enables web search in both experiences, "1" disables it in both, and "2" disables Work mode web search, including Researcher.' The resource and values are at https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type, already cited. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

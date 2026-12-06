@@ -1,0 +1,641 @@
+{
+  "slug": "outlook-change-the-organizer-of-a-meeting",
+  "roadmapId": 569431,
+  "title": "Outlook: users transfer a meeting or meeting series to a new organiser",
+  "status": "verified-with-gaps",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 51,
+    "confirmed": 49,
+    "unconfirmed": 2,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 2,
+    "minor": 0
+  },
+  "summary": "The briefing passes: its roadmap facts, Exchange Online licensing basis and administrator transfer command are supported. Two descriptive statements go beyond the evidence: the planned user transfer is not documented as transferring existing content or excluding automation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This is an Outlook meeting-organiser change under Microsoft 365 and Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Outlook: Change the organizer of a meeting\"; \"products\": [\"Microsoft 365\", \"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope: Users",
+      "type": "record",
+      "claim": "Microsoft plans to let users transfer ownership of a meeting or recurring meeting series.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Transfer ownership of a meeting or recurring meeting series to another person in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes transferring ownership to another person in the same organisation, not external sharing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Transfer ownership of a meeting or recurring meeting series to another person in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Governance guidance: At rollout; rationale: risk",
+      "type": "record",
+      "claim": "The new organiser must accept before the user transfer completes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The new organizer must accept the transfer before it is completed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The planned user transfer preserves the existing event for attendees.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This helps maintain continuity for long-running meetings while preserving the existing event for attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Scope: Clients",
+      "type": "record",
+      "claim": "The roadmap description names Outlook for Windows, Outlook on the web and Teams calendar.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Available in Outlook for Windows and web and Teams calendar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope: Clients",
+      "type": "record",
+      "claim": "The record's platform field lists only Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: status; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The supplied roadmap record still lists the item as In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"; \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is September CY2026, a month preceding the December 2026 run.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The record does not distinguish classic Outlook from new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Available in Outlook for Windows and web and Teams calendar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Scope: Users",
+      "type": "record",
+      "claim": "The roadmap description names no licence requirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Transfer ownership of a meeting or recurring meeting series to another person in your organization. The new organizer must accept the transfer before it is completed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Scope: Users",
+      "type": "record",
+      "claim": "The roadmap description names no administrative role requirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Transfer ownership of a meeting or recurring meeting series to another person in your organization. The new organizer must accept the transfer before it is completed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the planned user-facing transfer option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook meeting transfer organizer accept; Outlook user transfer existing content external attendees. Opened Invoke-ChangeMeetingOrganizer and read search results; relevant documentation describes the admin cmdlet, not the planned user option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; Why it matters; Scope: Rollout",
+      "type": "default",
+      "claim": "The user option's default state and rollout mechanics are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: change meeting organizer default rollout; Outlook transfer ownership user accept default admin disable setting. Read roadmap, Invoke-ChangeMeetingOrganizer, OWA policy properties, Set-OwaMailboxPolicy and Set-OrganizationConfig; none states the user option's default or rollout mechanics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model rests on Exchange Online's existing user subscription requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Each user who accesses the Exchange Online service must be assigned to a subscription plan, and each user subscription has its own mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Calendars and meeting scheduling belong to Exchange Online's service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Microsoft Exchange Online is a hosted messaging solution that delivers email, calendar, contacts, and tasks from PCs, the web, and mobile devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence or add-on specific to transferring a meeting is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook meeting organizer transfer licensing price charge meter Exchange Online; meeting organizer transfer license. Read Exchange Online service description and Invoke-ChangeMeetingOrganizer; neither names feature-specific licensing, and results found no feature-specific requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no charge specific to transferring a meeting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook meeting organizer transfer licensing price charge meter Exchange Online. Read Exchange Online service description and Invoke-ChangeMeetingOrganizer; no transfer-specific price or charge was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is documented for meeting-organiser transfer.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook meeting organizer transfer licensing price charge meter Exchange Online. Read Exchange Online service description and Invoke-ChangeMeetingOrganizer; results and pages named no transfer-specific meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0]; summary; Governance controls",
+      "type": "absence",
+      "claim": "No tenant or per-user UI or PowerShell switch for enabling or disabling the user transfer option is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook user transfer organizer admin disable setting; meeting organizer transfer disable. Read OWA policy properties; searched full Set-OwaMailboxPolicy and Set-OrganizationConfig references for transfer/organizer. No user-transfer switch; AccountTransferEnabled is reserved for Microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Learn documents no admin setting restricting who can initiate user transfers or their recipients.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook user meeting organizer transfer restrict who can transfer recipients policy permissions. Read OWA policy properties and searched Set-OwaMailboxPolicy/Set-OrganizationConfig; results concerned folder permissions, scheduling or the admin cmdlet, not user-transfer restrictions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "No admin-centre UI for the administrator meeting transfer action is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange admin center transfer meeting organizer Invoke-ChangeMeetingOrganizer UI. Read Invoke-ChangeMeetingOrganizer and OWA policy properties; relevant results documented the PowerShell action, not an admin-centre transfer path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Invoke-ChangeMeetingOrganizer -Identity <current organizer mailbox> -EventId <EventId> -NewOrganizer <SMTP address> is the documented Exchange PowerShell transfer call.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "Invoke-ChangeMeetingOrganizer -Identity chris@contoso.com -EventId AAMkAGRlMGI0 -NewOrganizer adele@contoso.com",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "summary; What's changing; controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The cmdlet changes a meeting or series organiser as an existing admin action, rather than configuring the user option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "Use the Invoke-ChangeMeetingOrganizer cmdlet to change the organizer of an existing meeting or meeting series.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Scope: Admin alternative",
+      "type": "availability",
+      "claim": "Invoke-ChangeMeetingOrganizer is cloud-only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "This cmdlet is available only in the cloud-based service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The cmdlet transfer takes effect from the next instance or a specified future date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "The change is effective starting from the next instance of the series or from a specified future date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Instances before the cmdlet's effective date remain unchanged on the original organiser's calendar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "Meeting instances before the effective date remain unchanged in the original organizer's calendar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The admin cmdlet transfers meeting properties as-is to the new organiser's calendar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "The meeting's properties are transferred to the new organizer's calendar as-is.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "After an admin transfer, the new organiser may lack access to OneDrive attachments and links and need to replace them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "For OneDrive attachments and links, the new organizer might not have permission to access the file, and should manually remove and re-add a copy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "After an admin transfer, the new organiser may be unable to manage the existing online meeting and should add new online meeting details.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "If the meeting included online meeting information, the new organizer might not have permission to join or manage the existing online meeting, and should manually update the series with new online meeting information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "For the admin cmdlet, external and hybrid on-premises attendees receive an ending message from the old organiser followed by a new invitation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "Other meeting attendees, including attendees outside the organization or with mailboxes hosted on-premises in a hybrid deployment, receive a meeting message from the old organizer that ends the meeting series, followed by an invitation message from the new organizer for the new series.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "External attendees must respond again after the admin cmdlet transfer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "External attendees need to re-RSVP and recreate their changes to local meeting properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support; rationale: impact",
+      "type": "behaviour",
+      "claim": "Attendees in the same Exchange Online organisation have their calendars silently updated with the new organiser.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "Meeting attendees in the same Exchange Online organization don't need to re-RSVP, and the meeting instances on their calendars are silently updated with the new organizer information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Scope: Admin alternative",
+      "type": "behaviour",
+      "claim": "The cmdlet transfers only meetings on the user's default calendar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "You can transfer only meetings on the user's default calendar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note; Scope: Admin alternative",
+      "type": "behaviour",
+      "claim": "The cmdlet cannot transfer meetings in Group mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "You can't transfer meetings in Group or Shared mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Scope: Admin alternative",
+      "type": "behaviour",
+      "claim": "The cmdlet cannot transfer meetings in Shared mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "You can't transfer meetings in Group or Shared mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Admin alternative",
+      "type": "availability",
+      "claim": "If the cmdlet is not available in the organisation, it returns 'Transfer meeting action is disabled'.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "If the cmdlet isn't available in your organization yet, you get a \"Transfer meeting action is disabled\", and no changes are made.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "-Identity identifies the current organiser's mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "The Identity parameter specifies the mailbox of the current meeting organizer. You can use any value that uniquely identifies the mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "-EventId must identify the recurring series, not an individual instance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "The EventId parameter specifies the meeting to change the organizer for. The value must identify the recurring series, not an individual instance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "-Subject is a documented alternative to -EventId for identifying the meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "The Subject parameter specifies the meeting to change the organizer for. If the value contains spaces, enclose the value in quotation marks (\").",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].note; Governance controls; Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Optional -TransferSeriesStartDate sets the effective date and requires a future date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "The TransferSeriesStartDate parameter specifies the effective date for changing the organizer. Meeting instances before this effective date remain with the original organizer. The value must be a date in the future.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Previous instances cannot be transferred with the cmdlet.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "The value must be a date in the future. You can't transfer previous instances.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "After a transfer, the portion of the series remaining on the original organiser's calendar cannot be transferred again.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "After a meeting is transferred, you can't transfer again any portion of the series that remains on the original organizer's calendar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Running the cmdlet requires assigned permissions, and its reference links to the procedure for finding them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "You need to be assigned permissions before you can run this cmdlet. To find the permissions required to run any cmdlet or parameter in your organization, see Find the permissions required to run any Exchange cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What's changing; Risk assessment: Data exposure and Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not confirmed that the planned user option shares the cmdlet's effective-date, attachment, online-meeting or attendee-update behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook transfer meeting organizer user existing content attachments external attendees Teams recordings chat audit rollout default; meeting organizer transfer content. Read roadmap and Invoke-ChangeMeetingOrganizer; no documentation connects these cmdlet details to the planned user option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The new organiser gets the meeting's existing content through the planned user-facing transfer.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: meeting organizer transfer content; Outlook user transfer existing content attachments. Read roadmap and Invoke-ChangeMeetingOrganizer. The roadmap promises ownership transfer and event preservation, while only the admin cmdlet documents transferring properties as-is.",
+      "severity": "major",
+      "fix": "Remove 'The new organiser gets the meeting's existing content.' Keep the following sentence explicitly scoped to the admin cmdlet."
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "No automation is involved in the planned user transfer.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook meeting transfer organizer accept; Outlook transfer organizer user behaviour. Read roadmap and Invoke-ChangeMeetingOrganizer. The roadmap requires acceptance but does not state that the user transfer excludes automation.",
+      "severity": "major",
+      "fix": "Replace the bullet with: 'The roadmap describes a user transferring ownership and requires the new organiser to accept before the transfer completes.'"
+    },
+    {
+      "n": 51,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "-NewOrganizer takes the new organiser's SMTP email address.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+      "quote": "The NewOrganizer parameter specifies the SMTP email address of the new meeting organizer. The new organizer must be a user in the same Exchange Online organization.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T03:51:23.291Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=569431",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Admin transfer of a meeting or meeting series to a new organiser",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/invoke-changemeetingorganizer?view=exchange-ps",
+        "reachable": true,
+        "token": "Invoke-ChangeMeetingOrganizer",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

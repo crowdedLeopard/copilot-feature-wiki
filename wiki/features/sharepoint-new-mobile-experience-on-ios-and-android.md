@@ -92,19 +92,23 @@ changes:
     note: "Corrected the Graph call for app protection targeting to the targetApps action, the Intune licence requirement for app protection users, the SharePoint licence statement and the Intune admin path."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 59 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Removed the statement that app protection save restrictions apply to the SharePoint app, which Intune lists as N/A for Save copies of org data; the rollout test now checks PIN requirements only."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 58
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "26586e435818c0fcda2177bf8cf76b24"
+  contradicted: 0
+  attempts: 0
+  hash: "04750bf9218b8ad2e9c235591eb01b2a"
 ---
 
 ## What's changing
@@ -157,7 +161,7 @@ For security owners, the item is a prompt to confirm that the controls already a
 - Prepare a short note for mobile users and the help desk explaining that the app is being redesigned around Discover.
 
 ### At rollout
-- Install the updated app on a test iOS and Android device covered by your app protection policy and confirm the policy's PIN and save restrictions still apply.
+- Install the updated app on a test iOS and Android device covered by your app protection policy and confirm the policy's PIN requirements still apply.
 - Compare what the Discover view shows a test user with what that user can open on the web, and raise any surprising content with the site owner.
 
 ### After rollout
@@ -192,8 +196,8 @@ cost: Low. Microsoft publishes no separate licence or charge for the redesign; t
 impact: Medium. People who use the SharePoint app on iOS or Android devices will see a different layout; the roadmap lists no other platforms.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: At rollout / applicability: The SharePoint mobile app already enforces the app protection policy's save restrictions, which should still apply after the update. | Found: Save copies of org data ... | Microsoft SharePoint | Android | ✔ | No settings | ✖ | N/A | ✖ | ✖ | N/A | ✖ | ... | Microsoft SharePoint | iOS | ✔ | No settings | ✖ | N/A | ✖ | ✖ | N/A | ✖ | | Fix: Replace the first At rollout bullet with: 'Install the updated app on a test iOS and Android device covered by your app protection policy and confirm the policy's PIN requirements still apply.' Remove 'and save restrictions': https://learn.microsoft.com/intune/app-management/ref-protected-apps marks Save copies of org data as N/A for SharePoint on both platforms. | Source: https://learn.microsoft.com/intune/app-management/ref-protected-apps
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: Before rollout / admin-path: Existing app protection policies can be inspected from Microsoft Intune admin center > Apps > Protection. | Found: Select **Apps** > **Protection**. ... In the **Protection** pane, select the policy you want to change. ... select **Properties**. ... Next to the section titled **Apps**, select **Edit**. | Fix: Expand the checklist route to 'Microsoft Intune admin center > Apps > Protection > policy > Properties > Apps > Edit > Target policy to' to show where an existing policy's app targeting is inspected, as documented at https://learn.microsoft.com/intune/app-management/protection/create-policy. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
 -->

@@ -4,7 +4,7 @@ slug: "access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfiel
 roadmapId: 561328
 topic: "modern-work"
 products: ["Access"]
-summary: "Microsoft plans to let Access combo boxes and list boxes use LinkMasterFields and LinkChildFields, so one list can filter another without VBA. It is a form design option; no admin setting is documented and no admin action is required."
+summary: "Microsoft plans to let Access combo boxes and list boxes use LinkMasterFields and LinkChildFields, so one list can filter another without VBA. No admin setting is documented and no admin action is required."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -40,6 +40,9 @@ sources:
   - title: "Overview of Cloud Policy service for Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     kind: "learn"
+  - title: "Overview of update channels for Microsoft 365 Apps"
+    url: "https://learn.microsoft.com/microsoft-365-apps/updates/overview-update-channels"
+    kind: "learn"
 videos: []
 related: ["access-rounded-corners-on-access-form-controls","access-zooming-for-continuous-forms-and-multiple-items-forms"]
 controls:
@@ -47,7 +50,7 @@ controls:
     scope: "tenant"
     ui: null
     api: null
-    note: "No admin setting is documented. The roadmap describes properties that designers set on each combo or list box."
+    note: "No admin setting is documented. The roadmap plans LinkMasterFields and LinkChildFields support on combo boxes and list boxes."
 confidence: "low"
 created: "2026-12-06"
 updated: "2026-12-06"
@@ -57,19 +60,23 @@ changes:
     note: "New briefing: planned LinkMasterFields and LinkChildFields support on Access combo and list boxes; Learn has no page on it yet."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 41 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: removed unsupported statements that form designers set the property and that few organisations manage Access centrally; reworded the update-channel statements and cited the update channels page."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 38
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "92d446206afb6034e96f5052052e131b"
+  claims: 40
+  confirmed: 40
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "126ad14ed72f1bbd6a7d16e44b03d365"
 ---
 
 ## What's changing
@@ -82,7 +89,7 @@ The roadmap item has the status In development, with a preview date of July CY20
 
 ## Why it matters
 
-For most tenants this is a design convenience in a desktop app that few organisations manage centrally. It matters to teams that maintain Access databases, because the roadmap presents this property as a way to filter one list by another without code. Where designers adopt it, forms that do this today with VBA could be simplified, which is the wiki's reading of the roadmap's claim.
+For most tenants this is a design convenience in a desktop app. It matters to teams that maintain Access databases, because the roadmap presents this property as a way to filter one list by another without code. Where designers adopt it, forms that do this today with VBA could be simplified, which is the wiki's reading of the roadmap's claim.
 
 Microsoft has not stated what happens on arrival. No source says existing forms change, so the wiki's view is that nothing needs configuring: tell database owners the property is planned and have them test it in a copy before changing shared databases, especially databases also opened with older Access versions.
 
@@ -95,11 +102,11 @@ Microsoft has not stated what happens on arrival. No source says existing forms 
 - No change is described: the item mentions no new permissions, sign-in or identity behaviour.
 
 **Autonomy & actions**
-- No change is described: the property is set by a form designer, as the roadmap describes it, and no automated action is mentioned.
+- The roadmap describes combo and list box properties and mentions no automated action.
 
 **Change & support**
 - A form that uses the new property in place of VBA may behave differently when opened in an Access version without it. Microsoft has not said what older versions do with the property, so test before mixed-version users share a database.
-- The roadmap lists Preview and General Availability as release phases, so users on different update channels can see the property at different times.
+- Microsoft documents different feature availability across Microsoft 365 Apps update channels; the first channel and version for this property are not yet stated.
 
 ## Cost and licensing
 
@@ -111,18 +118,16 @@ The indirect cost is designers' time to test the property and, where they choose
 
 The roadmap item lists Desktop as the platform, Worldwide (Standard Multi-Tenant) as the cloud, and Preview and General Availability as release phases. It lists no US Government cloud.
 
-The item names combo boxes and list boxes. Which Access versions, file formats and form types support the property is not stated. Microsoft 365 Apps lets administrators control how often users receive feature updates, so the update channel a device is on decides when the property can reach it once released.
+The item names combo boxes and list boxes. Which Access versions, file formats and form types support the property is not stated. Microsoft 365 Apps lets administrators control how often users receive feature updates, so a device's update channel affects when new features can reach it; Microsoft also documents gradual feature rollout within Current Channel.
 
 ## Governance guidance
 
 ### Before rollout
 - Identify Access databases whose forms use VBA to filter one combo or list box by another, and tell their owners the property is planned.
 - Note which of those databases are also opened with older or perpetual versions of Access, so owners know where compatibility testing matters.
-- Check which update channel the devices of Access designers are on, so you know when the property can first reach them.
 
 ### At rollout
 - Ask a database owner to test the property on a copy of one form before changing a shared database.
-- Brief helpdesk staff that lists filtering each other through LinkMasterFields and LinkChildFields is a design change made by the database owner, not a fault.
 
 ### After rollout
 - Re-read the roadmap item, the Current Channel release notes and the ComboBox reference on Learn for the property and any stated version requirements.
@@ -135,11 +140,11 @@ The item names combo boxes and list boxes. Which Access versions, file formats a
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes</strong><br><small>Tenant</small><br><small class="controls__note">No admin setting is documented. The roadmap describes properties that designers set on each combo or list box.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes</strong><br><small>Tenant</small><br><small class="controls__note">No admin setting is documented. The roadmap plans LinkMasterFields and LinkChildFields support on combo boxes and list boxes.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no administrator setting or policy for this property at the time of writing (December 2026); the roadmap describes it as a property set on each combo or list box, so the decision sits with whoever designs the form. The table records that missing switch.
+Microsoft Learn documents no administrator setting or policy for this property at the time of writing (December 2026). The table records that missing switch.
 
 The nearest existing control governs Access as a whole: the About Microsoft 365 Apps page says a deployment can be configured to exclude or remove certain Office applications, such as Access, from client computers. That removes the app, not this one property.
 
@@ -154,14 +159,4 @@ The nearest existing control governs Access as a whole: the About Microsoft 365 
 risk: Low. The roadmap describes a form design property that filters one list by another; it mentions no new data access, sign-in or automated action.
 cost: Low. Access comes with Microsoft 365 Apps, which needs an assigned licence; no separate licence or price for this property is published, so the known cost is testing time.
 impact: Low. Access database designers and the users of the forms they change notice it; nobody else does.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].note; summary; Risk assessment: Autonomy & actions; Governance controls; Governance guidance / role: The roadmap establishes that form designers or database owners set the new properties on each combo or list box. | Found: Searched: Access LinkMasterFields LinkChildFields combo list boxes form designer set properties. Read roadmap, ComboBox and SubForm.LinkMasterFields; only subform/object setup is documented, and the roadmap does not identify who sets the new properties. | Fix: Replace controls[0].note with 'No admin setting is documented. The roadmap plans LinkMasterFields and LinkChildFields support on combo boxes and list boxes.' In Governance controls remove 'the roadmap describes it as a property set on each combo or list box, so the decision sits with whoever designs the form'. In Autonomy & actions use 'The roadmap describes combo and list box properties and mentions no automated action.' Remove 'It is a form design option' from the summary and remove the helpdesk bullet asserting this is a design change made by the database owner, not a fault. Retain the testing advice as the wiki's advice, not a documented configuration mechanism.
-- [unsupported, major] Why it matters / behaviour: Few organisations manage Access centrally. | Found: Searched: Access databases organisations centrally managed desktop application enterprise deployment. Read About Microsoft 365 Apps, which describes central deployment and configuration tools but provides no prevalence statement. | Fix: Remove 'that few organisations manage centrally' from the first sentence of Why it matters.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support; Scope; Governance guidance: Before rollout / availability: Update channels affect when the new property can reach devices, so users on different channels may receive it at different times. | Found: Because of these criteria, some features that are in Current Channel aren't included right away in the next available feature update for Monthly Enterprise Channel. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/updates/overview-update-channels to sources. Replace 'so the update channel a device is on decides when the property can reach it once released' with 'so a device's update channel affects when new features can reach it; Microsoft also documents gradual feature rollout within Current Channel.' Replace the Risk assessment channel bullet with 'Microsoft documents different feature availability across Microsoft 365 Apps update channels; the first channel and version for this property are not yet stated.' | Source: https://learn.microsoft.com/microsoft-365-apps/updates/overview-update-channels
-- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist asks readers to check the update-channel control, but that control has no row in the table. | Found: Check which update channel the devices of Access designers are on ... | controls: Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes | Fix: Remove the Before rollout bullet 'Check which update channel the devices of Access designers are on, so you know when the property can first reach them.' It names a control absent from the table; do not add an unverified control row.
 -->
