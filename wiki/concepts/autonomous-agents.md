@@ -102,14 +102,16 @@ changes:
     note: "Corrected the Enforcement bullet: with pay-as-you-go overage, running out of prepaid credits does not block agents, but agents an administrator turned off or that hit a stop-usage monthly limit are still blocked."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-11-25"
+  date: "2026-12-06"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 93
-  confirmed: 93
+  claims: 95
+  confirmed: 95
   unconfirmed: 0
   contradicted: 0
   attempts: 0

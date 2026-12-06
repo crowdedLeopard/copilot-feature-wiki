@@ -61,6 +61,12 @@ sources:
   - title: "License options for Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
     kind: "learn"
+  - title: "Use app centric management to manage access to apps"
+    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
+    kind: "learn"
+  - title: "Update-M365TeamsApp"
+    url: "https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-automatic-recording-indicator-for-call-queue-calls-on-mobile","microsoft-teams-intelligent-call-recap-for-call-queue-calls-on-mobile"]
 controls:
@@ -85,7 +91,7 @@ controls:
       kind: "powershell"
       call: "Set-CsCallQueue -Identity <Guid> -AutoRecordingTemplateId <String>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue"
-    note: "Existing control, not specific to Copilot. The Teams administrator must also be a SharePoint site administrator for the site used by the template to assign it to a call queue or manage its authorized users list."
+    note: "Not Copilot-specific. Teams admin must also be SharePoint site admin for the template's site. Reference: -AutoRecordingTemplateId is for Voice applications private preview customers only; saving the queue in Teams admin center removes it."
   - governs: "Whether Copilot can be used in Teams calls (documented for one-to-one and group calls)"
     scope: "user"
     ui:
@@ -97,14 +103,14 @@ controls:
       call: "Set-CsTeamsCallingPolicy -Identity <policy name> -Copilot Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription"
     note: "General control: its page covers 1:1 and PSTN calls; Microsoft has not confirmed it applies to Copilot in the Queues app."
-  - governs: "Whether the Queues app is available in the Teams client"
+  - governs: "Org-wide default availability of Microsoft apps, including the Queues app"
     scope: "tenant"
     ui:
       surface: "Teams admin center"
       path: "Teams apps > Manage apps > Actions > Org-wide app settings > Microsoft apps"
       docs: "https://learn.microsoft.com/microsoftteams/manage-queues-app"
     api: null
-    note: "Set to Off, this also turns off Insights and Tasks. It removes the whole Queues app, not Copilot alone."
+    note: "Off also turns off Insights and Tasks, not Copilot alone. Per-app availability is scriptable with Update-M365TeamsApp -Id <app id> -AppAssignmentType Noone; this does not set the org-wide Microsoft apps toggle."
   - governs: "A separate switch for Copilot in the Queues app on mobile"
     scope: "tenant"
     ui: null
@@ -112,7 +118,7 @@ controls:
     note: "No such control is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-11-25"
+updated: "2026-12-06"
 roadmapModified: "2026-11-04T00:02:09"
 changes:
   - date: "2026-11-16"
@@ -139,19 +145,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-06"
+    note: "Corrected the controls: the recording row now notes the private-preview limit on -AutoRecordingTemplateId, and the Queues app row is narrowed to the org-wide Microsoft apps setting, with Update-M365TeamsApp named for per-app availability."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 69
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "eb7d1cc3b9ab84fc9465786ec696323a"
+  contradicted: 0
+  attempts: 0
+  hash: "2fd6fb7935d286c0e7bc7bbcd0b7ed9b"
 ---
 
 ## What's changing
@@ -208,7 +218,7 @@ No price, meter or Copilot Credits charge is stated for this feature in the road
 ### Before rollout
 
 - Review Microsoft 365 Copilot and Teams Premium licence assignments for intended users, as Microsoft's notice recommends. Assign missing licences where appropriate and confirm users also hold Teams Phone (licence assignment row).
-- Confirm that automatic recording is turned on for the call queues where users should use Copilot, as the notice recommends (Teams admin center > Voice > Call queue; automatic recording row). To assign an automatic recording template to a call queue, the Teams administrator must also be a SharePoint site administrator for the site used by the template.
+- Confirm that automatic recording is turned on for the call queues where users should use Copilot, as the notice recommends (Teams admin center > Voice > Call queue > call queue > Templates > Automatic recording template; automatic recording row). To assign an automatic recording template to a call queue, the Teams administrator must also be a SharePoint site administrator for the site used by the template.
 - Review who the automatic recording template lets representatives access, because that choice cannot be modified once the template is created.
 - Tell queue teams that Copilot works only on recorded calls.
 
@@ -230,16 +240,16 @@ No price, meter or Copilot Credits charge is stated for this feature in the road
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users hold the Teams Premium, Teams Phone and Microsoft 365 Copilot licences the feature needs</strong><br><small>User</small><br><small class="controls__note">General licence assignment. Delegated Graph requests need a Microsoft Entra role such as License Administrator or User Administrator, or microsoft.directory/users/assignLicense. Application: LicenseAssignment.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{id | userPrincipalName}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/user-assignlicense" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which call queues record calls, and who can access the recordings</strong><br><small class="controls__note">Existing control, not specific to Copilot. The Teams administrator must also be a SharePoint site administrator for the site used by the template to assign it to a call queue or manage its authorized users list.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Call queue › call queue › Templates › Automatic recording template <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsCallQueue -Identity &lt;Guid&gt; -AutoRecordingTemplateId &lt;String&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which call queues record calls, and who can access the recordings</strong><br><small class="controls__note">Not Copilot-specific. Teams admin must also be SharePoint site admin for the template's site. Reference: -AutoRecordingTemplateId is for Voice applications private preview customers only; saving the queue in Teams admin center removes it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Call queue › call queue › Templates › Automatic recording template <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsCallQueue -Identity &lt;Guid&gt; -AutoRecordingTemplateId &lt;String&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Copilot can be used in Teams calls (documented for one-to-one and group calls)</strong><br><small>User</small><br><small class="controls__note">General control: its page covers 1:1 and PSTN calls; Microsoft has not confirmed it applies to Copilot in the Queues app.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Copilot <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -Copilot Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether the Queues app is available in the Teams client</strong><br><small>Tenant</small><br><small class="controls__note">Set to Off, this also turns off Insights and Tasks. It removes the whole Queues app, not Copilot alone.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Actions › Org-wide app settings › Microsoft apps <a href="https://learn.microsoft.com/microsoftteams/manage-queues-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Org-wide default availability of Microsoft apps, including the Queues app</strong><br><small>Tenant</small><br><small class="controls__note">Off also turns off Insights and Tasks, not Copilot alone. Per-app availability is scriptable with Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Noone; this does not set the org-wide Microsoft apps toggle.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Actions › Org-wide app settings › Microsoft apps <a href="https://learn.microsoft.com/microsoftteams/manage-queues-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>A separate switch for Copilot in the Queues app on mobile</strong><br><small>Tenant</small><br><small class="controls__note">No such control is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 The recording template decides which calls exist for Copilot to use; it does not switch Copilot on or off. The template is created under Voice > Templates and resources > Templates > Automatic Recording > Add. Its PowerShell parameter is restricted: the Set-CsCallQueue reference says -AutoRecordingTemplateId is for Voice applications private preview customers only and that saving a call queue through Teams admin center removes the setting, while the call queue setup page says automatic recording can be configured via PowerShell (August 13, 2026). Treat the Teams admin center path as the documented route until Microsoft reconciles the two.
 
-The Teams calling policy **Copilot** setting is documented for one-to-one and group calls. Microsoft has not confirmed that it governs Copilot on call queue calls in the Queues app, so do not rely on it as a switch for this feature. Turning off the Queues app at org level is blunt and also turns off Insights and Tasks. Users need a Microsoft 365 Copilot licence to use Copilot there, according to MC1552391.
+The Teams calling policy **Copilot** setting is documented for one-to-one and group calls. Microsoft has not confirmed that it governs Copilot on call queue calls in the Queues app, so do not rely on it as a switch for this feature. Turning off the Queues app at org level is blunt and also turns off Insights and Tasks. Under [app-centric management](https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability), org-wide app settings do not apply to apps whose user assignment was set to specific users and groups, or that were assigned to Everyone or to No one and saved individually. Users need a Microsoft 365 Copilot licence to use Copilot there, according to MC1552391.
 
 ## Open questions
 
@@ -253,13 +263,8 @@ cost: Medium. Users need a Teams Premium licence for the Queues app and a Micros
 impact: Low. Only calling reps and supervisor leads in call queues, with the right licences and recorded calls, will see it; most Teams users are unaffected.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].api; controls[1].note; Governance controls: automatic recording row / command: Set-CsCallQueue -Identity <Guid> -AutoRecordingTemplateId <String> is presented as an unqualified recording-template assignment operation. | Found: Voice applications private preview customers only. Saving a call queue configuration through Teams admin center will remove this setting. The AutoRecordingTemplateId parameter indicates the Auto Recording template to apply to the call queue. | Fix: Keep the call, but add to controls[1].note and the rendered recording row: 'The PowerShell reference restricts -AutoRecordingTemplateId to Voice applications private-preview customers and says saving the queue through Teams admin center removes this setting. The setup page separately says automatic recording can be configured via PowerShell; these Microsoft pages disagree.' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue
-- [contradicted, blocker] controls[3].api; Governance controls: Queues availability row / absence: Automation controlling whether the Queues app is available in the Teams client is not yet documented. | Found: This cmdlet allows administrators to modify app state, availability and installation status by adding or removing users and groups or changing assignment type or installation status. ... -Id ... Application ID of Microsoft Teams app. ... -AppAssignmentType ... Noone | Fix: Narrow controls[3].governs and its rendered label to 'Org-wide default availability of Microsoft apps, including the Queues app'. Keep api null for that specific org-wide toggle, and add to its note: 'Per-app availability is separately scriptable in app-centric management using Update-M365TeamsApp -Id <app id> -AppAssignmentType Noone; this does not set the org-wide Microsoft apps toggle.' Cite https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp and https://learn.microsoft.com/microsoftteams/app-centric-management. | Source: https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls: licence assignment row / command: POST /v1.0/users/{id | userPrincipalName}/assignLicense assigns or removes user licences. | Found: POST /users/{id | userPrincipalName}/assignLicense ... addLicenses ... licenses to add. ... removeLicenses ... licenses to remove. | Fix: Keep the call unchanged. Add to controls[0].note and its rendered table note: 'The request body uses addLicenses to assign licences and removeLicenses to remove them.' | Source: https://learn.microsoft.com/graph/api/user-assignlicense
-- [supported, minor] controls[3].note; Risk assessment: Change & support; Governance controls / behaviour: Turning off Microsoft apps turns off Queues, Insights and Tasks, rather than disabling Copilot alone. | Found: You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks. | Fix: Retain this cited guidance, but qualify controls[3].note and the matching prose: 'For app-centric management, org-wide app settings do not override apps whose availability was individually saved for Specific users and groups, Everyone or No one.' Cite https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
-- [supported, minor] Governance guidance: Before rollout, automatic recording bullet / admin-path: Teams admin center > Voice > Call queue is the starting page for reviewing queue automatic recording. | Found: go to Voice > Call queue. ... Select the call queue you want to have automatic recording for. ... On the Templates tab, scroll to find the Automatic recording template section. | Fix: Expand the parenthetical path to 'Teams admin center > Voice > Call queue > call queue > Templates > Automatic recording template', matching controls[1].ui. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic
+- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /v1.0/users/{id | userPrincipalName}/assignLicense assigns or removes a user's licences. | Found: POST /users/{id | userPrincipalName}/assignLicense ... addLicenses ... licenses to add. ... removeLicenses ... skuIds that identify the licenses to remove. ... POST https://graph.microsoft.com/v1.0/me/assignLicense | Fix: Keep the call unchanged. Add to controls[0].note: 'The request body sets addLicenses (with skuId and optional disabledPlans) and removeLicenses; removeLicenses is required and can be empty.' Reference: https://learn.microsoft.com/graph/api/user-assignlicense. | Source: https://learn.microsoft.com/graph/api/user-assignlicense
 -->

@@ -96,7 +96,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 44 statements contradicted, 0 unconfirmed; taken offline until corrected"
   - date: "2026-12-06"
     note: "Corrected Risk assessment: replaced the unconfirmed sensitivity-label point with Microsoft's VIEW and EXTRACT rule for encrypted content, added that Purview Audit logs Copilot interactions without prompt text, and removed the two Open questions on labels and audit."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
 version: 4
+verification:
+  status: "verified"
+  date: "2026-12-06"
+  version: 4
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 54
+  confirmed: 54
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "4be436f38c22da9821a491dc8fd99500"
 ---
 
 ## What's changing

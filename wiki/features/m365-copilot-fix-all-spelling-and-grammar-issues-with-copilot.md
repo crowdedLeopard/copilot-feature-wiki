@@ -43,6 +43,9 @@ sources:
   - title: "Microsoft Purview service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
     kind: "learn"
+  - title: "Microsoft Copilot overview"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
+    kind: "learn"
   - title: "Which users hold a Copilot licence, which the feature requires (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -73,7 +76,7 @@ controls:
       kind: "powershell"
       call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
       docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    note: "At least License Administrator or User Administrator. Removing the licence removes all Copilot features in Word, not only this action."
+    note: "At least License Administrator or User Administrator. The feature announcement requires a Copilot licence; removing the add-on is not a guarantee that all Copilot capabilities disappear from Word."
   - governs: "Whether Copilot processes files with chosen sensitivity labels, including in Word"
     scope: "tenant"
     ui:
@@ -94,19 +97,23 @@ changes:
     note: "New briefing: one-click spelling and grammar fixes by Copilot in Word for the web, with licence and DLP controls."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected the licence row note and controls notes (removing the Copilot add-on does not guarantee Copilot leaves Word), removed an unsupported data-path claim and reworded the cost rationale."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 50
-  confirmed: 47
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "362346524b59a82751e5ea6f6fa8ed83"
+  confirmed: 50
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "280dc8403fe2ebb85416f385fdf71f99"
 ---
 
 ## What's changing
@@ -119,7 +126,7 @@ The roadmap item is **Rolling out**, with a target of May CY2025, for Word on th
 
 ## Why it matters
 
-For a service owner this is a convenience inside an existing Copilot surface, not a new data path: the action works on text the user has already selected in a document they are editing, and the user decides whether the changes stay. It arrives for Copilot-licensed users as part of the rollout and each user chooses whether to run it. Microsoft Learn documents no admin setting specific to it at the time of writing (December 2026), so the controls that apply are the ones already governing Copilot in Word: who holds a Copilot licence, and Purview DLP for labelled files.
+For a service owner this is a convenience inside an existing Copilot surface: the action works on text the user has already selected in a document they are editing, and the user decides whether the changes stay. It arrives for Copilot-licensed users as part of the rollout and each user chooses whether to run it. Microsoft Learn documents no admin setting specific to it at the time of writing (December 2026), so the controls that apply are the ones already governing Copilot in Word: who holds a Copilot licence, and Purview DLP for labelled files.
 
 The support angle is the bulk accept. **Keep all** applies every correction in the selection at once, which matters for documents where wording carries meaning, such as contracts or quoted text. Expect questions about how to reverse a single correction and why the action is missing for non-English documents or for users without a Copilot licence.
 
@@ -175,12 +182,12 @@ The support angle is the bulk accept. **Keep all** applies every correction in t
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Fix spelling and grammar quick action is available, separately from Copilot</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for this quick action alone at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users hold a Copilot licence, which the feature requires</strong><br><small>User</small><br><small class="controls__note">At least License Administrator or User Administrator. Removing the licence removes all Copilot features in Word, not only this action.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users hold a Copilot licence, which the feature requires</strong><br><small>User</small><br><small class="controls__note">At least License Administrator or User Administrator. The feature announcement requires a Copilot licence; removing the add-on is not a guarantee that all Copilot capabilities disappear from Word.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Copilot processes files with chosen sensitivity labels, including in Word</strong><br><small>Tenant</small><br><small class="controls__note">Rule: Content contains &gt; Sensitivity labels, action Prevent Copilot and Cowork from processing content. Included in Microsoft 365 E5/A5 and Office 365 E5/A5; not in E3 or Business plans.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no setting that turns this quick action off on its own at the time of writing (December 2026); the licence row decides who has Copilot in Word at all. The DLP rule is evaluated when a file is opened in Word, so a label applied mid-session takes effect the next time the file is opened. Creating or editing a DLP policy for the Copilot location needs one of the roles the DLP page lists, such as Purview Data Security AI Admin or Purview Compliance Administrator. Microsoft's Copilot privacy page says turning off connected experiences that analyse content removes Copilot features in Word on Windows, Mac, iOS and Android; it does not list Word for the web.
+Microsoft Learn documents no setting that turns this quick action off on its own at the time of writing (December 2026); the licence row manages the Copilot licence required by the feature announcement. The DLP rule is evaluated when a file is opened in Word, so a label applied mid-session takes effect the next time the file is opened. Creating or editing a DLP policy for the Copilot location needs one of the roles the DLP page lists, such as Purview Data Security AI Admin or Purview Compliance Administrator. Microsoft's Copilot privacy page says turning off connected experiences that analyse content removes Copilot features in Word on Windows, Mac, iOS and Android; it does not list Word for the web.
 
 ## Open questions
 
@@ -191,14 +198,12 @@ Microsoft Learn documents no setting that turns this quick action off on its own
 
 <!-- rationale
 risk: Low. The quick action edits text the user has selected in their own document, and the user keeps or undoes the changes; existing Copilot licence and DLP controls apply.
-cost: Low. Microsoft says the feature needs a Copilot licence, and publishes no separate charge or meter for it; the only new cost is telling users how Keep all and Undo all work.
+cost: Low. Microsoft says the feature needs a Copilot licence, and publishes no separate charge or meter for it; allow time to tell users how Keep all and Undo all work.
 impact: Low. Only Copilot-licensed users working on English documents in Word for the web see the new quick action, and it changes nothing until a user selects it.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; Governance controls table and closing prose / applicability: Removing the Copilot licence removes all Copilot features in Word, so the licence row decides who has Copilot in Word at all. | Found: Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel). | Fix: Replace the licence-removal sentence in controls[1].note and its table copy with 'The feature announcement requires a Copilot licence; removing the add-on is not a guarantee that all Copilot capabilities disappear from Word.' Replace 'the licence row decides who has Copilot in Word at all' with 'the licence row manages the Copilot licence required by the feature announcement'. Cite https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [unsupported, major] Why it matters: first sentence / behaviour: The quick action is not a new data path. | Found: Searched: Fix spelling and grammar Copilot data processing; Fix spelling and grammar Copilot identity permissions sharing data. Read feature announcement, September 16 release notes and Copilot privacy. They do not establish the quick action's processing path. | Fix: Remove 'not a new data path' from Why it matters. Keep the documented statement that the user selects text and decides whether to keep the corrections.
-- [unsupported, blocker] rationale: cost / cost: Telling users how Keep all and Undo all work is the only new cost. | Found: Searched: Copilot Fix spelling and grammar pricing meter credits charge; Fix spelling and grammar Copilot charge license. Read feature blog, copilot-license-options and pay-as-you-go-meters. No source states that communication is the only new cost. | Fix: Replace 'the only new cost is telling users how Keep all and Undo all work' with 'allow time to tell users how Keep all and Undo all work'. Retain the narrower statement that no separate feature charge or meter is published.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].ui / admin-path: The Purview path Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork leads to the DLP policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the path, but replace the beginning of controls[2].note with: 'The path enables the Copilot policy location; to exclude labelled files, configure a rule with Content contains > Sensitivity labels and the action Prevent Copilot and Cowork from processing content.' Keep the existing licensing sentence. See https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

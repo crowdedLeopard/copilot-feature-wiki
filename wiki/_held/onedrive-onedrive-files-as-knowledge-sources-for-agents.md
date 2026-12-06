@@ -152,18 +152,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 89 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 89
-  confirmed: 89
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  confirmed: 87
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 1
   hash: "b83d241a24411b5ca19bb796eb3e85b8"
 ---
 
@@ -270,8 +272,12 @@ cost: Variable. Interactive use by authenticated Microsoft Copilot users is incl
 impact: Medium. Copilot-licensed users who build agents in SharePoint or OneDrive notice it; other users see it only through agents shared with them.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Cost and licensing: Licence; Scope: Users / applicability: Creating these agents requires the ability to add new files to a SharePoint site, according to the getting-started page. | Found: Searched: SharePoint create agents requirements add new files site permission Agent Builder User access. Read get-started-sharepoint-agents and manage-access-agents-in-sharepoint; file permissions apply to legacy .agent files, not the current creation table. | Fix: Replace the Licence sentence with: 'The SharePoint agents getting-started page requires a Copilot licence and User access to agents and plugins to create an agent.' In Scope: Users replace 'Copilot-licensed users who can add files to a SharePoint site can create agents' with 'Creating an agent requires a Copilot licence and User access to agents and plugins.' Cite https://learn.microsoft.com/sharepoint/get-started-sharepoint-agents.
+- [contradicted, blocker] controls[3].note; Risk assessment; Governance guidance; Governance controls / applicability: Blocking an agent created in SharePoint only affects Copilot Chat, not OneDrive, SharePoint or Teams. | Found: Currently, blocking a .agent file agent only affects its availability in Copilot Chat. It doesn't apply to OneDrive, SharePoint, or Teams. Upgrade this agent to take advantage of the all the governance and lifecycle management capabilities | Fix: Replace the blocking caveat everywhere it occurs, including controls[3].note and the rendered table, with: 'Blocking a legacy .agent-file agent only affects its availability in Copilot Chat, not OneDrive, SharePoint or Teams. Blocking an Agent Builder agent also affects other host products, including Teams and other Microsoft 365 applications.' The first sentence is supported by https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint; the second by https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions, which explicitly distinguishes Agent Builder blocking from legacy SharePoint blocking. Keep the existing API licence and beta qualifications. | Source: https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Sharing / admin-path: The Sharing setting is under Microsoft 365 admin center > Agents > Settings > Sharing. | Found: Org-wide sharing: In Agents > Settings > Sharing, control who can share agents built in Agent Builder with the organization. | Fix: Add https://learn.microsoft.com/plugins/agent-builder-share-manage-agents to sources and cite it for the 'Agents > Settings > Sharing' navigation in Governance controls. | Source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Sharing an agent alone does not grant access to its underlying SharePoint or OneDrive source content. | Found: SharePoint and OneDrive sources: Existing file permissions and sensitivity labels apply. Sharing the agent alone doesn't grant access to all its source content. | Fix: Cite https://learn.microsoft.com/plugins/agent-builder-share-manage-agents for the sentence that sharing an agent alone does not grant access to underlying SharePoint or OneDrive content, and add that URL to sources. | Source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+- [supported, minor] Governance controls: Sharing / admin-path: The Sharing control is under Microsoft 365 admin center > Agents > Settings > Sharing. | Found: Org-wide sharing: In Agents > Settings > Sharing, control who can share agents built in Agent Builder with the organization. | Fix: Add https://learn.microsoft.com/plugins/agent-builder-share-manage-agents to sources and cite it for the 'Agents > Settings > Sharing' navigation in Governance controls. | Source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
 -->

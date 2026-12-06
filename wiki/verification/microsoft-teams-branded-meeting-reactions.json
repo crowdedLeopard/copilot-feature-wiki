@@ -1,0 +1,759 @@
+{
+  "slug": "microsoft-teams-branded-meeting-reactions",
+  "roadmapId": 541830,
+  "title": "Microsoft Teams: branded meeting reactions in Teams Premium meeting themes",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "1 blocking finding (claim 21)"
+    ]
+  },
+  "counts": {
+    "claims": 52,
+    "confirmed": 50,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 3
+  },
+  "summary": "The briefing omits an important limitation: turning off a meeting theme does not affect a meeting already in progress unless users end and restart it. The licensing and principal controls are supported, but the assertion that branded reactions do not read or act on meeting content is not documented.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Admins can replace the five default meeting reaction images, Like, Heart, Applause, Laugh and Surprised, with uploaded images.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "Branded reactions replace the default meeting reactions (Like, Heart, Applause, Laugh, Surprised) that participants use during a meeting. The images you upload replace the images in the default reactions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: defaultState; summary; Why it matters; rationales: risk and impact",
+      "type": "default",
+      "claim": "Branded reactions are admin-opt-in: default reactions remain until an admin uploads replacements and activates the theme.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "For each reaction that you want to customize, you must upload: A PNG file for the static reaction. A corresponding PNG image sprite for the animated reaction. On your theme's row in the Custom meeting visuals table, switch the Currently active toggle to On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Teams Premium is an add-on licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience",
+      "quote": "Teams Premium is an add-on license that provides the following enhancements to Teams:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Meeting themes, including branded meeting reactions, are a Teams Premium feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience",
+      "quote": "Meeting themes - Create custom organization themes to customize the visual appearance of the meeting invite, pre-join screen, and lobby, and branded meeting reactions that participants use during meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Users accessing Teams Premium features need both a Teams licence and a Teams Premium licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience",
+      "quote": "Users must have both a Teams license and a Teams Premium license for Teams and Teams Premium features to work properly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].ui; rendered controls table",
+      "type": "admin-path",
+      "claim": "Reaction images are uploaded at Teams admin center > Meetings > Customization policies > policy > Customize meeting visuals > Edit meeting themes > Custom reactions > Upload.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "In the left navigation of the Teams admin center, expand Meetings, and then select Customization policies. In the Meeting themes pane, under Custom reactions, select Upload next to the reaction you want to customize.",
+      "severity": "minor",
+      "fix": "Include the omitted pane heading: 'Meetings > Customization policies > policy > Customize meeting visuals > Edit meeting themes > Meeting themes > Custom reactions > Upload', in controls[0].ui.path and its rendered table row."
+    },
+    {
+      "n": 13,
+      "where": "controls[0].api; rendered controls table",
+      "type": "absence",
+      "claim": "Microsoft documents no API or automation operation to upload branded reaction images.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams branded meeting reactions upload images Microsoft Graph API PowerShell. Opened meeting-themes and Set-CsTeamsMeetingBrandingPolicy; read Graph search excerpts. Uploads require Teams admin center; no branded-image upload operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[1].ui; rendered controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Group assignment is at Teams admin center > Meetings > Customization policies > Group policy assignment > Add group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
+      "quote": "In the left navigation of the Microsoft Teams admin center, go to the policy type page. For example, go to Meetings > Meeting policies. Select the Group policy assignment tab. Select Add group",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[1].api; rendered controls table; Governance guidance",
+      "type": "command",
+      "claim": "Grant-CsTeamsMeetingBrandingPolicy -Group <group> -PolicyName <policy name> -Rank <rank> assigns a meeting branding policy to a group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsmeetingbrandingpolicy",
+      "quote": "Grant-CsTeamsMeetingBrandingPolicy [[-PolicyName] <String>] [-Group] <String> -Rank <Int32> [<CommonParameters>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[2].ui; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no Teams admin center setting for the branded-reactions override as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: EnableMeetingOptionsBrandedReactionsOverride Teams admin center toggle meeting theme off branded reactions. Opened meeting-themes and Set-CsTeamsMeetingBrandingPolicy; read settings-policies-reference excerpts. No dedicated admin UI override found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[2].api; rendered controls table; Governance guidance",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingBrandingPolicy -Identity <policy name> -EnableMeetingOptionsBrandedReactionsOverride $true lets organisers disable branded reactions in individual meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingbrandingpolicy",
+      "quote": "Specifies whether meeting organizers can disable branded reactions for individual meetings through Meeting Options. Set this parameter to $true to allow organizers to disable branded reactions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[2].note; Why it matters; Risk assessment",
+      "type": "default",
+      "claim": "The branded-reactions override defaults to $false, preventing organisers from disabling branded reactions through Meeting options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingbrandingpolicy",
+      "quote": "or $false to prevent them from disabling branded reactions through Meeting Options. The default policy value is $false.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[3].ui; rendered controls table; Risk assessment",
+      "type": "admin-path",
+      "claim": "Organiser theme control is at Teams admin center > Meetings > Customization policies > policy > Allow organizer to control meeting theme.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "In the left navigation of the Teams admin center, expand Meetings, and then select Customization policies. Go to the Meeting customization policy. Turn the Allow organizer to control meeting theme toggle On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[3].api; rendered controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingBrandingPolicy -Identity <policy name> -EnableMeetingOptionsThemeOverride $true allows organisers to control meeting themes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingbrandingpolicy",
+      "quote": "[-EnableMeetingOptionsThemeOverride <Boolean>] ... [-Identity] <String> ... -EnableMeetingOptionsThemeOverride: Allows organizers to control meeting themes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[3].note; rendered controls table",
+      "type": "behaviour",
+      "claim": "When organisers turn the theme off, the meeting reverts to the default Teams theme, without a qualification for meetings already in progress.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "Meeting themes aren't disabled for meetings and events that are in progress. To apply changes, your users must end the call and restart the meeting or event.",
+      "severity": "blocker",
+      "fix": "Replace the first sentence of controls[3].note and its rendered table note with: 'When organisers turn off meeting themes, the meeting reverts to the default Teams theme; for meetings and events already in progress, users must end the call and restart for the change to apply.' Keep the separate uncertainty about branded reactions. Source: https://learn.microsoft.com/microsoftteams/meeting-themes."
+    },
+    {
+      "n": 22,
+      "where": "controls[3].note; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not explicitly state whether turning off the Meeting theme option also removes branded reactions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams meeting theme off branded reactions EnableMeetingOptionsThemeOverride reactions removed. Opened meeting-themes and Set-CsTeamsMeetingBrandingPolicy. The themes page states default-theme reversion; the reference documents separate overrides, not their interaction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[4].ui; rendered controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The general reactions default is at Teams admin center > Meetings > Meeting policies > policy > Meeting engagement > Reactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-reactions-meetings",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit. Under Meeting engagement, turn the Reactions toggle On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[4].api; rendered controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetingReactions Disabled sets the reactions default to Off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-reactions-meetings",
+      "quote": "To set the default value for meeting reactions to Off for organizers with the policy, run the following command: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetingReactions Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[4].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Reactions setting governs reactions generally, setting only the default that organisers can change for each meeting and event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-reactions-meetings",
+      "quote": "As an admin, you can use the Teams admin center or PowerShell to set the default value for reactions in your organizers' Meeting options. Organizers can change the setting for each meeting and event they create.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Meeting themes include a logo, custom image, brand colour and branded meeting reactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "Meeting themes include your organization’s brand colors, a custom image, logo, and branded meeting reactions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; controls[0].note; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Each customised reaction needs a static PNG and a corresponding animated PNG sprite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "For each reaction that you want to customize, you must upload: A PNG file for the static reaction. A corresponding PNG image sprite for the animated reaction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing: static image specification",
+      "type": "behaviour",
+      "claim": "Microsoft's static reaction specification is a transparent PNG at 100 x 100 pixels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "For best results, follow these guidelines: PNG image format with a transparent background Dimensions: 100 pixels x 100 pixels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing: animated image dimensions",
+      "type": "behaviour",
+      "claim": "Microsoft specifies an animated sprite in one column 100 pixels wide by 5,100 pixels high.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "Dimensions: One column that's 100 pixels wide x 5,100 pixels high with no spacing between the frames.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing: animated frame count",
+      "type": "behaviour",
+      "claim": "The animated sprite specification has 51 frames.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "Number of frames: 51",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing: animation frame rate",
+      "type": "behaviour",
+      "claim": "The reaction animation frame rate is 24 frames per second.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "The frame rate is 24 frames per second.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "Image uploads require the Teams admin center and cannot be performed with Set-CsTeamsMeetingBrandingPolicy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingbrandingpolicy",
+      "quote": "The Set-CsTeamsMeetingBrandingPolicy cmdlet allows administrators to update existing meeting branding policies. However, it cannot be used to upload the images. If you want to upload the images, you should use Teams Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; controls[0].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "Revert next to a reaction removes the custom image and restores the default reaction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "If you need to remove a custom uploaded image and return to the default reaction, select Revert next to the reaction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Branded meeting reactions do not yet support users' skin tone preferences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "Branded meeting reactions don't yet support skin tone preferences set by users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "summary; What's changing; Cost and licensing; Scope; Governance guidance",
+      "type": "licensing",
+      "claim": "Only Teams Premium licensed organisers assigned a customization policy can create themed meetings and events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "Only organizers with a Teams Premium license can create meetings and events that include meeting themes. While only licensed users who are assigned a meeting customization policy can create meeting theme-enabled meetings and events",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Why it matters; Cost and licensing; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "Anyone joining themed meetings can see themes, including non-Premium internal users, guests, external users and anonymous users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "anyone can view the themes that are applied to a meeting or event. ... Users with high-contrast device settings can't see meeting themes.",
+      "severity": "minor",
+      "fix": "Qualify the broad viewer statement in What's changing with: 'Users with high-contrast device settings continue to see the default Teams meeting experience.' Source: https://learn.microsoft.com/microsoftteams/meeting-themes. Attendee licensing and the public visibility warning can remain."
+    },
+    {
+      "n": 37,
+      "where": "What's changing: release notes date",
+      "type": "date",
+      "claim": "Microsoft's Teams admin release notes list branded meeting reactions under May 20, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "## May 20, 2026 ... Branded meeting reactions: This feature enables visual identity to shape how your organization shows up.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft does not validate ownership of meeting-theme brand logos or images.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "Microsoft doesn't validate the ownership of brand logos or images associated with meeting themes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Uploaded images and their image URLs are visible to participants including external users, guests, unverified users and anyone with a join link.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "All participants can see uploaded images and their associated image URL, including external users, guests, unverified users, and anyone with a link to join the meeting or event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure",
+      "type": "admin-path",
+      "claim": "Microsoft directs admins to remove displayed theme images through Meeting customization policy > theme > Delete theme.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "To remove images from a meeting theme, go to the Meeting customization policy in the Teams admin center, select the chosen meeting theme, and select Delete theme.",
+      "severity": "minor",
+      "fix": "Replace the abbreviated parenthetical with 'Teams admin center > Meetings > Customization policies > policy > theme > Delete theme', using the navigation and deletion instructions at https://learn.microsoft.com/microsoftteams/meeting-themes."
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature does not read or act on meeting content.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams branded meeting reactions read meeting content data access. Opened meeting-themes; read reactions and meeting SDK search excerpts. Microsoft describes replacing reaction images, but does not state this data-access or processing exclusion.",
+      "severity": "major",
+      "fix": "Remove 'It does not read or act on meeting content.' Keep the supported description that branded reactions replace reaction images."
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft advises matching uploaded images to their reaction names and not replacing Laugh with an unrelated image.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "When creating your image sets, ensure that each reaction aligns with the reaction name (Like, Heart, Applause, Laugh, Surprised). For example, avoid using an unrelated image, such as a chair, to replace the default Laugh reaction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft documents no meter for branded meeting reactions as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Premium branded meeting reactions meeting themes pricing consumption meter. Opened enhanced-teams-experience, meeting-themes and licensing-enhance-teams; checked licensing text for meter and consumption. Themes are listed under Premium; no feature meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Who configures it; Governance controls; Open questions",
+      "type": "role",
+      "claim": "The meeting themes page's prerequisites name an admin with Teams admin center access, without specifying a named admin role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "You're an admin with access to the Teams admin center or you have an assigned customization policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Scope: Who can use it",
+      "type": "behaviour",
+      "claim": "All Teams Premium licensed users are automatically assigned the global default customization policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "All Teams Premium licensed users are automatically assigned the global default policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].note; Scope: Who can use it",
+      "type": "behaviour",
+      "claim": "Custom customization policies override the global default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "Any custom customization policies you create override the global default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].note; Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "Meeting customization policies, including their themes and branded reactions, can be assigned to users or groups with Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "You can assign meeting customization policies to users or groups with a Teams Premium license in your organization. Policy A - Contoso Technical Services - houses Contoso Technical Service's brand logo, image, color, and custom reactions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Limits",
+      "type": "behaviour",
+      "claim": "A customization policy supports up to five themes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "You can upload a maximum of five themes to each policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].note; Why it matters; Scope; Governance guidance",
+      "type": "admin-path",
+      "claim": "Admins activate a theme by switching Currently active to On on its row in Custom meeting visuals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "On your theme's row in the Custom meeting visuals table, switch the Currently active toggle to On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Inside the theme editor, Preview > Custom reactions lets admins check uploaded reactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "Select Preview, and then go to the Custom reactions tab to confirm your custom reaction appears as expected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Platforms; Open questions",
+      "type": "availability",
+      "claim": "The meeting themes page says images are not visible on mobile clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "Images aren't visible on mobile clients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope: Who configures it; Governance controls",
+      "type": "command",
+      "claim": "Teams PowerShell manages and assigns meeting themes through the CsTeamsMeetingBrandingPolicy cmdlets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+      "quote": "You can manage meeting themes by using the following PowerShell cmdlets in Teams PowerShell: Set-CsTeamsMeetingBrandingPolicy; Grant-CsTeamsMeetingBrandingPolicy; New-CsTeamsMeetingBrandingPolicy",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T05:28:53.527Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=541830",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-reactions-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/teams-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsmeetingbrandingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingbrandingpolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which images replace each default meeting reaction in a theme",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Customization policies",
+          "Customize meeting visuals",
+          "Edit meeting themes",
+          "Custom reactions",
+          "Upload"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which groups of organisers get a customization policy and its branded reactions",
+        "docs": "https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Customization policies",
+          "Group policy assignment",
+          "Add group"
+        ],
+        "missing": [
+          "Customization policies"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which groups of organisers get a customization policy and its branded reactions",
+        "docs": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsmeetingbrandingpolicy",
+        "reachable": true,
+        "token": "Grant-CsTeamsMeetingBrandingPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether organisers can disable branded reactions for a meeting in Meeting options",
+        "docs": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingbrandingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingBrandingPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether organisers can turn off the meeting theme for a meeting",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-themes",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Customization policies",
+          "Allow organizer to control meeting theme"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether organisers can turn off the meeting theme for a meeting",
+        "docs": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingbrandingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingBrandingPolicy",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether meeting reactions are on by default in organisers' Meeting options",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-reactions-meetings",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Meeting engagement",
+          "Reactions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether meeting reactions are on by default in organisers' Meeting options",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-reactions-meetings",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

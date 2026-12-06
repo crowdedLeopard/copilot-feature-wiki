@@ -4,7 +4,7 @@ slug: "microsoft-teams-copilot-summary-for-transferred-calls"
 roadmapId: 484123
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)","Microsoft Teams"]
-summary: "Users with a Microsoft Copilot licence can have Copilot summarise a Teams call for the colleague they transfer it to. Admins should check the calling policy Copilot, transcription and recording settings it depends on."
+summary: "Users with a Microsoft Copilot licence can have Copilot summarise a Teams call for the colleague they transfer it to. Admins should review Copilot calling policies; Teams phone summaries also depend on transcription or recording."
 status: "rolling-out"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC"]
@@ -15,7 +15,7 @@ risk: "medium"
 cost: "low"
 impact: "medium"
 defaultState: "user-opt-in"
-action: "prepare"
+action: "review"
 licensing:
   model: "add-on"
   notes: "Copilot in Teams calls needs an add-on Microsoft Copilot licence on top of a Microsoft 365 subscription that includes Teams; PSTN calls also need a Teams Phone licence and a calling plan. No separate charge for transfer summaries is published."
@@ -96,19 +96,23 @@ changes:
     note: "New briefing: Copilot summaries for transferred Teams calls, with the calling policy Copilot, transcription and recording controls."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected the summary so the transcription or recording dependency is stated for Teams phones only, and set the action to review, since sending a transfer summary is each user's choice."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 55 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 55
-  unconfirmed: 1
+  claims: 55
+  confirmed: 54
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "1989f66c0206774ec9d4dc185d5dd86c"
+  attempts: 2
+  hash: "708e5ebcf662cc6740f8a1316984a34b"
 ---
 
 ## What's changing
@@ -209,9 +213,9 @@ impact: Medium. Noticed by licensed users who transfer calls, such as receptioni
 <!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary / applicability: The transferred-call feature depends on the calling policy Copilot, transcription and recording settings, without a platform qualification. | Found: Searched: Teams Copilot transferred calls summary desktop Mac transcription Generate call summary; opened Manage Microsoft Copilot for Teams phones and Manage Microsoft Copilot in Teams calls. Only the phone documentation states the transfer-summary transcription or recording dependency. | Fix: Replace the summary's second sentence with: 'Admins should review Copilot calling policies; Teams phone summaries also depend on transcription or recording.' This preserves the body's explicit uncertainty about Desktop and Mac.
+- [contradicted, blocker] Why it matters: desktop dependency; Open questions: first question / absence: Whether the desktop transfer summary requires transcription or recording is not documented. | Found: When a transcribed or recorded call is forwarded/transferred to another colleague, you can prompt Copilot to automatically create AI notes for the call as a briefing for the receiving colleague. | Fix: Replace 'Whether the desktop version has the same dependency is not documented' with 'Microsoft Support documents transfer summaries for transcribed or recorded calls.' Cite https://support.microsoft.com/office/97c55ffb-1499-4b0a-8caa-980ebb4b697b. Remove the first Open questions bullet, which asks whether that documented experience works without either. Keep any platform-specific uncertainty narrowly about explicit Mac coverage, not the documented call prerequisite. | Source: https://support.microsoft.com/office/97c55ffb-1499-4b0a-8caa-980ebb4b697b
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Why it matters; controls[1] and controls[2] notes; Risk assessment; Governance guidance / applicability: On Teams phones, a transfer summary requires transcription or recording to be turned on. | Found: Copilot doesn't generate a summary if transcription or recording isn't turned on. | Fix: After the phone dependency statement add: 'The Teams devices release notes for May 26, 2025 additionally state that transcription needs to be enabled in Calling policies for both transferor and transferee.' Cite https://learn.microsoft.com/microsoftteams/devices/devices-release-notes#may-26,-2025 so readers see both Microsoft's prerequisite descriptions. | Source: https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones
-- [supported, minor] front matter: licensing.model and notes; summary; Cost and licensing; Scope; rationale: cost / licensing: Copilot in Teams calls uses an add-on Microsoft Copilot licence, which each intended Copilot user needs. | Found: For 1:1 Teams calls, assign an add-on Microsoft Copilot license for your intended users. | Fix: Keep the cited calling page's add-on requirement, but add to licensing notes and the licence paragraph: 'The general Copilot licensing page also states that Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible subscription plans.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options to acknowledge the differing general licensing guidance. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription
-- [contradicted, minor] front matter: action / consistency: The action rating prepare fits a user-selected optional transfer-summary capability. | Found: action: "prepare"; defaultState: "user-opt-in"; "each licensed user decides at each transfer whether to send a summary". The assessment scale assigns review to an optional capability chosen by users, absent a documented change to existing behaviour. | Fix: Set action to 'review': the verified transfer-summary behaviour is optional, and no supplied notice sets an administrative deadline.
+- [supported, minor] summary; What's changing; controls[1].governs; controls[2].governs; Risk assessment; Governance guidance / behaviour: Phone transfer summaries require transcription or recording to be turned on. | Found: Copilot doesn't generate a summary if transcription or recording isn't turned on. | Fix: Add this qualification to the phone prerequisite paragraph and cite https://learn.microsoft.com/microsoftteams/devices/devices-release-notes#may-26,-2025: 'The Teams device release notes additionally say that transcription must be enabled in calling policies for both the transferor and transferee.' This preserves the cited phone page's transcription-or-recording wording while reporting the other Microsoft page's stricter prerequisite. | Source: https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones
+- [supported, minor] What's changing: desktop documentation caveat / absence: Microsoft Learn does not describe the desktop and Mac transfer-summary experience at the time of writing. | Found: Searched: Teams Copilot transfer summary desktop Mac transcription recording; Copilot transfer summary desktop. Read phones/copilot-teams-phones, copilot-teams-calling-transcription and previous-year-release-notes. Found non-device instructions on Microsoft Support, not Learn. | Fix: Replace the caveat with 'Microsoft Learn provides phone-device instructions; Microsoft Support also documents transferring a transcribed or recorded call with Copilot notes, including reviewing and modifying the draft before selecting Keep it.' Cite https://support.microsoft.com/office/97c55ffb-1499-4b0a-8caa-980ebb4b697b. Do not say desktop behaviour rests only on the roadmap and phone-device documentation.
+- [supported, minor] front matter: licensing.model; licensing.notes; summary; Cost and licensing; Scope; rationale: cost / licensing: Copilot in Teams calls requires an add-on Microsoft Copilot licence, and phone transfer summaries require a Microsoft Copilot licence. | Found: For 1:1 Teams calls, assign an add-on Microsoft Copilot license for your intended users. | Fix: Keep the cited Teams calling prerequisite, but add 'The current Microsoft Copilot licensing page also lists Microsoft 365 E7 as including Microsoft Copilot, rather than requiring a separately purchased add-on.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. This reports the broader licensing page's alternative without removing the supported Teams-specific wording. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription
 -->

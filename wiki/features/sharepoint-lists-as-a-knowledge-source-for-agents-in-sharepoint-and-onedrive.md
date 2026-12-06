@@ -92,15 +92,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-06"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 68
+  claims: 75
+  confirmed: 74
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -216,9 +218,11 @@ cost: Variable. Microsoft Learn says agents grounded in SharePoint data need a M
 impact: Medium. Agent builders and site owners notice first, followed by anyone who uses an agent grounded in a list; most users see no change until such an agent is shared with them.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: Every control the governance checklist asks administrators to check is represented in the controls table. | Found: Checklist: 'check who can open each', 'Check that Restricted SharePoint Search is not enabled', 'Confirm which users hold a Microsoft 365 Copilot licence'. Table: Restricted Content Discovery, agent blocking, and the missing list-specific switch. | Fix: The list-permission review, Restricted SharePoint Search check, and licence or pay-as-you-go configuration check have no corresponding controls-table rows. Do not add rows as part of this correction.
-- [supported, minor] Open questions: sensitivity labels and Microsoft Purview DLP / applicability: Microsoft documents sensitivity-label and DLP governance for selected files used by agents, attributed here to the Agent Builder knowledge page. | Found: To prevent selected files from being used by agents, use sensitivity labels along with [Microsoft Purview Data Loss Prevention (DLP)](/en-us/purview/dlp-learn-about-dlp). | Fix: Replace the question with: 'Do sensitivity labels and Microsoft Purview DLP policies apply to list content used as knowledge, as Microsoft documents for selected files on its Manage access to agents in SharePoint page? Watch the Agent Builder knowledge sources page.' | Source: https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint
+- [supported, minor] controls[1].note; Governance controls / applicability: Blocking an agent created using SharePoint affects Microsoft Copilot Chat only. | Found: However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat. | Fix: Replace this qualification in the note, table and prose with: 'The agent-actions page says SharePoint-created agents are blocked in Microsoft Copilot Chat only. The Manage access to agents in SharePoint page qualifies this as .agent file agents and recommends upgrading them for broader governance.' Cite https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint alongside https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions; the former now says: 'Currently, blocking a .agent file agent only affects its availability in Copilot Chat. It doesn't apply to OneDrive, SharePoint, or Teams.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
+- [supported, minor] Cost and licensing: first paragraph / cost: The prerequisites page says usage billing applies to agents grounded in tenant data. | Found: Usage-based billing (pay-as-you-go users) ... Usage billing applies to agents grounded in tenant data, while agents grounded in public data or instructions are free to use. | Fix: Replace the final sentence of the first Cost and licensing paragraph with: 'For pay-as-you-go users, the same page says usage billing applies to agents grounded in tenant data, while agents grounded in public data or instructions are free to use.' This preserves the qualification of the cited licensing-table row rather than implying that all licensed users are metered. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites
+- [supported, minor] Open questions: sensitivity labels and Microsoft Purview DLP / applicability: Microsoft documents sensitivity-label and DLP governance for files used by agents, attributed here to the Agent Builder knowledge page. | Found: To prevent selected files from being used by agents, use sensitivity labels along with Microsoft Purview Data Loss Prevention (DLP). | Fix: Replace the question with: 'Do sensitivity labels and Microsoft Purview DLP policies apply to list content used as knowledge, as Microsoft documents for selected files on its Manage access to agents in SharePoint page? Watch the Agent Builder knowledge sources page.' The supporting page is https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint, which is already cited. | Source: https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint
+- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: Every control the governance checklist tells administrators to check is represented in the controls table. | Found: Checklist: 'check who can open each', 'Check that Restricted SharePoint Search is not enabled', 'Confirm which users hold a Microsoft 365 Copilot licence'. Table: Restricted Content Discovery, agent blocking, and the list-specific switch gap. | Fix: The list-permission review, Restricted SharePoint Search check, and license or pay-as-you-go configuration check have no corresponding controls-table rows. Do not add rows as part of this correction.
 -->

@@ -1,0 +1,545 @@
+{
+  "slug": "microsoft-teams-ability-to-stop-copilot-while-it-is-generating-a-response",
+  "roadmapId": 325948,
+  "title": "Microsoft Teams: stop button for Copilot responses",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "1 blocking finding (claim 32)"
+    ]
+  },
+  "counts": {
+    "claims": 40,
+    "confirmed": 38,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 0
+  },
+  "summary": "Hold: the briefing treats retention of submitted prompts as undocumented, although Microsoft documents that Copilot prompts fall within retention and compliance storage. The uncertainty should be limited to partial responses after stopping generation; the licensing requirements and licence-assignment controls are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; title",
+      "type": "behaviour",
+      "claim": "Copilot in Teams has a stop button after a user sends a prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Copilot in Teams now has a 'stop' button after sending a prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "The button can stop a response before generation starts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "This allows the user to stop Copilot's response either before the response has started to generate, or even after the response is generating.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The button can stop a response while it is generating.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "This allows the user to stop Copilot's response either before the response has started to generate, or even after the response is generating.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "After stopping a response, the user can start a new prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "The user can then start a new prompt if they wish.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is May CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; summary; What's changing; Scope; Open questions; rationale: impact",
+      "type": "record",
+      "claim": "Desktop is the platform listed on the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "General Availability is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "Targeted Release is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2025-05-16T22:15:06.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-05-16T22:15:06\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "The release note tags the stop button Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "**Ability to Stop Copilot while it is generating a response** [Windows]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; front matter: changes",
+      "type": "date",
+      "claim": "Learn lists the shipped feature under August 5, 2025, covering July 22 through August 5, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "## August 5, 2025\n\nUpdates released between July 22, 2025, and August 5, 2025.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope: Rollout",
+      "type": "behaviour",
+      "claim": "Copilot features roll out gradually to a subset of tenant users before expanding across the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The stop button is on as the rollout reaches eligible users, without a feature-specific admin enablement step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Copilot in Teams now has a 'stop' button after sending a prompt. Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Teams AI overview lists Microsoft Business Basic, Standard or Premium, or Microsoft 365 E3/E5/F1/F3/A3/A5/G3/G5, as prerequisites for Copilot features in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
+      "quote": "## Microsoft Copilot features in Teams\n\n*Required licenses:*\n\n- *Microsoft Business (Basic, Standard, and Premium) or Microsoft 365 (E3/E5/F1/F3/A3/A5/G3/G5)*",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Teams AI overview also requires Teams Enterprise or Teams Enterprise (EEA).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
+      "quote": "## Microsoft Copilot features in Teams\n\n*Required licenses:*\n\n- *Microsoft Business (Basic, Standard, and Premium) or Microsoft 365 (E3/E5/F1/F3/A3/A5/G3/G5)*\n- *Teams Enterprise or Teams Enterprise (EEA)*\n- *Microsoft Copilot*",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "summary; front matter: licensing.notes; Cost and licensing; Scope; Governance guidance",
+      "type": "licensing",
+      "claim": "Microsoft Copilot is the required licence for Copilot in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
+      "quote": "The Microsoft Copilot license is the foundation for many AI tool sets in Teams, like Copilot in Teams, Facilitator, and Channel Agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "The stop button is included within Copilot in Teams under the licence that product requires.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
+      "quote": "The Microsoft Copilot license is the foundation for many AI tool sets in Teams, like Copilot in Teams, Facilitator, and Channel Agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence specific to the stop button.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Copilot stop button pricing meter license Copilot Chat stop generating; read Teams AI overview, release notes and License options for Microsoft Copilot search excerpts; no stop-button-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price for the stop button.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Copilot stop button pricing meter license Copilot Chat stop generating; read Teams AI overview, release notes, licensing and Copilot pay-as-you-go meters search excerpts; no separate stop-button price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter specific to the stop button.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Copilot stop button pricing meter license Copilot Chat stop generating; read Meters for Microsoft Copilot pay-as-you-go services search excerpt, Teams AI overview and release notes; no stop-button-specific meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Whether this stop button appears in the Teams Copilot Chat app for users without a Microsoft Copilot licence is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Chat\" \"stop generating\" \"Teams\" license; read Teams AI overview, release notes and Diagnostic events in Microsoft Copilot Chat excerpt. Chat has StopGeneratingClicked telemetry, but no passage establishes this button's unlicensed Teams availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0]; summary; Scope; Governance guidance; Governance controls",
+      "type": "absence",
+      "claim": "No tenant, policy or user setting, admin UI path, PowerShell parameter or Graph operation specifically enables or removes the stop button.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Copilot stop generating response button policy admin PowerShell Graph copilotAdminSetting. Read Copilot settings, Teams AI overview, copilotPolicySetting and copilotAdminSetting; searched Set-CsTeamsMeetingPolicy and Set-CsTeamsCallingPolicy references for stop/generate/cancel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Scope: Configuration",
+      "type": "absence",
+      "claim": "Microsoft documents no admin configuration role specific to the stop button.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Copilot stop generating response button policy admin PowerShell Graph copilotAdminSetting; \"Copilot in Teams\" \"stop\" \"identity\" \"permission\". Read Teams AI overview, Copilot settings and release notes; no stop-button configuration or specific role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Billing > Licenses > product > Assign licenses reaches licence assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the **Billing** > [Licenses] page.\n2. Select a product.\n3. On the product details page, select **Assign licenses**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the specified licence using Microsoft Graph PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\n\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "Assigning licences requires at least License Administrator or User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Licence assignment governs access to Copilot in Teams as a whole rather than configuring the stop button separately.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
+      "quote": "The Microsoft Copilot license is the foundation for many AI tool sets in Teams, like Copilot in Teams, Facilitator, and Channel Agent. If you want your users to access a robust set of AI features, purchase and assign Microsoft Copilot licenses to them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not describe the display or chat-history treatment specific to a partial response after Stop.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Copilot stop response partial response saved history retention audit cancellation; \"Teams\" \"stop\" \"Copilot\" \"partial\". Read release notes, privacy and auditing search excerpts, and retention-policies-copilot; none specifies partial-response handling after Stop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether the submitted prompt of a stopped exchange is kept in compliance records.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/retention-policies-copilot",
+      "quote": "Retention policies for AI apps include user prompts and responses for Microsoft 365 Copilot and Copilot Studio, and also user prompts and responses for other Microsoft Copilots and generative AI apps when they have a collection policy with the setting to capture content.",
+      "severity": "blocker",
+      "fix": "Narrow the compliance-record gap throughout the page to 'Microsoft has not documented how a partial response is captured after Stop.' Remove the suggestion that retention of submitted prompts is undocumented. Cite https://learn.microsoft.com/purview/retention-policies-copilot for 'Retention policies include user prompts and responses for Microsoft 365 Copilot.'"
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether this Teams stop button also halts work beyond generating the answer.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot in Teams\" \"stop\" \"actions\" cancel; Teams Copilot stop response partial response saved history retention audit cancellation. Read release notes and Cowork/Data Factory excerpts; their cancellation rules concern other products, not this Teams button.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft's stop-button description names no new data source or sharing path.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Copilot\" \"stop button\" \"data\". Read the roadmap description, stop-button release note and Teams AI overview; the button description only covers stopping generation and sending a new prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot in Teams reaches exactly the same content it did before this change.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Copilot\" \"stop button\" \"data\". Read roadmap description, release note and Teams AI overview; none states a before-and-after equivalence of data access for this change.",
+      "severity": "major",
+      "fix": "Remove 'Copilot in Teams reaches the same content it did before.' Retain the narrower statement that Microsoft's button description adds no new data source or sharing path."
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity; rationale: risk; rationale: impact",
+      "type": "behaviour",
+      "claim": "The user stops their own prompted response by pressing the button.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Copilot in Teams now has a 'stop' button after sending a prompt. This allows the user to stop Copilot's response either before the response has started to generate, or even after the response is generating.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft describes no new identity, permission or consent mechanism for this button.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot in Teams\" \"stop\" \"identity\" \"permission\"; Teams Copilot stop generating response button policy admin PowerShell Graph copilotAdminSetting. Read roadmap, release note and Teams AI overview; no new button-specific identity, permission or consent mechanism.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether a stopped answer is counted specifically as a stopped exchange.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Copilot stop button pricing meter license Copilot Chat stop generating; Teams Copilot stop response partial response saved history retention audit cancellation. Read release notes, meter and diagnostic-event excerpts; no stopped-answer accounting rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The Teams AI overview lists no admin article for Copilot in Teams chats and channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
+      "quote": "| Copilot in Teams chats and channels | None | [Use Copilot in Microsoft Teams chat and channels]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap associates the feature with Microsoft Copilot (Microsoft 365) and Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [ \"Microsoft Copilot (Microsoft 365)\", \"Microsoft Teams\" ]",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T05:28:56.215Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=325948",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users hold the Microsoft Copilot licence that Copilot in Teams requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users hold the Microsoft Copilot licence that Copilot in Teams requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

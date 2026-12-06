@@ -28,6 +28,9 @@ sources:
   - title: "Microsoft Planner service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description"
     kind: "learn"
+  - title: "Metered APIs and services in Microsoft Graph"
+    url: "https://learn.microsoft.com/graph/metered-api-list"
+    kind: "learn"
   - title: "Update plannerTask"
     url: "https://learn.microsoft.com/graph/api/plannertask-update"
     kind: "learn"
@@ -39,6 +42,21 @@ sources:
     kind: "learn"
   - title: "Turn off Planner for your organization"
     url: "https://learn.microsoft.com/planner/disable-planner"
+    kind: "learn"
+  - title: "Turn off or restrict access to Planner Agent and Planner Agent chat in Planner"
+    url: "https://learn.microsoft.com/planner/turn-off-planner-agent"
+    kind: "learn"
+  - title: "Disable the conversion of basic plans by users into premium plans"
+    url: "https://learn.microsoft.com/planner/allow-data-flow-to-dataverse"
+    kind: "learn"
+  - title: "Disable the creation of Roster containers in your organization's Planner tenant"
+    url: "https://learn.microsoft.com/planner/disable-roster-containers"
+    kind: "learn"
+  - title: "Disable Planner tab in shared and private channels"
+    url: "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels"
+    kind: "learn"
+  - title: "Disabling direct-push planner mobile notifications"
+    url: "https://learn.microsoft.com/planner/disabling-direct-push-planner-mobile-notifications"
     kind: "learn"
   - title: "Audit log activities"
     url: "https://learn.microsoft.com/purview/audit-log-activities"
@@ -67,7 +85,7 @@ controls:
       kind: "powershell"
       call: "Set-PlannerConfiguration -IsPlannerAllowed $false"
       docs: "https://learn.microsoft.com/planner/disable-planner"
-    note: "The Teams path blocks the Planner app in Teams; the cmdlet turns off Planner for basic plans in Teams and web and is documented for a global admin. Both remove all of Planner."
+    note: "Neither is a column-specific control: the Teams path blocks the Planner app in Teams, while the cmdlet covers basic plans in Teams and on the web; premium plans require the separate Project for the web procedure."
   - governs: "Searching audit records of Planner task changes (TaskModified, TaskCompleted)"
     scope: "tenant"
     ui:
@@ -78,7 +96,7 @@ controls:
       kind: "powershell"
       call: "Search-UnifiedAuditLog -StartDate <ExDateTime> -EndDate <ExDateTime> -Operations TaskModified"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog"
-    note: "Needs the Audit Logs or View-Only Audit Logs role. The cmdlet is an Exchange Online cmdlet."
+    note: "Portal search needs the Audit Logs or View-Only Audit Logs role in Microsoft Purview; access to audit cmdlets needs one of those roles in the Exchange admin center. Run Search-UnifiedAuditLog in Exchange Online PowerShell."
 confidence: "medium"
 created: "2026-12-06"
 updated: "2026-12-06"
@@ -88,19 +106,23 @@ changes:
     note: "First briefing for this roadmap item: licensing from the Planner service description, Graph percentComplete behaviour and audit controls."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 4 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected after the independent check: the Planner block and turn-off row now says what each control covers; removed unsupported statements on admin roles and on who sees the column; reworded the meter paragraph, audit role note and risk rationale."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 46
-  unconfirmed: 4
-  contradicted: 1
-  attempts: 1
-  hash: "2648cf6ec07ef56faa89a8d977b82e82"
+  claims: 59
+  confirmed: 59
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "50ab9e6439cd19e0ba3429c9fd0f5e9b"
 ---
 
 ## What's changing
@@ -120,7 +142,7 @@ Microsoft has not stated whether the column appears in every plan on arrival or 
 ## Risk assessment
 
 **Data exposure**
-- No change described: the roadmap describes a value users type on a task, not data drawn from elsewhere. Whoever can already see the plan sees the percentage.
+- No change described: the roadmap describes a value users type on a task, not data drawn from elsewhere.
 
 **Security & identity**
 - No change described: the roadmap item mentions no new permission, connector or identity.
@@ -136,7 +158,7 @@ Microsoft has not stated whether the column appears in every plan on arrival or 
 
 **Licence.** Microsoft's [Planner service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description) lists "percent complete" in simple task editing, and marks Task editing as available with Planner included in Microsoft 365, Planner Plan 1, Planner and Project Plan 3 and Microsoft 365 Copilot. Nothing specific to the Completion (%) column is published.
 
-**Meter.** None is described for this column. The service description notes that some Planner APIs in Microsoft Graph are metered; integrations that read the value through Graph fall under that page's terms.
+**Meter.** No meter is described specifically for this column. The Planner service description says some Planner APIs in Microsoft Graph are metered, but the current [Graph metered API list](https://learn.microsoft.com/graph/metered-api-list) names only SharePoint and OneDrive assignSensitivityLabel, not a Planner API.
 
 **Indirect costs.** Time to agree progress-reporting conventions with plan owners and to retest flows or reports that read task progress.
 
@@ -146,7 +168,7 @@ Microsoft has not stated whether the column appears in every plan on arrival or 
 - **Cloud:** Worldwide (Standard Multi-Tenant), as the record lists it.
 - **Release phase:** General Availability, targeted for October CY2026; status In development.
 - **Premium plans:** where an admin has set up a separate Planner environment, the service description says Business Basic users have view-only access and E3, E5, Business Standard and Business Premium users can update percent complete on tasks assigned to them.
-- **Admin roles:** none needed to receive the column. Turning off Planner itself with PowerShell is documented for a global admin.
+- **Admin roles:** Turning off Planner itself with PowerShell is documented for a global admin.
 
 ## Governance guidance
 
@@ -171,8 +193,8 @@ Microsoft has not stated whether the column appears in every plan on arrival or 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Completion (%) column is shown or editable, separately from Planner itself</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no column-level or tenant setting for this field at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether the Planner app is available in Teams (coarse alternative; not specific to the Completion (%) column)</strong><br><small>Tenant</small><br><small class="controls__note">The Teams path blocks the Planner app in Teams; the cmdlet turns off Planner for basic plans in Teams and web and is documented for a global admin. Both remove all of Planner.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Planner › Block <a href="https://learn.microsoft.com/microsoftteams/manage-planner-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlannerConfiguration -IsPlannerAllowed $false</code> <a href="https://learn.microsoft.com/planner/disable-planner" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Searching audit records of Planner task changes (TaskModified, TaskCompleted)</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Audit Logs or View-Only Audit Logs role. The cmdlet is an Exchange Online cmdlet.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;ExDateTime&gt; -EndDate &lt;ExDateTime&gt; -Operations TaskModified</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Planner app is available in Teams (coarse alternative; not specific to the Completion (%) column)</strong><br><small>Tenant</small><br><small class="controls__note">Neither is a column-specific control: the Teams path blocks the Planner app in Teams, while the cmdlet covers basic plans in Teams and on the web; premium plans require the separate Project for the web procedure.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Planner › Block <a href="https://learn.microsoft.com/microsoftteams/manage-planner-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlannerConfiguration -IsPlannerAllowed $false</code> <a href="https://learn.microsoft.com/planner/disable-planner" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Searching audit records of Planner task changes (TaskModified, TaskCompleted)</strong><br><small>Tenant</small><br><small class="controls__note">Portal search needs the Audit Logs or View-Only Audit Logs role in Microsoft Purview; access to audit cmdlets needs one of those roles in the Exchange admin center. Run Search-UnifiedAuditLog in Exchange Online PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;ExDateTime&gt; -EndDate &lt;ExDateTime&gt; -Operations TaskModified</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -189,25 +211,13 @@ Turning off Planner with PowerShell is documented for a global admin and applies
 - Will Microsoft add a `Set-PlannerConfiguration` switch or plan-level option for the column?
 
 <!-- rationale
-risk: Low. The roadmap describes a progress value users enter on their own tasks; it reads no new data and acts on nothing by itself.
+risk: Low. The roadmap describes a progress value users enter on tasks; it describes no new data access and no autonomous actions.
 cost: None. Microsoft's Planner service description lists percent complete in the task editing included with Planner in Microsoft 365, Planner Plan 1, Planner and Project Plan 3 and Microsoft 365 Copilot.
 impact: Medium. Plan owners and team members who track work in Planner on the web notice a new way to report progress; administrators have nothing to switch.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; rendered controls table / applicability: Both the Teams Block action and Set-PlannerConfiguration remove all of Planner. | Found: This article applies to: ... Basic plans in the Planner app in Teams and Web ... premium plans, see Disable Project for the web or Roadmap from Microsoft 365. | Fix: Replace 'Both remove all of Planner.' in the row note and rendered table with 'Neither is a column-specific control: the Teams path blocks the Planner app in Teams, while the cmdlet covers basic plans in Teams and on the web; premium plans require the separate Project for the web procedure.' Keep https://learn.microsoft.com/planner/disable-planner as the reference. | Source: https://learn.microsoft.com/planner/disable-planner
-- [unsupported, blocker] Scope: Admin roles / role: No admin role is needed to receive the column. | Found: Searched: Planner Completion (%) column default automatically add users admin setting permissions view task percentage; "Planner" "Completion" column "admin". Opened the service description, Planner for admins and unified-plans blog; none states this column's rollout prerequisites. | Fix: Remove 'none needed to receive the column.' Keep the sourced sentence 'Turning off Planner itself with PowerShell is documented for a global admin.'
-- [unsupported, blocker] Risk assessment: Data exposure / availability: Everyone who can already see a plan sees the new percentage column. | Found: Searched: Planner task plan members see percent complete permissions assigned tasks completion column administrator; "Planner" "Completion (%)" "permissions" "data". Read the roadmap, service description and unified-plans blog; none states who sees the new column. | Fix: Remove 'Whoever can already see the plan sees the percentage.' The roadmap establishes percentage viewing and editing but does not establish the column's visibility for every existing viewer.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Meter / cost: The Planner service description says some Planner APIs in Microsoft Graph are metered. | Found: Some Planner APIs in Microsoft Graph are metered. | Fix: Replace the Meter paragraph with: 'No meter is described specifically for this column. The Planner service description says some Planner APIs in Microsoft Graph are metered, but the current Graph metered API list names only SharePoint and OneDrive assignSensitivityLabel, not a Planner API.' Cite https://learn.microsoft.com/graph/metered-api-list. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description
-- [supported, minor] controls[2].note / role: Access to the audit cmdlet needs the Audit Logs or View-Only Audit Logs role. | Found: To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center. | Fix: Replace the row note with 'Portal search needs the Audit Logs or View-Only Audit Logs role in Microsoft Purview; access to audit cmdlets needs one of those roles in the Exchange admin center. Run Search-UnifiedAuditLog in Exchange Online PowerShell.' Reference https://learn.microsoft.com/purview/audit-search. | Source: https://learn.microsoft.com/purview/audit-search
-- [supported, minor] Governance controls / behaviour: Set-PlannerConfiguration has a tenant setting governing Copilot in Planner. | Found: To turn off Planner Agent and Planner Agent chat for all users: ... Set-PlannerConfiguration -AllowPlannerCopilot $false | Fix: Cite https://learn.microsoft.com/planner/turn-off-planner-agent for the sentence listing Planner tenant settings. | Source: https://learn.microsoft.com/planner/turn-off-planner-agent
-- [supported, minor] Governance controls / behaviour: Set-PlannerConfiguration has a setting governing data flow to Dataverse. | Found: Set-PlannerConfiguration -AllowDataFlowToDataverse $false ... The AllowDataFlowToDataverse value returned by this command indicates whether users can convert basic plans. | Fix: Cite https://learn.microsoft.com/planner/allow-data-flow-to-dataverse for the sentence listing Planner tenant settings. | Source: https://learn.microsoft.com/planner/allow-data-flow-to-dataverse
-- [supported, minor] Governance controls / behaviour: Set-PlannerConfiguration has a tenant setting governing roster creation. | Found: run the following command to disable the creation of Roster containers in your tenant ... Set-PlannerConfiguration -AllowRosterCreation $false | Fix: Cite https://learn.microsoft.com/planner/disable-roster-containers for the sentence listing Planner tenant settings. | Source: https://learn.microsoft.com/planner/disable-roster-containers
-- [supported, minor] Governance controls / behaviour: Set-PlannerConfiguration has a tenant setting governing Teams channel access. | Found: run the following command to disable the Planner tab for shared and private channels in your tenant. ... Set-PlannerConfiguration -AllowTeamsChannelContainerAccess $false | Fix: Cite https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels for the sentence listing Planner tenant settings. | Source: https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels
-- [supported, minor] Governance controls / behaviour: Set-PlannerConfiguration has a setting governing mobile push notifications. | Found: ## Disable direct-push notifications ... Set-PlannerConfiguration -AllowPlannerMobilePushNotifications $false | Fix: Cite https://learn.microsoft.com/planner/disabling-direct-push-planner-mobile-notifications for the sentence listing Planner tenant settings. | Source: https://learn.microsoft.com/planner/disabling-direct-push-planner-mobile-notifications
-- [unsupported, minor] rationale: risk / behaviour: The new column reads no new data. | Found: Searched: "Planner" "Completion (%)" "permissions" "data"; Planner Completion column percentComplete Graph mapping Status existing tasks. Opened the roadmap, service description, Graph update reference and unified-plans blog; none states the new column's data-access boundaries. | Fix: Replace 'it reads no new data' with 'the roadmap describes no new data access'.
-- [unsupported, minor] rationale: risk / behaviour: The new column acts on nothing by itself. | Found: Searched: Planner Completion column percentComplete Graph mapping Status existing tasks. Read the roadmap, Graph update reference and unified-plans blog; none describes the new column's autonomous behaviour or side effects. | Fix: Replace 'and acts on nothing by itself' with 'and no autonomous actions'. Together with the data-access correction, write 'Low. The roadmap describes a progress value users enter on tasks; it describes no new data access and no autonomous actions.'
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Planner completion-triggered flows exist, supporting the conditional warning that completing a task may fire such a flow. | Found: When a task is completed ... Operation ID: OnCompleteTask_V3 ... This operation triggers when a task is completed. | Fix: Add https://learn.microsoft.com/connectors/planner/ to sources and cite its 'When a task is completed' section beside the conditional completion-flow warning; retain the condition that the column's mapping to percentComplete is unconfirmed. | Source: https://learn.microsoft.com/connectors/planner/
 -->

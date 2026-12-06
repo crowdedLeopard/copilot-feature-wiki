@@ -1,0 +1,825 @@
+{
+  "slug": "microsoft-teams-shared-and-delegate-mailbox-scheduling-for-events",
+  "roadmapId": 561912,
+  "title": "Microsoft Teams: schedule webinars and town halls from a shared or delegated mailbox",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 50: severity blocker on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "1 blocking finding (claim 52)",
+      "3 major findings"
+    ]
+  },
+  "counts": {
+    "claims": 55,
+    "confirmed": 49,
+    "unconfirmed": 4,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 3,
+    "minor": 6
+  },
+  "summary": "Hold: the briefing overstates what delegate permissions alone allow and extends the roadmap's invitation promise to registration emails and the displayed organiser without supporting documentation. The roadmap details and the ten control paths and commands are supported, but the blanket licensing uncertainty also conflicts with the documented shared-mailbox licence requirement.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Delegates can organise Teams events on behalf of leaders or teams using shared mailboxes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Empower Chiefs of Staff and delegated roles to efficiently organize events on behalf of leaders or teams using shared or delegated mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Delegated mailboxes are also in scope for organising events on behalf of leaders or teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "organize events on behalf of leaders or teams using shared or delegated mailboxes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "type": "record",
+      "claim": "Event invitations come from the chosen mailbox rather than the delegate's own account.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "By sending trusted invites from the chosen mailbox, this capability ensures consistent identity, improved trust, and smoother event setup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap identifies chiefs of staff and delegated roles as intended users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Empower Chiefs of Staff and delegated roles",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Mac platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this specific shared and delegated mailbox event-scheduling feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams shared delegated mailboxes scheduling events'; opened Teams meeting features for shared mailboxes, set-up-events, events-licensing and Set-CsTeamsEventsPolicy. Results describe existing shared-mailbox meetings or general events, not this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "absence",
+      "claim": "The feature's arrival default and whether an administrator must enable it are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams delegate events default scheduling enabled'; read roadmap, set-up-events and shared-mailbox meeting guidance; no default or enablement requirement for this feature found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Registration emails will carry the identity of the shared or leader's mailbox.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams delegate registration mailbox events organizer'; opened Manage email communications for events and shared-mailbox meeting guidance. The former describes Microsoft-provided addresses or a verified custom domain, not this feature's chosen mailbox as the registration sender.",
+      "severity": "major",
+      "fix": "Remove 'registration emails' from the first sentence of Why it matters. The roadmap supports invitations from the chosen mailbox, not registration email identity."
+    },
+    {
+      "n": 14,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "The organiser displayed to attendees will be the shared or leader's mailbox.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams delegate event organizer shown mailbox'; opened Teams meeting features for shared mailboxes, set-up-events and events-licensing. Neither these passages nor the roadmap states which organiser identity attendees see for this feature.",
+      "severity": "major",
+      "fix": "Replace the first sentence of Why it matters with: 'The roadmap says event invitations come from the chosen mailbox, so review who can act on behalf of that leader or team before delegates use the capability.'"
+    },
+    {
+      "n": 15,
+      "where": "controls[0].governs; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Full Access allows opening a shared mailbox and creating calendar items in it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
+      "quote": "The Full Access permission lets a user open the shared mailbox and act as the owner of that mailbox. After accessing the shared mailbox, a user can create calendar items",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "In Exchange Online, FullAccess permits access to all mailbox items, including Private calendar items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-mailboxpermission",
+      "quote": "In Exchange Online and modern Outlook experiences, a user granted FullAccess to a mailbox can access all items in the mailbox, including calendar items marked as Private.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].governs; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Send As makes mail appear to come from the shared mailbox itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
+      "quote": "The Send As permission lets a user impersonate the shared mailbox when sending mail.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Send on Behalf displays the delegate on behalf of the mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
+      "quote": "it look like the mail was sent by \"John on behalf of Reception Building 32\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].note; Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Whether this feature's invitations use Send As or Send on Behalf is undocumented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams shared delegated mailboxes scheduling events'; opened shared-mailbox meeting guidance, Shared mailboxes in Exchange Online and Manage email communications for events; no feature-specific Send As versus Send on Behalf rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft advises keeping the shared mailbox account disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/meetings/teams-meeting-with-shared-mailboxes",
+      "quote": "Keep the shared mailbox account in the Disabled state, and avoid resetting its password.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Users accessing the shared mailbox sign in with their own credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/meetings/teams-meeting-with-shared-mailboxes",
+      "quote": "Only users that the shared mailbox is shared with can sign in by using their user credentials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "There is no change in autonomy or actions, and the feature acts only when a delegate chooses to schedule an event.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams delegate events default scheduling enabled'; read roadmap, set-up-events and shared-mailbox meeting guidance. The record describes delegated organisation and invitations, but no passage defines all actions or guarantees the stated absence of other behaviour.",
+      "severity": "major",
+      "fix": "Remove 'No change: the feature acts only when a delegate chooses to schedule an event.' The roadmap does not specify an exhaustive action or autonomy model."
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Webinars and town halls are unsupported for unlicensed shared mailboxes regardless of the organiser's meeting policy or licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/meetings/teams-meeting-with-shared-mailboxes",
+      "quote": "These unlisted features don't work or aren't supported for an unlicensed shared mailbox, regardless of the meeting organizer's meeting policy settings or license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "licensing.notes; controls[2].governs; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Using webinars and town halls with a shared mailbox requires assigning a Teams licence to that mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/meetings/teams-meeting-with-shared-mailboxes",
+      "quote": "These unlisted features don't work or aren't supported for an unlicensed shared mailbox, regardless of the meeting organizer's meeting policy settings or license. If you have to use these features, you must assign a Teams license to the shared mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Shared mailboxes",
+      "type": "licensing",
+      "claim": "For a Teams meeting in a shared mailbox calendar, either the mailbox or the scheduling user needs a valid Teams licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/meetings/teams-meeting-with-shared-mailboxes",
+      "quote": "To create a Teams meeting in a shared mailbox calendar, either the shared mailbox or the user that's scheduling the meeting must be assigned a valid Teams license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.model and notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Foundational event capabilities are included with eligible Teams licences, consistent with the included licensing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "All eligible Teams licenses include the foundational capabilities needed to create and run events, engage attendees, review attendance reports, and publish event recordings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Event capabilities and attendee capacity vary with the organiser's licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Event capabilities and attendee capacity vary based on the organizer's license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing: Licence; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whose organiser licence determines capabilities and attendee capacity for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams shared mailbox policy organizer license events' and 'Teams shared mailbox delegate events scheduling pricing meter billing license'; opened events-licensing and shared-mailbox meeting guidance. Mailbox licensing is specified, but whose licence determines this feature's capacity is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft documents no meter specific to this scheduling feature as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams shared mailbox delegate events scheduling pricing meter billing license'; opened Teams events licensing overview and Teams meeting features for shared mailboxes. Results describe licences and capacity packs, not a meter for shared or delegated mailbox scheduling.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].note; Scope: Roles",
+      "type": "role",
+      "claim": "Assigning licences requires at least the License or User Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Creating a shared mailbox in Exchange Online also creates an active user account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
+      "quote": "Creating a shared mailbox in Exchange Online also creates an active user account with a system-generated (unknown) password.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].ui; Governance controls: Full Access row",
+      "type": "admin-path",
+      "claim": "Full Access is reached in Exchange admin center through Recipients > Mailboxes > shared mailbox > Manage mailbox delegation > Full Access (Read and manage).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
+      "quote": "Select the shared mailbox, and then click Manage mailbox delegation. To grant or remove Full Access (Read and manage) and Send As permissions, click Edit next to the permission type.",
+      "severity": "minor",
+      "fix": "Complete the path as 'Recipients > Mailboxes > shared mailbox > Manage mailbox delegation > Full Access (Read and manage) > Edit > Add permissions'. The printed route reaches the permission's page but stops before editing or granting it."
+    },
+    {
+      "n": 33,
+      "where": "controls[0].api; Governance controls: Full Access row",
+      "type": "command",
+      "claim": "Exchange PowerShell Add-MailboxPermission -Identity <shared mailbox> -User <user> -AccessRights FullAccess grants Full Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-mailboxpermission",
+      "quote": "Add-MailboxPermission -Identity \"Terry Adams\" -User \"Kevin Kelly\" -AccessRights FullAccess -InheritanceType All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].ui; Governance controls: Send As row",
+      "type": "admin-path",
+      "claim": "Send As is reached in Exchange admin center through Recipients > Mailboxes > shared mailbox > Manage mailbox delegation > Send As.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
+      "quote": "To grant or remove Full Access (Read and manage) and Send As permissions, click Edit next to the permission type. On the Manage mailbox delegation page ... grant the permission by clicking Add permissions",
+      "severity": "minor",
+      "fix": "Complete the path as 'Recipients > Mailboxes > shared mailbox > Manage mailbox delegation > Send As > Edit > Add permissions'. The printed route reaches the permission's page but stops before editing or granting it."
+    },
+    {
+      "n": 35,
+      "where": "controls[1].api; Governance controls: Send As row",
+      "type": "command",
+      "claim": "Exchange PowerShell Add-RecipientPermission -Identity <shared mailbox> -AccessRights SendAs -Trustee <user> grants Send As.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-recipientpermission",
+      "quote": "Add-RecipientPermission \"Help Desk\" -AccessRights SendAs -Trustee \"Ayla Kol\". The Trustee parameter specifies the user or group that receives SendAs permission on the recipient specified by the Identity parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].ui; Governance controls: Teams licence row",
+      "type": "admin-path",
+      "claim": "Licences are assigned in Microsoft 365 admin center at Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].api; Governance controls: Teams licence row",
+      "type": "command",
+      "claim": "Microsoft Graph PowerShell Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[3].ui; Governance controls: webinars row",
+      "type": "admin-path",
+      "claim": "Events up to 1k attendees is configured at Teams admin center > Meetings > Events policies > policy > Events up to 1k attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "go to Meetings > Events policies. Select an existing policy or create a new one. For events with up to 1,000 attendees, such as webinars, turn the Events up to 1k attendees toggle On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[3].api; Governance controls: webinars row",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled disables creation of events with up to 1,000 attendees under that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To prevent organizers with this policy from creating events with up to 1,000 attendees, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[4].ui; Governance controls: town halls row",
+      "type": "admin-path",
+      "claim": "Events optimized for a large audience is configured at Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "go to Meetings > Events policies. Select an existing policy or create a new one. For events optimized for large audiences, such as town halls, turn the Events optimized for a large audience toggle On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[4].api; Governance controls: town halls row",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled disables creation of events optimised for large audiences under that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[3].note",
+      "type": "default",
+      "claim": "The Events up to 1k attendees policy setting is On by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "On/Enabled(Default)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[4].note",
+      "type": "default",
+      "claim": "The Events optimized for a large audience policy setting is On by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "On/Enabled(Default)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[3].note; controls[4].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether the delegate's or mailbox's events policy applies to events created with this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams shared mailbox policy organizer license events'; opened set-up-events and Set-CsTeamsEventsPolicy. Manage who can start instant meetings and schedule meetings discusses delegated meeting policy but explicitly excludes Events; no equivalent feature-specific events rule found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[5].ui and api; Governance controls",
+      "type": "absence",
+      "claim": "No tenant-wide UI or automation switch specific to shared or delegated mailbox event scheduling is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams shared delegated mailbox events scheduling tenant disable switch PowerShell policy mailbox delegate'; opened set-up-events and Set-CsTeamsEventsPolicy. Results show general event scheduling policies, not a switch specific to scheduling from another mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Set-CsTeamsEventsPolicy has no documented parameter specific to shared or delegated mailbox scheduling.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams shared delegated mailbox events scheduling tenant disable switch PowerShell policy mailbox delegate'; read the complete Set-CsTeamsEventsPolicy reference, including its syntax and parameter descriptions. No delegate, mailbox or on-behalf scheduling parameter appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The shared mailboxes article says Send on Behalf cannot be granted in Exchange admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
+      "quote": "You can't use the EAC to grant Send on Behalf permissions",
+      "severity": "minor",
+      "fix": "Narrow the sentence to 'The Shared mailboxes in Exchange Online article says Send on Behalf cannot be granted in the EAC; the Create a shared mailbox article says it can.' Cite https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox alongside the existing article to disclose the disagreement."
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The shared mailboxes article directs administrators to Set-Mailbox with the GrantSendonBehalf parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
+      "quote": "you must use Set-Mailbox cmdlet with the GrantSendonBehalf parameter",
+      "severity": "minor",
+      "fix": "Replace 'the GrantSendonBehalf parameter' with 'the GrantSendOnBehalfTo parameter' and cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailbox. That reference states: 'The GrantSendOnBehalfTo parameter specifies who can send on behalf of this mailbox'; the cited shared-mailbox article uses a shortened name."
+    },
+    {
+      "n": 49,
+      "where": "Governance controls: final sentence",
+      "type": "behaviour",
+      "claim": "Changing the relevant events policy setting to Off after scheduling prevents the user from running or starting the event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "If you change the value to Off after a user schedules an event, they can't run or start the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "rationale: risk",
+      "type": "role",
+      "claim": "Anyone with delegate permissions on a leader's or team's mailbox can send event invitations carrying that mailbox's identity.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams shared delegated mailboxes scheduling events'; opened Shared mailboxes in Exchange Online, shared-mailbox meeting guidance and set-up-events. No source says any delegate permissions suffice for this feature.",
+      "severity": "minor",
+      "fix": "Replace the risk rationale's first clause with 'Medium. The roadmap describes delegates sending event invitations from a chosen mailbox.' Keep the review advice, but do not assert that anyone with any delegate permissions is entitled to do so."
+    },
+    {
+      "n": 51,
+      "where": "Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Teams events policies control whether users assigned those policies can create webinars and town halls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Controls whether users with this policy can create events with up to 1,000 attendees, such as webinars. Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Why it matters: second paragraph",
+      "type": "consistency",
+      "claim": "The blanket statement that Microsoft has not stated which licences apply to delegated organisation conflicts with the page's documented shared-mailbox Teams licence requirement.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Microsoft has not stated ... which policies and licences apply when a delegate organises from another mailbox. / to use them you must assign a Teams licence to the shared mailbox",
+      "severity": "blocker",
+      "fix": "Replace that sentence with 'Microsoft has not stated what happens on arrival or whose events policy and organiser licence determine event capabilities when a delegate organises from another mailbox.' This preserves the narrower uncertainty without denying the published shared-mailbox Teams licence requirement."
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: Teams events policies",
+      "type": "consistency",
+      "claim": "The briefing presents the Teams events policy reference without disclosing its preview qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+      "quote": "Briefing: 'The controls available today are ... the Teams events policies'. Reference: 'Note that this policy is currently still in preview.'",
+      "severity": "minor",
+      "fix": "Add to Governance controls: 'The Set-CsTeamsEventsPolicy reference still labels the policy as preview, although the event-management article documents these controls without that qualification.' This refers to the policy documentation, not the roadmap feature's Launched status."
+    },
+    {
+      "n": 54,
+      "where": "Open questions: required mailbox permissions",
+      "type": "absence",
+      "claim": "Microsoft has not specified the exact mailbox permissions required for this scheduling feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams shared delegated mailboxes scheduling events'; opened Shared mailboxes in Exchange Online and Teams meeting features for shared mailboxes. These describe general permissions and existing meetings, not this feature's exact permission prerequisites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft advises against signing in with the shared mailbox account's credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/meetings/teams-meeting-with-shared-mailboxes",
+      "quote": "Don't sign in by using the credentials of the shared mailbox user account.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T05:28:58.178Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 5,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=561912",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/microsoftteams/meetings/teams-meeting-with-shared-mailboxes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/events-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-mailboxpermission",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-recipientpermission",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Who can open a shared mailbox and create calendar items in it (Full Access)",
+        "docs": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Mailboxes",
+          "shared mailbox",
+          "Manage mailbox delegation",
+          "Full Access"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Who can open a shared mailbox and create calendar items in it (Full Access)",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-mailboxpermission",
+        "reachable": true,
+        "token": "Add-MailboxPermission",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who can send messages that appear to come from the shared mailbox (Send As)",
+        "docs": "https://learn.microsoft.com/exchange/collaboration-exo/shared-mailboxes",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Mailboxes",
+          "shared mailbox",
+          "Manage mailbox delegation",
+          "Send As"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Who can send messages that appear to come from the shared mailbox (Send As)",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-recipientpermission",
+        "reachable": true,
+        "token": "Add-RecipientPermission",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Teams licence on a shared mailbox, needed for webinars and town halls",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Teams licence on a shared mailbox, needed for webinars and town halls",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether organisers can create events with up to 1,000 attendees (webinars)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Events policies",
+          "Events up to 1k attendees"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether organisers can create events with up to 1,000 attendees (webinars)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "token": "Set-CsTeamsEventsPolicy",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether organisers can create events optimised for a large audience (town halls)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Events policies",
+          "Events optimized for a large audience"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether organisers can create events optimised for a large audience (town halls)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "token": "Set-CsTeamsEventsPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

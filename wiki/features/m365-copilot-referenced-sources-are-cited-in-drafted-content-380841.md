@@ -55,6 +55,9 @@ sources:
   - title: "Which sensitivity-labelled files and emails Copilot may process (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
     kind: "learn"
+  - title: "Application card: Microsoft Copilot (for organizations)"
+    url: "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card"
+    kind: "learn"
 videos: []
 related: ["m365-copilot-referenced-sources-are-cited-in-drafted-content","m365-copilot-drafting-on-a-selection-includes-being-able-to-reference-files-people-485729","microsoft-purview-data-loss-prevention-to-prevent-m365-copilot-processing-content-with-sen","sensitivity-labels","cloud-policy"]
 controls:
@@ -62,7 +65,7 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels"
+      path: "Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content"
       docs: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
     api:
       kind: "powershell"
@@ -73,8 +76,8 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+      path: "Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content"
+      docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences"
     api:
       kind: "other"
       call: "Preference OfficeExperiencesAnalyzingContentPreference = FALSE (domain com.microsoft.office)"
@@ -94,19 +97,23 @@ changes:
     note: "New briefing for the Mac roadmap item: citations in Copilot-drafted Word content, licence levels, and the DLP and Mac connected-experiences controls."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 63 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected the Cloud Policy path for the connected-experiences control and its docs link, completed the Purview DLP path to its action, and removed the claim that citations reached Windows and the web before Mac."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 61
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "53a9aec7984dd6606e1200d6f34efb00"
+  claims: 58
+  confirmed: 58
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "9c2c3e9de21f476bb2d7bd101891d478"
 ---
 
 ## What's changing
@@ -137,7 +144,7 @@ The administrator's interest is in what a citation can reveal. A Purview DLP rul
 - No change: citations are added to text the user asked Copilot to draft, and the user decides whether to keep it.
 
 **Change & support**
-- Expect questions from Mac users about citation format and accuracy, and about why citations appear on the web or Windows before they appear on Mac while the rollout continues.
+- Expect questions from Mac users about citation format and accuracy as the rollout continues.
 
 ## Cost and licensing
 
@@ -177,8 +184,8 @@ The administrator's interest is in what a citation can reveal. A Purview DLP rul
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which sensitivity-labelled files and emails Copilot may process</strong><br><small>User</small><br><small class="controls__note">Covers stored and open file items and emails sent on or after January 1, 2025; not calendar invites or files uploaded into prompts. Excluded items still appear in citations.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › rule › Content contains › Sensitivity labels <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot features, citations included, are available in Word on Mac</strong><br><small>User</small><br><small class="controls__note">Turning it off removes all Copilot features in Excel, OneNote, Outlook, PowerPoint and Word, not citations alone. Office Apps Administrator is the recommended role for Cloud Policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Preference OfficeExperiencesAnalyzingContentPreference = FALSE (domain com.microsoft.office)</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which sensitivity-labelled files and emails Copilot may process</strong><br><small>User</small><br><small class="controls__note">Covers stored and open file items and emails sent on or after January 1, 2025; not calendar invites or files uploaded into prompts. Excluded items still appear in citations.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › rule › Content contains › Sensitivity labels › Prevent Copilot and Cowork from processing content <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot features, citations included, are available in Word on Mac</strong><br><small>User</small><br><small class="controls__note">Turning it off removes all Copilot features in Excel, OneNote, Outlook, PowerPoint and Word, not citations alone. Office Apps Administrator is the recommended role for Cloud Policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Create › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Preference OfficeExperiencesAnalyzingContentPreference = FALSE (domain com.microsoft.office)</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for citations in Copilot-drafted Word content</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -198,12 +205,9 @@ cost: Low. Citations come with Copilot in Word, and Microsoft documents no separ
 impact: Medium. Word for Mac users who draft with Copilot from referenced sources see citations in the generated text; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support / behaviour: Citations appear on Windows and the web before they appear on Mac during this rollout. | Found: Searched: Copilot Word Mac citations rollout before Windows web 380841. Read the three roadmap records and both release-note pages. These establish platform entries and targets, not that Windows reached users before Mac. | Fix: Replace the Change & support bullet with: 'Expect questions from Mac users about citation format and accuracy as the rollout continues.'
-- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: Opening a policy configuration leads through Choose the scope and Configure Settings to the named connected-experiences policy on the cited Cloud Policy page. | Found: On the Policy configurations page, select Create. On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web. | Fix: Replace the path with 'Customization > Policy Management > Create > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. Set controls[1].ui.docs to 'https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences', which names this setting and its Mac applicability. Retain the Cloud Policy overview in sources for the route into the wizard; it does not document this setting's own part of the path. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: Generated Copilot output, including its citations, can be inaccurate or incomplete. | Found: While we continuously improve our AI systems, AI might still make mistakes. The outputs generated may be inaccurate, incomplete, biased, misaligned, or irrelevant to your intended goals. | Fix: Add https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card to sources for the statement that generated output can be inaccurate or incomplete. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card#best-practices-for-deploying-and-adopting-microsoft-copilot
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview path reaches the sensitivity-label condition in a Copilot DLP rule. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Complete the existing path as 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. The cited page's Supported conditions and actions table gives that action; the current path stops at its condition. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] What's changing / behaviour: Copilot automatically adds citations when drafting using referenced content. | Found: When you draft using referenced content, Copilot automatically adds citations that indicate which sources informed the text. | Fix: After the training-unit description, add: "Microsoft's current 'Draft and add content with Copilot in Word' guidance instead describes asking Copilot to generate content with citations to referenced sources." Cite https://support.microsoft.com/office/draft-and-add-content-with-copilot-in-word-069c91f0-9e42-4c9a-bbce-fddf5d581541, whose 'Add citations' bullet says this. | Source: https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot
+- [supported, minor] controls[1].ui; rendered controls table / admin-path: The Microsoft 365 Apps admin center Cloud Policy route reaches Allow the use of connected experiences in Office that analyze content. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: In controls[1].ui.path and the rendered row, insert the omitted page heading: 'Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. The existing Mac privacy docs link names the final policy and links to the already-cited Cloud Policy overview, which supplies the navigation. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

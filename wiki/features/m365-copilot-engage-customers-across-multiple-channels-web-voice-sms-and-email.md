@@ -58,15 +58,17 @@ changes:
     note: "Corrected: the record gives no recipient-selection mechanism (previously said it does not say who is contacted); licensing is now Microsoft Copilot's product licence, with feature-specific terms not yet published."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-24"
+  status: "verified-with-gaps"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -165,4 +167,10 @@ The Microsoft 365 admin center Copilot settings page groups settings under User 
 risk: Medium. The roadmap describes an agent contacting customers over voice, SMS and email, which is external communication, but Microsoft has not said what it can reach, what it does unattended or whether any control exists. Rated on today's behaviour continuing.
 cost: Low. Microsoft Copilot is available with Microsoft 365 E7 or as an add-on, but terms and any meter specific to this feature are not yet published, so the only cost the sources support is admin time to track the item and plan communications.
 impact: Low. The roadmap record does not say which users or teams get it, and its release phase lists both General Availability and Preview. Microsoft has not stated that anyone receives it without an administrator acting.
+-->
+
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] licensing.notes; Cost and licensing; Scope / licensing: Microsoft Copilot is available as an add-on for eligible commercial Microsoft 365 subscription plans. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. | Fix: Keep the supported E7 and add-on statements, but add to Cost and licensing: 'Microsoft also permits purchasing Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. The experiences available to each user depend on their Microsoft 365 apps and services licenses.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. Add: 'The Copilot service description still describes an add-on plan with specific licensing prerequisites, unlike the licensing page's additional standalone purchase option.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
 -->

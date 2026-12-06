@@ -92,10 +92,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-06"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -217,9 +219,9 @@ cost: Variable. Microsoft's notice MC1560920 says each video and each refinement
 impact: Low. Per Microsoft's notice, users covered by a spending policy that includes the feature can create videos; Learn says Auto-apply new services can cover newly supported services automatically, so check which users your policies already reach.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope; Risk assessment: Autonomy & actions / record: The notice directs users to Video Hub, Create video, prompt, preview and refine, then Export. | Found: Open Clipchamp Video Hub - [CompanyName].sharepoint.com/_layouts/15/videohub.aspx?vhnav=video-agent-home- Go to Create video in the left menu | Fix: Add to What's changing: 'The support article linked from Learn's billing overview instead describes creating in Clipchamp Home and opening the Clipchamp editor for further editing; this briefing follows MC1560920 for the Video Hub preview.' Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot, which says 'To keep working on your video, open it in Clipchamp' and 'The video editor opens in a new browser tab'.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed spending-policy route reaches Set limits and alerts through Copilot, Cost Management, Configuration, Add spending policy and Identity scope. | Found: go to Copilot > Cost Management. ... Configuration ... + Add spending policy ... Define the policy scope ... Select agents and services ... Set limits and alerts ... choose Identity as the scope. | Fix: Extend controls[0].ui.path and the rendered route to 'Copilot > Cost Management > Configuration > + Add spending policy > Define the policy scope > Identity > Select agents and services > Set limits and alerts > Limited monthly budget'. Add to its note: 'On Set limits and alerts, select monthly budget limits for users to set the optional per-user limit.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] What's changing; Scope / record: The notice directs users to Clipchamp Video Hub, Create video in the left menu, prompt, preview and refine, then Export. | Found: Open Clipchamp Video Hub - [CompanyName].sharepoint.com/_layouts/15/videohub.aspx?vhnav=video-agent-home- Go to Create video in the left menu | Fix: Add to What's changing: 'The support article linked from Learn's billing overview describes Clipchamp Home, further editing in the Clipchamp editor, conversion only from PowerPoint, and no support for protected PowerPoint labels; this briefing reports the Video Hub preview experience and limits from MC1560920.' Add https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot to sources. Its text says 'AI video creation has moved from Copilot Create Hub and the Clipchamp video editor to Clipchamp Home', 'The video editor opens in a new browser tab', 'Conversion from other document types isn't supported', and 'PowerPoint files with protected sensitivity labels aren't supported.'
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft 365 admin center spending-policy route reaches Set limits and alerts through Copilot, Cost Management, Configuration, Add spending policy and Identity scope. | Found: go to Copilot > Cost Management. ... Configuration ... + Add spending policy ... Define the policy scope ... choose Identity as the scope ... Select agents and services ... Set limits and alerts | Fix: Set controls[0].ui.path and its rendered route to 'Copilot > Cost Management > Configuration > + Add spending policy > Define the policy scope > Identity > Select agents and services > Set limits and alerts > Limited monthly budget'. Add to its note: 'On Set limits and alerts, select monthly budget limits for users to set the optional per-user limit.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
 -->

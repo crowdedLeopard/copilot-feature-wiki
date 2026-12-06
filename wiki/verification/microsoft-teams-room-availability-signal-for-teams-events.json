@@ -1,0 +1,575 @@
+{
+  "slug": "microsoft-teams-room-availability-signal-for-teams-events",
+  "roadmapId": 561647,
+  "title": "Microsoft Teams: room availability signal when organisers pick a room for an event",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 37: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page",
+    "claim 38: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "1 blocking finding (claim 35)"
+    ]
+  },
+  "counts": {
+    "claims": 41,
+    "confirmed": 37,
+    "unconfirmed": 3,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 3
+  },
+  "summary": "Held because the briefing says Microsoft has not described booking a selected room, although Microsoft Support documents using Location to schedule a shared room. It also asserts unchanged sharing, no new actions and dependence on existing room data without supporting documentation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "Teams event organisers see availability for their selected room or space at the event's scheduled time in the Events app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In the Events app in Teams, Teams events organizers will now be able to see if the chosen room or space they have selected for their event is available at the designated time or not.",
+      "severity": "minor",
+      "fix": "Add https://support.microsoft.com/teams/meetings-events/create-event-teams-events-app to sources. After the roadmap description, add: 'Microsoft Support also documents entering a Location, viewing suggested room names with their availability, and selecting an available room.'"
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope; changes",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the listed cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "Scope: Cloud",
+      "type": "record",
+      "claim": "The roadmap lists no US Government cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "Desktop is the roadmap's listed platform; web, Mac and mobile are not separately listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "General Availability is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "Targeted Release is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing; Scope",
+      "type": "record",
+      "claim": "The roadmap states that any Teams event organiser with a Teams Enterprise licence can use the feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature is available for any Teams event organizer with a Teams Enterprise license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The feature is included with the Teams Enterprise licence named by the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature is available for any Teams event organizer with a Teams Enterprise license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The signal is available to its licensed organisers without a separate admin enablement step.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature is available for any Teams event organizer with a Teams Enterprise license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0]; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no admin UI switch or automation operation specifically controlling the room availability signal.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Events room availability signal admin setting disable Set-CsTeamsEventsPolicy Graph'; 'Teams events room availability disable policy'. Opened Learn plan-events, set-up-events and the full Set-CsTeamsEventsPolicy reference; no room-signal control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The webinar scheduling toggle is at Teams admin center > Meetings > Events policies > policy > Events up to 1k attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Events policies. Select an existing policy or create a new one. For events with up to 1,000 attendees, such as webinars, turn the Events up to 1k attendees toggle On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled prevents organisers assigned that policy from creating the webinar-policy kind of event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To prevent organizers with this policy from creating events with up to 1,000 attendees, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The town hall scheduling toggle is at Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Events policies. Select an existing policy or create a new one. For events optimized for large audiences, such as town halls, turn the Events optimized for a large audience toggle On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers assigned that policy from creating events optimised for large audiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].note; Why it matters; Scope; Governance guidance",
+      "type": "applicability",
+      "claim": "Webinar policy settings govern creation of interactive Events app events with up to 1,000 attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "Interactive events up to 1,000 attendees use webinar policy settings, while events optimized for large audiences use town hall policy settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[2].note; Why it matters; Scope; Governance guidance",
+      "type": "applicability",
+      "claim": "Town hall policy settings govern creation of Events app events optimised for large audiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "Interactive events up to 1,000 attendees use webinar policy settings, while events optimized for large audiences use town hall policy settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].scope; controls[2].scope; Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Teams events policies govern event creation at user level rather than serving as a setting for the room signal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+      "quote": "User-level policy for tenant admin to configure options for customizing Teams events experiences. Use this cmdlet to update an existing policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Changing the relevant scheduling toggle to Off after an event is scheduled prevents the user from running or starting it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "If you change the value to Off after a user schedules an event, they can't run or start the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Set-CsTeamsEventsPolicy reference describes the policy as still in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+      "quote": "This cmdlet allows you to configure options for customizing Teams events experiences. Note that this policy is currently still in preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Events app was formerly called the Meet app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "The Events app (formerly the Meet app) in Teams provides a centralized way for users in your organization to create, discover, and manage digital and hybrid events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Events app lets users create, discover and manage digital and hybrid events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "The Events app (formerly the Meet app) in Teams provides a centralized way for users in your organization to create, discover, and manage digital and hybrid events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft says the Events app is preinstalled for all Teams users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "The app is preinstalled for all Teams users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams event capabilities vary with the organiser's licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Event capabilities and attendee capacity vary based on the organizer's license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing overview lists Office 365 E1, E3 and E5 and Microsoft 365 E3, E5 and E7 in its Enterprise row under Advanced event features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "| Enterprise | Not applicable | Office 365 E1, E3, E5Microsoft 365 E3, E5, E7 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The Teams events licensing overview does not list room availability as a feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Events room availability signal license Business Frontline Education pricing add-on meter'. Opened the full Teams events licensing overview and inspected both feature tables; neither lists room availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Room-signal availability for organisers on foundational Business, Frontline or Education student licences is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Events room availability signal license Business Frontline Education pricing add-on meter'; 'Teams room availability events license'. Opened events-licensing, plan-events and Support create-event-teams-events-app; no foundational-plan entitlement for the signal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft describes no separate meter for the room availability signal.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Events room availability signal license Business Frontline Education pricing add-on meter'. Read events-licensing and plan-events, plus Teams add-on licensing search excerpts; no room-signal meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft describes no separate add-on or charge for the room availability signal.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Events room availability signal license Business Frontline Education pricing add-on meter'. Read events-licensing and plan-events, plus Teams add-on licensing search excerpts; no room-signal add-on or separate charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe the Events app room availability signal.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Events app room availability signal selected room space booking calendar'; 'Events app room availability location calendar bookings'. Opened Learn plan-events, set-up-events and events-licensing; none describes the signal. Microsoft Support does describe it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described how this signal calculates availability or whether it reads the room's Exchange resource calendar.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Events app room availability signal selected room space booking calendar'; 'Teams Events app availability data room calendar sharing'. Opened plan-events and Support create-event-teams-events-app; neither identifies the signal's data source or calculation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not described precisely what the signal displays for a busy room.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Events app room availability signal selected room space booking calendar'. Opened plan-events and Support create-event-teams-events-app; Support says suggested names appear with availability, but gives no busy-room display wording or behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Change & support; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not said whether selecting a room in the Events app also books it.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/teams/meetings-events/create-event-teams-events-app",
+      "quote": "Enter a Location if you'd like to schedule a shared room. Start typing the name of the room you'd like to add. Suggested room names will appear, along with their availability. Select the name of an available room.",
+      "severity": "blocker",
+      "fix": "Replace the assertions that room booking is undocumented, including the booking caveat in Governance guidance, with: 'Microsoft Support documents entering a Location to schedule a shared room and selecting an available room.' Cite https://support.microsoft.com/teams/meetings-events/create-event-teams-events-app. Replace the booking part of the first Open questions bullet with 'How can organisers confirm that the room reservation succeeded?' Do not claim that clicking a suggestion alone completes or guarantees a reservation."
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft has not described further room-calendar detail displayed by the availability signal.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Events app availability data room calendar sharing'. Opened plan-events and Support create-event-teams-events-app; the latter documents suggested room names and availability, not additional calendar details exposed by the signal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The room availability feature adds no new sharing.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Events app availability data room calendar sharing'. Opened plan-events and Support create-event-teams-events-app. Neither establishes that the new availability display introduces no sharing or changes to information access.",
+      "severity": "minor",
+      "fix": "Remove the entire clause '; it adds no new sharing or action' from the risk rationale. The roadmap and Support document an availability display, not unchanged sharing boundaries."
+    },
+    {
+      "n": 38,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The room availability feature adds no new action.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Events app room availability signal selected room space booking calendar'; 'Teams Events app room book calendar availability'. Opened plan-events and Support create-event-teams-events-app; neither explicitly rules out additional actions associated with the feature.",
+      "severity": "minor",
+      "fix": "Remove the entire clause '; it adds no new sharing or action' from the risk rationale. Retain the description of the availability signal without asserting what it cannot do."
+    },
+    {
+      "n": 39,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The signal depends on room data the organisation already maintains.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Events app availability data room calendar sharing'; 'Events app room availability location calendar bookings'. Opened plan-events and Support create-event-teams-events-app. Places search results describe other room-booking experiences, not this signal's dependency.",
+      "severity": "major",
+      "fix": "Replace 'The value of the signal depends on room data the organisation already maintains; where room resources are missing or out of date, organisers may still pick the wrong space.' with 'Confirm which room data the signal uses and how it behaves when room information is missing or out of date.'"
+    },
+    {
+      "n": 40,
+      "where": "rationale: impact",
+      "type": "record",
+      "claim": "The roadmap describes a change for organisers and no change for attendees or other users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In the Events app in Teams, Teams events organizers will now be able to see if the chosen room or space they have selected for their event is available at the designated time or not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The cost rating is none because the roadmap makes the feature available with the existing Teams Enterprise entitlement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature is available for any Teams event organizer with a Teams Enterprise license.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T05:28:57.254Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=561647",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/plan-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/events-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether organisers can create events with up to 1,000 attendees (webinars)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Events policies",
+          "Events up to 1k attendees"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether organisers can create events with up to 1,000 attendees (webinars)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "token": "Set-CsTeamsEventsPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether organisers can create events optimised for a large audience (town halls)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Events policies",
+          "Events optimized for a large audience"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether organisers can create events optimised for a large audience (town halls)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "token": "Set-CsTeamsEventsPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

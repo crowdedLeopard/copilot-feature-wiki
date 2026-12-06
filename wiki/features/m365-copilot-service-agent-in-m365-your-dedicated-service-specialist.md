@@ -83,15 +83,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-06"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -198,9 +200,10 @@ cost: Variable. Public Preview uses Copilot Credits, including 100 Copilot Credi
 impact: Low. The roadmap describes a manager-run agent, so the people who notice are service managers and administrators, not most users. Microsoft has not said who gets it.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] rationale: impact / absence: Microsoft has not said who gets the planned autonomous capability. | Found: Searched: "Service Agent" "hiring manager" permissions; "Service Agent" "hire" "default". Read Resources for Agents, agent-actions and agent-roles-perms; exact hiring roles remain unspecified, but Frontier and tenant-license eligibility are published. | Fix: Replace 'Microsoft has not said who gets it.' with 'Who can hire this planned autonomous capability is not yet documented as of December 2026.'
-- [supported, minor] controls[0].api: applicability / applicability: The Package Management block API can block a package representing an agent across the organization. | Found: A package represents an agent or a tool, such as a plugin, MCP server, or skill, in the organization catalog. Admin blocks a package to prevent its usage across the organization. | Fix: Add 'Agent 365 Package Management API overview' at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview to sources with kind 'learn'; it supports the agent-to-package relationship used by the existing API control. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview
+- [supported, minor] controls[0].api; Governance controls table / command: POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a package representing an agent across the organization. | Found: Block a Copilot package to prevent its usage. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block | Fix: Add 'Agent 365 Package Management API overview' at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview to sources with kind 'learn'. It states that a package represents an agent or a tool and that an administrator blocks a package to prevent its usage across the organization; the printed call is correct. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block
+- [supported, minor] Governance controls: prerequisites / applicability: Public Preview requires the isolated MXC runtime, named 'Microsoft local containers' in the briefing. | Found: the following controls are required for all products above: ... Isolated runtime environment: Microsoft Execution Containers (MXC). | Fix: Replace 'Microsoft local containers (MXC)' with 'Microsoft Execution Containers (MXC)' in Governance controls. The cited page retains the MXC prerequisite but now uses this product name. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents
+- [supported, minor] rationale: impact / absence: Microsoft has not said who gets the planned autonomous capability. | Found: Searched: "Service Agent in Microsoft 365" hiring manager activation default. Read Resources for Agents, agent-actions and agent-roles-perms. Exact hiring roles remain unspecified, but Frontier enrollment, tenant-license eligibility and accountable-user billing requirements are published. | Fix: Replace 'Microsoft has not said who gets it.' with 'Who can hire this planned autonomous capability is not yet documented as of December 2026.' Published Public Preview eligibility remains as already stated in Cost and licensing.
 -->

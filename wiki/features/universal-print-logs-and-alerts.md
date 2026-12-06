@@ -46,6 +46,9 @@ sources:
   - title: "printSettings resource type"
     url: "https://learn.microsoft.com/graph/api/resources/printsettings?view=graph-rest-beta"
     kind: "learn"
+  - title: "Set daily cap on Log Analytics workspace"
+    url: "https://learn.microsoft.com/azure/azure-monitor/logs/daily-cap"
+    kind: "learn"
   - title: "Who can read the Log Analytics workspace that holds the print telemetry (Azure portal)"
     url: "https://learn.microsoft.com/azure/azure-monitor/logs/manage-table-access"
     kind: "learn"
@@ -57,9 +60,6 @@ sources:
     kind: "learn"
   - title: "How long print job records are kept in the workspace (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/az.operationalinsights/update-azoperationalinsightstable"
-    kind: "learn"
-  - title: "Daily data volume limit for the workspace (Azure portal)"
-    url: "https://learn.microsoft.com/azure/azure-monitor/logs/daily-cap"
     kind: "learn"
   - title: "Daily data volume limit for the workspace (Azure CLI)"
     url: "https://learn.microsoft.com/azure/azure-monitor/app/create-workspace-resource"
@@ -117,13 +117,13 @@ controls:
     scope: "other"
     ui:
       surface: "Azure portal"
-      path: "Log Analytics workspaces > workspace > Usage and estimated costs > Daily Cap"
+      path: "Log Analytics workspaces > workspace > Usage and estimated costs > Daily Cap > ON"
       docs: "https://learn.microsoft.com/azure/azure-monitor/logs/daily-cap"
     api:
       kind: "azure-cli"
       call: "az monitor log-analytics workspace update --resource-group <ResourceGroupName> --workspace-name <WorkspaceName> --set workspaceCapping.dailyQuotaGb=<DailyCapInGb>"
       docs: "https://learn.microsoft.com/azure/azure-monitor/app/create-workspace-resource"
-    note: "Whole workspace, not only print data. Not precise: data above the cap is still billed, and collection resumes at the daily reset hour."
+    note: "Analytics and Basic tables across the workspace, not only print data; Auxiliary tables are exempt. Not precise: data above the cap is still billed. Set the data volume limit in GB/day."
 confidence: "high"
 created: "2026-12-06"
 updated: "2026-12-06"
@@ -133,19 +133,23 @@ changes:
     note: "New briefing: Universal Print Logs and Alerting preview, its Azure Monitor costs, the data it records and the workspace controls."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 94 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected the daily cap's reach (Analytics and Basic tables; Auxiliary exempt), qualified printer location fields as optional, removed the clean-up script claim and two checklist steps without control rows, and extended the daily-cap path."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 115 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 89
+  claims: 115
+  confirmed: 114
   unconfirmed: 1
-  contradicted: 4
-  attempts: 1
-  hash: "fe31a925f000b43801eebb7817d42770"
+  contradicted: 0
+  attempts: 0
+  hash: "393e60d7f9907e363b8d48f7d736765d"
 ---
 
 ## What's changing
@@ -158,14 +162,14 @@ The roadmap item is **In development**, with a preview date of June CY2026 and a
 
 ## Why it matters
 
-This moves print telemetry out of the Universal Print portal's built-in **Reports**, which give aggregated summaries, into raw per-event records that your Azure team controls. That is useful for spotting printers that need attention and for print-volume reporting. It also creates a new store of personal data: every job row carries the submitter's user principal name, and printer rows carry location down to city and organisational hierarchy. Whoever can read the workspace can see who printed what size of document, on which printer and when.
+This moves print telemetry out of the Universal Print portal's built-in **Reports**, which give aggregated summaries, into raw per-event records that your Azure team controls. That is useful for spotting printers that need attention and for print-volume reporting. It also creates a new store of personal data: every job row carries the submitter's user principal name, and printer rows can carry location down to city and organisational hierarchy when an administrator has configured those fields. Whoever can read the workspace can see who printed what size of document, on which printer and when.
 
 Nothing happens if nobody acts: Microsoft's set-up guide has the feature start sending only after a Printer Administrator selects **Save** on the configuration page, and that is also when Azure Monitor billing starts. The decision is therefore about which workspace receives the data, who can read it, how long it is kept and how much ingestion you will pay for.
 
 ## Risk assessment
 
 **Data exposure**
-- `UniversalPrintJob_CL` records the user principal name of each job's submitter (`CreatedBy`), printer and share names, document size and timings; `UniversalPrintPrinterHealth_CL` holds printer location metadata. Microsoft states that you control who can read it with Azure role-based access control (RBAC) on the workspace, so existing Reader assignments there decide who sees print activity.
+- `UniversalPrintJob_CL` records the user principal name of each job's submitter (`CreatedBy`), printer and share names, document size and timings; `UniversalPrintPrinterHealth_CL` can hold printer location metadata down to city and organisational hierarchy when an administrator has configured those fields. Microsoft states that you control who can read it with Azure role-based access control (RBAC) on the workspace, so existing Reader assignments there decide who sees print activity.
 - Data stays in the workspace's Azure region and Universal Print keeps no separate copy, so the region you pick decides residency.
 
 **Security & identity**
@@ -173,7 +177,7 @@ Nothing happens if nobody acts: Microsoft's set-up guide has the feature start s
 - The workspace and DCR must be in the same Microsoft Entra tenant as Universal Print.
 
 **Autonomy & actions**
-- No change: the feature writes telemetry and does not act on printers or jobs. Alert rules you build act only through the Azure Monitor action groups you attach.
+- The feature writes telemetry to your Log Analytics workspace. Alert rules you build act only through the Azure Monitor action groups you attach.
 
 **Change & support**
 - If the DCR is deleted or the role on it is removed, delivery fails and the **Health information** status shows **Error**; Microsoft's troubleshooting page lists the fixes.
@@ -187,7 +191,7 @@ Nothing happens if nobody acts: Microsoft's set-up guide has the feature start s
 
 **Retention.** The deployment sets retention for `UniversalPrintJob_CL`: interactive retention 30 to 730 days (default 30) and total retention 30 to 2,556 days (default 365). The printer-health and billing tables inherit the workspace default, which the overview gives as 30 days unless changed.
 
-**Spend control.** A workspace **Daily Cap** (row 6) stops collection for the whole workspace once reached, but Azure Monitor states it cannot stop at precisely the cap, that data collected above it is still billed, and that collection resumes at the workspace's daily reset hour. Disabling the feature (row 3) stops new ingestion; data already ingested stays billable until it ages out or is deleted.
+**Spend control.** A workspace **Daily Cap** (row 6) stops collection of billable log data in Analytics and Basic tables in the workspace once reached; Auxiliary tables are exempt. Azure Monitor states it cannot stop at precisely the cap, that data collected above it is still billed, and that collection resumes at the workspace's daily reset hour. Disabling the feature (row 3) stops new ingestion; data already ingested stays billable until it ages out or is deleted.
 
 **Indirect costs.** Azure administrator time to deploy and maintain the workspace, DCR and role assignments.
 
@@ -210,12 +214,11 @@ Nothing happens if nobody acts: Microsoft's set-up guide has the feature start s
 ### At rollout
 - Enable the feature as a Printer Administrator and select only the log categories you need (rows 1 and 2); deselecting **Job Activity** stops new job records, which carry the submitter's user principal name.
 - Check that **Health information** shows **Active**, then run a test query against `UniversalPrintPrinterHealth_CL`.
-- Set a workspace **Daily Cap** and an alert before it is reached if the workspace is shared with other data (row 6).
+- Set a workspace **Daily Cap** if the workspace is shared with other data (row 6).
 
 ### After rollout
 - Review Azure Monitor charges for the workspace after the first billing cycle.
-- Recheck the **Monitoring Metrics Publisher** assignment on the DCR when Azure policies or resource groups change, since its removal stops delivery.
-- Use **Disable Logs and Alerts** (row 3) if you stop using the data, and run Microsoft's clean-up script to remove the resources and their retention charges.
+- Use **Disable Logs and Alerts** (row 3) if you stop using the data.
 
 ## Governance controls
 
@@ -229,13 +232,13 @@ Nothing happens if nobody acts: Microsoft's set-up guide has the feature start s
 <tr><td data-label="Control"><strong>Stopping telemetry delivery without deleting the Azure resources</strong><br><small>Tenant</small><br><small class="controls__note">Already-ingested data stays in the workspace and remains billable until it ages out or is deleted.</small></td><td data-label="Admin UI"><strong>Azure portal</strong><br>Universal Print › Logs and alerts › Overview › Disable Logs and Alerts <a href="https://learn.microsoft.com/universal-print/reference/logs-and-alerting/set-up-logs-and-alerting" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who can read the Log Analytics workspace that holds the print telemetry</strong><br><small class="controls__note">Azure RBAC on the workspace, set by an Azure role holder. Universal Print's guide names Reader or Log Analytics Reader as the role to query.</small></td><td data-label="Admin UI"><strong>Azure portal</strong><br>Log Analytics workspaces › workspace › Access control (IAM) › Add role assignment <a href="https://learn.microsoft.com/azure/azure-monitor/logs/manage-table-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-AzRoleAssignment -ObjectId &lt;String&gt; -RoleDefinitionName &quot;Log Analytics Reader&quot; -Scope &lt;workspace resource ID&gt;</code> <a href="https://learn.microsoft.com/powershell/module/az.resources/new-azroleassignment" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>How long print job records are kept in the workspace</strong><br><small class="controls__note">Applies per table; repeat for UniversalPrintPrinterHealth_CL and UniversalPrintBillingSummary_CL, which otherwise inherit workspace retention.</small></td><td data-label="Admin UI"><strong>Azure portal</strong><br>Log Analytics workspaces › workspace › Tables › table › Manage table › Data retention settings <a href="https://learn.microsoft.com/azure/azure-monitor/logs/data-retention-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-AzOperationalInsightsTable -ResourceGroupName &lt;String&gt; -WorkspaceName &lt;String&gt; -TableName UniversalPrintJob_CL -RetentionInDays &lt;Int32&gt; -TotalRetentionInDays &lt;Int32&gt;</code> <a href="https://learn.microsoft.com/powershell/module/az.operationalinsights/update-azoperationalinsightstable" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Daily data volume limit for the workspace</strong><br><small class="controls__note">Whole workspace, not only print data. Not precise: data above the cap is still billed, and collection resumes at the daily reset hour.</small></td><td data-label="Admin UI"><strong>Azure portal</strong><br>Log Analytics workspaces › workspace › Usage and estimated costs › Daily Cap <a href="https://learn.microsoft.com/azure/azure-monitor/logs/daily-cap" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Azure CLI</strong><br><code>az monitor log-analytics workspace update --resource-group &lt;ResourceGroupName&gt; --workspace-name &lt;WorkspaceName&gt; --set workspaceCapping.dailyQuotaGb=&lt;DailyCapInGb&gt;</code> <a href="https://learn.microsoft.com/azure/azure-monitor/app/create-workspace-resource" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Daily data volume limit for the workspace</strong><br><small class="controls__note">Analytics and Basic tables across the workspace, not only print data; Auxiliary tables are exempt. Not precise: data above the cap is still billed. Set the data volume limit in GB/day.</small></td><td data-label="Admin UI"><strong>Azure portal</strong><br>Log Analytics workspaces › workspace › Usage and estimated costs › Daily Cap › ON <a href="https://learn.microsoft.com/azure/azure-monitor/logs/daily-cap" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Azure CLI</strong><br><code>az monitor log-analytics workspace update --resource-group &lt;ResourceGroupName&gt; --workspace-name &lt;WorkspaceName&gt; --set workspaceCapping.dailyQuotaGb=&lt;DailyCapInGb&gt;</code> <a href="https://learn.microsoft.com/azure/azure-monitor/app/create-workspace-resource" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 Enabling, category selection and disabling are done in the Universal Print **Logs and alerts** page in the Azure portal by a Printer Administrator or Global Administrator. Microsoft Learn documents no Microsoft Graph or PowerShell operation for these settings at the time of writing (December 2026); the Graph `printSettings` resource lists two properties, for document conversion and printer discovery.
 
-Everything downstream of the DCR is ordinary Azure Monitor: access, retention and the daily cap are set on the workspace by whoever holds Azure roles there, not by the Printer Administrator. The daily cap applies to every source writing to the workspace, so reaching it also stops other monitoring data in a shared workspace until the reset hour. Microsoft also documents table-level access for Log Analytics on the [Manage table-level access](https://learn.microsoft.com/azure/azure-monitor/logs/manage-table-access) page, which can narrow who reads `UniversalPrintJob_CL`.
+Everything downstream of the DCR is ordinary Azure Monitor: access, retention and the daily cap are set on the workspace by whoever holds Azure roles there, not by the Printer Administrator. The daily cap applies to billable log data in Analytics and Basic tables, including other monitoring sources using those plans in a shared workspace; Auxiliary tables are exempt. Collection resumes at the workspace's reset hour. Microsoft also documents table-level access for Log Analytics on the [Manage table-level access](https://learn.microsoft.com/azure/azure-monitor/logs/manage-table-access) page, which can narrow who reads `UniversalPrintJob_CL`.
 
 ## Open questions
 
@@ -250,16 +253,10 @@ cost: Variable. No extra Universal Print licence is needed, but you pay Azure Mo
 impact: Low. This is an administrator-side telemetry feed; the print and Azure administrators who query it and build alerts on it are the people who notice.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Spend control; Governance controls: paragraph after table / applicability: Reaching the daily cap stops collection for the whole workspace and every source writing to it. | Found: stopping collection of billable log data for tables in the Analytics or Basic table plans for the rest of a 24-hour period whenever your specified threshold is reached. Tables in the Auxiliary table plan are not subject to any daily cap. | Fix: Replace 'stops collection for the whole workspace once reached' with 'stops collection of billable log data in Analytics and Basic tables in the workspace once reached; Auxiliary tables are exempt'. Replace the Governance controls sentence beginning 'The daily cap applies to every source' with 'The daily cap applies to billable log data in Analytics and Basic tables, including other monitoring sources using those plans in a shared workspace; Auxiliary tables are exempt.' Retain the reset-hour and excess-billing caveats. Source: https://learn.microsoft.com/azure/azure-monitor/logs/daily-cap. | Source: https://learn.microsoft.com/azure/azure-monitor/logs/daily-cap
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature does not act on printers or jobs. | Found: Searched: 'Universal Print Logs Alerting telemetry acts on printers jobs action groups'. Opened overview, setup, FAQ, data reference, troubleshooting and monitor-and-report guide. These document telemetry delivery and alert setup, not an explicit guarantee of no printer or job actions. | Fix: Replace 'No change: the feature writes telemetry and does not act on printers or jobs.' with 'The feature writes telemetry to your Log Analytics workspace.' The overview directly states this narrower behaviour.
-- [contradicted, blocker] Governance guidance: After rollout, final bullet / cost: Running Microsoft's cleanup script removes the Azure resources and their retention charges. | Found: By default the script deletes only the Data Collection Rule. Add one or more of the following switches to remove more: -DeleteWorkspace | The entire Log Analytics workspace (and everything in it). | Fix: Remove the clause ', and run Microsoft's clean-up script to remove the resources and their retention charges' from the final checklist bullet. Keep 'Use Disable Logs and Alerts (row 3) if you stop using the data.' The default cleanup removes only the DCR, leaving retained data and its charges; do not add an unqualified destructive workspace-deletion instruction. | Source: https://learn.microsoft.com/universal-print/reference/logs-and-alerting/clean-up-logs-and-alerting
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Alert rules act only through the Azure Monitor action groups the administrator attaches. | Found: Searched: Azure Monitor log search alert rules actions only action groups. Read the print-activity alert walkthrough, Action groups and log-search rule search excerpts. They describe action groups and alert processing rules, not the claimed exclusivity of directly attached groups. | Fix: Replace the sentence with 'Alert rules you build can use attached Azure Monitor action groups to deliver notifications.' The feature walkthrough documents this at https://learn.microsoft.com/universal-print/reference/logs-and-alerting/monitor-and-report-on-print-activity.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; Governance controls: row 4 / admin-path: Workspace access is assigned through Azure portal > Log Analytics workspaces > workspace > Access control (IAM) > Add role assignment. | Found: From the Log Analytics workspace, select Access control (IAM). Select Add role assignment. | Fix: The printed path reaches the assignment wizard but stops before role selection. Extend it to 'Log Analytics workspaces > workspace > Access control (IAM) > Role assignments > Add > Add role assignment > Role > Job function roles > Log Analytics Reader > Members > User, group, or service principal > Select members'. Cite https://learn.microsoft.com/azure/role-based-access-control/role-assignments-portal for the wizard steps; member selection and Review + assign complete the assignment. | Source: https://learn.microsoft.com/azure/azure-monitor/logs/manage-table-access
-- [supported, minor] controls[5].ui; Governance controls: row 6 / admin-path: The daily-cap path is Azure portal > Log Analytics workspaces > workspace > Usage and estimated costs > Daily Cap. | Found: From the Log Analytics workspaces menu, select your workspace, and then Usage and estimated costs. Select Daily Cap at the top of the page. Select ON and then set the data volume limit in GB/day. | Fix: Extend controls[5].ui.path and its rendered path to 'Log Analytics workspaces > workspace > Usage and estimated costs > Daily Cap > ON'. Add to its note: 'Set the data volume limit in GB/day.' The cited page documents this final enabling step. | Source: https://learn.microsoft.com/azure/azure-monitor/logs/daily-cap
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Printer-health rows carry location metadata down to city and organisational hierarchy. | Found: Locality | string | City or locality. Organization | string | Organization the printer belongs to. Individual fields are populated only when the administrator has configured them, so most are optional. | Fix: Qualify the location statements as 'Printer-health rows can carry location metadata down to city and organisational hierarchy when an administrator has configured those fields.' The data reference explicitly makes these fields optional. | Source: https://learn.microsoft.com/universal-print/reference/logs-and-alerting/log-schema-reference
-- [contradicted, minor] Governance guidance: At rollout, final bullet / consistency: The checklist's instruction to set an alert has a corresponding controls-table row. | Found: Checklist: 'Set a workspace Daily Cap and an alert before it is reached'. Controls: enable/destination, categories, disable, workspace access, retention and daily cap; no alert-rule row. | Fix: The 'Set a workspace Daily Cap and an alert before it is reached' checklist step names alert configuration without a corresponding controls-table row. No additional row is requested by this correction.
-- [contradicted, minor] Governance guidance: After rollout, second bullet / consistency: The checklist's instruction to recheck the DCR ingestion-role assignment has a corresponding controls-table row. | Found: Checklist: 'Recheck the Monitoring Metrics Publisher assignment on the DCR'. Controls row 4 governs who reads the workspace, not the service principal's write role on the DCR; no DCR-role row. | Fix: The 'Recheck the Monitoring Metrics Publisher assignment on the DCR' checklist step names a DCR write-role control without a corresponding controls-table row. No additional row is requested by this correction.
+- [supported, minor] controls[4].ui / admin-path: Table retention is at Azure portal > Log Analytics workspaces > workspace > Tables > table > Manage table > Data retention settings. | Found: Select the context menu for the table you want to configure and select Manage table. Configure the analytics retention and total retention settings in the Data retention settings section of the table configuration screen. | Fix: Include the omitted context menu in controls[4].ui.path and its rendered row: 'Log Analytics workspaces > workspace > Tables > table > context menu > Manage table > Data retention settings'. | Source: https://learn.microsoft.com/azure/azure-monitor/logs/data-retention-configure
 -->

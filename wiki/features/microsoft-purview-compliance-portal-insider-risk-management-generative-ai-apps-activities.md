@@ -43,6 +43,9 @@ sources:
   - title: "Manage pay-as-you-go and per-user licensing usage"
     url: "https://learn.microsoft.com/purview/purview-billing-usage"
     kind: "learn"
+  - title: "Learn about Microsoft Purview billing models"
+    url: "https://learn.microsoft.com/purview/purview-billing-models"
+    kind: "learn"
   - title: "Add-RoleGroupMember"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember"
     kind: "learn"
@@ -56,11 +59,11 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators > Choose apps to monitor"
+      path: "Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators > Microsoft Copilot experiences > Choose apps to monitor > app"
       docs: "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators"
     api: null
-    note: "Applies to Microsoft Copilot experiences and Enterprise AI apps only. Learn says a deselected app's signals are not processed and no cost is incurred."
-  - governs: "Creating or editing an Insider Risk Management policy and its triggers"
+    note: "Applies to Microsoft Copilot experiences and Enterprise AI apps only; for Enterprise AI apps, replace Microsoft Copilot experiences in the path. A deselected app's signals are not processed and no cost is incurred."
+  - governs: "Opening the Insider Risk Management policy creation workflow"
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
@@ -89,7 +92,7 @@ controls:
     note: "Usage center is in preview. The page lists Insider Risk Management as not pausable, so the app selection above is the lever for spend."
 confidence: "medium"
 created: "2026-11-25"
-updated: "2026-11-25"
+updated: "2026-12-06"
 roadmapModified: "2025-09-08T23:45:21"
 changes:
   - date: "2026-11-25"
@@ -98,19 +101,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected the manual-scoring route to Start scoring activity for users on the Policies tab, gave the full app-selection path, named the Data Security processing unit meter, and removed two checklist items that had no control row."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 64
-  confirmed: 61
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "5927a2290fd1f28a553b681e8181d2ec"
+  contradicted: 1
+  attempts: 0
+  hash: "20c02d44d3474f26b51f421c2a1f83ca"
 ---
 
 ## What's changing
@@ -123,7 +130,7 @@ The roadmap record shows status In development with a target of January CY2026. 
 
 ## Why it matters
 
-For a compliance or security team, a trigger decides who gets risk-scored at all. Learn says a user without a triggering event is not evaluated by the policy unless an administrator adds them manually in the Users dashboard. Letting AI-app activity act as a trigger would change which users enter Risky AI usage policies, and Learn says activity from this template also contributes to user risk scoring in Adaptive Protection.
+For a compliance or security team, a trigger decides who gets risk-scored at all. Learn says a user without a triggering event is not evaluated by the policy unless an administrator uses Start scoring activity for users on the Policies tab. Letting AI-app activity act as a trigger would change which users enter Risky AI usage policies, and Learn says activity from this template also contributes to user risk scoring in Adaptive Protection.
 
 Microsoft has not stated what happens on arrival, and no source says existing Risky AI usage policies change. Treat it as a new option to review rather than a change that lands on its own, and decide ahead of time which AI apps you want monitored, because some of those apps are billed.
 
@@ -154,6 +161,8 @@ Learn says that to access and use Insider Risk Management an organisation needs 
 
 Some generative AI apps indicators are billed on a pay-as-you-go basis. Learn says the Microsoft Copilot experiences indicator needs pay-as-you-go billing for non-Microsoft 365 AI data, that the Enterprise AI apps and Other AI applications indicators need it as well, and that Microsoft 365 Copilot data carries no pay-as-you-go requirement or charge. Deselecting an app under Choose apps to monitor means its signals are not processed and no cost is incurred. The Usage center (in preview) lists Insider Risk Management among the pay-as-you-go features, marked as not pausable.
 
+For non-Microsoft 365 locations using cloud and generative AI policy indicators, the [Purview billing models page](https://learn.microsoft.com/purview/purview-billing-models) lists Data Security processing units, measured daily, as the Insider Risk Management meter; pay-as-you-go charges appear on a monthly Azure bill.
+
 A price or meter specific to using these indicators as triggers is not yet published, and whether pay-as-you-go billing applies in GCC, GCC High and DoD is not stated. See the related briefing on pay-as-you-go billing for Other AI apps indicators in the government clouds.
 
 ## Scope
@@ -170,7 +179,6 @@ The Microsoft Purview GCC High plan page lists Insider Risk Management features 
 
 - Confirm who holds the Insider Risk Management and Insider Risk Management Admins role groups, and remove anyone who does not need to configure policies.
 - Review which generative AI apps are selected under Generative AI apps indicators, and deselect apps you do not intend to monitor to avoid unnecessary pay-as-you-go charges.
-- Check that the browser extensions the Risky AI usage template needs are deployed to user devices.
 - Ask your Microsoft account team whether the Risky AI usage template and its indicators are available in your government cloud.
 
 ### At rollout
@@ -181,7 +189,6 @@ The Microsoft Purview GCC High plan page lists Insider Risk Management features 
 
 ### After rollout
 
-- Review policy health for a warning that a triggering event repeatedly occurs for over 15% of users, and adjust the trigger if it does.
 - Revisit the app selection under Choose apps to monitor when new AI apps are connected.
 
 ## Governance controls
@@ -191,8 +198,8 @@ The Microsoft Purview GCC High plan page lists Insider Risk Management features 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which generative AI apps the indicators monitor</strong><br><small>Tenant</small><br><small class="controls__note">Applies to Microsoft Copilot experiences and Enterprise AI apps only. Learn says a deselected app's signals are not processed and no cost is incurred.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Settings › Policy indicators › Generative AI apps indicators › Choose apps to monitor <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Creating or editing an Insider Risk Management policy and its triggers</strong><br><small>Tenant</small><br><small class="controls__note">Learn documents the Triggers for this policy page for Data leaks and Data leaks by priority users; a trigger step for Risky AI usage is not documented yet.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Create policy <a href="https://learn.microsoft.com/purview/insider-risk-management-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which generative AI apps the indicators monitor</strong><br><small>Tenant</small><br><small class="controls__note">Applies to Microsoft Copilot experiences and Enterprise AI apps only; for Enterprise AI apps, replace Microsoft Copilot experiences in the path. A deselected app's signals are not processed and no cost is incurred.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Settings › Policy indicators › Generative AI apps indicators › Microsoft Copilot experiences › Choose apps to monitor › app <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Opening the Insider Risk Management policy creation workflow</strong><br><small>Tenant</small><br><small class="controls__note">Learn documents the Triggers for this policy page for Data leaks and Data leaks by priority users; a trigger step for Risky AI usage is not documented yet.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Insider Risk Management › Policies › Create policy <a href="https://learn.microsoft.com/purview/insider-risk-management-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who can configure Insider Risk Management policies and settings</strong><br><small>Group</small><br><small class="controls__note">The Insider Risk Management and Insider Risk Management Admins role groups can configure policies and settings. Role changes can take up to 30 minutes to apply.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Roles groups › Insider Risk Management › Edit › Choose users <a href="https://learn.microsoft.com/purview/insider-risk-management-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;Insider Risk Management&quot; -Member &quot;&lt;user-UPN&gt;&quot;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Pay-as-you-go usage of Insider Risk Management</strong><br><small>Tenant</small><br><small class="controls__note">Usage center is in preview. The page lists Insider Risk Management as not pausable, so the app selection above is the lever for spend.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Usage center › Pay-as-you-go <a href="https://learn.microsoft.com/purview/purview-billing-usage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -211,19 +218,14 @@ The trigger setup for Risky AI usage is not documented yet. The policy wizard ro
 
 <!-- rationale
 risk: Low. Learn says triggering events are customisable only for Data leaks templates today, and no source says existing Risky AI usage policies change on arrival; the exposure is who gets risk-scored once admins adopt the triggers.
-cost: Variable. Learn says the Enterprise AI apps and Other AI applications indicators need pay-as-you-go billing; no price or meter specific to triggers is published, and Insider Risk Management itself needs a supported subscription.
+cost: Variable. Learn says the Enterprise AI apps and Other AI applications indicators need pay-as-you-go billing, and lists Data Security processing units, measured daily, as the Insider Risk Management meter for non-Microsoft 365 locations; no price or meter specific to triggers is published.
 impact: Low. Insider Risk Management administrators and analysts configure and review the policies, and the roadmap item describes no change that end users see.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters / admin-path: Administrators manually add users for risk scoring in the Users dashboard. | Found: Use Start scoring activity for users on the Policies tab to manually add one or more users to one or more insider risk policies for a specific amount of time. | Fix: Replace 'unless an administrator adds them manually in the Users dashboard' with 'unless an administrator uses Start scoring activity for users on the Policies dashboard'. The documented route is Microsoft Purview portal > Insider Risk Management > Policies > policy > Start scoring activity for users at https://learn.microsoft.com/purview/insider-risk-management-policies#immediately-start-scoring-user-activity. | Source: https://learn.microsoft.com/purview/insider-risk-management-policies
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance controls; rationale: risk / applicability: The indicator settings page says only Data leaks and Data leaks by priority users have customisable triggering events. | Found: You can only modify triggering events for policies created from the Data leaks or Data leaks by priority users templates. Policies created from all other templates don't have customizable triggering indicators or events. | Fix: Retain the attribution to the indicator settings page and add: 'The Get started workflow also documents Communication Compliance and HR trigger options for Data leaks by risky users and Security policy violations by risky users; it still gives no generative AI apps trigger setup for Risky AI usage.' The cited https://learn.microsoft.com/purview/insider-risk-management-configure documents those options. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
-- [supported, minor] controls[0].ui; Governance controls table; Risk assessment: Data exposure / admin-path: App selection is reached through Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators > Choose apps to monitor in Microsoft Purview portal. | Found: In the Microsoft Purview portal, go to Insider Risk Management > Settings > Policy indicators. ... Expand Generative AI apps indicators. ... For Microsoft Copilot experiences and Enterprise AI apps, select Choose apps to monitor. | Fix: Use 'Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators > Microsoft Copilot experiences > Choose apps to monitor > app'. Add to the note: 'Replace Microsoft Copilot experiences with Enterprise AI apps for the other documented route.' The category is an omitted heading; the final app is selected in the side panel. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
-- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: At rollout / admin-path: Insider Risk Management > Policies > Create policy opens the policy workflow in Microsoft Purview portal. | Found: Go to the Insider Risk Management solution. ... Select Policies in the left navigation. ... Select Create policy to open the policy workflow. | Fix: Keep the path and change the row's governs text to 'Opening the Insider Risk Management policy creation workflow'. It stops at the documented entry to creation, not editing or the trigger control; retain the note that Risky AI usage trigger setup is undocumented. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
-- [supported, minor] front matter: cost; Cost and licensing; rationale: cost / cost: Variable cost is warranted because generative AI apps indicators incur metered pay-as-you-go charges. | Found: | Insider Risk Management | Detect risky behavior for non-Microsoft 365 locations when using Cloud and generative AI policy indicators | Data Security processing unit as measured on a daily basis | | Fix: Name the general meter in Cost and licensing and the cost rationale: 'For non-Microsoft 365 locations using cloud and generative AI policy indicators, Microsoft lists Data Security processing units measured daily; pay-as-you-go charges appear on the monthly Azure bill.' Add https://learn.microsoft.com/purview/purview-billing-models to sources. Retain the narrower absence of a separate trigger-specific rate. | Source: https://learn.microsoft.com/purview/purview-billing-models
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist's browser-extension deployment check is represented in the controls table as the standard requires. | Found: 'Check that the browser extensions the Risky AI usage template needs are deployed to user devices.' The controls table covers app selection, policy creation, role membership and Usage center, but no browser-extension deployment control. | Fix: Remove the browser-extension deployment check from Governance guidance: Before rollout. Keep the supported prerequisite description in Scope and Risk assessment; do not add a control row.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist's policy-health review is represented in the controls table as the standard requires. | Found: 'Review policy health for a warning that a triggering event repeatedly occurs for over 15% of users, and adjust the trigger if it does.' The controls table has no policy-health review row. | Fix: Remove the policy-health review bullet from Governance guidance: After rollout. Keep its supported factual background in Risk assessment; do not add a control row.
+- [supported, minor] What's changing; Governance controls; rationale: risk / behaviour: Learn says triggering events can be modified only for Data leaks and Data leaks by priority users, not Risky AI usage. | Found: You can only modify triggering events for policies created from the Data leaks or Data leaks by priority users templates. Policies created from all other templates don't have customizable triggering indicators or events. | Fix: Add: 'The Get started page also documents trigger choices for Data leaks by risky users and Security policy violations by risky users, so Microsoft's descriptions of trigger customisation differ; neither page documents these new Risky AI usage triggers.' Cite https://learn.microsoft.com/purview/insider-risk-management-configure. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators
+- [supported, minor] Why it matters / admin-path: An administrator can use Start scoring activity for users on the Policies tab to manually start scoring. | Found: Use Start scoring activity for users on the Policies tab to manually add one or more users to one or more insider risk policies for a specific amount of time. | Fix: Add: 'The policy templates page instead refers to manually adding a user in the Users dashboard; the policy-management page gives the explicit Start scoring activity for users procedure on Policies.' Cite https://learn.microsoft.com/purview/insider-risk-management-policy-templates. | Source: https://learn.microsoft.com/purview/insider-risk-management-policies
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist instruction to start with a narrow user group has no corresponding user-scope control row. | Found: Start with a narrow user group so you can see how many users enter scope before widening it. The controls table covers app selection, opening policy creation, role membership and pay-as-you-go usage, not policy user scope. | Fix: Remove the At rollout bullet 'Start with a narrow user group so you can see how many users enter scope before widening it.' No new control row is required.
 -->
