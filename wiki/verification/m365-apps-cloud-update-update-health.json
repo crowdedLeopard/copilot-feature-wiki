@@ -1,0 +1,682 @@
+{
+  "slug": "m365-apps-cloud-update-update-health",
+  "roadmapId": 558249,
+  "title": "Microsoft 365 Apps cloud update: update health groups failed updates by error code",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "3 major findings"
+    ]
+  },
+  "counts": {
+    "claims": 50,
+    "confirmed": 46,
+    "unconfirmed": 3,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 3,
+    "minor": 4
+  },
+  "summary": "Hold: the roadmap facts, licensing requirements and control routes are supported, but three descriptive claims exceed the evidence. Microsoft documents user details in the Devices view, not the contents of the Issues export, and the reporting documentation does not explicitly establish that there is no new permission model or automated action.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview as release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; What's changing; Why it matters",
+      "type": "record",
+      "claim": "Update health expands existing update progress insights by grouping update failures by error code with descriptive explanations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This improved feature expands on the existing upgrade progress insights by grouping issues according to error codes and providing straightforward descriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing; Governance controls; rationale: impact",
+      "type": "behaviour",
+      "claim": "An update health card is available on the Overview tab of each cloud update profile in the Microsoft 365 Apps admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-progress-health",
+      "quote": "The update health card is available on the Overview tab for each cloud update profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The card summarises active issues, the number of affected devices and the top issue.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-progress-health",
+      "quote": "The card summarizes active update issues for devices in the profile, including the number of affected devices and the top issue detected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The Issues tab is available for each profile and groups its devices by issue.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-enhancements",
+      "quote": "The Issues tab (available for each cloud update profile) provides an aggregated view of update issues detected across devices in that profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The Issues tab displays the number of devices affected by each issue.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-progress-health",
+      "quote": "The Issues tab groups devices by issue and shows the number of affected devices, the error code, and a description of the issue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Each issue displays its error code and a description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-progress-health",
+      "quote": "The Issues tab groups devices by issue and shows the number of affected devices, the error code, and a description of the issue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Each profile has a Devices tab containing status summaries for its managed devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-progress-health",
+      "quote": "Use the Devices tab to review all devices managed by the selected profile. The Devices tab includes status summaries, filters, and sortable columns",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Devices can be narrowed using filters and sortable columns for update status, version, channel, rollout wave, error code and last contact time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-progress-health",
+      "quote": "The Devices tab includes status summaries, filters, and sortable columns that help you narrow the device list by update status, version, update channel, rollout wave, error code, last contact time, or other device details.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; What's changing; controls table row 1",
+      "type": "behaviour",
+      "claim": "Selecting an issue opens a details pane listing impacted devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-progress-health",
+      "quote": "Select an issue to open a details pane that lists the impacted devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "The Issues details pane provides an option to export its impacted-device list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-progress-health",
+      "quote": "Select an issue to open a details pane that lists the impacted devices, provides an option to export the device list",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Issues details pane links to Microsoft's Office update troubleshooting article.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-progress-health",
+      "quote": "includes a link to the Office update troubleshooting article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft says many update issues are temporary and resolve after the device retries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-progress-health",
+      "quote": "Many update issues are temporary and resolve after the device retries the update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft positions update health as a way to find repeatedly failing devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-progress-health",
+      "quote": "Use update health to find devices that repeatedly fail, understand what is preventing the update from applying, and determine whether an issue requires admin action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The enhancements page lists Update Health as rolling out May 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-enhancements",
+      "quote": "## Update Health\n\nNote\n\nRolling out May 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The enhancements page associates Message center post MC1289720 with this feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-enhancements",
+      "quote": "| April 23, 2026 | [MC1289720](https://admin.cloud.microsoft/?ref=MessageCenter/:/messages/MC1289720) | [558249](https://www.microsoft.com/microsoft-365/roadmap?id=558249) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The enhancements page gives April 23, 2026 as the Date added for the Update Health announcement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-enhancements",
+      "quote": "| Date added | Message Center | Microsoft 365 |\n| --- | --- | --- |\n| April 23, 2026 | [MC1289720]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "Update health is on for cloud update profiles, with the card and tabs available without a separate enablement step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-enhancements",
+      "quote": "A new update health card is available on the overview tab for each cloud update profile. ... The Issues tab (available for each cloud update profile) ... The Devices tab (also available for each profile)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; Risk assessment; Scope; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "Office Apps Administrator is a supported and recommended cloud update role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature: ... Office Apps Administrator (**Recommended**)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Security Administrator is a supported cloud update role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature: ... Security Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Global Administrator is a supported cloud update role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature: ... Global Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Risk assessment; Scope; Governance controls",
+      "type": "role",
+      "claim": "Global Reader does not support cloud update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "Global Reader is another built-in role supported by the Microsoft 365 Apps admin center, but it does not support some features like cloud update or the Modern App Settings page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Update health introduces no new identity or permission model.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"cloud update\" \"update health\" \"permissions\" \"automatic\". Read Requirements for cloud update, Update progress and health and New changes coming to cloud update; these document roles and reporting, but do not state that the identity or permission model is unchanged.",
+      "severity": "major",
+      "fix": "Remove 'No new identity or permission model.' Keep the following supported sentence listing the cloud update roles."
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Devices tab displays device name, last user and last user email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-progress-health",
+      "quote": "a table lists devices with columns for name, Office version, build, update channel, update status, error code, last contact, last user, last user email, and cloud update status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Exported Issues device lists contain user names and email addresses and identify devices' last users.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"cloud update\" \"update health\" \"export\" \"email\". Read Update progress and health and New changes coming to cloud update. They describe an impacted-device export and show user fields in views, but do not specify the exported columns.",
+      "severity": "major",
+      "fix": "Replace the Change & support bullet with 'Handle exported device lists like other device inventory exports.' Replace the At rollout storage bullet with 'Agree where exported device lists from the Issues pane are stored.' Do not assert user-name or email columns in that export."
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Update health is an included capability within cloud update under its existing subscription requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "## Licensing requirements\n\nYour user must be assigned to one of the following subscription plans:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Cloud update requires Microsoft 365 A3 or A5, Business Standard or Business Premium, Office 365 E3 or E5, or Microsoft 365 E3 or E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "| Education | - Microsoft 365 A3<br>- Microsoft 365 A5 |\n| Business | - Microsoft 365 Business Standard<br>- Microsoft 365 Business Premium |\n| Enterprise | - Office 365 E3<br>- Office 365 E5<br>- Microsoft 365 E3<br>- Microsoft 365 E5 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate update health licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Apps cloud update update health separate license pricing meter; \"cloud update\" \"licensing requirements\" \"price\". Read Requirements for cloud update, Update progress and health and New changes coming to cloud update; no separate update health licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate update health meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Apps cloud update update health separate license pricing meter; \"cloud update\" \"licensing requirements\" \"price\". Read Requirements for cloud update and the two update health pages; no update health meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate update health price.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Apps cloud update update health separate license pricing meter; \"cloud update\" \"licensing requirements\" \"price\". Read Requirements for cloud update and the two update health pages; no separate update health price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "Cloud update manages Microsoft 365 Apps on Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "You can manage Microsoft 365 Apps on Windows with the following version requirements:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Who sees it",
+      "type": "availability",
+      "claim": "Cloud update profiles exist for Current Channel and Monthly Enterprise Channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels",
+      "quote": "Profiles exist for Current Channel and Monthly Enterprise Channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].governs; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Device selection criteria determines the devices a profile manages and consequently the devices shown in its update health views.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels",
+      "quote": "Use **device selection criteria** to define which devices are managed by a profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].note; controls table row 3",
+      "type": "behaviour",
+      "claim": "Profiles can be assigned using Microsoft Entra groups or built-in channel groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels",
+      "quote": "Instead, you assign Microsoft Entra groups or built-in channel groups to an existing profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].note; controls table row 3",
+      "type": "behaviour",
+      "claim": "Profile assignment also sets a device's update channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels",
+      "quote": "When an eligible device is assigned to a profile, cloud update will change the device's target update channel to match the profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].ui; controls table row 1",
+      "type": "admin-path",
+      "claim": "The route for viewing issues and exporting affected devices is Microsoft 365 Apps admin center > Cloud Update > profile > Issues.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-progress-health",
+      "quote": "Use the Issues tab to review update issues across devices in the selected profile. ... Select an issue to open a details pane that lists the impacted devices, provides an option to export the device list",
+      "severity": "minor",
+      "fix": "The printed path reaches the correct page. Extend it to 'Cloud Update > profile > Issues > issue' to include the details pane used for export, keeping the export option in the note. The navigation into a profile is also documented in the already-cited https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels."
+    },
+    {
+      "n": 42,
+      "where": "controls[0].api; controls table row 1; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API or automation for reading update health issues or exporting their device lists.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph Microsoft 365 Apps cloud update update health issues export API PowerShell; \"cloud update\" \"update health\" enable default API. Read Update progress and health and New changes coming to cloud update; results document UI export, not an update health API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].ui; controls table row 2",
+      "type": "admin-path",
+      "claim": "Tenant role assignment is reached at Microsoft Entra admin center > Identity > Roles & admins > role > Add assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "Browse to **Identity** > **Roles & admins**. ... Select a role name to open the role. Don't add a check mark next to the role. ... Select **Add assignments**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].api; controls table row 2",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra role at tenant scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments\n{\n    \"@odata.type\": \"#microsoft.graph.unifiedRoleAssignment\",\n    \"principalId\": \"<Object ID of user or group>\",\n    \"roleDefinitionId\": \"<ID of role definition>\",\n    \"directoryScopeId\": \"/\"\n}",
+      "severity": "minor",
+      "fix": "Keep the call unchanged. Add to controls[1].note: 'The request body sets principalId to the user or role-assignable group, roleDefinitionId to the role definition, and directoryScopeId to / for tenant scope.' The cited page documents these properties."
+    },
+    {
+      "n": 45,
+      "where": "controls[2].ui; controls table row 3",
+      "type": "admin-path",
+      "claim": "Profile assignment is reached at Microsoft 365 Apps admin center > Cloud Update > profile > Settings > Device selection criteria.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels",
+      "quote": "In the left navigation, expand **Cloud Update**, and then select the profile that you want to manage. ... select the **Settings** tab. ... Select **Device selection criteria**. ... Select **+ Add groups** ... or select **+ Add channels**",
+      "severity": "minor",
+      "fix": "Keep the correct route to Device selection criteria and complete its note with: 'On that page, select + Add groups for Microsoft Entra groups or + Add channels for built-in channel groups.' Qualify the note with: 'This new assignment experience is rolling out gradually and might not be available in your tenant right away.' Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels."
+    },
+    {
+      "n": 46,
+      "where": "controls[2].api; controls table row 3; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API for setting cloud update profile assignment.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph cloud update profile assignment device selection criteria API PowerShell; \"cloud update\" \"profile assignment\" API. Read Profile and channel assignment and New changes coming to cloud update; Graph results describe Intune Windows profiles, not Apps cloud update assignment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Update health introduces no new automated action.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"cloud update\" \"update health\" \"permissions\" \"automatic\". Read Update progress and health and New changes coming to cloud update. They describe monitoring views and automatic update retries, but do not explicitly state that update health introduces no automated action.",
+      "severity": "major",
+      "fix": "Replace the bullet with 'Microsoft describes the card and the Issues and Devices tabs as views for reviewing update issues and device status.' Remove the categorical 'No new automated action' assertion."
+    },
+    {
+      "n": 48,
+      "where": "Governance guidance: After rollout; controls table",
+      "type": "consistency",
+      "claim": "The checklist tells administrators to use Devices tab filters, but no controls row represents those filters.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Use the Devices tab filters by rollout wave and error code to see whether failures cluster in one wave or channel. ... Controls rows cover Issues/export, administrator role assignment and Device selection criteria, not Devices filters.",
+      "severity": "minor",
+      "fix": "Remove the After rollout bullet directing use of the Devices tab filters, since that control has no table row. Do not add a control row as part of this correction."
+    },
+    {
+      "n": 49,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The requirements page lists Microsoft 365 operated by 21Vianet, Microsoft 365 GCC, and Microsoft 365 GCC High and DoD as unsupported cloud update plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "The following plans are not supported:\n\n- Microsoft 365 operated by 21Vianet\n- Microsoft 365 GCC\n- Microsoft 365 GCC High and DoD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "summary; Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Access to update health reporting within cloud update follows the supported Microsoft Entra administrator roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "## Supported built-in admin roles\n\nYou can use the following built-in Microsoft Entra roles for accessing and managing the feature:",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T14:12:15.136Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-progress-health",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-enhancements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=558249",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Viewing update issues by error code and exporting affected device lists for a profile",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-progress-health",
+        "reachable": true,
+        "segments": [
+          "Cloud Update",
+          "profile",
+          "Issues"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which administrators can open cloud update and its health views",
+        "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "reachable": true,
+        "segments": [
+          "Identity",
+          "Roles & admins",
+          "role",
+          "Add assignments"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which administrators can open cloud update and its health views",
+        "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "reachable": true,
+        "token": "/v1.0/roleManagement/directory",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which devices a cloud update profile manages, and so which appear in update health",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-profiles-channels",
+        "reachable": true,
+        "segments": [
+          "Cloud Update",
+          "profile",
+          "Settings",
+          "Device selection criteria"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

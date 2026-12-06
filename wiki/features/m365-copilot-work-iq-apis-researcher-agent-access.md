@@ -55,6 +55,9 @@ sources:
   - title: "Get started with Researcher agent in Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/manage/researcher-agent"
     kind: "learn"
+  - title: "Microsoft Copilot Researcher agent frequently asked questions"
+    url: "https://learn.microsoft.com/copilot/manage/faq-researcher"
+    kind: "learn"
   - title: "Who can use Work IQ API and how much it can spend (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits#edit-spending-policy"
     kind: "learn"
@@ -71,7 +74,7 @@ controls:
       kind: "graph"
       call: "PATCH /beta/copilot/costManagement/spendingPolicies/{id}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update"
-    note: "Applies to Work IQ API as a whole, not to Researcher alone. Graph operation is beta, delegated only; the request body sets periodLimit, perUserLimit or billingMethods."
+    note: "Applies to Work IQ API as a whole, not to Researcher alone. Graph operation is beta and supports delegated work or school accounts and application permissions; the request body sets periodLimit, perUserLimit or billingMethods."
   - governs: "Whether Work IQ is enabled in the tenant"
     scope: "tenant"
     ui: null
@@ -93,7 +96,7 @@ controls:
     note: "Admin consent for the delegated WorkIQAgent.Ask permission, per app registration. The page documents this for the A2A quickstart app, not for Researcher specifically."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-06"
 roadmapModified: "2026-05-18T22:30:51"
 changes:
   - date: "2026-11-22"
@@ -110,19 +113,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 86 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Correction: the spending policy update operation is now described as supporting delegated work or school account and application permissions; the Researcher control gap is narrowed to access through Work IQ; the Consumption checklist item no longer points at the spending-limits row."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 84
+  claims: 99
+  confirmed: 98
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "f1ab75141eedba88506e12c607100930"
+  contradicted: 1
+  attempts: 0
+  hash: "a762131600b8b2ca4526d370c1149693"
 ---
 
 ## What's changing
@@ -195,7 +202,7 @@ A credit rate specific to Researcher invocation is not yet published. Indirect c
 
 ### After rollout
 
-- Review the Consumption view in Cost management by spending policy, user, group, agent or service to see what Work IQ API calls cost (first controls row).
+- Review the Consumption view in Cost management by spending policy, user, group, agent or service to see what Work IQ API calls cost.
 - Check the Researcher and Work IQ pages on Microsoft Learn when the roadmap status changes, and update the consent and spending decisions to match.
 
 ## Governance controls
@@ -205,15 +212,15 @@ A credit rate specific to Researcher invocation is not yet published. Indirect c
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Who can use Work IQ API and how much it can spend</strong><br><small>Tenant</small><br><small class="controls__note">Applies to Work IQ API as a whole, not to Researcher alone. Graph operation is beta, delegated only; the request body sets periodLimit, perUserLimit or billingMethods.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits#edit-spending-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who can use Work IQ API and how much it can spend</strong><br><small>Tenant</small><br><small class="controls__note">Applies to Work IQ API as a whole, not to Researcher alone. Graph operation is beta and supports delegated work or school accounts and application permissions; the request body sets periodLimit, perUserLimit or billingMethods.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits#edit-spending-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Work IQ is enabled in the tenant</strong><br><small>Tenant</small><br><small class="controls__note">One-time setup by a Global Administrator. The request body sets appId to the Work IQ application ID given on the page. Creates the Work IQ service principal; it is not a switch to turn Work IQ off.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/servicePrincipals</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which apps may call Work IQ agents on a user's behalf</strong><br><small>App</small><br><small class="controls__note">Admin consent for the delegated WorkIQAgent.Ask permission, per app registration. The page documents this for the A2A quickstart app, not for Researcher specifically.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › App registrations › app › API permissions › Grant admin consent for [your tenant] <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/quickstart" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Azure CLI</strong><br><code>az ad app permission admin-consent --id &lt;APP_ID&gt;</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/quickstart" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-The first row governs spend and who may use the service. The Cost management dashboard lists identity-based policies for controlling which users and groups can access supported services, and Work IQ API is one of the services named. The Graph spending policy update operation is in beta, supports delegated permissions only, and changes properties such as displayName, periodLimit, perUserLimit and billingMethods; it needs the If-Match header. When billingMethods changes stored non-pay-as-you-go funding to include payAsYouGo, the request body also supplies a complete billingInstrument with billingSubscriptionId, billingResourceGroup and billingRegion, using a supported billing-geography key such as UnitedStates for billingRegion.
+The first row governs spend and who may use the service. The Cost management dashboard lists identity-based policies for controlling which users and groups can access supported services, and Work IQ API is one of the services named. The Graph spending policy update operation is in beta, supports delegated work or school account and application permissions, using CopilotCostManagement-Policy.ReadWrite.All, and changes properties such as displayName, periodLimit, perUserLimit and billingMethods; it needs the If-Match header. When billingMethods changes stored non-pay-as-you-go funding to include payAsYouGo, the request body also supplies a complete billingInstrument with billingSubscriptionId, billingResourceGroup and billingRegion, using a supported billing-geography key such as UnitedStates for billingRegion.
 
-The enablement and admin consent rows are Work IQ-level controls. Learn documents no control specific to Researcher, so they apply to every Work IQ agent call rather than to Researcher alone. Enablement is a one-time Global Administrator action and does not by itself decide which apps may call; admin consent is per app registration.
+The enablement and admin consent rows are Work IQ-level controls. Learn does not yet document a control specific to Researcher access through Work IQ, so they apply to every Work IQ agent call rather than to Researcher alone. Enablement is a one-time Global Administrator action and does not by itself decide which apps may call; admin consent is per app registration.
 
 ## Open questions
 
@@ -229,11 +236,9 @@ cost: Variable. Learn says Work IQ API use is paid through a usage-based model t
 impact: Low. Developers and the administrators who enable Work IQ and billing notice it first; end users meet it only through apps that developers build.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Governance controls: table and first paragraph / applicability: The spending-policy update operation supports delegated permissions only. | Found: Delegated (work or school account) | CopilotCostManagement-Policy.ReadWrite.All | Not supported. ... Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | Fix: Replace 'Graph operation is beta, delegated only' in controls[0].note and the rendered table with 'Graph operation is beta and supports delegated work or school accounts and application permissions'. Replace 'supports delegated permissions only' in Governance controls with 'supports delegated work or school account and application permissions, using CopilotCostManagement-Policy.ReadWrite.All', as documented at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: final paragraph / absence: Learn documents no control specific to Researcher in the context of its planned Work IQ access. | Found: Searched: Researcher agent Work IQ API controls block agent web search. Read Researcher FAQ, Work IQ API overview and A2A quickstart; Researcher blocking and web controls exist, but their effect on its planned API access is unspecified. | Fix: Replace 'Learn documents no control specific to Researcher' with 'Learn does not yet document a control specific to Researcher access through Work IQ'. This distinguishes the documented Researcher controls at https://learn.microsoft.com/copilot/manage/faq-researcher from the unresolved API-specific control.
-- [contradicted, minor] Governance guidance: After rollout; controls[0] / consistency: The first controls row supplies the consumption-monitoring control referenced by the after-rollout checklist. | Found: Review the Consumption view in Cost management by spending policy, user, group, agent or service ... (first controls row). ... path: Copilot > Cost Management > Configuration > spending policy > Spending limits | Fix: Remove '(first controls row)' from the Consumption checklist bullet. The checklist names a monitoring control with no corresponding table row; the first row edits spending limits. Do not add a row in this correction.
+- [supported, minor] What's changing; Risk assessment: Change & support / record: Both roadmap target months have passed, stated relative to 'today (22 November 2026)'. | Found: "targetDate": "July CY2026", "previewDate": "June CY2026", "status": "In development" | Fix: Replace 'Both target months are earlier than today (22 November 2026)' with 'Both target months have passed as of 6 December 2026'. The comparison is still true, but the reference to today is outdated.
+- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist tells administrators to review the Consumption view, but that monitoring control has no corresponding table row. | Found: Review the Consumption view in Cost management by spending policy, user, group, agent or service ... Table rows cover spending limits, Work IQ enablement and app consent, not the Consumption view. | Fix: Remove the checklist bullet 'Review the Consumption view in Cost management by spending policy, user, group, agent or service to see what Work IQ API calls cost.' It names a monitoring control absent from the table; this correction does not require adding a row.
 -->

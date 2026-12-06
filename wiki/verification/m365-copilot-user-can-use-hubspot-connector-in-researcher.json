@@ -2,39 +2,33 @@
   "slug": "m365-copilot-user-can-use-hubspot-connector-in-researcher",
   "roadmapId": 501292,
   "title": "Microsoft 365 Copilot: HubSpot connector in the Researcher agent",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-06",
-  "version": 3,
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-06",
-    "reasons": [
-      "2 blocking findings (claims 30, 37)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 70,
-    "confirmed": 68,
+    "claims": 78,
+    "confirmed": 78,
     "unconfirmed": 0,
-    "contradicted": 2,
-    "blocker": 2,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 2
   },
-  "summary": "Hold: the page incorrectly says there is no automation for publisher-type access or tenant-wide User access. Microsoft now documents both settings through preview Microsoft Graph Tenant Configuration Management APIs; the roadmap, licensing and Researcher read-only behaviour are supported.",
+  "summary": "The briefing passes: the roadmap facts, licensing and connector controls are supported by Microsoft documentation. The preview history is distinguished from current availability, and the enable/disable label is confirmed in Microsoft's HubSpot screenshot description. The two automation rows should name their deciding request-body properties in their row notes.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "What's changing; title; summary",
       "type": "record",
-      "claim": "The HubSpot connector lets Researcher enrich generated responses with third-party HubSpot information.",
+      "claim": "The HubSpot connector lets Researcher use third-party HubSpot information to enrich generated responses.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The HubSpot connector allows users using the Researcher agent to be able to leverage 3rd party information from HubSpot to enrich generated responses with relevant information.",
@@ -48,23 +42,12 @@
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is November CY2025.",
@@ -75,18 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap has no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -97,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Web as the platform.",
@@ -108,7 +80,40 @@
       "fix": null
     },
     {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 8,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The federated connectors gallery lists HubSpot in the CRM category.",
@@ -119,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Federated connectors use Model Context Protocol.",
+      "claim": "Federated connectors use Model Context Protocol (MCP).",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "Use Model Context Protocol (MCP) to fetch data in real time.",
@@ -130,29 +135,40 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Federated connector responses are fetched dynamically from the source in real time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "No data is indexed into Microsoft 365. Responses are fetched dynamically from the data source via MCP.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "Federated connector access uses the user's identity and source-system permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "The authenticated user's identity and permissions in the source system govern tool access. Users can only access information they're authorized to view and change data they're authorized to modify.",
+      "quote": "Responses are fetched dynamically from the data source via MCP.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Federated connectors access the source using the user's identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Access data using the user's identity and permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "The user's existing HubSpot permissions bound what Researcher can retrieve through the federated connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "The source system enforces all permissions. Users can only access content they're authorized to view and make changes they're authorized to make in the original data source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Federated connectors do not index external data into Microsoft 365.",
@@ -163,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 15,
       "where": "What's changing; Governance guidance: At rollout; rationale: impact",
       "type": "behaviour",
-      "claim": "Users discover enabled federated data sources in Researcher's Sources menu.",
+      "claim": "Users discover an available federated source in Researcher's Sources menu.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "Users can discover the data source in the Sources menu in the Researcher agent, in deep research mode in Microsoft 365 Copilot chat, and in Copilot Chat where available.",
@@ -174,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 16,
       "where": "What's changing; Risk assessment: Security & identity; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Users authenticate to federated sources with their own credentials when prompted.",
@@ -185,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 17,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Researcher does not support write, update or delete actions, so its federated connectors remain read-only.",
@@ -196,32 +212,32 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 18,
       "where": "What's changing",
       "type": "date",
-      "claim": "Microsoft's release notes list the HubSpot Researcher item under November 4, 2026.",
+      "claim": "Microsoft 365 Copilot release notes include this item under November 4, 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#november-4,-2026",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "## November 4, 2026\n### Microsoft 365 Copilot extensibility\n1. User can use HubSpot Connector in Researcher [Web]\nRoadmap ID: 501292",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 19,
       "where": "summary; Why it matters; Open questions",
       "type": "default",
-      "claim": "Earlier early-access preview documentation described federated connectors as enabled by default for a tenant.",
+      "claim": "Earlier early-access-preview documentation described federated connectors as enabled by default for a tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview#admin-experience-and-controls",
-      "quote": "# Federated Microsoft 365 Copilot connectors overview (early access preview)\nFederated connectors are enabled by default for a tenant.",
+      "quote": "Federated Microsoft 365 Copilot connectors overview (early access preview)\nFederated connectors are enabled by default for a tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 20,
       "where": "summary; Why it matters; Risk assessment: Change & support; Open questions",
       "type": "date",
-      "claim": "Earlier preview documentation described a seven-calendar-day admin-only review window before a Microsoft-published connector became available to users.",
+      "claim": "Earlier preview documentation described seven calendar days of admin-only availability before Microsoft-published federated connectors reached users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview#admin-experience-and-controls",
       "quote": "When a Microsoft-published federated connector first appears in the admin center, it's available only to admins for seven calendar days before it's available to users.",
@@ -229,57 +245,35 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "Why it matters; Open questions",
-      "type": "behaviour",
-      "claim": "Earlier preview documentation listed HubSpot among Microsoft-published federated connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "# Federated Microsoft 365 Copilot connectors overview (early access preview)\n## Microsoft-published federated connectors\n1. Canva\n2. HubSpot\n3. Linear\n4. Intercom",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: defaultState; Why it matters; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Current documentation does not identify the HubSpot connector's default arrival state.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: HubSpot federated connector publisher default enabled settings Microsoft 365. Read current Federated connectors overview and Manage federated connector availability; defaults depend on publisher settings, and HubSpot's current publisher is not specified.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 21,
       "where": "Why it matters; Open questions",
-      "type": "absence",
-      "claim": "The current gallery lists HubSpot without stating its publisher classification.",
+      "type": "behaviour",
+      "claim": "Earlier preview documentation listed HubSpot as a Microsoft-published federated connector.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: HubSpot federated connector publisher default enabled settings Microsoft 365. Read Federated connectors overview, including the CRM gallery row and publisher-type controls; no current HubSpot publisher classification is given.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Federated Microsoft 365 Copilot connectors overview (early access preview)\n## Microsoft-published federated connectors\n1. Canva\n2. HubSpot",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "Risk assessment: Change & support; Open questions",
+      "where": "front matter: defaultState; Why it matters; Open questions; rationale: risk",
       "type": "absence",
-      "claim": "The current overview and management pages do not repeat the seven-day review window.",
+      "claim": "The current documentation does not state the HubSpot connector's default arrival state.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: federated connectors HubSpot seven calendar days admin review Microsoft published preview. Read current Federated connectors overview and Manage federated connector availability in full; seven-day wording appears in the earlier preview search excerpts only.",
+      "quote": "Searched: HubSpot federated connector default availability publisher Microsoft settings administrator. Read current federated-connectors-overview and manage-federated-connectors; they give conditional defaults but not HubSpot's current publisher or unconditional arrival state.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Why it matters",
-      "type": "default",
-      "claim": "Microsoft-built connectors are available by default when their publisher option is selected and the user is included in User access.",
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "The current gallery lists HubSpot without stating its publisher type.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Microsoft-built federated connectors are available by default when you select Allow agents and plugins built by Microsoft in Agent and plugin access and include the user in User access.",
+      "source": null,
+      "quote": "Searched: HubSpot federated connector default availability publisher Microsoft settings administrator. Read the current overview gallery and availability sections and management page; HubSpot appears under CRM without a publisher label.",
       "severity": null,
       "fix": null
     },
@@ -287,6 +281,17 @@
       "n": 24,
       "where": "Why it matters",
       "type": "default",
+      "claim": "Microsoft-built federated connectors are available by default when the Microsoft publisher option is selected and the user is in User access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Microsoft-built federated connectors are available by default when you select Allow agents and plugins built by Microsoft in Agent and plugin access and include the user in User access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters",
+      "type": "availability",
       "claim": "External-publisher connectors require their publisher option to be selected or an administrator to turn on the individual connector.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
@@ -295,384 +300,98 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Publisher-type access is controlled at Microsoft 365 admin center > Agents > Settings > Agent and plugin access > publisher type.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "In the Microsoft 365 admin center, go to Agents > Settings > Agent and plugin access.\nClear the publisher types you want to block:",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 26,
-      "where": "controls[0].governs; Why it matters",
-      "type": "applicability",
-      "claim": "Publisher-type access controls federated connectors of that type, including future connectors.",
+      "where": "Risk assessment: Change & support; Scope",
+      "type": "availability",
+      "claim": "A visible federated connector must have an allowed publisher type or have been turned on individually by an administrator.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "Turn off all connectors of a publisher type (Microsoft, your organization, or external publishers) in a single step.\nApply that choice automatically to future connectors of that type.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "A user sees a federated connector in Copilot only when all of the following are true: The connector's publisher type is allowed in Agent and plugin access, or an admin turned on the connector individually.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Clearing a publisher option sets existing connectors of that type to staged rollout No users.",
+      "where": "Risk assessment: Change & support; Scope",
+      "type": "availability",
+      "claim": "A federated connector must be enabled for a user to see it.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "When you clear an option, existing connectors of that type remain visible to admins in Copilot connectors > Your connections, but their staged rollout is set to No users.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "A user sees a federated connector in Copilot only when all of the following are true: ... The connector is enabled.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "controls[0].note; Scope",
-      "type": "role",
-      "claim": "The management page names Global Administrator as a role that can manage federated connectors.",
+      "where": "Risk assessment: Change & support; Scope",
+      "type": "availability",
+      "claim": "The user must be included in User access to see a federated connector.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "To manage federated connectors, you need one of the following administrator roles:\n- Global Administrator\n- Search Administrator",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "A user sees a federated connector in Copilot only when all of the following are true: ... The user is included in User access.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "controls[0].note; Scope",
-      "type": "role",
-      "claim": "The management page also names Search Administrator as an eligible role.",
+      "where": "Risk assessment: Change & support; Scope",
+      "type": "availability",
+      "claim": "The user must be included in the connector's staged rollout to see it.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "To manage federated connectors, you need one of the following administrator roles:\n- Global Administrator\n- Search Administrator",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "A user sees a federated connector in Copilot only when all of the following are true: ... The user is included in the connector's staged rollout.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "controls[0].api; Governance controls: no API paragraph",
-      "type": "absence",
-      "claim": "Microsoft documents no automation for publisher-type Agent and plugin access.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources#allowedagenttypes-resource-type",
-      "quote": "These resources also support remediation and applyOnce.\nareISVAppsAllowed | Write | Boolean\nareMicrosoftAppsAllowed | Write | Boolean\nareTenantScopedAppsAllowed | Write | Boolean",
-      "severity": "blocker",
-      "fix": "Replace controls[0].api with kind graph, call 'POST /beta/admin/configurationManagement/configurationMonitors', docs https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. Add to its note: 'Preview TCM automation uses mode applyOnce and a baseline resourceType microsoft.agent.allowedagenttypes, resourceVersion 1; properties.valueObject sets areMicrosoftAppsAllowed, areTenantScopedAppsAllowed or areISVAppsAllowed. It requires delegated ConfigurationMonitoring.ReadWrite.All for the caller, delegated CopilotPolicySettings.ReadWrite for the TCM service principal, and AI Administrator for the signed-in user; TCM is global-service only.' Cite https://learn.microsoft.com/graph/utcm-agent-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Replace the blanket no-API paragraph with 'Preview Microsoft Graph TCM automation is documented for publisher-type access and User access; connector-level enable/disable, staging and tool blocking APIs are not yet documented.'"
+      "where": "Risk assessment: Change & support; Scope",
+      "type": "licensing",
+      "claim": "The user must have a Microsoft 365 Copilot licence to see a federated connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "A user sees a federated connector in Copilot only when all of the following are true: ... The user has a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 31,
-      "where": "controls[1].ui; Governance guidance: At rollout",
+      "where": "Governance guidance: Before rollout; rationale: impact",
       "type": "admin-path",
-      "claim": "Tenant-wide User access is at Microsoft 365 admin center > Agents > Settings > User access.",
+      "claim": "Administrators find available federated connectors in Microsoft 365 admin center > Copilot connectors > Your connections.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "User access in Agents > Settings applies to all agents and plugins, including federated connectors delivered as Microsoft 365 app packages.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Admins can manage federated Copilot connectors in the Microsoft 365 admin center by choosing Copilot connectors > Your connections.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "controls[1].governs; Governance controls",
-      "type": "applicability",
-      "claim": "User access is the tenant-wide ceiling on which users can use agents, plugins and connectors.",
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Federated connectors use OAuth 2.0 for secure access and authentication.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "User access doesn't turn connectors on or off; it sets the maximum population.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "OAuth 2.0 and encrypted communication ensure secure access and authentication.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "controls[1].note",
-      "type": "default",
-      "claim": "All users is the default User access option.",
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Federated connectors use encrypted communication for secure access and authentication.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "| All users (default) | Connector-level staging decides who gets each connector. New connectors are available to all users. |",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "OAuth 2.0 and encrypted communication ensure secure access and authentication.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "User access offers Specific users or groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "| Specific users or groups | Only these users can use any connector. Connector staging can narrow but not widen this population. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "User access offers No users, which prevents users accessing connectors regardless of connector settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "| No users | No user can use connectors, regardless of connector-level settings. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[1].note; controls[3].note; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Connector staging can narrow but cannot widen the User access population.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "Only these users can use any connector. Connector staging can narrow but not widen this population.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[1].api; Governance controls: no API paragraph",
-      "type": "absence",
-      "claim": "Microsoft documents no automation for tenant-wide User access.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type",
-      "quote": "AgentUserAccessValueObject\nuserAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne",
-      "severity": "blocker",
-      "fix": "Replace controls[1].api with kind graph, call 'POST /beta/admin/configurationManagement/configurationMonitors', docs https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. Add to its note: 'Preview TCM automation uses mode applyOnce and baseline resourceType microsoft.agent.useraccess, resourceVersion 1; properties.valueObject.userAssignmentCategory accepts everyone or noOne. Specific users or groups are not documented in this resource schema. It requires delegated ConfigurationMonitoring.ReadWrite.All for the caller, delegated CopilotPolicySettings.ReadWrite for the TCM service principal, and AI Administrator for the signed-in user; TCM is global-service only.' Cite https://learn.microsoft.com/graph/utcm-agent-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Apply the blanket no-API paragraph replacement given for publisher-type access."
-    },
-    {
-      "n": 38,
-      "where": "controls[2].ui; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "A connector's enable/disable control is at Microsoft 365 admin center > Copilot connectors > Your connections > connector > Enable/disable data source.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Admins can manage federated Copilot connectors in the Microsoft 365 admin center by choosing Copilot connectors > Your connections.\nScreenshot of the HubSpot connector in the admin center with Staged rollout and Enable/disable data source highlighted.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[2].governs; controls[2].note; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Enable/disable controls an individual connector at tenant level without removing its configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Enable or disable connectors at the tenant level.\nEnable / Disable ... Turns an individual connector on or pauses it without removing configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[2].api; Governance controls",
-      "type": "absence",
-      "claim": "No API for individual federated connector enable/disable is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph federated connector settings enable disable API; federated connectors block PowerShell API. Read overview, management page, custom-connector FAQ excerpts and TCM Agent resources; no connector-level enable/disable operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[3].ui; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Staging is at Microsoft 365 admin center > Copilot connectors > Your connections > Staged rollout > Add staging.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Admins can manage federated Copilot connectors in the Microsoft 365 admin center by choosing Copilot connectors > Your connections.\nLimit a connector to specific users or Microsoft Entra ID groups by choosing Add staging in the Staged rollout column.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[3].governs; controls[3].note; Governance guidance",
-      "type": "behaviour",
-      "claim": "Staged rollout limits an individual connector to selected users or Microsoft Entra ID groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Limit a connector to specific users or Microsoft Entra ID groups by choosing Add staging in the Staged rollout column.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[3].api; Governance controls",
-      "type": "absence",
-      "claim": "No API for individual federated connector staged rollout is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: federated connectors Graph staged rollout API. Read overview, management page, custom-connector management and FAQ excerpts, Staged rollout for connectors excerpts, and TCM Agent resources; no per-connector staging API found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[4].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Tools blocking page is at Microsoft 365 admin center > Agents > Tools.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "| Tools block / unblock | Agents > Tools | Tool-level and connector-level blocking. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[4].governs; controls[4].note",
-      "type": "applicability",
-      "claim": "The management page describes Tools block/unblock as tool-level and connector-level blocking for federated connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "| Tools block / unblock | Agents > Tools | Tool-level and connector-level blocking. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[4].api; Governance controls",
-      "type": "absence",
-      "claim": "No automation for these federated connector tool-blocking settings is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph federated connector tools block API; federated connectors block PowerShell API. Read management page, custom-connector FAQ and plugin governance excerpts, and TCM Agent resources; no corresponding tool-blocking operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Risk assessment: Change & support; Scope",
-      "type": "behaviour",
-      "claim": "Connector visibility requires its publisher type to be allowed or an administrator to enable the connector individually.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "A user sees a federated connector in Copilot only when all of the following are true:\nThe connector's publisher type is allowed in Agent and plugin access, or an admin turned on the connector individually.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Risk assessment: Change & support; Scope",
-      "type": "behaviour",
-      "claim": "Connector visibility requires the connector to be enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "A user sees a federated connector in Copilot only when all of the following are true:\n... The connector is enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Change & support; Scope",
-      "type": "behaviour",
-      "claim": "Connector visibility requires the user to be included in User access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "A user sees a federated connector in Copilot only when all of the following are true:\n... The user is included in User access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Risk assessment: Change & support; Scope",
-      "type": "behaviour",
-      "claim": "Connector visibility requires the user to be included in connector staged rollout.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "A user sees a federated connector in Copilot only when all of the following are true:\n... The user is included in the connector's staged rollout.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Connector grounding is included in the Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "summary; licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost",
-      "type": "licensing",
-      "claim": "Federated connectors require Microsoft 365 Copilot add-on licensing or Microsoft 365 E7 for tenants and users querying the source.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Federated Copilot connectors are available only to tenants and users with a Microsoft 365 Copilot add-on license (or Microsoft 365 E7).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Copilot Studio licences do not support federated Copilot connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "They aren't supported with Copilot Studio licenses or Microsoft 365 Copilot pay-as-you-go.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot pay-as-you-go does not support federated Copilot connectors.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "They aren't supported with Copilot Studio licenses or Microsoft 365 Copilot pay-as-you-go.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "No extra charges apply to connector grounding for organisations with Microsoft 365 Copilot licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The cited Microsoft pages do not state HubSpot subscription pricing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: HubSpot federated connector subscription cost pricing Microsoft 365. Read connector prerequisites, overview and management pages, and licensing search excerpts; none states HubSpot subscription pricing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Federated connector authentication uses OAuth 2.0.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "OAuth 2.0 and encrypted communication ensure secure access and authentication.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Federated connector access and authentication use encrypted communication.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "OAuth 2.0 and encrypted communication ensure secure access and authentication.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "An MCP server restricting incoming traffic by source IP must allow Microsoft 365 Copilot's static egress addresses.",
+      "claim": "An MCP server restricting incoming traffic by source IP needs its firewall to allow Microsoft 365 Copilot's static egress IP addresses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "If your MCP server restricts incoming traffic by source IP address, configure its firewall to allow the static egress IP addresses used by Microsoft 365 Copilot.",
@@ -680,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 35,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Write, update and delete tools are part of a connector and are not enabled separately.",
@@ -691,32 +410,21 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 36,
       "where": "Risk assessment: Autonomy & actions",
       "type": "availability",
-      "claim": "The overview labels the admin-centre connector tools view Coming soon.",
+      "claim": "Microsoft labels the admin connector tool view Coming soon and limits it to connectors that support the view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "### View a connector's tools in the admin center (Coming soon)",
+      "quote": "View a connector's tools in the admin center (Coming soon)\nFor connectors that support this feature, the details page in the Microsoft 365 admin center includes a Tools section",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "availability",
-      "claim": "The connector tools view is not available for every connector.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Viewing tools in the admin center isn't available for all connectors.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
+      "n": 37,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Connector publishers can add or change tools over time.",
+      "claim": "Publishers can add or change connector tools over time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "The actions available through a connector depend on the tools exposed by the connector publisher. Publishers can add or change tools over time.",
@@ -724,10 +432,98 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 38,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Users can turn off the source in Researcher.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Users can disable the data source at any time by turning off the source in Researcher or by managing the source in Copilot Chat settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Federated connectors require a Microsoft 365 Copilot add-on licence for each querying user or Microsoft 365 E7.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Federated Copilot connectors are available only to tenants and users with a Microsoft 365 Copilot add-on license (or Microsoft 365 E7).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Federated connectors are not supported with Copilot Studio licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "They aren't supported with Copilot Studio licenses or Microsoft 365 Copilot pay-as-you-go.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Federated connectors are not supported with Microsoft 365 Copilot pay-as-you-go.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "They aren't supported with Copilot Studio licenses or Microsoft 365 Copilot pay-as-you-go.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included because connector grounding is included for organisations with Microsoft 365 Copilot licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Microsoft says no extra charges apply for connector grounding in Copilot when the organisation has Microsoft 365 Copilot licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "If your organization has Microsoft 365 Copilot licenses, connector grounding in Copilot is included, and no extra charges apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft's cited connector pages do not state the cost of the HubSpot subscription itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: HubSpot federated Microsoft 365 Copilot connector subscription price additional charges licensing. Opened connector prerequisites, overview and management pages; none states a HubSpot subscription price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope; controls[0].note",
+      "type": "role",
+      "claim": "The management page names Global Administrator or Search Administrator for managing federated connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "To manage federated connectors, you need one of the following administrator roles: Global Administrator; Search Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "Scope",
       "type": "role",
-      "claim": "The prerequisites page requires AI administrator to configure and deploy Copilot connectors, differing from the management page's roles.",
+      "claim": "The prerequisites page instead names AI administrator for configuring and deploying Copilot connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
@@ -735,20 +531,185 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Governance controls; Why it matters",
-      "type": "behaviour",
-      "claim": "An individual connector setting takes precedence over bulk publisher-type access, while User access always applies.",
+      "n": 47,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Publisher-type availability is controlled in Microsoft 365 admin center > Agents > Settings > Agent and plugin access > publisher type.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "A setting you make on an individual connector takes precedence over the bulk Agent and plugin access setting. User access always applies.",
+      "quote": "In the Microsoft 365 admin center, go to Agents > Settings > Agent and plugin access. Clear the publisher types you want to block: Allow agents and plugins built by Microsoft ... your organization ... external publishers.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Governance guidance: After rollout; Governance controls",
-      "type": "date",
+      "n": 48,
+      "where": "controls[1].ui; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The tenant user ceiling is controlled in Microsoft 365 admin center > Agents > Settings > User access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "User access in Agents > Settings applies to all agents and plugins, including federated connectors delivered as Microsoft 365 app packages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The individual HubSpot connector control is at Microsoft 365 admin center > Copilot connectors > Your connections > connector > Enable/disable data source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "go to Copilot connectors > Your connections and select the federated connector. ... Screenshot of the HubSpot connector in the admin center with Staged rollout and Enable/disable data source highlighted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[3].ui; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Individual staged rollout is set in Microsoft 365 admin center > Copilot connectors > Your connections > Staged rollout > Add staging.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "by choosing Copilot connectors > Your connections. ... Limit a connector to specific users or Microsoft Entra ID groups by choosing Add staging in the Staged rollout column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Microsoft documents Tools block / unblock for tool-level and connector-level blocking at Microsoft 365 admin center > Agents > Tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "| Tools block / unblock | Agents > Tools | Tool-level and connector-level blocking. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply a publisher-type baseline using applyOnce and microsoft.agent.allowedagenttypes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... Create a new configurationMonitor object ... applies a desired-state baseline once in applyOnce mode.",
+      "severity": "minor",
+      "fix": "Append to controls[0].note: 'The request body sets mode to applyOnce; baseline.resources includes a microsoft.agent.allowedagenttypes resource whose properties.valueObject sets areMicrosoftAppsAllowed, areTenantScopedAppsAllowed or areISVAppsAllowed.' These properties are documented at https://learn.microsoft.com/graph/utcm-agent-resources."
+    },
+    {
+      "n": 53,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply User access using applyOnce and microsoft.agent.useraccess.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... Create a new configurationMonitor object ... applies a desired-state baseline once in applyOnce mode.",
+      "severity": "minor",
+      "fix": "Append to controls[1].note: 'The request body sets mode to applyOnce; baseline.resources includes a microsoft.agent.useraccess resource whose properties.valueObject.userAssignmentCategory accepts everyone or noOne.' This property is documented at https://learn.microsoft.com/graph/utcm-agent-resources."
+    },
+    {
+      "n": 54,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "An API for per-connector enable/disable of federated connectors is not documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph federated connectors enable disable staged rollout tool blocking API HubSpot. Opened overview, management, utcm-agent-resources and utcm-remediation-applyonce-resources; no per-connector enable/disable operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[3].api; Governance controls",
+      "type": "absence",
+      "claim": "An API for per-connector staged rollout of federated connectors is not documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph federated connector staged rollout enable disable tools block API PowerShell. Opened overview, management, utcm-agent-resources and remediation resource list; no connector-staging operation. Entra sign-in rollout results govern a different feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[4].api; Governance controls",
+      "type": "absence",
+      "claim": "An API for federated connector tool blocking is not documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph federated connectors enable disable staged rollout tool blocking API HubSpot. Opened overview, management, utcm-agent-resources and utcm-remediation-applyonce-resources; no connector tool-block operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Clearing a publisher type sets its existing connectors' staged rollout to No users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "When you clear an option, existing connectors of that type remain visible to admins in Copilot connectors > Your connections, but their staged rollout is set to No users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[0].governs",
+      "type": "applicability",
+      "claim": "Publisher-type settings apply to future connectors of the same type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "Apply that choice automatically to future connectors of that type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "An individual connector setting takes precedence over bulk Agent and plugin access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "A setting you make on an individual connector takes precedence over the bulk Agent and plugin access setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls; controls[1].governs",
+      "type": "applicability",
+      "claim": "User access always applies to federated connectors as the tenant-wide maximum audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "User access doesn't turn connectors on or off; it sets the maximum population. ... User access always applies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[1].note",
+      "type": "default",
+      "claim": "User access offers All users (default), Specific users or groups, and No users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "| All users (default) | ... |\n| Specific users or groups | ... |\n| No users | No user can use connectors, regardless of connector-level settings. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[1].note; controls[3].note; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Staged rollout can restrict a connector to users or Microsoft Entra ID groups but cannot widen the User access population.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Limit a connector to specific users or Microsoft Entra ID groups by choosing Add staging in the Staged rollout column. Staging can't extend beyond the users allowed by User access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls; Governance guidance: After rollout",
+      "type": "behaviour",
       "claim": "Connector setting changes can take up to 10 minutes to take effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
@@ -757,35 +718,68 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Users can turn off the data source in Researcher.",
+      "n": 64,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Creating a configuration monitor with mode applyOnce applies the desired-state baseline once.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Users can disable the data source at any time by turning off the source in Researcher or by managing the source in Copilot Chat settings.",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "An active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive. Its result reports the outcome of the run.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The preview TCM Agent resources support applyOnce and use resourceVersion 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "These resources also support remediation and applyOnce. All resources on this page use resourceVersion: 1 and are singletons.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "microsoft.agent.allowedagenttypes uses properties.valueObject.areMicrosoftAppsAllowed to allow Microsoft-built apps, agents and plugins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "areMicrosoftAppsAllowed | Write | Boolean | Indicates whether apps, agents, and plugins built by Microsoft are allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "microsoft.agent.allowedagenttypes uses properties.valueObject.areTenantScopedAppsAllowed to allow organisation-built apps, agents and plugins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "areTenantScopedAppsAllowed | Write | Boolean | Indicates whether apps, agents, and plugins built by the organization are allowed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
       "where": "Governance controls",
-      "type": "absence",
-      "claim": "Microsoft does not document a separate HubSpot-specific control beyond the federated connector controls listed.",
+      "type": "command",
+      "claim": "microsoft.agent.allowedagenttypes uses properties.valueObject.areISVAppsAllowed to allow externally published apps, agents and plugins.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: HubSpot federated connector publisher default enabled settings Microsoft 365. Read overview, management page, connector prerequisites and custom-connector FAQ excerpts; no additional HubSpot-specific control found.",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "areISVAppsAllowed | Write | Boolean | Indicates whether apps, agents, and plugins built by external publishers are allowed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Federated connector activity can be audited in Microsoft Purview.",
+      "where": "Governance controls; controls[1].note",
+      "type": "command",
+      "claim": "microsoft.agent.useraccess uses properties.valueObject.userAssignmentCategory with everyone or noOne.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Can read data and, where a connector provides the tools, create, update, or delete data with the user's approval. Admins can audit activity in Microsoft Purview.",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "\"resourceType\": \"microsoft.agent.useraccess\", \"resourceVersion\": 1, \"properties\": { \"valueObject\": { \"userAssignmentCategory\": \"everyone\" } } ... Allowed Values: everyone, noOne",
       "severity": null,
       "fix": null
     },
@@ -793,40 +787,128 @@
       "n": 70,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "The overview names Microsoft Purview for audit without providing an audit navigation path.",
+      "claim": "The useraccess resource schema does not document assigning specific users or groups.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: audit and Purview within the fetched Federated connectors overview. Read the entire page; it says admins can audit activity in Microsoft Purview but gives no audit navigation path.",
+      "quote": "Searched: \"microsoft.agent.useraccess\" \"groups\" schema. Read the entire useraccess section of utcm-agent-resources and its search excerpt: AgentUserAccessValueObject documents only userAssignmentCategory, with everyone and noOne.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The app calling applyOnce needs delegated ConfigurationMonitoring.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "Creating an applyOnce monitor supports delegated permissions only. In addition to the calling app's delegated ConfigurationMonitoring.ReadWrite.All permission, the TCM service principal needs delegated permissions for the target workloads",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The TCM service principal needs delegated CopilotPolicySettings.ReadWrite for Agent resource applyOnce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "For remediation and applyOnce, grant it the CopilotPolicySettings.ReadWrite delegated permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "AI Administrator is the required least-privileged signed-in user role for Agent resource applyOnce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "AI Administrator is the least-privileged role for the signed-in user for remediation and applyOnce; don't assign that user-role requirement to the service principal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls",
+      "type": "availability",
+      "claim": "The TCM remediation/applyOnce support page states that TCM is available only in the global service, not national clouds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "These capabilities are available in preview through Microsoft Graph beta. TCM is available only in the global service, not in national clouds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no additional HubSpot-specific setting beyond the listed connector controls.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: HubSpot federated connector default availability publisher Microsoft settings administrator; Microsoft Graph federated connectors enable disable staged rollout tool blocking API HubSpot. Opened overview, management and TCM Agent pages; no additional HubSpot-specific setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Administrators can audit federated connector activity in Microsoft Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "Can read data and, where a connector provides the tools, create, update, or delete data with the user's approval. Admins can audit activity in Microsoft Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The overview names Purview auditing without giving its navigation path.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: audit and Purview throughout the fetched federated-connectors-overview. Read the entire overview; it says admins can audit activity in Microsoft Purview but supplies no audit navigation path. This claim is limited to that page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "The current overview and management pages do not repeat the earlier seven-day admin review window.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: federated connectors HubSpot seven calendar days admin review enabled default Microsoft published preview. Read current overview and management pages in full; the seven-calendar-day statement appears in the early-access-preview search excerpt, not the current fetched text.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-06T09:30:08.269Z",
+    "at": "2026-12-06T14:12:17.807Z",
     "summary": {
-      "links": 5,
-      "unreachable": 3,
+      "links": 8,
+      "unreachable": 0,
       "uiPaths": 5,
-      "uiPathsWithMissingWords": 5,
-      "apiCalls": 0,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 2,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
@@ -834,7 +916,22 @@
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/graph/utcm-agent-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=501292",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
         "ok": true,
         "status": 200
       }
@@ -845,51 +942,58 @@
         "side": "ui",
         "governs": "Which publisher types of federated connectors are available, including future ones",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "Settings",
           "Agent and plugin access",
           "publisher type"
         ],
-        "missing": [
-          "Agents",
-          "Settings",
-          "Agent and plugin access",
-          "publisher type"
-        ]
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which publisher types of federated connectors are available, including future ones",
+        "docs": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/admin/configurationManagement",
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Tenant-wide ceiling on which users can use any agent, plugin or connector",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "Settings",
           "User access"
         ],
-        "missing": [
-          "Agents",
-          "Settings",
-          "User access"
-        ]
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Tenant-wide ceiling on which users can use any agent, plugin or connector",
+        "docs": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/admin/configurationManagement",
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether an individual connector such as HubSpot is enabled",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot connectors",
           "Your connections",
           "Enable/disable data source"
         ],
         "missing": [
-          "Copilot connectors",
-          "Your connections",
           "Enable/disable data source"
         ]
       },
@@ -898,34 +1002,26 @@
         "side": "ui",
         "governs": "Which users or groups get an individual connector (staged rollout)",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot connectors",
           "Your connections",
           "Staged rollout",
           "Add staging"
         ],
-        "missing": [
-          "Copilot connectors",
-          "Your connections",
-          "Staged rollout",
-          "Add staging"
-        ]
+        "missing": []
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Tool-level and connector-level blocking",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "Tools"
         ],
-        "missing": [
-          "Agents",
-          "Tools"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -964,6 +1060,12 @@
     {
       "date": "2026-12-03",
       "status": "verified",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-06",
+      "status": "held",
       "version": 3,
       "model": "gpt-6.1-sol"
     }

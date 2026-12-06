@@ -90,7 +90,7 @@ controls:
     note: "Beta API. The request body sets periodLimit or perUserLimit. The billing method is a separate setting."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-06"
 roadmapModified: "2026-09-08T22:57:21"
 changes:
   - date: "2026-11-23"
@@ -107,19 +107,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 86 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Corrected the Graph permissions: both spending-policy operations support delegated work-or-school and application permissions, not delegated only. Reworded the licence statements to say the roadmap names the Copilot licence for the improved audio."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 84
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "efea0113ac34117c776e52654e15a758"
+  contradicted: 0
+  attempts: 0
+  hash: "45a847f23171b10eaa985ea032ea5775"
 ---
 
 ## What's changing
@@ -144,7 +148,7 @@ Microsoft has not stated what happens on arrival for this audio upgrade, and no 
 
 **Security & identity**
 
-- The roadmap item describes audio output only and names no new permission, connector or sign-in. Access follows the Microsoft 365 Copilot licence it names, which you assign under Users > Active users > user > Licenses and Apps > Licenses in the Microsoft 365 admin center.
+- The roadmap item describes audio output only and names no new permission, connector or sign-in. The roadmap names a Microsoft 365 Copilot licence for the improved audio, which you assign under Users > Active users > user > Licenses and Apps > Licenses in the Microsoft 365 admin center.
 
 **Autonomy & actions**
 
@@ -167,7 +171,7 @@ Microsoft has not stated what happens on arrival for this audio upgrade, and no 
 
 ## Scope
 
-Users: those holding the Microsoft 365 Copilot licence the roadmap item names. Roles: a License or User Administrator assigns licences; per Learn, Global and Billing administrators create spending policies and set billing methods. The setup page says AI administrators and License administrators can edit policies but not create them, but it also lists License Administrator among read-only roles that cannot change policies, so its role guidance is inconsistent.
+Users: for the improved audio, the roadmap names a Microsoft 365 Copilot licence. Roles: a License or User Administrator assigns licences; per Learn, Global and Billing administrators create spending policies and set billing methods. The setup page says AI administrators and License administrators can edit policies but not create them, but it also lists License Administrator among read-only roles that cannot change policies, so its role guidance is inconsistent.
 
 Cloud and platforms: the record lists Worldwide (Standard Multi-Tenant) and the platforms Mac and Web. Rollout: the record's status is Launched. Beyond the Microsoft 365 Copilot licence named in the roadmap, no upgrade-specific prerequisites or rollout mechanics are stated.
 
@@ -203,7 +207,7 @@ Cloud and platforms: the record lists Worldwide (Standard Multi-Tenant) and the 
 
 The three rows govern the licence, which services a spending policy covers and the policy's spending limit. They are the general controls for Copilot Credit services; Learn's billing page lists Clipchamp: Copilot video creation as such a service, but the pages read do not show how that service is labelled in the policy's service list.
 
-Creating a policy needs the Global administrator or Billing administrator role. The setup page says the AI administrator and License administrator roles can edit existing policies but not create them, and also lists License Administrator among read-only roles, so its role guidance is inconsistent. Both Graph operations are beta and delegated-only; the service-selection call needs the parent policy's ETag in an If-Match header.
+Creating a policy needs the Global administrator or Billing administrator role. The setup page says the AI administrator and License administrator roles can edit existing policies but not create them, and also lists License Administrator among read-only roles, so its role guidance is inconsistent. Both Graph operations are beta and support delegated work-or-school and application permissions using CopilotCostManagement-Policy.ReadWrite.All. The service-selection call needs the parent policy's ETag in an If-Match header.
 
 ## Open questions
 
@@ -219,12 +223,8 @@ cost: Variable. Learn lists Clipchamp: Copilot video creation as a service manag
 impact: Low. People who create Copilot AI videos in Clipchamp (Web and Mac, per the roadmap) notice the audio change; the roadmap describes no change for other users.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: closing paragraph, service-selection operation / command: The service-selection Graph operation is delegated-only. | Found: Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | Fix: Replace 'Both Graph operations are beta and delegated-only' with 'Both Graph operations are beta and support delegated work-or-school and application permissions using CopilotCostManagement-Policy.ReadWrite.All.' Both current references give these permissions. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create
-- [contradicted, blocker] Governance controls: closing paragraph, spending-policy update operation / command: The spending-policy update Graph operation is delegated-only. | Found: Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | Fix: Replace 'Both Graph operations are beta and delegated-only' with 'Both Graph operations are beta and support delegated work-or-school and application permissions using CopilotCostManagement-Policy.ReadWrite.All.' Both current references give these permissions. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: The generated project is a file in the author's own storage. | Found: Video projects are saved to a folder called Clipchamp in your work OneDrive. | Fix: Cite https://support.microsoft.com/topic/how-to-create-video-with-copilot-7586329a-64e0-4ae9-9444-0da5b1c2b848 for the author's storage location; the release notes establish exportability, not whose OneDrive is used. | Source: https://support.microsoft.com/topic/how-to-create-video-with-copilot-7586329a-64e0-4ae9-9444-0da5b1c2b848
-- [supported, minor] Risk assessment: Security & identity; Scope / licensing: Access and users in scope follow the Microsoft 365 Copilot licence named by the roadmap. | Found: With a Microsoft365 Copilot license, Copilot AI-generated video projects have improved audio | Fix: Replace 'Access follows the Microsoft 365 Copilot licence it names' with 'The roadmap names a Microsoft 365 Copilot licence for the improved audio.' Replace the Users sentence in Scope with 'For the improved audio, the roadmap names a Microsoft 365 Copilot licence.' Do not imply this requirement applies to base video creation.
+- [supported, minor] Risk assessment: Data exposure / behaviour: The generated project's output is stored in the author's own OneDrive. | Found: Video projects are saved to a folder called Clipchamp in your work OneDrive. | Fix: Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot for this sentence and add it to sources as 'How to create video with Copilot'. | Source: https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot
 -->

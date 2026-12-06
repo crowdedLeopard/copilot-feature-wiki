@@ -65,18 +65,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 33 statements confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 39 statements confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-11-28"
+  status: "held"
+  date: "2026-12-06"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 39
+  claims: 46
+  confirmed: 45
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "0bdce7344b3c0a1da76277de3808e070"
 ---
 
@@ -166,4 +168,12 @@ Microsoft documents flex routing as a tenant setting for EU Data Boundary tenant
 risk: Low. The roadmap item describes processing moving closer to the tenant, not new data access or autonomy. Microsoft has not stated a default, so this rates today's behaviour continuing.
 cost: Low. No licence or meter specific to this feature is published; the known cost is admin and compliance time. Microsoft Copilot's existing licence requirements still apply.
 impact: Low. Users are not described as seeing any change; the people who notice are administrators and compliance owners in tenants that rely on where inferencing happens.
+-->
+
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Microsoft Copilot requires a qualifying prerequisite licence as well as a Copilot licence. | Found: You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. The Copilot experiences available to each user depend on the Microsoft 365 apps and services license. | Fix: Replace the prerequisite-licence statement in licensing.notes and Cost and licensing with: 'Users need a Microsoft Copilot licence. Microsoft says Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options and https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. Both fetched pages explicitly state this; some search excerpts still repeat the older prerequisite rule. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing / licensing: Microsoft Copilot Chat is available to users with eligible Microsoft 365 subscriptions. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Attribute this statement to the Copilot overview instead of the requirements page, whose fetched licensing table no longer states subscription eligibility. Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps
 -->

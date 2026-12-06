@@ -43,8 +43,8 @@ sources:
   - title: "Plan for the retirement of Targeted release in Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/targeted-release-retirement"
     kind: "learn"
-  - title: "Use the Edge API in Microsoft Graph to manage browsers"
-    url: "https://learn.microsoft.com/graph/browser-edge-concept-overview"
+  - title: "Set-MgBetaDeviceManagementConfigurationPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/set-mgbetadevicemanagementconfigurationpolicy?view=graph-powershell-beta"
     kind: "learn"
   - title: "Which pre-release channel (Beta or Dev) the Edge Stable application follows on a device (Group Policy (Administrative Templates))"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-update-policies#targetchannel"
@@ -81,10 +81,13 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Microsoft Edge > Configuration policies > Create policy > Basics > Settings > Add setting"
+      path: "Settings > Microsoft Edge > Configuration policies > Create policy > Basics > Intune > Settings > Extensions > Assignments > Select group"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-management-service"
-    api: null
-    note: "Choose the Intune policy type on Basics; Intune is required for enterprise preview here. Needs the Microsoft Edge Administrator role. GPO or MDM settings override it."
+    api:
+      kind: "powershell"
+      call: "Set-MgBetaDeviceManagementConfigurationPolicy -DeviceManagementConfigurationPolicyId <policy-id> -Assignments <assignments>"
+      docs: "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/set-mgbetadevicemanagementconfigurationpolicy?view=graph-powershell-beta"
+    note: "Configure TargetChannel and EdgePreviewEnrollmentType using Add setting on Settings; assign the Intune policy to target user groups on Assignments. For the Intune policy, -Assignments supplies the assignment targets."
 confidence: "high"
 created: "2026-12-06"
 updated: "2026-12-06"
@@ -94,19 +97,23 @@ changes:
     note: "New briefing: enterprise preview's TargetChannel and EdgePreviewEnrollmentType policies, Edge management service route, pilot sizing and licensing."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 60 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected the Edge management service assignment path to end at Assignments > Select group, added Set-MgBetaDeviceManagementConfigurationPolicy for assigning the Intune policy, and removed an unsupported sign-in statement."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 56
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "96622b3c7f2e1e9a53a93aa8584ef1f7"
+  claims: 68
+  confirmed: 67
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "5cef842406f5e237e985be455fbe274f"
 ---
 
 ## What's changing
@@ -131,7 +138,7 @@ For most tenants nothing happens until an administrator sets TargetChannel to Be
 - Turning on **Enable version monitoring**, which the Monitoring dashboard needs, sets the DiagnosticData policy at tenant level to send optional diagnostic data, with or without URL data depending on the option chosen. Choose the option without URL data unless page-level data is wanted.
 
 **Security & identity**
-- No change to sign-in or permissions. Access to the Edge management service requires the Microsoft Edge Administrator role, and Microsoft notes there are no role restrictions inside the service, unlike Intune role-based access control.
+- Access to the Edge management service requires the Microsoft Edge Administrator role, and Microsoft notes there are no role restrictions inside the service, unlike Intune role-based access control.
 
 **Autonomy & actions**
 - Pilot devices receive pre-release builds automatically once the policies apply. Under **Allow opt-out**, each user decides whether to stay, so the pilot can shrink without the administrator knowing unless the population is monitored.
@@ -181,11 +188,11 @@ Indirect costs are admin time to build and size the pilot group, and helpdesk ti
 <tbody>
 <tr><td data-label="Control"><strong>Which pre-release channel (Beta or Dev) the Edge Stable application follows on a device</strong><br><small class="controls__note">Device-level. Reference says Windows devices joined to Active Directory only. Not configured means the default channel.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge Update › Applications › Microsoft Edge › Target Channel overrides <a href="https://learn.microsoft.com/deployedge/microsoft-edge-update-policies#targetchannel" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value TargetChannel{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062} (REG_SZ) under HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\EdgeUpdate, example value dev</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-update-policies#targetchannel" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can leave enterprise preview and return to the Stable channel</strong><br><small class="controls__note">Effective only when TargetChannel is Beta or Dev. Not configured behaves as Allow Opt-out. Edge 143.0.3650.66 or later.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge Update › Applications › Edge Preview Enrollment Type <a href="https://learn.microsoft.com/deployedge/microsoft-edge-update-policies#edgepreviewenrollmenttype" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value EdgePreviewEnrollmentType (REG_DWORD) under HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\EdgeUpdate: 1 Allow Opt-out, 3 Required</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-update-policies#edgepreviewenrollmenttype" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which Microsoft Entra groups receive the enterprise preview policies through the Edge management service</strong><br><small>Group</small><br><small class="controls__note">Choose the Intune policy type on Basics; Intune is required for enterprise preview here. Needs the Microsoft Edge Administrator role. GPO or MDM settings override it.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › Create policy › Basics › Settings › Add setting <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which Microsoft Entra groups receive the enterprise preview policies through the Edge management service</strong><br><small>Group</small><br><small class="controls__note">Configure TargetChannel and EdgePreviewEnrollmentType using Add setting on Settings; assign the Intune policy to target user groups on Assignments. For the Intune policy, -Assignments supplies the assignment targets.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › Create policy › Basics › Intune › Settings › Extensions › Assignments › Select group <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgBetaDeviceManagementConfigurationPolicy -DeviceManagementConfigurationPolicyId &lt;policy-id&gt; -Assignments &lt;assignments&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/set-mgbetadevicemanagementconfigurationpolicy?view=graph-powershell-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-The two policies work as a pair: EdgePreviewEnrollmentType has no effect unless TargetChannel is Beta or Dev. Both are Microsoft Edge Update policies (msedgeupdate.admx), not browser policies, and the reference says they apply only to Windows devices joined to Active Directory. Policies set in the Edge management service are overridden by a conflicting GPO or MDM policy unless EdgeManagementPolicyOverridesPlatformPolicy is set. Seeing the flighting population needs **Enable version monitoring** on the [Monitoring dashboard](https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard), which sends optional diagnostic data. Microsoft Graph's Edge API covers Internet Explorer mode site lists, and Microsoft Learn documents no API for Edge management service configuration policies at the time of writing (December 2026).
+The two policies work as a pair: EdgePreviewEnrollmentType has no effect unless TargetChannel is Beta or Dev. Both are Microsoft Edge Update policies (msedgeupdate.admx), not browser policies, and the reference says they apply only to Windows devices joined to Active Directory. Policies set in the Edge management service are overridden by a conflicting GPO or MDM policy unless EdgeManagementPolicyOverridesPlatformPolicy is set. Seeing the flighting population needs **Enable version monitoring** on the [Monitoring dashboard](https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard), which sends optional diagnostic data. The Intune configuration policy can be assigned using Set-MgBetaDeviceManagementConfigurationPolicy in Microsoft.Graph.Beta.DeviceManagement.
 
 ## Open questions
 
@@ -201,11 +208,8 @@ cost: Low. No price or meter is published for enterprise preview; the Edge manag
 impact: Low. Only the devices an administrator places in the pilot notice; Microsoft recommends between 0.1% and 10% of devices depending on estate size.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].ui / admin-path: Settings > Microsoft Edge > Configuration policies > Create policy > Basics > Settings > Add setting reaches the control deciding which Microsoft Entra groups receive enterprise preview policies. | Found: Choose whether you would like to create an Intune type policy or Cloud (you must have an Intune license to be able to create an Intune policy). Assignments: Choose Select group to search for Microsoft Entra groups that you would like to assign this configuration policy to. | Fix: Replace controls[2].ui.path with 'Settings > Microsoft Edge > Configuration policies > Create policy > Basics > Intune > Settings > Extensions > Assignments > Select group'. Keep the existing docs URL. In its note, state: 'Configure TargetChannel and EdgePreviewEnrollmentType using Add setting on Settings; assign the Intune policy to target user groups on Assignments.' | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
-- [contradicted, blocker] controls[2].api; Governance controls / absence: Microsoft has documented no automation for assigning the Edge management service's enterprise preview configuration policies to groups. | Found: Set-MgBetaDeviceManagementConfigurationPolicy Module: Microsoft.Graph.Beta.DeviceManagement Module Invoke action assign -DeviceManagementConfigurationPolicyId <string> [-Assignments <IMicrosoftGraphDeviceManagementConfigurationPolicyAssignment[]>] | Fix: Set controls[2].api to kind 'powershell', call 'Set-MgBetaDeviceManagementConfigurationPolicy -DeviceManagementConfigurationPolicyId <policy-id> -Assignments <assignments>', and docs 'https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/set-mgbetadevicemanagementconfigurationpolicy?view=graph-powershell-beta'. Add the note 'For the Intune policy; Assignments supplies the assignment targets. Microsoft.Graph.Beta.DeviceManagement module.' Replace the final absence sentence in Governance controls with 'The Intune configuration policy can be assigned using Set-MgBetaDeviceManagementConfigurationPolicy in Microsoft.Graph.Beta.DeviceManagement.' The service page explicitly says its Intune policies are manageable in Intune and their details sync between both platforms. | Source: https://learn.microsoft.com/powershell/module/microsoft.graph.beta.devicemanagement/set-mgbetadevicemanagementconfigurationpolicy?view=graph-powershell-beta
-- [unsupported, major] Risk assessment: Security & identity / behaviour: Enterprise preview makes no change to sign-in. | Found: Searched: Microsoft Edge enterprise preview sign in permissions requirements; "enterprise preview" "sign-in" "permissions" Microsoft Edge. Read feature and management-service pages; neither states that enterprise preview leaves sign-in unchanged. | Fix: Remove 'No change to sign-in or permissions.' Retain the independently documented service role requirements.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: Enterprise preview makes no change to permissions. | Found: Searched: Microsoft Edge enterprise preview sign in permissions requirements; "enterprise preview" "sign-in" "permissions" Microsoft Edge. Read feature and management-service pages; neither states that enterprise preview leaves permissions unchanged. | Fix: Remove 'No change to sign-in or permissions.' Retain the independently documented service role requirements.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks administrators to compare flighting population on the Monitoring dashboard, but the controls table has no corresponding monitoring row. | Found: Compare the flighting population with the recommended size on the Monitoring dashboard, if version monitoring is on. The table contains only channel selection, enrolment type and policy assignment. | Fix: Remove the After rollout bullet 'Compare the flighting population with the recommended size on the Monitoring dashboard, if version monitoring is on.' It names a control with no table row; retain the existing monitoring explanation elsewhere.
 -->

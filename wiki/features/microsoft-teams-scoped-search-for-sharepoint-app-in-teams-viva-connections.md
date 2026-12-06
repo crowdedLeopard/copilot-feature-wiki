@@ -81,19 +81,23 @@ changes:
     note: "Corrected the PowerShell call to make the app unavailable (-AppAssignmentType Noone), removed an unsupported autonomy statement, the search-exclusion open question and a checklist clause, and reworded the cost rationale."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Removed the claim that blocking the whole app is the only lever over this search, and reworded the controls note to say the app-level control affects more than search."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
+  claims: 48
   confirmed: 48
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "d0a2a4ec87037f3eac3d000f774a2398"
+  contradicted: 0
+  attempts: 0
+  hash: "b721b8492aac700f45ec3834653d8871"
 ---
 
 ## What's changing
@@ -122,7 +126,7 @@ Because results come from SharePoint search with security trimming, the feature 
 - No change: the feature runs a search the user types and opens SharePoint search on Enter.
 
 **Change & support**
-- Microsoft Learn documents no switch for the scoped search itself at the time of writing (December 2026), so the only lever is the whole app (see the controls table). Plan to explain the new behaviour rather than to turn it off.
+- Microsoft Learn documents no switch for the scoped search itself at the time of writing (December 2026). Plan to explain the new behaviour rather than to turn it off.
 - Users may know the app by your custom name: Learn says existing configurations, including customised app names and logos, keep working, while non-customised experiences are rebranded from Viva Connections to SharePoint. Helpdesk scripts should name the app as your users see it.
 
 ## Cost and licensing
@@ -169,7 +173,7 @@ Because results come from SharePoint search with security trimming, the feature 
 </tbody>
 </table>
 
-Microsoft Learn documents no setting for the scoped search itself at the time of writing (December 2026). The only documented lever is the app: blocking the SharePoint app in the Teams admin center removes the whole intranet app for users, not just the search behaviour, so treat it as a last resort. Managing apps in the Teams admin center needs the Teams Administrator role; managing SharePoint app experiences needs SharePoint administrator permissions. What search returns is governed by SharePoint site permissions, which MC1332816 says are respected.
+Microsoft Learn documents no setting for the scoped search itself at the time of writing (December 2026). The app-level control affects more than search: blocking the SharePoint app in the Teams admin center removes the whole intranet app for users, not just the search behaviour, so treat it as a last resort. Managing apps in the Teams admin center needs the Teams Administrator role; managing SharePoint app experiences needs SharePoint administrator permissions. What search returns is governed by SharePoint site permissions, which MC1332816 says are respected.
 
 ## Open questions
 
@@ -183,8 +187,8 @@ cost: Low. The SharePoint app in Teams uses the documented Enterprise, Frontline
 impact: Medium. Users who search from inside the SharePoint app on Teams for Android and iOS notice different results and a jump to SharePoint search; other Teams search is not described as changing.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support; Governance controls / absence: The only documented lever over the search experience is making the whole app unavailable. | Found: A site owner can change search settings to decide whether content is allowed to appear in search results. ... What's in the search index decides what content can appear in search results both in the classic and modern search experiences. | Fix: In Risk assessment, remove 'so the only lever is the whole app (see the controls table)' and end the preceding clause with a full stop. In Governance controls, replace 'The only documented lever is the app:' with 'The app-level control affects more than search:'. Keep the narrower absence of a dedicated scoped-search switch; do not imply that app blocking is the only way to govern SharePoint search. | Source: https://learn.microsoft.com/sharepoint/make-site-content-searchable
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: Before rollout / admin-path: Teams admin center > Teams apps > Manage apps is the place to begin checking whether the app is allowed and for whom. | Found: Go to the Manage apps page. Search for the required app and select the app name to open its app details page. Select the Users and groups tab. | Fix: Keep the org-level Allow or Block row unchanged. Expand the checklist bullet to: 'Confirm whether the SharePoint app is allowed in Teams admin center > Teams apps > Manage apps, then check its users at Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to.' The user-availability steps are documented at https://learn.microsoft.com/microsoftteams/app-centric-management. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
 -->

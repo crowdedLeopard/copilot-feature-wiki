@@ -60,7 +60,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Settings > Copilot Custom Dictionary > Upload Dictionary"
+      path: "Copilot > Settings > Copilot Custom Dictionary > Upload Dictionary > Upload"
       docs: "https://learn.microsoft.com/microsoftteams/copilot-custom-dictionary"
     api: null
     note: "Requires the AI administrator role. Up to 1,000 terms per dictionary; a new upload replaces that language's dictionary."
@@ -73,19 +73,23 @@ changes:
     note: "New briefing: Interpreter quality update, custom dictionary support and Traditional Chinese, with the meeting and calling policy controls and the dictionary upload path."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 4 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: the AI administrator role is now stated as the dictionary page's requirement, not an exclusive one; replaced the 'takes no actions' line; removed the claim that no dictionary applies without action; extended the upload path to Upload; dropped the role-review step."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 78 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 66
-  unconfirmed: 4
-  contradicted: 1
-  attempts: 1
-  hash: "56e911a8ab1a0a3134fac90987056a6e"
+  claims: 78
+  confirmed: 77
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "952a7234ddc417d5e1daba7eb9ede089"
 ---
 
 ## What's changing
@@ -102,7 +106,7 @@ The roadmap record shows the item as Launched, targeted for April CY2026, for Ge
 
 For most tenants this is a quiet improvement to a feature already in use, and the decision it creates is about the dictionary. The dictionary page describes one tenant-wide dictionary per language for transcription, and the release notes say Interpreter now uses it so preferred terms translate more consistently. Its contents therefore matter to more than transcripts.
 
-Tenants with Traditional Chinese speakers will want to tell them it is supported and to check which dictionary language covers them: the dictionary page maps Chinese (Traditional) to the Chinese (Traditional, Taiwan) transcription language. If nobody acts, licensed users get the model improvements and no dictionary is applied.
+Tenants with Traditional Chinese speakers will want to tell them it is supported and to check which dictionary language covers them: the dictionary page maps Chinese (Traditional) to the Chinese (Traditional, Taiwan) transcription language. If nobody acts, licensed users get the model improvements.
 
 ## Risk assessment
 
@@ -111,10 +115,10 @@ Tenants with Traditional Chinese speakers will want to tell them it is supported
 - Interpreter sends meeting audio for cloud-based translation using Azure Cognitive Services, and Microsoft states voice samples are not stored.
 
 **Security & identity**
-- Only the AI administrator role can upload and manage dictionaries, and users cannot add terms. Check who holds that role before the dictionary becomes a translation input.
+- The custom dictionary page requires the AI administrator role to upload and manage dictionaries, and users cannot add terms. Check who holds that role before the dictionary becomes a translation input.
 
 **Autonomy & actions**
-- No change: Interpreter translates speech and takes no actions.
+- Interpreter performs real-time speech-to-speech translation using Azure Cognitive Services.
 
 **Change & support**
 - Support staff may be asked why Traditional Chinese is missing from the Interpreter admin page's language list, or why a term in the dictionary was not used, while the Learn pages and the release notes disagree.
@@ -138,7 +142,6 @@ Tenants with Traditional Chinese speakers will want to tell them it is supported
 
 ### Before rollout
 - Confirm which meeting and calling policies have AIInterpreter enabled, since the parameter is enabled by default.
-- Review who holds the AI administrator role, because that role controls every dictionary upload.
 - Collect product names, acronyms and industry terms per language, leaving out personal and confidential data as the dictionary page requires.
 
 ### At rollout
@@ -160,7 +163,7 @@ Tenants with Traditional Chinese speakers will want to tell them it is supported
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can use Interpreter, in simultaneous and consecutive modes, in Teams meetings</strong><br><small>User</small><br><small class="controls__note">Enabled by default. Microsoft states PowerShell must be used to manage Interpreter for the organisation.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AIInterpreter Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/interpreter-agent-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can use Interpreter in 1:1 Teams VoIP calls</strong><br><small>User</small><br><small class="controls__note">Simultaneous interpretation only. Enabled by default.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -AIInterpreter Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/interpreter-agent-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Organisation terms used by Teams AI, uploaded as one dictionary per language</strong><br><small>Tenant</small><br><small class="controls__note">Requires the AI administrator role. Up to 1,000 terms per dictionary; a new upload replaces that language's dictionary.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › Copilot Custom Dictionary › Upload Dictionary <a href="https://learn.microsoft.com/microsoftteams/copilot-custom-dictionary" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Organisation terms used by Teams AI, uploaded as one dictionary per language</strong><br><small>Tenant</small><br><small class="controls__note">Requires the AI administrator role. Up to 1,000 terms per dictionary; a new upload replaces that language's dictionary.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › Copilot Custom Dictionary › Upload Dictionary › Upload <a href="https://learn.microsoft.com/microsoftteams/copilot-custom-dictionary" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -176,17 +179,11 @@ The Interpreter admin page states that PowerShell must be used to manage Interpr
 <!-- rationale
 risk: Low. The update improves an existing feature that already runs under the same meeting and calling policies; the only new input is a tenant dictionary whose upload requires the AI administrator role.
 cost: Low. Simultaneous interpretation stays under the Microsoft Copilot licence with its existing licensing and billing model; the new cost is admin time to build and maintain dictionaries.
-impact: Medium. Users with a Microsoft Copilot licence who use Interpreter notice better accuracy, and Traditional Chinese speakers gain a supported language; nobody else sees a change.
+impact: Medium. Users with a Microsoft Copilot licence who use Interpreter notice better accuracy, and Traditional Chinese speakers gain a supported language.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Security & identity / role: Only the AI administrator role can upload and manage dictionaries. | Found: Searched: Copilot custom dictionary AI administrator Global administrator role manage; 'Global Administrator' 'all administrative features' Microsoft 365. Read dictionary prerequisites, Copilot settings permissions and admin role excerpts; none states exclusive AI Administrator access. | Fix: Replace 'Only the AI administrator role can upload and manage dictionaries' with 'The custom dictionary page requires the AI administrator role to upload and manage dictionaries.' The requirement is documented at https://learn.microsoft.com/microsoftteams/copilot-custom-dictionary; exclusivity is not.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Interpreter takes no actions. | Found: Searched: Teams Interpreter 'actions' 'autonomous'; Teams Interpreter agent translation autonomous actions quality improvements default custom dictionary automatic. Read Manage Interpreter agent, including How Interpreter works. It describes translation, not an exhaustive guarantee of no actions. | Fix: Replace 'No change: Interpreter translates speech and takes no actions.' with 'Interpreter performs real-time speech-to-speech translation using Azure Cognitive Services.' This is documented at https://learn.microsoft.com/microsoftteams/interpreter-agent-teams.
-- [unsupported, blocker] Why it matters / default: If nobody acts on this update, no dictionary is applied. | Found: Searched: Teams Interpreter agent translation autonomous actions quality improvements default custom dictionary automatic; Teams Interpreter 'Traditional Chinese' 'custom dictionary'. Read dictionary management and May 20 release notes. Neither says an existing dictionary is ignored without new acti | Fix: Remove 'and no dictionary is applied' from 'If nobody acts, licensed users get the model improvements and no dictionary is applied.' The sources describe support for the organisation's dictionary, not a requirement to upload it again for this update.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: At rollout / admin-path: Microsoft 365 admin center > Copilot > Settings > Copilot Custom Dictionary > Upload Dictionary is the route into dictionary upload. | Found: From the navigation pane, select Copilot, and go to Settings. Under the Name column, select Copilot Custom Dictionary to open the custom dictionary management pane. Select Upload Dictionary. | Fix: The printed route is correct but stops at the upload view. Extend controls[2].ui.path to 'Copilot > Settings > Copilot Custom Dictionary > Upload Dictionary > Upload'; the cited page says to select the CSV file and target language before selecting Upload. | Source: https://learn.microsoft.com/microsoftteams/copilot-custom-dictionary
-- [unsupported, minor] rationale: impact / behaviour: Nobody other than Copilot-licensed Interpreter users and Traditional Chinese speakers sees a change. | Found: Searched: Teams Interpreter agent translation autonomous actions quality improvements default custom dictionary automatic. Read Interpreter prerequisites, translation, supported clients and release notes. No exhaustive restriction to these groups appears; Teams Rooms Pro is also supported. | Fix: Remove '; nobody else sees a change' from the impact rationale. Keep the supported description of improved accuracy and Traditional Chinese support without an exhaustive claim about everyone else.
-- [contradicted, minor] Governance guidance: Before rollout, AI administrator role review / consistency: The checklist asks readers to review AI administrator role membership, but no controls row governs role membership. | Found: Review who holds the AI administrator role, because that role controls every dictionary upload. Whether users can use Interpreter Organisation terms used by Teams AI, uploaded as one dictionary per language | Fix: The 'Review who holds the AI administrator role' checklist step has no role-membership control row. Remove that checklist bullet; retain the verified AI administrator prerequisite in the dictionary row and Scope.
+- [unsupported, minor] rationale: risk / behaviour: The tenant dictionary is the only new input introduced by the Interpreter quality update. | Found: Searched: Teams Interpreter quality upgrade Traditional Chinese custom dictionary new data inputs meeting calling policies unchanged. Read interpreter-agent-teams, copilot-custom-dictionary and May 20 teams-admin release-note excerpts; none states an exhaustive new-input boundary. | Fix: Replace 'the only new input is a tenant dictionary whose upload requires the AI administrator role' with 'the update adds support for a tenant dictionary whose upload requires the AI administrator role'. Dictionary support is stated at https://learn.microsoft.com/officeupdates/teams-admin and the role at https://learn.microsoft.com/microsoftteams/copilot-custom-dictionary.
 -->

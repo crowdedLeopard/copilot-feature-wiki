@@ -34,9 +34,18 @@ sources:
   - title: "Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes"
     kind: "learn"
+  - title: "Supported Agent resources for Tenant Configuration Management (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-agent-resources"
+    kind: "learn"
+  - title: "Supported resources for remediation and applyOnce (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 501292"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=501292"
     kind: "roadmap"
+  - title: "Which publisher types of federated connectors are available, including future ones (Microsoft Graph)"
+    url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    kind: "learn"
 videos: []
 related: ["m365-copilot-federated-copilot-connectors-in-m365-copilot","m365-copilot-copilot-extensibility-admins-can-govern-and-manage-federated-copilot-connecto","copilot-connectors","mcp","m365-copilot-federated-connectors-write-update-delete"]
 controls:
@@ -46,16 +55,22 @@ controls:
       surface: "Microsoft 365 admin center"
       path: "Agents > Settings > Agent and plugin access > publisher type"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors"
-    api: null
-    note: "Clearing a publisher type sets that type's connectors' staged rollout to No users. Roles named on the page: Global Administrator or Search Administrator."
+    api:
+      kind: "graph"
+      call: "POST /beta/admin/configurationManagement/configurationMonitors"
+      docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    note: "Clearing a publisher type sets that type's connectors' staged rollout to No users. Roles named on the page: Global Administrator or Search Administrator. API (preview): applyOnce, microsoft.agent.allowedagenttypes."
   - governs: "Tenant-wide ceiling on which users can use any agent, plugin or connector"
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
       path: "Agents > Settings > User access"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors"
-    api: null
-    note: "Options: All users (default), Specific users or groups, No users. Connector staging can narrow but not widen this population."
+    api:
+      kind: "graph"
+      call: "POST /beta/admin/configurationManagement/configurationMonitors"
+      docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    note: "Options: All users (default), Specific users or groups, No users. Connector staging can narrow but not widen this population. API (preview): applyOnce, microsoft.agent.useraccess, everyone or noOne."
   - governs: "Whether an individual connector such as HubSpot is enabled"
     scope: "tenant"
     ui:
@@ -82,7 +97,7 @@ controls:
     note: "Microsoft describes this as Tools block / unblock for tool-level and connector-level blocking of federated connectors."
 confidence: "high"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-06"
 roadmapModified: "2026-10-13T23:01:05"
 changes:
   - date: "2026-11-23"
@@ -105,19 +120,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 70 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-06"
+    note: "Corrected the API side of the publisher-type and User access rows: both can be set through preview Microsoft Graph Tenant Configuration Management (applyOnce) and the blanket no-API statement is narrowed."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 68
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "9862281605edd15135be56c6bed0fda9"
+  contradicted: 0
+  attempts: 0
+  hash: "d18549059587bfde162a8d661e83d1ef"
 ---
 
 ## What's changing
@@ -190,8 +209,8 @@ To manage federated connectors, Microsoft's management page says you need the Gl
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which publisher types of federated connectors are available, including future ones</strong><br><small>Tenant</small><br><small class="controls__note">Clearing a publisher type sets that type's connectors' staged rollout to No users. Roles named on the page: Global Administrator or Search Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › Agent and plugin access › publisher type <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Tenant-wide ceiling on which users can use any agent, plugin or connector</strong><br><small>Tenant</small><br><small class="controls__note">Options: All users (default), Specific users or groups, No users. Connector staging can narrow but not widen this population.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › User access <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which publisher types of federated connectors are available, including future ones</strong><br><small>Tenant</small><br><small class="controls__note">Clearing a publisher type sets that type's connectors' staged rollout to No users. Roles named on the page: Global Administrator or Search Administrator. API (preview): applyOnce, microsoft.agent.allowedagenttypes.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › Agent and plugin access › publisher type <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Tenant-wide ceiling on which users can use any agent, plugin or connector</strong><br><small>Tenant</small><br><small class="controls__note">Options: All users (default), Specific users or groups, No users. Connector staging can narrow but not widen this population. API (preview): applyOnce, microsoft.agent.useraccess, everyone or noOne.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › User access <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether an individual connector such as HubSpot is enabled</strong><br><small>Tenant</small><br><small class="controls__note">The connector's pane has an enable or disable control; the page's table calls it Enable / Disable.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot connectors › Your connections › connector › Enable/disable data source <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users or groups get an individual connector (staged rollout)</strong><br><small>Group</small><br><small class="controls__note">Limits a connector to specific users or Microsoft Entra ID groups, within the User access population.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot connectors › Your connections › Staged rollout › Add staging <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Tool-level and connector-level blocking</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft describes this as Tools block / unblock for tool-level and connector-level blocking of federated connectors.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -200,7 +219,9 @@ To manage federated connectors, Microsoft's management page says you need the Gl
 
 Settings combine as follows: a setting on an individual connector takes precedence over the bulk **Agent and plugin access** setting, and **User access** always applies. Clearing a publisher type sets that type's connectors' staged rollout to **No users**; individual connectors can then be turned on from **Your connections**. Changes can take up to 10 minutes to take effect.
 
-No row gives an API because Microsoft Learn documents no API for these connector settings at the time of writing (November 2026). Microsoft documents no setting specific to the HubSpot connector beyond the connector-level ones listed. Audit of connector activity is in Microsoft Purview, which Microsoft's overview page names without giving a path.
+Preview Microsoft Graph TCM (Tenant Configuration Management) automation is documented for publisher-type access and User access; connector-level enable/disable, staging and tool blocking APIs are not yet documented at the time of writing (December 2026). Both API rows create a configuration monitor in mode applyOnce with a baseline resource at resourceVersion 1: microsoft.agent.allowedagenttypes, whose properties.valueObject sets areMicrosoftAppsAllowed, areTenantScopedAppsAllowed or areISVAppsAllowed; and microsoft.agent.useraccess, whose properties.valueObject.userAssignmentCategory accepts everyone or noOne. Specific users or groups are not documented in the useraccess resource schema. The calling app needs delegated ConfigurationMonitoring.ReadWrite.All, the TCM service principal needs delegated CopilotPolicySettings.ReadWrite, and the signed-in user needs AI Administrator. TCM is available only in the global service, not in national clouds.
+
+Microsoft documents no setting specific to the HubSpot connector beyond the connector-level ones listed. Audit of connector activity is in Microsoft Purview, which Microsoft's overview page names without giving a path.
 
 ## Open questions
 
@@ -214,9 +235,9 @@ cost: Low. The connector needs a Microsoft 365 Copilot add-on licence (or Micros
 impact: Medium. Sales, marketing and other HubSpot users with a Copilot licence notice it in Researcher's Sources menu; admins see a new connector in Your connections.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls: no API paragraph / absence: Microsoft documents no automation for publisher-type Agent and plugin access. | Found: These resources also support remediation and applyOnce. areISVAppsAllowed | Write | Boolean areMicrosoftAppsAllowed | Write | Boolean areTenantScopedAppsAllowed | Write | Boolean | Fix: Replace controls[0].api with kind graph, call 'POST /beta/admin/configurationManagement/configurationMonitors', docs https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. Add to its note: 'Preview TCM automation uses mode applyOnce and a baseline resourceType microsoft.agent.allowedagenttypes, resourceVersion 1; properties.valueObject sets areMicrosoftAppsAllowed, areTenantScopedAppsAllowed or areISVAppsAllowed. It requires delegated ConfigurationMonitoring.ReadWrite.All for the caller, delegated CopilotPolicySettings.ReadWrite for the TCM service principal, and AI Administrator for the signed-in user; TCM is global-service only.' Cite https://learn.microsoft.com/graph/utcm-agent-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Replace the blanket no-API paragraph with 'Preview Microsoft Graph TCM automation is documented for publisher-type access and User access; connector-level enable/disable, staging and tool blocking APIs are not yet documented.' | Source: https://learn.microsoft.com/graph/utcm-agent-resources#allowedagenttypes-resource-type
-- [contradicted, blocker] controls[1].api; Governance controls: no API paragraph / absence: Microsoft documents no automation for tenant-wide User access. | Found: AgentUserAccessValueObject userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne | Fix: Replace controls[1].api with kind graph, call 'POST /beta/admin/configurationManagement/configurationMonitors', docs https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. Add to its note: 'Preview TCM automation uses mode applyOnce and baseline resourceType microsoft.agent.useraccess, resourceVersion 1; properties.valueObject.userAssignmentCategory accepts everyone or noOne. Specific users or groups are not documented in this resource schema. It requires delegated ConfigurationMonitoring.ReadWrite.All for the caller, delegated CopilotPolicySettings.ReadWrite for the TCM service principal, and AI Administrator for the signed-in user; TCM is global-service only.' Cite https://learn.microsoft.com/graph/utcm-agent-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Apply the blanket no-API paragraph replacement given for publisher-type access. | Source: https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].api / command: POST /beta/admin/configurationManagement/configurationMonitors can apply a publisher-type baseline using applyOnce and microsoft.agent.allowedagenttypes. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... Create a new configurationMonitor object ... applies a desired-state baseline once in applyOnce mode. | Fix: Append to controls[0].note: 'The request body sets mode to applyOnce; baseline.resources includes a microsoft.agent.allowedagenttypes resource whose properties.valueObject sets areMicrosoftAppsAllowed, areTenantScopedAppsAllowed or areISVAppsAllowed.' These properties are documented at https://learn.microsoft.com/graph/utcm-agent-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[1].api / command: POST /beta/admin/configurationManagement/configurationMonitors can apply User access using applyOnce and microsoft.agent.useraccess. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors ... Create a new configurationMonitor object ... applies a desired-state baseline once in applyOnce mode. | Fix: Append to controls[1].note: 'The request body sets mode to applyOnce; baseline.resources includes a microsoft.agent.useraccess resource whose properties.valueObject.userAssignmentCategory accepts everyone or noOne.' This property is documented at https://learn.microsoft.com/graph/utcm-agent-resources. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

@@ -126,19 +126,23 @@ changes:
     note: "Corrected after the independent check: admin role wording, availability timing (up to six days in rare cases), member app management wording, the -IsBlocked call, the no-switch row narrowed, Planner tab disagreement noted, and action set to review."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Corrected after the independent check: added that, until a tenant is migrated to unified app management, blocked-app and org-wide app settings must be kept in sync between Teams admin center and the Integrated apps page in Microsoft 365 admin center."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 73
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "be18a5178d9c9f46d876a2859b0254bb"
+  contradicted: 2
+  attempts: 3
+  hash: "85906665c170ff1842a06759d0ecaa35"
 ---
 
 ## What's changing
@@ -194,7 +198,7 @@ If nobody acts, private channel owners can add apps that support private channel
 
 ### Before rollout
 - List the apps available to **Everyone** in Teams admin center > Teams apps > Manage apps, and mark those that should not reach channels holding confidential content.
-- Restrict those apps to specific users or groups with **Edit availability**, or block them, so private channel owners cannot add them for everyone.
+- Restrict those apps to specific users or groups with **Edit availability**, or block them, so private channel owners cannot add them for everyone. Until your tenant is migrated to unified app management, keep blocked-app and org-wide app settings synchronised between Teams admin center and the **Integrated apps** page in Microsoft 365 admin center; after migration, apps can be allowed or blocked in either centre.
 - Decide who may create private channels with the **Create private channels** setting in Teams policies, because private channel owners are the people who add apps.
 
 ### At rollout
@@ -221,7 +225,7 @@ If nobody acts, private channel owners can add apps that support private channel
 </tbody>
 </table>
 
-Use the Teams Administrator role for app governance; some higher-privilege admin roles can also perform these tasks, but Microsoft recommends the lower-privilege role where possible. The app allow, block and availability rows apply across Teams; the private channel creation row specifically controls who may create private channels, and the audit row monitors events. Allow, block and availability decide whether a user can use an app anywhere in Teams, and a private channel owner adds apps from those installed for the team. **Specific users or groups** excludes guests even when assigned; **Everyone** includes them. Availability changes take up to 24 hours to take effect; in rare cases, changes might take up to six days to reflect in the client. Teams policy changes may take 24 hours. Microsoft's audit page says app events from private channels are logged as they are in standard channels. See [/concepts/app-management/](/concepts/app-management/) and [/concepts/auditing/](/concepts/auditing/).
+Use the Teams Administrator role for app governance; some higher-privilege admin roles can also perform these tasks, but Microsoft recommends the lower-privilege role where possible. The app allow, block and availability rows apply across Teams; the private channel creation row specifically controls who may create private channels, and the audit row monitors events. Allow, block and availability decide whether a user can use an app anywhere in Teams, and a private channel owner adds apps from those installed for the team. Until your tenant is migrated to unified app management, keep blocked-app and org-wide app settings synchronised between Teams admin center and the **Integrated apps** page in Microsoft 365 admin center; after migration, apps can be allowed or blocked in either centre ([Microsoft Learn](https://learn.microsoft.com/microsoftteams/manage-apps)). **Specific users or groups** excludes guests even when assigned; **Everyone** includes them. Availability changes take up to 24 hours to take effect; in rare cases, changes might take up to six days to reflect in the client. Teams policy changes may take 24 hours. Microsoft's audit page says app events from private channels are logged as they are in standard channels. See [/concepts/app-management/](/concepts/app-management/) and [/concepts/auditing/](/concepts/auditing/).
 
 ## Open questions
 
@@ -239,5 +243,7 @@ impact: Medium. Private channel owners and members notice: owners can add apps t
 <!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: Before rollout, second bullet; Governance controls / applicability: The Before rollout instructions prescribe restricting or blocking apps in Teams admin center to prevent owner access, without qualifying this by unified app management migration status. | Found: Until your tenant is migrated to unified app management, ensure that the settings in both admin centers, such as blocked apps or org-wide app settings, remain synchronized. This measure prevents unexpected disruptions or issues with agent and app functionality. | Fix: Add this qualification to the second Before rollout bullet and the Governance controls notes: 'Until your tenant is migrated to unified app management, keep blocked-app and org-wide app settings synchronized between Teams admin center and the Integrated apps page in Microsoft 365 admin center; after migration, apps can be allowed or blocked in either centre.' Cite https://learn.microsoft.com/microsoftteams/manage-apps. Keep the existing control paths and calls unchanged. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
+- [contradicted, blocker] controls[0].ui; Governance controls; Governance guidance: Before rollout / admin-path: Teams admin center > Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to is presented without an app centric management prerequisite. | Found: All organizations don't have the app centric management feature available. ... If you see policies on the permission policies page, continue to use app permission policies or migrate to this feature on your own. | Fix: Keep the route, whose labels and order are documented, but prepend to controls[0].note and the Before rollout availability instruction: 'Requires app centric management. If your tenant still shows app permission policies, continue using those policies or migrate to app centric management before using Edit availability.' Cite https://learn.microsoft.com/microsoftteams/app-centric-management. App centric management migration is distinct from the existing unified app management caveat. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks administrators to synchronize org-wide app settings, but the controls table has no row for those settings. | Found: keep blocked-app and org-wide app settings synchronised ... Controls rows: app user/group availability; individual app allow/block; feature-wide switch absence; private-channel creation; audit search. | Fix: The Before rollout synchronization step names org-wide app settings, which have no corresponding controls-table row. Do not add a new row as part of this correction; this is a checklist/table coverage finding, not a challenge to Microsoft's synchronization requirement.
 -->

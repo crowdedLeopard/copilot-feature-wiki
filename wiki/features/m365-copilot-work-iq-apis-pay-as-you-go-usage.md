@@ -65,7 +65,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list"
     kind: "learn"
 videos: []
-related: ["work-iq","spending-policies","copilot-credits","m365-copilot-work-iq-apis-unified-rest-endpoint-for-agents-and-workflows"]
+related: ["work-iq","spending-policies","copilot-credits"]
 controls:
   - governs: "Whether a spending policy covers Work IQ API for custom apps and agents"
     scope: "tenant"
@@ -77,7 +77,7 @@ controls:
       kind: "graph"
       call: "PATCH /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings/{serviceId}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update"
-    note: "The request body sets state; disabling the last enabled service returns 409 atLeastOneServiceRequired. Delegated only; needs CopilotCostManagement-Policy.ReadWrite.All. Applies per policy."
+    note: "The request body sets state; disabling the last enabled service returns 409 atLeastOneServiceRequired. Supports delegated and application permissions; needs CopilotCostManagement-Policy.ReadWrite.All. Applies per policy."
   - governs: "Monthly policy limit and per-user limit for Copilot Credits"
     scope: "group"
     ui:
@@ -88,7 +88,7 @@ controls:
       kind: "graph"
       call: "PATCH /beta/copilot/costManagement/spendingPolicies/{id}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update"
-    note: "The request body sets periodLimit and perUserLimit. Limits do not reserve credits. Delegated only; needs CopilotCostManagement-Policy.ReadWrite.All."
+    note: "The request body sets periodLimit and perUserLimit. Limits do not reserve credits. Supports delegated and application permissions; needs CopilotCostManagement-Policy.ReadWrite.All."
   - governs: "Where Copilot Credit consumption by service is reviewed"
     scope: "tenant"
     ui:
@@ -102,7 +102,7 @@ controls:
     note: "Read-only report; it changes no setting. The reference example uses startDate and endDate query parameters."
 confidence: "high"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-06"
 roadmapModified: "2026-09-21T23:04:49"
 changes:
   - date: "2026-11-23"
@@ -119,19 +119,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 121 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Correction: the two spending-policy write APIs support application as well as delegated permissions; overlapping-policy selection order spelled out; billing-method check removed from the checklist."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 117 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 121
-  confirmed: 118
+  claims: 117
+  confirmed: 117
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "2c70050eaea7af031b2f028992465b9c"
+  contradicted: 0
+  attempts: 0
+  hash: "819551ee4e14653ab552dcaad644ba0b"
 ---
 
 ## What's changing
@@ -201,7 +205,7 @@ A fixed credit rate for a Chat API or Context API request is not part of the ann
 
 ### After rollout
 - Review credit consumption by service and user on the Consumption tab, or by service through the Cost Management service usage report API, and tune limits.
-- Investigate `QuotaExhausted` errors by checking the policy's service selection, limits and billing method.
+- Investigate `QuotaExhausted` errors by checking the policy's service selection and limits.
 
 ## Governance controls
 
@@ -210,15 +214,15 @@ A fixed credit rate for a Chat API or Context API request is not part of the ann
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a spending policy covers Work IQ API for custom apps and agents</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets state; disabling the last enabled service returns 409 atLeastOneServiceRequired. Delegated only; needs CopilotCostManagement-Policy.ReadWrite.All. Applies per policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Agents and services <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings/{serviceId}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Monthly policy limit and per-user limit for Copilot Credits</strong><br><small>Group</small><br><small class="controls__note">The request body sets periodLimit and perUserLimit. Limits do not reserve credits. Delegated only; needs CopilotCostManagement-Policy.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a spending policy covers Work IQ API for custom apps and agents</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets state; disabling the last enabled service returns 409 atLeastOneServiceRequired. Supports delegated and application permissions; needs CopilotCostManagement-Policy.ReadWrite.All. Applies per policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Agents and services <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings/{serviceId}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Monthly policy limit and per-user limit for Copilot Credits</strong><br><small>Group</small><br><small class="controls__note">The request body sets periodLimit and perUserLimit. Limits do not reserve credits. Supports delegated and application permissions; needs CopilotCostManagement-Policy.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Where Copilot Credit consumption by service is reviewed</strong><br><small>Tenant</small><br><small class="controls__note">Read-only report; it changes no setting. The reference example uses startDate and endDate query parameters.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management › Consumption <a href="https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET /beta/copilot/costManagement/usageReports/serviceUsageRecords</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 All three rows are Copilot Credits controls. They decide who may consume Work IQ API credits and how much, and where to read what was spent.
 
-Excluding Work IQ API from one policy does not exclude it from other policies, including the default policy, so review every policy that covers the user. If a user is in several policies for the same service, the policy with the highest per-user limit applies, and settings from other policies are not combined. Learn marks the Graph calls as `/beta`. These beta APIs are subject to change and are not supported for production applications. The two write operations are delegated only and require `CopilotCostManagement-Policy.ReadWrite.All`. The service usage report supports delegated and application permissions, with `CopilotCostManagement-Reports.Read.All` as its least-privileged permission.
+Excluding Work IQ API from one policy does not exclude it from other policies, including the default policy, so review every policy that covers the user. For the same service, the policy with the highest per-user limit applies; a policy without a per-user limit uses its overall policy limit for this comparison. Ties go to the largest overall policy limit, then the most recently created policy. The chosen policy applies in full and settings from other policies are not combined. Learn marks the Graph calls as `/beta`. These beta APIs are subject to change and are not supported for production applications. The two write operations support delegated and application permissions and require `CopilotCostManagement-Policy.ReadWrite.All`. The service usage report supports delegated and application permissions, with `CopilotCostManagement-Reports.Read.All` as its least-privileged permission.
 
 ## Open questions
 
@@ -229,14 +233,4 @@ Excluding Work IQ API from one policy does not exclude it from other policies, i
 risk: Medium. Apps that call Work IQ run as a signed-in user and reach that user's Microsoft 365 data, and every call draws shared Copilot Credits. Spending policies and limits cover the spend, but someone has to set them.
 cost: Variable. Work IQ API use is metered in Copilot Credits, with no separate subscription, SKU or per-user licence. Tool API calls are 0.1 credits each; Chat and Context charges vary by scenario.
 impact: Low. Developers who build against the endpoints and the billing administrators who fund them notice it. The roadmap description describes no end-user change. Microsoft says customers using Work IQ API through custom or third-party agents need administrators to configure billing and access to continue using those solutions.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Governance controls / role: The service-setting write operation is delegated only. | Found: Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | Fix: Replace 'Delegated only' in controls[0].note and its rendered row with 'Supports delegated and application permissions'. Replace the prose sentence about both writes with: 'The two write operations support delegated and application permissions and require CopilotCostManagement-Policy.ReadWrite.All.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update
-- [contradicted, blocker] controls[1].note; Governance controls / role: The policy write operation is delegated only. | Found: Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | Fix: Replace 'Delegated only' in controls[1].note and its rendered row with 'Supports delegated and application permissions'. The prose should say: 'The two write operations support delegated and application permissions and require CopilotCostManagement-Policy.ReadWrite.All.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: final paragraph / behaviour: For overlapping policies for the same service, the policy with the highest per-user limit applies. | Found: 1. Highest per-user limit 2. If tied, the largest overall policy limit 3. If still tied, the most recently created policy. If a policy doesn't have a per-user limit set, the system uses its overall policy limit as the per-user value for this comparison. | Fix: Replace the policy-selection sentence with: 'For the same service, the policy with the highest per-user limit applies; a policy without a per-user limit uses its overall policy limit for this comparison. Ties go to the largest overall policy limit, then the most recently created policy. The chosen policy applies in full and settings from other policies are not combined.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks administrators to check the billing method, but the controls table has no billing-method row. | Found: Investigate `QuotaExhausted` errors by checking the policy's service selection, limits and billing method. | The table covers service selection, spending limits and consumption reports, not billing methods. | Fix: Replace the After rollout bullet with: 'Investigate `QuotaExhausted` errors by checking the policy's service selection and limits.' Do not add a controls-table row.
 -->

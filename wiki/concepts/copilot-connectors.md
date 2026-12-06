@@ -127,14 +127,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 127 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 126 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 141 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 126
-  confirmed: 126
+  claims: 141
+  confirmed: 141
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -220,10 +222,10 @@ The Graph connections API manages only connections you created or were authorise
 - Is an API for per-connector enable, disable and staged rollout, or for **Copilot Visibility**, planned? Not yet documented.
 - What is the item quota for a connection and for the tenant, and where is consumption shown?
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[6].ui; Governance controls table; What to check / admin-path: The usage report is at Microsoft 365 admin center > Reports > Usage > Microsoft Copilot > Connectors. | Found: On the Usage page, under Reports, select Microsoft Copilot, and then select Connectors. | Fix: Set controls[6].ui.path and the rendered path to 'Reports > Usage > Reports > Microsoft Copilot > Connectors' to include the Reports heading within Usage. The existing selectable steps are correct. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage
-- [supported, minor] Governance controls: configuring and deploying roles / role: Configuring and deploying connectors requires the AI administrator role. | Found: To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center. | Fix: Replace the clause with 'The prerequisites page requires AI administrator to configure and deploy connectors; the custom federated setup page instead permits Global Administrator or AI Administrator.' The differing guidance is at https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors, already cited. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
-- [supported, minor] What it is: distinction from Power Platform connectors; sources / behaviour: The distinction from Power Platform connectors is supported by a Microsoft page missing from the sources. | Found: This model is distinct from indexing content with a synced Copilot connector or retrieving it through a federated Copilot connector. | Fix: Add https://learn.microsoft.com/plugins/plugin-type-connectors to sources with the title 'Copilot connectors as plugin capabilities'. | Source: https://learn.microsoft.com/plugins/plugin-type-connectors
+- [supported, minor] What it is: distinction from Power Platform connectors; sources / behaviour: Synced and federated Copilot connectors are distinct from Power Platform connectors. | Found: This model is distinct from indexing content with a synced Copilot connector or retrieving it through a federated Copilot connector. | Fix: Add https://learn.microsoft.com/plugins/plugin-type-connectors to sources with the title 'Copilot connectors as plugin capabilities'; it supports the existing distinction from Power Platform connectors. | Source: https://learn.microsoft.com/plugins/plugin-type-connectors
+- [supported, minor] controls[6].ui; Governance controls table; What to check / admin-path: The usage report is at Microsoft 365 admin center > Reports > Usage > Microsoft Copilot > Connectors. | Found: On the Usage page, under Reports, select Microsoft Copilot, and then select Connectors. | Fix: Set controls[6].ui.path and the rendered path to 'Reports > Usage > Reports > Microsoft Copilot > Connectors' to include the Reports heading within Usage. The printed selectable steps are correct. | Source: https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-connectors-usage
+- [supported, minor] Governance controls: configuring and deploying roles / role: Configuring and deploying Copilot connectors requires AI administrator. | Found: To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center. | Fix: Replace the clause with 'The prerequisites page requires AI administrator to configure and deploy connectors; the custom federated setup page instead permits Global Administrator or AI Administrator.' The differing guidance is at https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors, already cited. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites
 -->

@@ -102,10 +102,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-06"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -211,9 +213,10 @@ cost: Low. The only cost the sources show is admin and helpdesk time for communi
 impact: Medium. Users who save passwords in Edge get a new right-click entry without admin action; administrators get no new setting for it.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls table / applicability: PasswordManagerEnabled is not documented as governing this option. | Found: If you disable this policy, users can't save and add new passwords, but they can still use previously saved passwords. | Fix: Remove 'Not documented as governing this option.' from controls[0].note and the matching table note. Retain 'Existing policy. When disabled, users can still use previously saved passwords.' The policy reference gives this reach, and the cited Beta notes say existing password management policies continue to apply. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerenabled
-- [supported, minor] controls[2].governs, note; Risk assessment: Security & identity; Governance guidance / behaviour: WithDevicePassword requires device authentication to prove identity before saved-password autofill. | Found: If you set this policy to 'WithDevicePassword', users have to enter their device password (or preferred mode of authentication under Windows) to prove their identity before their password is autofilled. ... 'Ask permission once per browsing session' by default. | Fix: Add to controls[2].note and its matching table note: 'The authentication prompt defaults to Ask permission once per browsing session; users can change it to Always ask permission.' This qualification is documented at https://learn.microsoft.com/deployedge/microsoft-edge-policies/primarypasswordsetting. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/primarypasswordsetting
+- [supported, minor] front matter: defaultState; Why it matters; rationale: impact / default: The option reaches its intended users without admin action, so the default state is on. | Found: No configuration is required, and existing password management policies continue to apply. **Note:** This is a controlled feature rollout. If you don't see this change, check back as we continue the rollout. | Fix: Retain defaultState: on. Add after the release-notes description in What's changing: 'Microsoft notes that this is a controlled feature rollout, so the option may not appear immediately for every user on that version.' | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel
+- [supported, minor] controls[0].note; Governance controls table / applicability: PasswordManagerEnabled is not documented as governing this option. | Found: If you disable this policy, users can't save and add new passwords, but they can still use previously saved passwords. | Fix: Remove 'Not documented as governing this option.' from controls[0].note and the matching table note. Retain 'Existing policy. When disabled, users can still use previously saved passwords.' The Beta notes already state that existing password management policies continue to apply. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerenabled
+- [supported, minor] controls[2].governs, note; Risk assessment: Security & identity; Governance controls table / behaviour: PrimaryPasswordSetting set to WithDevicePassword requires device authentication before saved-password autofill. | Found: If you set this policy to 'WithDevicePassword', users have to enter their device password (or preferred mode of authentication under Windows) to prove their identity before their password is autofilled. | Fix: Add to controls[2].note and the matching table note: 'The authentication prompt defaults to Ask permission once per browsing session; users can change it to Always ask permission.' This qualification is stated at https://learn.microsoft.com/deployedge/microsoft-edge-policies/primarypasswordsetting. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/primarypasswordsetting
 -->

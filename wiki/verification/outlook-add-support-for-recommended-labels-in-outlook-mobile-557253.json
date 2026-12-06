@@ -1,0 +1,789 @@
+{
+  "slug": "outlook-add-support-for-recommended-labels-in-outlook-mobile-557253",
+  "roadmapId": 557253,
+  "title": "Outlook for iOS: recommended and automatic sensitivity labels when composing email",
+  "status": "verified-with-gaps",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 58,
+    "confirmed": 56,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "The briefing passes: the roadmap facts, licensing and published label controls are supported, and it explicitly reports Learn's conflicting mobile availability table. Remove the unsubstantiated assurance that identity does not change; clarify the publishing wizard's remaining steps and narrow checklist references to controls absent from the table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "record",
+      "claim": "Outlook on iOS supports recommending or automatically applying sensitivity labels while composing email.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When composing an email on your mobile device, Outlook can recommend or automatically apply an appropriate sensitivity label",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "Sensitive information in the message triggers the configured automatic or recommended labeling policies.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "if your organization’s automatic or recommended labeling policies are enabled by admins and the message contains sensitive information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: defaultState; What's changing; rationale: risk",
+      "type": "default",
+      "claim": "The capability requires automatic or recommended labeling policies enabled by administrators, recorded as admin-opt-in.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "if your organization’s automatic or recommended labeling policies are enabled by admins",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "A recommended label produces a prompt to review and apply the suggested label.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "For recommended labels, you’ll see a prompt to review and apply the suggested label",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Automatic labels are applied without the user taking action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "automatic labels will be applied without needing any action from you.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing; changes",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; title; What's changing; Scope",
+      "type": "record",
+      "claim": "This roadmap item is for iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The corresponding Android feature is roadmap item 557254.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Android record: \"id\": 557254; \"title\": \"Outlook: Add support for Recommended Labels in Outlook mobile\"; \"platforms\": [\"Android\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Android roadmap item 557254 is also Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Android record 557254: \"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Android roadmap item 557254 has the same April CY2026 target.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Android record 557254: \"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Governance controls",
+      "type": "applicability",
+      "claim": "Labeling during email composition is the client-side method of Purview auto-labeling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "Client-side labeling when users edit documents or compose (also reply or forward) emails: Use a label that's configured for auto-labeling for files and emails (includes Word, Excel, PowerPoint, and Outlook).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn describes client-side labeling when users compose, reply to or forward email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "Client-side labeling when users edit documents or compose (also reply or forward) emails",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; controls[0].note",
+      "type": "applicability",
+      "claim": "The client-side label setting covers Word, Excel, PowerPoint and Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "Use a label that's configured for auto-labeling for files and emails (includes Word, Excel, PowerPoint, and Outlook).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Learn says users can accept or reject the label in both recommended and automatic client-side labeling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "This method supports recommending a label to users, as well as automatically applying a label. But in both cases, the user decides whether to accept or reject the label, to help ensure the correct labeling of content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Automatic client-side labeling does not replace an automatically applied higher-sensitivity label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "You can't use automatic labeling for documents and emails that were previously manually labeled, or previously automatically labeled with a higher sensitivity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Automatic client-side labeling does not apply to manually labeled email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "You can't use automatic labeling for documents and emails that were previously manually labeled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Recommended labeling does not prompt when email already has a higher-sensitivity label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "You can't use recommended labeling for documents or emails that were previously labeled with a higher sensitivity. When the content's already labeled with a higher sensitivity, the user won't see the prompt with the recommendation and policy tip.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Scope; Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "Learn's Outlook capabilities table still marks automatic email labeling using sensitive info types as Not available on iOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "| Apply a sensitivity label to emails automatically - Using sensitive info types | Current Channel: 2009+ Monthly Enterprise Channel: 2009+ Semi-Annual Enterprise Channel: 2102+ | 16.44+ | Not available | Not available | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Learn's Outlook capabilities table still marks automatic email labeling using trainable classifiers as Not available on iOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+      "quote": "| Apply a sensitivity label to emails automatically - Using trainable classifiers | Current Channel: 2105+ Monthly Enterprise Channel: 2105+ Semi-Annual Enterprise Channel: 2108+ | 16.49+ | Not available | Not available | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope; Governance guidance: At rollout; Open questions",
+      "type": "absence",
+      "claim": "A minimum Outlook for iOS build for this automatic-labeling capability is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS automatic label version; Outlook iOS auto-labeling recommended labels minimum version. Opened Minimum versions for sensitivity labels in Office apps; read Outlook mobile release-note search excerpts. No minimum for this capability was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "This capability does not apply labels in a tenant with no automatic or recommended labeling policy enabled.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Outlook can recommend or automatically apply an appropriate sensitivity label if your organization’s automatic or recommended labeling policies are enabled by admins",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "The existing client-side label conditions are the policies governing this iOS capability rather than a separately documented mobile policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "Use a label that's configured for auto-labeling for files and emails (includes Word, Excel, PowerPoint, and Outlook).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft's default client-side auto-labeling configuration recommends a sensitivity label when credit card numbers are detected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/default-sensitivity-labels-policies",
+      "quote": "The default client-side auto-labeling configuration automatically recommends users apply a sensitivity label when we detect credit card numbers in documents or emails they’re working with.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "For Outlook on iOS and Android, label encryption is performed in Exchange Online transport after sending, not in the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/sensitive-labeling-and-protection-outlook-for-ios-android",
+      "quote": "With Outlook for iOS and Android, encryption occurs within Exchange Online transport after the message is sent from the sender, prior to recipient delivery. Encryption does not occur within the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "applicability",
+      "claim": "Sensitivity labels in Outlook on iOS and Android require mailboxes hosted in Exchange Online and do not support on-premises mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "For Outlook for Windows, Outlook for iOS and Android, Outlook on the web, and new Outlook for Windows, the mailbox must be hosted in Exchange Online. Sensitivity labels aren't supported for mailboxes that are hosted on-premises.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Risk assessment: Data exposure and Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Applying a configured sensitivity label can protect the message with encryption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/sensitive-labeling-and-protection-outlook-for-ios-android",
+      "quote": "Sensitivity labels can also be configured to protect messages with access restrictions or encryption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The change makes no change to identity.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook mobile recommended sensitivity labels identity authentication changes. Opened Sensitivity labeling and protection in Outlook for iOS and Android and Manage sensitivity labels in Office apps. Neither states that this change has no identity effect.",
+      "severity": "major",
+      "fix": "Remove 'No change to identity.' Keep the separately supported Exchange Online mailbox and transport-encryption statements."
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Learn warns that auto-labeling for Office apps might not trigger when mandatory labeling is also used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "Because of a timing issue, auto-labeling for Office apps might not trigger if you also use mandatory labeling.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Client-side auto-labeling is included with Microsoft 365 E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "| Client-side auto-labeling (Office apps) | Sensitivity label configuration → Auto-labeling for files and emails page | Microsoft 365 E5, Microsoft 365 E5 Compliance, Microsoft 365 E5 Information Protection & Governance, Azure Information Protection Premium P2 (standalone) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Client-side auto-labeling is included with Microsoft 365 E5 Compliance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "| Client-side auto-labeling (Office apps) | Sensitivity label configuration → Auto-labeling for files and emails page | Microsoft 365 E5, Microsoft 365 E5 Compliance, Microsoft 365 E5 Information Protection & Governance, Azure Information Protection Premium P2 (standalone) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Client-side auto-labeling is included with Microsoft 365 E5 Information Protection & Governance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "| Client-side auto-labeling (Office apps) | Sensitivity label configuration → Auto-labeling for files and emails page | Microsoft 365 E5, Microsoft 365 E5 Compliance, Microsoft 365 E5 Information Protection & Governance, Azure Information Protection Premium P2 (standalone) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Client-side auto-labeling is included with Azure Information Protection Premium P2 (standalone).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "| Client-side auto-labeling (Office apps) | Sensitivity label configuration → Auto-labeling for files and emails page | Microsoft 365 E5, Microsoft 365 E5 Compliance, Microsoft 365 E5 Information Protection & Governance, Azure Information Protection Premium P2 (standalone) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "E3 manual-labeling entitlement does not include automatic labeling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "You have E3 or Business Premium. Manual labeling entitlement doesn't include automatic labeling. Check the feature matrix for an eligible subscription or add-on for the labeling method you intend to use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Business Premium manual-labeling entitlement does not include automatic labeling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "You have E3 or Business Premium. Manual labeling entitlement doesn't include automatic labeling.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "Sensitivity-label entitlement is per-user and depends on the features used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
+      "quote": "A number of different per-user subscriptions support sensitivity labels for Microsoft 365 apps and services, and the licensing requirements for users depend on the features you use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No separate license specific to Outlook mobile auto-labeling is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile auto-labeling licensing price; sensitivity labels Outlook mobile client-side automatic recommended labeling licensing pricing. Opened Automatically apply a sensitivity label and Get started with sensitivity labels; found the Office-app entitlement, not a mobile-specific license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No price specific to Outlook mobile auto-labeling is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile auto-labeling licensing price; sensitivity labels Outlook mobile client-side automatic recommended labeling licensing pricing. Opened Automatically apply a sensitivity label and Get started with sensitivity labels; neither states a mobile-specific price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels > label > Edit label > Auto-labeling for files and emails reaches the label's client-side auto-labeling configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "The auto-labeling settings for Office apps are available when you create or edit a sensitivity label. As you move through the configuration, you see the Auto-labeling for files and emails page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-Label -Identity <label> -Conditions <conditions> modifies a sensitivity label's client-side automatic-labeling conditions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label?view=exchange-ps",
+      "quote": "Use the Set-Label cmdlet to modify sensitivity labels in your organization. The Conditions parameter is used for automatic labeling of files and email for data in use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].ui; controls[1].note; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft Purview portal > Solutions > Information Protection > Publishing policies > Publish label starts Create policy, where users and groups are selected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "Sign in to the Microsoft Purview portal > Solutions > Information Protection > Publishing policies. On the Label policies page, select Publish label to start the Create policy configuration.",
+      "severity": "minor",
+      "fix": "The path is correct but stops at the start of the wizard. Keep it and replace the note with 'Publish label opens Create policy. On Choose sensitivity labels to publish, select the Choose sensitivity labels to publish link, select labels, and select Add. Choose administrative units on Assign admin units if applicable, then follow the configuration prompts to select users and groups and complete the policy.' These remaining steps are documented at https://learn.microsoft.com/purview/create-sensitivity-labels."
+    },
+    {
+      "n": 45,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-LabelPolicy -Identity <policy> -AddExchangeLocation <mailbox> adds a mailbox to a label policy's included mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy?view=exchange-ps",
+      "quote": "The AddExchangeLocation parameter specifies the mailboxes to add to the list of included mailboxes when you aren't using the value All for the ExchangeLocation parameter. A valid value is a mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].note; Scope; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "The label's scope must include Emails to automatically label email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "Make sure the label scope Files & other data assets is selected to auto-label documents, and Emails is selected to auto-label emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].note; Scope",
+      "type": "applicability",
+      "claim": "Labels must be published through a label policy to be available in apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "Until you publish your labels, they won't be available to select in apps or for services. To publish the labels, they must be added to a label policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].governs; controls[1].note; Scope: Users",
+      "type": "applicability",
+      "claim": "Label publishing policies select the users and groups receiving labels and their policy settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "As part of the label policy, you select users and groups to have sensitivity labels and label policy settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].ui; controls[2].api; Why it matters; Governance controls table",
+      "type": "absence",
+      "claim": "A separate UI or automation switch restricting recommended and automatic labeling to Outlook on iOS is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS disable automatic recommended sensitivity labels app configuration; Set-Label iOS automatic recommended labeling. Opened Outlook app configuration, Set-Label and Office-app labeling references; no iOS-specific switch was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].note; Governance controls",
+      "type": "absence",
+      "claim": "The Outlook mobile app-configuration reference lists mandatory labeling, but no key for recommended or automatic labeling.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS disable automatic recommended sensitivity labels app configuration. Searched Deploying Outlook for iOS and Android app configuration settings for label/Label; only Louder Mandatory labeling was listed, not an automatic/recommended-labeling key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Sensitive-info-type conditions can be refined by instance count and match accuracy in the auto-labeling configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "Similarly to when you configure DLP policies, you can then refine your condition by changing the instance count and match accuracy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Editing a published label does not require republishing it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "If you edit a label that's already published by using a label policy, no extra steps are needed when you finish the configuration. For example, you don't need to add it to a new label policy for the changes to become available to the same users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Learn says to allow up to 24 hours for edits to a published label to replicate to apps and services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "However, allow up to 24 hours for the changes to replicate to all apps and services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls; controls[2].note",
+      "type": "behaviour",
+      "claim": "com.microsoft.outlook.Mail.LouderMandatoryLabelEnabled moves the Outlook mobile mandatory-label prompt from sending to initial composition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Instead of prompting for a label on send when mandatory labeling is configuring for emails, this configuration results in prompting for a label when a user first composes a message. | com.microsoft.outlook.Mail.LouderMandatoryLabelEnabled | true |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The interaction between Louder Mandatory labeling and the iOS automatic-labeling timing issue is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook LouderMandatoryLabelEnabled auto-labeling interaction identity. Opened Manage sensitivity labels in Office apps, Automatically apply a sensitivity label, and Outlook app configuration; they describe the timing issue and key separately, not their interaction on iOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance guidance: Before rollout and At rollout",
+      "type": "consistency",
+      "claim": "Every control the governance checklist asks the reader to inspect has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Check which auto-applied labels add encryption' and 'Test users whose label policy also requires a label'. Table: automatic-labeling conditions, publishing-policy recipients, and a missing iOS-only switch; no encryption or mandatory-labeling control.",
+      "severity": "minor",
+      "fix": "Do not add control rows. Replace the encryption checklist bullet with 'Confirm with a test send from iOS that intended recipients can open messages carrying the expected label.' Replace the mandatory-labeling checklist bullet with 'Test missing or delayed auto-labeling prompts on iOS.'"
+    },
+    {
+      "n": 57,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-06-09T20:46:16.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-09T20:46:16\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Applying a configured sensitivity label can add content markings to the message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/sensitive-labeling-and-protection-outlook-for-ios-android",
+      "quote": "In addition, sensitivity labels can be configured to mark content by adding a header or footer to the message body.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T14:12:23.449Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=557253",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-versions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/sensitive-labeling-and-protection-outlook-for-ios-android",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/get-started-with-sensitivity-labels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/default-sensitivity-labels-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a label is applied automatically or recommended when email is composed, and on which conditions",
+        "docs": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+        "reachable": true,
+        "segments": [
+          "Solutions",
+          "Information Protection",
+          "Sensitivity labels",
+          "label",
+          "Edit label",
+          "Auto-labeling for files and emails"
+        ],
+        "missing": [
+          "Edit label"
+        ]
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether a label is applied automatically or recommended when email is composed, and on which conditions",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-Label",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users and groups receive the labels and their auto-labeling settings",
+        "docs": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+        "reachable": true,
+        "segments": [
+          "Solutions",
+          "Information Protection",
+          "Publishing policies",
+          "Publish label"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users and groups receive the labels and their auto-labeling settings",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-LabelPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

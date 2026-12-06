@@ -1,0 +1,1005 @@
+{
+  "slug": "data-subject-requests",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Data subject requests (GDPR): how a Microsoft 365 tenant finds, exports and deletes one person's data",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "5 blocking findings (claims 16, 37, 44, 49, 59)"
+    ]
+  },
+  "counts": {
+    "claims": 70,
+    "confirmed": 65,
+    "unconfirmed": 1,
+    "contradicted": 4,
+    "blocker": 5,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the eDiscovery API shown creates a case rather than searching, exporting or deleting content, and the Viva Engage API shown suspends a user unless a deletion parameter is supplied. The page also omits Viva Engage's 14-day erasure window and has not established that the Graph personal-data export is equivalent to the system-generated log export.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "A DSR asks an organisation to provide copies, correction, restriction, deletion or electronic portability of personal data under GDPR.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-data-subject-requests",
+      "quote": "These rights include obtaining copies of their personal data, requesting changes to it, restricting the processing of it, deleting it, or receiving it in an electronic format so they can move it to another controller.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "For most Office 365 services the organisation is the controller and Microsoft is the processor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "In most cases, when users in your organization use Microsoft Office 365 products and services, you're the data controller and Microsoft is the processor.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "The organisation responds directly to the data subject using tenant tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "As a data controller, you're responsible for responding to the data subject directly. To assist you with this, Parts 1-3 of this guide detail the technical capabilities available to your organization to respond to a DSR request.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What it is: How a request is handled",
+      "type": "behaviour",
+      "claim": "Microsoft's DSR guides describe discover, access, rectify, restrict, delete and export steps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-data-subject-requests",
+      "quote": "Discover: ... Access: ... Rectify: ... Restrict: ... Delete: ... Export/Receive (Portability):",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What it is: data/tool table, first row",
+      "type": "applicability",
+      "claim": "eDiscovery searches Exchange Online mailboxes, SharePoint sites and OneDrive accounts, including Groups and Teams locations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "You can use search in eDiscovery to search (and perform other DSR-related actions) across SharePoint sites, OneDrive accounts, and Exchange Online mailboxes (including the sites and mailboxes associated with Microsoft 365 Groups, Microsoft Teams, Assignments and Class Notebook)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is: data/tool table, first row",
+      "type": "behaviour",
+      "claim": "The Office 365 guide uses eDiscovery searches to find data for export or deletion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "This section of the DSR guide provides guidance about how to discover, access, export, and delete data created with these Office 365 applications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What it is: data/tool table, second row; What to check",
+      "type": "behaviour",
+      "claim": "The guide directs administrators to in-app functionality when eDiscovery does not reach the data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "This information helps you decide whether you can use search in eDiscovery or if you need to use the in-app functionality of the application where the data was created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What it is: data/tool table, system-generated logs",
+      "type": "behaviour",
+      "claim": "System-generated logs include usage and diagnostic data about the person.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "Data in system-generated logs includes factual actions conducted within the Microsoft cloud and diagnostic data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What it is: Copilot paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Copilot prompts and generated responses are stored in the user's mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "When a tenant uses Microsoft Copilot for Microsoft 365, the user's mailbox stores the prompt information and the generated responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What it is: Copilot paragraph",
+      "type": "applicability",
+      "claim": "Microsoft directs administrators to eDiscovery for Copilot-related personal data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "Addressing a DSR for Copilot-related personal data means discovering, viewing, exporting, and deleting all personal data in Copilot for Microsoft 365. Administrators can use eDiscovery tools in the Microsoft Purview portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What it is: final paragraph",
+      "type": "applicability",
+      "claim": "Local-computer and on-premises file-server data are outside the Office 365 guide's cloud-data scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "The Office 365 Data Subject Request Guide (this guide) provides guidance for responding to cloud-based data. For guidance for data in your on-premises organization, see GDPR for Office on-premises Servers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft 365 deletion is staged, with deleted items, accounts and sites recoverable for limited periods.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "Usually, a deleted item is recoverable for a limited period before it's permanently removed from the Microsoft cloud with no chance of recovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Why it matters; Risks and limits: Holds beat deletion",
+      "type": "behaviour",
+      "claim": "Holds and retention policies prevent permanent removal of held data, including hard-deleted items that an IT administrator could recover.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "if an item is hard-deleted from a content location that is on hold, the item isn't permanently removed from Office 365. An IT admin could recover the item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Why it matters; Governance controls: Roles",
+      "type": "role",
+      "claim": "Only the tenant administrator can access a user's system-generated logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "The tenant admin is the only person within your organization who can access system-generated logs associated with a particular user's use of Microsoft 365 products and services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Why it matters; Risks and limits: Permanent deletion is final; controls[3].note",
+      "type": "behaviour",
+      "claim": "A permanently deleted user cannot be restored by anyone, including Microsoft customer support.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/users-restore",
+      "quote": "A permanently deleted user can't be restored by anyone, including Microsoft customer support.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Why it matters: final sentence",
+      "type": "behaviour",
+      "claim": "Viva Engage erasure cannot be undone, without distinguishing its initial 14-day window.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/engage/manage-viva-engage-users/add-block-or-remove-users",
+      "quote": "Erase this user. Wipe their name and personal information, but leave their messages (Can't be undone after 14 days) - Deactivates the user for 14 days to give the admin time to evaluate files and messages before permanently deleting the user.",
+      "severity": "blocker",
+      "fix": "Replace the parenthetical with '(permanent account deletion, and Viva Engage erasure after its 14-day window)'. Keep the separately documented API irreversibility unchanged."
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Office 365 DSR guide describes features and administrative tools generally available to all Office 365 customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "This guide discusses how to use the Office 365 features and administrative tools that are generally available to all Office 365 customers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Office 365 DSR guide publishes no per-request charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Office 365 DSR no per request charge pricing manual administrative tools'; searched the fetched Office 365 DSR guide for charge, price, pricing, per-request, meter and cost. No per-request charge appears in that guide.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Premium eDiscovery features such as review sets and analytics require Office 365 E5, Microsoft 365 E5 or related E5 add-ons.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc",
+      "quote": "If your organization has an Office 365 E5 or Microsoft 365 E5 subscription (or related E5 add-on subscriptions), you can further manage cases and analyze content by using premium eDiscovery features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing; What to check: User Privacy export",
+      "type": "behaviour",
+      "claim": "The log export uses an Azure storage location supplied by the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "Export destination: Select the storage container to store the exported logs and data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risks and limits: Holds beat deletion",
+      "type": "applicability",
+      "claim": "A site on an eDiscovery hold or assigned to a retention policy cannot be deleted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "You can't delete a site that is placed on an eDiscovery hold or is assigned to a retention policy. You must remove the site from an eDiscovery hold or retention policy before you can delete it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risks and limits: Account deletion; controls[2].governs and note",
+      "type": "behaviour",
+      "claim": "A soft-deleted account and its resources can be restored within 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-delete?view=graph-rest-1.0",
+      "quote": "When deleted, user resources, including their mailbox and license assignments, are moved to a temporary container and if the user is restored within 30 days, these objects are restored to them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risks and limits: Account deletion is not immediate erasure",
+      "type": "behaviour",
+      "claim": "The mailbox takes up to 60 days after account hard deletion to be permanently removed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "It takes up to 60 days after the user account is hard-deleted to permanently remove it from Office 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risks and limits: Account deletion is not immediate erasure",
+      "type": "behaviour",
+      "claim": "Microsoft Support can be asked to initiate permanent mailbox removal sooner after account hard deletion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "you can contact Microsoft Support after you hard-delete the user account, and request Microsoft to manually initiate the process to permanently remove the mailbox data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risks and limits: Account deletion is not immediate erasure",
+      "type": "behaviour",
+      "claim": "A deleted user's OneDrive is retained and restorable for 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "If you delete the user's Microsoft 365 account, their OneDrive site is retained and restorable for 30 days.",
+      "severity": "minor",
+      "fix": "Change this to 'By default, a deleted user's OneDrive is retained for 30 days; the configured retention period can be longer.' The also-cited https://learn.microsoft.com/microsoft-365/admin/add-users/delete-a-user specifies 'By default, the retention period is 30 days' and instructs readers to use the retention period set for OneDrive files."
+    },
+    {
+      "n": 26,
+      "where": "Risks and limits: Account deletion is not immediate erasure",
+      "type": "behaviour",
+      "claim": "After OneDrive retention ends, the site enters the SharePoint recycle bin for 93 days before permanent deletion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/delete-a-user",
+      "quote": "If you don't move the files within the retention period after deleting the user, the OneDrive for the deleted user is moved to the site collection recycle bin, where it's kept for 93 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risks and limits: Permanent deletion is final",
+      "type": "behaviour",
+      "claim": "The Office 365 admin portal cannot hard-delete a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "You can't hard-delete a user in the Office 365 admin portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risks and limits: Permanent deletion is final; What to check",
+      "type": "behaviour",
+      "claim": "The sync engine may restore a deleted synced user if the user still exists in the on-premises directory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/users-restore",
+      "quote": "If the user still exists in your on-premises directory, the sync engine may restore the user during the next synchronization cycle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What it is: logs table row; Risks and limits: Logs go with the account",
+      "type": "behaviour",
+      "claim": "Permanent account deletion removes the user's system-generated log data for nearly all Office 365 services within 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "Permanently deleting a user account removes the user's data from system-generated logs, except for data that might compromise the security or stability of the service, for nearly all Office 365 services within 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risks and limits: Logs go with the account",
+      "type": "behaviour",
+      "claim": "Log deletion excludes data whose removal might compromise service security or stability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "except for data that might compromise the security or stability of the service",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risks and limits: Logs go with the account",
+      "type": "behaviour",
+      "claim": "System-generated log data cannot be restricted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "You can't restrict or rectify data in system-generated logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risks and limits: Logs go with the account",
+      "type": "behaviour",
+      "claim": "System-generated log data cannot be rectified.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "You can't restrict or rectify data in system-generated logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risks and limits: Exports expire",
+      "type": "behaviour",
+      "claim": "The system-generated log export can take up to 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "Usually, it completes in one or two days, but it can take up to 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risks and limits: Exports expire; What to check",
+      "type": "behaviour",
+      "claim": "Microsoft keeps the log export package for up to 30 days, so administrators must download it within that period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "Microsoft stores this export package for up to 30 days, and then removes it. Admins must download the data within the 30-day period, or a new export request is required to regenerate the package.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risks and limits: Viva Engage is separate",
+      "type": "behaviour",
+      "claim": "Closing the Microsoft Entra ID account does not delete the Viva Engage user and their information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/gdpr-requests-in-viva-engage-enterprise",
+      "quote": "Closing a Microsoft Entra ID account doesn't delete the user and their information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risks and limits: Viva Engage is separate",
+      "type": "behaviour",
+      "claim": "Deleting the account does not remove Viva Engage system-generated logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "Deleting a user's account doesn't remove system-generated logs for Viva Engage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risks and limits: Viva Engage is separate",
+      "type": "behaviour",
+      "claim": "After selecting erasure, an administrator cannot find the user's data to delete it.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/gdpr-requests-in-viva-engage-enterprise",
+      "quote": "When you erase a user, a 14-day window opens to decide which files and messages to save or delete in the home tenant. Be sure to export all necessary user data.",
+      "severity": "blocker",
+      "fix": "Replace 'after you erase a user you cannot find their data to delete it' with 'after the 14-day erasure window, you cannot associate the remaining messages and files with that user to export and review them'. The cited page instructs administrators to delete necessary messages and files within that window."
+    },
+    {
+      "n": 38,
+      "where": "Risks and limits: SharePoint Embedded",
+      "type": "availability",
+      "claim": "SharePoint Embedded container support in eDiscovery is in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-cases-manage",
+      "quote": "SharePoint Embedded container support in eDiscovery (preview) lets you add supported container URLs individually or through bulk import as case data sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risks and limits: SharePoint Embedded",
+      "type": "applicability",
+      "claim": "Group-owned SharePoint Embedded containers are not currently supported by eDiscovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-cases-manage",
+      "quote": "Group-owned and app-owned SharePoint Embedded containers aren't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risks and limits: SharePoint Embedded; Open questions",
+      "type": "applicability",
+      "claim": "App-owned SharePoint Embedded containers are not currently supported by eDiscovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-cases-manage",
+      "quote": "Group-owned and app-owned SharePoint Embedded containers aren't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risks and limits: The person loses a channel",
+      "type": "behaviour",
+      "claim": "After account deletion, the person cannot initiate DSRs directly with Microsoft for controller services accessed through that account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "That person is also unable to initiate any DSR requests through Microsoft directly in instances where Microsoft is the data controller.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risks and limits: 21Vianet",
+      "type": "availability",
+      "claim": "Search in eDiscovery is not available in Office 365 operated by 21Vianet.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "The search in eDiscovery isn't available in Office 365 operated by 21Vianet (China).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Microsoft Purview portal > eDiscovery > Cases > Create case opens case creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc-cases-manage",
+      "quote": "Select the eDiscovery solution card and then select Cases in the left navigation.\n3. Select Create case.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "POST /v1.0/security/cases/ediscoveryCases is the automation for searching, exporting and deleting the data subject's content.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/api/security-casesroot-post-ediscoverycases?view=graph-rest-1.0",
+      "quote": "Create a new ediscoveryCase object.\nPOST https://graph.microsoft.com/v1.0/security/cases/ediscoveryCases",
+      "severity": "blocker",
+      "fix": "Keep the documented call but change controls[0].governs and its rendered table label to 'Creating an eDiscovery case for a data subject request'. This operation creates the case only; it does not perform a search, export or content deletion."
+    },
+    {
+      "n": 45,
+      "where": "controls[0].note",
+      "type": "behaviour",
+      "claim": "Searches, exports and supported content-deletion workflows are performed in the context of an eDiscovery case.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/edisc",
+      "quote": "Use eDiscovery cases to identify, hold, and export content found in mailboxes and sites. ... Search and delete data: Use eDiscovery to search for and delete email messages, Microsoft Teams chat messages, and Copilot and AI application data across your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].note; Governance controls: Roles; What to check",
+      "type": "role",
+      "claim": "eDiscovery Manager is the least-privileged option for creating and managing one's own cases.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-casesroot-post-ediscoverycases?view=graph-rest-1.0",
+      "quote": "eDiscovery Managers can only create and manage the cases they create. This is the least privileged option for managing their own cases.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "eDiscovery Administrator can manage every case.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-casesroot-post-ediscoverycases?view=graph-rest-1.0",
+      "quote": "the ability to access and manage all eDiscovery cases in the organization, configure eDiscovery settings, and manage any case after adding themselves as a member.",
+      "severity": "minor",
+      "fix": "Change this clause to 'eDiscovery Administrator can manage every case after adding themselves as a member'."
+    },
+    {
+      "n": 48,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Azure portal > User Privacy > Request to export user data > Add export request starts the system-generated log export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "Sign in to the Azure portal and search for User Privacy.\n2. Under the section Request to export user data, select Add export request.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].api",
+      "type": "applicability",
+      "claim": "POST /v1.0/users/{id}/exportPersonalData performs the same system-generated log export as Azure User Privacy.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: exportPersonalData system-generated logs Azure User Privacy Graph; \"exportPersonalData\" \"logs\"; \"exportPersonalData\" \"activity reports\". Opened user: exportPersonalData, Office 365 DSR Part 3 and Additional steps to export system-generated log data; no equivalence stated.",
+      "severity": "blocker",
+      "fix": "Retain the valid endpoint, change controls[1].governs to \"Exporting a user's data\", and prepend this qualification to its note and rendered note: 'The UI exports system-generated logs. The Graph reference documents export of OneDrive data and activity reports, not an equivalent export of all system-generated logs.' Keep the documented storageLocation and permission details."
+    },
+    {
+      "n": 50,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The Graph export request body's storageLocation is a SAS URL to an Azure Storage account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-exportpersonaldata?view=graph-rest-1.0",
+      "quote": "storageLocation | String | A shared access signature (SAS) URL to an Azure Storage account, to where data should be exported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].note",
+      "type": "role",
+      "claim": "The Graph export permission is User.Export.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-exportpersonaldata?view=graph-rest-1.0",
+      "quote": "Delegated (work or school account) | User.Export.All | Not available.\nApplication | User.Export.All | Not available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "A delegated Graph personal-data export can only be performed by a company administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-exportpersonaldata?view=graph-rest-1.0",
+      "quote": "The export can only be performed by a company administrator when delegated permissions are used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Users > Active users > user > More actions > Delete user deletes a selected account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/delete-a-user",
+      "quote": "In the Microsoft 365 admin center, go to Users > Active users.\nSelect the names of the users that you want to delete, select the three dots (more actions), and then choose Delete user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "DELETE /v1.0/users/{user-id} soft-deletes the specified user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-delete?view=graph-rest-1.0",
+      "quote": "Delete a user object.\nDELETE https://graph.microsoft.com/v1.0/users/{user-id}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Microsoft Entra admin center > Entra ID > Users > Deleted users > user > Delete permanently permanently deletes an account without waiting 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/users-restore",
+      "quote": "Browse to Entra ID > Users, and then select Deleted users.\nOn the Deleted users page, search for and select one of the available users.\n2. Select Delete permanently.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "DELETE /v1.0/directory/deletedItems/{id} permanently deletes a recently deleted user object.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/directory-deleteditems-delete?view=graph-rest-1.0",
+      "quote": "Permanently delete a recently deleted directory object from deleted items.\nDELETE https://graph.microsoft.com/v1.0/directory/deletedItems/{object-id}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[3].note; Governance controls: Roles; What to check",
+      "type": "role",
+      "claim": "Permanent deletion in the Microsoft Entra admin center requires at least User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/users-restore",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a User Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Viva Engage admin center > Governance and compliance > Data management > Manage GDPR data subject requests reaches the removal and erasure controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-viva-engage-users/add-block-or-remove-users",
+      "quote": "Select Governance and compliance > Data management.\n3. Check the options for Manage GDPR data subject requests.\n4. When finished, select Remove user.",
+      "severity": "minor",
+      "fix": "Complete the path as 'Governance and compliance > Data management > Manage GDPR data subject requests > removal option > Remove user' in front matter and the rendered table. 'removal option' denotes the administrator's choice among the three documented options."
+    },
+    {
+      "n": 59,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "DELETE https://www.yammer.com/api/v1/users/:user_id.json removes or erases the user for a GDPR request.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/rest/api/yammer/users_id_delete",
+      "quote": "No parameter — suspends the user. The user may reactivate through the website if they retain access to a company email address.",
+      "severity": "blocker",
+      "fix": "Change the call in front matter and the rendered table to 'DELETE https://www.yammer.com/api/v1/users/:user_id.json?gdpr_delete=true'. This submits the GDPR erasure workflow described by the note, rather than the default suspension."
+    },
+    {
+      "n": 60,
+      "where": "controls[4].note",
+      "type": "behaviour",
+      "claim": "The Viva Engage GDPR module has three removal options followed by Remove user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-viva-engage-users/add-block-or-remove-users",
+      "quote": "GDPR subject requests support three distinct options:\nWhen finished, select Remove user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[4].note",
+      "type": "command",
+      "claim": "The gdpr_delete=true query parameter submits a GDPR deletion request.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/yammer/users_id_delete",
+      "quote": "gdpr_delete=true — submits a GDPR deletion request. Asynchronously erases the user's PII across systems and anonymizes authored content (messages remain but are no longer attributable).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[4].note",
+      "type": "behaviour",
+      "claim": "The API's gdpr_delete=true action is irreversible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/yammer/users_id_delete",
+      "quote": "Both delete=true and gdpr_delete=true are irreversible and cannot be undone by the user, an admin, or Microsoft Support.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls: Roles; What to check",
+      "type": "role",
+      "claim": "Network admins, Verified admins and Engage admins can use the Viva Engage GDPR module.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-viva-engage-users/add-block-or-remove-users",
+      "quote": "Network admins, Verified admins & Engage admins can use the Manage GDPR data subject requests module in the Viva Engage admin center to process data subject requests for GDPR.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "The Viva Engage REST call requires an admin or verified admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/rest/api/yammer/users_id_delete",
+      "quote": "The current user must be an admin or a verified admin in a Viva Engage network to perform this action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: Order",
+      "type": "applicability",
+      "claim": "The listed case-creation, export and account-deletion controls do not lift holds or retention policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "You must remove the site from an eDiscovery hold or retention policy before you can delete it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: Restriction",
+      "type": "behaviour",
+      "claim": "The guide documents removing an application licence as a way to restrict processing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "Remove an Office 365 application license to prevent users from accessing data through an application.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls: Restriction",
+      "type": "behaviour",
+      "claim": "The guide documents preventing sign-in as a way to restrict processing and links to the administrative procedure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "An IT admin can also prevent a user from signing into Office 365. This action prevents the user from accessing any Office 365 online service or processing any data stored in Office 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls: Watching",
+      "type": "applicability",
+      "claim": "Usage data for Exchange Online, SharePoint, Viva Engage and some other services can be retrieved through the Purview audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "Product and service usage data for some of Microsoft's most often-used services, such as Exchange Online, SharePoint, Skype for Business, Viva Engage, and Office 365 Groups can also be retrieved by searching the Office 365 audit log in the Microsoft Purview portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Open questions: Microsoft Graph",
+      "type": "behaviour",
+      "claim": "Microsoft Graph describes subject rights requests as part of Microsoft Priva.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/subjectrightsrequest-subjectrightsrequestapioverview?view=graph-rest-1.0",
+      "quote": "These requests are referred to as subject rights requests within the Microsoft Priva solution; they are sometimes also referred to as data subject requests (DSRs) or data subject access requests (DSARs).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Open questions: Azure portal export",
+      "type": "behaviour",
+      "claim": "The Office 365 guide says the Azure export omits system-generated data for a few applications and links to a separate page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+      "quote": "When you export data from the Azure portal, the export doesn't include system-generated data for a few applications. To export data for these applications, see Additional steps to export system-generated log data.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T14:12:17.291Z",
+    "summary": {
+      "links": 14,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 5,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/compliance/regulatory/gdpr-data-subject-requests",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/edisc-cases-manage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/security-casesroot-post-ediscoverycases?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/user-exportpersonaldata?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/add-users/delete-a-user",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/user-delete?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/fundamentals/users-restore",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/directory-deleteditems-delete?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/manage-viva-engage-users/add-block-or-remove-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/gdpr-requests-in-viva-engage-enterprise",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/rest/api/yammer/users_id_delete",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/subjectrightsrequest-subjectrightsrequestapioverview?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Searching for, exporting and deleting a data subject's content in an eDiscovery case",
+        "docs": "https://learn.microsoft.com/purview/edisc-cases-manage",
+        "reachable": true,
+        "segments": [
+          "eDiscovery",
+          "Cases",
+          "Create case"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Searching for, exporting and deleting a data subject's content in an eDiscovery case",
+        "docs": "https://learn.microsoft.com/graph/api/security-casesroot-post-ediscoverycases?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/security/cases",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Exporting a user's system-generated logs",
+        "docs": "https://learn.microsoft.com/compliance/regulatory/gdpr-dsr-office365",
+        "reachable": true,
+        "segments": [
+          "User Privacy",
+          "Request to export user data",
+          "Add export request"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Exporting a user's system-generated logs",
+        "docs": "https://learn.microsoft.com/graph/api/user-exportpersonaldata?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/users/exportPersonalData",
+        "found": false
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Deleting the data subject's account (restorable for 30 days)",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/add-users/delete-a-user",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Active users",
+          "More actions",
+          "Delete user"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Deleting the data subject's account (restorable for 30 days)",
+        "docs": "https://learn.microsoft.com/graph/api/user-delete?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/users",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Permanently deleting a deleted account without waiting 30 days",
+        "docs": "https://learn.microsoft.com/entra/fundamentals/users-restore",
+        "reachable": true,
+        "segments": [
+          "Entra ID",
+          "Users",
+          "Deleted users",
+          "Delete permanently"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Permanently deleting a deleted account without waiting 30 days",
+        "docs": "https://learn.microsoft.com/graph/api/directory-deleteditems-delete?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/directory/deletedItems",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Removing or erasing a Viva Engage user for a GDPR request",
+        "docs": "https://learn.microsoft.com/viva/engage/manage-viva-engage-users/add-block-or-remove-users",
+        "reachable": true,
+        "segments": [
+          "Governance and compliance",
+          "Data management",
+          "Manage GDPR data subject requests"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Removing or erasing a Viva Engage user for a GDPR request",
+        "docs": "https://learn.microsoft.com/rest/api/yammer/users_id_delete",
+        "reachable": true,
+        "token": "www.yammer.com/api/v1/users/:user_id.json",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

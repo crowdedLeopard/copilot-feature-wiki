@@ -92,7 +92,7 @@ controls:
       kind: "graph"
       call: "PATCH /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings/{serviceId}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update"
-    note: "The request body sets state; disabled removes a service unless it is the policy's last enabled service (409 atLeastOneServiceRequired). Delegated only; needs CopilotCostManagement-Policy.ReadWrite.All. Applies per policy."
+    note: "The request body sets state; disabled removes a service unless it is the policy's last enabled service (409 atLeastOneServiceRequired). Delegated work or school account and application permissions are supported. Applies per policy."
   - governs: "Monthly policy limit and per-user limit for credits"
     scope: "group"
     ui:
@@ -103,10 +103,10 @@ controls:
       kind: "graph"
       call: "PATCH /beta/copilot/costManagement/spendingPolicies/{id}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update"
-    note: "The request body sets periodLimit and perUserLimit. Limits do not reserve credits. Delegated only; needs CopilotCostManagement-Policy.ReadWrite.All."
+    note: "The request body sets periodLimit and perUserLimit. Limits do not reserve credits. Delegated work or school account and application permissions are supported; needs CopilotCostManagement-Policy.ReadWrite.All."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-22"
+updated: "2026-12-06"
 roadmapModified: "2026-08-21T22:00:23"
 changes:
   - date: "2026-11-21"
@@ -127,19 +127,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 101 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-06"
+    note: "Corrected the permissions for the two spending-policy Graph calls: both support delegated work or school account and application permissions, not delegated only."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 101
-  confirmed: 99
+  claims: 96
+  confirmed: 96
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "d37ad9511e4298371f2a712fcc35ab0c"
+  contradicted: 0
+  attempts: 0
+  hash: "7ab09844e3cc8c2987a17c8a114305c1"
 ---
 
 ## What's changing
@@ -212,14 +216,14 @@ Who can spend depends on spending policy scope. Learn's Claude walkthrough lists
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a spending policy covers Work IQ API for custom apps and agents</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets state; disabled removes a service unless it is the policy's last enabled service (409 atLeastOneServiceRequired). Delegated only; needs CopilotCostManagement-Policy.ReadWrite.All. Applies per policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Agents and services <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings/{serviceId}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Monthly policy limit and per-user limit for credits</strong><br><small>Group</small><br><small class="controls__note">The request body sets periodLimit and perUserLimit. Limits do not reserve credits. Delegated only; needs CopilotCostManagement-Policy.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a spending policy covers Work IQ API for custom apps and agents</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets state; disabled removes a service unless it is the policy's last enabled service (409 atLeastOneServiceRequired). Delegated work or school account and application permissions are supported. Applies per policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Agents and services <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings/{serviceId}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Monthly policy limit and per-user limit for credits</strong><br><small>Group</small><br><small class="controls__note">The request body sets periodLimit and perUserLimit. Limits do not reserve credits. Delegated work or school account and application permissions are supported; needs CopilotCostManagement-Policy.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 Both rows are spending-policy controls. They decide who may consume Work IQ API credits and how much; they are not a switch that blocks the endpoint itself. Learn's cost page notes that excluding a service from one policy does not exclude it from other policies, including the default policy.
 
-The Graph calls are `/beta`, delegated only and need the `CopilotCostManagement-Policy.ReadWrite.All` permission. The enablement page documents one-time manual provisioning of the Work IQ service principal, and the MCP overview says the principal is created automatically on first use.
+The Graph calls are `/beta`, support delegated work or school account and application permissions, and need `CopilotCostManagement-Policy.ReadWrite.All`. The enablement page documents one-time manual provisioning of the Work IQ service principal, and the MCP overview says the principal is created automatically on first use.
 
 The Work IQ MCP policy and block controls in the Microsoft 365 admin center are documented for the MCP server. Separately, Learn's connectors page says administrators can explicitly enable or disable connector participation in Work IQ paths through tenant-level policies.
 
@@ -235,11 +239,4 @@ The Work IQ MCP policy and block controls in the Microsoft 365 admin center are 
 risk: Medium. An app holding the delegated WorkIQAgent.Ask permission can query a signed-in user's Microsoft 365 data, and Learn describes that permission in one walkthrough as including write access. Nothing starts until an app is built and granted the permission.
 cost: Variable. Work IQ API use is billed in Copilot Credits with no separate subscription, SKU or per-user licence, and Microsoft has not published a fixed credit rate for the Chat API.
 impact: Low. The people who notice are developers who build against the endpoint and the administrators who fund it; no change for end users is described.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Governance controls table and prose / command: The service-setting PATCH operation supports delegated authentication only. | Found: | Delegated (work or school account) | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | | Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | | Fix: Replace 'Delegated only' in controls[0].note and its rendered table note with 'Delegated work or school account and application permissions are supported'. Replace the shared prose sentence with 'The Graph calls are /beta, support delegated work or school account and application permissions, and need CopilotCostManagement-Policy.ReadWrite.All.' The updated service-setting reference is https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update
-- [contradicted, blocker] controls[1].note; Governance controls table and prose / command: The spending-policy PATCH operation supports delegated authentication only. | Found: | Delegated (work or school account) | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | | Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | | Fix: Replace 'Delegated only' in controls[1].note and its rendered table note with 'Delegated work or school account and application permissions are supported'. Replace the shared prose sentence with 'The Graph calls are /beta, support delegated work or school account and application permissions, and need CopilotCostManagement-Policy.ReadWrite.All.' The updated policy reference is https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
 -->
