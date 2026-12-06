@@ -60,18 +60,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
+  status: "held"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 69
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "09d11f592d347eb3f97db8e6d3ea3325"
 ---
 
@@ -168,8 +170,11 @@ cost: Low. The only cost the sources show is admin time; no licence, meter or cr
 impact: Medium. People who use Copilot Workspaces on desktop or the web would see Copilot reuse saved context; the roadmap does not say how many users have workspaces or whether the memory is on by default.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] summary; What's changing / absence: Microsoft Learn does not describe Copilot Workspaces. | Found: Copilot Workspaces (Frontier) brings people and their Autopilots together in Teams to move shared projects forward | Fix: In What's changing, replace 'Microsoft Learn does not describe Copilot Workspaces or workspace memory at the time of writing (November 2026)' with 'Microsoft Learn does not yet describe the updated workspace memory in roadmap item 580869 at the time of verification (December 2026)'. In the summary, replace 'Microsoft Learn does not yet describe the feature, its default, its licence or an admin control' with 'Microsoft has not yet documented this memory update's default or a memory-specific admin control'. Do not imply that Copilot Workspaces itself lacks documentation. | Source: https://learn.microsoft.com/partner-center/announcements/2026-november
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Open questions / licensing: No Microsoft page says which licence Copilot Workspaces needs. | Found: Copilot Notebooks license | Microsoft Copilot license; Copilot Notebooks: Users need the Microsoft Copilot or Copilot Chat license. | Fix: Remove the claim that Copilot Workspaces has no published licensing information. Replace it with: 'Microsoft says Copilot Notebooks is now Copilot Workspaces. The Notebooks requirements page lists a Microsoft Copilot licence in its summary, while its detailed licensing section says Microsoft Copilot or Copilot Chat licence. A licence requirement specific to the workspace-memory update is not yet published.' Cite https://support.microsoft.com/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces and https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements?view=o365-worldwide. Narrow the licensing Open question to 'Does the workspace-memory update require any additional entitlement or consume a meter?' | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements?view=o365-worldwide
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model, licensing.notes; summary; Cost and licensing; Scope; rationale: cost / licensing: Workspace-memory-specific licensing is unpublished, so the briefing records its licensing model as unknown. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans. | Fix: Set licensing.model to included. Set licensing.notes to 'Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans. Microsoft has not published a licence requirement specific to workspace memory.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. In Cost and licensing, replace the sentence ending 'so the licensing model stays "Not yet published"' with those same two sentences. Retain the narrower unpublished workspace-memory meter and rate statements. Targeted searches for "Copilot Workspaces" licensing pricing "Copilot Credits" workspace memory and "Copilot Workspaces" license users roles opt-in Work IQ returned no workspace-specific entitlement; opened the service description and license-options page and read Work IQ pricing excerpts. The published product entitlement makes unknown an understatement under the standard, not a contradiction. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
+- [supported, minor] front matter: licensing.model; summary; Cost and licensing; Scope; rationale: cost / licensing: The licensing model is unknown because no licence specific to this workspace-memory update is published. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. | Fix: Set licensing.model to included. Replace licensing.notes and the Cost and licensing sentence ending 'so the licensing model stays "Not yet published"' with: 'Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. It can also be purchased without a qualifying Microsoft 365 subscription; available experiences depend on users' Microsoft 365 apps and services licences. Microsoft has not published a licence requirement specific to this workspace-memory update.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. Retain only the narrower workspace-memory-specific licensing gap elsewhere. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 567300,
   "title": "Microsoft Teams: user setting to stop presence switching to Do not disturb while screen sharing (GCC High, DoD)",
   "status": "verified-with-gaps",
-  "date": "2026-12-04",
+  "date": "2026-12-06",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,62 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 40,
-    "confirmed": 40,
+    "claims": 42,
+    "confirmed": 42,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing matches the roadmap and the cited Microsoft documentation, including the moderator's user-setting instructions. Searches found no documented administrator switch or stated government-cloud default. One checklist sentence should distinguish this opt-out from other documented presence controls.",
+  "summary": "The briefing matches the launched roadmap item and distinguishes general Teams documentation from confirmation for government clouds. All cited Microsoft pages opened successfully; the remaining documentation gaps were confirmed by targeted searches. One checklist sentence should narrow its wording to this presenting opt-out rather than presence controls generally.",
   "claims": [
     {
       "n": 1,
       "where": "title; front matter: products",
       "type": "record",
-      "claim": "This roadmap item concerns Microsoft Teams.",
+      "claim": "This roadmap item is a Microsoft Teams presence setting.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "quote": "Microsoft Teams: Prevent presence transition to \"Do not disturb\" setting when screen sharing (GCC High, DoD)",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Scope; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes a user setting to opt out of automatic Do not disturb presence when presenting or screen sharing.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "We're introducing a setting that allows users to opt-out of transitioning presence automatically to Do Not Disturb when presenting or screen sharing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What's changing; Why it matters; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap says the opt-out lets users continue receiving calls.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This ensures that they can continue to receive calls, keeping them connected and responsive without manual presence adjustments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap says users need not adjust their presence manually to keep receiving calls with this setting.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "keeping them connected and responsive without manual presence adjustments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -80,40 +47,7 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: clouds; title; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC High and DoD, and no other clouds, for this item.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap platforms are Desktop and Mac.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is September CY2026.",
@@ -124,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -135,10 +69,43 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 5,
+      "where": "front matter: clouds; title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "GCC High and DoD are the clouds listed for this item, with no other clouds listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The listed platforms are Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-10-06T22:56:31.",
+      "claim": "The roadmap record was modified at 2026-10-06T22:56:31.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-10-06T22:56:31\"",
@@ -146,131 +113,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions; rationale: risk",
-      "type": "default",
-      "claim": "The default state of this new control in GCC High and DoD is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams screen sharing presenting Do not disturb opt out admin policy PowerShell Graph default GCC High DoD; Teams Do not disturb screen default setting. Read roadmap, presence-admins and cited Q&A; none states this control's government-cloud default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included under the existing Teams product licence requirement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Teams users need a Teams licence except when joining meetings anonymously.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a licence requirement specific to this presence opt-out.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams presenting Do not disturb opt out setting licensing pricing additional license screen sharing. Read user-access, presence-admins, cited Q&A and Teams Premium licensing comparison excerpts; none names a licence specific to this opt-out.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[0] (ui and api null); summary; Why it matters; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "No administrator UI or automation to require, block or configure this presenting opt-out is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams screen sharing presenting Do not disturb opt out admin policy PowerShell Graph default GCC High DoD. Read presence-admins, settings-policies-reference, both cited Set-Cs references and Graph presence excerpts; none configures this opt-out.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The cited Learn presence page does not describe the opt-out or its client location in GCC High or DoD.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams prevent presence transition Do not disturb screen sharing GCC High DoD client version admin settings. Read presence-admins in full and cited Q&A; presence-admins has no opt-out instructions or government-cloud client location.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Learn says incoming calls go to voicemail in Do not disturb.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
-      "quote": "Users receive calls in all presence states except for Do not disturb, in which case incoming calls go to voicemail.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Presenting is an app-configured presence state based on the Teams app's state.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
-      "quote": "Normally, a user's status is based on user activity (whether they're Available or Away); on the state of the Teams app (for example, whether they're In a call or Presenting)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "admin-path",
-      "claim": "A Microsoft Q&A moderator advises Teams Settings > Privacy > uncheck Set my status to Do Not Disturb when I'm sharing my screen.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/answers/questions/5769983/how-to-fix-my-teams-status?page=0#answer-12583868",
-      "quote": "If your status changes to \"Do Not Disturb\" when sharing your screen, go to Settings > Privacy in Teams.\n- Uncheck Set my status to Do Not Disturb when I'm sharing my screen.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The moderator's answer does not identify government clouds, so it does not confirm the client path for this item.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams prevent presence transition Do not disturb screen sharing GCC High DoD client version admin settings. Read the entire cited Q&A answer; it gives Settings > Privacy but does not name GCC High, DoD or another government cloud.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source found says this release changes existing behaviour for users who do nothing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams screen sharing presenting Do not disturb opt out admin policy PowerShell Graph default GCC High DoD; Teams Do not disturb screen default setting. Read roadmap, presence-admins and cited Q&A; no rollout-triggered behaviour change is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "n": 9,
+      "where": "summary; What's changing; Scope; controls[0].note; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes no new data being read or shared.",
+      "claim": "The roadmap describes a user setting to opt out of automatic Do not disturb presence when presenting or screen sharing.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We're introducing a setting that allows users to opt-out of transitioning presence automatically to Do Not Disturb when presenting or screen sharing.",
@@ -278,18 +124,29 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Why it matters; Cost and licensing; rationale: cost",
+      "n": 10,
+      "where": "summary; What's changing; Why it matters; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap names no licence, charge or meter.",
+      "claim": "The roadmap says opting out lets users continue receiving calls without manual presence adjustments.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "We're introducing a setting that allows users to opt-out of transitioning presence automatically to Do Not Disturb when presenting or screen sharing. This ensures that they can continue to receive calls, keeping them connected and responsive without manual presence adjustments.",
+      "quote": "This ensures that they can continue to receive calls, keeping them connected and responsive without manual presence adjustments.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 11,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new data access or data sharing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We're introducing a setting that allows users to opt-out of transitioning presence automatically to Do Not Disturb when presenting or screen sharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap describes no identity or permission change.",
@@ -300,43 +157,43 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Teams presence is visible to other users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
-      "quote": "Presence indicates the user's current availability and status to other users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Security & identity",
-      "type": "command",
-      "claim": "Learn documents Set-CsPrivacyConfiguration -EnablePrivacyMode for controlling external presence sharing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
-      "quote": "When privacy mode is enabled, presence is never shared outside your organization, regardless of your external access settings.\nSet-CsPrivacyConfiguration -Identity global -EnablePrivacyMode $True",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Security & identity",
+      "n": 13,
+      "where": "Why it matters; Cost and licensing; rationale: cost",
       "type": "record",
-      "claim": "The roadmap does not say this feature changes presence privacy mode.",
+      "claim": "The roadmap names no licence, charge or meter.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "We're introducing a setting that allows users to opt-out of transitioning presence automatically to Do Not Disturb when presenting or screen sharing.",
+      "quote": "This ensures that they can continue to receive calls, keeping them connected and responsive without manual presence adjustments.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The cited presence-admins page does not describe this opt-out or its client location in GCC High or DoD.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams 567300 GCC High DoD screen sharing Do not disturb setting default client version role. Read presence-admins in full; it covers presence, privacy and priority access, not this opt-out or its government-cloud client location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn says users receive calls in every presence state other than Do not disturb.",
+      "claim": "Presenting is an app-configured presence state based on the state of the Teams app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
+      "quote": "Normally, a user's status is based on user activity (whether they're Available or Away); on the state of the Teams app (for example, whether they're In a call or Presenting)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Learn says users receive calls in all presence states except Do not disturb, when incoming calls go to voicemail.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
       "quote": "Users receive calls in all presence states except for Do not disturb, in which case incoming calls go to voicemail.",
@@ -344,98 +201,208 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment: Change & support; Open questions",
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The cited Q&A answer giving the screen-sharing setting is a Microsoft Q&A moderator's answer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/answers/questions/5769983/how-to-fix-my-teams-status?page=0#answer-12583868",
+      "quote": "Kai-L • 22,365Reputation points• Microsoft External Staff • Moderator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "The moderator directs users to Teams Settings > Privacy and to uncheck Set my status to Do Not Disturb when I'm sharing my screen.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/answers/questions/5769983/how-to-fix-my-teams-status?page=0#answer-12583868",
+      "quote": "If your status changes to \"Do Not Disturb\" when sharing your screen, go to Settings > Privacy in Teams. Uncheck Set my status to Do Not Disturb when I'm sharing my screen.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
       "type": "absence",
-      "claim": "Whether an incoming call notification appears on shared content after opting out is not stated for this feature.",
+      "claim": "The Q&A answer does not identify government clouds and therefore does not confirm that path for this roadmap item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Set my status sharing my screen license charge default notifications; Teams Do not disturb screen default setting. Read roadmap, presence-admins, cited Q&A and VDI screen-sharing excerpt; none states this opt-out's call-notification capture behaviour.",
+      "quote": "Searched: Teams 567300 GCC High DoD screen sharing Do not disturb setting default client version role. Read the cited Q&A answer in full; it gives a general Teams path without GCC High, DoD or roadmap-item applicability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions; rationale: risk",
+      "type": "default",
+      "claim": "The arrival default of the opt-out setting in GCC High and DoD is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams 567300 GCC High DoD screen sharing Do not disturb setting default client version role; Teams \"Set my status to Do Not Disturb\" \"default\". Read record, presence-admins, Q&A answer and government-release search excerpts; none states this setting's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source found states that this setting changes existing behaviour for users who do nothing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams 567300 GCC High DoD screen sharing Do not disturb setting default client version role; Teams \"Set my status to Do Not Disturb\" \"default\". Read record, presence-admins and Q&A answer; none describes a change for users who do not act.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "No Message Center post was supplied with the task.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The supplied record contains the roadmap description, status, dates, products, clouds and platforms; neither it nor the supplied pre-check includes a Message Center post.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Presence is visible to other users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
+      "quote": "Presence indicates the user's current availability and status to other users. By default, anyone in any organization using Teams can see (in nearly real time) if other users are available online.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Learn documents privacy mode for controlling presence sharing outside the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
+      "quote": "When privacy mode is enabled, presence is never shared outside your organization, regardless of your external access settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity",
+      "type": "command",
+      "claim": "Set-CsPrivacyConfiguration has an EnablePrivacyMode parameter for privacy mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
+      "quote": "To enable privacy mode, run the following command: Set-CsPrivacyConfiguration -Identity global -EnablePrivacyMode $True",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap does not say the opt-out changes privacy mode.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We're introducing a setting that allows users to opt-out of transitioning presence automatically to Do Not Disturb when presenting or screen sharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams users in the organisation need a Teams licence except when joining meetings anonymously.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included under the Teams licence the product already requires.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A licence requirement specific to this opt-out setting has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams presenting screen sharing Do not disturb opt out setting license pricing charge. Read user-access, presence-admins, Q&A answer and Teams Premium licensing search excerpts; none names a licence specific to this opt-out.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate charge or meter is documented for this setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams presenting screen sharing Do not disturb opt out setting license pricing charge. Read user-access, presence-admins, Q&A and Teams Premium/Teams interoperability pricing excerpts; no charge or meter is specified for this presence opt-out.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Cost and licensing",
+      "where": "controls[0].ui and controls[0].api; summary; Risk assessment; Governance controls; rationale: risk",
       "type": "absence",
-      "claim": "No separate charge for the opt-out is documented.",
+      "claim": "Microsoft documents no tenant admin UI or automation switch specifically governing this presenting Do not disturb opt-out.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams presenting Do not disturb opt out setting licensing pricing additional license screen sharing. Read user-access, presence-admins, cited Q&A, Premium licensing and Teams interoperability pricing excerpts; none prices this presence setting.",
+      "quote": "Searched: Teams screen sharing prevent presence Do not disturb admin setting Teams admin center meeting policy PowerShell Graph. Read presence-admins, both cited cmdlet references, settings-policies-reference and Graph setPresence; none governs the opt-out setting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Scope",
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "The roadmap and Learn do not state client versions that carry this setting.",
+      "claim": "Set-CsTeamsMeetingPolicy lists no presence or Do not disturb parameter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams prevent presence transition Do not disturb screen sharing GCC High DoD client version admin settings; Teams screen sharing presence roles version opt out. Read roadmap, presence-admins, Q&A and government release-note excerpts; no opt-out client version found.",
+      "quote": "Searched: Teams PowerShell Graph presence screen sharing automatic DoNotDisturb opt out setting policy. Opened the cited Set-CsTeamsMeetingPolicy reference and searched its full fetched text for presence, disturb, DND and Presenting; no matches.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Scope",
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "The roadmap and Learn do not name a role required to configure this opt-out.",
+      "claim": "Set-CsTeamsClientConfiguration lists no presence or Do not disturb parameter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams screen sharing presence roles version opt out; Teams admin screen sharing Do not disturb presence setting Microsoft Graph set presence TeamsMeetingPolicy. Read roadmap, presence-admins, cited Q&A and policy reference; no role requirement for this opt-out found.",
+      "quote": "Searched: Teams PowerShell Graph presence screen sharing automatic DoNotDisturb opt out setting policy. Read the cited Set-CsTeamsClientConfiguration reference, including its complete syntax and parameter list; no presence or Do not disturb parameter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "The roadmap and Learn do not establish this setting's availability in additional clouds.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Learn says Teams administrators cannot currently customise the Client Do Not Disturb and Breakthrough settings.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams prevent presence transition Do not disturb screen sharing GCC High DoD client version admin settings. Read roadmap, presence-admins, Q&A and government release-note excerpts; none provides a wider availability statement for this setting.",
+      "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
+      "quote": "Client Do Not Disturb and Breakthrough features are always enabled for users in Teams. ... The ability of a Teams admin to customize these settings isn't currently supported.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
       "where": "Governance controls",
-      "type": "absence",
-      "claim": "The Set-CsTeamsMeetingPolicy reference lists no presence or Do not disturb parameter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: presence|disturb|presenting, case-insensitive, throughout the fetched Set-CsTeamsMeetingPolicy reference; no matches. Also searched Teams admin screen sharing Do not disturb presence setting Microsoft Graph set presence TeamsMeetingPolicy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The Set-CsTeamsClientConfiguration reference lists no presence or Do not disturb parameter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams screen sharing presenting Do not disturb opt out admin policy PowerShell Graph default GCC High DoD. Read the full cited Set-CsTeamsClientConfiguration syntax and parameter descriptions; no presence or Do not disturb parameter is listed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Learn says administrators cannot currently customise the Client Do Not Disturb and Breakthrough settings it describes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
-      "quote": "Client Do Not Disturb and Breakthrough features are always enabled for users in Teams.\nThe ability of a Teams admin to customize these settings isn't currently supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Users can add people to their own priority access list in Teams; it is a separate user-side feature.",
+      "claim": "Priority access is a separate user-side list that users populate in Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
       "quote": "Users can add people to a priority access list by going to Settings > Privacy in Teams.",
@@ -443,13 +410,46 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 36,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "People on the priority access list can still call the user in Do not disturb.",
+      "claim": "Users still receive calls from people on their priority access list while in Do not disturb.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
       "quote": "Even if the user is in a Do not disturb state, the user still receives calls from these people.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "Neither the roadmap nor the Learn material found identifies client versions carrying this setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams 567300 GCC High DoD screen sharing Do not disturb setting default client version role. Read record, presence-admins, Q&A and government-release search excerpts; no client version for this opt-out was identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "No specific role requirement for configuring this opt-out is stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams 567300 GCC High DoD screen sharing Do not disturb setting default client version role. Read record, presence-admins, Q&A and settings-policies-reference; user choice is described, but no specific configuration role requirement for this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "The roadmap and Learn material found do not establish this roadmap item's availability in other clouds.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams 567300 GCC High DoD screen sharing Do not disturb setting default client version role. Read record, presence-admins and Q&A; the record lists GCC High and DoD, while Q&A identifies no cloud for the general client setting.",
       "severity": null,
       "fix": null
     },
@@ -460,16 +460,38 @@
       "claim": "Learn documents no meeting-policy presence control for this presenting opt-out.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams admin screen sharing Do not disturb presence setting Microsoft Graph set presence TeamsMeetingPolicy. Read settings-policies-reference, both cited cmdlet references and presence-admins; none controls this opt-out, but presence-admins documents privacy mode.",
+      "quote": "Searched: Teams admin screen sharing Do not disturb presence setting PowerShell Graph. Read settings-policies-reference, both cited cmdlet references and presence-admins; none controls this opt-out, but presence-admins documents privacy mode.",
       "severity": "minor",
-      "fix": "Replace the third Before rollout bullet with: 'Check the Teams admin centre meeting policies and the Teams PowerShell reference for an admin control over this presenting opt-out; Learn documents none at the time of writing, so plan on user communication instead.' This narrows the absence to this setting rather than presence controls generally."
+      "fix": "Replace the third Before rollout bullet with: 'Check the Teams admin centre meeting policies and the Teams PowerShell reference for an admin control over this presenting opt-out; Learn documents none at the time of writing, so plan on user communication instead.'"
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "The visibility to meeting participants of an incoming call notification after this opt-out is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams screen sharing incoming call notification visible shared screen Do not disturb setting. Read presence-admins and notification, sharing and VDI search excerpts; none establishes incoming-call notification visibility for this government-cloud opt-out.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The priority access list is not an admin control over the presenting opt-out.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
+      "quote": "Users can add people to a priority access list by going to Settings > Privacy in Teams. ... Even if the user is in a Do not disturb state, the user still receives calls from these people.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T07:57:18.258Z",
+    "at": "2026-12-06T09:30:08.955Z",
     "summary": {
       "links": 6,
-      "unreachable": 0,
+      "unreachable": 5,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
@@ -484,28 +506,28 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/presence-admins",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/user-access",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/answers/questions/5769983/how-to-fix-my-teams-status?page=0#answer-12583868",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [],
@@ -532,6 +554,12 @@
     },
     {
       "date": "2026-11-28",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

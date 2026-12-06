@@ -125,18 +125,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 101 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-06"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 88
+  claims: 101
+  confirmed: 99
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "d37ad9511e4298371f2a712fcc35ab0c"
 ---
 
@@ -233,4 +235,11 @@ The Work IQ MCP policy and block controls in the Microsoft 365 admin center are 
 risk: Medium. An app holding the delegated WorkIQAgent.Ask permission can query a signed-in user's Microsoft 365 data, and Learn describes that permission in one walkthrough as including write access. Nothing starts until an app is built and granted the permission.
 cost: Variable. Work IQ API use is billed in Copilot Credits with no separate subscription, SKU or per-user licence, and Microsoft has not published a fixed credit rate for the Chat API.
 impact: Low. The people who notice are developers who build against the endpoint and the administrators who fund it; no change for end users is described.
+-->
+
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].note; Governance controls table and prose / command: The service-setting PATCH operation supports delegated authentication only. | Found: | Delegated (work or school account) | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | | Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | | Fix: Replace 'Delegated only' in controls[0].note and its rendered table note with 'Delegated work or school account and application permissions are supported'. Replace the shared prose sentence with 'The Graph calls are /beta, support delegated work or school account and application permissions, and need CopilotCostManagement-Policy.ReadWrite.All.' The updated service-setting reference is https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update
+- [contradicted, blocker] controls[1].note; Governance controls table and prose / command: The spending-policy PATCH operation supports delegated authentication only. | Found: | Delegated (work or school account) | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | | Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | | Fix: Replace 'Delegated only' in controls[1].note and its rendered table note with 'Delegated work or school account and application permissions are supported'. Replace the shared prose sentence with 'The Graph calls are /beta, support delegated work or school account and application permissions, and need CopilotCostManagement-Policy.ReadWrite.All.' The updated policy reference is https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
 -->

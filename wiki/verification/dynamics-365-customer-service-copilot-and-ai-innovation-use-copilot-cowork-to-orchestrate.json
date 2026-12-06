@@ -2,39 +2,33 @@
   "slug": "dynamics-365-customer-service-copilot-and-ai-innovation-use-copilot-cowork-to-orchestrate",
   "roadmapId": 576851,
   "title": "Dynamics 365 Customer Service: Customer Service skills in Copilot Cowork",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-06",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-06",
-    "reasons": [
-      "1 blocking finding (claim 88)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 92,
-    "confirmed": 90,
+    "claims": 94,
+    "confirmed": 94,
     "unconfirmed": 0,
-    "contradicted": 2,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 3
+    "minor": 1
   },
-  "summary": "Hold: the briefing incorrectly limits what the spending-policy update API can change. Microsoft now documents supplying a billing instrument when changing funding to include pay-as-you-go; the listed control paths and calls remain supported.",
+  "summary": "The briefing passes: its roadmap facts, licensing requirements and control paths and operations are supported. It accurately reports the sources' differing descriptions of enablement; add the package-list reference that documents the API's coverage of plugins.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "where": "title; summary; What's changing",
       "type": "behaviour",
-      "claim": "The Customer Service plugin lets service representatives run Dynamics 365 case workflows in Copilot Cowork.",
+      "claim": "The Customer Service plugin lets representatives run case workflows on Dynamics 365 data in Copilot Cowork.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
       "quote": "Use the plugin for Dynamics 365 Customer Service in Microsoft Copilot Cowork to delegate end-to-end case workflows.",
@@ -59,7 +53,7 @@
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
@@ -67,7 +61,7 @@
       "n": 4,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phases are General Availability and Preview.",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -120,17 +114,6 @@
     },
     {
       "n": 9,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-16T19:09:47.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-16T19:09:47\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap says the plugin is available out of the box for service representatives.",
@@ -141,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap says representatives can use the skills after an administrator enables the plugin for them in Cowork settings.",
+      "claim": "The roadmap describes administrative enablement in Cowork settings.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "They can use the Customer Service skills after the administrator enables the plugin for them in Cowork settings.",
@@ -152,8 +135,8 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing",
+      "n": 11,
+      "where": "What's changing: capability list",
       "type": "record",
       "claim": "The roadmap lists prioritising and enriching cases.",
       "status": "supported",
@@ -163,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing",
+      "n": 12,
+      "where": "What's changing: capability list",
       "type": "record",
-      "claim": "The roadmap lists flagging cases where severity does not match urgency signals.",
+      "claim": "The roadmap lists flagging cases where severity mismatches urgency signals.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Reviews for criticality and severity: Flags cases where severity mismatches actual urgency signals.",
@@ -174,8 +157,8 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing",
+      "n": 13,
+      "where": "What's changing: capability list",
       "type": "record",
       "claim": "The roadmap lists a one-screen case brief at intake.",
       "status": "supported",
@@ -185,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
+      "n": 14,
+      "where": "What's changing: capability list",
       "type": "record",
-      "claim": "The roadmap lists likely root-cause and ranked resolution suggestions.",
+      "claim": "The roadmap lists root-cause and ranked resolution suggestions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Summarizes root cause and resolution: Proposes likely cause and ranked next-step resolutions.",
@@ -196,8 +179,8 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing",
+      "n": 15,
+      "where": "What's changing: capability list",
       "type": "record",
       "claim": "The roadmap lists knowledge article matching.",
       "status": "supported",
@@ -207,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 16,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "The roadmap lists template-based customer email drafts for representative review.",
@@ -218,8 +201,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing",
+      "n": 17,
+      "where": "What's changing: capability list",
       "type": "record",
       "claim": "The roadmap lists escalation packets for the next owner.",
       "status": "supported",
@@ -229,41 +212,41 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing",
+      "n": 18,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Customer Service skills are delivered through the Service app.",
+      "claim": "The Service app delivers Customer Service skills and packages Service Agent and Customer Service plugins for supported experiences.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
-      "quote": "Customer Service skills are delivered through the Service app.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "The Service app packages Service Agent and Customer Service plugins for supported Copilot experiences.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 19,
       "where": "What's changing; Why it matters; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "The Service app might already be installed in the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
-      "quote": "The app might already be installed in your organization.",
+      "quote": "Customer Service skills are delivered through the Service app. The app might already be installed in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: representative enablement",
+      "type": "admin-path",
+      "claim": "A representative opens Cowork, goes to Customize, searches for Service and turns on its toggle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
+      "quote": "1. Open Cowork with the assigned work account.\n2. Go to Customize and search for Service.\n3. Turn on the toggle.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing",
-      "type": "admin-path",
-      "claim": "A representative enables the plugin by opening Cowork, going to Customize, searching for Service and turning on its toggle.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
-      "quote": "Open Cowork with the assigned work account.\n2. Go to Customize and search for Service.\n3. Turn on the toggle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Scope; Governance guidance: At rollout",
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "admin-path",
       "claim": "The representative selects or confirms the Dynamics 365 environment in the Service plugin's Settings.",
       "status": "supported",
@@ -273,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "n": 22,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Every task is grounded in live Dynamics 365 case data.",
+      "claim": "Tasks are grounded in live Dynamics 365 case data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
       "quote": "Every task is grounded in live Dynamics 365 case data and Microsoft 365 context such as emails, meetings, chats that requires no manual lookup.",
@@ -284,8 +267,8 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "n": 23,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
       "claim": "Tasks use Microsoft 365 context such as emails, meetings and chats.",
       "status": "supported",
@@ -295,10 +278,21 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout; rationale: risk",
+      "n": 24,
+      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "behaviour",
-      "claim": "Checkpoints let representatives review and approve proposed Dynamics 365 field updates and actions before anything is committed.",
+      "claim": "The plugin proposes field updates and actions in Dynamics 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
+      "quote": "Checkpoints let representatives review and approve proposed field updates and actions before anything is committed to Dynamics 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment; Governance guidance: At rollout; rationale: risk",
+      "type": "behaviour",
+      "claim": "Checkpoints let representatives review and approve proposed updates and actions before commitment to Dynamics 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
       "quote": "Checkpoints let representatives review and approve proposed field updates and actions before anything is committed to Dynamics 365.",
@@ -307,9 +301,9 @@
     },
     {
       "n": 26,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Learn says service-related tool calls might require user approval.",
+      "claim": "Service-related tool calls might require user approval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
       "quote": "Service-related tool calls might require user approval before Cowork applies them.",
@@ -318,64 +312,9 @@
     },
     {
       "n": 27,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "applicability",
-      "claim": "Cowork operates within the user's existing Dynamics 365 and Microsoft 365 permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
-      "quote": "Cowork operates within the Dynamics 365 and Microsoft 365 permissions that are already in place per user or groups persona.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "summary; Why it matters; Scope; rationale: impact",
-      "type": "applicability",
-      "claim": "Service app assignment, including assignment through an effective Microsoft Entra group, governs who receives and can install or use the app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
-      "quote": "Service app assignment and Microsoft Entra groups | Determines who receives the app and who is allowed to install or use it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "summary; Why it matters; Scope; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "Any user in scope of a spending policy that selects Cowork can use Cowork.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-access",
-      "quote": "Any user in the scope of a spending policy that selects Cowork can use Cowork, regardless of how small the credit limit is.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "summary; Why it matters; Risk assessment: Security & identity; Scope",
-      "type": "applicability",
-      "claim": "Dynamics 365 security roles determine the environments, records and actions the representative can access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
-      "quote": "Dynamics 365 security roles and data access | Environments, tools, records, and actions a user can access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The overall arrival default is treated as unknown because the sources do not state a consistent default for the Customer Service plugin.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Customer Service Cowork default plugin enabled administrator; Customer Service Cowork rollout existing users automatically installed default. Opened Customer Service skills, Service app management and Cowork plugin management; admin enablement, user toggle and integration defaults differ.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
       "where": "What's changing; Governance controls",
       "type": "default",
-      "claim": "The Cowork plugin management page says Dynamics 365 Customer Service and Sales integrations are enabled by default.",
+      "claim": "The Cowork plugin management page says Customer Service and Sales integrations are enabled by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
       "quote": "Dynamics 365 Customer Service and Sales integrations are enabled by default and can be disabled in the Microsoft 365 admin center.",
@@ -383,9 +322,9 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 28,
       "where": "What's changing; Governance controls",
-      "type": "applicability",
+      "type": "admin-path",
       "claim": "The Cowork plugin management page says the Customer Service integration can be disabled in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
@@ -394,21 +333,65 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Why it matters",
+      "n": 29,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
       "type": "absence",
-      "claim": "No source states that existing Customer Service behaviour changes if administrators do nothing.",
+      "claim": "The briefing leaves the feature's arrival default unknown because the sources describe administrative enablement, user enablement and default-enabled integration differently.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Customer Service Cowork rollout existing users automatically installed default. Opened Customer Service skills, Service app management and Cowork plugin management; no statement of an automatic replacement or change to existing Customer Service behaviour was found.",
+      "quote": "Searched: Customer Service Cowork default enabled Service app plugin arrival. Read roadmap; use-copilot-cowork-service-skills; manage-service-app; cowork-manage-plugins; data-platform-intelligence. Admin enablement, user toggle and integration default are stated, not reconciled.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 30,
+      "where": "summary; Why it matters; Scope; rationale: impact",
+      "type": "applicability",
+      "claim": "Service app assignment controls who receives the app and may install or use it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "Service app assignment and Microsoft Entra groups | Determines who receives the app and who is allowed to install or use it. Deployment and availability scopes are independent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "summary; Why it matters; Scope; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Any user scoped into a spending policy that selects Cowork has Cowork access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-access",
+      "quote": "Any user in the scope of a spending policy that selects Cowork can use Cowork, regardless of how small the credit limit is.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "summary; Why it matters; Risk assessment; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Dynamics 365 security roles determine service environments, tools, records and actions a user can access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "Dynamics 365 security roles and data access | Environments, tools, records, and actions a user can access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Cowork operates within the existing Dynamics 365 and Microsoft 365 permissions of its users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
+      "quote": "Cowork operates within the Dynamics 365 and Microsoft 365 permissions that are already in place per user or groups persona.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Microsoft advises reviewing destination-service terms and organisational data policies before service information is processed by another experience.",
+      "claim": "Microsoft advises reviewing destination-service terms and organisational data policies before allowing service information to be processed in another experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
       "quote": "Review destination-service terms and your organization's data policies before you allow service information to be processed by another experience.",
@@ -416,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 35,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Dynamics 365 plugins use Microsoft Entra ID authentication.",
@@ -427,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 36,
       "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Administrators cannot sign in to plugin connectors on users' behalf.",
+      "type": "role",
+      "claim": "Administrators cannot sign in to plugin connectors on behalf of users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
       "quote": "You can't sign in on behalf of your users.",
@@ -438,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 37,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Each user must complete the connector's sign-in or consent flow.",
+      "claim": "Each user completes the connector's sign-in or consent flow.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
       "quote": "Each user must complete the sign-in or consent flow themselves the first time they use that connector.",
@@ -449,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 38,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Microsoft advises against granting Microsoft 365 administrator roles to make the plugin appear.",
+      "claim": "Microsoft advises against granting administrator roles to users to make the plugin appear.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
       "quote": "Don't grant administrator roles to users to make the plugin appear.",
@@ -460,35 +443,46 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "The Customer Service skills page does not list which individual tool calls skip approval.",
+      "n": 39,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Removing Service can affect more than one Copilot experience.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Customer Service Cowork approval tool calls. Opened Customer Service skills and Customer Service MCP tools overview; the skills page says calls might require approval but supplies no per-tool approval list.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "The package doesn't provide separate administrator targeting for individual Service components. If you remove Service, it can affect more than one experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support; controls[2].note; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "Blocking the shared Service app can also stop Service Agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "The Service app packages Service Agent and Customer Service plugins for supported Copilot experiences. ... Blocking prevents installation and use and removes the app from users who already installed it.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
       "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The Service app packages Service Agent and Customer Service plugins for supported Copilot experiences.",
+      "type": "applicability",
+      "claim": "Uninstalling the shared Service app can also stop Service Agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
-      "quote": "The Service app packages Service Agent and Customer Service plugins for supported Copilot experiences.",
+      "quote": "The Service app packages Service Agent and Customer Service plugins for supported Copilot experiences. ... The action targets the shared app package, not only one host or skill.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Risk assessment: Change & support; controls[2].note; Governance guidance: After rollout",
-      "type": "applicability",
-      "claim": "Blocking or uninstalling the shared Service app can also affect Service Agent rather than only Cowork.",
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Installing the Service app does not enable Cowork.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
-      "quote": "The Service app packages Service Agent and Customer Service plugins for supported Copilot experiences. ... If you remove Service, it can affect more than one experience.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
+      "quote": "App installation doesn't enable Cowork or grant Dynamics 365 data access.",
       "severity": null,
       "fix": null
     },
@@ -496,7 +490,7 @@
       "n": 43,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "App installation does not enable Cowork.",
+      "claim": "Installing the Service app does not grant Dynamics 365 data access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
       "quote": "App installation doesn't enable Cowork or grant Dynamics 365 data access.",
@@ -507,18 +501,7 @@
       "n": 44,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "App installation does not grant Dynamics 365 data access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
-      "quote": "App installation doesn't enable Cowork or grant Dynamics 365 data access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "An environment selection in another Copilot experience might not apply to Cowork.",
+      "claim": "An environment selected in another Copilot experience might not apply to Cowork.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
       "quote": "A selection in another Copilot experience might not apply to Cowork.",
@@ -526,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 45,
       "where": "front matter: licensing.notes; Cost and licensing: Licences",
       "type": "licensing",
-      "claim": "Representatives need Cowork access under the organisation's applicable licensing and spending policy.",
+      "claim": "Customer Service skills require Cowork access under the organisation's applicable licensing and spending policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
       "quote": "To use Customer Service skills, you need access to Copilot Cowork under your organization's applicable licensing and spending policy",
@@ -537,10 +520,21 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing: Licences; rationale: cost",
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
       "type": "licensing",
-      "claim": "Representatives need applicable Dynamics 365 Customer Service licensing.",
+      "claim": "Representatives require applicable Dynamics 365 Customer Service licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
+      "quote": "To use Customer Service skills, you need access to Copilot Cowork under your organization's applicable licensing and spending policy, applicable Dynamics 365 Customer Service licensing, and permission to the intended Customer Service environment and records.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Licences; Scope",
+      "type": "applicability",
+      "claim": "Representatives require permission to the intended Customer Service environment and records.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
       "quote": "applicable Dynamics 365 Customer Service licensing, and permission to the intended Customer Service environment and records.",
@@ -549,12 +543,12 @@
     },
     {
       "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing: Licences; Open questions",
-      "type": "absence",
-      "claim": "The Customer Service skills page requires applicable Customer Service licensing without naming a specific licence.",
+      "where": "front matter: licensing.notes; Cost and licensing: Licences",
+      "type": "licensing",
+      "claim": "The Customer Service skills page refers to applicable Customer Service licensing without naming a particular licence.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Customer Service Cowork license credits rate. Opened Use Customer Service skills in Copilot Cowork; its prerequisites say 'applicable Dynamics 365 Customer Service licensing' but name no specific Customer Service licence.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
+      "quote": "To use Customer Service skills, you need access to Copilot Cowork under your organization's applicable licensing and spending policy, applicable Dynamics 365 Customer Service licensing, and permission to the intended Customer Service environment and records.",
       "severity": null,
       "fix": null
     },
@@ -562,10 +556,10 @@
       "n": 49,
       "where": "Cost and licensing: Licences; Governance guidance: Before rollout",
       "type": "licensing",
-      "claim": "The Cowork plugin management page requires users to have Microsoft 365 Copilot licences assigned.",
+      "claim": "The plugin management page requires Microsoft 365 Copilot licences assigned to users of Cowork plugins.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Users who use Cowork plugins must have Microsoft 365 Copilot licenses assigned.",
+      "quote": "Microsoft 365 Copilot licenses: Users who use Cowork plugins must have Microsoft 365 Copilot licenses assigned.",
       "severity": null,
       "fix": null
     },
@@ -573,7 +567,7 @@
       "n": 50,
       "where": "Cost and licensing: Licences",
       "type": "role",
-      "claim": "Installing the Service app from Microsoft Marketplace requires permissions equivalent to the tenant administrator.",
+      "claim": "Installing Service from Microsoft Marketplace requires permissions equivalent to the tenant administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
       "quote": "To install the Service app from Microsoft Marketplace, you need permissions equivalent to the tenant administrator and a paid license for using its capabilities.",
@@ -584,7 +578,7 @@
       "n": 51,
       "where": "Cost and licensing: Licences",
       "type": "licensing",
-      "claim": "The Service app Marketplace installation prerequisites include a paid licence for using its capabilities.",
+      "claim": "Microsoft requires a paid licence for using the Service app's capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
       "quote": "To install the Service app from Microsoft Marketplace, you need permissions equivalent to the tenant administrator and a paid license for using its capabilities.",
@@ -593,20 +587,20 @@
     },
     {
       "n": 52,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is mixed: licensed Cowork and Customer Service access plus metered Cowork usage.",
+      "where": "front matter: cost; Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "Cowork uses usage-based billing, supporting the variable cost rating.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
-      "quote": "To use Customer Service skills, you need access to Copilot Cowork under your organization's applicable licensing and spending policy, applicable Dynamics 365 Customer Service licensing",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+      "quote": "Cowork uses a usage-based billing model.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "front matter: cost; licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Cowork usage is metered in Copilot Credits, supporting a variable cost rating.",
+      "claim": "Cowork usage is measured in Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-cost",
       "quote": "When you use usage-based features in Microsoft Copilot, that usage is measured in credits. These features are available in experiences such as Chat, Cowork, Code, and Autopilot.",
@@ -628,7 +622,7 @@
       "n": 55,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "Tool calls count toward Cowork consumption.",
+      "claim": "Tool and skill calls count toward Cowork consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
       "quote": "Activities such as model responses, tool and skill calls, image generation, and browser tasks count toward your organization's consumption.",
@@ -639,7 +633,7 @@
       "n": 56,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "Skill calls count toward Cowork consumption.",
+      "claim": "Image generation counts toward Cowork consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
       "quote": "Activities such as model responses, tool and skill calls, image generation, and browser tasks count toward your organization's consumption.",
@@ -650,17 +644,6 @@
       "n": 57,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "Image generation counts toward Cowork consumption.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
-      "quote": "Activities such as model responses, tool and skill calls, image generation, and browser tasks count toward your organization's consumption.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
       "claim": "Browser tasks count toward Cowork consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
@@ -669,7 +652,7 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 58,
       "where": "Cost and licensing: Meter",
       "type": "behaviour",
       "claim": "Administrators can see Cowork usage in the Microsoft 365 admin center.",
@@ -680,9 +663,9 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 59,
       "where": "Cost and licensing: Meter",
-      "type": "applicability",
+      "type": "cost",
       "claim": "Administrators can set per-user or per-group Cowork limits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
@@ -691,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 60,
       "where": "Cost and licensing: Meter; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Cowork spending policies are found in Microsoft 365 admin center > Copilot > Cost Management > Configuration.",
+      "claim": "Cowork spending policies are managed under Microsoft 365 admin center > Copilot > Cost Management > Configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-access",
       "quote": "In the Microsoft 365 admin center, select Copilot > Cost Management > Configuration, and check every spending policy.",
@@ -702,9 +685,9 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 61,
       "where": "Cost and licensing: Limits; Governance guidance: Before rollout",
-      "type": "applicability",
+      "type": "cost",
       "claim": "A low credit limit does not block Cowork access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-access",
@@ -713,54 +696,54 @@
       "fix": null
     },
     {
+      "n": 62,
+      "where": "Cost and licensing: Limits",
+      "type": "cost",
+      "claim": "Credit limits are a spending safeguard rather than a real-time access gate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-access",
+      "quote": "Credit limits are a spending safeguard, not a real-time access gate.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 63,
       "where": "Cost and licensing: Limits",
       "type": "behaviour",
-      "claim": "Credit limits are spending safeguards rather than real-time access gates because consumption and enforcement are evaluated asynchronously.",
+      "claim": "Credit consumption and limit enforcement are evaluated asynchronously.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-access",
-      "quote": "Credit limits are a spending safeguard, not a real-time access gate. Credit consumption and limit enforcement are evaluated asynchronously",
+      "quote": "Credit consumption and limit enforcement are evaluated asynchronously, so a user might be able to start one or more tasks after their limit is reached before enforcement takes effect.",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "Cost and licensing: Limits; rationale: cost; Open questions",
+      "where": "Cost and licensing: Limits; rationale: cost",
       "type": "absence",
-      "claim": "The Customer Service skills Learn page publishes no credit rate specific to this plugin.",
+      "claim": "The Customer Service skills Learn page publishes no credit rate specific to the plugin.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Customer Service Cowork license credits rate. Opened Customer Service skills, Cowork admin governance and Copilot Credit usage; the Customer Service skills page supplies no plugin-specific credit rate or separate plugin charge.",
+      "quote": "Searched: Customer Service Cowork licensing credit rate tool approval. Read use-copilot-cowork-service-skills in full, cowork-admin-governance and usage-based-billing-copilot-credits-cost. The feature page names licensing prerequisites but contains no plugin-specific credit rate.",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
       "where": "Cost and licensing: Indirect costs",
-      "type": "applicability",
-      "claim": "Microsoft Purview audit logs capture interactions with Cowork and its plugins.",
+      "type": "behaviour",
+      "claim": "Microsoft Purview audit entries for Cowork and plugin interactions appear under Copilot activities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Microsoft Purview audit logs capture Copilot activities for your organization, including interactions with Cowork and its plugins.",
+      "quote": "Microsoft Purview audit logs capture Copilot activities for your organization, including interactions with Cowork and its plugins. Audit entries appear under Copilot activities in Microsoft Purview.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
       "where": "Cost and licensing: Indirect costs",
-      "type": "behaviour",
-      "claim": "Cowork plugin audit entries appear under Copilot activities in Microsoft Purview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Audit entries appear under Copilot activities in Microsoft Purview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Cost and licensing: Indirect costs",
       "type": "cost",
-      "claim": "Audit Standard provides the stated Copilot activity logs at no extra cost.",
+      "claim": "Audit Standard provides these audit logs at no extra cost.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
       "quote": "Audit Standard provides these logs at no extra cost.",
@@ -768,10 +751,10 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Scope",
+      "n": 67,
+      "where": "Scope: administrator prerequisites",
       "type": "role",
-      "claim": "Managing Cowork plugins requires a tenant administrator or the Copilot administrator role.",
+      "claim": "Cowork plugin managers must be tenant administrators or have the Copilot administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
       "quote": "Microsoft 365 admin center access: You must be a tenant administrator, or have the Copilot administrator role.",
@@ -779,8 +762,8 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Scope",
+      "n": 68,
+      "where": "Scope: administrator prerequisites",
       "type": "role",
       "claim": "A read-only role is insufficient for Service app installation or consent.",
       "status": "supported",
@@ -790,10 +773,10 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Scope",
+      "n": 69,
+      "where": "Scope: environment selection",
       "type": "behaviour",
-      "claim": "Cowork automatically selects the Dynamics 365 environment when only one is available and prompts for a choice when multiple are available.",
+      "claim": "Cowork selects a Dynamics 365 environment automatically if only one is available and prompts for a choice if multiple are available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
       "quote": "If only one environment is available, Cowork selects it automatically. If multiple environments are available, Cowork prompts the user to choose one.",
@@ -801,8 +784,8 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Scope",
+      "n": 70,
+      "where": "Scope: custom skills",
       "type": "behaviour",
       "claim": "Users can create and install custom skills stored in their OneDrive.",
       "status": "supported",
@@ -812,21 +795,10 @@
       "fix": null
     },
     {
-      "n": 72,
-      "where": "Governance guidance: Before rollout; Open questions",
-      "type": "applicability",
-      "claim": "The Customer Service skills prerequisites require Customer Service MCP configuration to be in place.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
-      "quote": "Ask your administrator to verify that the Service app is installed and assigned to you or an effective Microsoft Entra group, and that the required Customer Service MCP configuration is in place.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
+      "n": 71,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The Service app's deployment and availability scopes are independent.",
+      "claim": "Service app deployment and availability scopes are independent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
       "quote": "Installed to or Installed for identifies preinstallation targets. Available to controls who can install or use the app. These scopes are independent.",
@@ -834,9 +806,20 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 72,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Organisation-wide Service app installation can override a limited availability scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "Preinstallation can include users outside the availability scope, and organization-wide installation can override a limited scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
       "where": "Governance guidance: At rollout",
-      "type": "applicability",
+      "type": "behaviour",
       "claim": "Changing only Available to is insufficient to narrow a broader Service app deployment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
@@ -845,10 +828,10 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 74,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft advises testing Service app access with the user's regular account instead of an administrator account.",
+      "claim": "Microsoft advises testing with a user's regular account instead of an administrator account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
       "quote": "Test with the user's regular account instead of an administrator account.",
@@ -856,54 +839,32 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "controls[0].ui; rendered Governance controls table",
+      "n": 75,
+      "where": "controls[0].ui; Governance controls: first row",
       "type": "admin-path",
-      "claim": "The group Cowork access route is Copilot > Cost Management > Configuration > + Add spending policy > Scope user and group > Specific groups > Select agents and services.",
+      "claim": "Group Cowork access is configured at Microsoft 365 admin center > Copilot > Cost Management > Configuration > + Add spending policy > Scope user and group > Specific groups > Select agents and services > Cowork.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
-      "quote": "go to Copilot > Cost Management > Configuration and select + Add spending policy. ... On the Scope user and group step, choose Specific groups ... On the Select agents and services step, select Cowork.",
-      "severity": "minor",
-      "fix": "Set controls[0].ui.path and its rendered path to 'Copilot > Cost Management > Configuration > + Add spending policy > Scope user and group > Specific groups > Select agents and services > Cowork'. The existing note already states the final selection."
+      "quote": "go to Copilot > Cost Management > Configuration and select + Add spending policy. ... On the Scope user and group step, choose Specific groups and select the security group. ... On the Select agents and services step, select Cowork.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[0].api; controls[0].note; Governance controls: first row",
+      "type": "command",
+      "claim": "POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings adds a service setting to an existing policy, with serviceId and state in the request body.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
+      "quote": "APIs under the /beta version are subject to change. ... POST /copilot/costManagement/spendingPolicies/{id}/serviceSettings ... Required properties are serviceId and state.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 77,
-      "where": "controls[0].api; rendered Governance controls table; Governance controls prose",
-      "type": "command",
-      "claim": "POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings adds a service to an existing spending policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
-      "quote": "Create a new spendingPolicyServiceSetting object to add a service to an existing spending policy. ... POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b/serviceSettings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "controls[0].note; rendered Governance controls table",
-      "type": "command",
-      "claim": "The service-settings request body sets serviceId and state.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
-      "quote": "Required properties are serviceId and state.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "controls[0].note; controls[1].note; controls[2].note; rendered Governance controls table",
-      "type": "command",
-      "claim": "The listed Microsoft Graph calls are beta APIs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
-      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "controls[1].ui; rendered Governance controls table; Governance guidance: Before rollout and At rollout",
+      "where": "controls[1].ui; Governance controls: second row; Governance guidance",
       "type": "admin-path",
-      "claim": "Service app availability is managed at Microsoft 365 admin center > Agents > All agents > Registry > Service > Users > Available to.",
+      "claim": "Service app availability is configured at Microsoft 365 admin center > Agents > All agents > Registry > Service > Users > Available to.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
       "quote": "Open the Service app details in Agents > All agents > Registry, and then select Users. ... Edit Available to. Select No users in the organization can install, All users, or Specific users or groups, as appropriate.",
@@ -911,30 +872,41 @@
       "fix": null
     },
     {
+      "n": 78,
+      "where": "controls[1].api; controls[1].note; Governance controls: second row",
+      "type": "command",
+      "claim": "PATCH /beta/copilot/admin/catalog/packages/{id} updates package availability using availableTo and allowedUsersAndGroups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id} ... allowedUsersAndGroups ... Users/groups for whom the package is available. ... availableTo ... Required if updating allowedUsersAndGroups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[2].ui; Governance controls: third row",
+      "type": "admin-path",
+      "claim": "Service app blocking is configured at Microsoft 365 admin center > Agents > All agents > Registry > Service > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
+      "quote": "Open the Service app details in Agents > All agents > Registry ... To prevent organization-wide use, open the Service app details, select Block, and then review and confirm the action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "controls[2].api; Governance controls: third row",
+      "type": "command",
+      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block prevents package usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 81,
-      "where": "controls[1].api; rendered Governance controls table",
-      "type": "command",
-      "claim": "PATCH /beta/copilot/admin/catalog/packages/{id} updates a Copilot package's availability audience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
-      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id} ... availableTo | packageAllowStatus | Enum value specifying which users or groups within the tenant can access this package.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "controls[1].note; rendered Governance controls table",
-      "type": "command",
-      "claim": "The package update request body sets availableTo and allowedUsersAndGroups for availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
-      "quote": "allowedUsersAndGroups | packageAccessEntity collection | Users/groups for whom the package is available. ... availableTo ... Required if updating allowedUsersAndGroups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "controls[1].note; controls[2].note; rendered Governance controls table",
+      "where": "controls[1].note; controls[2].note; Governance controls: package API notes",
       "type": "licensing",
       "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
       "status": "supported",
@@ -944,109 +916,153 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "controls[1].note; controls[2].note; Open questions",
+      "n": 82,
+      "where": "controls[0].note; controls[1].note; controls[2].note",
+      "type": "availability",
+      "claim": "The three printed operations use beta APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "controls[1].note; controls[2].note",
       "type": "absence",
-      "claim": "The package update and block reference pages do not expressly name the Service app as an exposed package.",
+      "claim": "The cited package update and block reference pages do not name the Service app.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Service copilotPackage package management Customer Service. Opened Update Copilot package, copilotPackage: block and copilotPackage resource type; they document package operations and tool element types but do not name the Service app.",
+      "quote": "Searched: Service app copilotPackage Graph package. Read copilotpackagedetail-update and copilotpackage-block in full and copilotPackage resource reference. These document generic Copilot packages and contain no Service app name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Governance controls: spending-policy update",
+      "type": "command",
+      "claim": "The spending-policy update API can change displayName.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
       "severity": null,
       "fix": null
     },
     {
       "n": 85,
-      "where": "controls[2].ui; rendered Governance controls table",
-      "type": "admin-path",
-      "claim": "The organisation-wide Service app block is at Microsoft 365 admin center > Agents > All agents > Registry > Service > Block.",
+      "where": "Governance controls: spending-policy update",
+      "type": "command",
+      "claim": "The spending-policy update API can change policy and per-user limits.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
-      "quote": "In the Microsoft 365 admin center, go to Agents > All agents > Registry. Locate Service ... To prevent organization-wide use, open the Service app details, select Block",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
       "severity": null,
       "fix": null
     },
     {
       "n": 86,
-      "where": "controls[2].api; rendered Governance controls table",
+      "where": "Governance controls: spending-policy update",
       "type": "command",
-      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package to prevent its use.",
+      "claim": "The spending-policy update API can change billingMethods.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "Update a spendingPolicy object. Use this method to change updatable properties, including billingMethods.",
       "severity": null,
       "fix": null
     },
     {
       "n": 87,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Organisation-wide Service app installation can override a limited scope.",
+      "where": "Governance controls: spending-policy update",
+      "type": "command",
+      "claim": "Adding a service to an existing spending policy uses a separate service-settings operation.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app",
-      "quote": "Preinstallation can include users outside the availability scope, and organization-wide installation can override a limited scope.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
+      "quote": "Create a new spendingPolicyServiceSetting object to add a service to an existing spending policy. ... POST /copilot/costManagement/spendingPolicies/{id}/serviceSettings",
       "severity": null,
       "fix": null
     },
     {
       "n": 88,
-      "where": "Governance controls: spending-policy update API",
-      "type": "command",
-      "claim": "The spending-policy update API changes only a policy's display name, limits and billing methods.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "When billingMethods changes stored funding from non-pay-as-you-go to a value that includes payAsYouGo, including prepaidCredits,payAsYouGo, also supply a billingInstrument with all three writable coordinates: billingSubscriptionId, billingResourceGroup, and billingRegion.",
-      "severity": "blocker",
-      "fix": "Replace the sentence with 'The spending-policy update API can change a policy's display name, limits and billing methods; adding Cowork to a policy is a separate service-settings call.' Removing 'only' avoids incorrectly excluding the billingInstrument documented at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update."
+      "where": "Governance controls: other plugin management",
+      "type": "admin-path",
+      "claim": "Cowork plugins are also manageable under Microsoft 365 admin center > Agents > Tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "Manage plugins in Microsoft 365 admin center > Agents > Tools. ... You can find Cowork plugins in Agents > All Agents or Agents > Tools.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 89,
-      "where": "Governance controls: plugin management",
+      "where": "Governance controls: Dynamics security roles",
       "type": "admin-path",
-      "claim": "The Cowork plugin management page places plugin management under Microsoft 365 admin center > Agents > Tools.",
+      "claim": "Dynamics 365 security roles are managed in Dynamics 365 rather than through the listed Cowork and Service app controls.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Manage plugins in Microsoft 365 admin center > Agents > Tools.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/role-persona-mapping",
+      "quote": "You can create and assign custom security roles in the Microsoft Dynamics 365 admin center.",
       "severity": null,
       "fix": null
     },
     {
       "n": 90,
-      "where": "Governance controls: Dynamics 365 security roles",
-      "type": "applicability",
-      "claim": "Dynamics 365 security roles are managed in Dynamics 365 rather than by the listed Cowork and Service app controls.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects licensing prerequisites together with usage-based Cowork consumption.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/role-persona-mapping",
-      "quote": "You can create and assign custom security roles in the Microsoft Dynamics 365 admin center.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/dynamics365/customer-service/administer/role-persona-mapping to sources for the existing statement that Dynamics 365 security roles are managed in Dynamics 365."
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills",
+      "quote": "To use Customer Service skills, you need access to Copilot Cowork under your organization's applicable licensing and spending policy, applicable Dynamics 365 Customer Service licensing, and permission to the intended Customer Service environment and records.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 91,
-      "where": "Governance guidance: Before rollout; Governance controls",
-      "type": "consistency",
-      "claim": "The governance checklist asks administrators to confirm Customer Service MCP configuration, but that control has no table row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "confirm ... the Customer Service MCP configuration the Learn page says must be in place. / Table rows: Cowork spending-policy access; Service app availability; Service app blocking.",
-      "severity": "minor",
-      "fix": "Replace that checklist bullet with 'Ask the Dynamics 365 administrator to confirm the Customer Service licensing for the pilot representatives.' Do not add a controls-table row."
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The sources do not state a change to existing behaviour if nobody acts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Customer Service Cowork default enabled Service app plugin arrival. Read roadmap, use-copilot-cowork-service-skills, manage-service-app and cowork-manage-plugins. No statement of a replacement or change to existing behaviour on arrival found.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 92,
+      "where": "controls[1].api; controls[2].api; Open questions: Package Management API",
+      "type": "applicability",
+      "claim": "The generic Copilot Package Management API covers packages containing plugins and skills, the class in which the Service app is documented.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
+      "quote": "Retrieves a list of the packages available in the tenant. ... To return titles that contain tools, such as plugins, MCP servers, and skills, filter on elementTypes.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list to sources to support the package API's coverage of plugins. Keep the existing caveat that the operation references do not name the Service app."
+    },
+    {
+      "n": 93,
       "where": "Scope",
       "type": "record",
-      "claim": "The roadmap describes the plugin as enabled by admins, makers or marketers for end users.",
+      "claim": "The roadmap lists enablement by admins, makers or marketers for end users.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Enabled for:\n\nEnabled by admins/makers/marketers for end users",
+      "quote": "Enabled by admins/makers/marketers for end users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The Customer Service skills page does not list which service calls skip approval.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Customer Service Cowork licensing credit rate tool approval. Read use-copilot-cowork-service-skills in full, cowork-admin-governance and mcp-tools-overview. The feature page says tool calls might require approval but gives no list of calls exempt from it.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-06T07:04:46.435Z",
+    "at": "2026-12-06T09:30:01.097Z",
     "summary": {
-      "links": 12,
+      "links": 13,
       "unreachable": 0,
       "uiPaths": 3,
       "uiPathsWithMissingWords": 0,
@@ -1114,6 +1130,11 @@
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/resources/copilotpackage",
         "ok": true,
         "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/dynamics365/customer-service/administer/role-persona-mapping",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1130,7 +1151,8 @@
           "+ Add spending policy",
           "Scope user and group",
           "Specific groups",
-          "Select agents and services"
+          "Select agents and services",
+          "Cowork"
         ],
         "missing": []
       },
@@ -1211,6 +1233,12 @@
     {
       "date": "2026-11-26",
       "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-06",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

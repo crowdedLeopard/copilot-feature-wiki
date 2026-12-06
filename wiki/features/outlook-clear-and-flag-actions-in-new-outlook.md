@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Microsoft's licensing page for new Outlook for Windows says using the desktop app with a Microsoft 365 organisational email address needs a plan that includes the desktop versions of the Microsoft 365 apps. Nothing specific to these rule actions is published."
+  notes: "Microsoft's licensing page for new Outlook for Windows says using the desktop app with a Microsoft 365 organisational email address needs a plan that includes the desktop apps; once a qualifying account is added, secondary accounts such as Business Basic or E1 can be added without desktop-app licences. Nothing specific to these rule actions is published."
 audiences: ["m365-admin","end-user","change-adoption"]
 tags: ["outlook","new-outlook","inbox-rules","outlook-categories","exchange"]
 sources:
@@ -90,19 +90,23 @@ changes:
     note: "Corrected: the page no longer says existing rules and defaults stay unchanged, which the release notes do not state; the Before rollout check now gives the full Inbox Rules path, and a source on classic Outlook rule actions is added."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Corrected: the desktop-app licence requirement is now given as the single-account rule, with Microsoft's note that secondary accounts such as Business Basic or E1 can be added once a qualifying account is in new Outlook."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "9f59a3437e07e8534f1f8666f74c451e"
+  contradicted: 0
+  attempts: 0
+  hash: "8f89fecfb3f622fcb1237afd7884e9a5"
 ---
 
 ## What's changing
@@ -137,7 +141,7 @@ The release notes describe additional actions users can select when creating inb
 
 ## Cost and licensing
 
-**Licence.** Microsoft's [licensing page for new Outlook for Windows](https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options) says that to use the Outlook for Windows desktop app (classic or new) with a Microsoft 365 organisational email address, you need a plan that includes the desktop versions of the Microsoft 365 apps; its table lists, among others, Microsoft 365 E3 and E5 and Office 365 E3 and E5. The same page says Microsoft 365 accounts with a Frontline licence can't be added to new Outlook, and that those users use the web and mobile versions. For Outlook on the web, Microsoft's [Exchange Online page](https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web) says it is enabled by default in Exchange Online. Nothing specific to these rule actions is published.
+**Licence.** Microsoft's [licensing page for new Outlook for Windows](https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options) says that to use the Outlook for Windows desktop app (classic or new) with a Microsoft 365 organisational email address, you need a plan that includes the desktop versions of the Microsoft 365 apps. This is the single-account requirement; once a qualifying account is added, secondary accounts such as Business Basic or E1 can be added without desktop-app licences. Its table of plans that include the desktop apps lists, among others, Microsoft 365 E3 and E5 and Office 365 E3 and E5. The same page says Microsoft 365 accounts with a Frontline licence can't be added to new Outlook, and that those users use the web and mobile versions. For Outlook on the web, Microsoft's [Exchange Online page](https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web) says it is enabled by default in Exchange Online. Nothing specific to these rule actions is published.
 
 **Meter.** Microsoft publishes no meter or charge for these actions at the time of writing (December 2026).
 
@@ -145,7 +149,7 @@ The release notes describe additional actions users can select when creating inb
 
 ## Scope
 
-- **Users:** people using new Outlook for Windows (with an account whose licence includes the desktop apps; see Cost and licensing) or Outlook on the web.
+- **Users:** people using new Outlook for Windows or Outlook on the web.
 - **Platforms:** Desktop and Web, per the roadmap record.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it.
 - **Rollout:** status Launched, release phase General Availability, target February CY2026; the new Outlook release notes list the actions on 27 March 2026 (Targeted Release) and 29 May 2026.
@@ -189,12 +193,6 @@ The [New-InboxRule](https://learn.microsoft.com/powershell/module/exchangepowers
 
 <!-- rationale
 risk: Low. The actions only change categories and follow-up flags on mail already in the user's mailbox, and rules as a whole stay under the existing Inbox Rules mailbox policy setting.
-cost: Low. The actions come with the Outlook the user already has: new Outlook for Windows needs a plan with the desktop apps. Microsoft publishes no meter; the cost is user communication and helpdesk time.
+cost: Low. The actions come with the Outlook the user already has. Microsoft publishes no meter; the cost is user communication and helpdesk time.
 impact: Low. Only users who add the new actions to their own rules notice a change.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Users; Cost and licensing: Licence; front matter: licensing.notes / licensing: New Outlook for Windows users are in scope only with an account whose licence includes desktop apps, without a secondary-account exception. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Remove '(with an account whose licence includes the desktop apps; see Cost and licensing)' from Scope. In the licensing notes and Licence paragraph, qualify the desktop-app requirement with: 'This is the single-account requirement; once a qualifying account is added, secondary accounts such as Business Basic or E1 can be added without desktop-app licences.' Keep the existing licensing-page citation: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
 -->

@@ -108,18 +108,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 86 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
+  claims: 86
   confirmed: 84
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "f1ab75141eedba88506e12c607100930"
 ---
 
@@ -227,9 +229,11 @@ cost: Variable. Learn says Work IQ API use is paid through a usage-based model t
 impact: Low. Developers and the administrators who enable Work IQ and billing notice it first; end users meet it only through apps that developers build.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].note; Governance controls: table and first paragraph / applicability: The spending-policy update operation supports delegated permissions only. | Found: Delegated (work or school account) | CopilotCostManagement-Policy.ReadWrite.All | Not supported. ... Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | Fix: Replace 'Graph operation is beta, delegated only' in controls[0].note and the rendered table with 'Graph operation is beta and supports delegated work or school accounts and application permissions'. Replace 'supports delegated permissions only' in Governance controls with 'supports delegated work or school account and application permissions, using CopilotCostManagement-Policy.ReadWrite.All', as documented at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; controls[0] / consistency: The first controls row supplies the consumption-monitoring control named by the after-rollout checklist. | Found: Review the Consumption view in Cost management ... (first controls row). ... controls[0].ui: Copilot > Cost Management > Configuration > spending policy > Spending limits | Fix: Remove '(first controls row)' from the Consumption checklist bullet. That monitoring control has no corresponding table row; the existing row edits spending limits. Do not add a row in this correction.
-- [supported, minor] Governance controls: final paragraph / absence: Learn documents no control specific to Researcher in the context of its planned Work IQ access. | Found: Searched: Researcher agent admin block controls Work IQ API invocation. Read Researcher FAQ, Work IQ API overview and A2A quickstart. Researcher blocking and web-search controls exist, but their effect on its planned API invocation is not specified. | Fix: Replace 'Learn documents no control specific to Researcher' with 'Learn does not yet document a control specific to Researcher access through Work IQ'. This excludes the Researcher controls documented at https://learn.microsoft.com/copilot/manage/faq-researcher.
+- [supported, minor] Governance controls: final paragraph / absence: Learn documents no control specific to Researcher in the context of its planned Work IQ access. | Found: Searched: Researcher agent Work IQ API controls block agent web search. Read Researcher FAQ, Work IQ API overview and A2A quickstart; Researcher blocking and web controls exist, but their effect on its planned API access is unspecified. | Fix: Replace 'Learn documents no control specific to Researcher' with 'Learn does not yet document a control specific to Researcher access through Work IQ'. This distinguishes the documented Researcher controls at https://learn.microsoft.com/copilot/manage/faq-researcher from the unresolved API-specific control.
+- [contradicted, minor] Governance guidance: After rollout; controls[0] / consistency: The first controls row supplies the consumption-monitoring control referenced by the after-rollout checklist. | Found: Review the Consumption view in Cost management by spending policy, user, group, agent or service ... (first controls row). ... path: Copilot > Cost Management > Configuration > spending policy > Spending limits | Fix: Remove '(first controls row)' from the Consumption checklist bullet. The checklist names a monitoring control with no corresponding table row; the first row edits spending limits. Do not add a row in this correction.
 -->

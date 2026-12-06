@@ -3,7 +3,7 @@
   "roadmapId": 557175,
   "title": "Microsoft 365 admin center: pay for Copilot Chat from prepaid capacity packs alone",
   "status": "verified-with-gaps",
-  "date": "2026-11-25",
+  "date": "2026-12-06",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 62,
-    "confirmed": 61,
+    "claims": 73,
+    "confirmed": 72,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The standalone prepaid configuration, licensing, administrator roles and control operations are supported. Minor corrections should acknowledge Microsoft's differing overage-enforcement descriptions, name the API request properties and align the checklist with the controls table.",
+  "summary": "The standalone prepaid billing capability, licensing, administrator roles and documented controls are supported. Minor corrections should acknowledge Microsoft's differing overage descriptions, name the API request properties, complete the alternative navigation route and align the checklist with the controls table.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title",
+      "where": "What's changing: first paragraph",
       "type": "record",
-      "claim": "The roadmap describes using a prepaid capacity pack as the sole billing method for supported Copilot experiences.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Use a prepaid capacity pack as the sole billing method for supported Copilot experiences.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap says policy users' usage is deducted exclusively from prepaid credits with no pay-as-you-go charges.",
+      "claim": "The roadmap describes prepaid capacity as the sole billing method for supported experiences, with no pay-as-you-go charges.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admins can configure billing policies with prepaid capacity such that usage for users in the policy is deducted exclusively from prepaid capacity credits, with no pay as you go charges.",
@@ -47,21 +36,21 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: status; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap target is April CY2026, not a committed release date.",
+      "claim": "The roadmap target is April CY2026, not a commitment.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"April CY2026\"",
@@ -69,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -80,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Web.",
@@ -91,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: releasePhase",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -102,18 +91,7 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
+      "n": 7,
       "where": "front matter: products",
       "type": "record",
       "claim": "The roadmap products are Microsoft 365 admin center and Microsoft Copilot (Microsoft 365).",
@@ -124,131 +102,32 @@
       "fix": null
     },
     {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "The roadmap description does not use the term Copilot credit policy.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Use a prepaid capacity pack as the sole billing method for supported Copilot experiences. Admins can configure billing policies with prepaid capacity",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 10,
-      "where": "summary; What's changing; Governance controls",
-      "type": "behaviour",
-      "claim": "A Copilot credit policy connects prepaid capacity pack credits to specified users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "A Copilot credit policy connects your Prepaid Capacity pack credits to a specific set of users in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "summary; What's changing; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "With a standalone policy, covered users consume credits only from the prepaid pool.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "If you use a Prepaid Capacity pack by itself (without pairing it with a pay-as-you-go billing policy), users covered by the credit policy consume credits only from the prepaid credit pool.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: licensing.notes; What's changing; Why it matters; Cost and licensing",
-      "type": "licensing",
-      "claim": "A standalone Copilot credit policy requires no Azure subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "Use this option if you want to use Prepaid Capacity pack credits without setting up pay-as-you-go billing. No Azure subscription is required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "A standalone Copilot credit policy does not require a pay-as-you-go billing policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "You can create a Copilot credit policy to use capacity pack credits by themselves, without requiring a pay-as-you-go billing policy or an Azure subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "summary; Why it matters; Cost and licensing; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "Copilot Chat is unavailable for standalone-policy users when prepaid credits are exhausted until the next monthly period.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "When prepaid credits are exhausted, Copilot Chat is unavailable for those users until credits replenish at the next billing cycle.",
-      "severity": "minor",
-      "fix": "Keep the standalone-policy statement, but add: 'The Copilot Studio billing rates page separately describes enforcement for custom agents under prepaid capacity at 125% of tenant capacity, with possible exemptions for Microsoft 365 Copilot licensed users; it does not reconcile that description with the standalone Copilot Chat policy description.' Cite https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management#overage-enforcement."
-    },
-    {
-      "n": 15,
-      "where": "Why it matters; Cost and licensing",
-      "type": "date",
-      "claim": "Pack credits replenish at the start of each monthly billing period.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "At the start of every monthly billing period, your 25,000 credits are replenished.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[0].note; What's changing; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "Copilot credit policies are currently available only for Microsoft Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "Copilot credit policies are currently only available for Microsoft Copilot Chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "SharePoint agents continue using the existing pay-as-you-go setup rather than Copilot credit policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "For SharePoint agents, continue using pay-as-you-go billing as described in the existing setup process.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[0].note; What's changing; Risk assessment; Scope; Governance guidance",
-      "type": "behaviour",
-      "claim": "Policies can be scoped to security groups, distribution groups or the entire tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "You can scope the policy to specific security groups, distribution groups, or the entire tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[0].note; What's changing; Scope; Governance guidance",
-      "type": "behaviour",
-      "claim": "A tenant can create up to 10 Copilot credit policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "You can create up to 10 Copilot credit policies per tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "For a user covered by multiple Copilot credit policies, the system uses the most specific policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "If a user is covered by multiple policies, the system uses the most specific policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
       "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "Standalone credit policies are administrator opt-in; the new policy configuration does not apply until an administrator creates one.",
+      "claim": "Standalone credit policies are admin-opt-in and leave existing configurations unchanged if no policy is created.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
       "quote": "Your existing configuration continues to work. You can optionally create a Copilot credit policy to take advantage of user group scoping and the policy management features.",
@@ -256,30 +135,85 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Existing prepaid capacity and pay-as-you-go configurations continue to work without creating a credit policy.",
+      "n": 11,
+      "where": "summary; controls[0].note; Risk assessment; Scope; Governance controls",
+      "type": "role",
+      "claim": "Creating a standalone Copilot credit policy requires a Global Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "Your existing configuration continues to work. ... Your existing Prepaid Capacity pack allocation in the Power Platform admin center remains unchanged.",
+      "quote": "You must be a Global Administrator to complete the following steps.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Scope; Open questions",
-      "type": "date",
-      "claim": "Learn describes standalone capacity pack usage as available under April 2026, despite the roadmap's In development status.",
+      "n": 12,
+      "where": "summary; What's changing; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Users under a standalone credit policy consume only prepaid credits, without pay-as-you-go billing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-whats-new",
-      "quote": "## April 2026\n### Copilot capacity pack without pay-as-you-go\nMicrosoft 365 Copilot now supports standalone capacity pack usage",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "If you use a Prepaid Capacity pack by itself (without pairing it with a pay-as-you-go billing policy), users covered by the credit policy consume credits only from the prepaid credit pool.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Cost and licensing",
+      "n": 13,
+      "where": "licensing.notes; What's changing; Why it matters; Cost and licensing",
+      "type": "licensing",
+      "claim": "A standalone credit policy does not require an Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "Use this option if you want to use Prepaid Capacity pack credits without setting up pay-as-you-go billing. No Azure subscription is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "A standalone credit policy does not require a pay-as-you-go billing policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "Copilot credit policies work independently-they don't require an Azure subscription or pay-as-you-go billing to be set up first.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; Why it matters; Cost and licensing; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot Chat becomes unavailable for standalone-policy users when prepaid credits run out until the next monthly period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "When prepaid credits are exhausted, Copilot Chat is unavailable for those users until credits replenish at the next billing cycle.",
+      "severity": "minor",
+      "fix": "Keep the standalone-policy statement, but add: 'The Copilot Studio billing rates page separately describes enforcement for custom agents at 125% of tenant prepaid capacity and says Microsoft 365 Copilot licensed users might not be blocked; it does not reconcile this with the standalone Copilot Chat policy description.' Cite https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management#overage-enforcement."
+    },
+    {
+      "n": 16,
+      "where": "Why it matters; Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The pack's credits replenish at the start of each monthly billing period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "At the start of every monthly billing period, your 25,000 credits are replenished.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.model; cost; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The consumption licensing model and variable cost rating reflect usage measured in Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "Copilot Credits are the unit of consumption in Microsoft Copilot Chat and SharePoint agents for AI interactions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
       "claim": "A Microsoft Copilot Studio capacity pack is a prepaid subscription.",
       "status": "supported",
@@ -289,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 19,
+      "where": "licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "A capacity pack is a tenant licence.",
+      "claim": "Each pack is a tenant licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
       "quote": "Each Prepaid Capacity pack is a tenant license that includes 25,000 Copilot Credits per month.",
@@ -300,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 20,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Each capacity pack supplies 25,000 Copilot Credits per month.",
+      "claim": "Each pack provides 25,000 Copilot Credits per month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
       "quote": "Credits are available in quantities of 25,000 per month per pack.",
@@ -311,10 +245,21 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 21,
+      "where": "licensing.notes",
+      "type": "admin-path",
+      "claim": "Capacity packs can be bought in the Microsoft 365 admin center Marketplace.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "In the Microsoft 365 admin center, go to Marketplace. In the search box, type \"Microsoft Copilot Studio.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Capacity pack users do not require individually assigned capacity pack licences.",
+      "claim": "Users do not need individual capacity-pack licences assigned to them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
       "quote": "Because it's a tenant-wide resource, users don't need licenses individually assigned to them.",
@@ -322,21 +267,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: licensing.notes",
-      "type": "admin-path",
-      "claim": "Capacity packs can be bought through Marketplace in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "In the Microsoft 365 admin center, go to Marketplace. ... In the search box, type \"Microsoft Copilot Studio.\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Cost and licensing; Scope; Governance guidance",
+      "n": 23,
+      "where": "Cost and licensing; Scope; Governance guidance: Before rollout",
       "type": "role",
-      "claim": "Global Administrators or Billing Administrators can buy capacity packs.",
+      "claim": "Global Administrators can buy capacity packs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
       "quote": "You must be a Global Administrator or Billing Administrator to buy capacity packs.",
@@ -344,10 +278,21 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 24,
       "where": "Cost and licensing; Scope",
       "type": "role",
-      "claim": "Enabling capacity pack usage requires Global Administrator.",
+      "claim": "Billing Administrators can buy capacity packs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "You must be a Global Administrator or Billing Administrator to buy capacity packs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing; Scope",
+      "type": "role",
+      "claim": "Enabling capacity-pack usage requires a Global Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
       "quote": "You must be a Global Administrator to enable capacity pack usage.",
@@ -355,175 +300,230 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[0].note; summary; Risk assessment; Scope; Governance controls; rationale: risk",
+      "n": 26,
+      "where": "controls[1].note; Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Creating a Copilot credit policy requires Global Administrator.",
+      "claim": "Billing Administrators can set up pay-as-you-go billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "### Option A: Create a standalone Copilot credit billing policy\n... You must be a Global Administrator to complete the following steps.",
+      "quote": "Billing administrators or AI administrators can set up pay-as-you-go billing but can't activate a capacity pack.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "AI Administrators can set up pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "Billing administrators or AI administrators can set up pay-as-you-go billing but can't activate a capacity pack.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The Billing Administrator role cannot activate a capacity pack.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "Billing administrators or AI administrators can set up pay-as-you-go billing but can't activate a capacity pack.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The AI Administrator role cannot activate a capacity pack.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "Billing administrators or AI administrators can set up pay-as-you-go billing but can't activate a capacity pack.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The policy scope control is at Microsoft 365 admin center > Copilot > Billing & usage > Pay-as-you-go services > Microsoft Copilot Chat > Copilot credit policies > Create a Copilot credit policy > Scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "Select the Pay-as-you-go services tab, and then select Microsoft Copilot Chat. In the Copilot credit policies section, select Create a Copilot credit policy. Enter a policy name for the new Copilot credit policy. Under Scope, select the user groups that this policy applies to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "No API for creating or editing the standalone Copilot credit policy is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot credit policy\" \"API\" create edit prepaid; \"Copilot credit policies\" Graph API PowerShell prepaid standalone billing. Read capacity-packs and Cost Management API overview: the latter documents spending policies, not these Copilot Chat credit policies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "controls[1].note; Risk assessment",
-      "type": "role",
-      "claim": "Billing administrators and AI administrators can set up pay-as-you-go billing.",
+      "where": "controls[0].note; What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "A credit policy can scope its covered users to security groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "Billing administrators or AI administrators can set up pay-as-you-go billing but can't activate a capacity pack.",
+      "quote": "You can scope the policy to specific security groups, distribution groups, or the entire tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "controls[1].note; Risk assessment",
-      "type": "role",
-      "claim": "Billing administrators and AI administrators cannot activate a capacity pack.",
+      "where": "controls[0].note; What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "A credit policy can scope its covered users to distribution groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "Billing administrators or AI administrators can set up pay-as-you-go billing but can't activate a capacity pack.",
+      "quote": "You can scope the policy to specific security groups, distribution groups, or the entire tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "front matter: licensing.model; Cost and licensing",
-      "type": "licensing",
-      "claim": "The consumption licensing model uses Copilot Credits as the unit of consumption.",
+      "where": "controls[0].note; What's changing; Risk assessment; Scope",
+      "type": "behaviour",
+      "claim": "A credit policy can cover the entire tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "Copilot Credits are the unit of consumption in Microsoft Copilot Chat and SharePoint agents for AI interactions.",
+      "quote": "You can scope the policy to specific security groups, distribution groups, or the entire tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Variable cost reflects Copilot Credits metering against prepaid capacity packs.",
+      "where": "controls[0].note; What's changing; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "A tenant can have up to 10 Copilot credit policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "Copilot Credits are the unit of consumption in Microsoft Copilot Chat and SharePoint agents for AI interactions. Credits are available in quantities of 25,000 per month per pack.",
+      "quote": "You can create up to 10 Copilot credit policies per tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Risk assessment: Autonomy & actions; Cost and licensing",
-      "type": "behaviour",
-      "claim": "An agent's credit consumption depends on its design, frequency of interaction and features used.",
+      "where": "title; controls[0].note; What's changing; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "Copilot credit policies are currently available only for Microsoft Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "The number of credits consumed by a Microsoft Copilot Chat agent or a SharePoint agent depends on the design of the agent, how often customers interact with it, and the features they use.",
+      "quote": "Copilot credit policies are currently only available for Microsoft Copilot Chat.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Saving a credit policy provisions a Copilot Chat environment in Power Platform admin center if none already exists.",
+      "where": "What's changing; Scope; Governance guidance",
+      "type": "cost",
+      "claim": "SharePoint agents continue to use pay-as-you-go billing rather than these standalone credit policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "After you save the policy, the system provisions a Microsoft Copilot Chat environment in the Power Platform admin center if one doesn't already exist.",
+      "quote": "For SharePoint agents, continue using pay-as-you-go billing as described in the existing setup process.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Risk assessment; Cost and licensing; Scope; Governance guidance; Governance controls",
+      "where": "What's changing: third paragraph",
       "type": "behaviour",
-      "claim": "Capacity must be allocated separately to the Copilot Chat environment in Power Platform admin center.",
+      "claim": "If multiple credit policies cover a user, the system uses the most specific policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "You must then allocate capacity to this environment as described in Step 3. Allocate capacity to the Copilot Chat environment in the Power Platform admin center.",
+      "quote": "If a user is covered by multiple policies, the system uses the most specific policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "where": "controls[1].ui; Governance controls table; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "The credit policy scope control is at Microsoft 365 admin center > Copilot > Billing & usage > Pay-as-you-go services > Microsoft Copilot Chat > Copilot credit policies > Create a Copilot credit policy > Scope.",
+      "claim": "Copilot Chat overage billing is connected at Microsoft 365 admin center > Copilot > Billing & usage > Pay-as-you-go services > Microsoft Copilot Chat > billing policy > Connection status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "go to Copilot > Billing & usage. ... Select the Pay-as-you-go services tab, and then select Microsoft Copilot Chat. ... In the Copilot credit policies section, select Create a Copilot credit policy. ... Under Scope, select the user groups",
+      "quote": "On the Pay-as-you-go services tab for Microsoft Copilot Chat, find the billing policy name to bill for any overage, then switch the Connection status toggle to Connected.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "controls[0].api; Governance controls table; Open questions",
+      "where": "controls[1].api; Governance controls table",
       "type": "absence",
-      "claim": "No API for creating or editing the classic Copilot credit policies is documented at the time of writing.",
+      "claim": "No API for the classic Copilot Chat billing-policy Connection status control is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot credit policies API Microsoft Graph create update prepaid capacity'; 'Copilot credit policy API PowerShell Graph prepaid'. Opened capacity-packs and Cost Management API overview; results document spending policies and environment allocations, not classic credit-policy operations.",
+      "quote": "Searched: \"Copilot Chat\" \"Connection status\" billing policy API connect disconnect; \"Copilot Chat\" billing policy connect API Power Platform billingInstrument. Read capacity-packs, commerce setup and Cost Management API overview; no classic service-connection operation found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "controls[1].ui; Governance controls table; Governance guidance",
+      "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The overage billing Connection status control is at Microsoft 365 admin center > Copilot > Billing & usage > Pay-as-you-go services > Microsoft Copilot Chat > billing policy > Connection status.",
+      "claim": "The tenant-capacity draw control is at Power Platform admin center > Licensing > Copilot Studio > Summary > Capacity summary > Prepaid Capacity > License type > Manage capacity > environment > Capacity overages > Draw from the available capacity in my tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "go to Copilot > Billing & usage. ... Select the Pay-as-you-go services tab ... Microsoft Copilot Chat ... Find the billing policy name, then switch the Connection status toggle to Connected.",
+      "quote": "The Manage capacity panel lists the environments eligible for Copilot Studio capacity. Select the Microsoft Copilot Chat environment. ... Under Capacity overages, select the options for what happens when capacity reaches zero. ... Draw from the available capacity in my tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "No automation equivalent for connecting the classic Copilot Chat overage billing policy is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Graph connect disconnect pay-as-you-go billing policy Copilot Chat connection status API'; 'billing policy Copilot Chat API connect Power Platform'. Opened commerce setup, capacity-packs and Cost Management API overview; none documents the classic connection toggle operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[2].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Tenant capacity draw is at Power Platform admin center > Licensing > Copilot Studio > Summary > Capacity summary > Prepaid Capacity > License type > Manage capacity > environment > Capacity overages > Draw from the available capacity in my tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "select Licensing > Copilot Studio. ... On the Summary tab, under Capacity summary ... Prepaid Capacity card. In the License type column, select Manage capacity. ... Select the Microsoft Copilot Chat environment. ... Under Capacity overages ... Draw from the available capacity in my tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
       "where": "controls[2].api; controls[2].note; Governance controls table",
       "type": "command",
       "claim": "PUT /licensing/allocationsV2?api-version=2024-10-01 sets the TenantPool enforcement rule for MCSMessages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations",
-      "quote": "$apiVersion = \"2024-10-01\" ... entitlementId = \"MCSMessages\" ... @{ ruleType = \"TenantPool\"; enabled = $false } ... Invoke-RestMethod -Method Put ... -Uri \"$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion\"",
+      "quote": "entitlementId = \"MCSMessages\"; enforcementRules = @( ... @{ ruleType = \"TenantPool\"; enabled = $false } ... ). Invoke-RestMethod -Method Put ... -Uri \"$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion\"",
       "severity": "minor",
-      "fix": "Keep the call. Replace the first sentence of controls[2].note with: 'The request body sets allocatedEntitlements[].enforcementRules with ruleType TenantPool and enabled true or false for entitlementId MCSMessages.' The fields are documented at https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations."
+      "fix": "Keep the call. Replace the first sentence of controls[2].note with: 'The request body sets allocatedEntitlements[].enforcementRules with ruleType TenantPool and enabled true or false for entitlementId MCSMessages.' Keep the existing tutorial citation."
+    },
+    {
+      "n": 43,
+      "where": "controls[2].note; Governance controls",
+      "type": "admin-path",
+      "claim": "The same Capacity overages pane offers Bill to my pay-as-you-go billing plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "Under Capacity overages, select the options for what happens when capacity reaches zero. You can choose one or both of the following options: Draw from the available capacity in my tenant. Bill to my pay-as-you-go billing plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls: first paragraph after table",
+      "type": "behaviour",
+      "claim": "Administrators can choose one or both Capacity overages options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "You can choose one or both of the following options",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 45,
       "where": "controls[2].governs; Governance controls",
       "type": "behaviour",
-      "claim": "Draw from the available capacity in my tenant permits an environment to use unallocated tenant prepaid capacity after exhausting its allocation.",
+      "claim": "Draw from the available capacity in my tenant permits an environment to consume unallocated tenant prepaid capacity after its allocation runs out.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity",
-      "quote": "Under Capacity overages, choose how an environment can continue using Copilot Credits after it exhausts its allocated capacity: ... Select Draw from the available capacity in my tenant to let the environment use unallocated prepaid capacity from the tenant pool.",
+      "quote": "Select Draw from the available capacity in my tenant to let the environment use unallocated prepaid capacity from the tenant pool.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "controls[2].note; Governance controls",
+      "where": "Governance controls: first paragraph after table",
       "type": "behaviour",
-      "claim": "Bill to my pay-as-you-go billing plan permits continued usage through the selected billing plan.",
+      "claim": "Bill to my pay-as-you-go billing plan permits continued usage through the selected plan for environments managed in Power Platform admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity",
       "quote": "Select Bill to my pay-as-you-go billing plan to let the environment continue usage through the selected billing plan.",
@@ -532,31 +532,152 @@
     },
     {
       "n": 47,
-      "where": "Governance controls",
+      "where": "Governance controls: first and third paragraphs after table",
       "type": "behaviour",
-      "claim": "The Capacity overages pane offers both tenant capacity draw and pay-as-you-go billing, and administrators can select one or both.",
+      "claim": "If no overage source is enabled, an environment can consume only its allocated prepaid credits.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "Under Capacity overages, select the options for what happens when capacity reaches zero. You can choose one or both of the following options: ... Draw from the available capacity in my tenant. ... Bill to my pay-as-you-go billing plan.",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity",
+      "quote": "If no overage source is enabled, the environment can consume only its allocated prepaid credits.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "Governance controls",
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "With no overage source enabled, an environment can consume only its allocated prepaid credits.",
+      "claim": "Saving a policy automatically provisions a Copilot Chat environment if one does not exist.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity",
-      "quote": "If no overage source is enabled, the environment can consume only its allocated prepaid credits. Experiences that require credits can stop working after that allocation is exhausted.",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "After you save the policy, the system provisions a Microsoft Copilot Chat environment in the Power Platform admin center if one doesn't already exist.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Cost and licensing; Governance guidance: After rollout",
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "The setup uses an existing Copilot Chat environment when one already exists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "If you already have an environment from a previous setup in the Power Platform admin center, it's reused.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment; Cost and licensing; Scope; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The credit-policy setup requires a separate allocation to the Copilot Chat environment in Power Platform admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "You must then allocate capacity to this environment as described in Step 3. Allocate capacity to the Copilot Chat environment in the Power Platform admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What's changing; Scope; Open questions",
+      "type": "date",
+      "claim": "Learn's what's-new page lists Copilot capacity pack without pay-as-you-go under April 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-whats-new",
+      "quote": "## April 2026\n### Copilot capacity pack without pay-as-you-go",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What's changing: second and fourth paragraphs",
+      "type": "availability",
+      "claim": "Learn describes standalone capacity-pack usage as available even though the roadmap remains In development.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-whats-new",
+      "quote": "Microsoft 365 Copilot now supports standalone capacity pack usage, enabling organizations to consume prepaid Copilot Credits without requiring pay-as-you-go billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Learn does not describe the credit policy as granting access to data.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot credit policies\" data access permissions group membership. Read the complete capacity-packs page, including policy scoping and FAQ: it describes distribution and consumption of credits, not a change in data permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Autonomy & actions; Cost and licensing: Indirect cost",
+      "type": "cost",
+      "claim": "The credits consumed by a Copilot Chat agent depend on its design.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "The number of credits consumed by a Microsoft Copilot Chat agent or a SharePoint agent depends on the design of the agent, how often customers interact with it, and the features they use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Autonomy & actions; Cost and licensing: Indirect cost",
+      "type": "cost",
+      "claim": "The credits consumed by an agent depend on how often people use it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "The number of credits consumed by a Microsoft Copilot Chat agent or a SharePoint agent depends on the design of the agent, how often customers interact with it, and the features they use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Autonomy & actions; Cost and licensing: Indirect cost",
+      "type": "cost",
+      "claim": "The credits consumed by an agent depend on the features it uses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "The number of credits consumed by a Microsoft Copilot Chat agent or a SharePoint agent depends on the design of the agent, how often customers interact with it, and the features they use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The capacity-packs page directs administrators to Power Platform admin center to monitor prepaid consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "You can only monitor Prepaid Capacity pack consumption in the Power Platform admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The Cost Management monitoring page also documents prepaid consumption by Microsoft 365 and Power Platform services in Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending",
+      "quote": "Prepaid Capacity pack credits usage (if applicable). Select the card to view details of Prepaid Capacity pack consumption by service. The flyout shows credits consumed by Microsoft 365 services and Power Platform services, along with the assigned capacity value when available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "The capacity management pane provides Overage notification settings for nearing capacity usage.",
+      "claim": "Consumed and remaining prepaid credits can be monitored on Power Platform admin center > Licensing > Copilot Studio > Summary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "On the Summary tab, the Capacity summary section reflects Prepaid Capacity pack usage, shows how many credits were consumed in total, and shows how many remain available for the current period.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing: What happens at the limit; Governance guidance",
+      "type": "behaviour",
+      "claim": "Power Platform admin center offers capacity notifications when usage approaches a chosen percentage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
       "quote": "Under Overage notification, select the Send notification when nearing capacity usage checkbox, and then select a percentage value from the drop-down list.",
@@ -564,76 +685,54 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Risk assessment; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Power Platform admin center's Copilot Studio licensing Summary tab reports total credits consumed and credits remaining.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "go to Licensing > Copilot Studio. On the Summary tab, the Capacity summary section reflects Prepaid Capacity pack usage, shows how many credits were consumed in total, and shows how many remain available for the current period.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Risk assessment: Change & support",
+      "n": 61,
+      "where": "Governance controls: third paragraph after table",
       "type": "behaviour",
-      "claim": "The Microsoft 365 Cost Management monitoring page documents prepaid capacity consumption by Microsoft 365 and Power Platform services.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending",
-      "quote": "Prepaid Capacity pack credits usage (if applicable). Select the card to view details of Prepaid Capacity pack consumption by service. The flyout shows credits consumed by Microsoft 365 services and Power Platform services",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Governance controls: commerce setup entry point",
-      "type": "admin-path",
-      "claim": "The commerce setup page gives Copilot > Cost management > Classic Billing & usage as the entry point for Connection status in Manage billing policy connections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot",
-      "quote": "go to Copilot > Cost management . In the banner at the top of the dashboard, select Classic Billing & usage. ... select the Pay-as-you-go tab. ... Select the service ... In the Manage billing policy connections side panel ... select the Connection status toggle",
-      "severity": "minor",
-      "fix": "Replace the sentence with: 'The commerce setup page gives a different route: Microsoft 365 admin center > Copilot > Cost management > Classic Billing & usage > Pay-as-you-go > service > Manage billing policy connections > billing policy > Connection status.' Keep the existing setup-page citation."
-    },
-    {
-      "n": 53,
-      "where": "Governance controls: API tutorial",
-      "type": "behaviour",
-      "claim": "An environment group rule governing tenant capacity draw causes individual environment updates to be rejected with TenantPoolLockedByPolicy.",
+      "claim": "The API tutorial says disabling TenantPool caps an environment at its allocation, qualified here by the separate pay-as-you-go overage option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations",
-      "quote": "If a published environment group rule governs Draw from the available capacity in my tenant, you can't override the setting for an individual environment. Updates through the Power Platform admin center, Power Platform API, or administration SDKs are rejected with the TenantPoolLockedByPolicy error.",
+      "quote": "when it's enabled, the environment continues to draw from unallocated tenant capacity after its own allocation is exhausted; when it's disabled, the environment is capped at its allocation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Governance controls: API tutorial",
+      "n": 62,
+      "where": "Governance controls: third paragraph after table",
+      "type": "behaviour",
+      "claim": "A published environment-group rule governing tenant-capacity draw causes individual-environment updates to fail with TenantPoolLockedByPolicy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations",
+      "quote": "Updates through the Power Platform admin center, Power Platform API, or administration SDKs are rejected with the TenantPoolLockedByPolicy error.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls: third paragraph after table",
       "type": "absence",
-      "claim": "The allocation tutorial documents the TenantPool option, not the pay-as-you-go option in the capacity pane.",
+      "claim": "The allocation API tutorial covers tenant-capacity draw, not the pay-as-you-go option in that pane.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'billing policy Copilot Chat API connect Power Platform'. Read the entire manage-copilot-credit-allocations tutorial, including UI steps and all code tabs: TenantPool is documented; Bill to my pay-as-you-go billing plan and a corresponding enforcement rule are not.",
+      "quote": "Searched: \"programmability-tutorial-manage-copilot-credit-allocations\" \"pay-as-you-go\". Read the complete tutorial and its API examples: TenantPool is the only enforcement rule shown; no pay-as-you-go-option operation is documented there.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Governance controls: roles",
+      "n": 64,
+      "where": "Governance controls: final paragraph",
       "type": "role",
-      "claim": "Microsoft recommends roles with the fewest permissions.",
+      "claim": "Microsoft recommends using roles with the fewest permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "Microsoft recommends that you use roles with the fewest permissions. Using roles with the fewest permissions helps improve security for your organization.",
+      "quote": "Microsoft recommends that you use roles with the fewest permissions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Governance controls: roles",
+      "n": 65,
+      "where": "Governance controls: final paragraph",
       "type": "role",
-      "claim": "Microsoft describes Global Administrator as highly privileged and recommends limiting it to emergency scenarios where an existing role cannot be used.",
+      "claim": "Microsoft describes Global Administrator as a highly privileged role to limit to emergency scenarios when an existing role cannot be used.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
       "quote": "Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role.",
@@ -641,43 +740,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Cost and licensing: Indirect cost",
+      "n": 66,
+      "where": "Open questions: relationship to spending policies",
       "type": "cost",
-      "claim": "The capacity packs page links to Copilot Studio Billing rates and management for the credit rates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-      "quote": "For more information about the billing rates for credits, see Billing rates and management - Microsoft Copilot Studio | Microsoft Learn.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Learn does not describe the Copilot credit policy as granting access to organizational data.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot credit policy data access permissions'. Read capacity-packs in full and returned Microsoft privacy excerpt: the policy is described as connecting credits to users; data access is described through underlying user permissions, not the credit policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Why it matters; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Scoped standalone capacity supports departmental consumption from a shared prepaid pool without pay-as-you-go overage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-whats-new",
-      "quote": "This feature enables departmental billing scenarios, allowing organizations to scope Copilot usage to defined teams and manage consumption from a shared pool of prepaid credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Open questions: spending policies",
-      "type": "licensing",
-      "claim": "Learn documents prepaid capacity packs as a billing method for spending policies in Copilot cost management.",
+      "claim": "Learn says prepaid capacity packs can be applied as the billing method of a spending policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-setup",
       "quote": "You can choose to apply Prepaid Capacity packs at the individual spending policy level in the Review billing method step.",
@@ -685,10 +751,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Open questions: spending policies; Cost and licensing: What happens at the limit",
-      "type": "behaviour",
-      "claim": "Microsoft recommends enabling pay-as-you-go to maintain service when prepaid capacity credits run out.",
+      "n": 67,
+      "where": "Open questions: relationship to spending policies",
+      "type": "cost",
+      "claim": "Learn recommends a pay-as-you-go meter to keep spending-policy services running after prepaid credits run out.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-setup",
       "quote": "Enable a pay-as-you-go meter to ensure your services continue once Prepaid Capacity pack credits are exhausted.",
@@ -696,24 +762,79 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 68,
       "where": "Governance guidance: At rollout and After rollout",
       "type": "consistency",
-      "claim": "The checklist directs administrators to allocate capacity, monitor consumed and remaining credits and set Overage notification without corresponding controls-table rows.",
+      "claim": "The governance checklist directs allocation, monitoring and overage notifications without corresponding controls-table rows.",
       "status": "contradicted",
       "source": "page",
       "quote": "The allocation amount, monitoring and overage notification steps ... are not mapped as rows in the controls table. ... Monitor credits consumed and remaining ... Set the Overage notification",
       "severity": "minor",
-      "fix": "Replace the At rollout allocation bullet with 'Review Draw from the available capacity in my tenant in the Power Platform admin center (row 3).' Remove the After rollout bullets directing readers to monitor consumed and remaining credits and set Overage notification, because these controls have no table rows. Do not add rows."
+      "fix": "Replace the At rollout allocation bullet with 'Review Draw from the available capacity in my tenant in the Power Platform admin center (row 3).' Remove the After rollout bullets directing monitoring of consumed and remaining credits and setting Overage notification. Do not add rows."
+    },
+    {
+      "n": 69,
+      "where": "Governance controls: commerce setup entry point",
+      "type": "admin-path",
+      "claim": "The commerce setup page gives Copilot > Cost management > Classic Billing & usage as the entry point for Connection status in Manage billing policy connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot",
+      "quote": "go to Copilot > Cost management . In the banner at the top of the dashboard, select Classic Billing & usage. ... select the Pay-as-you-go tab. ... Select the service ... In the Manage billing policy connections side panel",
+      "severity": "minor",
+      "fix": "Replace the sentence with: 'The commerce setup page gives a different route: Microsoft 365 admin center > Copilot > Cost management > Classic Billing & usage > Pay-as-you-go > service > Manage billing policy connections > billing policy > Connection status.' Keep the existing setup-page citation."
+    },
+    {
+      "n": 70,
+      "where": "Cost and licensing: Indirect cost",
+      "type": "cost",
+      "claim": "The capacity-packs page links to the Copilot Studio billing-rate reference for credit rates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "For more information about the billing rates for credits, see Billing rates and management - Microsoft Copilot Studio | Microsoft Learn.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Cost and licensing: What happens at the limit",
+      "type": "cost",
+      "claim": "Microsoft recommends buying more capacity packs as an option to maintain uninterrupted standalone-policy service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "To ensure uninterrupted service, consider one of the following options: Buy more capacity packs to increase your prepaid credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Cost and licensing: What happens at the limit",
+      "type": "cost",
+      "claim": "Microsoft recommends adding a pay-as-you-go billing policy for automated overage as an option to maintain service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "Add a pay-as-you-go billing policy for automated overage billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Cost and licensing: What happens at the limit",
+      "type": "behaviour",
+      "claim": "Microsoft recommends monitoring usage and setting capacity notifications as an option to help maintain service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
+      "quote": "Monitor usage closely and set up capacity notifications in the Power Platform admin center.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-25T03:16:46.874Z",
+    "at": "2026-12-06T09:30:09.605Z",
     "summary": {
       "links": 10,
-      "unreachable": 0,
+      "unreachable": 8,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 1,
       "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
@@ -726,23 +847,23 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-whats-new",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-setup",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview",
@@ -751,23 +872,23 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -776,7 +897,7 @@
         "side": "ui",
         "governs": "Which users draw only on prepaid capacity pack credits (Copilot credit policy)",
         "docs": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Billing & usage",
@@ -786,14 +907,22 @@
           "Create a Copilot credit policy",
           "Scope"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Billing & usage",
+          "Pay-as-you-go services",
+          "Microsoft Copilot Chat",
+          "Copilot credit policies",
+          "Create a Copilot credit policy",
+          "Scope"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether a pay-as-you-go billing policy is connected to Copilot Chat as overage billing",
         "docs": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Billing & usage",
@@ -802,14 +931,21 @@
           "billing policy",
           "Connection status"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Billing & usage",
+          "Pay-as-you-go services",
+          "Microsoft Copilot Chat",
+          "billing policy",
+          "Connection status"
+        ]
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether an environment keeps drawing tenant capacity after its prepaid allocation is used",
         "docs": "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Licensing",
           "Copilot Studio",
@@ -821,14 +957,24 @@
           "Capacity overages",
           "Draw from the available capacity in my tenant"
         ],
-        "missing": []
+        "missing": [
+          "Licensing",
+          "Copilot Studio",
+          "Summary",
+          "Capacity summary",
+          "Prepaid Capacity",
+          "License type",
+          "Manage capacity",
+          "Capacity overages",
+          "Draw from the available capacity in my tenant"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether an environment keeps drawing tenant capacity after its prepaid allocation is used",
         "docs": "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations",
-        "reachable": true,
+        "reachable": false,
         "token": "PUT /licensing/allocationsV2?api-version=2024-10-01",
         "found": false
       }
@@ -850,6 +996,12 @@
     },
     {
       "date": "2026-11-22",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-25",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

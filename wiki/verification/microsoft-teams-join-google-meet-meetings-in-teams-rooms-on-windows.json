@@ -2,42 +2,36 @@
   "slug": "microsoft-teams-join-google-meet-meetings-in-teams-rooms-on-windows",
   "roadmapId": 562341,
   "title": "Microsoft Teams Rooms on Windows: join Google Meet meetings with Direct Guest Join",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-06",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 2,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-06",
-    "reasons": [
-      "1 blocking finding (claim 36)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 66,
-    "confirmed": 64,
+    "claims": 74,
+    "confirmed": 74,
     "unconfirmed": 0,
-    "contradicted": 2,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 0
   },
-  "summary": "Hold: the invite-body preservation advice omits the documented requirement that DeleteComments operates only on resource mailboxes configured with AutoAccept. The room controls, XML elements, default and licensing are supported; two network-related checklist steps are missing from the controls table.",
+  "summary": "The briefing passes: Microsoft documents the per-room controls, disabled default, licensing and mailbox command as described. The AutoAccept qualification is correct, and the remaining gaps are narrowly stated rather than inferred.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope: Devices",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "Teams Rooms on Windows devices can join Google Meet meetings through Direct Guest Join.",
+      "claim": "Teams Rooms on Windows devices can join Google Meet meetings using Direct Guest Join.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Teams Rooms on Windows devices can join Google Meet meetings, and Google Meet devices can join Teams meetings.",
+      "quote": "Organizations now have expanded meeting interoperability with two-way Direct Guest Join (DGJ) between Google Meet and Teams meetings. Teams Rooms on Windows devices can join Google Meet meetings",
       "severity": null,
       "fix": null
     },
@@ -45,10 +39,10 @@
       "n": 2,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Google Meet devices can join Teams meetings in the two-way interoperability described by the roadmap.",
+      "claim": "The interoperability also lets Google Meet devices join Teams meetings.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Organizations now have expanded meeting interoperability with two-way Direct Guest Join (DGJ) between Google Meet and Teams meetings.",
+      "quote": "Google Meet devices can join Teams meetings.",
       "severity": null,
       "fix": null
     },
@@ -67,7 +61,7 @@
       "n": 4,
       "where": "summary; What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap describes joining by meeting ID.",
+      "claim": "The roadmap describes join by meeting ID.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can join with one click through the calendar or by meeting ID.",
@@ -89,7 +83,7 @@
       "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -120,9 +114,9 @@
     },
     {
       "n": 9,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap cloud list is GCC and GCC High.",
+      "claim": "The roadmap lists GCC.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"GCC\", \"GCC High\"]",
@@ -131,6 +125,17 @@
     },
     {
       "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: platforms",
       "type": "record",
       "claim": "The roadmap platform is Teams and Surface Devices.",
@@ -141,21 +146,10 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap description names Commercial availability in February 2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This capability is now available for both Commercial (Feb 2026) and Government cloud environments.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
-      "where": "What's changing",
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap description states availability in Government cloud environments.",
+      "claim": "The roadmap description says the capability is available for Commercial, with Feb 2026 specified.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This capability is now available for both Commercial (Feb 2026) and Government cloud environments.",
@@ -164,9 +158,31 @@
     },
     {
       "n": 13,
-      "where": "What's changing: first paragraph",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap description says the capability is available for Government cloud environments.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This capability is now available for both Commercial (Feb 2026) and Government cloud environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-07-28T22:43:45.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-07-28T22:43:45\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Direct Guest Join is a WebRTC-based solution for joining another platform's meeting.",
+      "claim": "Direct Guest Join is a WebRTC-based solution for joining another platform's meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
       "quote": "Teams Rooms offer two ways for connecting to third-party meetings: a SIP video-based solution known as cross-platform meeting via SIP join and a WebRTC based solution known as Direct Guest Join.",
@@ -174,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing: first paragraph",
+      "n": 16,
+      "where": "What's changing",
       "type": "date",
-      "claim": "The Windows release notes include Google Meet Direct Guest Join under version 5.5.129.0 dated 1/28/2026.",
+      "claim": "The Windows release notes include Google Meet DGJ in version 5.5.129.0 dated 1/28/2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
       "quote": "### 5.5.129.0 (1/28/2026)\nDirect Guest Join with Teams Rooms on Windows and Google Meet",
@@ -185,32 +201,43 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 17,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; controls[0].note; rationale: risk",
       "type": "default",
-      "claim": "Google Meet join is disabled by default and must be enabled by an administrator per room, matching admin-opt-in.",
+      "claim": "Google Meet DGJ is disabled by default, consistent with admin-opt-in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
-      "quote": "| `<GoogleMeetMeetingsEnabled>` | Boolean ❷ | First ❶ | Disabled by default.  If true, enables direct guest join experience for Google Meet meetings. |",
+      "quote": "| `<GoogleMeetMeetingsEnabled>` | Boolean ❷ | First ❶ | Disabled by default. If true, enables direct guest join experience for Google Meet meetings. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing: second paragraph; Governance guidance: Before rollout",
+      "n": 18,
+      "where": "summary; controls[0].note; Governance guidance; Governance controls; rationale: impact",
       "type": "behaviour",
-      "claim": "Microsoft's first preparation step is to determine whether DGJ or SIP join fits the organisation.",
+      "claim": "Administrators enable Google Meet join per room.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
-      "quote": "Step 1: Determine which third-party meeting join solution is right for your Teams Rooms",
+      "quote": "Select Rooms. Select your desired room. Select Settings. Select Meetings. Toggle your desired meeting platforms (for example, Cisco Webex, Zoom, Google Meet, etc.).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Why it matters; Scope: Prerequisites",
+      "n": 19,
+      "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Microsoft requires configuring the room resource mailbox to process third-party and externally scheduled invitations.",
+      "claim": "Microsoft's first preparation step is to determine whether DGJ or SIP join suits the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
+      "quote": "Understand which third-party meeting join solution is right for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Why it matters; Scope; Governance guidance",
+      "type": "applicability",
+      "claim": "The room resource mailbox must process external invitations for externally scheduled third-party meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
       "quote": "Configure the Teams Rooms' resource accounts Exchange mailbox to process invites for third-party and externally scheduled meetings.",
@@ -218,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Teams Rooms reads the third-party invitation body and needs it retained to generate the join button.",
+      "n": 21,
+      "where": "What's changing; Why it matters; Scope",
+      "type": "applicability",
+      "claim": "The mailbox must retain invitation body text to generate third-party calendar join buttons.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
       "quote": "Teams Rooms read the calendar invite message body so you need to retain the meeting invite body to ensure a join button can be generated for third-party meeting platforms.",
@@ -229,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing: second paragraph",
-      "type": "behaviour",
-      "claim": "Microsoft requires ensuring tenant policies do not block the room from connecting to the third-party service.",
+      "n": 22,
+      "where": "What's changing",
+      "type": "applicability",
+      "claim": "Microsoft requires checking that tenant policies do not block devices from reaching third-party meeting services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
       "quote": "Ensure no tenant policies are blocking devices from connecting to third-party meeting services.",
@@ -240,21 +267,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing: second paragraph; Governance guidance: At rollout",
+      "n": 23,
+      "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft requires enabling the desired third-party meeting platform in room device settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
-      "quote": "The last step you need to take is to allow Teams Rooms to join third-party meetings with Teams Rooms device settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing; Governance controls: closing paragraph",
-      "type": "behaviour",
-      "claim": "Enabling SIP calling makes the room use SIP instead of WebRTC for enabled third-party meetings.",
+      "claim": "A SIP-enabled room automatically uses SIP rather than WebRTC for enabled third-party meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
       "quote": "Once SIP calling is enabled, the Teams Room automatically uses SIP instead of WebRTC to join the enabled third-party meetings.",
@@ -262,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "A SIP-enabled room falls back to DGJ for an invitation without a SIP dial string only through the calendar join button.",
+      "claim": "Automatic DGJ fallback on SIP-enabled rooms works through the calendar join button when the invite lacks a SIP dial string.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
       "quote": "Teams Rooms will automatically use Direct Guest Join over WebRTC if the third party meeting invite doesn't contain a SIP dial string. Automatic fallback to WebRTC DGJ works for meetings using the calendar join button.",
@@ -273,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "On SIP-enabled rooms, join by ID fails when the meeting lacks SIP capabilities.",
+      "claim": "Join by ID fails for non-SIP meetings on SIP-enabled rooms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
       "quote": "If users attempt to use join by ID and the meeting does not have SIP capabilities, the call will fail.",
@@ -284,8 +300,8 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing: third paragraph",
+      "n": 26,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "DGJ receives video at up to 720p / 30 fps.",
       "status": "supported",
@@ -295,8 +311,8 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing: third paragraph",
+      "n": 27,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "DGJ sends video at up to 720p / 30 fps.",
       "status": "supported",
@@ -306,8 +322,8 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing: third paragraph",
+      "n": 28,
+      "where": "What's changing",
       "type": "behaviour",
       "claim": "DGJ supports a maximum of one front-of-room display.",
       "status": "supported",
@@ -317,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Scope: Not covered by DGJ",
+      "n": 29,
+      "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "DGJ does not support sending content through HDMI.",
+      "claim": "DGJ does not support sending content with HDMI.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
       "quote": "| Send content with HDMI | Available | Not available |",
@@ -328,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Scope: Not covered by DGJ",
+      "n": 30,
+      "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "DGJ does not provide lobby control.",
+      "claim": "Lobby control is not available in DGJ.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
       "quote": "| Lobby control | Available* | Not available |",
@@ -339,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Scope: Not covered by DGJ",
+      "n": 31,
+      "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "DGJ does not support Teams Rooms coordinated join.",
+      "claim": "Teams Rooms coordinated join is not available in DGJ.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
       "quote": "| Teams Rooms coordinated join | Not available | Not available |",
@@ -350,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Scope: Not covered by DGJ",
+      "n": 32,
+      "where": "Scope",
       "type": "behaviour",
-      "claim": "Events are not available through DGJ.",
+      "claim": "Events are not supported by DGJ.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
       "quote": "| Events | Cisco Webex* Zoom* | Not available |",
@@ -361,32 +377,21 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing: final paragraph",
-      "type": "absence",
-      "claim": "Learn provides no description of Google Meet devices joining Teams beyond the roadmap's description.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Google Meet devices join Teams Direct Guest Join identity anonymous participants. Read third-party-join, rooms-release-note and who-can-bypass-meeting-lobby; release notes repeat the roadmap's reverse-join description but give no further device-specific explanation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Why it matters: second paragraph; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented the join identity used by Google Meet devices when joining Teams meetings.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Google Meet devices join Teams Direct Guest Join identity anonymous participants; Teams Rooms Google Meet devices Teams configuration identity authentication. Read third-party-join, rooms-release-note and who-can-bypass-meeting-lobby; none identifies the device's join identity.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 33,
-      "where": "Risk assessment: Data exposure; controls[1].note",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Teams Rooms reads the invitation body to generate third-party meeting join buttons.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
+      "quote": "Teams Rooms read the calendar invite message body so you need to retain the meeting invite body to ensure a join button can be generated for third-party meeting platforms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; Risk assessment: Data exposure",
       "type": "default",
-      "claim": "The room uses its conference-room account information for third-party meetings by default.",
+      "claim": "The default third-party join identity uses the conference room account's information.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
       "quote": "Disabled by default and uses conference room account info to join third party meetings.",
@@ -394,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risk assessment: Data exposure; controls[1].note; Governance guidance: At rollout; rationale: risk",
+      "n": 35,
+      "where": "Risk assessment: Data exposure; controls[1].note; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "The configured guest name is displayed by the third-party service and may be stored there.",
+      "claim": "The third-party service displays the configured guest name.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
       "quote": "Specify guest name used to join third party meetings. Third party service will display this data in their experience and may store in their service.",
@@ -405,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Data exposure; controls[1].note; Governance guidance: At rollout; rationale: risk",
+      "n": 36,
+      "where": "Risk assessment: Data exposure; controls[1].note; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "The configured guest email is displayed by the third-party service and may be stored there.",
+      "claim": "The third-party service displays the configured guest email address.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
       "quote": "Specify guest email used to join third party meetings. Third party service will display this data in their experience and may store in their service.",
@@ -416,21 +421,43 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Data exposure; controls[2].note; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "Setting DeleteComments to false preserves the room's invitation body, without qualifying the mailbox's calendar-processing mode.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing",
-      "quote": "$false: Preserve any text in the message body of incoming meeting requests. This parameter is used only on resource mailboxes where the AutomateProcessing parameter is set to AutoAccept.",
-      "severity": "blocker",
-      "fix": "Replace the Data exposure sentence with 'For resource mailboxes with AutomateProcessing set to AutoAccept, setting -DeleteComments $False preserves the invitation body, which Teams Rooms reads to generate third-party join buttons.' Add 'DeleteComments applies only when AutomateProcessing is AutoAccept' to controls[2].note and qualify the existing Before rollout mailbox instruction the same way. Cite https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing."
+      "n": 37,
+      "where": "Risk assessment: Data exposure; controls[1].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "The third-party service may store the configured guest name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
+      "quote": "Specify guest name used to join third party meetings. Third party service will display this data in their experience and may store in their service.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Security & identity; controls[2].note; Governance guidance",
+      "n": 38,
+      "where": "Risk assessment: Data exposure; controls[1].note; Governance guidance",
       "type": "behaviour",
-      "claim": "ProcessExternalMeetingMessages true enables processing of meeting requests originating outside the Exchange organisation.",
+      "claim": "The third-party service may store the configured guest email address.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
+      "quote": "Specify guest email used to join third party meetings. Third party service will display this data in their experience and may store in their service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure; controls[2].note; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "DeleteComments $False preserves the invitation body only on resource mailboxes with AutomateProcessing set to AutoAccept.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing",
+      "quote": "$false: Preserve any text in the message body of incoming meeting requests. This parameter is used only on resource mailboxes where the AutomateProcessing parameter is set to AutoAccept.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "command",
+      "claim": "ProcessExternalMeetingMessages $True enables processing of meeting requests from external senders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing",
       "quote": "The ProcessExternalMeetingMessages parameter specifies whether to process meeting requests that originate outside the Exchange organization. $true: Meeting requests from external senders are processed.",
@@ -438,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Security & identity; controls[2].note",
+      "n": 41,
+      "where": "controls[2].note; Risk assessment: Security & identity",
       "type": "default",
-      "claim": "The booking process does not process external meeting requests by default.",
+      "claim": "The Booking Attendant does not process external booking requests by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/troubleshoot/exchange/calendars/use-resource-booking-attendant-logs",
       "quote": "By default, the Booking Attendant doesn't process external booking requests.",
@@ -449,32 +476,32 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Why it matters; Risk assessment: Security & identity; Scope: Prerequisites; rationale: risk",
+      "n": 42,
+      "where": "Why it matters; Risk assessment: Security & identity; Scope; rationale: risk",
       "type": "behaviour",
-      "claim": "DGJ connects the room directly to the third-party platform's website and requires direct internet access.",
+      "claim": "DGJ requires direct internet connectivity from the room to the third-party website, Google Meet in this case.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
-      "quote": "When using Direct Guest Join, Teams Rooms devices connect directly to the website of that third-party platform. | Direct internet access required | No | Yes |",
+      "quote": "When using Direct Guest Join, Teams Rooms devices connect directly to the website of that third-party platform. Because of this direct connection, your Teams Rooms devices need to be able to connect to that third party website.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Microsoft asks firewalls and web filters to allow DGJ traffic without authentication using the third-party platform's documented URLs and IPs.",
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Microsoft asks organisations to allow DGJ web traffic through firewalls or web filters without authentication.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
-      "quote": "Ensure your organization’s firewalls or web filters allow the traffic without authentication and that the web traffic is in an appropriate QoS class (if applicable). Refer to the third-party meeting platforms documentation for the correct URLs and IPs to allow.",
+      "quote": "Ensure your organization’s firewalls or web filters allow the traffic without authentication and that the web traffic is in an appropriate QoS class (if applicable).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 44,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Third-party URL scanners can rewrite meeting links and make the invitation unrecognisable to Teams Rooms.",
+      "claim": "Third-party URL scanning solutions that rewrite meeting links can prevent Teams Rooms recognising those meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
       "quote": "If your organization uses a third-party solution that scans all URLs for threats, it may change the meeting join URLs and make the meeting unrecognizable by the Teams Rooms device.",
@@ -482,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 45,
       "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Microsoft says Defender for Office 365 Safe Links requires no additional steps for third-party join.",
+      "type": "applicability",
+      "claim": "Microsoft says Defender for Office 365 Safe Links needs no additional steps for third-party join.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
       "quote": "If your organization uses Microsoft Defender for Office 365 safe links, no additional steps are required.",
@@ -493,21 +520,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Microsoft lists *.meet.google.com/* as the Google URL-rewrite exception entry.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
-      "quote": "Here are some example entries that you may need to add to a rewrite exception list: Google `*.meet.google.com/*`",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "front matter: licensing; Cost and licensing; Scope: Licences; rationale: cost",
+      "n": 46,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "Direct Guest Join is included with Teams Rooms Basic and Teams Rooms Pro according to the third-party meetings feature table.",
+      "claim": "The third-party meetings page lists DGJ as included with Teams Rooms Basic.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
       "quote": "| Teams Rooms license | Teams Rooms Pro | Teams Rooms Basic Teams Rooms Pro |",
@@ -515,98 +531,120 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Cost and licensing: first paragraph; Open questions",
-      "type": "licensing",
-      "claim": "The licensing comparison lists Direct Guest Join for Zoom and Webex for both licences without naming Google Meet in that row.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "| **Direct Guest Join for Zoom and Webex meetings** | ✔ | ✔ |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Cost and licensing: second paragraph",
-      "type": "availability",
-      "claim": "The Basic segment-availability row does not include GCC or GCC High.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "| **Segment availability** | Commercial, Education, Non-Pro | Commercial, Education, Non-Profit, GCC, GCC-High, DoD |",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 47,
-      "where": "Cost and licensing: second paragraph",
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "The licence comparison includes GCC, GCC-High and DoD under Teams Rooms Pro, making Pro the listed licence for this item's government segments.",
+      "claim": "The third-party meetings page lists DGJ as included with Teams Rooms Pro.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "| **Segment availability** | Commercial, Education, Non-Pro | Commercial, Education, Non-Profit, GCC, GCC-High, DoD |",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
+      "quote": "| Teams Rooms license | Teams Rooms Pro | Teams Rooms Basic Teams Rooms Pro |",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; controls[0].note; Governance controls",
+      "where": "Cost and licensing; Open questions",
       "type": "licensing",
-      "claim": "Remote configuration in the Pro Management portal requires Teams Rooms Pro rather than Basic.",
+      "claim": "The Rooms licensing comparison lists Direct Guest Join for Zoom and Webex for Basic and Pro without naming Google Meet in that row.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "| **Remote configuration** |  | ✔ |",
+      "quote": "| Direct Guest Join for Zoom and Webex meetings | ✔ | ✔ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Cost and licensing: second paragraph",
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "DGJ and CVI can let shared meeting devices join Teams without a separate Teams meeting licence through Microsoft-supported interoperability configurations.",
+      "claim": "The licensing table's Basic segment availability lists Commercial, Education and Non-Pro, not GCC or GCC High.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "without requiring a separate Teams meeting license for the joining device or endpoint when implemented through Microsoft-supported interoperability experiences and configurations.",
+      "quote": "| Segment availability | Commercial, Education, Non-Pro | Commercial, Education, Non-Profit, GCC, GCC-High, DoD |",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "Cost and licensing: final paragraph",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate feature price or meter for Google Meet Direct Guest Join.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams Rooms Pro is the licence listed for the roadmap's government segments, with GCC, GCC-High and DoD in its segment availability.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Google Meet Direct Guest Join pricing metered charge; Teams Rooms Google Meet Direct Guest Join price meter. Read third-party-join and rooms-licensing and the search excerpts; found licence coverage but no separate feature price or meter.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "| Segment availability | Commercial, Education, Non-Pro | Commercial, Education, Non-Profit, GCC, GCC-High, DoD |",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Scope: Devices",
-      "type": "availability",
-      "claim": "The third-party meetings documentation covers DGJ on Teams Rooms on Android as well as Windows.",
+      "where": "licensing.notes; controls[0].note; Cost and licensing; Scope; Governance guidance; Governance controls",
+      "type": "licensing",
+      "claim": "Remote configuration through the Pro Management portal requires Teams Rooms Pro rather than Basic.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
-      "quote": "Lastly, if SIP calling isn't enabled, Teams Rooms on Android devices will only utilize Direct Guest Join over WebRTC for third-party meetings.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "| Remote configuration |  | ✔ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Scope: Who configures",
-      "type": "role",
-      "claim": "Pro Management portal administrators can configure device settings with the appropriate room-management permissions.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "DGJ and CVI can let shared meeting devices join Teams without a separate Teams meeting licence when implemented through Microsoft-supported interoperability experiences and configurations.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-      "quote": "You can configure settings for Microsoft Teams devices (Teams Rooms on Windows, Teams Rooms on Android, Teams Panels and Teams Phones), provided you have the necessary role-based access control permissions for Rooms Management.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "are designed to enable shared meeting devices to join Teams meetings without requiring a separate Teams meeting license for the joining device or endpoint when implemented through Microsoft-supported interoperability experiences and configurations.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no feature-specific meter for Google Meet DGJ.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Google Meet Direct Guest Join price billing meter separate charge; opened third-party-join, rooms-licensing and rooms-release-note on learn.microsoft.com/microsoftteams/rooms/; no feature-specific meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price for Google Meet DGJ.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Google Meet Direct Guest Join price billing meter separate charge; opened third-party-join, rooms-licensing and rooms-release-note on learn.microsoft.com/microsoftteams/rooms/; no separate feature price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Microsoft also documents DGJ on Teams Rooms on Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
+      "quote": "If SIP calling isn't enabled, Teams Rooms on Android devices will only utilize Direct Guest Join over WebRTC for third-party meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Who configures",
+      "type": "role",
+      "claim": "Pro Management portal administrators can configure room settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "In the Microsoft Teams Rooms Pro Management portal, you can configure settings for Microsoft Teams devices (Teams Rooms on Windows, Teams Rooms on Android, Teams Panels and Teams Phones), provided you have the necessary role-based access control permissions for Rooms Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
       "where": "Scope: Who configures; Governance controls",
       "type": "role",
-      "claim": "Console configuration requires the device administrator username and password.",
+      "claim": "The Windows console settings route requires the device administrator username and password.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
       "quote": "Select Settings, and then enter the device administrator username and password.",
@@ -614,21 +652,21 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 58,
       "where": "Scope: Who configures",
       "type": "role",
-      "claim": "Exchange administrators configure the room mailbox.",
+      "claim": "Exchange administrators manage the room mailbox settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/permissions-exo/feature-permissions",
-      "quote": "| Mailbox settings | Organization Management <br> Recipient Management |",
+      "quote": "| Mailbox settings | Organization Management Recipient Management |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[0].ui; Governance controls: table",
+      "n": 59,
+      "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Teams Rooms Pro Management portal > Rooms > room > Settings > Meetings > Google Meet reaches the per-room platform toggle.",
+      "claim": "Google Meet join is configured at Teams Rooms Pro Management portal > Rooms > room > Settings > Meetings > Google Meet.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
       "quote": "Select Rooms. Select your desired room. Select Settings. Select Meetings. Toggle your desired meeting platforms (for example, Cisco Webex, Zoom, Google Meet, etc.).",
@@ -636,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[0].api; Governance controls: table",
+      "n": 60,
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "The SkypeSettings.xml element <GoogleMeetMeetingsEnabled>true</GoogleMeetMeetingsEnabled> enables Google Meet DGJ.",
+      "claim": "SkypeSettings.xml element <GoogleMeetMeetingsEnabled>true</GoogleMeetMeetingsEnabled> enables Google Meet DGJ.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
       "quote": "<GoogleMeetMeetingsEnabled>true</GoogleMeetMeetingsEnabled>\nDisabled by default. If true, enables direct guest join experience for Google Meet meetings.",
@@ -647,21 +685,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[0].note; Governance controls: table",
-      "type": "behaviour",
-      "claim": "The room applies the SkypeSettings.xml configuration at startup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
-      "quote": "Once the file is pushed to the console, restart it to process the configuration changes. The XML configuration file is deleted after it's successfully processed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[1].ui; Governance controls: table; Governance guidance: At rollout",
+      "n": 61,
+      "where": "controls[1].ui; Governance controls table; Governance guidance",
       "type": "admin-path",
-      "claim": "Teams Rooms on Windows console > More > Settings > Meetings > Google Meet > Join with custom info reaches the alternative identity setting.",
+      "claim": "Custom join information is configured at the Windows console > More > Settings > Meetings > Google Meet > Join with custom info.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
       "quote": "Select More. Select Settings, and then enter the device administrator username and password. Go to the Meetings tab and select a third-party meeting provider you wish to enable (for example, Cisco Webex, Zoom, Google Meet, etc.). Select Join with custom info",
@@ -669,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[1].api; Governance controls: table",
+      "n": 62,
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "The SkypeSettings.xml element <UseCustomInfoForThirdPartyMeetings>true</UseCustomInfoForThirdPartyMeetings> selects custom identity information.",
+      "claim": "SkypeSettings.xml element <UseCustomInfoForThirdPartyMeetings>true</UseCustomInfoForThirdPartyMeetings> selects custom third-party join information.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
       "quote": "<UseCustomInfoForThirdPartyMeetings>true</UseCustomInfoForThirdPartyMeetings>\nIf this value is set to true, you must specify both <CustomDisplayNameForThirdPartyMeetings>, <CustomDisplayEmailForThirdPartyMeetings> must be specified.",
@@ -680,43 +707,54 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[1].note; Governance controls: table",
-      "type": "behaviour",
-      "claim": "The custom name and email are also set in SkypeSettings.xml.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
-      "quote": "<CustomDisplayNameForThirdPartyMeetings>guestname</CustomDisplayNameForThirdPartyMeetings>\n<CustomDisplayEmailForThirdPartyMeetings>guest@microsoft.com</CustomDisplayEmailForThirdPartyMeetings>",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[2].ui; Governance controls: table",
+      "n": 63,
+      "where": "controls[2].ui; Governance controls table",
       "type": "absence",
-      "claim": "No admin UI is documented for setting the room mailbox's external meeting processing and invitation-body preservation options.",
+      "claim": "Microsoft has not documented an Exchange Online admin UI control for processing external invitations and retaining their body.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Exchange admin center room mailbox ProcessExternalMeetingMessages DeleteComments UI external invitations delete body; Exchange admin center resource mailbox DeleteComments ProcessExternalMeetingMessages. Read manage-resource-mailboxes and third-party-join; neither documents these UI settings.",
+      "quote": "Searched: Exchange admin center room mailbox ProcessExternalMeetingMessages DeleteComments user interface booking options; opened manage-resource-mailboxes, third-party-join and Set-CalendarProcessing on Microsoft Learn; no UI for these two settings found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[2].api; Governance controls: table; Governance guidance: Before rollout",
+      "n": 64,
+      "where": "controls[2].api; Governance controls table; Governance guidance",
       "type": "command",
-      "claim": "Set-CalendarProcessing <UserPrincipalName> -ProcessExternalMeetingMessages $True -DeleteComments $False is the documented Exchange Online command for the room mailbox options.",
+      "claim": "Exchange Online PowerShell Set-CalendarProcessing <UserPrincipalName> -ProcessExternalMeetingMessages $True -DeleteComments $False configures the stated mailbox options, subject to the documented AutoAccept qualification.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
-      "quote": "Set-CalendarProcessing <UserPrincipalName> -ProcessExternalMeetingMessages $True -DeleteComments $False",
+      "quote": "Using the resource account mailbox's user principal name (UPN), run the following command. Replace <UserPrincipalName> with the room mailbox's UPN:\nSet-CalendarProcessing <UserPrincipalName> -ProcessExternalMeetingMessages $True -DeleteComments $False",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Governance controls: closing paragraph",
+      "n": 65,
+      "where": "controls[0].note; Governance controls table",
       "type": "behaviour",
-      "claim": "The Pro Management portal supports bulk settings changes across rooms.",
+      "claim": "The room applies SkypeSettings.xml configuration at its next startup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
+      "quote": "At startup, if a Microsoft Teams Rooms console finds an XML file named SkypeSettings.xml located at C:\\Users\\Skype\\AppData\\Local\\Packages\\Microsoft.SkypeRoomSystem_8wekyb3d8bbwe\\LocalState, it applies the configuration settings indicated by the XML file then deletes the XML file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "Custom third-party join name and email information are also specified in the XML configuration file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
+      "quote": "If this value is set to true, you must specify both <CustomDisplayNameForThirdPartyMeetings>, <CustomDisplayEmailForThirdPartyMeetings> must be specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Pro Management portal offers bulk settings changes across rooms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
       "quote": "You can change settings on a single device, or for many devices at once using Device setting jobs.",
@@ -724,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Governance controls: closing paragraph",
+      "n": 68,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft recommends Pro Management portal configuration instead of XML configuration.",
+      "claim": "Microsoft recommends portal settings configuration instead of XML configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
       "quote": "We recommend using the individual and bulk settings configuration options within the Teams Rooms Pro Management Portal instead of the XML configuration.",
@@ -735,8 +773,8 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Governance controls: closing paragraph",
+      "n": 69,
+      "where": "Governance controls",
       "type": "behaviour",
       "claim": "Microsoft no longer publishes new XML settings.",
       "status": "supported",
@@ -746,26 +784,70 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Governance guidance: Before rollout; Governance controls",
-      "type": "consistency",
-      "claim": "The checklist directs administrators to configure firewall/web-filter access and URL-rewrite exceptions, but neither control appears in the table.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Ask the network team to allow the rooms to reach Google Meet without authentication. Add `*.meet.google.com/*` to the rewrite exception list. The table contains only Google Meet enablement, join identity and mailbox processing.",
-      "severity": "minor",
-      "fix": "Remove the two Before rollout checklist bullets about network access and non-Microsoft URL-rewrite exceptions; their existing explanatory coverage in Risk assessment can remain. These checklist controls have no corresponding table rows."
+      "n": 70,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The linked SIP and H.323 Dialing page documents enabling the SIP capability that changes a room's third-party join protocol.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/meetings-with-sip-h323-devices",
+      "quote": "By default, SIP and H.323 dialing is disabled. To enable it, follow the steps in this document using Microsoft Teams PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe Google Meet devices joining Teams in more detail than the roadmap text.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Google Meet devices joining Teams meetings Direct Guest Join anonymous identity licensing price meter; opened third-party-join, rooms-release-note and rooms-licensing on Microsoft Learn. Release notes repeat the roadmap description but provide no additional reverse-join mechanics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented the join identity used by Google Meet devices joining Teams.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Google Meet hardware devices Teams Direct Guest Join anonymous participant identity authentication; opened rooms-release-note, third-party-join, rooms-licensing and who-can-bypass-meeting-lobby on Microsoft Learn; no Google Meet device join identity specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Why it matters: Teams meeting join and lobby policies link",
+      "type": "behaviour",
+      "claim": "The linked Teams guidance describes meeting join and lobby policies according to participant identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby",
+      "quote": "Using the lobby settings in the Teams admin center, you can create defaults for which types of meeting participants can bypass the lobby and which participants must wait there until admitted to the meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-06T07:04:38.703Z",
+    "at": "2026-12-06T09:30:04.251Z",
     "summary": {
       "links": 12,
-      "unreachable": 0,
+      "unreachable": 8,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 3,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -776,13 +858,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
@@ -791,13 +873,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/troubleshoot/exchange/calendars/use-resource-booking-attendant-logs",
@@ -806,23 +888,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/exchange/permissions-exo/feature-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/meetings-with-sip-h323-devices",
@@ -836,7 +918,7 @@
         "side": "ui",
         "governs": "Whether a Teams Room joins Google Meet meetings",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Rooms",
           "room",
@@ -844,14 +926,20 @@
           "Meetings",
           "Google Meet"
         ],
-        "missing": []
+        "missing": [
+          "Rooms",
+          "room",
+          "Settings",
+          "Meetings",
+          "Google Meet"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether a Teams Room joins Google Meet meetings",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
-        "reachable": true,
+        "reachable": false,
         "token": "SkypeSettings.xml element",
         "found": false
       },
@@ -860,7 +948,7 @@
         "side": "ui",
         "governs": "Which name and email address the room gives the third-party service when joining",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "More",
           "Settings",
@@ -868,14 +956,20 @@
           "Google Meet",
           "Join with custom info"
         ],
-        "missing": []
+        "missing": [
+          "More",
+          "Settings",
+          "Meetings",
+          "Google Meet",
+          "Join with custom info"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which name and email address the room gives the third-party service when joining",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
-        "reachable": true,
+        "reachable": false,
         "token": "SkypeSettings.xml element",
         "found": false
       },
@@ -884,9 +978,9 @@
         "side": "api",
         "governs": "Whether the room mailbox processes external invites and keeps the invite body",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/third-party-join",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CalendarProcessing",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -896,6 +990,12 @@
       "date": "2026-12-06",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-06",
+      "status": "held",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

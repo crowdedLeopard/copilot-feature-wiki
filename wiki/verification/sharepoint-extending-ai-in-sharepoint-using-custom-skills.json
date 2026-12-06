@@ -1,0 +1,1005 @@
+{
+  "slug": "sharepoint-extending-ai-in-sharepoint-using-custom-skills",
+  "roadmapId": 559800,
+  "title": "SharePoint: custom skills turn Copilot in SharePoint prompts into reusable personal and site workflows",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "2 blocking findings (claims 18, 67)"
+    ]
+  },
+  "counts": {
+    "claims": 77,
+    "confirmed": 73,
+    "unconfirmed": 0,
+    "contradicted": 4,
+    "blocker": 2,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: the spending-policy update API changes credit limits, but does not configure who can use Advanced work in SharePoint as the control row implies. The prerequisites also incorrectly say that site access alone is sufficient, despite the documented Copilot licence and permission requirements. The cited pages opened successfully and support most of the briefing.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists both General Availability and Preview phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; What's changing",
+      "type": "record",
+      "claim": "This SharePoint roadmap item concerns custom skills enabling reusable multistep workflows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Skills allow extensibility of the SharePoint AI Agent, enabling customizable solutions that adapt to unique business needs. They address gaps in out-of-the-box functionality for unique business processes and enable reusable multi-step workflows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "controls[0]; summary; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft documents no separate tenant-wide admin UI or API switch to turn skills on or off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Copilot skills tenant admin disable enable skills Set-SPOTenant Set-SPOSite; SharePoint site skills enable disable API Graph Agent Assets SKILL.md enabled status. Read skills Governance and permissions: 'There are no separate admin controls to turn skills on or off.'",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[1].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Restricted Content Discovery is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true enables Restricted Content Discovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Enable Restricted Content Discovery for a site ... Use PowerShell ... Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[1].note; Why it matters; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Enabling Restricted Content Discovery on a site removes Copilot in SharePoint and AI actions there, including the experience hosting skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Restricted Content Discovery is an existing setting that's respected. If it's enabled on a site, Copilot in SharePoint and AI actions don't appear on that site. This rule applies regardless of your other availability settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[1].note; Governance controls",
+      "type": "licensing",
+      "claim": "Restricted Content Discovery requires a Copilot licence and SharePoint Advanced Management availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "You can configure Restricted Content Discovery if your organization is licensed for Copilot and has SharePoint Advanced Management available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[2].ui; Risk assessment; Governance guidance",
+      "type": "admin-path",
+      "claim": "Site owners disable a selected site skill through SharePoint site > Settings > Site skills > skill > Disable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "To manage the skills associated with a site, select Settings > Site skills. ... To manage one or more skills from the list, select the skills, and then select Enable or Disable, Copy to sites, or Delete.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "Microsoft has not documented an API or PowerShell operation that enables or disables a site skill.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint site skills enable disable API Graph Agent Assets SKILL.md enabled status; 'SharePoint' 'site skills' 'disable' 'PowerShell' 'REST'; 'SharePoint' 'skills' 'enable' 'Graph' 'Agent Assets'. Read skills Manage site skills and Graph SharePoint overview; no state API found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[2].note; What's changing",
+      "type": "default",
+      "claim": "New and uploaded site skills are enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "New and uploaded skills are enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[2].note; Why it matters; Risk assessment; Scope",
+      "type": "role",
+      "claim": "Site owners can review, enable, disable, restore versions of, and delete site skills through the Site skills page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Site owners can use the Site skills page to upload, review, edit, enable, disable, copy, replace, restore, download, and delete site skills.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[3].ui; Cost and licensing; Governance guidance",
+      "type": "admin-path",
+      "claim": "The printed Microsoft 365 admin center spending-policy route reaches Access scope, Advanced work in SharePoint, and Limits and alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "go to Copilot > Cost management. ... Select Add spending policy ... Under Access scope ... Under Agents and services, select Advanced work in SharePoint. ... Set Limits and alerts for the policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id} configures both who can use advanced work in SharePoint and their credit limits.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
+      "severity": "blocker",
+      "fix": "Keep the call, but narrow controls[3].governs to 'Monthly policy-wide and per-user Copilot Credit limits for advanced work in SharePoint'. Add to its note: 'This PATCH updates credit limits, not group assignments or service enablement.' The cited update reference documents only displayName, periodLimit, perUserLimit and billingMethods; audience and service settings use separate operations."
+    },
+    {
+      "n": 19,
+      "where": "controls[3].note; Risk assessment; Governance guidance: After rollout",
+      "type": "command",
+      "claim": "The spending-policy PATCH supports periodLimit and perUserLimit as request-body properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "In the request body, supply only the values for the properties to update. The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[3].note",
+      "type": "availability",
+      "claim": "The spending-policy API is beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Custom skills are a user-opt-in capability within available Copilot in SharePoint, rather than requiring a separate skills admin enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "You can ask Copilot to create a skill by using natural language. ... There are no separate admin controls to turn skills on or off. Searched: SharePoint Copilot skills tenant admin disable enable skills Set-SPOTenant Set-SPOSite; no separate skills switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.model and notes; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is mixed: creating and managing skills is included with Microsoft 365 Copilot, while scheduled AI automations using skills require Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Copilot in SharePoint uses a hybrid business model. Everyday individual productivity is included with the Microsoft 365 Copilot license. Advanced work requires usage-based billing and consumes Copilot Credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "A skill saves a repeatable multistep workflow for reuse in future prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Skills extend Copilot in SharePoint by turning a repeatable, multistep workflow into a reusable asset. ... You can review the draft before saving it and then reuse the skill in future prompts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users request skill creation in natural language through the built-in Create skill capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "You can ask Copilot to create a skill by using natural language. Copilot uses the built-in Create skill capability to help you define the workflow and choose between a personal skill and a site skill.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users review Copilot's draft skill definition before confirming that it should be saved.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Review the draft skill definition that Copilot returns. If needed, ask Copilot to refine the steps, inputs, or outputs. ... Confirm that you want to save the skill.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "User-created skills have personal and site types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Copilot uses the built-in Create skill capability to help you define the workflow and choose between a personal skill and a site skill.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope",
+      "type": "role",
+      "claim": "A personal skill belongs to its user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Users own personal skills, which are stored in their OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Personal skills are stored in the owner's OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Personal skills are stored in the skill owner's OneDrive and are available to the owner across supported Copilot in SharePoint experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "A personal skill is available to its owner across SharePoint sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Availability | Available to its owner across SharePoint sites | Available only on the associated site",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Site skills are Markdown files at /Agent Assets/Skills/<skill-name>/SKILL.md in the site's Agent Assets library.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Site skills are Markdown (.md) files stored in the site's Agent Assets library under /Agent Assets/Skills/<skill-name>/SKILL.md.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Scope",
+      "type": "role",
+      "claim": "The site admin owns and manages site skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "The site admin owns and manages these skills.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Why it matters",
+      "type": "availability",
+      "claim": "A site skill is available only on its associated site and can load for authorized members other than its creator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "A site skill can load only on its associated site. ... By default, any user with Edit permissions on the site can create a site skill, and any user with View permissions can use it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "summary; What's changing; Scope; Governance guidance; rationale: risk",
+      "type": "role",
+      "claim": "By default, a user with Edit permission on a site can create a site skill.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "By default, any user with Edit permissions on the site can create a site skill, and any user with View permissions can use it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "summary; What's changing; Scope; Governance guidance; rationale: risk",
+      "type": "role",
+      "claim": "By default, a user with View permission can run a site skill.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "By default, any user with Edit permissions on the site can create a site skill, and any user with View permissions can use it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot automatically loads skills matching a prompt, without requiring the user to name the skill.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "In chat, ask a question or give an instruction that matches the skill's purpose. Copilot in SharePoint automatically loads the right skills needed to execute the prompt. ... If needed, invoke the skill explicitly by name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "A skill indicator card in chat shows when a skill was loaded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "When Copilot runs your request, look for the skill indicator card in the chat UI to confirm that a skill was loaded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "Copilot in SharePoint includes built-in skills available by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Copilot in SharePoint includes built-in skills that are available by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing",
+      "type": "command",
+      "claim": "Entering /skills in Copilot in SharePoint chat lists the built-in skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "To view the built-in skills currently available, enter /skills in the Copilot in SharePoint chat and review the skills listed under Built-in skills.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Skills chain built-in capabilities that can summarise content, organise files and folders, and work with lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Personal and site skills use the same built-in capabilities of Copilot in SharePoint and can chain those building blocks into a sequence of steps. ... both skill types can understand and summarize content, organize files and folders, and interact with SharePoint content such as lists.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Skills cannot connect to external systems.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Skills can't connect to external systems or execute custom code.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Skills cannot execute custom code.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Skills can't connect to external systems or execute custom code.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "Skills act within the running user's existing permissions, not additional permissions obtained from the author.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Neither personal nor site skills expand user permissions. A skill can act only on sites and content that the person running it already has permission to access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing; Open questions",
+      "type": "availability",
+      "claim": "The get-started page describes Copilot in SharePoint as currently in public preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Copilot in SharePoint is currently in public preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "The get-started page says general availability begins rolling out on September 30, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "General availability begins rolling out on September 30, 2026. Capabilities might appear in your tenant after that date as the rollout progresses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters; Governance controls",
+      "type": "date",
+      "claim": "The preview KnowledgeAgent PowerShell availability settings were honoured only until November 1, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Existing PowerShell settings remain in effect until November 1, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft directs administrators to manage availability with Site AI settings and Restricted Content Discovery after November 1, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "After November 1, 2026, manage availability by using Site AI settings and Restricted Content Discovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Personal skills are subject to applicable OneDrive retention, sensitivity, auditing and lifecycle policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Users own personal skills, which are stored in their OneDrive. They are subject to applicable OneDrive retention, sensitivity, auditing, and lifecycle policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Standard SharePoint file governance, including permissions, retention, sensitivity labels and auditing, applies to site skill files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "you can apply standard SharePoint file governance to site skill files, such as permissions, retention, sensitivity labels, and auditing, the same way you would for other content stored in SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Microsoft's example site skill adds invalid documents to a list and creates that list if it does not exist.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "If a contract isn't valid, add the document name to the Invalid Contracts list. Create the list with relevant columns if it doesn't exist.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Change & support; Scope",
+      "type": "behaviour",
+      "claim": "Creating the first site skill automatically activates Agent Assets and creates its library.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Copilot automatically activates Agent Assets and creates the Agent Assets library when you create the first site skill.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The Agent Assets library cannot be deleted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "The product creates and manages the Agent Assets library, which can't be deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Direct edits to the Markdown file must preserve its format for Copilot to interpret it correctly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "If you edit the .md skill file directly, keep the format intact so Copilot in SharePoint can continue to interpret the skill correctly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Change & support",
+      "type": "admin-path",
+      "claim": "Earlier site skill versions are reviewed or restored by opening the skill from Site skills and selecting Versions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "To manage the skills associated with a site, select Settings > Site skills. ... To review or restore an earlier version, open the skill and select the Versions tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing: Licence; Scope; rationale: impact",
+      "type": "licensing",
+      "claim": "Users need an active Microsoft 365 Copilot licence to use Copilot in SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Microsoft 365 Copilot license. Users must have an active Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Creating and managing skills is included with Microsoft 365 Copilot without a product opt-in step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Everyday Copilot in SharePoint capabilities are included with this license at no extra cost, and no opt-in step is required. ... Included with the Microsoft 365 Copilot license ... Create and manage skills",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.notes; Risk assessment; Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "Advanced work, including skills in scheduled AI automations, consumes Copilot Credits through usage-based billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Advanced work requires usage-based billing and consumes Copilot Credits. ... Requires Copilot Credits ... Build multistep, complex AI workflows, such as skills in scheduled AI automations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; Governance guidance",
+      "type": "licensing",
+      "claim": "Advanced work needs available Copilot Credits and a Microsoft 365 admin center spending policy including Advanced work in SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "users need usage-based billing enabled through a spending policy in the Microsoft 365 admin center and available Copilot Credits. ... Under Agents and services, select Advanced work in SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: Meter",
+      "type": "behaviour",
+      "claim": "Users with credits are asked to approve credit use before Copilot continues into advanced work.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "When a prompt requires an advanced capability, or crosses the threshold of working at scale, Copilot asks the user to approve credit use before continuing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: Meter",
+      "type": "behaviour",
+      "claim": "For advanced-capability prompts from users without credits, Copilot explains what it cannot complete.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "If a prompt requires an advanced capability and the user doesn't have Copilot Credits, Copilot explains what it can't complete.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Credit consumption varies by task complexity and content type and volume, with scenario examples linked in the Copilot Credits Guide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Copilot Credit consumption varies based on the type and complexity of the task and nature and volume of the content involved. For examples of credit scenarios, see the Copilot Credits Guide.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[3]; Cost and licensing: Limits; Governance guidance",
+      "type": "cost",
+      "claim": "Spending-policy limits govern monthly Copilot Credit consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Set Limits and alerts for the policy ... When 20% of the monthly credit limit remains, Copilot notifies the user that usage-based features pause until the next month when the limit is reached.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[3].note; Cost and licensing: Limits",
+      "type": "cost",
+      "claim": "Usage-based features pause until the next month when the monthly credit limit is reached.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "When 20% of the monthly credit limit remains, Copilot notifies the user that usage-based features pause until the next month when the limit is reached.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Cost and licensing: Limits",
+      "type": "cost",
+      "claim": "Copilot warns users when 20% of their monthly credit limit remains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "When 20% of the monthly credit limit remains, Copilot notifies the user that usage-based features pause until the next month when the limit is reached.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing: Limits",
+      "type": "behaviour",
+      "claim": "Users can request more credits from the low-credit warning prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Users can request more credits from that prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Cost and licensing: Limits; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "Existing spending policies might include new services automatically when Allow new agents and services as they become available is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Existing cost management policies might automatically include newly available services if the Allow new agents and services as they become available option is turned on for the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Copilot in SharePoint currently is not supported in GCC, GCC High, DoD, Office 365 air-gapped clouds, or Microsoft 365 operated by 21Vianet.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Microsoft 365 Government—GCC, GCC High, DoD, Office 365 air-gapped cloud environments, and Microsoft 365 operated by 21Vianet don't currently support Copilot in SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Scope: Prerequisites",
+      "type": "licensing",
+      "claim": "There are no prerequisites beyond site access.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "To use Copilot in SharePoint: ... Users must have an active Microsoft 365 Copilot license.",
+      "severity": "blocker",
+      "fix": "Replace 'Prerequisites: none beyond site access' with 'Prerequisites: an active Microsoft 365 Copilot licence, access to a site where Copilot in SharePoint is available, and Edit permission to create skills or View permission to run them.' Keep the following automatic Agent Assets setup statement. The licence is documented at https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started and the site permissions at https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills."
+    },
+    {
+      "n": 68,
+      "where": "Governance controls: Restricted Content Discovery",
+      "type": "role",
+      "claim": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "By default, only SharePoint administrators can manage Restricted Content Discovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls: Restricted Content Discovery",
+      "type": "command",
+      "claim": "Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true delegates Restricted Content Discovery management to site administrators for their own sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "If you want site administrators to manage the setting for their own sites, enable delegation by using the following PowerShell command: Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls: Site AI",
+      "type": "admin-path",
+      "claim": "Site owners open Site AI settings through Settings > Site AI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "The Site AI settings panel lets site owners manage how users interact with AI on their site, including Copilot in SharePoint. ... To open the panel, go to Settings > Site AI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls: Site AI",
+      "type": "applicability",
+      "claim": "The Site AI hide-button option applies to site visitors only, not members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Hide the Copilot button on site pages for site visitors only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls: Agent Assets permissions",
+      "type": "applicability",
+      "claim": "Breaking Agent Assets permission inheritance and applying more restrictive permissions can restrict who creates site skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "By default, any user with Edit permissions on the site can create a site skill, and any user with View permissions can use it. If you need a different model, you can break permission inheritance on the Agent Assets library and apply more restrictive permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft suggests prioritising content managers and site managers for Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Prioritize people who manage sites and content at scale: Content managers—prioritize for credits. ... Site managers—prioritize for credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft describes Restricted Content Discovery as temporary and permits removing it after permissions review.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery is designed as a temporary governance control ... After the review is complete, you can remove the restriction and allow the sites to become discoverable again.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "front matter: action",
+      "type": "consistency",
+      "claim": "The act-now rating fits this user-opt-in custom-skills capability.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "action: \"act-now\"; defaultState: \"user-opt-in\"; 'use begins when a licensed user chooses to create a skill'. The standard defines review for an optional capability that changes nothing until an admin or maker chooses it.",
+      "severity": "minor",
+      "fix": "Set action to 'review'. This briefing describes optional skill creation and use, not an unavoidable change or a supplied Microsoft act-by deadline; a Launched status alone does not require act-now."
+    },
+    {
+      "n": 76,
+      "where": "Governance guidance: Before rollout; controls",
+      "type": "consistency",
+      "claim": "Every control the governance checklist tells readers to check appears in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "'Check every existing spending policy for Allow new agents and services as they become available'. The spending-policy row gives the Add spending policy route and periodLimit/perUserLimit, not this existing-policy option.",
+      "severity": "minor",
+      "fix": "Remove the Before rollout checklist bullet that tells readers to check 'Allow new agents and services as they become available'; no table row documents that control's route or operation. Keep the supported explanation of this setting in Cost and licensing. Do not add a control row as part of this correction."
+    },
+    {
+      "n": 77,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "Variable cost is justified by the documented Copilot Credits meter for scheduled AI automations using skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Advanced work requires usage-based billing and consumes Copilot Credits. ... Requires Copilot Credits ... Build multistep, complex AI workflows, such as skills in scheduled AI automations",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T09:30:08.129Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 3,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 3,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=559800",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Copilot in SharePoint, and so skills, appears on a site",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "reachable": false,
+        "segments": [
+          "Sites",
+          "Active sites",
+          "Settings",
+          "Restrict content from Microsoft Copilot"
+        ],
+        "missing": [
+          "Sites",
+          "Active sites",
+          "Settings",
+          "Restrict content from Microsoft Copilot"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether Copilot in SharePoint, and so skills, appears on a site",
+        "docs": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+        "reachable": false,
+        "token": "Set-SPOSite",
+        "found": false
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which site skills are enabled on a site",
+        "docs": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+        "reachable": false,
+        "segments": [
+          "Settings",
+          "Site skills",
+          "skill",
+          "Disable"
+        ],
+        "missing": [
+          "Settings",
+          "Site skills",
+          "skill",
+          "Disable"
+        ]
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Who can use advanced work in SharePoint, and monthly Copilot Credit limits for it",
+        "docs": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+        "reachable": false,
+        "segments": [
+          "Copilot",
+          "Cost management",
+          "Add spending policy",
+          "Access scope",
+          "Agents and services",
+          "Advanced work in SharePoint",
+          "Limits and alerts"
+        ],
+        "missing": [
+          "Copilot",
+          "Cost management",
+          "Add spending policy",
+          "Access scope",
+          "Agents and services",
+          "Advanced work in SharePoint",
+          "Limits and alerts"
+        ]
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Who can use advanced work in SharePoint, and monthly Copilot Credit limits for it",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+        "reachable": true,
+        "token": "/beta/copilot/costManagement",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

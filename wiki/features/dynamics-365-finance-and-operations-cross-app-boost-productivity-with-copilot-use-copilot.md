@@ -108,7 +108,7 @@ controls:
     note: "AI administrator or Global administrator. Changes can take up to one hour to propagate. The Work IQ default-settings page gives Copilot > Settings > View all > Business Applications data in Work IQ available to Copilot."
 confidence: "high"
 created: "2026-11-23"
-updated: "2026-11-23"
+updated: "2026-12-06"
 roadmapModified: "2026-10-16T19:09:41"
 changes:
   - date: "2026-11-23"
@@ -127,19 +127,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 110 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-06"
+    note: "Corrected the availability sentence in Why it matters: enabling the Business apps plugin disables the Dynamics 365 ERP apps plugin."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 116 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 110
-  confirmed: 109
+  claims: 116
+  confirmed: 116
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "c64333308538b9b089fa892b9cd9fe58"
+  contradicted: 0
+  attempts: 0
+  hash: "506d7a41468d0ca0023676bf5b88d225"
 ---
 
 ## What's changing
@@ -154,7 +158,7 @@ The roadmap item (576838) is Launched, with a target date and preview date of Ju
 
 This adds a chat route from Microsoft 365 into ERP records, and it is governed in two places: the Microsoft 365 admin center (Cowork access, billing, plugin availability) and the finance and operations environment (security roles, allowed MCP clients). Microsoft states that operations run under the authenticated user's identity and that the MCP server does not elevate privilege, so the ERP security roles you already assigned now decide what a Cowork prompt can do. Over-broad roles that rarely mattered for occasional client users matter more once an agent can work through forms and data entities for them.
 
-The default state is admin-opt-in: Learn lists Cowork enablement, usage-based billing and the Dataverse setting as prerequisites, and the roadmap says the item is enabled by admins for end users. Once those are in place, licensed users can install the plugin themselves unless it is blocked or scoped, so decide who should be allowed to before you switch Cowork on for a wide group.
+The default state is admin-opt-in: Learn lists Cowork enablement, usage-based billing and the Dataverse setting as prerequisites, and the roadmap says the item is enabled by admins for end users. Once those are in place, licensed users can install the plugin themselves unless it is blocked or scoped, or the Business apps plugin is enabled: enabling Business apps disables the Dynamics 365 ERP apps plugin. Decide who should be allowed to before you switch Cowork on for a wide group.
 
 ## Risk assessment
 
@@ -236,10 +240,4 @@ Inside the finance and operations environment, the Allowed MCP clients page (Sys
 risk: Medium. The plugin can create, update and delete ERP records for licensed users, bounded by their ERP security roles and by Cowork's approval prompts.
 cost: Variable. Cowork usage is metered in Copilot Credits, on top of a Microsoft 365 Copilot licence and a qualifying Dynamics 365 finance and operations apps licence for each user.
 impact: Medium. Only users who hold both licences and are given Cowork access notice it, mainly finance and supply chain staff; administrators carry the setup.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: default-state paragraph / availability: Once Cowork enablement, billing and the Dataverse prerequisites are in place, licensed users can install the ERP plugin unless it is blocked or scoped. | Found: Don't use the Dynamics 365 ERP apps plugin and the Business apps plugin at the same time. If you enable the Business apps plugin, the Dynamics 365 ERP apps plugin is disabled. | Fix: Replace the sentence beginning 'Once those are in place' with: 'Once those are in place, licensed users can install the plugin themselves unless it is blocked or scoped, or the Business apps plugin is enabled: enabling Business apps disables the Dynamics 365 ERP apps plugin.' This qualification is stated at https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp
 -->

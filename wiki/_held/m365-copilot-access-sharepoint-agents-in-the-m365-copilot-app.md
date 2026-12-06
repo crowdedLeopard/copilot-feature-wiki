@@ -81,18 +81,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 59 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-06"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  claims: 59
+  confirmed: 56
+  unconfirmed: 1
+  contradicted: 2
+  attempts: 1
   hash: "dce1392655519cd7611a8c003019db51"
 ---
 
@@ -188,10 +190,14 @@ cost: Low. No charge specific to this feature is published; SharePoint agents al
 impact: Low. The roadmap lists the web platform only, and the change helps users who have already used SharePoint agents get back to them without opening the SharePoint site.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing / behaviour: Agents in SharePoint are represented as .agent files. | Found: Starting in mid-November 2026, you'll use Microsoft Copilot Agent Builder to create agents for SharePoint and OneDrive. ... However, creating an agent no longer saves a .agent file in SharePoint or OneDrive. | Fix: Replace 'agents in SharePoint are represented as .agent files' with 'Legacy agents in SharePoint can be stored as .agent files'. Keep the following sentences explaining the retirement and the change to Agent Builder. | Source: https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents
+- [unsupported, blocker] Scope / default: Learn says SharePoint agents do not require activation. | Found: Searched: 'SharePoint agents activation required Microsoft Copilot license'; 'SharePoint agents activation'; 'SharePoint agents do not require activation'. Read manage-access-agents-in-sharepoint, agent-actions and manage-copilot-agents-integrated-apps; no SharePoint no-activation statement. | Fix: Remove 'and that agents do not require activation' from Scope. Retain the independently supported statement that users with a Microsoft Copilot licence can use SharePoint agents.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; body / behaviour: The briefing calls the application the Microsoft 365 Copilot app. | Found: The Microsoft 365 Copilot app is now called Microsoft Copilot. | Fix: Change the title to 'Microsoft Copilot app: return to recently used SharePoint agents' and use 'Microsoft Copilot app' in the briefing's own prose. Preserve the roadmap's quoted name and source titles. Cite https://learn.microsoft.com/copilot/plan/copilot-app-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-app-overview
-- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: At rollout / admin-path: The cited page documents Microsoft 365 admin center > Agents > All agents > agent > Block. | Found: Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... immediately under the agent's name, select Block or Unblock. | Fix: Keep the path and add: 'The current agent-actions page documents Block, while the December 23, 2025 release notes say the SharePoint agent inventory replaces the previous block/unblock workflow with delete.' Cite https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#december-23,-2025. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist asks readers to review file permissions, licence assignment and billing-policy connections, but these controls have no table rows. | Found: Before rollout: 'Review which sites hold .agent files and which users can open them'; 'Check who holds a Microsoft Copilot licence, and whether a pay-as-you-go billing policy is connected'. The controls table lists only agent blocking and Restricted Content Discovery. | Fix: Remove the first and third Before rollout bullets, which ask readers to review file permissions, licence assignments and billing-policy connections without corresponding control rows. Do not add rows.
+- [supported, minor] title; summary; body / behaviour: The briefing calls the application the Microsoft 365 Copilot app. | Found: The Microsoft 365 Copilot app is now called Microsoft Copilot. | Fix: Use 'Microsoft Copilot app' in the title and the briefing's own prose. Preserve the roadmap's quoted name and source titles. Add https://learn.microsoft.com/copilot/plan/copilot-app-overview to sources. | Source: https://learn.microsoft.com/copilot/plan/copilot-app-overview
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: At rollout / admin-path: The cited page documents Microsoft 365 admin center > Agents > All agents > agent > Block. | Found: Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... immediately under the agent's name, select Block or Unblock. | Fix: Keep the path and add: 'The agent-actions page documents Block, while the December 23, 2025 release notes say the SharePoint agent inventory replaces the previous block/unblock workflow with delete.' Cite https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#december-23,-2025. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
+- [supported, minor] controls[0].note; Risk assessment: Change & support; Governance controls / applicability: The cited agent-actions page says blocking an agent created using SharePoint only affects Microsoft Copilot Chat. | Found: However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat. | Fix: Qualify the affected agents as 'legacy .agent file agents'. Add: 'The updated SharePoint access page limits this caveat to .agent file agents and directs administrators to upgrade them for broader governance.' Cite the existing source https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist asks readers to review file permissions, licence assignments and billing-policy connections without corresponding controls-table rows. | Found: Before rollout: 'Review which sites hold .agent files and which users can open them'; 'Check who holds a Microsoft Copilot licence, and whether a pay-as-you-go billing policy is connected'. The table contains only agent blocking and Restricted Content Discovery. | Fix: Remove the first and third Before rollout bullets, which ask readers to review controls absent from the table. Do not add control rows.
 -->

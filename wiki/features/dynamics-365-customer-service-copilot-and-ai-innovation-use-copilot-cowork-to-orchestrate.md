@@ -58,6 +58,9 @@ sources:
   - title: "copilotPackage resource type"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/resources/copilotpackage"
     kind: "learn"
+  - title: "Manage personas and custom security roles in Customer Service"
+    url: "https://learn.microsoft.com/dynamics365/customer-service/administer/role-persona-mapping"
+    kind: "learn"
 videos: []
 related: ["m365-copilot-copilot-cowork-access-business-applications-with-work-iq","spending-policies","copilot-credits","security-roles","dynamics-365-customer-service-copilot-and-ai-innovation-improve-customer-outcomes-with-ser"]
 controls:
@@ -65,7 +68,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Cost Management > Configuration > + Add spending policy > Scope user and group > Specific groups > Select agents and services"
+      path: "Copilot > Cost Management > Configuration > + Add spending policy > Scope user and group > Specific groups > Select agents and services > Cowork"
       docs: "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance"
     api:
       kind: "graph"
@@ -96,7 +99,7 @@ controls:
     note: "Blocking can also affect Service Agent. Requires a Microsoft Agent 365 licence. Beta API; the reference page does not name the Service app."
 confidence: "high"
 created: "2026-11-22"
-updated: "2026-11-23"
+updated: "2026-12-06"
 roadmapModified: "2026-10-16T19:09:47"
 changes:
   - date: "2026-11-22"
@@ -111,19 +114,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 92 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Correction: the spending-policy update API is no longer described as changing only name, limits and billing methods; the Cowork access path now ends at Cowork; the checklist no longer asks to confirm MCP configuration."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 90
+  claims: 94
+  confirmed: 94
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "222ab15f02ed511d2002414fa17eaa49"
+  contradicted: 0
+  attempts: 0
+  hash: "a6a86fc403cd653e3e8968ae9e222001"
 ---
 
 ## What's changing
@@ -186,7 +193,7 @@ Administrators who manage plugins need to be a tenant administrator or hold the 
 
 - Check the Service app in Microsoft 365 admin center > Agents > All agents > Registry. Compare its **Available to** setting on the **Users** tab, because the app might already be installed.
 - List every spending policy that selects Cowork (Copilot > Cost Management > Configuration). Any user in scope of one of them can use Cowork, whatever its credit limit.
-- Ask the Dynamics 365 administrator to confirm the Customer Service licensing for the pilot representatives and the Customer Service MCP configuration the Learn page says must be in place.
+- Ask the Dynamics 365 administrator to confirm the Customer Service licensing for the pilot representatives.
 - Confirm that pilot representatives hold Microsoft 365 Copilot licences, as the plugin management page requires.
 
 ### At rollout
@@ -206,7 +213,7 @@ Administrators who manage plugins need to be a tenant administrator or hold the 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users can use Cowork at all (spending policies that select Cowork)</strong><br><small>Group</small><br><small class="controls__note">Select Cowork on the Select agents and services step. The request body sets serviceId and state. Beta API.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Scope user and group › Specific groups › Select agents and services <a href="https://learn.microsoft.com/copilot/cowork/cowork-admin-governance" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users can use Cowork at all (spending policies that select Cowork)</strong><br><small>Group</small><br><small class="controls__note">Select Cowork on the Select agents and services step. The request body sets serviceId and state. Beta API.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Scope user and group › Specific groups › Select agents and services › Cowork <a href="https://learn.microsoft.com/copilot/cowork/cowork-admin-governance" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users can install or use the Service app and its Customer Service plugin</strong><br><small>Group</small><br><small class="controls__note">The request body sets availableTo and allowedUsersAndGroups. Requires a Microsoft Agent 365 licence. Beta API; the reference page does not name the Service app.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › Registry › Service › Users › Available to <a href="https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/admin/catalog/packages/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the Service app is blocked for the whole organisation</strong><br><small>Tenant</small><br><small class="controls__note">Blocking can also affect Service Agent. Requires a Microsoft Agent 365 licence. Beta API; the reference page does not name the Service app.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › Registry › Service › Block <a href="https://learn.microsoft.com/dynamics365/customer-service/use/manage-service-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -214,7 +221,7 @@ Administrators who manage plugins need to be a tenant administrator or hold the 
 
 The rows show the Service app controls and Cowork access controls. Microsoft calls the Service app's deployment and availability scopes independent, and says organisation-wide installation can override a limited scope.
 
-The spending-policy update API changes only a policy's display name, limits and billing methods; adding Cowork to a policy is a separate service-settings call. The Cowork plugin page also treats the plugin as manageable under Agents > Tools in the Microsoft 365 admin center, and says the Customer Service integration is enabled by default and can be disabled in the Microsoft 365 admin center. Dynamics 365 security roles, which decide record access, are managed in Dynamics 365 rather than in these rows.
+The spending-policy update API can change a policy's display name, limits and billing methods; adding Cowork to a policy is a separate service-settings call. The Cowork plugin page also treats the plugin as manageable under Agents > Tools in the Microsoft 365 admin center, and says the Customer Service integration is enabled by default and can be disabled in the Microsoft 365 admin center. Dynamics 365 security roles, which decide record access, are managed in Dynamics 365 rather than in these rows.
 
 ## Open questions
 
@@ -229,12 +236,8 @@ cost: Variable. Cowork is billed by usage in Copilot Credits, and the plugin als
 impact: Medium. Service representatives and their supervisors notice it; other users are unaffected unless the Service app is also assigned to them.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: spending-policy update API / command: The spending-policy update API changes only a policy's display name, limits and billing methods. | Found: When billingMethods changes stored funding from non-pay-as-you-go to a value that includes payAsYouGo, including prepaidCredits,payAsYouGo, also supply a billingInstrument with all three writable coordinates: billingSubscriptionId, billingResourceGroup, and billingRegion. | Fix: Replace the sentence with 'The spending-policy update API can change a policy's display name, limits and billing methods; adding Cowork to a policy is a separate service-settings call.' Removing 'only' avoids incorrectly excluding the billingInstrument documented at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; rendered Governance controls table / admin-path: The group Cowork access route is Copilot > Cost Management > Configuration > + Add spending policy > Scope user and group > Specific groups > Select agents and services. | Found: go to Copilot > Cost Management > Configuration and select + Add spending policy. ... On the Scope user and group step, choose Specific groups ... On the Select agents and services step, select Cowork. | Fix: Set controls[0].ui.path and its rendered path to 'Copilot > Cost Management > Configuration > + Add spending policy > Scope user and group > Specific groups > Select agents and services > Cowork'. The existing note already states the final selection. | Source: https://learn.microsoft.com/copilot/cowork/cowork-admin-governance
-- [supported, minor] Governance controls: Dynamics 365 security roles / applicability: Dynamics 365 security roles are managed in Dynamics 365 rather than by the listed Cowork and Service app controls. | Found: You can create and assign custom security roles in the Microsoft Dynamics 365 admin center. | Fix: Add https://learn.microsoft.com/dynamics365/customer-service/administer/role-persona-mapping to sources for the existing statement that Dynamics 365 security roles are managed in Dynamics 365. | Source: https://learn.microsoft.com/dynamics365/customer-service/administer/role-persona-mapping
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist asks administrators to confirm Customer Service MCP configuration, but that control has no table row. | Found: confirm ... the Customer Service MCP configuration the Learn page says must be in place. / Table rows: Cowork spending-policy access; Service app availability; Service app blocking. | Fix: Replace that checklist bullet with 'Ask the Dynamics 365 administrator to confirm the Customer Service licensing for the pilot representatives.' Do not add a controls-table row.
+- [supported, minor] controls[1].api; controls[2].api; Open questions: Package Management API / applicability: The generic Copilot Package Management API covers packages containing plugins and skills, the class in which the Service app is documented. | Found: Retrieves a list of the packages available in the tenant. ... To return titles that contain tools, such as plugins, MCP servers, and skills, filter on elementTypes. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list to sources to support the package API's coverage of plugins. Keep the existing caveat that the operation references do not name the Service app. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list
 -->

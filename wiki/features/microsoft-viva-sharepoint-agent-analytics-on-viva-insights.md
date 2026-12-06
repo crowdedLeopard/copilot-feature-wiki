@@ -92,19 +92,23 @@ changes:
     note: "Corrected the Agent 365 Dashboard licensing: the Agent Dashboard page gives it the same requirements as the Copilot Agent Dashboard view, and the All agents toggle depends on that requirement, not on Agent 365 licensing."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-06"
+    note: "Corrected the Purview audit log statement: SharePoint admins need Compliance admin permissions and Purview access to use it; removed the After rollout bullet comparing figures with reports that have no controls-table row."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 72
-  confirmed: 70
+  confirmed: 72
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "e0f9a1e54f5d3c08da5192151235bad1"
+  contradicted: 0
+  attempts: 0
+  hash: "fe26bd4a464c01caf9858e919f193734"
 ---
 
 ## What's changing
@@ -136,7 +140,7 @@ Microsoft has not stated what happens on arrival for this item, so no source say
 
 **Change & support**
 - The Agent Dashboard is documented as a preview, and the roadmap item is still In development with passed target months. Expect the metrics, names and scope to move, and expect questions from managers who see agent figures without context.
-- SharePoint admins already have separate usage tools (the SharePoint Agent Insights report and the Microsoft Purview audit log); Learn does not say how those relate to the planned Viva Insights analytics.
+- SharePoint admins have the separate SharePoint Agent Insights report; those with Compliance admin permissions and Purview access can also use the Microsoft Purview audit log. Learn does not say how those relate to the planned Viva Insights analytics.
 
 ## Cost and licensing
 
@@ -169,7 +173,6 @@ Microsoft has not stated what happens on arrival for this item, so no source say
 
 ### After rollout
 - Review who holds dashboard access, including the automatic access given to senior leaders and enabled managers, and to Global administrators (in PIM-enabled tenants, Global Administrators might not have access and must be added explicitly through the web app access settings).
-- Compare the report with the SharePoint Agent Insights report and Purview audit records if a figure looks wrong.
 
 ## Governance controls
 
@@ -203,10 +206,9 @@ cost: Low. No price or meter specific to this feature is published; the Agent Da
 impact: Low. Leaders, analysts and admins who use the dashboard notice it; Microsoft describes the Agent Dashboard as giving leaders and analysts insights into agent adoption.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support; Governance guidance: After rollout / role: SharePoint administrators already have the Microsoft Purview audit log as a tool for agent usage reporting, without an additional permission qualification. | Found: SharePoint admins with Compliance admin permissions can use the Microsoft Purview audit log to monitor agent creation and usage details across the organization. | Fix: Replace the tool sentence with 'SharePoint admins have the separate SharePoint Agent Insights report; those with Compliance admin permissions and Purview access can also use the Microsoft Purview audit log.' Qualify the After rollout comparison with 'using someone with Compliance admin permissions and Purview access for the audit records'. The requirement is at https://learn.microsoft.com/sharepoint/monitor-agent-usage. | Source: https://learn.microsoft.com/sharepoint/monitor-agent-usage
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks readers to compare the SharePoint Agent Insights report and Purview audit records, but neither reporting control appears in the controls table. | Found: Compare the report with the SharePoint Agent Insights report and Purview audit records if a figure looks wrong. | The table contains only Agent Dashboard availability, Viva Insights web app availability and minimum group size. | Fix: Remove the After rollout comparison bullet: the SharePoint Agent Insights report and Purview audit reporting have no controls-table rows. Do not add rows as part of this correction.
+- [supported, minor] controls[1].note; Scope: Roles / role: The settings page assigns the web app access controls to AI Administrator. | Found: Manage access to the Viva Insights web app for individual users and groups ... Applies to: AI Administrator ... Enable or disable the Viva Insights web app ... Applies to: AI Administrator | Fix: Add to controls[1].note: 'The settings page lists AI Administrator, but the general feature-access table lists Global admin for Viva Insights web app.' Cite https://learn.microsoft.com/viva/feature-access-management, whose Viva Insights web app row gives Global admin. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] controls[2].note; Governance controls table / admin-path: For a tenant with Viva Insights licensing, a Viva Insights Administrator changes minimum group size in Viva Insights privacy settings. | Found: Applies to: Insights Administrator ... optional controls in the Privacy settings page ... Minimum group size ... Set the minimum group size, which is the minimum aggregation threshold for insights. | Fix: Add https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings to sources with the title 'Customize Viva Insights privacy settings'; the cited settings page links to it for this part of the row. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/privacy-settings
 -->

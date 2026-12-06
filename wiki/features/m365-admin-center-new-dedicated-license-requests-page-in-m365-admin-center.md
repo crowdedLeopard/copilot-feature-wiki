@@ -99,15 +99,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-06"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -203,9 +205,10 @@ cost: Low. The only cost the sources show is admin time. The release note names 
 impact: Low. Admins who handle licensing notice it. Microsoft has not said whether it changes anything users see.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; rendered table; What's changing; Governance guidance; Governance controls / admin-path: Billing > Licenses > Requests reaches the existing self-service license request process in the Microsoft 365 admin center. | Found: On the Licenses page, select the Requests tab. Select the row that contains the request you want to review. Assign licenses to each user through the default Approve the selected license requests option. | Fix: The path stops on the right page but omits the action. For the all-users approval route, set controls[1].ui.path and the rendered path to 'Billing > Licenses > Requests > request > Approve the selected license requests > Approve'. Add to its note: 'Select all user checkboxes before choosing Approve.' Keep the qualification that this is not confirmed as the new page. Source: https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests. | Source: https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests
-- [supported, minor] Cost and licensing / absence: The license-options article uses Microsoft Copilot while the release note uses Microsoft 365 Copilot, without itself explaining the naming difference. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans. | Fix: Replace the final sentence of the second Cost and licensing paragraph with 'Microsoft 365 Copilot is now named Microsoft Copilot, according to Microsoft's requirements article.' Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements, which states 'Microsoft 365 Copilot is now named Microsoft Copilot'. Retain the release note's historical name when attributing that note. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
+- [supported, minor] controls[1].ui; rendered table; What's changing; Governance guidance; Governance controls / admin-path: Billing > Licenses > Requests reaches the existing self-service license request process in the Microsoft 365 admin center. | Found: On the Licenses page, select the Requests tab. Select the row that contains the request you want to review. Assign licenses to each user through the default Approve the selected license requests option. | Fix: The path stops on the right page. For its all-users approval route, replace controls[1].ui.path and the rendered path with 'Billing > Licenses > Requests > request > Approve the selected license requests > Approve'. Add to its note: 'Select all user checkboxes before choosing Approve.' Retain the qualification that this is not confirmed as the new page. Source: https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests. | Source: https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: Microsoft Copilot is available as an add-on for eligible commercial, US Government and education subscription plans. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. | Fix: The existing sentence remains true but omits the purchasing option now stated on its source. Add after it in Cost and licensing: 'Microsoft also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licenses for the Microsoft 365 apps and services where they plan to use Copilot.' Source: https://learn.microsoft.com/copilot/plan/copilot-license-options. Do not infer a new license requirement for the admin page. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
+- [supported, minor] Cost and licensing / absence: The license-options article uses Microsoft Copilot while the release note uses Microsoft 365 Copilot, without itself explaining the naming difference. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. | Fix: Replace the final sentence of the second Cost and licensing paragraph with 'Microsoft 365 Copilot is now named Microsoft Copilot, according to Microsoft's requirements article.' Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements, read in this run, which states 'Microsoft 365 Copilot is now named Microsoft Copilot'. Retain the release note's historical name when attributing that note. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
 -->

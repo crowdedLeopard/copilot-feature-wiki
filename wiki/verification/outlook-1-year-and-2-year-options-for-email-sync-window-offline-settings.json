@@ -3,7 +3,7 @@
   "roadmapId": 560535,
   "title": "Outlook: 1-year and 2-year offline email sync options in new Outlook for Windows",
   "status": "verified",
-  "date": "2026-11-25",
+  "date": "2026-12-06",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 38,
-    "confirmed": 38,
+    "claims": 45,
+    "confirmed": 45,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: the roadmap facts, licensing and existing offline control are supported. The updated release notes do not announce the longer windows, and targeted searches found no documented admin control for their duration.",
+  "summary": "The briefing passes: its roadmap facts, licensing explanation and existing offline controls are supported. The updated release notes do not announce the longer windows, and targeted searches found no documented administrator control for their duration.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
-      "type": "record",
-      "claim": "The feature belongs to Outlook.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Outlook\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The description concerns new Outlook for Windows.",
+      "claim": "The roadmap description concerns new Outlook for Windows.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "In the new Outlook for Windows, users can choose to save 1 year or 2 years of email on their device for offline access.",
@@ -47,54 +36,32 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "title; summary; What's changing",
+      "n": 2,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "Users can choose a 1-year email sync window.",
+      "claim": "The roadmap plans a user-selectable option to save one year of email on the device.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "users can choose to save 1 year or 2 years of email",
+      "quote": "users can choose to save 1 year or 2 years of email on their device for offline access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap plans a user-selectable option to save two years of email on the device.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "users can choose to save 1 year or 2 years of email on their device for offline access.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "Users can choose a 2-year email sync window.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "users can choose to save 1 year or 2 years of email",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "The selected window saves email locally on the user's device.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "users can choose to save 1 year or 2 years of email on their device for offline access",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Why it matters; Risk assessment",
-      "type": "record",
-      "claim": "The longer options allow more email to be accessed without an internet connection.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "allows users to access more email when they are not connected to the internet",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "What's changing; rationale: risk",
       "type": "record",
-      "claim": "The options expand an existing offline setting.",
+      "claim": "The longer windows expand an existing offline setting rather than introducing offline access for the first time.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This expands the existing offline settings",
@@ -102,10 +69,21 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing; Scope; Governance guidance; rationale: impact",
-      "type": "admin-path",
-      "claim": "Users select the window under Settings > General > Offline > Days of email to save.",
+      "n": 5,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Saving a longer window makes more email available on the device without an internet connection.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "allows users to access more email when they are not connected to the internet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Scope; Governance guidance: At rollout; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap locates the choices at Settings > General > Offline > Days of email to save.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The new options are available under Settings > General > Offline > Days of email to save",
@@ -113,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 7,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The record lists the status as In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -124,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: targetDate; What's changing; changes",
+      "n": 8,
+      "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is November CY2026, not a delivery commitment.",
+      "claim": "The target is November CY2026 and is presented as a plan, not a commitment.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"November CY2026\", \"status\": \"In development\"",
@@ -135,10 +113,43 @@
       "fix": null
     },
     {
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 11,
+      "where": "front matter: platforms; What's changing; Open questions",
+      "type": "record",
+      "claim": "The record's platform field says Web despite its description naming new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Web\" ]; In the new Outlook for Windows, users can choose to save 1 year or 2 years of email",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record supplies no preview date.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -146,205 +157,62 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The listed release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 13,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant) only.",
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The longer-window capability is user-opt-in: users choose whether to use it.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "users can choose to save 1 year or 2 years of email on their device for offline access.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: platforms; What's changing; Open questions",
-      "type": "record",
-      "claim": "The platform field lists Web despite the Windows description.",
+      "where": "summary",
+      "type": "absence",
+      "claim": "No administrator action to enable the new duration choices is documented as required.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]. Description: \"In the new Outlook for Windows\"",
+      "source": null,
+      "quote": "Searched: new Outlook Windows Days of email to save admin policy sync window OfflineSyncWindow 1 year 2 years; read roadmap, Policy Management and Set-OwaMailboxPolicy. Found user choices and the existing offline switch, not a required administrator enablement step.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-08-25T23:13:41.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included under the product's existing desktop-app entitlement, with no feature-specific requirement stated.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-08-25T23:13:41\"",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the 1-year and 2-year options.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Learn states that using classic or new Outlook for Windows with a Microsoft 365 organisational address needs a plan including desktop Microsoft 365 apps.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook Windows 1 year 2 years offline sync options default licensing price storage account limitations; opened release-notes-outlook-new and searched offline, sync window, 1-year and 2-year, including November 20, 2026.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The historical default-window expansion is listed under May 30, 2025, version 20250523006.11.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence requirement specific to the one-year or two-year option is published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "## May 30, 2025\n\n*Version 20250523006.11*\n\n- **Offline Days of email to save expanded to 30 days:**",
+      "source": null,
+      "quote": "Searched: new Outlook offline 1 year 2 years sync window default storage limits accounts license price; new Outlook offline sync window licensing price meter. Read Understand licensing in new Outlook for Windows and release notes; found product licensing, no duration-specific licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "default",
-      "claim": "The release notes say the offline default mail sync window expanded from seven days to 30 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "The default mail sync window in offline mode has been expanded from seven days to 30 days.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[0]; summary; Why it matters; Risk assessment; Governance controls",
-      "type": "absence",
-      "claim": "No admin UI setting or API for controlling the new Outlook offline duration is documented in November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook Windows offline Days of email to save admin policy sync window Set-OwaMailboxPolicy; new Outlook Days of email to save offline admin sync window policy Graph API 1 year 2 years. Opened policy-management, EAC policy properties and Set-OwaMailboxPolicy; no duration control found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The EAC route is Roles > Outlook web app policies > policy > Details > Access > Manage access > Edit access > Offline access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
-      "quote": "go to **Roles** > **Outlook web app policies** ... select the policy ... **Details** flyout ... **Access**: Select **Manage access**. In the **Edit access** flyout ... **Offline access**",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-OwaMailboxPolicy -Identity <policy name> -OfflineEnabledWin $false disables offline capabilities for the policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
-      "quote": "The Identity parameter specifies the Outlook on the web mailbox policy that you want to modify. ... Name ... $false: Users can't manage offline capabilities in Outlook. No items are saved to the user's device. Previously save items are deleted.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[1].note; Risk assessment; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "OfflineEnabledWin allows or blocks offline use of new Outlook for Windows.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
-      "quote": "The `OfflineEnabledWin` parameter on the **Set-OwaMailboxPolicy** cmdlet allows or blocks the new Outlook for Windows from being used offline.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "OfflineEnabledWin is an availability switch, not a duration setting or a selective block on longer windows.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
-      "quote": "The OfflineEnabledWin parameter specifies whether offline capabilities are available ... $true: Users can manage offline capabilities in Outlook. ... $false: Users can't manage offline capabilities in Outlook. No items are saved to the user's device.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: defaultState; summary; rationale: impact",
-      "type": "default",
-      "claim": "The longer-window capability is user-opt-in: users choose to use it.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "In the new Outlook for Windows, users can choose to save 1 year or 2 years of email on their device for offline access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "summary; Why it matters",
-      "type": "absence",
-      "claim": "No admin action is required to enable the new duration choices.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook Windows offline Days of email to save admin policy sync window Set-OwaMailboxPolicy; new Outlook Days of email to save offline admin sync window policy Graph API 1 year 2 years. Opened policy-management and Set-OwaMailboxPolicy; found only the existing overall offline switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Why it matters; Open questions; rationale: impact",
-      "type": "absence",
-      "claim": "Microsoft has not stated that these options change the default or existing users' selected values.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook Windows 1 year 2 years offline sync options default licensing price storage account limitations. Read roadmap description, release-notes-outlook-new, policy-management and Set-OwaMailboxPolicy; no default migration for the new duration options stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "Included is the licensing model for this new option inside the licensed Outlook desktop product.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Learn says using classic or new Outlook for Windows with a Microsoft 365 organisational address requires a plan including desktop Microsoft 365 apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No licensing requirement specific to the new duration option is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook Windows 1 year 2 years offline sync options default licensing price storage account limitations. Opened licensing-options, release-notes-outlook-new and policy-management; none states licensing specific to the longer windows.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
       "where": "Cost and licensing",
       "type": "record",
       "claim": "The roadmap record names no licence for this option.",
@@ -355,54 +223,164 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Cost and licensing; rationale: cost",
+      "n": 19,
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "No price or meter specific to the option is published in November 2026.",
+      "claim": "No price specific to this option is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook Windows 1 year 2 years offline sync options default licensing price storage account limitations. Opened licensing-options, release-notes-outlook-new and policy-management; no feature-specific price or meter stated.",
+      "quote": "Searched: new Outlook offline sync window licensing price meter; new Outlook offline 1 year 2 years sync window default storage limits accounts license price. Read licensing-options and release-notes-outlook-new; found no price for the longer duration choices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to this option is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook offline sync window licensing price meter. Read Understand licensing in new Outlook for Windows and the release notes; neither identifies metered use of these offline duration options. Search found no relevant meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0]; summary; Why it matters; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no administrator UI setting or API to govern the Days of email to save values.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"offline\" \"Days of email to save\" policy admin Cloud Policy; \"new Outlook\" offline sync window Set-OwaMailboxPolicy Microsoft Graph API days. Read Policy Management, EAC policy properties and Set-OwaMailboxPolicy; no duration-setting control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The EAC path is Roles > Outlook web app policies > policy > Details > Access > Manage access > Edit access > Offline access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "go to Roles > Outlook web app policies. ... select the policy ... In the Details flyout ... Access: Select Manage access. In the Edit access flyout ... File access ... Offline access",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <policy name> -OfflineEnabledWin $false disables offline capabilities for the specified policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+      "quote": "The Identity parameter specifies the Outlook on the web mailbox policy that you want to modify. ... Name ... $false: Users can't manage offline capabilities in Outlook. No items are saved to the user's device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The existing OfflineEnabledWin control allows or blocks new Outlook for Windows from being used offline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "The OfflineEnabledWin parameter on the Set-OwaMailboxPolicy cmdlet allows or blocks the new Outlook for Windows from being used offline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "OfflineEnabledWin does not set the number of days to save.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+      "quote": "The OfflineEnabledWin parameter specifies whether offline capabilities are available in Outlook ... $true: Users can manage offline capabilities in Outlook. ... $false: Users can't manage offline capabilities in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "OfflineEnabledWin is not a control that blocks the longer-window choices while leaving offline capabilities enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
+      "quote": "$true: Users can manage offline capabilities in Outlook. This value is the default. ... $false: Users can't manage offline capabilities in Outlook. No items are saved to the user's device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The cited background release-note entry is dated May 30, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "May 30, 2025",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The May 30, 2025 release-note entry identifies version 20250523006.11.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "May 30, 2025 ... Version 20250523006.11",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "That release-note entry says the default offline mail sync window expanded from seven days to 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Offline Days of email to save expanded to 30 days: The default mail sync window in offline mode has been expanded from seven days to 30 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the one-year and two-year options.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"1 year\" \"2 years\" offline default account storage. Searched the fetched release notes through December 4, 2026 for offline and year options; read Policy Management. No Learn description of the one-year or two-year choices found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated that introducing the longer choices changes the default duration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"1 year\" \"2 years\" offline default account storage. Read roadmap and release notes through December 4, 2026; the record describes choices and the notes describe the 2025 default expansion, not a default change with these choices.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Scope",
-      "type": "licensing",
-      "claim": "The licensing page says Microsoft 365 accounts with a Frontline licence cannot be added to new Outlook.",
+      "where": "Why it matters; rationale: impact",
+      "type": "absence",
+      "claim": "No source read says introducing the longer options changes an existing user's selected value.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "### Can Microsoft 365 accounts with a Frontline license be added to new Outlook?\n\nNo.",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"1 year\" \"2 years\" offline default account storage; new Outlook offline 1 year 2 years sync window default storage limits accounts license price. Read roadmap, release notes and policy reference; found no statement changing existing selected durations.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Eligibility and account-type exclusions specific to the longer options are not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook Windows 1 year 2 years offline sync options default licensing price storage account limitations. Read roadmap, licensing-options, policy-management and release-notes-outlook-new; no eligibility or account exclusions specific to the longer options stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Scope; Open questions",
-      "type": "absence",
-      "claim": "Storage requirements or mailbox-size limits specific to the longer windows are not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook Windows 1 year 2 years offline sync options default licensing price storage account limitations. Read roadmap, release-notes-outlook-new and policy-management; no storage amount or mailbox-size limit for these options stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Security & identity; rationale: risk",
+      "where": "Risk assessment: Security & identity; Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes an expanded saved window, not a new sign-in, permission path or data source.",
+      "claim": "The roadmap describes no new sign-in path.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This expands the existing offline settings and allows users to access more email when they are not connected to the internet.",
@@ -410,48 +388,147 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes no automated action.",
+      "n": 34,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft's cited sync-window warning concerns classic Outlook clients and warns of bandwidth impact when hundreds or more clients receive a higher value.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "users can choose to save 1 year or 2 years of email on their device for offline access",
+      "source": "https://learn.microsoft.com/troubleshoot/outlook/user-interface/only-subset-items-synchronized",
+      "quote": "You're using Microsoft Outlook LTSC 2021, Outlook 2019, Outlook 2016, Outlook 2013 or Outlook for Microsoft 365. ... Applying a higher value to hundreds or more clients at the same time could adversely affect available network bandwidth.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "The cited classic Outlook bandwidth warning is not documented for these new Outlook duration options.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook Windows Days of email to save admin policy sync window OfflineSyncWindow 1 year 2 years. Read only-subset-items-synchronized, release notes and Policy Management; the bandwidth warning concerns classic Cached Exchange Mode, not these new Outlook choices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published eligibility requirements specifically for the longer windows.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"1 year\" \"2 years\" offline default account storage; new Outlook offline 1 year 2 years sync window default storage limits accounts license price. Read roadmap, licensing and release notes; found general Frontline restrictions but no longer-window eligibility rules.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Microsoft's classic Outlook sync-window guidance warns that raising the value for hundreds or more clients can adversely affect network bandwidth.",
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated how much storage the longer choices need.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/outlook/user-interface/only-subset-items-synchronized",
-      "quote": "When GPO changes SyncWindowSetting to any higher value, Outlook will do a full OST resynchronization when the new value applies. ... Applying a higher value to hundreds or more clients at the same time could adversely affect available network bandwidth.",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"1 year\" \"2 years\" offline default account storage; new Outlook offline 1 year 2 years sync window default storage limits accounts license price. Read roadmap and release notes; found no duration-specific storage requirement or limit.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "front matter: cost; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Low cost reflects indirect operational costs rather than a documented additional licence or consumption meter.",
+      "where": "Scope",
+      "type": "licensing",
+      "claim": "The licensing page says Microsoft 365 accounts with a Frontline licence cannot be added to new Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook? No. ... Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new permission path.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This expands the existing offline settings and allows users to access more email when they are not connected to the internet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes extending access to existing email rather than adding a new data source.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In the new Outlook for Windows, users can choose to save 1 year or 2 years of email on their device for offline access. This expands the existing offline settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes no automated action introduced by the longer windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "users can choose to save 1 year or 2 years of email on their device for offline access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Microsoft has not published account-type exclusions specifically for the longer windows.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook Windows 1 year 2 years offline sync options default licensing price storage account limitations. Opened licensing-options and release-notes-outlook-new; no separate licence or meter stated. Roadmap describes saving additional email on the device.",
+      "quote": "Searched: \"new Outlook\" \"1 year\" \"2 years\" offline default account storage. Read roadmap, licensing-options and release-notes-outlook-new; found the general Frontline restriction, not account-type exclusions specific to the longer windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "No storage limit specific to the longer windows is stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook offline 1 year 2 years sync window default storage limits accounts license price. Read roadmap and release notes; no storage limit specific to the longer choices found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "No mailbox-size limit specific to the longer windows is stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook offline 1 year 2 years sync window default storage limits accounts license price. Read roadmap and release notes; search returned general Exchange mailbox storage limits, not a mailbox-size threshold for selecting these durations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The low cost rating reflects indirect work and resource use, with entitlement covered by existing product licensing and no published option-specific meter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-25T03:16:46.276Z",
+    "at": "2026-12-06T09:30:09.230Z",
     "summary": {
       "links": 7,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -462,33 +539,33 @@
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/troubleshoot/outlook/user-interface/only-subset-items-synchronized",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -497,7 +574,7 @@
         "side": "ui",
         "governs": "Whether new Outlook for Windows can be used offline at all (existing control)",
         "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Roles",
           "Outlook web app policies",
@@ -507,16 +584,24 @@
           "Edit access",
           "Offline access"
         ],
-        "missing": []
+        "missing": [
+          "Roles",
+          "Outlook web app policies",
+          "Details",
+          "Access",
+          "Manage access",
+          "Edit access",
+          "Offline access"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether new Outlook for Windows can be used offline at all (existing control)",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-OwaMailboxPolicy",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -530,6 +615,12 @@
     },
     {
       "date": "2026-11-23",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-25",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

@@ -105,18 +105,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 86 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
+  claims: 86
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "efea0113ac34117c776e52654e15a758"
 ---
 
@@ -217,9 +219,12 @@ cost: Variable. Learn lists Clipchamp: Copilot video creation as a service manag
 impact: Low. People who create Copilot AI videos in Clipchamp (Web and Mac, per the roadmap) notice the audio change; the roadmap describes no change for other users.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: closing paragraph, service-selection operation / command: The service-selection Graph operation is delegated-only. | Found: Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | Fix: Replace 'Both Graph operations are beta and delegated-only' with 'Both Graph operations are beta and support delegated work-or-school and application permissions using CopilotCostManagement-Policy.ReadWrite.All.' Both current references give these permissions. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create
+- [contradicted, blocker] Governance controls: closing paragraph, spending-policy update operation / command: The spending-policy update Graph operation is delegated-only. | Found: Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | Fix: Replace 'Both Graph operations are beta and delegated-only' with 'Both Graph operations are beta and support delegated work-or-school and application permissions using CopilotCostManagement-Policy.ReadWrite.All.' Both current references give these permissions. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: The generated project is a file in the author's own storage. | Found: Video projects are saved to a folder called Clipchamp in your work OneDrive. | Fix: Cite https://support.microsoft.com/topic/how-to-create-video-with-copilot-7586329a-64e0-4ae9-9444-0da5b1c2b848 for the author's storage location; the release note states exportability to OneDrive but not whose OneDrive. | Source: https://support.microsoft.com/topic/how-to-create-video-with-copilot-7586329a-64e0-4ae9-9444-0da5b1c2b848
-- [supported, minor] Risk assessment: Security & identity; Scope / licensing: Access and users in scope are described by the Microsoft 365 Copilot licence the roadmap names. | Found: With a Microsoft365 Copilot license, Copilot AI-generated video projects have improved audio | Fix: Replace 'Access follows the Microsoft 365 Copilot licence it names' with 'The roadmap names a Microsoft 365 Copilot licence for the improved audio.' In Scope replace the Users sentence with 'For the improved audio, the roadmap names a Microsoft 365 Copilot licence.' This avoids implying a requirement for general video creation, whose broader prerequisites appear at https://support.microsoft.com/topic/how-to-create-video-with-copilot-7586329a-64e0-4ae9-9444-0da5b1c2b848.
+- [supported, minor] Risk assessment: Data exposure / behaviour: The generated project is a file in the author's own storage. | Found: Video projects are saved to a folder called Clipchamp in your work OneDrive. | Fix: Cite https://support.microsoft.com/topic/how-to-create-video-with-copilot-7586329a-64e0-4ae9-9444-0da5b1c2b848 for the author's storage location; the release notes establish exportability, not whose OneDrive is used. | Source: https://support.microsoft.com/topic/how-to-create-video-with-copilot-7586329a-64e0-4ae9-9444-0da5b1c2b848
+- [supported, minor] Risk assessment: Security & identity; Scope / licensing: Access and users in scope follow the Microsoft 365 Copilot licence named by the roadmap. | Found: With a Microsoft365 Copilot license, Copilot AI-generated video projects have improved audio | Fix: Replace 'Access follows the Microsoft 365 Copilot licence it names' with 'The roadmap names a Microsoft 365 Copilot licence for the improved audio.' Replace the Users sentence in Scope with 'For the improved audio, the roadmap names a Microsoft 365 Copilot licence.' Do not imply this requirement applies to base video creation.
 -->

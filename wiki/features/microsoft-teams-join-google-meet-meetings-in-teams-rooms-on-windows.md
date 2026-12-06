@@ -87,7 +87,7 @@ controls:
       kind: "powershell"
       call: "Set-CalendarProcessing <UserPrincipalName> -ProcessExternalMeetingMessages $True -DeleteComments $False"
       docs: "https://learn.microsoft.com/microsoftteams/rooms/third-party-join"
-    note: "Exchange Online PowerShell, per room mailbox. The booking process does not handle external booking requests by default."
+    note: "Exchange Online PowerShell, per room mailbox. The booking process does not handle external booking requests by default. DeleteComments applies only when AutomateProcessing is AutoAccept."
 confidence: "high"
 created: "2026-12-06"
 updated: "2026-12-06"
@@ -101,19 +101,23 @@ changes:
     note: "Corrected: DGJ described as WebRTC-based, not browser-based; the Google Meet device join gap narrowed to the undocumented join identity, with Teams lobby policies cited; autonomy bullet now gives only the roadmap's join methods."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Corrected: -DeleteComments $False is now qualified as applying only to room mailboxes with AutomateProcessing set to AutoAccept, in the risk, control note and checklist; removed two checklist steps that had no control row."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 64
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "ce4d0f32c58217620b8fcd15f4f8caae"
+  contradicted: 0
+  attempts: 0
+  hash: "1012ab0746912a47bb1393074a7c539c"
 ---
 
 ## What's changing
@@ -136,7 +140,7 @@ If nobody acts, the Teams Rooms side stays off: the Google Meet setting on each 
 
 **Data exposure**
 - By default the room joins third-party meetings with the room account's info. Microsoft notes that a custom name and email are displayed by the third-party service and may be stored there; confirm what Google keeps about the room account before choosing between the two.
-- Setting `-DeleteComments $False` keeps invite body text in the room mailbox, which Teams Rooms needs to read the Google Meet link.
+- For resource mailboxes with AutomateProcessing set to AutoAccept, setting `-DeleteComments $False` preserves the invitation body, which Teams Rooms reads to generate third-party join buttons.
 
 **Security & identity**
 - Setting `-ProcessExternalMeetingMessages $True` lets the room mailbox's booking process handle external booking requests, which it does not do by default.
@@ -170,9 +174,7 @@ Microsoft publishes no meter or separate price for this feature. Indirect cost i
 
 ### Before rollout
 - Decide which rooms should join Google Meet meetings and whether each uses SIP join or Direct Guest Join.
-- Run Set-CalendarProcessing with -ProcessExternalMeetingMessages and -DeleteComments on only those room mailboxes, after the Exchange team accepts that external senders can book them.
-- Ask the network team to allow the rooms to reach Google Meet without authentication, using Google's published URLs and IPs.
-- Add `*.meet.google.com/*` to the rewrite exception list of any non-Microsoft URL-scanning service.
+- Run Set-CalendarProcessing with -ProcessExternalMeetingMessages and -DeleteComments on only those room mailboxes, after the Exchange team accepts that external senders can book them; -DeleteComments applies only where AutomateProcessing is set to AutoAccept.
 
 ### At rollout
 - Turn on Google Meet per room in the Pro Management portal (Pro rooms) or at the room console.
@@ -192,7 +194,7 @@ Microsoft publishes no meter or separate price for this feature. Indirect cost i
 <tbody>
 <tr><td data-label="Control"><strong>Whether a Teams Room joins Google Meet meetings</strong><br><small class="controls__note">Per room. Disabled by default. Portal route needs Teams Rooms Pro (Remote configuration). The XML file is applied at the room's next startup.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Rooms › room › Settings › Meetings › Google Meet <a href="https://learn.microsoft.com/microsoftteams/rooms/third-party-join" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>SkypeSettings.xml element &lt;GoogleMeetMeetingsEnabled&gt;true&lt;/GoogleMeetMeetingsEnabled&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/xml-config-file" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which name and email address the room gives the third-party service when joining</strong><br><small class="controls__note">Default uses the room account's info. Custom name and email are also set in the XML file; the third-party service may store them.</small></td><td data-label="Admin UI"><strong>Teams Rooms on Windows console (device settings)</strong><br>More › Settings › Meetings › Google Meet › Join with custom info <a href="https://learn.microsoft.com/microsoftteams/rooms/third-party-join" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>SkypeSettings.xml element &lt;UseCustomInfoForThirdPartyMeetings&gt;true&lt;/UseCustomInfoForThirdPartyMeetings&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/xml-config-file" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether the room mailbox processes external invites and keeps the invite body</strong><br><small class="controls__note">Exchange Online PowerShell, per room mailbox. The booking process does not handle external booking requests by default.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CalendarProcessing &lt;UserPrincipalName&gt; -ProcessExternalMeetingMessages $True -DeleteComments $False</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/third-party-join" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the room mailbox processes external invites and keeps the invite body</strong><br><small class="controls__note">Exchange Online PowerShell, per room mailbox. The booking process does not handle external booking requests by default. DeleteComments applies only when AutomateProcessing is AutoAccept.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CalendarProcessing &lt;UserPrincipalName&gt; -ProcessExternalMeetingMessages $True -DeleteComments $False</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/third-party-join" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -209,12 +211,4 @@ The documented setting is per room; the Pro Management portal also offers bulk s
 risk: Low. The Google Meet join setting on the room is disabled by default, so nothing changes until an administrator enables it; once on, the room connects directly to Google's service and shares its name and email address.
 cost: Low. Microsoft lists Direct Guest Join under both Teams Rooms Basic and Teams Rooms Pro, so the cost is admin time for room, mailbox and firewall configuration.
 impact: Low. Only people using rooms where an administrator turns on Google Meet see the change, and room administrators handle the set-up.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; controls[2].note; Governance guidance: Before rollout / applicability: Setting DeleteComments to false preserves the room's invitation body, without qualifying the mailbox's calendar-processing mode. | Found: $false: Preserve any text in the message body of incoming meeting requests. This parameter is used only on resource mailboxes where the AutomateProcessing parameter is set to AutoAccept. | Fix: Replace the Data exposure sentence with 'For resource mailboxes with AutomateProcessing set to AutoAccept, setting -DeleteComments $False preserves the invitation body, which Teams Rooms reads to generate third-party join buttons.' Add 'DeleteComments applies only when AutomateProcessing is AutoAccept' to controls[2].note and qualify the existing Before rollout mailbox instruction the same way. Cite https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing. | Source: https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist directs administrators to configure firewall/web-filter access and URL-rewrite exceptions, but neither control appears in the table. | Found: Ask the network team to allow the rooms to reach Google Meet without authentication. Add `*.meet.google.com/*` to the rewrite exception list. The table contains only Google Meet enablement, join identity and mailbox processing. | Fix: Remove the two Before rollout checklist bullets about network access and non-Microsoft URL-rewrite exceptions; their existing explanatory coverage in Risk assessment can remain. These checklist controls have no corresponding table rows.
 -->

@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "admin-opt-in"
+defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
@@ -50,7 +50,7 @@ controls:
     note: "Exchange Online only. $true keeps commas as separators and is described as the default value. Needs Exchange permissions that include Set-OrganizationConfig."
 confidence: "medium"
 created: "2026-11-24"
-updated: "2026-11-24"
+updated: "2026-12-06"
 roadmapModified: "2026-07-28T22:43:45"
 changes:
   - date: "2026-11-24"
@@ -65,19 +65,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 34 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Corrected after verification: default state is now Not stated; Microsoft documents $true as the parameter's default but does not say whether the tenant policy enforces on arrival."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 36 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
-  confirmed: 33
+  claims: 36
+  confirmed: 35
   unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "a3b3c865014106587c0b92139f37046c"
+  attempts: 0
+  hash: "0a66b822343668bb7fd3e2ace922e8c4"
 ---
 
 ## What's changing
@@ -94,7 +98,7 @@ The roadmap record gives status Launched, target June CY2026, platform Web and c
 
 This is a small control with one clear use: organisations whose contacts are stored as "Family name, First name" can stop commas splitting a display name into two recipients. The release notes name that case as the reason for the user setting. Setting the tenant default lets an admin make that choice once instead of leaving every user to find it.
 
-If nobody acts, the Learn description lists commas as separators as the default value, so existing behaviour continues. Plan for support questions only if you change the default.
+Microsoft documents $true as the parameter's default value, but does not state whether the tenant policy starts enforcing on arrival. Plan for support questions only if you change the default.
 
 ## Risk assessment
 
@@ -168,8 +172,8 @@ cost: Low. The only cost the sources show is admin time to run one cmdlet and te
 impact: Low. This is an administrator-configured recipient-delimiter default. The roadmap lists Web; whether the tenant default also affects new Outlook for Windows is not stated for this parameter.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState / default: The tenant policy is admin-opt-in, meaning it restricts nothing until an administrator configures it. | Found: Searched: RecipientDelimiters Exchange admin center tenant comma delimiter default user override new Outlook Windows; Outlook RecipientDelimiters tenant default existing user preference new Outlook Windows. Read Set-OrganizationConfig and Government Cloud release notes; neither states policy opt-in. | Fix: Set defaultState to unknown. Add: 'Microsoft documents $true as the parameter's default value, but does not state whether the tenant policy starts enforcing on arrival.' Keep the separately quoted $true and None descriptions; neither establishes that the new policy restricts nothing until configured.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [unsupported, minor] rationale: risk / default: Learn lists $true as the recipient-delimiter value that applies when nothing is set. | Found: Searched: RecipientDelimiters default tenant policy automatically enforcement; RecipientDelimiters. Read Set-OrganizationConfig: prose calls $true the default, properties list None, and neither explains enforcement when the tenant policy has never been set. | Fix: Replace the risk rationale with: "Low. The policy sets a mail-composition preference, and the cited sources describe no new data access. Microsoft has not stated whether the tenant policy starts enforcing on arrival." This removes the unverified no-configuration behaviour without changing the rating.
 -->

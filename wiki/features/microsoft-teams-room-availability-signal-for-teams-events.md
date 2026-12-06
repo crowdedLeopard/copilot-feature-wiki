@@ -83,19 +83,23 @@ changes:
     note: "Corrected room booking: Microsoft Support documents selecting an available room as the event Location. Removed the claim that the signal depends on existing room data, and the 'no new sharing or action' clause from the risk rationale."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Corrected licensing: Education faculty plans sit under Advanced event features, so the open licensing question now covers only foundational Business, Frontline and Education student licences. Removed the room-resource check from the rollout checklist."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 45
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "778a286ad9a78f1a19353992bfe78dde"
+  contradicted: 0
+  attempts: 0
+  hash: "706d29367f2c303d74f6192608400165"
 ---
 
 ## What's changing
@@ -128,7 +132,7 @@ If nobody acts, organisers with a Teams Enterprise licence get the signal as par
 
 ## Cost and licensing
 
-The roadmap item states that the feature is available for any Teams event organiser with a Teams Enterprise licence. Microsoft's [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) says event capabilities vary with the organiser's licence, and lists Office 365 E1, E3 and E5 and Microsoft 365 E3, E5 and E7 in its Enterprise row, under Advanced event features. That page does not list room availability among the event features, so whether organisers on Business, Frontline or Education licences also get the signal is not yet published.
+The roadmap item states that the feature is available for any Teams event organiser with a Teams Enterprise licence. Microsoft's [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) says event capabilities vary with the organiser's licence, and lists Office 365 E1, E3 and E5 and Microsoft 365 E3, E5 and E7 in its Enterprise row, under Advanced event features. That page does not list room availability separately; whether organisers on foundational Business, Frontline or Education student licences also get the signal is not yet published.
 
 No meter or add-on is described for this feature. The only indirect cost is the time to tell event organisers what the signal means.
 
@@ -148,7 +152,6 @@ No meter or add-on is described for this feature. The only indirect cost is the 
 
 ### At rollout
 - Ask a pilot organiser on Teams desktop to create a test event with a room and record what the signal shows when the room is free and when it is busy.
-- Check with the facilities or Exchange team that rooms organisers pick for events are set up as bookable resources with current calendars.
 
 ### After rollout
 - Track help-desk tickets about event room clashes and compare them with the period before June 2026.
@@ -180,12 +183,4 @@ Microsoft Learn documents no admin setting or PowerShell parameter for the room 
 risk: Low. The roadmap item describes a yes-or-no availability signal for the room the organiser has already chosen, inside an app organisers already use.
 cost: None. The roadmap item states the feature is available to any Teams event organiser with a Teams Enterprise licence; no separate charge or meter is described.
 impact: Medium. Event organisers notice it; the roadmap item describes no change for attendees or other users.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing / absence: Whether organisers on Business, Frontline or Education licences get the signal is not yet published. | Found: These licenses provide the full Teams events feature set. ... Office 365 A3 for Faculty, A5 for FacultyMicrosoft 365 A3 for Faculty, A5 for Faculty | Fix: Replace the sentence with: 'That page does not list room availability separately; whether organisers on foundational Business, Frontline or Education student licences also get the signal is not yet published.' Education faculty plans are in the Advanced event features category providing the full feature set at https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist asks administrators to check room-resource configuration and calendars, but the controls table has no row for that control. | Found: Check with the facilities or Exchange team that rooms organisers pick for events are set up as bookable resources with current calendars. Controls table: room signal switch, webinar creation, town hall creation. | Fix: Remove the At rollout bullet 'Check with the facilities or Exchange team that rooms organisers pick for events are set up as bookable resources with current calendars.' It asks readers to check a control not represented in the table; do not add an unverified control row.
 -->

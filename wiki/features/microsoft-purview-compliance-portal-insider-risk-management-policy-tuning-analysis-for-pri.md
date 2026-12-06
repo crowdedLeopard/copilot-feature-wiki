@@ -77,15 +77,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -179,9 +181,9 @@ cost: Low. The only cost the sources show is admin time to enable Analytics and 
 impact: Low. The estimates are for Insider Risk Management admins and policy authors.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Settings > Insider Risk Management > Insider risk settings > Analytics reaches the Analytics settings in the Microsoft Purview portal. | Found: Select Settings in the upper-right corner of the page. 3. Select Insider Risk Management to go to the Insider Risk Management settings. 4. Under Insider risk settings, select Analytics, and then turn off the setting. | Fix: Extend controls[0].ui.path and its rendered copy to "Settings > Insider Risk Management > Insider risk settings > Analytics > Scan your tenant's user activity to identify potential insider risks". The switch label is at https://learn.microsoft.com/purview/insider-risk-management-configure#step-3-optional-enable-and-view-insider-risk-analytics-insights, already cited. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-analytics
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Microsoft Purview portal policy-wizard path reaches Get alerts only for activity that includes priority content. | Found: On the Policy template page, choose a policy category and then select the template for the new policy. ... Scoring: ... Choose Get alerts for all activity or Get alerts only for activity that includes priority content. | Fix: Replace controls[1].ui.path and its rendered copy with "Insider Risk Management > Policies > Create policy > Policy template > policy category > template > Users and groups > Include all users and groups > Content to prioritize > I want to prioritize content > Scoring > Get alerts only for activity that includes priority content", using https://learn.microsoft.com/purview/insider-risk-management-configure. The omitted user-scope selection is required for this analytics feature. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Settings > Insider Risk Management > Insider risk settings > Analytics reaches the Analytics setting in the Microsoft Purview portal. | Found: Select Settings in the upper-right corner of the page. ... Select Insider Risk Management to go to the Insider Risk Management settings. ... Under Insider risk settings, select Analytics, and then turn off the setting. | Fix: Extend controls[0].ui.path and its rendered table copy to "Settings > Insider Risk Management > Insider risk settings > Analytics > Scan your tenant's user activity to identify potential insider risks". The switch label is documented at https://learn.microsoft.com/purview/insider-risk-management-configure#step-3-optional-enable-and-view-insider-risk-analytics-insights, already cited. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-analytics
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Microsoft Purview portal policy-wizard path reaches Get alerts only for activity that includes priority content. | Found: On the Policy template page, choose a policy category and then select the template for the new policy. ... Scoring: ... Choose Get alerts for all activity or Get alerts only for activity that includes priority content. | Fix: Replace controls[1].ui.path and its rendered table copy with "Insider Risk Management > Policies > Create policy > Policy template > policy category > template > Users and groups > Include all users and groups > Content to prioritize > I want to prioritize content > Scoring > Get alerts only for activity that includes priority content", using https://learn.microsoft.com/purview/insider-risk-management-configure. This adds the user-scope selection required for real-time analytics. | Source: https://learn.microsoft.com/purview/insider-risk-management-configure
 -->

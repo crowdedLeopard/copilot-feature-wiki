@@ -40,6 +40,9 @@ sources:
   - title: "Set-SPOTenant"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant"
     kind: "learn"
+  - title: "Use app centric management to manage access to apps"
+    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
+    kind: "learn"
   - title: "Whether the SharePoint app (Viva Connections) is allowed or blocked for the organisation (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
     kind: "learn"
@@ -62,9 +65,9 @@ controls:
       docs: "https://learn.microsoft.com/microsoftteams/manage-apps"
     api:
       kind: "powershell"
-      call: "Update-M365TeamsApp -Id <app id> -IsBlocked $true"
+      call: "Update-M365TeamsApp -Id <app id> -AppAssignmentType Noone"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Blocks the whole app, not only its search. Teams Administrator role. Learn says app centric assignment can also block apps created by Microsoft."
+    note: "Makes the whole app unavailable, not only its search; the PowerShell call assigns availability to Noone rather than asserting a blocked state. Teams Administrator role."
 confidence: "medium"
 created: "2026-12-06"
 updated: "2026-12-06"
@@ -74,19 +77,23 @@ changes:
     note: "New briefing: scoped SharePoint search inside the SharePoint app on Teams mobile, on by default per MC1332816, with the app-level allow or block control."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 45 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected the PowerShell call to make the app unavailable (-AppAssignmentType Noone), removed an unsupported autonomy statement, the search-exclusion open question and a checklist clause, and reworded the cost rationale."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 40
-  unconfirmed: 2
-  contradicted: 3
-  attempts: 1
-  hash: "b5c3e4377f970f510e3726b18acaa6cd"
+  claims: 49
+  confirmed: 48
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "d0a2a4ec87037f3eac3d000f774a2398"
 ---
 
 ## What's changing
@@ -112,7 +119,7 @@ Because results come from SharePoint search with security trimming, the feature 
 - No change described: the notice says no changes are required to existing admin configurations or policies, and results follow the signed-in user's SharePoint permissions.
 
 **Autonomy & actions**
-- No change: the feature runs a search the user types and opens SharePoint search on Enter. Nothing acts on content.
+- No change: the feature runs a search the user types and opens SharePoint search on Enter.
 
 **Change & support**
 - Microsoft Learn documents no switch for the scoped search itself at the time of writing (December 2026), so the only lever is the whole app (see the controls table). Plan to explain the new behaviour rather than to turn it off.
@@ -144,7 +151,7 @@ Because results come from SharePoint search with security trimming, the feature 
 
 ### At rollout
 - Test on an Android and an iOS device with a standard user account that search inside the SharePoint app returns only SharePoint content the user can already open.
-- Check that sites known to be overshared do not surface for test users; fix permissions on any that do.
+- Check that sites known to be overshared do not surface for test users.
 
 ### After rollout
 - Track helpdesk tickets mentioning intranet or SharePoint app search for the first weeks after the change reaches your cloud.
@@ -158,7 +165,7 @@ Because results come from SharePoint search with security trimming, the feature 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant or user switch for scoped search inside the SharePoint app</strong><br><small>Tenant</small><br><small class="controls__note">MC1332816 says the feature is enabled by default and needs no admin configuration; no switch for it is documented.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether the SharePoint app (Viva Connections) is allowed or blocked for the organisation</strong><br><small>App</small><br><small class="controls__note">Blocks the whole app, not only its search. Teams Administrator role. Learn says app centric assignment can also block apps created by Microsoft.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -IsBlocked $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the SharePoint app (Viva Connections) is allowed or blocked for the organisation</strong><br><small>App</small><br><small class="controls__note">Makes the whole app unavailable, not only its search; the PowerShell call assigns availability to Noone rather than asserting a blocked state. Teams Administrator role.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Noone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -169,21 +176,15 @@ Microsoft Learn documents no setting for the scoped search itself at the time of
 - Will Microsoft add a tenant or policy setting to keep Teams-wide search inside the SharePoint app? Watch Message center and the SharePoint app in Teams pages on Learn.
 - Does the scoped search also reach Teams desktop, or only the Android and iOS apps the roadmap lists? Watch the roadmap item and MC1332816.
 - In tenants with several SharePoint app experiences, is search scoped to all of SharePoint or to the experience's home site? The notice says SharePoint global search; watch the support article it links.
-- Does Restricted Content Discovery or other search exclusion affect what this search returns? Watch the SharePoint search documentation.
 
 <!-- rationale
 risk: Low. Microsoft's notice MC1332816 says existing SharePoint permissions and search security trimming are respected, so users find only content they can already open.
-cost: Low. No licence or meter specific to this feature is published; the SharePoint app in Teams needs an Enterprise, Frontline or Academic licence type, so the only new cost is communication and helpdesk time.
+cost: Low. The SharePoint app in Teams uses the documented Enterprise, Frontline or Academic entitlement, with Viva licensing for multiple experiences. No licence or meter specific to scoped search is published; the known preparation costs are communication and helpdesk time.
 impact: Medium. Users who search from inside the SharePoint app on Teams for Android and iOS notice different results and a jump to SharePoint search; other Teams search is not described as changing.
 -->
 
 <!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].api; rendered Governance controls table / command: Update-M365TeamsApp -Id <app id> -IsBlocked $true is the automation call to block the app. | Found: Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true Unblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b). | Fix: Replace controls[1].api.call with 'Update-M365TeamsApp -Id <app id> -AppAssignmentType Noone'. Replace the note's first sentence with 'Makes the whole app unavailable, not only its search; the PowerShell call assigns availability to Noone rather than asserting a blocked state.' The reference documents AppAssignmentType and its Noone value; https://learn.microsoft.com/microsoftteams/app-centric-management states that 'No one' means 'Not available to any user' and has the same effect as a blocked app. Add that source. Do not substitute -IsBlocked $false: the reference's examples describe both Boolean values as unblocking. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing in the scoped-search feature acts on content. | Found: Searched: 'SharePoint app Teams Viva Connections scoped search modifies content autonomous actions'. Read roadmap, MC1332816, app overview and Learn search results. Sources describe search and navigation, but do not state this categorical absence of content actions. | Fix: Remove 'Nothing acts on content.' Retain the supported description that the feature runs the user's search and opens SharePoint search on Enter.
-- [contradicted, blocker] Open questions: Restricted Content Discovery or other search exclusion / absence: Whether Restricted Content Discovery or other SharePoint search exclusions affect returned content remains undocumented. | Found: What's in the search index decides what content can appear in search results both in the classic and modern search experiences. | Fix: Remove this open question. The index-based search exclusions are documented at https://learn.microsoft.com/sharepoint/make-site-content-searchable. If retaining the narrower Restricted Content Discovery point, replace the question with: 'Restricted Content Discovery affects organisation-wide search experiences, including experiences that rely on tenant-wide content discovery, but not searches originating from site context; it does not change existing permissions.' Cite https://learn.microsoft.com/sharepoint/restricted-content-discovery, whose stated reach covers the roadmap's SharePoint global search. | Source: https://learn.microsoft.com/sharepoint/make-site-content-searchable
-- [unsupported, blocker] rationale: cost / cost: Communication and helpdesk time are the only new costs of scoped search. | Found: Searched: 'SharePoint app Teams Viva Connections scoped search licensing price meter'; 'SharePoint app search license charge'. Read setup and overview licensing. No scoped-search price found, but no passage states that all additional costs are absent. | Fix: Replace the cost rationale with: 'Low. The SharePoint app in Teams uses the documented Enterprise, Frontline or Academic entitlement, with Viva licensing for multiple experiences. No licence or meter specific to scoped search is published; the known preparation costs are communication and helpdesk time.' Keep the low cost rating.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist tells administrators to fix site permissions, but the controls table has no site-permissions row. | Found: Check that sites known to be overshared do not surface for test users; fix permissions on any that do. The table lists only the scoped-search switch and whole-app allow/block control. | Fix: The At rollout instruction to 'fix permissions on any that do' names a control with no table row. Remove that clause from the checklist; do not add an unverified control row.
+- [contradicted, blocker] Risk assessment: Change & support; Governance controls / absence: The only documented lever over the search experience is making the whole app unavailable. | Found: A site owner can change search settings to decide whether content is allowed to appear in search results. ... What's in the search index decides what content can appear in search results both in the classic and modern search experiences. | Fix: In Risk assessment, remove 'so the only lever is the whole app (see the controls table)' and end the preceding clause with a full stop. In Governance controls, replace 'The only documented lever is the app:' with 'The app-level control affects more than search:'. Keep the narrower absence of a dedicated scoped-search switch; do not imply that app blocking is the only way to govern SharePoint search. | Source: https://learn.microsoft.com/sharepoint/make-site-content-searchable
 -->

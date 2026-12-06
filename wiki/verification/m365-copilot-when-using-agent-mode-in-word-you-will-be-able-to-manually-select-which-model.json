@@ -3,7 +3,7 @@
   "roadmapId": 545012,
   "title": "Microsoft Word: choose the model used by Copilot Agent Mode on the web",
   "status": "verified-with-gaps",
-  "date": "2026-12-04",
+  "date": "2026-12-06",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,13 @@
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: its roadmap facts and Anthropic control path are supported, and no blocking discrepancy was found. Minor corrections should acknowledge published general model-billing rules and the announced EU Data Boundary transition. Instructions in the historical correction comment were ignored rather than treated as evidence.",
+  "summary": "The roadmap facts, Anthropic admin path and product-level licensing are supported. The briefing needs minor qualifications about Claude entering the EU Data Boundary starting in December 2026 and the published general rules for model-selection billing. All cited Learn pages opened successfully; the pre-check's HTTP 429 responses did not establish missing documentation.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters; Governance guidance; rationale: impact",
+      "where": "title; summary; What's changing; Why it matters; rationale: impact",
       "type": "record",
-      "claim": "The roadmap plans manual choice between multiple models in Agent Mode in Word.",
+      "claim": "The roadmap plans a choice of multiple models for tasks in Agent Mode in Word.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Agent Mode in Word lets you choose from multiple models, giving you flexibility to select the right model for your task.",
@@ -37,9 +37,42 @@
     },
     {
       "n": 2,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not name the models or providers the picker will offer.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Agent Mode in Word lets you choose from multiple models, giving you flexibility to select the right model for your task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not name admin settings.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Agent Mode in Word lets you choose from multiple models, giving you flexibility to select the right model for your task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not describe rollout mechanics.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Agent Mode in Word lets you choose from multiple models, giving you flexibility to select the right model for your task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: products; Scope",
       "type": "record",
-      "claim": "The listed products are Word and Microsoft Copilot (Microsoft 365).",
+      "claim": "Word is a listed product.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Word\", \"Microsoft Copilot (Microsoft 365)\"]",
@@ -47,54 +80,21 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: status; What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap status remains In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: targetDate; What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap target is February CY2026, a month already past on the run date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"February CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 6,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "where": "front matter: products; Scope",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "Microsoft Copilot (Microsoft 365) is a listed product.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"products\": [\"Word\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "title; front matter: platforms; What's changing; Scope; Governance guidance",
+      "where": "front matter: platforms; title; What's changing; Scope",
       "type": "record",
-      "claim": "Web is the listed platform.",
+      "claim": "The listed platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the listed cloud.",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -114,6 +114,50 @@
     },
     {
       "n": 9,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: status; What's changing; Why it matters; Open questions",
+      "type": "record",
+      "claim": "The roadmap status remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026, not a confirmed availability date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\", \"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
       "claim": "The record was last modified on 13 January 2026.",
@@ -124,197 +168,21 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap record names no models.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Agent Mode in Word lets you choose from multiple models, giving you flexibility to select the right model for your task.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap record names no admin settings.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Agent Mode in Word lets you choose from multiple models, giving you flexibility to select the right model for your task.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap record gives no rollout mechanics.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Agent Mode in Word lets you choose from multiple models, giving you flexibility to select the right model for your task.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap description mentions no new permissions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Agent Mode in Word lets you choose from multiple models, giving you flexibility to select the right model for your task.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 14,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap description mentions no new data sources.",
+      "where": "summary; What's changing; changes: initial briefing",
+      "type": "absence",
+      "claim": "No dedicated Learn page was found for this roadmap item's model choice in Agent Mode in Word.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Agent Mode in Word lets you choose from multiple models, giving you flexibility to select the right model for your task.",
+      "source": null,
+      "quote": "Searched: Word Agent Mode choose model; Word Agent Mode model; Copilot Word agent mode manually select models licensing default model picker. Read release notes, Copilot overview and provider guidance; results describe general model choice, Copilot Studio or separate Word creation agents.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap description mentions no new actions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Agent Mode in Word lets you choose from multiple models, giving you flexibility to select the right model for your task.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The roadmap does not identify which users are in scope.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Agent Mode in Word lets you choose from multiple models, giving you flexibility to select the right model for your task.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The roadmap does not state the required licence.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Agent Mode in Word lets you choose from multiple models, giving you flexibility to select the right model for your task.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The roadmap does not state prerequisites.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Agent Mode in Word lets you choose from multiple models, giving you flexibility to select the right model for your task.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions; rationale: impact",
-      "type": "default",
-      "claim": "The default state of this Agent Mode model picker is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Word Agent Mode model selection default admin control licensing credits; Word model selector default. Read roadmap, Copilot overview, Anthropic settings and Word release notes; none states this picker's default on arrival.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The add-on licensing model reflects Microsoft Copilot's general entitlement, also available with Microsoft 365 E7.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
-      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Premium) provides access to the full Copilot experience in Word, Excel, PowerPoint and OneNote.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "You **have** the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0].note; Scope; Governance controls",
-      "type": "role",
-      "claim": "Changing the Anthropic provider setting requires AI Administrator or Global Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[0].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The provider control is in Microsoft 365 admin center at Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "under Available subprocessors for your organization, select Anthropic, and Save. 4. Under Choose who can access Anthropic models for Copilot and generative AI experiences, select your users or groups and Save.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "An API or automation operation for the Anthropic provider-access setting is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Anthropic AI provider access Microsoft Graph PowerShell configure subprocessor setting; Anthropic model PowerShell subprocessor. Read connect-to-ai-subprocessor and Assign AI provider access to users and groups; no setting operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[1].ui and api; Why it matters; Governance controls",
-      "type": "absence",
-      "claim": "No tenant or per-app switch specific to model choice in Agent Mode in Word is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Word Agent Mode model select admin default; Copilot Word Agent Mode switch. Read Anthropic provider and apps-only settings, Copilot overview and Word release notes; found no separate picker switch or automation operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "summary; What's changing",
-      "type": "absence",
-      "claim": "No dedicated Microsoft Learn page for roadmap item 545012 was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Word Agent Mode 545012; site:learn.microsoft.com/copilot Word Agent Mode model. Read Copilot overview and Word release notes; results for Word Agents in Copilot Chat describe a different experience, not this picker.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Microsoft Copilot generally allows selecting different models through a model selector in the UI.",
+      "claim": "Microsoft Copilot generally lets users select different models through the UI model selector.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "You can select different models by using the model selector in the UI.",
@@ -322,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 16,
       "where": "What's changing",
       "type": "default",
-      "claim": "Microsoft Copilot generally uses a real-time router by default to adjust the underlying model based on the prompt.",
+      "claim": "Microsoft Copilot generally uses a real-time router by default to adjust the model based on the prompt.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "By default, Copilot uses a real-time router to adjust the underlying model it uses based on your prompt.",
@@ -333,76 +201,120 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 17,
       "where": "What's changing",
       "type": "absence",
-      "claim": "The sources do not state whether this Agent Mode in Word picker follows Copilot's general routing pattern.",
+      "claim": "The sources do not explicitly describe whether this Word Agent Mode picker follows the general router pattern.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Word Agent Mode model selection default admin control licensing credits; Word model selector default. Read Copilot overview Model selection, roadmap and Word release notes; no explicit application of the router to this item found.",
+      "quote": "Searched: Word Agent Mode model admin default; Copilot Word agent mode manually select models licensing default model picker. Read Copilot overview, USL/UBB guidance and Word release-note entry; none explicitly maps the router to roadmap item 545012.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing; Open questions",
+      "n": 18,
+      "where": "What's changing",
       "type": "date",
-      "claim": "The 11 August 2026 release notes include the Web entry Choose Anthropic models when editing with Copilot in Word.",
+      "claim": "The 11 August 2026 release notes include Choose Anthropic models when editing with Copilot in Word.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "## August 11, 2026 ... Choose Anthropic models when editing with Copilot in Word [Web]",
+      "quote": "August 11, 2026\nUpdates released between July 28, 2026, and August 11, 2026.\nChoose Anthropic models when editing with Copilot in Word",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 19,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "That Word release-note entry lists Web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Choose Anthropic models when editing with Copilot in Word [Web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "That release entry says Word document editing supports choosing Anthropic models alongside existing OpenAI models.",
+      "claim": "That release-note entry says Word document editing supports selecting Anthropic models alongside OpenAI models.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Copilot in Word now supports selecting Anthropic AI models alongside existing OpenAI models for document editing.",
+      "quote": "You can choose to select Anthropic models, in addition to OpenAI models, when editing a Word document using Copilot.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 21,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "The release notes do not establish that the August entry is roadmap item 545012.",
+      "claim": "The sources do not state that the August Word release-note capability is roadmap item 545012.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Word Agent Mode 545012; read the August 11 Word release entry, which links Roadmap ID 558440, and the supplied roadmap. No explicit equivalence to 545012 found.",
+      "quote": "Searched: Word Agent Mode choose model; Copilot Word agent mode manually select models. Read the August Word entry, which identifies Roadmap ID 558440, and record 545012; neither explicitly identifies the two as the same capability.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[0].note; Why it matters; Risk assessment; Governance controls",
-      "type": "behaviour",
-      "claim": "AI provider assignments apply at provider level, not model level.",
+      "n": 22,
+      "where": "front matter: defaultState; summary; Why it matters; Open questions; rationale: impact",
+      "type": "absence",
+      "claim": "The default state on arrival for this roadmap item's picker is unknown.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "Applied at the AI provider level, not the AI model level",
+      "source": null,
+      "quote": "Searched: Word Agent Mode model admin default; Copilot Word agent mode manually select models licensing default model picker. Read record, Copilot overview, provider guidance and release notes; no explicit arrival default for item 545012 was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 23,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The Anthropic access control is in Microsoft 365 admin center at Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "under Available subprocessors for your organization, select Anthropic, and Save.\nUnder Choose who can access Anthropic models for Copilot and generative AI experiences, select your users or groups and Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "An AI Administrator can change the Anthropic provider setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "A Global Administrator can change the Anthropic provider setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "Risk assessment: Security & identity; Governance guidance",
       "type": "behaviour",
-      "claim": "Provider access can be limited to individual users.",
+      "claim": "AI provider access can be restricted to individual users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "Administrators can assign access to: Individual users",
+      "quote": "Administrators can assign access to: Individual users; Microsoft Entra ID security groups; Nested security groups",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 27,
       "where": "Risk assessment: Security & identity; Governance guidance",
       "type": "behaviour",
-      "claim": "Provider access can be limited to Microsoft Entra ID security groups.",
+      "claim": "AI provider access can be restricted to Microsoft Entra ID security groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
       "quote": "Organizations that use third-party AI providers with Microsoft Copilot or Copilot Studio can restrict access to those AI providers by assigning permissions to specific users or Microsoft Entra ID security groups.",
@@ -410,7 +322,18 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 28,
+      "where": "controls[0].note; Why it matters; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Access assignments apply at the AI provider level, not the AI model level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
+      "quote": "AI provider assignments are: Applied at the AI provider level, not the AI model level",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "Governance controls",
       "type": "applicability",
       "claim": "Provider-level assignments are enforced across Microsoft Copilot and Copilot Studio experiences.",
@@ -421,40 +344,51 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "When provider access is restricted by assignment, only assigned users or group members can use features relying on that provider.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "When access is restricted by user or group assignment, only the specified users or group members can use Copilot features that rely on that AI provider.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Security & identity",
+      "n": 30,
+      "where": "controls[0].note; Governance controls",
       "type": "absence",
-      "claim": "Hiding one model from this Agent Mode picker while retaining its provider is not documented.",
+      "claim": "The Anthropic provider setting is not established as covering every model this picker will offer.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Anthropic individual models hide Copilot; Word model picker admin. Read provider-access and Anthropic settings pages; assignments are provider-level, and no individual-model hiding control for this Word picker was found.",
+      "quote": "Searched: Copilot Word agent mode manually select models; Copilot Word model picker hide individual model admin switch. Read record, provider access guidance and release notes; the model list for 545012 is unspecified and the cited control governs Anthropic, not all providers.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 31,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No documented automation operation was found for setting Anthropic provider user access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Anthropic Microsoft Graph settings; AI providers Anthropic API Graph; Microsoft Graph Copilot adminSettings AI provider subprocessor Anthropic access update; Anthropic provider PowerShell access. Read provider/access and Copilot settings pages; no operation for this control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1]; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No tenant or per-app switch specifically for model choice in Agent Mode in Word was found on either admin UI or API surfaces.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word Agent Mode model admin default; Copilot Word model picker hide individual model admin switch; Microsoft Graph Copilot adminSettings AI provider access update. Read Copilot admin settings, Anthropic settings, access guidance and release notes; no picker-specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Risk assessment: Data exposure; Governance guidance; rationale: risk",
       "type": "availability",
-      "claim": "Learn currently describes Claude models used in Microsoft 365 apps as outside the EU Data Boundary.",
+      "claim": "Learn currently describes Claude processing in Copilot in Word, Excel and PowerPoint as outside the EU Data Boundary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
       "quote": "When Claude models from Anthropic are used in Copilot experiences in Excel, PowerPoint, or Word, data processing for these models occurs outside of the EU Data Boundary.",
       "severity": "minor",
-      "fix": "After the current EU Data Boundary statement, add: 'The apps-only guidance also says Claude models are coming into the EU Data Boundary starting in December 2026; re-check the documented processing position before rollout.' The qualification is on https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps."
+      "fix": "After the EU Data Boundary statement, add: 'The apps-only guidance also says Claude models are coming into the EU Data Boundary starting in December 2026; re-check the documented processing position before rollout.' Cite https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps."
     },
     {
-      "n": 40,
+      "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "availability",
       "claim": "Claude models in Copilot in Microsoft 365 apps are currently excluded from applicable in-country processing commitments.",
@@ -465,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 35,
       "where": "Risk assessment: Data exposure",
       "type": "default",
       "claim": "Anthropic models with Data Retention are off by default for all scenarios.",
@@ -476,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 36,
       "where": "Risk assessment: Data exposure",
       "type": "default",
-      "claim": "Models with Data Retention need a separate explicit tenant-admin opt-in.",
+      "claim": "Anthropic models with Data Retention require a separate explicit tenant-admin opt-in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "No users will have access to these models until the tenant admin explicitly opts in to enable use of Anthropic models with Data Retention.",
@@ -487,54 +421,21 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Risk assessment; controls[0].note; Governance controls; Open questions",
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "The exact models offered by this roadmap item's picker, including retention-requiring models and coverage by the Anthropic control, remain unconfirmed.",
+      "claim": "No documentation was found for hiding one model in this Word Agent Mode picker while keeping its provider available.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Word Agent Mode model select admin default; Word Agent Mode 545012. Read roadmap, Anthropic settings, Copilot overview and Word release notes; none enumerates this item's models or establishes that every option is governed by Anthropic access.",
+      "quote": "Searched: Copilot Word model picker hide individual model admin switch. Read provider access guidance and Copilot admin settings; assignments are provider-level. Results about Cowork or Copilot Studio did not document individual-model hiding for this Word picker.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Scope",
-      "type": "default",
-      "claim": "Microsoft enables Claude models by default for most commercial-cloud customers outside the EU, EFTA and UK.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Microsoft enables Claude models on by default for most customers in commercial cloud (excluding EU/EFTA and UK).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Scope",
-      "type": "default",
-      "claim": "The general Anthropic guidance describes Claude models as disabled by default in the EU, EFTA and UK.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "the default is set to No users. These regions include the European Union (EU), the European Free Trade Association (EFTA), and the United Kingdom (UK).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Scope",
-      "type": "default",
-      "claim": "The apps-only Anthropic setting is enabled by default for EU, EFTA and UK tenants created after 25 March 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
-      "quote": "This setting is enabled by default for tenants in the EU, EFTA, and UK that were created after March 25, 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "n": 38,
+      "where": "Risk assessment: Change & support; Governance guidance",
       "type": "date",
-      "claim": "For EU, EFTA and UK tenants, All users for Microsoft 365 apps only is removed starting 9 December 2026.",
+      "claim": "The All users for Microsoft 365 apps only Anthropic option is removed starting 9 December 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
       "quote": "Starting on December 9, 2026, the following setting changes are taking effect: The All users for Microsoft 365 apps only option will no longer be available.",
@@ -542,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 39,
       "where": "Risk assessment: Change & support",
       "type": "default",
-      "claim": "Tenants with the apps-only option selected move to All users on 9 December 2026.",
+      "claim": "Tenants with All users for Microsoft 365 apps only selected move to All users on that date.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
       "quote": "If the All users for Microsoft 365 apps only option is currently selected, the selection will change to the All users option.",
@@ -553,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 40,
       "where": "Risk assessment: Change & support",
       "type": "default",
-      "claim": "Tenants with no previous selection move to All users on 9 December 2026.",
+      "claim": "Tenants with no prior selection move to All users on that date.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
       "quote": "If you haven't previously made any selection, your selection will change to All users.",
@@ -564,57 +465,156 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "summary; front matter: licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "No licence requirement specific to choosing a model in this Agent Mode in Word picker was found.",
+      "n": 41,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "availability",
+      "claim": "The apps-only guidance and December setting changes apply to EU, EFTA and UK customers.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Word Agent Mode model selection licensing; Word Agent Mode Copilot Credits. Read License options, Copilot overview, USL and UBB, billing overview and Word release notes; general product entitlement is stated, but no separate picker licence.",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
+      "quote": "The information in this article applies only to customer in the European Union (EU), European Free Trade Association (EFTA), and United Kingdom (UK).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No credit rate specific to this model picker is published in the sources found.",
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot is available with Microsoft 365 E7.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Word Agent Mode Copilot Credits; Word Agent Mode model selection licensing. Read USL and UBB, usage-based billing overview and Word release notes; Office models can use billing, but no rate maps to this roadmap item's picker.",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 43,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The add-on licensing model reflects Microsoft Copilot being available as an add-on for eligible commercial, US Government and education Microsoft 365 plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Microsoft 365 Copilot (Premium) license provides the full Copilot experience in Word, Excel, PowerPoint and OneNote.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You have the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "summary; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A separate license requirement specific to this Word Agent Mode model-choice item was not found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word agent mode model choice Copilot Credits rate licensing; Copilot Word agent mode manually select models licensing default model picker. Read changed license-options page, Copilot overview and USL/UBB guidance; product licensing is stated but no separate requirement for 545012.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A credit rate specific to choosing a model in this Word Agent Mode picker was not found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word agent mode model choice Copilot Credits rate licensing; Copilot model selection Credits licensing. Read USL/UBB and Copilot Credits overview: Office model billing is in scope, but no rate or model mapping for this specific picker was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "Cost and licensing; Open questions",
       "type": "absence",
       "claim": "The sources do not establish how choosing a different model in this specific picker changes consumption.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Word Agent Mode Copilot Credits; model selection licensing. Read USL and UBB and billing overview: model selection has USL coverage; advanced/frontier models use credits; Office models appear in billing scope. No mapping to this picker was found.",
+      "quote": "Searched: Word agent mode model choice Copilot Credits rate licensing; Copilot model selection Credits licensing. Read USL/UBB and billing overview: model selection has USL coverage; advanced/frontier models consume credits; no explicit mapping to this picker was found.",
       "severity": "minor",
       "fix": "Replace 'the sources read do not say whether choosing a different model changes consumption' with 'Microsoft documents general Copilot model selection as part of the user subscription licence, while advanced AI and frontier models can require usage-based billing and consume Copilot Credits. How those rules map to the models offered by this specific Agent Mode picker is not stated.' Cite https://learn.microsoft.com/copilot/plan/user-subscription-license-usage-based-billing and https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits."
     },
     {
-      "n": 53,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source found says this roadmap item changes existing behaviour automatically on arrival.",
+      "n": 48,
+      "where": "Scope",
+      "type": "default",
+      "claim": "Claude models are enabled by default for most commercial-cloud customers outside the EU, EFTA and UK.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Word Agent Mode model selection default admin control licensing credits; Copilot Word Agent Mode switch. Read roadmap, Copilot overview and Word release notes; no automatic change statement for 545012 found. The separate Anthropic regional transition is explicitly reported.",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Microsoft enables Claude models on by default for most customers in commercial cloud (excluding EU/EFTA and UK).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope",
+      "type": "default",
+      "claim": "The general Anthropic provider guidance says EU, EFTA and UK defaults are disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "The AI providers operating as Microsoft subprocessors setting for Claude models appears but the default is set to No users. These regions include the European Union (EU), the European Free Trade Association (EFTA), and the United Kingdom (UK).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope",
+      "type": "default",
+      "claim": "The separate apps-only setting is enabled by default for EU, EFTA and UK tenants created after 25 March 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
+      "quote": "This setting is enabled by default for tenants in the EU, EFTA, and UK that were created after March 25, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The roadmap does not specify users in scope, their required license or prerequisites.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Agent Mode in Word lets you choose from multiple models, giving you flexibility to select the right model for your task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap description mentions no new permissions, data sources or actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Agent Mode in Word lets you choose from multiple models, giving you flexibility to select the right model for your task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "When provider access is restricted by user or group assignment, only assigned users or group members can use Copilot features that rely on that provider.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
+      "quote": "When access is restricted by user or group assignment, only the specified users or group members can use Copilot features that rely on that AI provider.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T07:57:19.983Z",
+    "at": "2026-12-06T09:30:10.085Z",
     "summary": {
       "links": 7,
-      "unreachable": 0,
+      "unreachable": 4,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -627,23 +627,23 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
@@ -662,7 +662,7 @@
         "side": "ui",
         "governs": "Which users can access Anthropic models in Copilot experiences",
         "docs": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Settings",
@@ -672,7 +672,15 @@
           "Anthropic",
           "Choose who can access Anthropic models for Copilot and generative AI experiences"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Settings",
+          "View all",
+          "AI providers operating as Microsoft subprocessors",
+          "Available subprocessors for your organization",
+          "Anthropic",
+          "Choose who can access Anthropic models for Copilot and generative AI experiences"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -698,6 +706,12 @@
     },
     {
       "date": "2026-12-03",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

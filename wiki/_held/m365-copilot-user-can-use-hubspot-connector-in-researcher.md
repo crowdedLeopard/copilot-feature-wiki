@@ -103,18 +103,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 70 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-06"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 70
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "9862281605edd15135be56c6bed0fda9"
 ---
 
@@ -210,4 +212,11 @@ No row gives an API because Microsoft Learn documents no API for these connector
 risk: Medium. HubSpot data can reach Researcher answers under each user's own HubSpot permissions, and existing connector controls cover it, but the current pages do not state whether it is available by default on arrival.
 cost: Low. The connector needs a Microsoft 365 Copilot add-on licence (or Microsoft 365 E7) that users must already hold; Microsoft says connector grounding in Copilot is included for organisations with Microsoft 365 Copilot licences and no extra charges apply.
 impact: Medium. Sales, marketing and other HubSpot users with a Copilot licence notice it in Researcher's Sources menu; admins see a new connector in Your connections.
+-->
+
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; Governance controls: no API paragraph / absence: Microsoft documents no automation for publisher-type Agent and plugin access. | Found: These resources also support remediation and applyOnce. areISVAppsAllowed | Write | Boolean areMicrosoftAppsAllowed | Write | Boolean areTenantScopedAppsAllowed | Write | Boolean | Fix: Replace controls[0].api with kind graph, call 'POST /beta/admin/configurationManagement/configurationMonitors', docs https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. Add to its note: 'Preview TCM automation uses mode applyOnce and a baseline resourceType microsoft.agent.allowedagenttypes, resourceVersion 1; properties.valueObject sets areMicrosoftAppsAllowed, areTenantScopedAppsAllowed or areISVAppsAllowed. It requires delegated ConfigurationMonitoring.ReadWrite.All for the caller, delegated CopilotPolicySettings.ReadWrite for the TCM service principal, and AI Administrator for the signed-in user; TCM is global-service only.' Cite https://learn.microsoft.com/graph/utcm-agent-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Replace the blanket no-API paragraph with 'Preview Microsoft Graph TCM automation is documented for publisher-type access and User access; connector-level enable/disable, staging and tool blocking APIs are not yet documented.' | Source: https://learn.microsoft.com/graph/utcm-agent-resources#allowedagenttypes-resource-type
+- [contradicted, blocker] controls[1].api; Governance controls: no API paragraph / absence: Microsoft documents no automation for tenant-wide User access. | Found: AgentUserAccessValueObject userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne | Fix: Replace controls[1].api with kind graph, call 'POST /beta/admin/configurationManagement/configurationMonitors', docs https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta. Add to its note: 'Preview TCM automation uses mode applyOnce and baseline resourceType microsoft.agent.useraccess, resourceVersion 1; properties.valueObject.userAssignmentCategory accepts everyone or noOne. Specific users or groups are not documented in this resource schema. It requires delegated ConfigurationMonitoring.ReadWrite.All for the caller, delegated CopilotPolicySettings.ReadWrite for the TCM service principal, and AI Administrator for the signed-in user; TCM is global-service only.' Cite https://learn.microsoft.com/graph/utcm-agent-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Apply the blanket no-API paragraph replacement given for publisher-type access. | Source: https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type
 -->

@@ -117,18 +117,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 105 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 121 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 101
-  confirmed: 100
+  claims: 121
+  confirmed: 118
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "2c70050eaea7af031b2f028992465b9c"
 ---
 
@@ -229,9 +231,12 @@ cost: Variable. Work IQ API use is metered in Copilot Credits, with no separate 
 impact: Low. Developers who build against the endpoints and the billing administrators who fund them notice it. The roadmap description describes no end-user change. Microsoft says customers using Work IQ API through custom or third-party agents need administrators to configure billing and access to continue using those solutions.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].note; Governance controls / role: The service-setting write operation is delegated only. | Found: Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | Fix: Replace 'Delegated only' in controls[0].note and its rendered row with 'Supports delegated and application permissions'. Replace the prose sentence about both writes with: 'The two write operations support delegated and application permissions and require CopilotCostManagement-Policy.ReadWrite.All.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update
+- [contradicted, blocker] controls[1].note; Governance controls / role: The policy write operation is delegated only. | Found: Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported. | Fix: Replace 'Delegated only' in controls[1].note and its rendered row with 'Supports delegated and application permissions'. The prose should say: 'The two write operations support delegated and application permissions and require CopilotCostManagement-Policy.ReadWrite.All.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: second paragraph / behaviour: For overlapping policies covering the same service, the policy with the highest per-user limit applies. | Found: 1. Highest per-user limit 2. If tied, the largest overall policy limit 3. If still tied, the most recently created policy. If a policy doesn't have a per-user limit set, the system uses its overall policy limit as the per-user value for this comparison. | Fix: Replace the policy-selection sentence with: 'For the same service, the policy with the highest per-user limit applies; a policy without a per-user limit uses its overall policy limit for this comparison. Ties go to the largest overall policy limit, then the most recently created policy. The chosen policy applies in full and settings from other policies are not combined.' Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits#users-in-multiple-policies. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist asks administrators to check the billing method, but the controls table has no billing-method row. | Found: Investigate `QuotaExhausted` errors by checking the policy's service selection, limits and billing method. | The table covers service selection, monthly and per-user limits, and consumption reporting, not billing-method configuration. | Fix: Replace the After rollout bullet with: 'Investigate `QuotaExhausted` errors by checking the policy's service selection and limits.' Do not add a controls-table row.
+- [supported, minor] Governance controls: final paragraph / behaviour: For overlapping policies for the same service, the policy with the highest per-user limit applies. | Found: 1. Highest per-user limit 2. If tied, the largest overall policy limit 3. If still tied, the most recently created policy. If a policy doesn't have a per-user limit set, the system uses its overall policy limit as the per-user value for this comparison. | Fix: Replace the policy-selection sentence with: 'For the same service, the policy with the highest per-user limit applies; a policy without a per-user limit uses its overall policy limit for this comparison. Ties go to the largest overall policy limit, then the most recently created policy. The chosen policy applies in full and settings from other policies are not combined.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks administrators to check the billing method, but the controls table has no billing-method row. | Found: Investigate `QuotaExhausted` errors by checking the policy's service selection, limits and billing method. | The table covers service selection, spending limits and consumption reports, not billing methods. | Fix: Replace the After rollout bullet with: 'Investigate `QuotaExhausted` errors by checking the policy's service selection and limits.' Do not add a controls-table row.
 -->

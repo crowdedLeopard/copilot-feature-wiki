@@ -79,15 +79,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 43 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 42 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 47
+  confirmed: 46
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -179,10 +181,10 @@ cost: Low. The only cost the sources show is admin time to review file access an
 impact: Medium. Anyone who searches work files through Copilot Chat on the web could see different matches, but the roadmap names no change to how the chat itself works.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Text inside embedded images is often the least-reviewed content in a tenant. | Found: Searched: Copilot Chat embedded images scanned contracts least reviewed content oversharing. Read Copilot overview, OCR overview, Restricted Content Discovery and security search excerpts; none establishes this comparative review-frequency claim. | Fix: Remove the sentence 'Text inside embedded images is often the least-reviewed content in a tenant: scanned contracts pasted into Word, screenshots of tables, photographed slides.' Keep the following conditional analysis unchanged.
+- [unsupported, major] Why it matters / behaviour: Text inside embedded images is often the least-reviewed content in a tenant. | Found: Searched: Copilot Chat embedded images scanned contracts least reviewed content oversharing. Read security search excerpt, Copilot overview, Restricted Content Discovery and OCR overview; none establishes comparative review frequency. | Fix: Remove the sentence 'Text inside embedded images is often the least-reviewed content in a tenant: scanned contracts pasted into Word, screenshots of tables, photographed slides.' Keep the following conditional analysis.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].governs and note; Risk assessment: Data exposure; Governance controls / applicability: Restricted Content Discovery limits selected SharePoint sites in organization-wide search and Microsoft Copilot discovery. | Found: Restricted Content Discovery affects organization-wide search experiences (SharePoint home, Office.com, Bing) and Microsoft Copilot discovery scenarios, including experiences that rely on tenant-wide content discovery. | Fix: Append to the Governance controls prose: 'Microsoft's Manage Microsoft Copilot Search page describes an exception when a user owns or has recently interacted with content on a restricted site; the Restricted Content Discovery page instead says it restricts recently interacted files as well.' Both pages are already cited: https://learn.microsoft.com/copilot/manage/copilot-search-manage and https://learn.microsoft.com/sharepoint/restricted-content-discovery. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[1].governs and note; Risk assessment: Data exposure; Governance controls / applicability: Restricted Content Discovery limits selected SharePoint sites in organization-wide search and Microsoft Copilot discovery scenarios. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Append: 'Microsoft's Manage Microsoft Copilot Search page describes an exception when a user owns or has recently interacted with content on a restricted site; the Restricted Content Discovery page instead says it restricts recently interacted files as well.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-manage and https://learn.microsoft.com/sharepoint/restricted-content-discovery. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

@@ -2,33 +2,39 @@
   "slug": "m365-copilot-work-iq-apis-pay-as-you-go-usage",
   "roadmapId": 559017,
   "title": "Microsoft 365 Copilot: Work IQ APIs billed pay-as-you-go in Copilot Credits",
-  "status": "verified-with-gaps",
-  "date": "2026-12-04",
+  "status": "held",
+  "date": "2026-12-06",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "2 blocking findings (claims 23, 27)"
+    ]
+  },
   "counts": {
-    "claims": 101,
-    "confirmed": 100,
+    "claims": 121,
+    "confirmed": 118,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 0,
+    "contradicted": 3,
+    "blocker": 2,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: the billing requirements, published rates, default state and all six control surfaces are supported. Two minor corrections remain: give the qualifications for overlapping spending policies, and remove the checklist's billing-method check because the controls table does not cover it.",
+  "summary": "Hold: both spending-policy write APIs now support application permissions, contradicting the briefing's delegated-only restrictions. The documented paths, endpoints, billing model and administrator enablement requirement are supported; policy-selection qualifications and one checklist/table mismatch also need small corrections.",
   "claims": [
     {
       "n": 1,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap lists the item as Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\"",
@@ -61,7 +67,7 @@
       "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap specifies no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -94,7 +100,7 @@
       "n": 7,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
+      "claim": "The item is for Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
@@ -103,31 +109,20 @@
     },
     {
       "n": 8,
-      "where": "title; What's changing",
+      "where": "What's changing: first paragraph",
       "type": "record",
-      "claim": "Work IQ endpoints support metered, pay-as-you-go access.",
+      "claim": "The roadmap enables metered, pay-as-you-go Work IQ endpoint access.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Enables metered, pay-as-you-go access to Work IQ endpoints",
+      "quote": "Enables metered, pay‑as‑you‑go access to Work IQ endpoints",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing",
+      "where": "What's changing: first paragraph",
       "type": "record",
-      "claim": "The roadmap allows developers to invoke agents and capabilities without pre-assigned licences.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "allowing developers to invoke agents and capabilities without requiring pre-assigned licenses",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes usage billing based on the agents and models invoked per request.",
+      "claim": "The roadmap bills usage based on the agents and models invoked per request.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "with usage billed based on the agents and models invoked per request.",
@@ -135,21 +130,274 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap description itself describes no end-user change.",
+      "n": 10,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Work IQ API use requires an administrator to enable consumption-based billing.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enables metered, pay-as-you-go access to Work IQ endpoints, allowing developers to invoke agents and capabilities without requiring pre-assigned licenses, with usage billed based on the agents and models invoked per request.",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-june",
+      "quote": "Before Work IQ usage can begin at GA on June 16, an administrator must enable consumptive billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.model; title; summary; rationale: cost",
+      "type": "licensing",
+      "claim": "Work IQ API uses consumption-based licensing billed in Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
+      "quote": "You pay for use of the Work IQ API through a usage-based model that uses Copilot Credits.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The variable cost rating represents metered Copilot Credit usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "Work IQ cost is variable based on usage and can be managed in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; Why it matters",
+      "type": "applicability",
+      "claim": "Administrators govern Work IQ API access and spending through Microsoft 365 admin center spending policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
+      "quote": "Administrators use the Cost management dashboard in the Microsoft 365 admin center to govern access, establish spending controls, manage credit requests, and monitor consumption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Service selection is at Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy > Agents and services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "go to Copilot > Cost Management. ... Select the Configuration tab. ... Select the spending policy you want to edit. ... The spending policy details fly-out opens ... Agents and services",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings/{serviceId} updates a policy's service setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update",
+      "quote": "Update a spendingPolicyServiceSetting object. ... PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b/serviceSettings/cowork",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Limits are at Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy > Spending limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "go to Copilot > Cost Management. ... Select the Configuration tab. ... Select the spending policy you want to edit. ... The spending policy details fly-out opens ... Spending limits",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates policy limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b ... The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Consumption reporting is at Microsoft 365 admin center > Copilot > Cost management > Consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
+      "quote": "In the Microsoft admin center, Copilot > Cost management, admins can monitor Copilot Credit consumption ... The Consumption tab enables detailed analysis by spending policy, user, group, agent, or service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "GET /beta/copilot/costManagement/usageReports/serviceUsageRecords reads service consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list",
+      "quote": "GET https://graph.microsoft.com/beta/copilot/costManagement/usageReports/serviceUsageRecords?startDate=2026-07-01&endDate=2026-07-02&$orderby=consumedQuantity desc",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The service-setting request body uses state to enable or disable the service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update",
+      "quote": "Setting state to disabled is the removal semantic ... In the request body, supply the values for the properties to update. The state property can be updated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note",
+      "type": "behaviour",
+      "claim": "Disabling the last enabled service returns 409 atLeastOneServiceRequired.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update",
+      "quote": "Disabling the last enabled service is refused with a 409 atLeastOneServiceRequired response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "The service-setting write operation requires CopilotCostManagement-Policy.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update",
+      "quote": "Delegated (work or school account) | CopilotCostManagement-Policy.ReadWrite.All ... Application | CopilotCostManagement-Policy.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "The service-setting write operation is delegated only.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update",
+      "quote": "Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported.",
+      "severity": "blocker",
+      "fix": "Replace 'Delegated only' in controls[0].note and its rendered row with 'Supports delegated and application permissions'. Replace the prose sentence about both writes with: 'The two write operations support delegated and application permissions and require CopilotCostManagement-Policy.ReadWrite.All.'"
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "periodLimit is an updatable request-body property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "perUserLimit is an updatable request-body property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "The policy write operation requires CopilotCostManagement-Policy.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "Delegated (work or school account) | CopilotCostManagement-Policy.ReadWrite.All ... Application | CopilotCostManagement-Policy.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "The policy write operation is delegated only.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "Application | CopilotCostManagement-Policy.ReadWrite.All | Not supported.",
+      "severity": "blocker",
+      "fix": "Replace 'Delegated only' in controls[1].note and its rendered row with 'Supports delegated and application permissions'. The prose should say: 'The two write operations support delegated and application permissions and require CopilotCostManagement-Policy.ReadWrite.All.'"
+    },
+    {
+      "n": 28,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "The service usage report is read-only and changes no setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list",
+      "quote": "Get a list of costManagementServiceUsageRecord objects that report each governed service's share of the tenant's consumption of Copilot Credits for one completed UTC day.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "The service report reference example uses startDate and endDate query parameters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list",
+      "quote": "GET https://graph.microsoft.com/beta/copilot/costManagement/usageReports/serviceUsageRecords?startDate=2026-07-01&endDate=2026-07-02&$orderby=consumedQuantity desc",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls: final paragraph",
+      "type": "role",
+      "claim": "The service usage report's least-privileged permission is CopilotCostManagement-Reports.Read.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list",
+      "quote": "Delegated (work or school account) | CopilotCostManagement-Reports.Read.All | CopilotCostManagement.Read.All ... Application | CopilotCostManagement-Reports.Read.All | CopilotCostManagement.Read.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance controls: final paragraph",
+      "type": "role",
+      "claim": "The service usage report supports delegated and application permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list",
+      "quote": "Delegated (work or school account) | CopilotCostManagement-Reports.Read.All ... Application | CopilotCostManagement-Reports.Read.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "All three Graph calls use beta APIs subject to change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "APIs under the /beta version are subject to change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "These beta APIs are not supported for production applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Work IQ API offers A2A, MCP and REST protocols.",
+      "claim": "Work IQ API offers A2A, MCP and REST routes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "Work IQ provides multiple protocols to interact with agents - Agent-to-Agent (A2A), Model Context Protocol (MCP), and REST",
@@ -157,7 +405,18 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 35,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "A2A means agent-to-agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
+      "quote": "Agent-to-Agent (A2A)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "summary; licensing.notes; What's changing; Cost and licensing",
       "type": "licensing",
       "claim": "Work IQ API access is independent of Microsoft 365 Copilot licensing.",
@@ -168,32 +427,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "n": 37,
+      "where": "licensing.notes; Cost and licensing; Scope",
       "type": "licensing",
-      "claim": "The licensing model is consumption-based.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
-      "quote": "You pay for use of the Work IQ API through a usage-based model that uses Copilot Credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "title; summary; front matter: cost; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Work IQ API usage is metered in Copilot Credits, supporting the variable cost rating.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
-      "quote": "You pay for use of the Work IQ API through a usage-based model that uses Copilot Credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "summary; licensing.notes; Cost and licensing; Scope",
-      "type": "licensing",
-      "claim": "Users without a Microsoft 365 Copilot licence are billed based on Work IQ API usage.",
+      "claim": "Users without a Microsoft 365 Copilot licence are billed based on usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
       "quote": "Users without a Microsoft 365 Copilot license are billed based on usage.",
@@ -201,32 +438,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot licensed users get Work IQ in Microsoft 365 Copilot experiences and agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-      "quote": "For Microsoft 365 Copilot licensed users, Work IQ is available in all Microsoft 365 Copilot experiences and agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Scope: Users and licences",
-      "type": "licensing",
-      "claim": "Custom and third-party agent use is subject to usage-based billing even for Microsoft 365 Copilot licensed users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-      "quote": "For Microsoft 365 Copilot licensed users, Work IQ is available in all Microsoft 365 Copilot experiences and agents. It is subject to usage-based billing for custom and third-party agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
+      "n": 38,
+      "where": "What's changing: second paragraph",
       "type": "date",
-      "claim": "Microsoft's licensing announcement is dated 2 June 2026.",
+      "claim": "Microsoft's Work IQ general availability announcement was dated 2 June 2026.",
       "status": "supported",
       "source": "https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability",
       "quote": "June 2, 2026",
@@ -234,18 +449,18 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing",
+      "n": 39,
+      "where": "What's changing: second paragraph",
       "type": "date",
-      "claim": "The announcement gives 16 June 2026 as the Work IQ API general availability date.",
+      "claim": "The announcement says Work IQ API reaches general availability on 16 June 2026.",
       "status": "supported",
       "source": "https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability",
-      "quote": "On June 16, Work IQ API reaches general availability",
+      "quote": "Microsoft Work IQ general availability: elease details and features (June 16, 2026) ... On June 16, Work IQ API reaches general availability",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 40,
       "where": "What's changing; rationale: cost",
       "type": "licensing",
       "claim": "There is no separate Work IQ API subscription.",
@@ -256,7 +471,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 41,
       "where": "What's changing; rationale: cost",
       "type": "licensing",
       "claim": "There is no separate Work IQ API SKU.",
@@ -267,10 +482,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Scope: Users and licences; rationale: cost",
+      "n": 42,
+      "where": "What's changing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "There is no separate Work IQ API per-user licence.",
+      "claim": "No Work IQ-specific per-user licence is needed.",
       "status": "supported",
       "source": "https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability",
       "quote": "There is no separate Work IQ API subscription, SKU, or per-user license.",
@@ -278,21 +493,21 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing",
+      "n": 43,
+      "where": "What's changing: third paragraph",
       "type": "cost",
-      "claim": "Customers pay Work IQ API charges directly when their own app or agent calls the APIs.",
+      "claim": "Customers pay Work IQ API charges directly for their own agents or apps calling the APIs.",
       "status": "supported",
       "source": "https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability",
-      "quote": "You will pay Work IQ API charges directly when: You build your own agent or app that calls the Work IQ APIs.",
+      "quote": "You will pay Work IQ API charges directly when: ... You build your own agent or app that calls the Work IQ APIs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing",
+      "n": 44,
+      "where": "What's changing: third paragraph",
       "type": "cost",
-      "claim": "Customers pay Work IQ API charges directly when a third-party agent grounds in their Microsoft 365 data through those APIs.",
+      "claim": "Customers pay charges for third-party agents grounding in their Microsoft 365 data through Work IQ APIs.",
       "status": "supported",
       "source": "https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability",
       "quote": "You use a third-party agent that grounds in your Microsoft 365 data through the Work IQ APIs.",
@@ -300,21 +515,54 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "summary; Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "Microsoft 365 admin center spending policies govern Work IQ API service access and spending.",
+      "n": 45,
+      "where": "What's changing: third paragraph",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot licensed users get Work IQ in Microsoft 365 Copilot experiences and agents.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/cost-considerations",
-      "quote": "Include Cowork and exclude Work IQ API from a policy when its users shouldn't consume credits through Work IQ API.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "For Microsoft 365 Copilot licensed users, Work IQ is available in all Microsoft 365 Copilot experiences and agents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Why it matters; Cost and licensing: Limits; rationale: risk",
+      "n": 46,
+      "where": "What's changing: third paragraph; Scope",
+      "type": "licensing",
+      "claim": "Work IQ use by licensed users is subject to usage-based billing for custom and third-party agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "For Microsoft 365 Copilot licensed users ... It is subject to usage-based billing for custom and third-party agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing: fourth paragraph; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap description itself describes no end-user change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enables metered, pay‑as‑you‑go access to Work IQ endpoints, allowing developers to invoke agents and capabilities without requiring pre‑assigned licenses, with usage billed based on the agents and models invoked per request.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Why it matters; Cost and licensing; rationale: risk",
       "type": "cost",
-      "claim": "Work IQ API can consume a shared tenant Copilot Credit pool also used by Cowork and Copilot Studio agents.",
+      "claim": "Work IQ API consumes Copilot Credits shared with other eligible services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "Work IQ API usage consumes Copilot Credits shared with other eligible services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Why it matters",
+      "type": "cost",
+      "claim": "Work IQ API can draw from the same shared tenant pool as Cowork.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/cost-considerations",
       "quote": "Copilot Cowork, Copilot Studio agents, and Work IQ API can consume Copilot credits from a shared tenant pool.",
@@ -322,54 +570,65 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Why it matters; Cost and licensing; controls[1].note; Governance guidance",
+      "n": 50,
+      "where": "Why it matters",
       "type": "cost",
-      "claim": "Spending policies and limits do not reserve or allocate credits.",
+      "claim": "Work IQ API can draw from the same shared tenant pool as Copilot Studio agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/cost-considerations",
+      "quote": "Copilot Cowork, Copilot Studio agents, and Work IQ API can consume Copilot credits from a shared tenant pool.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters; controls[1].note; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Spending policies control access and limits but do not reserve credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "Spending policies are limit-based controls and don't reserve or allocate Copilot Credits to users or groups.",
+      "quote": "Spending policies only define access and spending limits, not credit allocation. ... Spending policies are limit-based controls and don't reserve or allocate Copilot Credits to users or groups.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "Work IQ API is admin-opt-in because an administrator must enable consumption-based billing before usage can begin.",
+      "n": 52,
+      "where": "Governance controls: paragraph after table; rationale: risk",
+      "type": "applicability",
+      "claim": "Spending policies determine who may consume Work IQ API credits and how much.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/partner-center/announcements/2026-june#work-iq-api-and-consumptive-pricing-update",
-      "quote": "Before Work IQ usage can begin at GA on June 16, an administrator must enable consumptive billing.",
+      "source": "https://learn.microsoft.com/plugins/cost-considerations",
+      "quote": "Include Cowork and exclude Work IQ API from a policy when its users shouldn't consume credits through Work IQ API. ... Limit monthly consumption for selected user groups and the services covered by their policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 53,
       "where": "Why it matters; rationale: impact",
-      "type": "behaviour",
-      "claim": "Microsoft asks customers using custom or third-party agents to configure billing and access to continue using Work IQ.",
+      "type": "default",
+      "claim": "Administrators must configure billing and access for customers to continue using custom or third-party Work IQ solutions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/partner-center/announcements/2026-june#work-iq-api-and-consumptive-pricing-update",
-      "quote": "On June 16, administrators can configure service and user access in the Microsoft admin center to continue using Work IQ with third-party solutions.",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-june",
+      "quote": "If your customer uses Work IQ API through custom agents ... action is required. On June 16, administrators can configure service and user access in the Microsoft admin center to continue using Work IQ with third-party solutions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 54,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Work IQ can reason over email messages.",
+      "claim": "Work IQ can reason over email.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
-      "quote": "Work IQ can reason over: Email messages",
+      "quote": "Work IQ can reason over: ... Email messages",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 55,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Work IQ can reason over meetings and calendar data.",
+      "claim": "Work IQ can reason over meetings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "Meetings and calendar data",
@@ -377,10 +636,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 56,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Work IQ can reason over OneDrive and SharePoint documents.",
+      "claim": "Work IQ can reason over documents in OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "Documents in OneDrive and SharePoint",
@@ -388,10 +647,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 57,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Work IQ can reason over Microsoft Teams messages.",
+      "claim": "Work IQ can reason over Teams messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "Microsoft Teams messages",
@@ -399,10 +658,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 58,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Work IQ can reason over people and organisational context.",
+      "claim": "Work IQ can reason over people context.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "People and organizational context",
@@ -410,10 +669,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 59,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Work IQ can reason over Microsoft Planner plans.",
+      "claim": "Work IQ can reason over Planner plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "Microsoft Planner plans",
@@ -421,7 +680,7 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 60,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Work IQ can reason over enterprise search results.",
@@ -432,10 +691,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 61,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Work IQ can reason over connected enterprise systems through Copilot Connectors.",
+      "claim": "Work IQ can reason over data from Copilot Connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "Data from connected enterprise systems through Copilot Connectors",
@@ -443,10 +702,10 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 62,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Work IQ access to Microsoft 365 data is permission-trimmed.",
+      "claim": "Work IQ data access is permission-trimmed to what the user may access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "Access to Microsoft 365 data is automatically permission-trimmed and policy-enforced.",
@@ -454,7 +713,29 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 63,
+      "where": "Risk assessment: Data exposure; Scope; rationale: risk",
+      "type": "behaviour",
+      "claim": "Requests run in the signed-in user's context.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
+      "quote": "Requests run in the context of the signed-in user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Existing Microsoft 365 admin center connector allow/block controls apply through Work IQ APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "Existing administrator controls in the Microsoft 365 admin center to allow or block Copilot Connectors also apply when Connectors are accessed through Work IQ APIs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Work IQ uses Microsoft Entra ID delegated authentication.",
@@ -465,18 +746,7 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Data exposure; Scope; rationale: risk",
-      "type": "behaviour",
-      "claim": "Requests run as a signed-in user and access only what that user may see or do.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-      "quote": "Actions are user scoped, meaning every request runs in the context of a specific user and only accesses what that user is allowed to see or do.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
+      "n": 66,
       "where": "Risk assessment: Security & identity; Scope",
       "type": "behaviour",
       "claim": "Work IQ does not support application-only authentication.",
@@ -487,10 +757,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 67,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "Sensitivity labels are automatically enforced for Work IQ.",
+      "claim": "Sensitivity labels are enforced automatically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "Microsoft 365 permissions, sensitivity labels, and compliance policies are enforced automatically.",
@@ -498,10 +768,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 68,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "Compliance policies are automatically enforced for Work IQ.",
+      "claim": "Compliance policies are enforced automatically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "Microsoft 365 permissions, sensitivity labels, and compliance policies are enforced automatically.",
@@ -509,21 +779,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Existing Microsoft 365 admin center controls allowing or blocking Copilot Connectors apply through Work IQ APIs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-      "quote": "Existing administrator controls in the Microsoft 365 admin center to allow or block Copilot Connectors also apply when Connectors are accessed through Work IQ APIs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
+      "n": 69,
       "where": "Risk assessment: Security & identity; Scope: Prerequisites",
       "type": "role",
-      "claim": "The enablement page requires a Global Administrator for the one-time setup.",
+      "claim": "The enablement page requires a Global Administrator for one-time setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
       "quote": "A user with Global Administrator role for the one-time Work IQ setup",
@@ -531,10 +790,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 70,
       "where": "Risk assessment: Security & identity; Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "The one-time Work IQ setup creates the tenant's Work IQ service principal.",
+      "claim": "One-time setup creates the Work IQ service principal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
       "quote": "This section creates the Work IQ service principal in your organization, which provisions the Work IQ resource so your applications can request tokens for it.",
@@ -542,10 +801,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 71,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The MCP overview also documents automatic service-principal creation on first Work IQ use.",
+      "claim": "The MCP overview says the service principal is created automatically on first Work IQ use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
       "quote": "The Work IQ service principal is created automatically in the tenant when you use Work IQ for the first time.",
@@ -553,21 +812,21 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 72,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Tenant administrators can manually provision the principal before MCP use when policy configuration needs it.",
+      "claim": "Tenant administrators can provision the service principal before MCP use when policy configuration needs it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
-      "quote": "the service principal might not exist yet and policy configuration can fail. Tenant administrators can provision it by following the steps in Enable your tenant for Work IQ.",
+      "quote": "such as configuring Work IQ MCP policy in the Microsoft 365 admin center before any MCP use ... Tenant administrators can provision it by following the steps in Enable your tenant for Work IQ.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 73,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The A2A route supports agent collaboration in which agents operate autonomously.",
+      "claim": "A2A supports agent collaboration in which agents operate autonomously.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "Use A2A for agent collaboration and delegation, where agents operate autonomously and exchange structured tasks instead of simple API calls.",
@@ -575,21 +834,21 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 74,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Work IQ MCP tools provide access to mail, calendar, files, people, chat and sites.",
+      "claim": "Work IQ MCP tools provide access to mail.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-      "quote": "tools that provide direct access to Microsoft 365 data (mail, calendar, files, people, chat, and sites) and the ability to act on that data.",
+      "quote": "provide direct access to Microsoft 365 data (mail, calendar, files, people, chat, and sites) and the ability to act on that data.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 75,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Work IQ MCP tools can act on data rather than only ground read-only responses.",
+      "claim": "Work IQ MCP tools can act on Microsoft 365 data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
       "quote": "It provides tools that enable agents to read, create, update, and delete entities across Microsoft 365 and connected enterprise systems",
@@ -597,21 +856,32 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 76,
       "where": "Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "A Work IQ chat request can fail with QuotaExhausted despite tenant prepaid credits.",
+      "claim": "Work IQ chat requests can fail with QuotaExhausted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/cost-considerations",
-      "quote": "A Work IQ chat request can fail with `QuotaExhausted` and the message \"No AI credits are currently available for this user. Please request more credits from your admin.\" This error can happen even when the tenant has prepaid credits.",
+      "quote": "A Work IQ chat request can fail with QuotaExhausted and the message \"No AI credits are currently available for this user. Please request more credits from your admin.\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 77,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Users hitting the policy limit lose access for the rest of the month until credits reset on the first.",
+      "claim": "QuotaExhausted can occur even with tenant prepaid credits because policy limits do not reserve capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/cost-considerations",
+      "quote": "This error can happen even when the tenant has prepaid credits. ... A spending policy defines limits, not a reserved credit allocation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users who hit a policy limit lose access to agents and services for the remainder of the month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
       "quote": "When users hit the limit, they lose access to agents and services for the rest of the month until credits reset on the first of the month.",
@@ -619,10 +889,21 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 79,
+      "where": "Risk assessment: Change & support",
+      "type": "date",
+      "claim": "Credits reset on the first of the month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "until credits reset on the first of the month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Work IQ API is licensed under the customer's Microsoft Online Services agreement, including the Microsoft Product Terms.",
+      "claim": "Work IQ API is licensed under the agreement governing Microsoft Online Services, including Microsoft Product Terms.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "Work IQ API is licensed under your agreement governing use of Microsoft Online Services, including the Microsoft Product Terms.",
@@ -630,10 +911,10 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 81,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "A Microsoft 365 Copilot licence does not replenish the Work IQ API credit balance.",
+      "claim": "A Microsoft 365 Copilot licence does not replenish Work IQ API credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/cost-considerations",
       "quote": "A Microsoft 365 Copilot license doesn't replenish the Work IQ API credit balance.",
@@ -641,54 +922,65 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "n": 82,
+      "where": "licensing.notes; Cost and licensing: Meter; Open questions; rationale: cost",
       "type": "cost",
-      "claim": "The announcement describes Work IQ Chat API consumption as variable by scenario.",
+      "claim": "The announcement gives variable charges for Work IQ Chat API scenarios rather than a fixed request rate.",
       "status": "supported",
       "source": "https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability",
-      "quote": "| Variable | Work IQ Chat API or Work IQ Context API | Variable (Scenarios Below) |",
+      "quote": "Variable | Work IQ Chat API or Work IQ Context API | Variable (Scenarios Below)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "n": 83,
+      "where": "licensing.notes; Cost and licensing: Meter; Open questions; rationale: cost",
       "type": "cost",
-      "claim": "The announcement describes Work IQ Context API consumption as variable by scenario.",
+      "claim": "The announcement gives variable charges for Work IQ Context API scenarios rather than a fixed request rate.",
       "status": "supported",
       "source": "https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability",
-      "quote": "| Variable | Work IQ Chat API or Work IQ Context API | Variable (Scenarios Below) |",
+      "quote": "Variable | Work IQ Chat API or Work IQ Context API | Variable (Scenarios Below)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 84,
       "where": "Cost and licensing: Meter; rationale: cost",
       "type": "cost",
-      "claim": "The announcement gives a Work IQ Tool API rate of 0.1 Copilot Credits per API call.",
+      "claim": "Work IQ Tool API calls cost 0.1 Copilot Credits per API call.",
       "status": "supported",
       "source": "https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability",
-      "quote": "| Static | Work IQ Tool API | 0.1 Copilot Credits per API call |",
+      "quote": "Static | Work IQ Tool API | 0.1 Copilot Credits per API call",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 85,
       "where": "Cost and licensing: Meter; Open questions",
       "type": "cost",
-      "claim": "The announcement qualifies its example prices as illustrative and dependent on scenario complexity.",
+      "claim": "The announcement's example prices are illustrative.",
       "status": "supported",
       "source": "https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability",
-      "quote": "These examples and prices are illustrative. Prices will vary based on the complexity of the scenario (inclusive of both Chat and Context scenarios).",
+      "quote": "These examples and prices are illustrative.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
+      "n": 86,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "The announcement directs readers to the Copilot Credit Guide for current information.",
+      "claim": "Example prices vary with scenario complexity.",
+      "status": "supported",
+      "source": "https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability",
+      "quote": "Prices will vary based on the complexity of the scenario (inclusive of both Chat and Context scenarios).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Cost and licensing: Meter",
+      "type": "behaviour",
+      "claim": "The announcement points to the Copilot Credit Guide for current information.",
       "status": "supported",
       "source": "https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability",
       "quote": "Please refer to the Copilot Credit Guide for the most complete and up-to-date Copilot Credit and Work IQ information.",
@@ -696,10 +988,10 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 88,
       "where": "Cost and licensing: Billing method",
       "type": "cost",
-      "claim": "Copilot Credits are billed to the subscription selected as the billing method.",
+      "claim": "Credits are billed to the subscription selected as the billing method.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-setup",
       "quote": "Copilot credits are billed to the subscription that you select in the billing method.",
@@ -707,10 +999,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 89,
       "where": "Cost and licensing: Billing method",
       "type": "cost",
-      "claim": "When credits for the selected subscription run out, usage continues on a pay-as-you-go basis.",
+      "claim": "With the selected subscription's credits exhausted, usage continues on a pay-as-you-go basis.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-setup",
       "quote": "When credits run out for that subscription, usage automatically continues on a pay-as-you-go basis.",
@@ -718,21 +1010,21 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 90,
       "where": "Cost and licensing: Billing method",
       "type": "cost",
-      "claim": "Combined funding uses prepaid capacity packs, then Copilot Credit P3, then pay-as-you-go.",
+      "claim": "When combined, billing uses prepaid capacity packs, then Copilot Credit P3, then pay-as-you-go.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-setup",
-      "quote": "If you select both Prepaid Capacity packs and an Azure subscription with Copilot Credit Pre-purchase plan (P3), billing is applied in the following order to keep spending predictable: Prepaid Capacity packs; Copilot Credit Pre-purchase plan (P3); Pay-as-you-go billing",
+      "quote": "If you select both Prepaid Capacity packs and an Azure subscription with Copilot Credit Pre-purchase plan (P3), billing is applied in the following order ... Prepaid Capacity packs ... Copilot Credit Pre-purchase plan (P3) ... Pay-as-you-go billing",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Cost and licensing: Limits; Governance guidance: At rollout",
-      "type": "cost",
-      "claim": "Spending policies support a monthly policy spending limit.",
+      "n": 91,
+      "where": "Cost and licensing: Limits; controls[1]; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A policy can have a monthly policy limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
       "quote": "Limited monthly budget: When you select a limited monthly budget, you limit the number of credits that this policy can spend each month.",
@@ -740,21 +1032,21 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Cost and licensing: Limits; Governance guidance: At rollout",
-      "type": "cost",
-      "claim": "Spending policies support an optional monthly per-user credit limit.",
+      "n": 92,
+      "where": "Cost and licensing: Limits; controls[1]; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A policy can have a monthly per-user limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "Select monthly budget limits for users (optional). Use the toggle to select this option and to set a monthly limit for users to prevent a single person from spending all available credits.",
+      "quote": "Select monthly budget limits for users (optional). ... Specify the maximum credit limit users can spend per month.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
+      "n": 93,
       "where": "Cost and licensing: Limits; Governance guidance: At rollout",
       "type": "cost",
-      "claim": "Microsoft's page asks for at least 2,000 credits per user per month.",
+      "claim": "Microsoft's policy page asks for at least 2,000 credits per user per month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
       "quote": "Monthly budget limit for users: Set at least 2,000 credits per user per month",
@@ -762,21 +1054,10 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Cost and licensing: Limits",
-      "type": "admin-path",
-      "claim": "Copilot Credit spending and consumption are reviewed in Microsoft 365 admin center under Copilot > Cost management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
-      "quote": "In the Microsoft admin center, Copilot > Cost management, admins can monitor Copilot Credit consumption and manage spending associated with the supported services",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
+      "n": 94,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "Global administrator and Billing administrator can add, select and change billing methods and set them in policies.",
+      "claim": "Global administrators can add, select and change billing methods and set them in policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-setup",
       "quote": "Global administrator and Billing administrator roles can add, select, and change billing methods, and set billing methods in policies.",
@@ -784,10 +1065,21 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 95,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "AI administrator and License administrator can edit spending policies, limits and alerts.",
+      "claim": "Billing administrators can add, select and change billing methods and set them in policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-setup",
+      "quote": "Global administrator and Billing administrator roles can add, select, and change billing methods, and set billing methods in policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "AI administrators can edit spending policies, limits and alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-setup",
       "quote": "AI administrator and License administrator roles can edit spending policies, manage limits and alerts, and billing methods.",
@@ -795,21 +1087,32 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 97,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "AI administrator and License administrator cannot create spending policies.",
+      "claim": "License administrators can edit spending policies, limits and alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-setup",
-      "quote": "However, they can't create spending policies.",
+      "quote": "AI administrator and License administrator roles can edit spending policies, manage limits and alerts, and billing methods.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 72,
+      "n": 98,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "AI Reader and Global Reader can view consumption dashboards and reports.",
+      "claim": "AI administrators cannot create spending policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-setup",
+      "quote": "AI administrator and License administrator roles ... However, they can't create spending policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 99,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Reader roles including AI Reader and Global Reader can view consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-setup",
       "quote": "AI Reader, Global Reader, License Administrator, and other supported reader-based roles can view consumption dashboards and reports.",
@@ -817,10 +1120,10 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 100,
       "where": "Scope: Prerequisites",
       "type": "licensing",
-      "claim": "The enablement page lists a usage-based billing plan with an Azure subscription as a prerequisite.",
+      "claim": "The enablement page requires a usage-based billing plan with an Azure subscription and resource group assigned.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
       "quote": "A usage-based billing plan set up in Copilot Studio with an Azure subscription and resource group assigned.",
@@ -828,21 +1131,10 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 101,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "The enablement page requires a resource group assigned to the billing plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
-      "quote": "A usage-based billing plan set up in Copilot Studio with an Azure subscription and resource group assigned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "The enablement page lists assignment of the user to the billing plan as a prerequisite.",
+      "claim": "The enablement page requires the user to be assigned to the billing plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
       "quote": "The user assigned to the billing plan",
@@ -850,175 +1142,21 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 102,
       "where": "Scope: Clouds and platforms; Open questions",
       "type": "absence",
-      "claim": "The Work IQ overview and API overview do not specify cloud availability, leaving their documentation of DoD routes unresolved.",
+      "claim": "The Work IQ overview and API overview do not state cloud availability for the APIs, leaving DoD routes unconfirmed there.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Work IQ API DoD cloud availability A2A MCP REST. Opened learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/ and its api-overview page in full; neither specifies cloud availability.",
+      "quote": "Searched: Work IQ API DoD cloud availability. Read Work IQ overview and api-overview in full; neither lists API clouds. Search found government exclusions for Business Applications in Work IQ, a different capability, not an API cloud matrix.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Service selection is at Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy > Agents and services.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "go to Copilot > Cost Management. Select the Configuration tab. Select the spending policy you want to edit. The spending policy details fly-out opens, where you can modify its settings. This includes: Scope; Agents and services",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings/{serviceId} updates a policy's service setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update",
-      "quote": "PATCH /copilot/costManagement/spendingPolicies/{id}/serviceSettings/{serviceId}; PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b/serviceSettings/cowork",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The service-setting update uses the state request-body property.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update",
-      "quote": "In the request body, supply the values for the properties to update. The `state` property can be updated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "Disabling the last enabled service returns 409 atLeastOneServiceRequired.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update",
-      "quote": "Disabling the last enabled service is refused with a `409 atLeastOneServiceRequired` response.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "controls[0].note; controls[1].note; Governance controls",
-      "type": "command",
-      "claim": "Both policy write operations support delegated work or school permissions, not application permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "Delegated (work or school account) | CopilotCostManagement-Policy.ReadWrite.All; Application | Not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "controls[0].note; controls[1].note; Governance controls",
-      "type": "command",
-      "claim": "Both write operations require CopilotCostManagement-Policy.ReadWrite.All.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update",
-      "quote": "Delegated (work or school account) | CopilotCostManagement-Policy.ReadWrite.All | Not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Limits are at Microsoft 365 admin center > Copilot > Cost Management > Configuration > spending policy > Spending limits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "go to Copilot > Cost Management. Select the Configuration tab. Select the spending policy you want to edit. The spending policy details fly-out opens, where you can modify its settings. This includes: Scope; Agents and services; Billing method; Spending limits",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates spending-policy limits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "PATCH /copilot/costManagement/spendingPolicies/{id}; PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The policy update supports periodLimit in its request body.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "The following properties can be updated: `displayName`, `periodLimit`, `perUserLimit`, and `billingMethods`.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The policy update supports perUserLimit in its request body.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "The following properties can be updated: `displayName`, `periodLimit`, `perUserLimit`, and `billingMethods`.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "controls[2].ui; Governance controls table; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Consumption by service and user is reviewed at Microsoft 365 admin center > Copilot > Cost management > Consumption.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
-      "quote": "In the Microsoft admin center, Copilot > Cost management, admins can monitor Copilot Credit consumption; The Consumption tab enables detailed analysis by spending policy, user, group, agent, or service.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "controls[2].api; Governance controls table; Governance guidance: After rollout",
-      "type": "command",
-      "claim": "GET /beta/copilot/costManagement/usageReports/serviceUsageRecords reports consumption by service.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list",
-      "quote": "GET https://graph.microsoft.com/beta/copilot/costManagement/usageReports/serviceUsageRecords?startDate=2026-07-01&endDate=2026-07-02&$orderby=consumedQuantity desc",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
-      "where": "controls[2].note; Governance controls table",
-      "type": "command",
-      "claim": "The service usage report is read-only and changes no setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list",
-      "quote": "Get a list of costManagementServiceUsageRecord objects that report each governed service's share of the tenant's consumption of Copilot Credits for one completed UTC day.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 90,
-      "where": "controls[2].note; Governance controls table",
-      "type": "command",
-      "claim": "The reference example supplies startDate and endDate query parameters.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list",
-      "quote": "GET https://graph.microsoft.com/beta/copilot/costManagement/usageReports/serviceUsageRecords?startDate=2026-07-01&endDate=2026-07-02&$orderby=consumedQuantity desc",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 91,
-      "where": "Governance controls: second paragraph",
+      "n": 103,
+      "where": "Governance controls: final paragraph; Governance guidance: Before rollout and At rollout",
       "type": "applicability",
-      "claim": "Excluding Work IQ API from one policy does not exclude it from other applicable policies, including the default.",
+      "claim": "Excluding Work IQ API in one policy does not exclude it from other applicable policies, including the default policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/cost-considerations",
       "quote": "Review all applicable policies, including the default policy. Excluding a service from one policy doesn't exclude it from other policies.",
@@ -1026,21 +1164,21 @@
       "fix": null
     },
     {
-      "n": 92,
-      "where": "Governance controls: second paragraph",
+      "n": 104,
+      "where": "Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "For overlapping policies covering the same service, the policy with the highest per-user limit applies.",
+      "claim": "For overlapping policies for the same service, the policy with the highest per-user limit applies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
       "quote": "1. Highest per-user limit 2. If tied, the largest overall policy limit 3. If still tied, the most recently created policy. If a policy doesn't have a per-user limit set, the system uses its overall policy limit as the per-user value for this comparison.",
       "severity": "minor",
-      "fix": "Replace the policy-selection sentence with: 'For the same service, the policy with the highest per-user limit applies; a policy without a per-user limit uses its overall policy limit for this comparison. Ties go to the largest overall policy limit, then the most recently created policy. The chosen policy applies in full and settings from other policies are not combined.' Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits#users-in-multiple-policies."
+      "fix": "Replace the policy-selection sentence with: 'For the same service, the policy with the highest per-user limit applies; a policy without a per-user limit uses its overall policy limit for this comparison. Ties go to the largest overall policy limit, then the most recently created policy. The chosen policy applies in full and settings from other policies are not combined.'"
     },
     {
-      "n": 93,
-      "where": "Governance controls: second paragraph",
+      "n": 105,
+      "where": "Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "Settings from overlapping policies are not combined.",
+      "claim": "Settings from other policies are not combined with the chosen policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
       "quote": "The chosen policy applies in full and settings from other policies aren't combined.",
@@ -1048,103 +1186,191 @@
       "fix": null
     },
     {
-      "n": 94,
-      "where": "Governance controls: second paragraph; controls[].api",
-      "type": "command",
-      "claim": "The cited Cost Management Graph operations use the beta version.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "APIs under the `/beta` version are subject to change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 95,
-      "where": "Governance controls: second paragraph",
-      "type": "behaviour",
-      "claim": "These beta APIs are subject to change.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "APIs under the `/beta` version are subject to change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 96,
-      "where": "Governance controls: second paragraph",
-      "type": "behaviour",
-      "claim": "These beta APIs are not supported for production applications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 97,
-      "where": "Governance controls: second paragraph",
-      "type": "command",
-      "claim": "The service usage report supports delegated work or school permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list",
-      "quote": "Delegated (work or school account) | CopilotCostManagement-Reports.Read.All | CopilotCostManagement.Read.All",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 98,
-      "where": "Governance controls: second paragraph",
-      "type": "command",
-      "claim": "The service usage report supports application permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list",
-      "quote": "Application | CopilotCostManagement-Reports.Read.All | CopilotCostManagement.Read.All",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 99,
-      "where": "Governance controls: second paragraph",
-      "type": "command",
-      "claim": "The report's least-privileged permission is CopilotCostManagement-Reports.Read.All.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list",
-      "quote": "Permission type | Least privileged permissions; Delegated (work or school account) | CopilotCostManagement-Reports.Read.All; Application | CopilotCostManagement-Reports.Read.All",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 100,
-      "where": "Cost and licensing: closing paragraph; Open questions",
-      "type": "absence",
-      "claim": "The announcement does not give a fixed per-request Chat API or Context API rate.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Work IQ Chat Context API fixed rate variable consumption Copilot Credits. Opened microsoft.com/en-us/licensing/news/work-iq-general-availability in full; Chat and Context are listed as variable and the scenarios as illustrative.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 101,
-      "where": "Governance guidance: After rollout; controls",
+      "n": 106,
+      "where": "Governance guidance: After rollout; Governance controls",
       "type": "consistency",
       "claim": "The checklist asks administrators to check the billing method, but the controls table has no billing-method row.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Investigate `QuotaExhausted` errors by checking the policy's service selection, limits and billing method. | The table covers service selection, monthly and per-user limits, and consumption reporting, not billing-method configuration.",
+      "quote": "Investigate `QuotaExhausted` errors by checking the policy's service selection, limits and billing method. | The table covers service selection, spending limits and consumption reports, not billing methods.",
       "severity": "minor",
       "fix": "Replace the After rollout bullet with: 'Investigate `QuotaExhausted` errors by checking the policy's service selection and limits.' Do not add a controls-table row."
+    },
+    {
+      "n": 107,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 21 September 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-21T23:04:49\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 108,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "Developers can invoke agents and capabilities without pre-assigned licences.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "allowing developers to invoke agents and capabilities without requiring pre‑assigned licenses",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 109,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "MCP means Model Context Protocol.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
+      "quote": "Model Context Protocol (MCP)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 110,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Work IQ can reason over calendar data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
+      "quote": "Meetings and calendar data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 111,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Work IQ can reason over SharePoint documents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
+      "quote": "Documents in OneDrive and SharePoint",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 112,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Work IQ can reason over organisational context.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
+      "quote": "People and organizational context",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 113,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Work IQ MCP tools provide access to calendar data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "provide direct access to Microsoft 365 data (mail, calendar, files, people, chat, and sites)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 114,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Work IQ MCP tools provide access to files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "provide direct access to Microsoft 365 data (mail, calendar, files, people, chat, and sites)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 115,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Work IQ MCP tools provide access to people data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "provide direct access to Microsoft 365 data (mail, calendar, files, people, chat, and sites)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 116,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Work IQ MCP tools provide access to chat data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "provide direct access to Microsoft 365 data (mail, calendar, files, people, chat, and sites)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 117,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Work IQ MCP tools provide access to sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
+      "quote": "provide direct access to Microsoft 365 data (mail, calendar, files, people, chat, and sites)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 118,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "License administrators cannot create spending policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-setup",
+      "quote": "AI administrator and License administrator roles ... However, they can't create spending policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 119,
+      "where": "controls[0].scope; controls[0].note",
+      "type": "applicability",
+      "claim": "Service selection is configured per policy and can cover the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "The system supports user, group, and tenant policies. ... Select the agents and services that users and groups in this policy can access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 120,
+      "where": "controls[1].scope",
+      "type": "applicability",
+      "claim": "Policy and per-user limits can apply to selected groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "For the users and groups that you selected for this policy, select the credit limits that apply to them",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 121,
+      "where": "controls[2].scope",
+      "type": "applicability",
+      "claim": "The service usage report covers tenant consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list",
+      "quote": "report each governed service's share of the tenant's consumption of Copilot Credits for one completed UTC day.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T07:57:16.011Z",
+    "at": "2026-12-06T09:30:08.536Z",
     "summary": {
       "links": 14,
-      "unreachable": 0,
+      "unreachable": 10,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1155,23 +1381,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/plugins/cost-considerations",
@@ -1180,23 +1406,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-setup",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/partner-center/announcements/2026-june#work-iq-api-and-consumptive-pricing-update",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability",
@@ -1205,8 +1431,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
@@ -1215,8 +1441,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1225,7 +1451,7 @@
         "side": "ui",
         "governs": "Whether a spending policy covers Work IQ API for custom apps and agents",
         "docs": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Cost Management",
@@ -1233,23 +1459,29 @@
           "spending policy",
           "Agents and services"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Cost Management",
+          "Configuration",
+          "spending policy",
+          "Agents and services"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether a spending policy covers Work IQ API for custom apps and agents",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/copilot/costManagement",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Monthly policy limit and per-user limit for Copilot Credits",
         "docs": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Cost Management",
@@ -1257,7 +1489,13 @@
           "spending policy",
           "Spending limits"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Cost Management",
+          "Configuration",
+          "spending policy",
+          "Spending limits"
+        ]
       },
       {
         "index": 1,
@@ -1273,22 +1511,26 @@
         "side": "ui",
         "governs": "Where Copilot Credit consumption by service is reviewed",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Cost management",
           "Consumption"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Cost management",
+          "Consumption"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Where Copilot Credit consumption by service is reviewed",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementserviceusagerecord-list",
-        "reachable": true,
+        "reachable": false,
         "token": "/beta/copilot/costManagement",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1308,6 +1550,12 @@
     },
     {
       "date": "2026-11-30",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

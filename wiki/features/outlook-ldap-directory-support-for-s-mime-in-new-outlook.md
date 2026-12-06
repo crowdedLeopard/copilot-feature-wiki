@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Covered by the licence new Outlook for Windows already needs: a plan that includes the desktop versions of the Microsoft 365 apps (Understand licensing in new Outlook for Windows). Nothing specific to LDAP certificate lookup is published."
+  notes: "Covered by the licence new Outlook for Windows already needs: for single-account use, a plan that includes the desktop versions of the Microsoft 365 apps; once a qualifying account is added, secondary accounts can use licences such as Business Basic or E1 (Understand licensing in new Outlook for Windows). Nothing specific to LDAP certificate lookup is published."
 audiences: ["m365-admin","security"]
 tags: ["new-outlook","outlook","smime","encryption","exchange","gcc"]
 sources:
@@ -40,6 +40,12 @@ sources:
   - title: "Get-LdapDirectory"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/get-ldapdirectory?view=exchange-ps"
     kind: "learn"
+  - title: "Set-LdapDirectory"
+    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-ldapdirectory?view=exchange-ps"
+    kind: "learn"
+  - title: "Remove-LdapDirectory"
+    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/remove-ldapdirectory?view=exchange-ps"
+    kind: "learn"
   - title: "Set-OwaMailboxPolicy"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps"
     kind: "learn"
@@ -48,6 +54,9 @@ sources:
     kind: "learn"
   - title: "Understand licensing in new Outlook for Windows"
     url: "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options"
+    kind: "learn"
+  - title: "S/MIME overview to sign and encrypt email in Intune"
+    url: "https://learn.microsoft.com/intune/device-security/certificates/s-mime"
     kind: "learn"
 videos: []
 related: ["outlook-s-mime-support-for-shared-mailboxes-and-delegate-mailboxes-in-new-outlook-for-wind"]
@@ -82,19 +91,23 @@ changes:
     note: "New briefing: LDAP directories as a certificate source for S/MIME encryption in new Outlook for Windows, with the organisation's S/MIME and LDAP directory cmdlets."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 45 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: licensing now notes that secondary accounts without desktop apps (such as Business Basic or E1) can be added once a qualifying account is present; narrowed the data-exposure and autonomy statements to what Microsoft documents."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 42
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "28183017aa2f59d9ec70c007c7dbe818"
+  claims: 52
+  confirmed: 52
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "cf1bac85d821211cd0c1c51dba44b2e9"
 ---
 
 ## What's changing
@@ -114,21 +127,21 @@ If nobody acts, the roadmap and release notes describe nothing happening until a
 ## Risk assessment
 
 **Data exposure**
-- A lookup sends the recipient's address or name to whichever LDAP directory the user has added. Microsoft has not documented whether new Outlook on the device or the Microsoft 365 service makes that connection, so confirm this before allowing directories outside the organisation.
+- Confirm what recipient information the LDAP lookup sends to an external directory before approving it. Microsoft has not documented whether new Outlook on the device or the Microsoft 365 service makes that connection, so confirm this before allowing directories outside the organisation.
 
 **Security & identity**
 - A certificate taken from a directory the user chose decides who can read the encrypted message. The organisation's S/MIME settings for Outlook on the web and new Outlook for Windows are set with `Set-SmimeConfig`; with `-OWACheckCRLOnSend $true`, the reference says Outlook on the web blocks signed or encrypted sends when the certificate revocation list (CRL) cannot be reached (the default is `$false`). Microsoft has not said whether that check applies to certificates fetched from an LDAP directory.
 - Microsoft Learn documents no setting that limits which LDAP directories users may add at the time of writing (December 2026).
 
 **Autonomy & actions**
-- No change: the feature looks up certificates when a user sends an encrypted message and acts on nothing by itself.
+- The roadmap describes fetching recipients' certificates from a configured directory when a user sends an S/MIME encrypted message.
 
 **Change & support**
 - Expect helpdesk questions on how to add a directory, which host and port to use, and why a certificate is not found. Exchange Online also has organisation-level LDAP directory configurations (`Add-LdapDirectory`), and Microsoft has not said whether new Outlook uses them, which may confuse support staff.
 
 ## Cost and licensing
 
-**Licence.** Understand licensing in new Outlook for Windows says that to use the Outlook for Windows desktop app (classic or new) with a Microsoft 365 organisational email address, you need a plan that includes the desktop versions of the Microsoft 365 apps. Users with Microsoft 365 frontline licences are required to use the web and mobile versions of Outlook, per the same page. LDAP certificate lookup is part of new Outlook, so it comes with that licence.
+**Licence.** Understand licensing in new Outlook for Windows says that, for single-account use with a Microsoft 365 organisational email address, new Outlook requires a plan that includes the desktop versions of the Microsoft 365 apps. Once an account with a qualifying licence is added, secondary accounts can use licences without desktop apps, such as Business Basic or E1. Users with Microsoft 365 frontline licences are required to use the web and mobile versions of Outlook, per the same page. LDAP certificate lookup is part of new Outlook, so it comes with that licence.
 
 **Meter.** Microsoft publishes no separate price or meter for LDAP certificate lookup in new Outlook at the time of writing (December 2026).
 
@@ -138,7 +151,7 @@ If nobody acts, the roadmap and release notes describe nothing happening until a
 
 - **Who:** users of new Outlook for Windows who send S/MIME encrypted mail and add an LDAP directory. The roadmap lists Desktop as the platform.
 - **Clouds:** Worldwide (Standard Multi-Tenant) and GCC, as the roadmap record lists them.
-- **Licences:** a plan that includes the desktop Microsoft 365 apps, as for new Outlook generally.
+- **Licences:** for single-account use, a plan that includes the desktop Microsoft 365 apps, as for new Outlook generally; once an account with a qualifying licence is added, secondary accounts can use licences without desktop apps, such as Business Basic or E1.
 - **Prerequisites:** S/MIME configured for the organisation in Exchange Online, with users holding S/MIME certificates.
 - **Rollout:** the roadmap status is Launched (target May CY2026); the release notes list it on October 30, 2026.
 - **Not covered:** classic Outlook for Windows and Outlook mobile, which this roadmap item does not mention.
@@ -185,19 +198,13 @@ If nobody acts, the roadmap and release notes describe nothing happening until a
 
 <!-- rationale
 risk: Low. The change adds a place to look up recipients' public certificates for S/MIME encryption, and a user has to add a directory before it does anything; tenants that do not use S/MIME are not affected.
-cost: Low. New Outlook for Windows needs a plan that includes the desktop Microsoft 365 apps; no separate licence or meter for LDAP lookup is published. The cost is admin time on S/MIME and directory planning.
+cost: Low. New Outlook for Windows needs at least one account with a plan that includes the desktop Microsoft 365 apps; no separate licence or meter for LDAP lookup is published. The cost is admin time on S/MIME and directory planning.
 impact: Low. Only people who send S/MIME encrypted mail from new Outlook for Windows and choose to add an LDAP directory will notice.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: A lookup sends the recipient's address or name to the LDAP directory the user added. | Found: Searched: new Outlook for Windows LDAP recipient query; new Outlook LDAP authentication address name directory certificates. Read release notes and LDAP cmdlet references; results about Exchange transport and mobile Outlook do not establish the Windows lookup payload. | Fix: Replace the first sentence with 'Confirm what recipient information the LDAP lookup sends to an external directory before approving it.' Neither the roadmap nor the new Outlook release notes specify the transmitted fields.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature acts on nothing by itself. | Found: Searched: new Outlook for Windows LDAP automatic; new Outlook LDAP search order. Read roadmap and Windows release notes. They describe lookup when sending encrypted messages but do not state that there is no background or other automatic activity. | Fix: Replace the bullet with 'The roadmap describes fetching recipients' certificates from a configured directory when a user sends an S/MIME encrypted message.' Remove the broader assurance that it acts on nothing by itself.
-- [contradicted, blocker] Cost and licensing: Licence; Scope: Licences; front matter: licensing.notes; rationale: cost / licensing: Using new Outlook with a Microsoft 365 organisational address requires a plan including desktop Microsoft 365 apps, without a qualification for secondary accounts. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Qualify the requirement wherever stated: 'For single-account use with a Microsoft 365 organisational address, new Outlook requires a plan including desktop Microsoft 365 apps. Once an account with a qualifying licence is added, secondary accounts can use licences without desktop apps, such as Business Basic or E1.' Retain the separate frontline restriction. Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Security & identity / behaviour: The encryption certificate used for the message determines which corresponding private key can decrypt it. | Found: When sending an encrypted email to another user, the public key of that user's encryption certificate is obtained, and encrypts the email you send. The recipient decrypts the email using the private key on their device. | Fix: Add 'S/MIME overview to sign and encrypt email in Intune' at https://learn.microsoft.com/intune/device-security/certificates/s-mime to sources for the encryption/decryption premise. | Source: https://learn.microsoft.com/intune/device-security/certificates/s-mime
-- [supported, minor] Governance controls / command: Set-LdapDirectory modifies LDAP directory configurations stored for the organisation in Exchange Online. | Found: This cmdlet is available only in the cloud-based service. ... Use the Set-LdapDirectory cmdlet to modify LDAP directory configurations. | Fix: Add the Set-LdapDirectory reference https://learn.microsoft.com/powershell/module/exchangepowershell/set-ldapdirectory?view=exchange-ps to sources. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-ldapdirectory?view=exchange-ps
-- [supported, minor] Governance controls / command: Remove-LdapDirectory removes LDAP directory configurations stored for the organisation in Exchange Online. | Found: This cmdlet is available only in the cloud-based service. ... Use the Remove-LdapDirectory cmdlet to remove LDAP directory configurations. | Fix: Add the Remove-LdapDirectory reference https://learn.microsoft.com/powershell/module/exchangepowershell/remove-ldapdirectory?view=exchange-ps to sources. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/remove-ldapdirectory?view=exchange-ps
-- [supported, minor] Governance controls / command: The Set-OwaMailboxPolicy reference says SMimeEnabled is functional only in Exchange Server 2010, so it is not a usable Exchange Online switch here. | Found: ### -SMimeEnabled Applicable: Exchange Server 2010, Exchange Server 2013, Exchange Server 2016, Exchange Server 2019, Exchange Server SE This parameter is functional only in Exchange Server 2010. | Fix: Add to that bullet: 'Microsoft's Map classic Outlook policies to new Outlook page nevertheless recommends Set-OwaMailboxPolicy with SMimeEnabled for new Outlook, which conflicts with the cmdlet reference.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook. Keep the reference's limitation and do not present the parameter as a verified Exchange Online switch. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps
+- [supported, minor] Governance controls: Set-OwaMailboxPolicy -SMimeEnabled / applicability: The Set-OwaMailboxPolicy reference says SMimeEnabled is functional only in Exchange Server 2010, so it is not a usable switch for this Exchange Online feature. | Found: ### -SMimeEnabled Applicable: Exchange Server 2010, Exchange Server 2013, Exchange Server 2016, Exchange Server 2019, Exchange Server SE This parameter is functional only in Exchange Server 2010. | Fix: Replace the bullet with: 'The Set-OwaMailboxPolicy reference says -SMimeEnabled is functional only in Exchange Server 2010. Microsoft's Map classic Outlook policies to new Outlook page nevertheless recommends that parameter for new Outlook S/MIME; these sources disagree, so do not treat it as a confirmed LDAP-directory switch.' Add https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook to sources. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps
+- [supported, minor] Governance guidance: Before rollout, CRL-check bullet / command: Set-SmimeConfig -OWACheckCRLOnSend $true blocks signed or encrypted sends when the CRL distribution point cannot be reached. | Found: $true: When the CRL distribution point is inaccessible, Outlook on the web displays a warning dialog box and prevents signed or encrypted messages from being sent. | Fix: Replace the bullet with: 'Decide whether to set Set-SmimeConfig -OWACheckCRLOnSend $true in Exchange Online PowerShell. The reference documents blocked signed or encrypted sends in Outlook on the web when the CRL distribution point is inaccessible; confirm its behaviour for LDAP-fetched certificates in new Outlook before relying on it.' | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps
 -->

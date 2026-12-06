@@ -78,10 +78,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -191,9 +193,9 @@ cost: Low. No licence or meter specific to model choice in Agent Mode is publish
 impact: Medium. Users of Agent Mode in Word on the web would see a choice of models; Microsoft has not stated whether the picker is on by default.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; Governance guidance; rationale: risk / availability: Learn currently describes Claude models used in Microsoft 365 apps as outside the EU Data Boundary. | Found: When Claude models from Anthropic are used in Copilot experiences in Excel, PowerPoint, or Word, data processing for these models occurs outside of the EU Data Boundary. | Fix: After the current EU Data Boundary statement, add: 'The apps-only guidance also says Claude models are coming into the EU Data Boundary starting in December 2026; re-check the documented processing position before rollout.' The qualification is on https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
-- [supported, minor] Cost and licensing; Open questions / absence: The sources do not establish how choosing a different model in this specific picker changes consumption. | Found: Searched: Word Agent Mode Copilot Credits; model selection licensing. Read USL and UBB and billing overview: model selection has USL coverage; advanced/frontier models use credits; Office models appear in billing scope. No mapping to this picker was found. | Fix: Replace 'the sources read do not say whether choosing a different model changes consumption' with 'Microsoft documents general Copilot model selection as part of the user subscription licence, while advanced AI and frontier models can require usage-based billing and consume Copilot Credits. How those rules map to the models offered by this specific Agent Mode picker is not stated.' Cite https://learn.microsoft.com/copilot/plan/user-subscription-license-usage-based-billing and https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits.
+- [supported, minor] Risk assessment: Data exposure; Governance guidance; rationale: risk / availability: Learn currently describes Claude processing in Copilot in Word, Excel and PowerPoint as outside the EU Data Boundary. | Found: When Claude models from Anthropic are used in Copilot experiences in Excel, PowerPoint, or Word, data processing for these models occurs outside of the EU Data Boundary. | Fix: After the EU Data Boundary statement, add: 'The apps-only guidance also says Claude models are coming into the EU Data Boundary starting in December 2026; re-check the documented processing position before rollout.' Cite https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
+- [supported, minor] Cost and licensing; Open questions / absence: The sources do not establish how choosing a different model in this specific picker changes consumption. | Found: Searched: Word agent mode model choice Copilot Credits rate licensing; Copilot model selection Credits licensing. Read USL/UBB and billing overview: model selection has USL coverage; advanced/frontier models consume credits; no explicit mapping to this picker was found. | Fix: Replace 'the sources read do not say whether choosing a different model changes consumption' with 'Microsoft documents general Copilot model selection as part of the user subscription licence, while advanced AI and frontier models can require usage-based billing and consume Copilot Credits. How those rules map to the models offered by this specific Agent Mode picker is not stated.' Cite https://learn.microsoft.com/copilot/plan/user-subscription-license-usage-based-billing and https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits.
 -->

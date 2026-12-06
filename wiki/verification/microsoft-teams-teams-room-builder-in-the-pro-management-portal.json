@@ -1,0 +1,718 @@
+{
+  "slug": "microsoft-teams-teams-room-builder-in-the-pro-management-portal",
+  "roadmapId": 561549,
+  "title": "Microsoft Teams Rooms: room builder for designing meeting spaces in the Pro Management portal",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "5 blocking findings (claims 16, 25, 42, 43, 48)"
+    ]
+  },
+  "counts": {
+    "claims": 54,
+    "confirmed": 46,
+    "unconfirmed": 4,
+    "contradicted": 4,
+    "blocker": 5,
+    "major": 2,
+    "minor": 5
+  },
+  "summary": "Hold: the briefing gives an unsupported assurance that the room builder acts only when an administrator uses it, and its access guidance omits documented alternatives. Microsoft Learn also names the room builder in its release notes, contrary to the claimed documentation gap. The roadmap details and Teams Rooms Pro entitlement are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "The Teams room builder is available in the Teams Rooms Pro Management portal.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature, available in the Teams Rooms Pro Management portal, enables faster design, standards creation, and rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The room builder is a visual tool for designing Teams Rooms meeting spaces.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The Teams room builder is a user-friendly, visually engaging tool to help IT managers design and configure Teams Rooms traditional, signature, and flex meeting spaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Scope: Room types",
+      "type": "record",
+      "claim": "The room builder helps IT managers design and configure traditional, signature and flex meeting spaces.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "help IT managers design and configure Teams Rooms traditional, signature, and flex meeting spaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The room builder offers equipment options and criteria filters.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With a variety of equipment options and helpful criteria filters, device and license selection and purchase is simplified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; Why it matters; Cost and licensing",
+      "type": "record",
+      "claim": "The room builder simplifies device and licence selection and purchase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With a variety of equipment options and helpful criteria filters, device and license selection and purchase is simplified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing; changes",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platforms are Teams and Surface Devices, and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The room builder is included with Teams Rooms Pro, according to the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Available with Teams Rooms Pro.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft Teams Rooms Pro Management is included in Teams Rooms Pro and not Teams Rooms Basic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro |\n| **Microsoft Teams Rooms Pro Management** |  | ✔ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes",
+      "type": "absence",
+      "claim": "Microsoft has not published a more specific room-builder licensing requirement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams room builder\" licensing meter price'; read Teams admin June 17 release-note excerpt, rooms-licensing and standards-and-room-planner. The builder entitlement is Teams Rooms Pro; no additional builder-specific requirement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; Why it matters; rationale: risk and impact",
+      "type": "record",
+      "claim": "The roadmap description specifies no change to meetings, meeting users or room devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature, available in the Teams Rooms Pro Management portal, enables faster design, standards creation, and rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new data flow.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With a variety of equipment options and helpful criteria filters, device and license selection and purchase is simplified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: second paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn has no page about a feature called the room builder.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin#june-17,-2026",
+      "quote": "**Microsoft Teams: Teams room builder in the Pro Management portal:** The Teams room builder is a user-friendly, visually engaging tool to help IT managers design and configure Teams Rooms traditional, signature, and flex meeting spaces.",
+      "severity": "blocker",
+      "fix": "Replace the opening sentence with 'Microsoft Learn's June 17, 2026 Teams admin release notes describe the room builder in the same terms as the roadmap; they do not give its configuration steps.' Cite https://learn.microsoft.com/officeupdates/teams-admin#june-17,-2026."
+    },
+    {
+      "n": 17,
+      "where": "What's changing: Standards and Room planner",
+      "type": "behaviour",
+      "claim": "Standards and Room planner lets administrators build and curate standards using smart recommendations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/standards-and-room-planner",
+      "quote": "Using smart recommendations from your environment, you can build and curate standards.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: Standards and Room planner",
+      "type": "behaviour",
+      "claim": "Standards can be published to a region, site, building or specific meeting room.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/standards-and-room-planner",
+      "quote": "You can then publish your standards to a region, site, building, or a specific meeting room",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: Room planner",
+      "type": "behaviour",
+      "claim": "Administrators can use Room planner to assign organisation standards to rooms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/standards-and-room-planner",
+      "quote": "If you plan meetings expansion in-house, select **Organization admin will assign the best solution for all rooms using organization standards**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: Room planner",
+      "type": "behaviour",
+      "claim": "A planning partner on record can assign solutions through Room planner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/standards-and-room-planner",
+      "quote": "If you have a planning partner on record, you can select **Have my partner assign the best solution for all of these rooms**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A completed Room planner plan can be printed to PDF and shared with partners.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/standards-and-room-planner",
+      "quote": "Review the standard assignments and finish the plan. You can print the plan to PDF to share with partners.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document whether room builder extends Standards and Room planner or is separate.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"room builder\" \"Teams\"'; read Teams admin June 17 release-note excerpt and standards-and-room-planner. Neither identifies the relationship between the named capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The room builder's default state is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams room builder default enabled Inventory management permission hide access roles'; read roadmap, Teams admin June 17 excerpt, rooms-pro-rbac and standards-and-room-planner. No builder-specific arrival default found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Portal access can come from Global Administrator, Teams Administrator, Teams Devices Administrator, Global Reader or a direct portal role assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service",
+      "quote": "**Microsoft Entra built-in roles:** Global Administrator, Teams Administrator, Teams Devices Administrator, Global Reader.\n2. Direct roles assignment within the Teams Rooms Pro Management Portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Scope: Who uses it",
+      "type": "role",
+      "claim": "A Teams Administrator or Teams Devices Administrator assigned to an administrative unit cannot reach the portal.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service",
+      "quote": "In such cases, consider assigning the users to the Teams Rooms Pro Management built-in roles (**Teams Rooms Pro Manager**, **Site Lead**, and **Site Technician**) or create a custom role.",
+      "severity": "blocker",
+      "fix": "Replace the sentence with 'Administrative-unit-scoped Teams Administrator and Teams Devices Administrator assignments do not grant portal access; those users can instead be assigned a Teams Rooms Pro Management built-in role or a custom role.'"
+    },
+    {
+      "n": 26,
+      "where": "Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Global Reader holders have read-only portal access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "**Global Reader**: Read-only access to the Microsoft Teams Rooms Pro Management portal",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Inventory management permission controls Room planner access for Customer and other built-in roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/standards-and-room-planner",
+      "quote": "For Customer and all other built-in roles, set the permissions for Inventory management under **Permissions** tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "Room planner is enabled by default for the Managed Service Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/standards-and-room-planner",
+      "quote": "The room planner wizard is by default enabled for the Managed Service Administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft has not documented which permission governs room builder, including whether Inventory management governs it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams room builder default enabled Inventory management permission hide access roles'; read rooms-pro-rbac, standards-and-room-planner and Teams admin June 17 excerpt. No builder permission mapping found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft has not described room builder exports or sharing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams room builder\" automatic administrator actions PDF room names locations' and 'Teams room builder licensing pricing meter purchase orders billing export PDF'; read Teams admin excerpt and standards-and-room-planner. No builder export specification found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Autonomy & actions; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "How room builder starts purchases, places orders and assigns billing authority is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams room builder licensing pricing meter purchase orders billing export PDF'; read Teams admin June 17 excerpt, rooms-licensing and hybrid-meetings-device-config-license. No builder purchase or billing workflow found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented for room builder at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams room builder\" licensing meter price'; read rooms-licensing and Teams admin June 17 excerpt. Neither identifies a builder meter; search results did not document one.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].ui; Governance guidance: Before rollout; rendered controls table",
+      "type": "admin-path",
+      "claim": "Portal role assignment is reached through Settings > Roles > role > Assignments > Add assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "expand **Settings** > **Roles**.\n2. Select the role you want to assign.\n3. In the role pane, select **Assignments** > **Add assignment**.",
+      "severity": "minor",
+      "fix": "Extend controls[0].ui.path to 'Settings > Roles > role > Assignments > Add assignment > General settings > Members > Scope' so it reaches the pages that select members and rooms. The existing note correctly explains what those pages set."
+    },
+    {
+      "n": 34,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or API operation is documented for assigning the portal's own roles.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms Pro Management portal role assignment custom role permissions MicrosoftTeams PowerShell Microsoft Graph API' and '\"Teams Rooms\" \"portal\" \"roles\" \"API\" \"PowerShell\"'; read rooms-pro-rbac and returned Teams PowerShell excerpts. No portal assignment operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note",
+      "type": "role",
+      "claim": "Assigning portal roles requires Global Administrator, Teams Administrator, Teams Rooms Pro Manager or a custom role with role management permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "To assign roles, you must be a Global Administrator/ Teams Administrator or Teams Rooms Pro Manager role or have a custom role with role management permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note",
+      "type": "behaviour",
+      "claim": "The role-assignment wizard's Members page selects users or security groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "On the **Members** page, in the **Search for user or security group** box, enter the name of a user or security group in your tenant to which you want to give permissions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note",
+      "type": "behaviour",
+      "claim": "The Scope page selects the rooms or room groups a role assignment allows the user to manage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "On the **Scope** page, in the **Search for room or room group** box, type the name of either a room or room group that the user will be allowed to manage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].ui; rendered controls table",
+      "type": "admin-path",
+      "claim": "Custom-role permissions are configured through Settings > Roles > Create role > Permissions > Role permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "go to **Settings** > **Roles**.\n2. Select **Create role**.\n4. On the **Permissions** page, under **Role permissions**, choose the permissions for this role",
+      "severity": "minor",
+      "fix": "Set controls[1].ui.path to 'Settings > Roles > Create role > General settings > Permissions > Role permissions'. General settings contains the role-name and description fields before the Permissions page."
+    },
+    {
+      "n": 39,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or API operation is documented for configuring custom portal-role permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms Pro Management portal role assignment custom role permissions MicrosoftTeams PowerShell Microsoft Graph API' and '\"Teams Rooms\" \"portal\" \"roles\" \"API\" \"PowerShell\"'; read rooms-pro-rbac and returned Teams PowerShell excerpts. No custom portal-role operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls: role creation",
+      "type": "role",
+      "claim": "Creating a portal role requires Global Administrator, Teams Administrator or Teams Rooms Pro Manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "To create a role, you must be a Global Administrator/ Teams Administrator or Teams Rooms Pro Manager role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft Entra built-in role assignments are managed in the Microsoft Entra admin center rather than the Pro Management portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "In the **Roles** section under **Settings**, you can view the supported Microsoft Entra built-in roles along with their permissions and current assignments. To add or manage additional assignments, please use the Microsoft Entra Admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls: role assignment; controls[0].note",
+      "type": "consistency",
+      "claim": "The prose requires one of three named roles to assign portal roles, whereas the control note also permits a custom role with role management.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "To create or assign portal roles you need Global Administrator, Teams Administrator or Teams Rooms Pro Manager. / Needs Global Administrator, Teams Administrator, Teams Rooms Pro Manager or a custom role with role management.",
+      "severity": "blocker",
+      "fix": "Replace the prose sentence with 'To create portal roles you need Global Administrator, Teams Administrator or Teams Rooms Pro Manager; to assign roles, a custom role with role management permissions also qualifies.' This matches https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac."
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "default",
+      "claim": "The room builder acts only when an administrator uses it.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Teams room builder\" automatic administrator actions PDF room names locations' and 'Teams room builder default enabled Inventory management permission hide access roles'; read roadmap and Teams admin June 17 excerpt. Neither specifies when it acts or excludes automatic actions.",
+      "severity": "blocker",
+      "fix": "Replace 'No change. The tool acts only when an administrator uses it.' with 'Microsoft has not stated what the room builder does on arrival without administrator action.' Retain the separate purchase-authority documentation gap."
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Room planner PDF contains room names and locations.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms Room planner PDF exported plan room names locations'; read standards-and-room-planner and returned rooms-plan excerpts. The Room planner text identifies room selections and PDF export but does not specify the exported PDF's fields.",
+      "severity": "major",
+      "fix": "Remove ', and that plan contains room names and locations'. The cited page supports printing the plan to PDF and sharing it, but does not enumerate its contents."
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Indirect cost",
+      "type": "admin-path",
+      "claim": "Teams Rooms licences can be purchased through Microsoft 365 admin center > Billing > Purchase services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/hybrid-meetings-device-config-license",
+      "quote": "In the admin center, go to the **Billing** > Purchase services page.\nOn the **Purchase services** page, type in **Teams Rooms** in the search box and press enter.\nSelect **Details** under either **Teams Rooms Basic** or **Teams Rooms Pro**.",
+      "severity": "minor",
+      "fix": "Extend the wording to 'Teams Rooms licences can be bought in the Microsoft 365 admin center under Billing > Purchase services; search for Teams Rooms and select Details under Teams Rooms Basic or Teams Rooms Pro.' This supplies the rest of the route documented by the cited guide."
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Indirect cost",
+      "type": "role",
+      "claim": "The licence purchase guide requires an account with licence admin permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/hybrid-meetings-device-config-license",
+      "quote": "Go to the Microsoft 365 admin center and log in with an account that has license admin permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Indirect cost",
+      "type": "behaviour",
+      "claim": "The room builder's output is new hardware and Teams Rooms licences.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams room builder licensing pricing meter purchase orders billing export PDF'; read roadmap and Teams admin June 17 excerpt. They say selection and purchase are simplified, not that using the tool necessarily produces hardware or licences.",
+      "severity": "major",
+      "fix": "Replace 'The tool simplifies device and licence selection and purchase, so its output is new hardware and Teams Rooms licences.' with 'The roadmap says the tool simplifies device and licence selection and purchase; budget separately for any purchases made from its recommendations.'"
+    },
+    {
+      "n": 48,
+      "where": "rationale: cost",
+      "type": "cost",
+      "claim": "Any cost comes from devices and Teams Rooms licences bought from the room builder's plans.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Teams room builder\" licensing meter price'; read rooms-licensing and Teams admin June 17 excerpt. Inclusion with Teams Rooms Pro is supported, but no passage says purchases are the only possible cost or excludes administrator time.",
+      "severity": "blocker",
+      "fix": "Replace the rationale's second sentence with 'Allow for administrator planning time and any devices or Teams Rooms licences purchased from the resulting plans.' Keep the supported Teams Rooms Pro entitlement sentence and the low rating."
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: After rollout",
+      "type": "consistency",
+      "claim": "The checklist tells administrators to check orders in the Microsoft 365 admin center, but no controls-table row covers that check.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check device and licence orders in the Microsoft 365 admin center against approved room plans. / The controls table contains only portal role assignments and custom-role permissions.",
+      "severity": "minor",
+      "fix": "Replace the checklist bullet with 'Reconcile device and licence purchases with approved room plans through your procurement process.' This removes the unsupported implication of an admin-center control covering both types of orders without adding a control row."
+    },
+    {
+      "n": 50,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented a setting to hide room builder.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams room builder default enabled Inventory management permission hide access roles'; read rooms-pro-rbac, standards-and-room-planner and Teams admin June 17 excerpt. No builder-specific hide setting found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether room builder is visible to every portal role on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams room builder default enabled Inventory management permission hide access roles'; read rooms-pro-rbac, enrolling-mtrp-managed-service and Teams admin June 17 excerpt. General portal access is documented, but builder visibility for every role is not specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Standards and Room planner is documented as available with Teams Rooms Pro or Teams Shared Device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/standards-and-room-planner",
+      "quote": "This feature is available with a Teams Rooms Pro or Teams Shared Device license.",
+      "severity": "minor",
+      "fix": "Replace the sentence with 'The Standards and Room planner page lists Teams Rooms Pro or Teams Shared Device; the latter is now named Microsoft Teams Shared Space.' Add https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license, whose text says the previous name applied before April 2026."
+    },
+    {
+      "n": 53,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-06-23T23:15:39.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-23T23:15:39\"",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T09:30:06.954Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 4,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 2,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=561549",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/standards-and-room-planner",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/hybrid-meetings-device-config-license",
+        "ok": false,
+        "status": 429
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users or security groups hold a Pro Management portal role, and over which rooms",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+        "reachable": false,
+        "segments": [
+          "Settings",
+          "Roles",
+          "role",
+          "Assignments",
+          "Add assignment"
+        ],
+        "missing": [
+          "Settings",
+          "Roles",
+          "role",
+          "Assignments",
+          "Add assignment"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which portal features a custom role can use, including Inventory management",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+        "reachable": false,
+        "segments": [
+          "Settings",
+          "Roles",
+          "Create role",
+          "Permissions",
+          "Role permissions"
+        ],
+        "missing": [
+          "Settings",
+          "Roles",
+          "Create role",
+          "Permissions",
+          "Role permissions"
+        ]
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

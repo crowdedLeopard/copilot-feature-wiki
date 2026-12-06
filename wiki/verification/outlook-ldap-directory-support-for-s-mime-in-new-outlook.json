@@ -2,48 +2,75 @@
   "slug": "outlook-ldap-directory-support-for-s-mime-in-new-outlook",
   "roadmapId": 518287,
   "title": "Outlook: LDAP directories as a certificate source for S/MIME encryption in new Outlook for Windows",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-06",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-06",
-    "reasons": [
-      "1 blocking finding (claim 22)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 45,
-    "confirmed": 42,
-    "unconfirmed": 2,
-    "contradicted": 1,
-    "blocker": 1,
-    "major": 2,
-    "minor": 4
+    "claims": 52,
+    "confirmed": 52,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 2
   },
-  "summary": "Hold: the licensing requirement omits Microsoft's exception for secondary accounts, which could lead administrators to buy unnecessary desktop licences. The roadmap facts and the two control commands are supported, but the asserted lookup payload and complete absence of autonomous activity are not documented.",
+  "summary": "The briefing passes: the roadmap facts, licensing qualifications and published PowerShell commands are supported. Clarify that the documented revocation-blocking behaviour is described for Outlook on the web, and acknowledge Microsoft's conflicting guidance about the older S/MIME mailbox-policy parameter.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; Scope; rationale: risk and impact",
+      "where": "title; summary; What's changing; Scope; rationale: risk and impact",
       "type": "record",
-      "claim": "Users of new Outlook for Windows can add an LDAP directory and fetch recipients' certificates when sending S/MIME encrypted messages.",
+      "claim": "New Outlook for Windows supports LDAP directories as a certificate source for S/MIME encrypted email.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This allows users to add an LDAP directory in the new Outlook and use it to fetch recipients’ certificates from the configured directory when sending S/MIME encrypted messages. #newoutlookforwindows",
+      "quote": "The new Outlook now supports LDAP (Lightweight Directory Access Protocol) directories for sending S/MIME encrypted emails.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "summary; What's changing; Why it matters; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Users can add an LDAP directory in new Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This allows users to add an LDAP directory in the new Outlook",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Outlook fetches recipients' certificates from the configured directory when users send S/MIME encrypted messages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "use it to fetch recipients’ certificates from the configured directory when sending S/MIME encrypted messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "LDAP stands for Lightweight Directory Access Protocol.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "LDAP (Lightweight Directory Access Protocol)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
@@ -53,18 +80,7 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: targetDate; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap target is May CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"May CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -75,32 +91,21 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Desktop is the listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]; \"title\": \"Outlook: LDAP directory support for S/MIME in New Outlook\"; \"#newoutlookforwindows\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 7,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap specifies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -108,32 +113,54 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-07-06T23:00:50.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-07-06T23:00:50\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 9,
-      "where": "What's changing",
+      "where": "front matter: platforms; What's changing; Scope: Who",
       "type": "record",
-      "claim": "LDAP means Lightweight Directory Access Protocol.",
+      "claim": "The roadmap platform is Desktop.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "LDAP (Lightweight Directory Access Protocol)",
+      "quote": "\"platforms\": [\"Desktop\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing; Scope",
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Scope: Not covered",
+      "type": "record",
+      "claim": "This roadmap item does not mention classic Outlook for Windows or Outlook mobile.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]; \"description\": \"The new Outlook now supports LDAP ... #newoutlookforwindows\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope: Rollout; Open questions",
       "type": "date",
-      "claim": "The standard release notes list LDAP contact search and certificate selection under October 30, 2026.",
+      "claim": "The standard new Outlook release notes list LDAP directory support under October 30, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
       "quote": "## October 30, 2026\n- You can now add Lightweight Directory Access Protocol (LDAP) directories to search contacts and select certificates for encrypted email.",
@@ -141,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 14,
       "where": "What's changing",
       "type": "date",
-      "claim": "The Targeted Release notes list the same capability under October 30, 2026.",
+      "claim": "The Targeted Release notes also list LDAP directory support under October 30, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
       "quote": "## October 30, 2026\n- You can now add Lightweight Directory Access Protocol (LDAP) directories to search contacts and select certificates for encrypted email.",
@@ -152,21 +179,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "S/MIME message encryption uses the recipient's public certificate.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
-      "quote": "The sender's email client uses the recipient's public certificate to encrypt the message.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "LDAP lookup supplies a certificate source beyond the organisation's own address list.",
+      "claim": "The release notes say users can add LDAP directories to search contacts and select certificates for encrypted email.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
       "quote": "You can now add Lightweight Directory Access Protocol (LDAP) directories to search contacts and select certificates for encrypted email.",
@@ -174,10 +190,32 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "S/MIME encryption uses the recipient's public certificate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "The sender's email client uses the recipient's public certificate to encrypt the message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The organisation's address list is another source of S/MIME certificates in new Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Outlook now checks personal contacts for Secure/Multipurpose Internet Mail Extensions (S/MIME) certificates when it cannot find them in your organization's address list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "front matter: defaultState; Why it matters; rationale: risk and impact",
       "type": "default",
-      "claim": "LDAP certificate lookup is user-opt-in: the user adds the directory to use this capability.",
+      "claim": "The LDAP certificate-lookup capability is user-opt-in: users add a directory before using it.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This allows users to add an LDAP directory in the new Outlook and use it to fetch recipients’ certificates from the configured directory when sending S/MIME encrypted messages.",
@@ -185,173 +223,63 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "A lookup sends the recipient's address or name to the LDAP directory the user added.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: new Outlook for Windows LDAP recipient query; new Outlook LDAP authentication address name directory certificates. Read release notes and LDAP cmdlet references; results about Exchange transport and mobile Outlook do not establish the Windows lookup payload.",
-      "severity": "major",
-      "fix": "Replace the first sentence with 'Confirm what recipient information the LDAP lookup sends to an external directory before approving it.' Neither the roadmap nor the new Outlook release notes specify the transmitted fields."
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether the Windows device or Microsoft 365 service connects to the LDAP directory.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook Windows LDAP directory S/MIME authentication lookup; new Outlook LDAP authentication address name directory certificates. Read Windows release notes, Add-LdapDirectory and policy management; no connecting component is specified for Windows.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented the authentication methods supported by new Outlook for Windows LDAP lookup.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook LDAP authentication address name directory certificates. Read Windows release notes and LDAP references; mobile Outlook search excerpts state an unauthenticated endpoint requirement only for iOS and Android.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft has not documented the source search order for LDAP certificate lookup in new Outlook for Windows.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook LDAP search order. Read Windows release notes; search results describe MAPI order for Outlook 2013/2016, Mac preferences and mobile lookup order, not the Windows LDAP certificate search order.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 19,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The feature acts on nothing by itself.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: new Outlook for Windows LDAP automatic; new Outlook LDAP search order. Read roadmap and Windows release notes. They describe lookup when sending encrypted messages but do not state that there is no background or other automatic activity.",
-      "severity": "major",
-      "fix": "Replace the bullet with 'The roadmap describes fetching recipients' certificates from a configured directory when a user sends an S/MIME encrypted message.' Remove the broader assurance that it acts on nothing by itself."
+      "where": "summary; rationale: risk and impact",
+      "type": "record",
+      "claim": "The certificate-lookup change described by this roadmap item concerns users sending S/MIME encrypted messages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "fetch recipients’ certificates from the configured directory when sending S/MIME encrypted messages.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 20,
       "where": "Why it matters; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The encryption certificate used for the message determines which corresponding private key can decrypt it.",
+      "claim": "The encryption certificate selected from a directory determines the key needed to decrypt the message.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/device-security/certificates/s-mime",
       "quote": "When sending an encrypted email to another user, the public key of that user's encryption certificate is obtained, and encrypts the email you send. The recipient decrypts the email using the private key on their device.",
-      "severity": "minor",
-      "fix": "Add 'S/MIME overview to sign and encrypt email in Intune' at https://learn.microsoft.com/intune/device-security/certificates/s-mime to sources for the encryption/decryption premise."
+      "severity": null,
+      "fix": null
     },
     {
       "n": 21,
-      "where": "front matter: licensing.model; Cost and licensing",
-      "type": "licensing",
-      "claim": "The licensing model is included under the entitlement new Outlook for Windows already requires.",
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether the device or the Microsoft 365 service makes the LDAP lookup connection for new Outlook for Windows.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "If you add an account with a Business Standard license (or any account that includes a license for desktop apps), that license applies.",
+      "source": null,
+      "quote": "Searched: new Outlook LDAP S/MIME lookup connection device service authentication certificate search order. Read both Windows release-note pages and Configure S/MIME in Exchange Online; mobile LDAP documentation describes iOS/Android, not Windows.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "Cost and licensing: Licence; Scope: Licences; front matter: licensing.notes; rationale: cost",
-      "type": "licensing",
-      "claim": "Using new Outlook with a Microsoft 365 organisational address requires a plan including desktop Microsoft 365 apps, without a qualification for secondary accounts.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1.",
-      "severity": "blocker",
-      "fix": "Qualify the requirement wherever stated: 'For single-account use with a Microsoft 365 organisational address, new Outlook requires a plan including desktop Microsoft 365 apps. Once an account with a qualifying licence is added, secondary accounts can use licences without desktop apps, such as Business Basic or E1.' Retain the separate frontline restriction. Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options."
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented the authentication supported by new Outlook for Windows LDAP certificate lookup.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook LDAP S/MIME lookup connection device service authentication certificate search order. Read Windows release notes and Add-LdapDirectory; the no-authentication requirement returned by search is explicitly for Outlook for iOS and Android.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 23,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Microsoft 365 frontline licence holders must use web and mobile Outlook.",
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not documented the place of LDAP in the certificate-source search order for new Outlook for Windows.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook?\nNo. ... Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
+      "source": null,
+      "quote": "Searched: new Outlook LDAP S/MIME lookup connection device service authentication certificate search order. Windows release notes describe address-list/personal-contact fallback, not LDAP order; search results describing full LDAP order concern Mac or iOS/Android.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "front matter: licensing.notes; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence requirement specific to LDAP certificate lookup.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook LDAP certificate lookup licensing price meter. Read new Outlook licensing, both Windows release notes and Configure S/MIME in Exchange Online; no LDAP-specific licence entitlement is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate price or meter for LDAP certificate lookup in new Outlook.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook LDAP certificate lookup licensing price meter. Read new Outlook licensing and Windows release notes; relevant results name product licences and lookup availability, not a separate LDAP price or meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "behaviour",
-      "claim": "S/MIME in Exchange Online requires configuring user certificates and publishing their public X.509 certificates to Microsoft 365.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
-      "quote": "Before anyone can send S/MIME-protected messages in Exchange Online, you need to set up and configure the appropriate certificates for each user and publish their public X.509 certificates to Microsoft 365.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Scope: Prerequisites",
-      "type": "behaviour",
-      "claim": "The Exchange Online S/MIME scenario needs organisation and client configuration with user S/MIME certificates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
-      "quote": "As an Exchange Online admin, you can enable S/MIME-based security for the mailboxes in your organization. ... The S/MIME certificate needs to be installed on the user's computer or device.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[0].api; Risk assessment: Security & identity; Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Exchange PowerShell Set-SmimeConfig -OWACheckCRLOnSend $true blocks signed or encrypted sends in Outlook on the web when the CRL distribution point is inaccessible.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
-      "quote": "$true: When the CRL distribution point is inaccessible, Outlook on the web displays a warning dialog box and prevents signed or encrypted messages from being sent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[0].ui",
-      "type": "absence",
-      "claim": "No admin UI for OWACheckCRLOnSend is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: OWACheckCRLOnSend admin center UI S/MIME LDAP new Outlook certificates. Read Set-SmimeConfig, Configure S/MIME in Exchange Online and new Outlook policy management; found PowerShell configuration, not an admin UI for this parameter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[0].note; Governance controls; Risk assessment: Security & identity",
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
       "type": "applicability",
       "claim": "Set-SmimeConfig modifies S/MIME configuration for Outlook on the web and new Outlook for Windows.",
       "status": "supported",
@@ -361,10 +289,32 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 25,
+      "where": "controls[0].scope and note",
+      "type": "applicability",
+      "claim": "The S/MIME configuration is an organisation-level control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "As an Exchange Online admin, you can enable S/MIME-based security for the mailboxes in your organization. ... Set-SmimeConfig -SMIMECertificateIssuingCA ([System.IO.File]::ReadAllBytes('C:\\My Documents\\Exported Certificate Store.sst'))",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].api; Risk assessment: Security & identity; Governance controls table",
+      "type": "command",
+      "claim": "Exchange PowerShell Set-SmimeConfig -OWACheckCRLOnSend $true sets the documented CRL-on-send control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
+      "quote": "The OWACheckCRLOnSend parameter specifies how the certificate revocation list (CRL) check is enforced when an email message is sent in Outlook on the web. ... $true: When the CRL distribution point is inaccessible, Outlook on the web ... prevents signed or encrypted messages from being sent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "controls[0].note; Risk assessment: Security & identity",
       "type": "default",
-      "claim": "OWACheckCRLOnSend defaults to $false, permitting sends when the CRL distribution point is inaccessible.",
+      "claim": "OWACheckCRLOnSend defaults to $false, allowing signed or encrypted sends when the CRL distribution point is inaccessible.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
       "quote": "$false: When the CRL distribution point is inaccessible, Outlook on the web allows signed or encrypted messages to be sent. This value is the default.",
@@ -372,120 +322,208 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 28,
       "where": "controls[0].note; Risk assessment: Security & identity; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not documented whether OWACheckCRLOnSend checks certificates fetched from LDAP in new Outlook for Windows.",
+      "claim": "Microsoft has not documented whether OWACheckCRLOnSend applies to LDAP-fetched certificates in new Outlook for Windows.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: OWACheckCRLOnSend admin center UI S/MIME LDAP new Outlook certificates. Read Set-SmimeConfig and Windows release notes. Parameter text specifies Outlook on the web; mobile LDAP validation documentation does not establish Windows behaviour.",
+      "quote": "Searched: new Outlook Windows LDAP certificates OWACheckCRLOnSend revocation. Read Set-SmimeConfig and Windows release notes; the parameter describes Outlook on the web, while the LDAP-validation passage returned by search concerns iOS/Android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No admin UI for configuring the CRL-on-send setting is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange Online S/MIME OWACheckCRLOnSend admin center UI. Read Set-SmimeConfig, Configure S/MIME in Exchange Online and the returned S/MIME settings excerpt; they document PowerShell, not a UI for this parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-LdapDirectory -Organization <organization> -Id <id> -Host <host> -Port 636 -UseSsl creates the organisation's LDAP directory configuration in Exchange PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-ldapdirectory?view=exchange-ps",
+      "quote": "Add-LdapDirectory -Organization contoso.onmicrosoft.com -Id FabrikamLdap -Host ldap.fabrikam.com -Port 636 -UseSsl\nThis example adds an LDAP directory named FabrikamLdap for the contoso.onmicrosoft.com organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; Governance controls",
+      "type": "availability",
+      "claim": "Add-LdapDirectory is available only in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-ldapdirectory?view=exchange-ps",
+      "quote": "This cmdlet is available only in the cloud-based service. ... Applicable: Exchange Online",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].governs and scope; Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "The LDAP directory configurations are created and stored for the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-ldapdirectory?view=exchange-ps",
+      "quote": "The Organization parameter specifies your organization where the LDAP directory configuration is created and stored (for example, contoso.onmicrosoft.com).",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "Add-LdapDirectory -Organization <organization> -Id <id> -Host <host> -Port 636 -UseSsl creates an organisation LDAP configuration in Exchange Online over SSL/TLS.",
+      "where": "controls[1].note; Risk assessment: Change & support; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether new Outlook uses the organisation-level LDAP directory configurations for S/MIME lookup.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-ldapdirectory?view=exchange-ps",
-      "quote": "Use the Add-LdapDirectory cmdlet to create LDAP directory configurations.\nAdd-LdapDirectory -Organization contoso.onmicrosoft.com -Id FabrikamLdap -Host ldap.fabrikam.com -Port 636 -UseSsl",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"LDAP\" \"Add-LdapDirectory\". Read Add-LdapDirectory, Get-LdapDirectory, Set-LdapDirectory, Remove-LdapDirectory and Windows release notes; none connects the organisation's stored configurations to Windows client certificate lookup.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[1].note; Risk assessment: Change & support; Governance controls",
-      "type": "applicability",
-      "claim": "The LDAP directory configuration cmdlets operate on organisation-stored configurations and are available only in Exchange Online.",
+      "where": "controls[1].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No admin UI for the organisation-level Exchange Online LDAP directory configurations is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-ldapdirectory?view=exchange-ps",
-      "quote": "This cmdlet is available only in the cloud-based service. ... The Organization parameter specifies your organization where the LDAP directory configuration is created and stored (for example, contoso.onmicrosoft.com).",
+      "source": null,
+      "quote": "Searched: Exchange Online LDAP directory configuration admin center UI Add-LdapDirectory. Read all four LDAP cmdlet references; the results document PowerShell configuration but no admin-centre route.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "controls[1].ui",
+      "where": "controls[2].ui and api; Risk assessment: Security & identity; Governance controls table",
       "type": "absence",
-      "claim": "No admin UI for the organisation's Exchange Online LDAP directory configurations is documented.",
+      "claim": "No admin control governing whether users may add their own LDAP directories in new Outlook for Windows is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Add-LdapDirectory new Outlook admin center LDAP directory configurations. Read Add/Get/Set/Remove-LdapDirectory references and new Outlook policy management; no admin UI for these stored configurations is documented.",
+      "quote": "Searched: new Outlook LDAP directory admin policy disable restrict user added directories UI; \"LDAP\" \"new Outlook for Windows\" \"directory\". Read policy-management guidance, Windows release notes, Set-OwaMailboxPolicy and Set-SmimeConfig; no LDAP-specific admin switch found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[1].note; Governance controls; Open questions",
+      "where": "controls[2].note; Governance controls table",
       "type": "absence",
-      "claim": "The LDAP cmdlet references do not identify which Outlook clients read the organisation configurations or connect them to new Outlook S/MIME lookup.",
+      "claim": "Set-OwaMailboxPolicy and Set-SmimeConfig list no LDAP parameter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Add-LdapDirectory new Outlook admin center LDAP directory configurations. Read all four LDAP references and Windows release notes; the references describe storage and connection settings without naming consuming Outlook clients.",
+      "quote": "Searched: new Outlook LDAP directory admin policy disable restrict user added directories UI. Fetched Set-OwaMailboxPolicy and Set-SmimeConfig and searched their full text for LDAP; neither reference contains it.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "controls[2].ui and controls[2].api; Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "No admin UI or API specifically allowing, limiting or disabling user-added LDAP directories in new Outlook for Windows is documented.",
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "LDAP lookup is an included option inside new Outlook under the product's existing desktop-app entitlement.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook LDAP disable policy administrator; new Outlook Windows LDAP directory S/MIME settings disable admin policy. Read policy management, Set-OwaMailboxPolicy, Set-SmimeConfig and LDAP references; no user-added-directory switch or allowlist was documented.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[2].note",
-      "type": "absence",
-      "claim": "Set-OwaMailboxPolicy and Set-SmimeConfig list no LDAP parameter.",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Licences; rationale: cost",
+      "type": "licensing",
+      "claim": "Single-account organisational use of new Outlook requires a plan including desktop Microsoft 365 apps.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: both fetched reference texts for LDAP, ldap and directory. No LDAP parameter appeared in Set-OwaMailboxPolicy or Set-SmimeConfig; Set-SmimeConfig's directory mention concerns retrieving a sender certificate, not an LDAP setting.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Governance guidance: Before rollout; Governance controls",
-      "type": "command",
-      "claim": "Get-LdapDirectory -Organization <tenant> returns the organisation's LDAP directory configurations in Exchange Online PowerShell.",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Licences; rationale: cost",
+      "type": "licensing",
+      "claim": "Once an account with a qualifying desktop-app licence is present, secondary accounts may use licences such as Business Basic or E1.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-ldapdirectory?view=exchange-ps",
-      "quote": "Get-LdapDirectory -Organization contoso.onmicrosoft.com\nThis example returns all LDAP directories that are configured for the contoso.onmicrosoft.com organization.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "Set-LdapDirectory modifies LDAP directory configurations stored for the organisation in Exchange Online.",
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Users with Microsoft 365 frontline licences must use the web and mobile versions of Outlook.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-ldapdirectory?view=exchange-ps",
-      "quote": "This cmdlet is available only in the cloud-based service. ... Use the Set-LdapDirectory cmdlet to modify LDAP directory configurations.",
-      "severity": "minor",
-      "fix": "Add the Set-LdapDirectory reference https://learn.microsoft.com/powershell/module/exchangepowershell/set-ldapdirectory?view=exchange-ps to sources."
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook?\nNo. ... Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 41,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "Remove-LdapDirectory removes LDAP directory configurations stored for the organisation in Exchange Online.",
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence or price specific to LDAP certificate lookup in new Outlook.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/remove-ldapdirectory?view=exchange-ps",
-      "quote": "This cmdlet is available only in the cloud-based service. ... Use the Remove-LdapDirectory cmdlet to remove LDAP directory configurations.",
-      "severity": "minor",
-      "fix": "Add the Remove-LdapDirectory reference https://learn.microsoft.com/powershell/module/exchangepowershell/remove-ldapdirectory?view=exchange-ps to sources."
+      "source": null,
+      "quote": "Searched: new Outlook LDAP certificate lookup licensing price meter. Read Understand licensing in new Outlook for Windows and both Windows release-note pages; no LDAP-specific licence or price found.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 42,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter for LDAP certificate lookup in new Outlook.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook LDAP certificate lookup licensing price meter. Read Understand licensing in new Outlook for Windows and both Windows release-note pages; no LDAP certificate-lookup meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Indirect costs; Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "S/MIME requires certificates for the organisation's users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "Each user in your organization requires their own certificate that's issued for the purposes of signing and encryption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "The Exchange Online S/MIME configuration guide requires publishing users' public X.509 certificates to Microsoft 365 before sending S/MIME-protected messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "Before anyone can send S/MIME-protected messages in Exchange Online, you need to set up and configure the appropriate certificates for each user and publish their public X.509 certificates to Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Prerequisites",
+      "type": "applicability",
+      "claim": "The Exchange Online scenario requires organisational S/MIME configuration and user certificates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "As an Exchange Online admin, you can enable S/MIME-based security for the mailboxes in your organization. ... Set up and publish S/MIME certificates. ... Configure email clients to use S/MIME.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "Governance controls",
       "type": "role",
-      "claim": "Running the Exchange cmdlets requires assigned permissions; the references point to a permissions lookup rather than naming a particular role.",
+      "claim": "Running the Exchange cmdlets requires assigned permissions, and the references direct administrators to Find the permissions required to run any Exchange cmdlet rather than prescribing a role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
       "quote": "You need to be assigned permissions before you can run this cmdlet. ... To find the permissions required to run any cmdlet or parameter in your organization, see Find the permissions required to run any Exchange cmdlet.",
@@ -493,48 +531,81 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Governance controls",
+      "n": 47,
+      "where": "Governance guidance: Before rollout; Governance controls",
       "type": "command",
-      "claim": "The Set-OwaMailboxPolicy reference says SMimeEnabled is functional only in Exchange Server 2010, so it is not a usable Exchange Online switch here.",
+      "claim": "Get-LdapDirectory -Organization <tenant> in Exchange PowerShell returns the organisation's configured LDAP directories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-ldapdirectory?view=exchange-ps",
+      "quote": "Get-LdapDirectory -Organization contoso.onmicrosoft.com\nThis example returns all LDAP directories that are configured for the contoso.onmicrosoft.com organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Set-LdapDirectory modifies organisation-level LDAP directory configurations in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-ldapdirectory?view=exchange-ps",
+      "quote": "This cmdlet is available only in the cloud-based service. ... Use the Set-LdapDirectory cmdlet to modify LDAP directory configurations. ... The Organization parameter specifies your organization where the LDAP directory configuration is stored",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Remove-LdapDirectory removes organisation-level LDAP directory configurations in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/remove-ldapdirectory?view=exchange-ps",
+      "quote": "This cmdlet is available only in the cloud-based service. ... Use the Remove-LdapDirectory cmdlet to remove LDAP directory configurations. ... This example removes the LDAP directory configuration named FabrikamLdap from the contoso.onmicrosoft.com organization configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The OWACheckCRLOnSend parameter's own description refers to Outlook on the web rather than explicitly describing new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
+      "quote": "The OWACheckCRLOnSend parameter specifies how the certificate revocation list (CRL) check is enforced when an email message is sent in Outlook on the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls: Set-OwaMailboxPolicy -SMimeEnabled",
+      "type": "applicability",
+      "claim": "The Set-OwaMailboxPolicy reference says SMimeEnabled is functional only in Exchange Server 2010, so it is not a usable switch for this Exchange Online feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
       "quote": "### -SMimeEnabled\nApplicable: Exchange Server 2010, Exchange Server 2013, Exchange Server 2016, Exchange Server 2019, Exchange Server SE\nThis parameter is functional only in Exchange Server 2010.",
       "severity": "minor",
-      "fix": "Add to that bullet: 'Microsoft's Map classic Outlook policies to new Outlook page nevertheless recommends Set-OwaMailboxPolicy with SMimeEnabled for new Outlook, which conflicts with the cmdlet reference.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook. Keep the reference's limitation and do not present the parameter as a verified Exchange Online switch."
+      "fix": "Replace the bullet with: 'The Set-OwaMailboxPolicy reference says -SMimeEnabled is functional only in Exchange Server 2010. Microsoft's Map classic Outlook policies to new Outlook page nevertheless recommends that parameter for new Outlook S/MIME; these sources disagree, so do not treat it as a confirmed LDAP-directory switch.' Add https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook to sources."
     },
     {
-      "n": 44,
-      "where": "Open questions: GCC",
-      "type": "absence",
-      "claim": "A GCC-specific rollout date for this capability is not established by the cited standard and Targeted Release notes.",
+      "n": 52,
+      "where": "Governance guidance: Before rollout, CRL-check bullet",
+      "type": "command",
+      "claim": "Set-SmimeConfig -OWACheckCRLOnSend $true blocks signed or encrypted sends when the CRL distribution point cannot be reached.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook Windows LDAP directory GCC release notes rollout date. Read both cited release notes, roadmap and Government Cloud release-note search excerpts; October 30, 2026 in Government Cloud notes lists only various fixes, not an LDAP rollout date.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Scope: Not covered",
-      "type": "record",
-      "claim": "This roadmap item does not mention classic Outlook for Windows or Outlook mobile.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"title\": \"Outlook: LDAP directory support for S/MIME in New Outlook\"; \"platforms\": [\"Desktop\"]; \"#newoutlookforwindows\"",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
+      "quote": "$true: When the CRL distribution point is inaccessible, Outlook on the web displays a warning dialog box and prevents signed or encrypted messages from being sent.",
+      "severity": "minor",
+      "fix": "Replace the bullet with: 'Decide whether to set Set-SmimeConfig -OWACheckCRLOnSend $true in Exchange Online PowerShell. The reference documents blocked signed or encrypted sends in Outlook on the web when the CRL distribution point is inaccessible; confirm its behaviour for LDAP-fetched certificates in new Outlook before relying on it.'"
     }
   ],
   "precheck": {
-    "at": "2026-12-06T07:04:42.054Z",
+    "at": "2026-12-06T09:30:07.853Z",
     "summary": {
-      "links": 9,
-      "unreachable": 0,
+      "links": 12,
+      "unreachable": 11,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -545,43 +616,58 @@
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-ldapdirectory?view=exchange-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/get-ldapdirectory?view=exchange-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-ldapdirectory?view=exchange-ps",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/remove-ldapdirectory?view=exchange-ps",
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/device-security/certificates/s-mime",
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -590,21 +676,28 @@
         "side": "api",
         "governs": "Whether signed or encrypted messages are blocked when the certificate revocation list cannot be reached",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-SmimeConfig",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which LDAP directory configurations are stored for the organisation in Exchange Online",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-ldapdirectory?view=exchange-ps",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-LdapDirectory",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-06",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }
