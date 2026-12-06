@@ -161,18 +161,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 99 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
+  status: "held"
+  date: "2026-12-06"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 96
+  claims: 99
+  confirmed: 97
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "ba9e1eeb254e5b7cae80a275f98c3266"
 ---
 
@@ -282,9 +284,14 @@ cost: Variable. The meter is Copilot Credits, billed to an Azure subscription fo
 impact: Medium. Users without a Microsoft Copilot licence, SharePoint and Copilot administrators and the finance owner of the Azure subscription notice it; licensed users are not metered for interactive SharePoint agent use.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].ui; Governance guidance: Before rollout; Governance controls table / admin-path: Agent blocking is reached through Microsoft 365 admin center > Copilot Control System > Agents. | Found: under the Agents section of Microsoft 365 admin center ... with the ability to view details and block or unblock any agent for use in Microsoft Copilot | Fix: Replace controls[2].ui.path with 'Agents > All agents > agent > Block' and controls[2].ui.docs with 'https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions'. Replace the Before rollout instruction with 'Check Agents > All agents in the Microsoft 365 admin center for agents you would block.' The already-cited agent-actions page documents this route and Unblock as the alternative. | Source: https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance guidance: Before rollout; Governance controls table / admin-path: The cited SharePoint page places agent blocking in the Agents section of the Copilot Control System. | Found: in the Microsoft 365 admin center, under the Agents section of the Copilot Control System ... with the ability to view details and block or unblock any agent | Fix: Add to controls[2].note: "Microsoft also documents the full route Microsoft 365 admin center > Agents > All agents > agent > Block or Unblock at https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions." This already-cited page supplies the current, fuller navigation. | Source: https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint
-- [contradicted, minor] Governance guidance: Before rollout; After rollout / consistency: Every checklist control-management instruction has a matching controls-table row. | Found: Create a security group per business unit ... name an owner ... Confirm ... who holds the Owner or Contributor role ... remove users who no longer need metered access. The table covers billing-policy group selection, not group creation, ownership, membership or Azure role assignments. | Fix: Remove the checklist instruction to create a security group and name its owner. Narrow the Azure prerequisite check to 'Confirm the Azure subscription and resource group.' Narrow the after-rollout instruction to 'Compare credits per agent with the group that uses it.' These remove unmatched control-management steps without adding rows.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: User scoping is reached through Copilot > Cost management > Classic Billing & usage > Billing policies > Add a billing policy > Choose users. | Found: go to Copilot > Cost management ... select Classic Billing & usage. ... On the Billing policies tab, select Add a billing policy. ... On the Choose users page, select All users or a Specific group. | Fix: Extend controls[0].ui.path to 'Copilot > Cost management > Classic Billing & usage > Billing policies > Add a billing policy > Billing details > Choose users > Specific group'. Keep the note naming All users as the alternative; the intervening billing fields and Next buttons remain procedural details. | Source: https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot
+- [supported, minor] controls[2].note; Governance guidance: At rollout; Governance controls table / applicability: Blocking an agent created in SharePoint affects only its availability in Copilot Chat. | Found: However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat. | Fix: Narrow the note and At rollout reminder to 'Blocking a legacy .agent file agent affects Copilot Chat only, not OneDrive, SharePoint or Teams.' Cite https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint for that wording. The agent-actions page still gives the broader SharePoint wording, but https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents says upgraded agents use Agent Builder, and agent-actions says blocking Agent Builder agents affects other host products too. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
+- [supported, minor] controls[4].ui; Governance controls table / admin-path: A Copilot credit policy is created through Copilot > Billing & usage > Pay-as-you-go services > Microsoft Copilot Chat > Copilot credit policies > Create a Copilot credit policy. | Found: go to Copilot > Billing & usage. ... select Microsoft Copilot Chat. ... In the Copilot credit policies section, select Create a Copilot credit policy. ... Under Scope, select the user groups that this policy applies to. | Fix: Append '> Scope' to controls[4].ui.path so the group-scoping route ends at the control rather than the policy-creation entry point. | Source: https://learn.microsoft.com/copilot/implement/copilot-capacity-packs
+- [supported, minor] controls[6].ui; Governance controls table / admin-path: Azure subscription budgets are reached through the selected scope > Monitoring > Budgets. | Found: change the scope to select the subscription that is being used for agents in SharePoint. ... You can quickly create a budget under Monitoring > Budgets for your selected scope. ... Select Alert conditions | Fix: Extend controls[6].ui.path to 'scope > Monitoring > Budgets > Add > Alert conditions'. The existing tutorial-acm-create-budgets source documents Add, and the row's SharePoint source documents Alert conditions. | Source: https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing
+- [contradicted, minor] Governance guidance: Before rollout; After rollout / consistency: The checklist's group creation, ownership, membership and Azure-role checks have matching controls-table rows. | Found: Create a security group per business unit ... name an owner ... Confirm ... who holds the Owner or Contributor role ... remove users who no longer need metered access. The table covers billing-policy group selection, not group administration or Azure role assignments. | Fix: Remove the checklist bullet 'Create a security group per business unit that will use metered agents, and name an owner who answers for its membership.' Replace the Azure check with 'Confirm the Azure subscription and resource group.' Replace the After rollout comparison bullet with 'Compare credits per agent with the group that uses it.' Do not add control rows.
 -->

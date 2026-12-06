@@ -46,6 +46,9 @@ sources:
   - title: "SharePoint and OneDrive unmanaged device access controls"
     url: "https://learn.microsoft.com/sharepoint/control-access-from-unmanaged-devices"
     kind: "learn"
+  - title: "Web.RequestAccessEmail Property"
+    url: "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.requestaccessemail"
+    kind: "learn"
   - title: "Whether OneDrive users can send access requests to the OneDrive owner (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant"
     kind: "learn"
@@ -99,19 +102,23 @@ changes:
     note: "New briefing: redesigned Access Denied page on the web, with the site and OneDrive access request settings and audit events that govern the request flow."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: approval roles now note the Owners group needs Full Control of the Access Requests list; replaced the unsupported autonomy statement and impact rationale; removed the Check User Access checklist step; linked the CSOM reference."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 66 statements contradicted, 2 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 52
+  claims: 66
+  confirmed: 64
   unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "eb2fc9d1c49ddc4c9deb0d7f41d47b4e"
+  contradicted: 0
+  attempts: 2
+  hash: "15f72bf7c4976891be658ac9a8858a80"
 ---
 
 ## What's changing
@@ -132,13 +139,13 @@ The page is also a reminder of a setting many tenants never look at. Whether a p
 
 **Data exposure**
 - No change documented: the roadmap item describes a visual refresh and no source says the page grants or reveals anything new. Access still depends on site and item permissions.
-- A request, once approved, grants access. Who may approve on a SharePoint site is documented: people who are not site admins or members of the site's Owners group cannot process the **Access Requests** list.
+- A request, once approved, grants access. Who may approve on a SharePoint site is documented: only site admins or members of the site's Owners group can process requests in the **Access Requests** list; the Owners group must also have Full Control permissions to that list ([Errors when you process a pending request](https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-approval-failed)).
 
 **Security & identity**
 - No change documented. The page appears after permission checks fail; nothing in the sources says it alters sign-in or Conditional Access behaviour.
 
 **Autonomy & actions**
-- No change: the page acts only when a person chooses to send a request.
+- No change to autonomous actions is documented: the roadmap describes a visual refresh of the access-request experience.
 
 **Change & support**
 - Where the new page appears, users see new illustrations and wording on a page they already know, and may call the helpdesk or doubt the page is genuine. Update screenshots and support articles.
@@ -159,7 +166,7 @@ The page is also a reminder of a setting many tenants never look at. Whether a p
 - **Platforms:** Web.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the roadmap record lists them.
 - **Release phase:** General Availability and Targeted Release.
-- **Roles today:** a site collection administrator enables access requests for a site; site admins and members of the site's Owners group process them. Running `Set-SPOTenant` needs a SharePoint Online administrator.
+- **Roles today:** a site collection administrator enables access requests for a site; only site admins or members of the site's Owners group can process requests in the Access Requests list; the Owners group must also have Full Control permissions to that list. Running `Set-SPOTenant` needs a SharePoint Online administrator.
 - **Support tools:** Microsoft 365 administrators can run the **Check User Access** diagnostic for users who see access errors; it isn't available for GCC High or DoD.
 
 ## Governance guidance
@@ -170,8 +177,7 @@ The page is also a reminder of a setting many tenants never look at. Whether a p
 - Identify sites holding sensitive content and confirm with their owners whether **Allow access requests** should stay on.
 
 ### At rollout
-- Tell site owners that the request page has changed, and remind them that only site admins and Owners group members can approve them.
-- Route users who report unexpected access errors to the **Check User Access** diagnostic in the Microsoft 365 admin center, outside GCC High and DoD.
+- Tell site owners that the request page has changed, and remind them that only site admins or members of the site's Owners group can process requests in the Access Requests list; the Owners group must also have Full Control permissions to that list.
 
 ### After rollout
 - Search the audit log in the Microsoft Purview portal for `AccessRequestCreated`, `AccessRequestAccepted` and `AccessRequestDenied` to see whether request volume changes.
@@ -193,7 +199,7 @@ The page is also a reminder of a setting many tenants never look at. Whether a p
 
 Microsoft Learn documents no setting that turns the redesigned page on or off, at the time of writing (December 2026). The rows above govern the request flow the page leads to, not its design.
 
-The site-level **Allow access requests** setting is set inside each site by its owners, not from the SharePoint admin center. The `Set-SPOSite` reference documents no access request parameter at the time of writing; the SharePoint client object model reference lists a `Web.RequestAccessEmail` property without describing its effect.
+The site-level **Allow access requests** setting is set inside each site by its owners, not from the SharePoint admin center. The `Set-SPOSite` reference documents no access request parameter at the time of writing; the SharePoint client object model reference lists a [`Web.RequestAccessEmail`](https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.requestaccessemail) property without describing its effect.
 
 For OneDrive, `-ODBAccessRequests` takes **On**, **Off** or **Unspecified**; **Unspecified** lets each OneDrive owner enable or disable access requests on their own OneDrive.
 
@@ -207,18 +213,15 @@ For OneDrive, `-ODBAccessRequests` takes **On**, **Off** or **Unspecified**; **U
 <!-- rationale
 risk: Low. The roadmap item describes a visual refresh of an existing page; no source says it changes who can see content or who can request access.
 cost: Low. The OneDrive service description lists sharing and collaboration features in every plan family; the only cost the sources show is helpdesk and communication time.
-impact: Medium. Anyone who follows a link to an item they lack permission for sees the new page, and site and OneDrive owners field the requests it sends.
+impact: Medium. The roadmap describes a visual refresh of the web experience for requesting access to files, sites and meeting recordings. Site and OneDrive owners may need to handle more requests.
 -->
 
 <!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Scope: Roles today; Governance guidance: At rollout / role: Site admins and members of the site's Owners group can process and approve requests in the Access Requests list. | Found: For users who are members of the Owners group for the site, an another requirement is that the Owners group must have Full Control permissions to access the Access Requests list. | Fix: Qualify the approval-role statements in Risk assessment, Scope and At rollout: 'Only site admins or members of the site's Owners group can process requests in the Access Requests list; the Owners group must also have Full Control permissions to that list.' Cite https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-approval-failed. | Source: https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-approval-failed
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The page acts only when a person chooses to send a request. | Found: Searched: SharePoint Access Denied page redesign request automatically user sends request behavior permissions Conditional Access. Read roadmap, request-access-to-resource and Microsoft Support's Set up and manage access requests; none establishes this exclusive behaviour for the redesigned page. | Fix: Replace the bullet with 'No change to autonomous actions is documented: the roadmap describes a visual refresh of the access-request experience.'
+- [unsupported, blocker] summary / date: The feature launched in May CY2026. | Found: Searched: "Modernized Access Denied Web Experience" "May"; read roadmap record and cited access-request troubleshooting pages. The record has targetDate May CY2026 and status Launched, but no actual launch date; no matching Microsoft passage established the launch month. | Fix: Replace 'Launched May CY2026.' with 'Roadmap status: Launched; target date: May CY2026.' The record states a target date, not when launch actually occurred.
+- [unsupported, major] Why it matters: second paragraph / behaviour: The redesign makes the request button clearer. | Found: Searched: "Access Denied" "redesigned" "button"; Microsoft 365 "Access Denied" "Fluent". Read roadmap and access-request troubleshooting. The record promises clearer messaging but does not describe a changed or clearer request button. | Fix: Replace 'A clearer request button means more requests reach owners on sites where requests are allowed' with 'Clearer messaging may lead more people to request access on sites where requests are allowed'. This preserves the analysis without inventing a button change.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Roles today / role: A site collection administrator enables access requests for a site. | Found: You must be a site collection administrator to enable this feature. | Fix: Attribute the statement to the troubleshooting page and report the other source: 'The Learn troubleshooting article requires a site collection administrator to enable access requests; Microsoft Support also documents site owners configuring the feature.' Cite https://support.microsoft.com/en-us/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3. | Source: https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-access-to-resource
-- [supported, minor] controls[1].note; Governance controls / role: Site owners can configure the site's access-request feature inside the site. | Found: Site owners can set up the access request feature so that it sends them an email when someone requests access to a site. | Fix: Add https://support.microsoft.com/en-us/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3 to sources and cite it beside the site-owner configuration statement. | Source: https://support.microsoft.com/en-us/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3
-- [supported, minor] Governance controls / behaviour: The CSOM reference lists a writable Web.RequestAccessEmail string property without describing its effect. | Found: [Microsoft.SharePoint.Client.Remote] public string RequestAccessEmail { get; set; } | Fix: Cite https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.requestaccessemail and add it to sources. | Source: https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.requestaccessemail
-- [unsupported, minor] rationale: impact / behaviour: Anyone following a link to an item they lack permission for sees the new page. | Found: Searched: SharePoint Access Denied page redesign request automatically user sends request behavior permissions Conditional Access. Read roadmap and access-denied troubleshooting; the roadmap names files, sites and recordings but does not establish universal coverage of denied links. | Fix: Replace the impact rationale with 'Medium. The roadmap describes a visual refresh of the web experience for requesting access to files, sites and meeting recordings. Site and OneDrive owners may need to handle more requests.'
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells readers to use Check User Access, but the controls table has no row for that diagnostic. | Found: Route users who report unexpected access errors to the Check User Access diagnostic ... Table rows cover the redesign switch, SharePoint access requests, OneDrive access requests and audit search, not the diagnostic. | Fix: The At rollout instruction to route users to Check User Access has no controls-table row. Remove that checklist bullet; retain the verified diagnostic information in Scope.
+- [supported, minor] controls[1].note; Governance controls / role: Site owners configure the access-request setting inside the site. | Found: Site owners can set up the access request feature so that it sends them an email when someone requests access to a site. | Fix: Add https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3 to sources and cite it for the site-owner configuration statement. | Source: https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3
+- [supported, minor] Risk assessment: Data exposure; Scope: Roles today; Governance guidance / role: Only site admins or members of the site's Owners group can process requests in the Access Requests list. | Found: These issues occur because the affected users are not site admins (previously called site collection administrators) or members of the Owners group for the site. Only users with these specific permissions can process requests to the Access Requests list. | Fix: Keep the troubleshooting page's role statement, but append: 'Microsoft Support also lists SharePoint administrators in Microsoft 365 among the roles permitted to use the Access Requests page.' Cite https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3, which states that additional role. | Source: https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-approval-failed
 -->

@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "add-on"
-  notes: "The roadmap item says it is available to Microsoft 365 Copilot (Premium) users. The service description says a Microsoft 365 Copilot licence is required, and the licence options page lists Microsoft Copilot as an add-on in GCC High for eligible plans. No price is published on those pages."
+  notes: "The roadmap item says it is available to Microsoft 365 Copilot (Premium) users. The service description says a Microsoft 365 Copilot licence is required. The licensing page says Microsoft Copilot is an add-on for eligible US Government subscription plans, and that Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription. No price is published there."
 audiences: ["m365-admin","service-owner","end-user","change-adoption"]
 tags: ["m365-copilot","powerpoint","microsoft-365-apps","licensing","gcc-high"]
 sources:
@@ -28,7 +28,7 @@ sources:
   - title: "Microsoft Copilot (service description)"
     url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
     kind: "learn"
-  - title: "License options for Microsoft Copilot"
+  - title: "What you need to use Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
     kind: "learn"
   - title: "Understand Microsoft U.S. government cloud environments for Microsoft 365 and Microsoft Copilot"
@@ -39,6 +39,9 @@ sources:
     kind: "learn"
   - title: "Assign Microsoft 365 licenses to user accounts with PowerShell"
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
+    kind: "learn"
+  - title: "user: assignLicense"
+    url: "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0"
     kind: "learn"
 videos: []
 related: ["m365-copilot-edit-your-document-with-copilot-in-powerpoint-in-government-clouds"]
@@ -56,7 +59,7 @@ controls:
     note: "Requires at least License Administrator or User Administrator. The service description says a Microsoft 365 Copilot licence is required to access this feature."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-20"
+updated: "2026-12-06"
 roadmapModified: "2026-10-19T23:15:15"
 changes:
   - date: "2026-11-20"
@@ -67,19 +70,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected the licensing statements to match the updated What you need to use Microsoft Copilot page, which no longer lists eligible plans; removed the group-membership check from Before rollout."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 62
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "2bb0ba7455993cb9906c79ece10e14ef"
+  contradicted: 0
+  attempts: 0
+  hash: "91a0ab68404ae3aa49d406ea1a749361"
 ---
 
 ## What's changing
@@ -116,9 +123,9 @@ The main practical risk is a mismatch of expectations: the roadmap says Rolling 
 
 ## Cost and licensing
 
-The roadmap item says the capability is available to Microsoft 365 Copilot (Premium) users. The Microsoft Copilot service description says, for the row this item most likely matches, that a Microsoft 365 Copilot licence is required to access the feature, and describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites. The licence options page says Microsoft Copilot is available as an add-on in GCC, GCC High and DoD for the plans it lists.
+The roadmap item says the capability is available to Microsoft 365 Copilot (Premium) users. The Microsoft Copilot service description says, for the row this item most likely matches, that a Microsoft 365 Copilot licence is required to access the feature, and describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites. The licensing page, What you need to use Microsoft Copilot, says Microsoft Copilot is available as an add-on for eligible US Government subscription plans. Microsoft 365 Copilot can also be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they use Copilot.
 
-The licence options page lists eligible plans and no price, and neither it nor the roadmap item names a separate meter or charge for this capability. Indirect costs are admin time to assign licences, user training and the review of generated slides.
+The licensing page publishes no price, and neither it nor the roadmap item names a separate meter or charge for this capability. Indirect costs are admin time to assign licences, user training and the review of generated slides.
 
 ## Scope
 
@@ -133,7 +140,7 @@ The licence options page lists eligible plans and no price, and neither it nor t
 
 ### Before rollout
 - Check the Microsoft Copilot service description and Message center for the GCCH status of Edit with Copilot, since it conflicts with the roadmap's Rolling out status.
-- Review current Copilot licence assignments in the Microsoft 365 admin center under Billing > Licenses, then select the Microsoft 365 Copilot product. For group-based assignments, inspect the group's members under Teams & groups > Active teams & groups.
+- Review current Copilot licence assignments in the Microsoft 365 admin center under Billing > Licenses, then select the Microsoft 365 Copilot product.
 
 ### At rollout
 - Assign the Microsoft 365 Copilot licence to pilot users through Billing > Licenses > product > Assign licenses. To remove it, select the product, tick the users or groups and select Unassign licenses.
@@ -167,16 +174,6 @@ Microsoft Learn documents no separate tenant switch for this capability at the t
 
 <!-- rationale
 risk: Medium. Copilot rewrites and generates slide content in users' decks, and the one control read that governs access is Copilot licence assignment; the roadmap and the service description disagree on availability in GCC High.
-cost: Medium. Microsoft documents Microsoft Copilot as an add-on licence in GCC High for eligible plans, so each user needs one; the pages read publish no price and no separate meter for this capability.
+cost: Medium. Microsoft documents Microsoft Copilot as an add-on for eligible US Government subscription plans, so each user needs a licence; the pages read publish no price and no separate meter for this capability.
 impact: Medium. Licensed Copilot users in GCC High tenants who build or revise decks will notice it; users without the licence will not, and Microsoft has not stated a default.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The licence options page lists eligible prerequisite plans for purchasing Microsoft Copilot in GCC, GCC High and DoD. | Found: You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. The Copilot experiences available to each user depend on the Microsoft 365 apps and services license. | Fix: Remove the statements that the licence options page lists eligible plans and GCC/GCC High/DoD plan lists. Replace them with: 'The updated licensing page says Microsoft Copilot is available as an add-on for eligible US Government subscription plans. Microsoft 365 Copilot can also be purchased without a qualifying Microsoft 365 subscription; users need licenses for the Microsoft 365 apps and services where they use Copilot.' Apply this wording to licensing.notes, Cost and licensing and the cost rationale. Rename this source to 'What you need to use Microsoft Copilot'. The live page updated December 4 has no eligible-plan table; search excerpts still show the superseded table. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: Microsoft Copilot is available as an add-on for eligible government subscription plans. | Found: Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans. | Fix: Keep the add-on model, but add to licensing.notes and Cost and licensing: 'The updated licensing page also says Microsoft 365 Copilot can be purchased without a qualifying Microsoft 365 subscription; users still need licenses for the Microsoft 365 apps and services where they use Copilot.' | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
-- [supported, minor] Governance controls: licence-removal roles / role: License Administrator is a supported role for unassigning licences. | Found: Add or remove licenses for the user to enable or disable their use of Microsoft cloud offerings ... The following least privileged roles are supported for this operation: Directory Writers; License Administrator; User Administrator | Fix: Add https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0 to sources as 'user: assignLicense'; its supported delegated roles explicitly include License Administrator and User Administrator for adding or removing licences. | Source: https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the governance checklist tells readers to inspect appears in the controls table. | Found: Checklist: 'For group-based assignments, inspect the group's members under Teams & groups > Active teams & groups.' The sole table row governs licence assignment, not group membership. | Fix: Remove 'For group-based assignments, inspect the group's members under Teams & groups > Active teams & groups.' from Before rollout; this separate group-membership check has no controls-table row.
 -->

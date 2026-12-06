@@ -4,7 +4,7 @@ slug: "microsoft-teams-teams-phone-device-user-multi-line"
 roadmapId: 553590
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Teams Phone Android desk phones can now make and receive calls on a user's alternate (multi-line) numbers. Nothing changes until an administrator assigns alternate lines; each one needs its own number-level policies and emergency location."
+summary: "Teams Phone Android desk phones can now make and receive calls on a user's alternate (multi-line) numbers. Nothing changes until an administrator assigns alternate lines; applicable policies are assigned per number, without fallback to user policies."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC"]
@@ -85,19 +85,23 @@ changes:
     note: "New briefing: multi-line calling on Teams Phone Android devices, with alternate line assignment, number-level policies and emergency location controls."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: applicable policies are assigned per number without fallback to user policies, and Emergency Call Routing and Online Voice Routing policies are required for Direct Routing alternate numbers. Removed the alternate number filter checklist step."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 79 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 66
-  unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "845b1227092153aea7ded7f27ef07ef7"
+  claims: 79
+  confirmed: 78
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "b228d659f693cf966fe4fcf9ba91b167"
 ---
 
 ## What's changing
@@ -110,7 +114,7 @@ The roadmap item is **Launched**, General Availability, with a target of April C
 
 ## Why it matters
 
-For telephony owners this turns a desk phone into the place where one person answers for several departments, regions or roles. The work is in the number assignment, not the device: each alternate line carries its own dial plan, caller ID, voice routing and emergency policies, and these do not inherit from the user. A Direct Routing alternate line with no Online Voice Routing Policy fails to place or receive calls, and an emergency location that does not match the number's country undermines emergency call handling.
+For telephony owners this turns a desk phone into the place where one person answers for several departments, regions or roles. The work is in the number assignment, not the device: applicable dial plan, caller ID, voice routing and emergency policies are assigned at number level, and these do not inherit from the user. A Direct Routing alternate line with no Online Voice Routing Policy fails to place or receive calls, and an emergency location that does not match the number's country undermines emergency call handling.
 
 If nobody acts, nothing changes: users see extra lines on their phone only after an administrator assigns alternate numbers to them. Expect support questions about shared voicemail and call forwarding, which apply across all of a user's lines.
 
@@ -161,7 +165,6 @@ Indirect costs are the numbers themselves, from whichever connectivity provider 
 - Tell users that voicemail and forwarding are shared across lines and that SIP phones and Teams mobile cannot dial out on alternate lines.
 
 ### After rollout
-- Review alternate numbers with the Alternate number filter under Users > Manage users or Voice > Phone Numbers.
 - Check number-level policies with Get-CsPhoneNumberPolicyAssignment after any number change, because changing or unassigning an alternate number removes its policies.
 - Re-check alternate lines after licence removals, number ports or usage location changes, which remove the primary line and all alternate lines.
 
@@ -189,15 +192,17 @@ Assigning an alternate number is what gives a user multi-line on their device. A
 - Which certified Android phone models beyond the Poly, Yealink and Audiocodes app build named in the release notes support multi-line?
 
 <!-- rationale
-risk: Low. Users only get extra lines when an administrator assigns them, but number-level policies do not fall back to the user's policies, so emergency and routing policies must be set per alternate number.
+risk: Low. Users only get extra lines when an administrator assigns them, but number-level policies do not fall back to the user's policies, so Emergency Call Routing Policy and Online Voice Routing Policy are required for Direct Routing alternate numbers.
 cost: Low. Alternate lines have the same licensing requirements as the user's primary number (Teams Phone, with Calling Plan for Calling Plan numbers); the cost the sources show is admin time and any numbers you acquire.
 impact: Low. Only users an administrator gives alternate lines, and who use a Teams Phone Android device, notice a change.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary; Why it matters; rationale: risk / applicability: Emergency and routing policies must be set for every alternate number, irrespective of its connectivity type. | Found: Emergency Call Routing Policy | Required for alternate phone numbers with Direct Routing. Online Voice Routing Policy | Required for alternate phone numbers with Direct Routing. Select None to leave a specific policy unassigned. | Fix: Replace the summary's final clause with 'applicable policies are assigned per number, without fallback to user policies'. Replace 'each alternate line carries its own dial plan, caller ID, voice routing and emergency policies' with 'applicable dial plan, caller ID, voice routing and emergency policies are assigned at number level'. In the risk rationale, replace 'emergency and routing policies must be set per alternate number' with 'Emergency Call Routing Policy and Online Voice Routing Policy are required for Direct Routing alternate numbers'. Keep the emergency-location requirement and the existing Direct Routing-specific checklist instruction. Source: https://learn.microsoft.com/microsoftteams/multi-line. | Source: https://learn.microsoft.com/microsoftteams/multi-line
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Multi-line makes no change to data reach. | Found: Searched: Teams Phone alternate lines data access unified voicemail call history multi-line. Opened https://learn.microsoft.com/microsoftteams/multi-line and the Teams Calling features page. They document shared history and voicemail, not an assurance that data reach is unchanged. | Fix: Remove 'No change to data reach:' and retain the documented statement about shared call history and voicemail. No Microsoft passage read establishes the broader assurance.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to review alternate numbers with a filter that has no corresponding controls-table row. | Found: Review alternate numbers with the Alternate number filter under Users > Manage users or Voice > Phone Numbers. The table's three rows cover number assignment, number-level policy assignment and emergency location assignment, not the inventory filter. | Fix: Remove the 'Review alternate numbers with the Alternate number filter under Users > Manage users or Voice > Phone Numbers' bullet from the After rollout checklist; it names an inventory control with no table row. Do not add a control row as part of this correction.
+- [supported, minor] Scope: Tooling; Governance controls / availability: Microsoft Graph does not yet support multi-line management, leaving Teams PowerShell and Teams admin center as the management options. | Found: **Not yet Supported.** Multi-line management via Graph API isn't yet available; admins must use PowerShell or TAC to manage alternate phone numbers. | Fix: Replace both categorical Graph statements with: 'The multi-line Learn page says Graph management is not yet supported. However, the Graph v1.0 assignNumber reference documents assignmentCategory, and its enumeration includes alternate; Microsoft documentation therefore disagrees about alternate-number assignment through Graph.' Cite https://learn.microsoft.com/graph/api/teamsadministration-numberassignment-assignnumber?view=graph-rest-1.0 and https://learn.microsoft.com/graph/api/resources/enums-teamsadministration?view=graph-rest-1.0 alongside the existing multi-line page. Do not add an unverified claim about Graph policy management. | Source: https://learn.microsoft.com/microsoftteams/multi-line
+- [supported, minor] Cost and licensing; rationale: cost / cost: Number acquisition uses the chosen PSTN provider's licensing or service agreement, which is a cost consideration alongside administration. | Found: PSTN access, phone numbers ... come from the certified Operator Connect partner. ... This option requires a contract with a third-party service provider. | Fix: Cite https://learn.microsoft.com/microsoftteams/pstn-connectivity for the provider-related cost discussion. Narrow the sentence to: 'Plan for administrator time and review the chosen provider's number costs: Calling Plan requires Microsoft licensing, while Operator Connect, Teams Phone Mobile and Direct Routing require a third-party service agreement.' This avoids implying that every additional number necessarily has a separate fee. | Source: https://learn.microsoft.com/microsoftteams/pstn-connectivity
+- [supported, minor] Governance guidance: At rollout / admin-path: Users > Manage users is the Teams admin center location given in the rollout checklist for assigning alternate numbers. | Found: From the Teams admin center, go to **Users** > **Manage users**. ... Select a user. ... From the user's Account tab, under Assigned phone number, select **Assign alternate phone number**. | Fix: Expand the checklist's parenthetical path to 'Users > Manage users > user > Account tab > Assigned phone number > Assign alternate phone number', matching controls[0].ui. | Source: https://learn.microsoft.com/microsoftteams/multi-line
 -->

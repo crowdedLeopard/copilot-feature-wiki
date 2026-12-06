@@ -83,7 +83,7 @@ controls:
       path: "Settings > Roles > Create role > General settings > Permissions > Role permissions"
       docs: "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac"
     api: null
-    note: "Needs Global Administrator, Teams Administrator or Teams Rooms Pro Manager. Rooms are chosen on the Scope page."
+    note: "Needs Global Administrator, Teams Administrator or Teams Rooms Pro Manager; a Teams Administrator assigned to an administrative unit can't access the portal. Rooms are chosen on the Scope page."
   - governs: "Which room accounts hold a Teams Shared Space licence, and so appear in BYOD room reports"
     scope: "user"
     ui:
@@ -108,19 +108,23 @@ changes:
     note: "Corrected room-report licensing (Shared Space, Single Space, licensed devices, Pro), the peripheral list, portal role requirements and the API absence; desk flags now attributed to the roadmap; action set to act-now."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Added that Teams Administrators assigned to an administrative unit can't access the Pro Management portal; removed the report navigation step from the after-rollout checklist."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 72
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "bb1a3fb0a7f37d29e05c995d553b3de1"
+  contradicted: 0
+  attempts: 0
+  hash: "162ba543f1073b82da89c92f4e7b861c"
 ---
 
 ## What's changing
@@ -167,7 +171,7 @@ The Learn page says BYOD reports now run the detection, and the cloud data setti
 - **Spaces:** BYOD rooms with a room account that is visible in the GAL, and bookable desks. A room hidden in the GAL does not appear and is not manageable in the portal.
 - **Licences:** room reports need qualifying licensing: Microsoft documents Teams Shared Space or Teams Shared Space - Single Space on the room account, and existing Shared Space licensed devices also confer room analytics; the BYOD page additionally lists Pro-licensed rooms. Desk reports are in preview.
 - **Peripherals:** must be associated with a room or desk, manually or by auto-association, and report a unique serial number.
-- **Roles:** to create portal roles, Global Administrator, Teams Administrator or Teams Rooms Pro Manager; to assign roles, a custom role with role management permissions also suffices.
+- **Roles:** to create portal roles, Global Administrator, Teams Administrator or Teams Rooms Pro Manager; to assign roles, a custom role with role management permissions also suffices. A Teams Administrator or Teams Devices Administrator assigned to an administrative unit can't access the portal, as administrative units aren't currently supported; Microsoft suggests assigning a Pro Management built-in role or a custom role instead.
 - **Clouds and platforms:** Worldwide (Standard Multi-Tenant); Teams and Surface Devices, as the roadmap record lists them.
 
 ## Governance guidance
@@ -182,7 +186,7 @@ The Learn page says BYOD reports now run the detection, and the cloud data setti
 - Create a custom portal role with the Reports permission, scoped to room groups, for facilities staff.
 
 ### After rollout
-- Check the Peripheral Status column on the BYOD tab of Reports and confirm a sample of offline and moved flags in person before acting on them.
+- Confirm a sample of offline and moved flags in person before acting on them.
 - Ask peripheral manufacturers about unique serial numbers for models that keep producing doubtful flags.
 
 ## Governance controls
@@ -195,7 +199,7 @@ The Learn page says BYOD reports now run the detection, and the cloud data setti
 <tr><td data-label="Control"><strong>Whether peripheral data is ingested for BYOD room and desk reports and inventory</strong><br><small>Tenant</small><br><small class="controls__note">Enabled by default. Turning it off stops BYOD room and desk reports and hides devices in Inventory.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › General › BYOD Rooms and Desk management <a href="https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a user's Teams client sends peripheral data for BYOD and desk reports</strong><br><small>User</small><br><small class="controls__note">MicrosoftTeams module 6.5.0 or later. Assign the policy with Grant-CsTeamsBYODAndDesksPolicy.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsBYODAndDesksPolicy -Identity &lt;policy name&gt; -DeviceDataCollection Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>How many unique user signals auto-association needs before linking a peripheral to a space</strong><br><small>Tenant</small><br><small class="controls__note">Minimum five signals for BYOD rooms, two for desks. Moved flags depend on auto-association.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › General <a href="https://learn.microsoft.com/microsoftteams/rooms/bookable-desks" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Custom portal-role permissions and room-scoped assignments</strong><br><small class="controls__note">Needs Global Administrator, Teams Administrator or Teams Rooms Pro Manager. Rooms are chosen on the Scope page.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › Roles › Create role › General settings › Permissions › Role permissions <a href="https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Custom portal-role permissions and room-scoped assignments</strong><br><small class="controls__note">Needs Global Administrator, Teams Administrator or Teams Rooms Pro Manager; a Teams Administrator assigned to an administrative unit can't access the portal. Rooms are chosen on the Scope page.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › Roles › Create role › General settings › Permissions › Role permissions <a href="https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which room accounts hold a Teams Shared Space licence, and so appear in BYOD room reports</strong><br><small>User</small><br><small class="controls__note">Assignment pages are written for users; the licensing page describes assigning the licence to room accounts.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -217,14 +221,9 @@ cost: Medium. Room reports, where the flags appear, need qualifying licensing su
 impact: Low. Only administrators and facilities staff with Pro Management portal access see the reports.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[3].note; Scope: Roles / role: Global Administrator, Teams Administrator or Teams Rooms Pro Manager is sufficient to create portal roles, without a scope qualification. | Found: Teams Administrator or Teams Devices Administrator assigned to an Administrative Unit (AU), can't access the Teams Rooms Pro Management portal, as AUs aren't currently supported. | Fix: Add to controls[3].note and the Scope Roles bullet: 'A Teams Administrator assigned to an Administrative Unit cannot access the portal; use an eligible tenant-level role or a portal role instead.' Keep the existing creation-role list. See https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac#built-in-roles. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: A peripheral must be used by five unique internal users before being shown for management. | Found: This filter requires that each peripheral be used by at least five unique users internal to the same organization before making the peripheral available for management. | Fix: Narrow to 'The BYOD rooms page describes a five-unique-internal-user personal device filter; the bookable desks FAQ instead says desk devices surface after two unique users plug in.' Cite https://learn.microsoft.com/microsoftteams/rooms/bookable-desks#frequently-asked-questions alongside the BYOD page. | Source: https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device
-- [supported, minor] Cost and licensing: Price / licensing: Provisioning the paid space licence shows three additional $0 Single Space licences. | Found: When a Teams Shared Space license is provisioned for a bookable desk or BYOD room, the admin will see three additional $0 Microsoft Teams Shared Space - Single Space licenses | Fix: Replace with 'The Shared Space licensing page describes three additional $0 Single Space licences; the desk purchasing guide clarifies that these must be actively acquired and are not generated or provisioned automatically.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks#the-process-at-a-glance. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license
-- [supported, minor] Cost and licensing: Price / licensing: The cited licensing page says Single Space is available only with an MCA billing account. | Found: the Single Space license is only available for purchase with an MCA billing account. | Fix: Replace with 'The Shared Space licensing page says Single Space requires an MCA billing account; Microsoft's desk purchasing guide also documents acquiring Single Space licences through an Enterprise Agreement in the Volume Licensing Center.' Cite https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks#purchasing-through-volume-licensing-enterprise-agreement. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license
-- [supported, minor] controls[3].ui / admin-path: Custom permissions and room-scoped assignments are reached through Settings > Roles > Create role > General settings > Permissions > Role permissions. | Found: go to Settings > Roles. Select Create role. On the General settings page ... On the Permissions page, under Role permissions, choose the permissions for this role | Fix: Keep the existing permission path and append to the note: 'For the room-scoped assignment, continue through Assignments > Members > Scope > Search for room or room group.' The existing path reaches permissions but stops before the room scope. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist asks readers to check the Peripheral Status report, but the controls table has no report-viewing row. | Found: Check the Peripheral Status column on the BYOD tab of Reports; the five controls rows cover ingestion, client collection, auto-association, roles and licensing, not report viewing. | Fix: Remove the 'Check the Peripheral Status column on the BYOD tab of Reports' navigation instruction from the checklist; retain 'Confirm a sample of offline and moved flags in person before acting on them.' No additional control row is required for this correction.
+- [supported, minor] Risk assessment: Data exposure / behaviour: The BYOD page describes a personal device filter requiring five unique internal users before a peripheral becomes available for management. | Found: This filter requires that each peripheral be used by at least five unique users internal to the same organization before making the peripheral available for management. | Fix: Replace the filter clause with 'The BYOD rooms page describes a personal device filter requiring at least five unique internal users before a BYOD peripheral is available for management.' Do not generalise this to desks: https://learn.microsoft.com/microsoftteams/rooms/bookable-desks says 'Once two unique users have plugged into a device on a desk, it automatically surfaces in the Devices tab for association.' | Source: https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device
+- [supported, minor] Open questions: peripheral notifications / behaviour: Teams Rooms incidents can generate notifications or tickets. | Found: There are occasions when a particular device or peripheral is in a known state where you don't want tickets or notifications generated. Using the Suppress ticket functionality, will silence any notification about that particular signal. | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal to sources for the Teams Rooms incident-notification comparison, or remove 'as Teams Rooms incidents do' from the question. | Source: https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal
 -->

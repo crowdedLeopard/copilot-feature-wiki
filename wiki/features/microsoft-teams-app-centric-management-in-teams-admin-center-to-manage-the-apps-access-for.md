@@ -86,15 +86,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-27"
+  status: "verified-with-gaps"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -191,4 +193,11 @@ The PowerShell side of the org-wide default is not mapped by Microsoft Learn: `U
 risk: Medium. Microsoft's migration notes list one case where an app blocked in a custom policy but allowed globally becomes available to all users, and permission policies cannot be reverted to.
 cost: Low. The only cost the sources show is admin time to review the mapping; Microsoft Learn names no separate licence or meter for app centric management.
 impact: Low. Teams administrators notice first, because the way access is managed changes; users see a difference only where an app's availability changes.
+-->
+
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Teams apps > Manage apps > Actions > Org-wide app settings reaches the panel for default app availability. | Found: To change this default setting, access Manage apps page, select Actions > Org-wide app settings, and modify the required settings. | Fix: The route is correct but ends at the settings panel. Keep it and add this full route to the note: 'For the custom-app default: Teams apps > Manage apps > Actions > Org-wide app settings > Custom apps > Let users install and use available apps by default.' The cited https://learn.microsoft.com/microsoftteams/manage-apps documents this control; the pane also has Microsoft apps and Third-party apps controls. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
+- [supported, minor] Cost and licensing / licensing: Third-party apps are used under their publishers' terms. | Found: Partner apps in Microsoft Teams aren't controlled or owned by Microsoft and aren't governed by the Microsoft Online Subscription Agreement. Your organization's use of each partner app is subject to that app's terms and conditions and privacy statement. | Fix: Add https://learn.microsoft.com/microsoftteams/overview-third-party-apps to sources, titled 'Overview of partner apps in Microsoft Teams', to support the publisher-terms statement. | Source: https://learn.microsoft.com/microsoftteams/overview-third-party-apps
 -->

@@ -85,15 +85,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -188,11 +190,12 @@ cost: Medium. Microsoft documents Microsoft Copilot as an add-on licence in DoD 
 impact: Medium. Licensed Copilot users in DoD tenants who build or revise decks will notice it; users without the add-on licence will not.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Copilot uses the context of the open presentation when generating or editing its content. | Found: It understands document context, can perform multi-step tasks, and generates or edits content directly within PowerPoint | Fix: Cite https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 after the statement about reading and rewriting the open deck, and add it to sources. Retain the DoD availability caveat. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: One prompt can change text across multiple slides. | Found: Complex reasoning and audience adaptation: "Update slides 4-6 for a UK audience." | Fix: Cite https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 after the sentence about a single prompt changing multiple slides, and add it to sources. Retain the DoD availability caveat. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: One prompt can apply layout changes throughout a presentation. | Found: Ask it to reformat your presentation to match the branded template style, applying consistent colors, fonts, and layouts throughout | Fix: Cite https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 after the sentence about a single prompt changing multiple slides, and add it to sources. Retain the DoD availability caveat. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: One prompt can change template styling across a presentation. | Found: Ask it to reformat your presentation to match the branded template style, applying consistent colors, fonts, and layouts throughout | Fix: Replace the sentence with 'A single prompt can change text across multiple slides and apply presentation-wide layout and branded template styling; the brand compliance check is the roadmap's description.' Cite https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 and add it to sources. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
+- [supported, minor] licensing.notes; Cost and licensing; Scope / licensing: The licence options documentation lists Microsoft Copilot as an add-on in GCC, GCC High and DoD for eligible plans. | Found: Microsoft Copilot is available as an add-on in Government Community Cloud (GCC), Government Community Cloud High (GCC High), and Department of Defense (DoD) environments for the following plans. | Fix: Cite https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses for the government add-on and eligible-plan statements. The search excerpt supplies the government list, whereas fetching the previously cited URL now returns 'What you need to use Microsoft Copilot' without that list. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
+- [supported, minor] Risk assessment: Data exposure; rationale: risk / behaviour: Copilot uses the open presentation's context and rewrites its content. | Found: It understands document context, can perform multi-step tasks, and generates or edits content directly within PowerPoint | Fix: Cite https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 after the sentence about reading and rewriting the open deck, and add that URL to sources. Keep the existing DoD availability caveat. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: A single prompt can change text across multiple slides. | Found: Complex reasoning and audience adaptation: "Update slides 4-6 for a UK audience." | Fix: Cite https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 after the sentence about a single prompt changing multiple slides, and add the URL to sources. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: A single prompt can change layouts across a presentation. | Found: Ask it to reformat your presentation to match the branded template style, applying consistent colors, fonts, and layouts throughout | Fix: Cite https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 after the sentence about a single prompt changing multiple slides, and add the URL to sources. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: A single prompt can apply template changes across many slides. | Found: Ask it to reformat your presentation to match the branded template style, applying consistent colors, fonts, and layouts throughout | Fix: Replace the sentence with 'A single prompt can change text across multiple slides and apply presentation-wide layout and branded template styling; the brand compliance check is the roadmap's description.' Cite https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7 and add it to sources. | Source: https://support.microsoft.com/topic/008f17aa-8e5f-4cda-ba6c-0588000bdad7
 -->

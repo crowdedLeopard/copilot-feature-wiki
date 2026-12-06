@@ -5,27 +5,814 @@
   "status": "held",
   "date": "2026-12-06",
   "version": 1,
-  "model": "none",
-  "engine": "manual",
-  "attempts": 0,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
   "hold": {
-    "reason": "unverified",
+    "reason": "failed",
     "since": "2026-12-06",
     "reasons": [
-      "Written but not yet checked against Microsoft Learn."
+      "5 blocking findings (claims 15, 43, 53, 54, 56)"
     ]
   },
   "counts": {
-    "claims": 0,
-    "confirmed": 0,
+    "claims": 56,
+    "confirmed": 51,
     "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
+    "contradicted": 5,
+    "blocker": 5,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "Written but not yet checked against Microsoft Learn.",
-  "claims": [],
-  "precheck": null,
-  "history": []
+  "summary": "Hold: the manager-setting guidance omits the requirement to update synchronized users' job information in Windows Server Active Directory, and the briefing incorrectly promises a handover for every leaver. Its retention assurances omit the cited page's unpaid-archive exception, and Microsoft Support already identifies who receives consolidated transfer notifications.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: products; title; summary",
+      "type": "record",
+      "claim": "This is a OneDrive departing-employee file-transfer experience.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "OneDrive: Transfer ownership of departing employees’ files with ease",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; summary; Change & support",
+      "type": "record",
+      "claim": "The roadmap describes more prominent account cleanup emails.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "account cleanup emails are now more prominent",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; summary",
+      "type": "record",
+      "claim": "The roadmap describes new filters that help managers locate key files.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "new filters help managers quickly locate key files",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; title; summary; Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The enhanced Move and keep sharing feature supports bulk transfers.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "the enhanced “Move and keep sharing” feature supports bulk transfers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes consolidated notifications for bulk transfers.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "supports bulk transfers with consolidated notifications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is October CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-09T20:46:16.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-09T20:46:16\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].ui; Governance controls; Before rollout",
+      "type": "admin-path",
+      "claim": "Access delegation is under SharePoint admin center > More features > User profiles > Open > My Site Settings > Setup My Sites > My Site Cleanup > Enable access delegation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "Under User profiles, select Open. Under My Site Settings, select Setup My Sites. Next to My Site Cleanup, make sure Enable access delegation is selected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no PowerShell or API equivalent for Enable access delegation or the secondary owner.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive Enable access delegation secondary owner PowerShell Set-SPOTenant MySiteCleanup; OneDrive access delegation API secondary owner. Read retention-and-deletion and Set-SPOTenant reference search excerpts; no equivalent found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[1].ui; Governance controls; Before rollout",
+      "type": "admin-path",
+      "claim": "An administrator can set a user's manager in Microsoft Entra admin center > Entra ID > Users > user > Edit properties > Job information without a source-of-authority qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
+      "quote": "For users whose source of authority is Windows Server Active Directory, you must use Windows Server Active Directory to update their identity, contact info, or job info.",
+      "severity": "blocker",
+      "fix": "Keep the documented Entra path, but add to controls[1].note and the manager-review checklist: 'For users whose source of authority is Windows Server Active Directory, update job information there and wait for the next synchronization cycle.'"
+    },
+    {
+      "n": 16,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "PUT /v1.0/users/{id}/manager/$ref assigns a user's manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-post-manager?view=graph-rest-1.0",
+      "quote": "Assign a user's manager. PUT /users/{id}/manager/$ref. PUT https://graph.microsoft.com/v1.0/users/10f17b99-784c-4526-8747-aec8a3159d6a/manager/$ref",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].note; Scope",
+      "type": "role",
+      "claim": "Editing user profile information in the Entra admin center needs at least User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a User Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The manager-assignment request body uses @odata.id with the manager's read URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-post-manager?view=graph-rest-1.0",
+      "quote": "The request body is a JSON object with an @odata.id parameter and the read URL for the user object to be assigned as a manager.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "User.ReadWrite.All is a permission for assigning a manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-post-manager?view=graph-rest-1.0",
+      "quote": "Delegated (work or school account) | User.ReadWrite.All; Application | User.ReadWrite.All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[2].ui; Governance controls; Before rollout",
+      "type": "admin-path",
+      "claim": "Deleted-user retention is set in SharePoint admin center > Settings > Retention > Days to retain files a deleted user's OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/set-retention",
+      "quote": "Go to Settings in the new SharePoint admin center. Select the Retention setting. Enter a value from 30 through 3650 in the Days to retain files a deleted user's OneDrive box.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].api; Governance controls; Before rollout",
+      "type": "command",
+      "claim": "Set-SPOTenant -OrphanedPersonalSitesRetentionPeriod <Int32> sets the tenant's deleted-user OneDrive retention period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+      "quote": "Set-SPOTenant ... [-OrphanedPersonalSitesRetentionPeriod <Int32>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].note; Governance controls; Before rollout",
+      "type": "behaviour",
+      "claim": "The deleted-user retention setting accepts 30 through 3650 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/set-retention",
+      "quote": "Enter a value from 30 through 3650 in the Days to retain files a deleted user's OneDrive box.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].note; What's changing; Governance controls",
+      "type": "default",
+      "claim": "The standard OneDrive retention period defaults to 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "The default retention period for OneDrive is also 30 days, but you can change this in the SharePoint admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "The retention setting applies to the next deleted user and users already being deleted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/set-retention",
+      "quote": "The setting is activated for the next user that is deleted as well as any users that are in the process of being deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "The tenant delegation and retention settings need SharePoint admin permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sharepoint-admin-role",
+      "quote": "Users assigned the SharePoint Administrator role have access to the SharePoint admin center and can create and manage sites, designate site admins, manage sharing settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[3].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Additional OneDrive administrators are set in SharePoint admin center > More features > User profiles > Open > People > Manage User Profiles > user > Manage site collection owners > Site collection administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-5",
+      "quote": "Under People, select Manage User Profiles. ... Right-click the former employee's user account, and then choose Manage site collection owners. Add the new user to Site collection administrators",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[3].api; Governance controls",
+      "type": "command",
+      "claim": "Set-SPOUser -Site <OneDrive URL> -LoginName <user> -IsSiteCollectionAdmin $true grants site collection administrator access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spouser?view=sharepoint-ps",
+      "quote": "Set-SPOUser -Site https://contoso.sharepoint.com/sites/marketing -LoginName melissa.kerr@contoso.com -IsSiteCollectionAdmin $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[3].note; Governance controls; After rollout",
+      "type": "command",
+      "claim": "Using -IsSiteCollectionAdmin $false removes the user's site collection administrator access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spouser?view=sharepoint-ps",
+      "quote": "That is, to add or remove a user as a SharePoint Online site collection administrator. -IsSiteCollectionAdmin ... Specifies whether the user is a site collection administrator. Type: System.Boolean",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[3].note; Governance controls",
+      "type": "role",
+      "claim": "The manual site collection administrator route and Set-SPOUser require at least SharePoint administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spouser?view=sharepoint-ps",
+      "quote": "You must be at least a SharePoint administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[4]; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no separate tenant switch for the new departing-employee filters, cleanup emails and bulk Move and keep sharing experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive departing employees Move and keep sharing filters cleanup emails enable disable default licensing; OneDrive Move and keep sharing disable default. Read retention-and-deletion, Support transfer article, OneDrive overview and notification-setting excerpts; no experience switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated whether the new experience reaches every tenant without admin action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive departing employees Move and keep sharing filters cleanup emails enable disable default licensing; OneDrive Move and keep sharing disable default. Read roadmap record, retention-and-deletion and Support transfer article; none states a tenant rollout default for the new experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The experience is an included OneDrive option under Microsoft 365, Office 365 or SharePoint plans, or a standalone OneDrive plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence or meter specific to the new transfer experience is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive departing employees license pricing; OneDrive departing employees Move and keep sharing filters cleanup emails enable disable default licensing. Read OneDrive service description, Support transfer article and archive billing guidance; no transfer-experience-specific licence or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists IT admin, security and compliance features in every plan column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "IT admin, security, and compliance features | Yes | Yes | Yes | Yes | Yes | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Data exposure; rationale: risk",
+      "type": "default",
+      "claim": "By default, deleting a user automatically grants the user's manager access to the user's OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "By default, when a user is deleted, the user's manager is automatically given access to the user's OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note; What's changing; Security & identity; Scope",
+      "type": "behaviour",
+      "claim": "The My Site Cleanup secondary owner is the appointed OneDrive owner when no manager is set in Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "This account is the appointed owner of the OneDrive if the user's manager isn't set in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; Governance controls; After rollout",
+      "type": "behaviour",
+      "claim": "If delegation is disabled or neither a manager nor secondary owner is set, nobody receives automatic access or a deletion warning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "If access delegation is disabled or a manager or secondary owner isn't set for a user, no one has automatic access when the user is deleted or be warned that the OneDrive will be deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing; At rollout",
+      "type": "behaviour",
+      "claim": "The manager receives an email explaining their access and deletion at the end of the retention period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "If a manager is specified for the deleted user, the manager receives an email telling them that they have access to the OneDrive, and that the OneDrive will be deleted at the end of the OneDrive retention period.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].note; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "When no manager is specified, a configured secondary owner receives the access and deletion email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "If a manager isn't specified for the user account, but a secondary owner was entered in the SharePoint admin center, the secondary owner receives an email telling them that they have access to the OneDrive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; At rollout",
+      "type": "behaviour",
+      "claim": "The manager or secondary owner receives a reminder seven days before the retention period expires.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "Seven days before the OneDrive retention period expires, a second email is sent to the manager or secondary owner as a reminder that the OneDrive will be deleted in seven days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing; Scope; At rollout",
+      "type": "behaviour",
+      "claim": "Only deleting the account from Microsoft Entra ID starts the standard cleanup process; blocking sign-in or removing a licence does not.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "The OneDrive retention period for cleanup of OneDrive begins when a user account is deleted from Microsoft Entra ID. No other action causes the cleanup process to occur, including blocking the user from signing in or removing the user's license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Deletion through Active Directory synchronization is part of the cleanup process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "A user is deleted from the Microsoft 365 admin center or is removed through Active Directory synchronization. The account deletion is synchronized to SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Every leaver's OneDrive is handed to a person chosen by tenant settings.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "If access delegation is disabled or a manager or secondary owner isn't set for a user, no one has automatic access when the user is deleted or be warned that the OneDrive will be deleted.",
+      "severity": "blocker",
+      "fix": "Replace the first sentence of Why it matters with: 'When access delegation is enabled and a manager or secondary owner is configured, the deleted user's OneDrive is handed to that person.' This also removes the conflict with the page's later no-recipient explanation."
+    },
+    {
+      "n": 44,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the three experience changes in detail.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive departing employees filters emails; OneDrive Move and keep sharing permissions notifications. Read Learn retention-and-deletion and relevant search excerpts. Detailed filters, transfers and consolidated alerts are on the linked Microsoft Support article, not a Learn feature page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Data exposure",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe existing sharing-link and permission behavior for the new bulk transfer experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive Move and keep sharing permissions notifications. Read Learn retention-and-deletion, offboarding guidance and search excerpts; no Learn passage specific to this experience. Microsoft Support separately states that existing sharing permissions are preserved.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Autonomy & actions; Why it matters",
+      "type": "behaviour",
+      "claim": "Managers or secondary owners perform file transfers to other locations.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/simplified-file-transfer-for-departing-employees-125a47a6-2a93-42e8-88ac-241ca5c1b118",
+      "quote": "Managers or secondary owners can transfer files from OneDrive to other locations as follows: ... Click Move to, select a destination, and check Keep sharing with the same people to retain collaborator access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft documents no automatic movement of files as part of the new handover experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive departing employees automatic transfer; OneDrive departing employees Move and keep sharing filters cleanup emails enable disable default licensing. Read retention-and-deletion, offboarding guidance and Support transfer article; documented transfers require selection and Move to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Change & support",
+      "type": "behaviour",
+      "claim": "After the standard retention period, the deleted user's OneDrive enters the site collection recycle bin for 93 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "After seven days, the OneDrive for the deleted user is moved to the site collection recycle bin, where it's kept for 93 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Change & support",
+      "type": "behaviour",
+      "claim": "Restoring a OneDrive from the site collection recycle bin requires PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "To restore the OneDrive, you need to use PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Storage",
+      "type": "behaviour",
+      "claim": "The cited retention page says all accounts without a valid OneDrive licence are automatically archived on their 93rd unlicensed day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "All OneDrive accounts that don't have a valid OneDrive license are automatically archived on their 93rd unlicensed day.",
+      "severity": "minor",
+      "fix": "Add to the Storage bullet: 'The linked unlicensed-account guidance says these changes do not apply to EDU, GCC or DoD customers and describes day 93 as archive or recycle bin depending on account and retention state.' Cite https://learn.microsoft.com/sharepoint/unlicensed-onedrive-accounts alongside the retention page."
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Storage",
+      "type": "cost",
+      "claim": "The retention page calls the archived unlicensed-account state a paid archive state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "Retention settings, retention policies, eDiscovery, and all holds are still honored while an unlicensed account is in the paid archive state.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Storage",
+      "type": "behaviour",
+      "claim": "A deleted user's account can be archived even when retained for longer than 93 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "Unlicensed OneDrive accounts get automatically archived on their 93rd unlicensed day, even if the account is retained for longer than 93 days due to the retention period.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: retention policies and labels",
+      "type": "applicability",
+      "claim": "Purview retention policies and labels take precedence over OneDrive deletion without an unpaid-archive exception.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "After 12 month of Unpaid storage/archive the OneDrive Data might be deleted regardless of Retention settings, retention policies, eDiscovery, and all holds.",
+      "severity": "blocker",
+      "fix": "Qualify the retention-and-hold bullet with: 'The same Learn page warns that after 12 months of unpaid storage/archive, OneDrive data might be deleted regardless of retention settings, retention policies, eDiscovery or holds.'"
+    },
+    {
+      "n": 54,
+      "where": "Governance controls: eDiscovery hold",
+      "type": "applicability",
+      "claim": "An eDiscovery hold prevents OneDrive deletion until it is removed, without an unpaid-archive exception.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "After 12 month of Unpaid storage/archive the OneDrive Data might be deleted regardless of Retention settings, retention policies, eDiscovery, and all holds.",
+      "severity": "blocker",
+      "fix": "Add the same qualification to the existing retention-and-hold bullet: 'The same Learn page warns that after 12 months of unpaid storage/archive, OneDrive data might be deleted regardless of retention settings, retention policies, eDiscovery or holds.' One shared addition resolves both retention findings."
+    },
+    {
+      "n": 55,
+      "where": "Governance controls: eDiscovery hold",
+      "type": "behaviour",
+      "claim": "Managers still receive the pending-deletion email when the OneDrive is under eDiscovery hold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "if a OneDrive is put on hold as part of an eDiscovery case, managers and secondary owners are sent email about the pending OneDrive deletion",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Open questions: consolidated notifications",
+      "type": "absence",
+      "claim": "The recipients of consolidated notifications are not documented and remain an open question.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/office/simplified-file-transfer-for-departing-employees-125a47a6-2a93-42e8-88ac-241ca5c1b118",
+      "quote": "Consolidated alerts – When six or more files are moved, collaborators receive a single, streamlined notification.",
+      "severity": "blocker",
+      "fix": "Remove the question 'Where do the consolidated notifications go: the original sharing recipients, the manager, or both?' Microsoft Support identifies collaborators as recipients when six or more files are moved."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T21:52:59.778Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/set-retention",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-5",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=493946",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/user-post-manager?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spouser?view=sharepoint-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/office/simplified-file-transfer-for-departing-employees-125a47a6-2a93-42e8-88ac-241ca5c1b118",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/unlicensed-onedrive-accounts",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a deleted user's manager, or a secondary owner, is automatically given access to their OneDrive",
+        "docs": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+        "reachable": true,
+        "segments": [
+          "More features",
+          "User profiles",
+          "Open",
+          "My Site Settings",
+          "Setup My Sites",
+          "My Site Cleanup",
+          "Enable access delegation"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which person counts as a user's manager and inherits their OneDrive",
+        "docs": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
+        "reachable": true,
+        "segments": [
+          "Entra ID",
+          "Users",
+          "Edit properties",
+          "Job information"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which person counts as a user's manager and inherits their OneDrive",
+        "docs": "https://learn.microsoft.com/graph/api/user-post-manager?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/users/manager",
+        "found": false
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "How many days a deleted user's OneDrive is kept before it moves to the recycle bin",
+        "docs": "https://learn.microsoft.com/sharepoint/set-retention",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Retention",
+          "Days to retain files a deleted user's OneDrive"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "How many days a deleted user's OneDrive is kept before it moves to the recycle bin",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Who else can open a former employee's OneDrive as site collection administrator",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-5",
+        "reachable": true,
+        "segments": [
+          "More features",
+          "User profiles",
+          "Open",
+          "People",
+          "Manage User Profiles",
+          "Manage site collection owners",
+          "Site collection administrators"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Who else can open a former employee's OneDrive as site collection administrator",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spouser?view=sharepoint-ps",
+        "reachable": true,
+        "token": "Set-SPOUser",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": [
+    {
+      "date": "2026-12-06",
+      "status": "held",
+      "version": 1,
+      "model": "none"
+    }
+  ]
 }

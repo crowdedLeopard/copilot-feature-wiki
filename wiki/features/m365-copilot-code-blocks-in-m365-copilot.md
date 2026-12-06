@@ -15,24 +15,27 @@ risk: "low"
 cost: "low"
 impact: "medium"
 defaultState: "unknown"
-action: "review"
+action: "prepare"
 licensing:
   model: "included"
-  notes: "Microsoft Learn says Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription, and that Microsoft Copilot needs a Microsoft Copilot licence and a qualifying prerequisite licence. No additional licensing requirement specific to code blocks is published."
+  notes: "Microsoft Learn says Copilot Chat (Basic) is included with eligible Microsoft 365 licences. Microsoft Copilot requires a Microsoft Copilot licence, but it can be purchased without a qualifying Microsoft 365 subscription. Users need licences for the Microsoft 365 apps and services where they plan to use Copilot. No additional licensing requirement specific to code blocks is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["m365-copilot","copilot-chat","user-experience","mobile"]
 sources:
   - title: "Microsoft 365 Roadmap 569429"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=569429"
     kind: "roadmap"
-  - title: "Manage Copilot Pages and Copilot Notebooks in your organization"
+  - title: "Admin policies for Copilot Pages and Copilot Notebooks"
     url: "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
     kind: "learn"
   - title: "Microsoft Copilot requirements"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
     kind: "learn"
-  - title: "License options for Microsoft Copilot"
+  - title: "What you need to use Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/copilot-license-options"
+    kind: "learn"
+  - title: "Microsoft Copilot overview"
+    url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
   - title: "Manage Copilot Chat"
     url: "https://learn.microsoft.com/copilot/manage/manage-copilot-chat"
@@ -53,13 +56,13 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > policy configuration > Configure Settings > Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages"
+      path: "Customization > Policy Management > policy configuration > Choose the scope > all users or group > Configure Settings > Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages"
       docs: "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
     api: null
     note: "Enabled and Not configured allow code previews; Disabled prevents Copilot from running previews in Chat and Pages. This is a broader preview control, not a separate switch for the new inline layout."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-20"
+updated: "2026-12-06"
 roadmapModified: "2026-08-19T22:58:06"
 changes:
   - date: "2026-11-20"
@@ -76,19 +79,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Corrected the Microsoft Copilot licensing statement (it can be bought without a qualifying Microsoft 365 subscription), cited the overview for Copilot Chat (Basic), added the scope step to the policy path and set the action to prepare."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 47
-  confirmed: 45
+  confirmed: 47
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "8e746cd0d75dc294ae97219d0f1b4180"
+  contradicted: 0
+  attempts: 0
+  hash: "127495b3b65227de493390790f704c2a"
 ---
 
 ## What's changing
@@ -101,7 +108,7 @@ The roadmap shows the status In development, the release phase General Availabil
 
 ## Why it matters
 
-Microsoft has not stated whether code blocks arrive switched on, need an administrator to enable them or are chosen by each user. The roadmap describes a change in preview placement, but does not state whether the earlier code canvas remains available, so this is a feature to review and plan communications for, not one with a deadline.
+Microsoft has not stated whether code blocks arrive switched on, need an administrator to enable them or are chosen by each user. The roadmap describes a change in preview placement, but does not state whether the earlier code canvas remains available, so this is a layout change to prepare communications for, with no administrator deadline stated.
 
 The visible effect is on how Chat answers look to users who ask for code, charts or diagrams, on desktop and on mobile. Expect questions from analysts and makers about where previews now appear. Nothing in the roadmap text says code blocks read new data or act in other systems; confirm that when Microsoft publishes a Learn page.
 
@@ -122,7 +129,7 @@ The visible effect is on how Chat answers look to users who ask for code, charts
 
 ## Cost and licensing
 
-The Microsoft Copilot requirements page says Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription, and that for Microsoft Copilot users need a Microsoft Copilot licence and a qualifying prerequisite licence. No additional licensing requirement specific to code blocks is published, and the roadmap item names no meter or price.
+Microsoft Learn says Copilot Chat (Basic) is included with eligible Microsoft 365 licences ([Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview)). Microsoft Copilot requires a Microsoft Copilot licence, but it can be purchased without a qualifying Microsoft 365 subscription. Users need licences for the Microsoft 365 apps and services where they plan to use Copilot ([Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements), [License options for Microsoft Copilot](https://learn.microsoft.com/copilot/plan/copilot-license-options)). No additional licensing requirement specific to code blocks is published, and the roadmap item names no meter or price.
 
 No cap or budget control is relevant to this feature in the sources read. Indirect costs are communications and service-desk time.
 
@@ -155,7 +162,7 @@ No cap or budget control is relevant to this feature in the sources read. Indire
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether AI-generated code previews run in Copilot Chat and Copilot Pages</strong><br><small>User</small><br><small class="controls__note">Enabled and Not configured allow code previews; Disabled prevents Copilot from running previews in Chat and Pages. This is a broader preview control, not a separate switch for the new inline layout.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Configure Settings › Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether AI-generated code previews run in Copilot Chat and Copilot Pages</strong><br><small>User</small><br><small class="controls__note">Enabled and Not configured allow code previews; Disabled prevents Copilot from running previews in Chat and Pages. This is a broader preview control, not a separate switch for the new inline layout.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › all users or group › Configure Settings › Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -175,14 +182,4 @@ The nearest other documented control is broader still. Microsoft's Manage Copilo
 risk: Low. The roadmap describes inline preview of code, charts and diagrams in Chat and names no new data source or action; Microsoft has not stated the default, so this rates today's behaviour continuing.
 cost: Low. The only cost the sources show is communication and service-desk time; no additional licensing requirement specific to code blocks is published.
 impact: Medium. Chat users on desktop and mobile who ask for code, charts or diagrams would see previews inline, where the roadmap says they previously used a side-by-side code canvas.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Microsoft Copilot requires a qualifying prerequisite licence in addition to a Microsoft Copilot licence. | Found: You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription. The Copilot experiences available to each user depend on the Microsoft 365 apps and services license. | Fix: In licensing.notes and Cost and licensing, replace the qualifying-prerequisite requirement with 'Microsoft Copilot requires a Microsoft Copilot licence, but it can be purchased without a qualifying Microsoft 365 subscription. Users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements and https://learn.microsoft.com/copilot/plan/copilot-license-options. Current fetched pages state this explicitly; older indexed excerpts still show the previous prerequisite wording. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The code-preview policy is in Microsoft 365 Apps admin center under Customization > Policy Management > policy configuration > Configure Settings > Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages. | Found: Select Customization from the left pane. Select Policy Management. Create a new policy configuration or edit an existing one. From the Choose the scope dropdown list, choose either All users or select the group for which you want to apply the policy. | Fix: In controls[0].ui.path and the rendered table, use 'Customization > Policy Management > policy configuration > Choose the scope > all users or group > Configure Settings > Enable code previews for AI-generated content in Microsoft Copilot Chat and Copilot Pages', as documented at https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration. The omitted selection of policy scope is a permitted minor omission. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: Microsoft Copilot Chat is available to users with eligible Microsoft 365 subscriptions. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Replace the attribution to the requirements page for this statement with 'Microsoft Learn says Copilot Chat (Basic) is included with eligible Microsoft 365 licences.' Add https://learn.microsoft.com/copilot/plan/copilot-overview to sources and cite it for that sentence; the current requirements page instead says a Microsoft Copilot licence is not required for Copilot Chat. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [contradicted, minor] front matter: action; Why it matters / consistency: Review is the appropriate action classification for the redesign of the existing code-preview layout. | Found: action: "review"; "The roadmap describes a change in preview placement"; "Users on desktop and mobile may see previews inline where the roadmap says they previously used a side-by-side code canvas." | Fix: Set action to 'prepare'. Replace 'this is a feature to review and plan communications for, not one with a deadline' with 'this is a layout change to prepare communications for, with no administrator deadline stated.' The assessment scale assigns prepare to redesigns of existing experiences even when the arrival default is unknown.
 -->

@@ -110,15 +110,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
+  date: "2026-12-06"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 88
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -224,8 +226,10 @@ cost: Variable. The display is not described as a charge, but the evaluation act
 impact: Medium. Makers who run evaluations see the figures; owners of environments and capacity are affected through the credits those evaluations draw.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api / command: PUT /licensing/allocationsV2?api-version=2024-10-01 writes an environment allocation and tenant-capacity draw configuration. | Found: $apiVersion    = "2024-10-01" ... Invoke-RestMethod -Method Put ` -Uri "$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion" | Fix: Keep the call unchanged. Add to controls[1].note and its rendered table note: 'The request body targets scope.environmentId; allocatedEntitlements uses entitlementId MCSMessages, allocation.quantity and enforcementRules with ruleType TenantPool and enabled false to disable tenant-capacity draw.' These properties are documented at https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Copilot Studio (maker) > agent > Evaluate > recent results > evaluation reaches estimated evaluation credits. | Found: Open your agent in Copilot Studio. Select the Evaluate tab. Under recent results, select an evaluation with a prior test run to view its results. | Fix: For the row's individual-test-case display, complete controls[0].ui.path and its rendered path as 'agent > Evaluate > recent results > evaluation > conversation > Test case details > Credits used'. The current path correctly reaches run results; the cited page then selects a conversation to show test-case credits. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-view
+- [supported, minor] controls[1].api; Governance controls table / command: PUT /licensing/allocationsV2?api-version=2024-10-01 writes an environment allocation and tenant-capacity draw configuration. | Found: $apiVersion = "2024-10-01" Invoke-RestMethod -Method Put ` -Uri "$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion" | Fix: Keep the call unchanged. Add to controls[1].note and its rendered note: 'The request body targets scope.environmentId; allocatedEntitlements uses entitlementId MCSMessages, allocation.quantity and enforcementRules with ruleType TenantPool and enabled false to disable tenant-capacity draw.' These properties are documented at https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Power Platform admin center > Licensing > Copilot Studio > Manage Agents > agent > Set limit reaches the agent monthly-limit settings. | Found: go to Licensing > Copilot Studio. Select Manage Agents. Select the agent, and then select Set limit. Enter the monthly Copilot Credit limit. Configure the notification threshold. Turn on Stop usage | Fix: For the row's stopping control, complete controls[2].ui.path and its rendered path as 'Licensing > Copilot Studio > Manage Agents > agent > Set limit > Stop usage', as documented at https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness. The current path stops early on the correct settings pane. | Source: https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness
 -->

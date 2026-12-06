@@ -3,7 +3,7 @@
   "roadmapId": 568762,
   "title": "Copilot Studio: Review panel shows agent readiness and policy blocks while building",
   "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "date": "2026-12-06",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,40 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 72,
-    "confirmed": 71,
+    "claims": 86,
+    "confirmed": 85,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
-    "minor": 4
+    "minor": 5
   },
-  "summary": "The briefing passes: the roadmap facts, Review behaviour, billing statements and documented controls are supported. Minor corrections should extend the guidance paths to their settings, cite the managed-environment licensing page and remove the checklist's unmatched managed-environment control check.",
+  "summary": "The briefing passes: the roadmap facts, Review behaviour, licensing model and documented controls are supported. Minor corrections should complete the guidance paths, cite managed-environment licensing, remove an unmatched checklist step and distinguish the billing overview's definite authoring charges from the Review page's weaker wording.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products; What's changing",
-      "type": "record",
-      "claim": "Agent Readiness is a Microsoft Copilot Studio feature.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Microsoft Copilot Studio: Agent Readiness in Microsoft Copilot Studio",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap lists the feature as Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -58,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is September CY2026.",
@@ -69,21 +58,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap provides no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record, without asserting other-cloud exclusion.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -91,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -102,32 +80,43 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: roadmapModified",
+      "n": 6,
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-01T23:00:07.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-01T23:00:07\"",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The roadmap lists no clouds other than Worldwide, without saying other clouds are excluded.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap description does not identify which harness Agent Readiness covers.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Agent Readiness gives makers a real-time, always-visible health check for their Copilot Studio agents.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap description does not identify which harness the item covers.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Agent Readiness gives makers a real-time, always-visible health check for their Copilot Studio agents. A single \"Review\" indicator in the build experience surfaces anything blocking or at risk",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "summary; What's changing; Scope; rationale: impact",
+      "where": "title; summary; What's changing; Scope; rationale: impact",
       "type": "behaviour",
-      "claim": "Review is a maker-facing entry point while building Microsoft Copilot harness agents.",
+      "claim": "Copilot Studio provides a Review entry point while makers build Microsoft Copilot harness agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
       "quote": "As you build an agent powered by the Microsoft Copilot harness, the Review entry point gives you a single place to see issues that affect your agent's readiness, governance, and security.",
@@ -135,10 +124,21 @@
       "fix": null
     },
     {
+      "n": 10,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Review shows issues affecting agent readiness.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
+      "quote": "The Review panel helps you quickly understand: Whether your agent is blocked or ready to publish",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 11,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Review shows issues affecting readiness, governance and security.",
+      "claim": "Review shows issues affecting agent governance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
       "quote": "the Review entry point gives you a single place to see issues that affect your agent's readiness, governance, and security.",
@@ -147,9 +147,20 @@
     },
     {
       "n": 12,
-      "where": "What's changing; Why it matters; Governance controls; rationale: risk",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Review shows issues affecting agent security.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
+      "quote": "the Review entry point gives you a single place to see issues that affect your agent's readiness, governance, and security.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters; Governance guidance",
       "type": "applicability",
-      "claim": "Review surfaces restrictions caused by data policies.",
+      "claim": "Review surfaces problems caused by data policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
       "quote": "It surfaces problems caused by data policies, Advanced Connector Policies, and other organizational controls, so you can find and resolve them before they block publishing.",
@@ -157,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "What's changing",
       "type": "applicability",
-      "claim": "Review surfaces restrictions caused by Advanced Connector Policies.",
+      "claim": "Review surfaces problems caused by Advanced Connector Policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
       "quote": "It surfaces problems caused by data policies, Advanced Connector Policies, and other organizational controls",
@@ -168,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The Review icon is in the top menu bar.",
@@ -179,18 +190,18 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters",
-      "type": "default",
-      "claim": "Review is on: the icon is always visible while makers build their agents, without administrators configuring guidance.",
+      "n": 16,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The Review icon is always visible while building an agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
-      "quote": "It's always visible while you build your agent, and the icon shows the number of outstanding issues.",
+      "quote": "It's always visible while you build your agent",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The Review icon shows the number of outstanding issues.",
@@ -201,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Blocking issues prevent publishing.",
@@ -212,10 +223,21 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Warnings do not block publishing but may affect behaviour or compliance.",
+      "claim": "Warning issues do not prevent publishing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
+      "quote": "Warnings don't stop publishing, but review them to understand how they might affect your agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Warnings might affect agent behaviour or compliance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
       "quote": "Warning | Issues that don't block publishing but might affect the agent's behavior or compliance",
@@ -223,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "A data policy blocking a tool, connector or knowledge source is a documented Review issue example.",
+      "claim": "A data policy blocking an agent tool is an example of an issue Review can surface.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
       "quote": "A data policy blocks a tool, connector, or knowledge source your agent uses.",
@@ -234,10 +256,32 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A data policy blocking an agent connector is an example of an issue Review can surface.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
+      "quote": "A data policy blocks a tool, connector, or knowledge source your agent uses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A data policy blocking an agent knowledge source is an example of an issue Review can surface.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
+      "quote": "A data policy blocks a tool, connector, or knowledge source your agent uses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Review can flag sign-in not being required.",
+      "claim": "Review can surface an issue when sign-in is not required.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
       "quote": "The Review panel can surface issues such as: ... Sign-in isn't required, so anyone with the link can use the agent.",
@@ -245,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 25,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "When sign-in is not required, anyone with the link can use the agent.",
@@ -256,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 26,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "No configured channel is a documented Review issue example.",
+      "claim": "Review can surface an issue when no channel is configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
       "quote": "No channel is configured, so people need another entry point to use the agent once it's published.",
@@ -267,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 27,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Using an experimental or preview model is a documented Review issue example.",
+      "claim": "Review can surface an issue when the agent uses an experimental or preview model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
       "quote": "The agent uses an experimental or preview model, which hasn't completed full testing.",
@@ -278,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 28,
       "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Issues have calls to action such as Update settings or Contact admin that lead to resolution.",
+      "claim": "Each issue includes a call to action such as Update settings or Contact admin that leads to its resolution location.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
       "quote": "Each issue shows a short title, a one-line explanation, and a call to action, such as Update settings or Contact admin, that takes you to where you can resolve it.",
@@ -289,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "summary; What's changing; Why it matters; Risk assessment; controls[0].note",
+      "n": 29,
+      "where": "What's changing; controls[0].governs; Risk assessment",
       "type": "behaviour",
-      "claim": "Tools, connectors, AI models or skills blocked by a data policy appear disabled where makers select them.",
+      "claim": "A tool blocked by a data policy or Advanced Connector Policy appears disabled wherever makers normally select it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
       "quote": "When a data policy or Advanced Connector Policy blocks a tool, connector, AI model, or skill, that item appears disabled wherever you'd normally select it",
@@ -300,10 +344,21 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing",
+      "n": 30,
+      "where": "summary; What's changing; Why it matters; controls[0].governs; rationale: impact",
       "type": "behaviour",
-      "claim": "Tools, connectors, AI models or skills blocked by Advanced Connector Policies appear disabled where makers select them.",
+      "claim": "A connector blocked by a data policy or Advanced Connector Policy appears disabled before makers configure it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
+      "quote": "When a data policy or Advanced Connector Policy blocks a tool, connector, AI model, or skill, that item appears disabled wherever you'd normally select it, such as the tools list, model list, or skills list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; controls[0].governs",
+      "type": "behaviour",
+      "claim": "An AI model blocked by a data policy or Advanced Connector Policy appears disabled wherever makers normally select it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
       "quote": "When a data policy or Advanced Connector Policy blocks a tool, connector, AI model, or skill, that item appears disabled wherever you'd normally select it",
@@ -311,10 +366,21 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Why it matters",
+      "n": 32,
+      "where": "What's changing; controls[0].governs",
       "type": "behaviour",
-      "claim": "Hovering on the cross icon explains why an item is blocked.",
+      "claim": "A skill blocked by a data policy or Advanced Connector Policy appears disabled wherever makers normally select it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
+      "quote": "When a data policy or Advanced Connector Policy blocks a tool, connector, AI model, or skill, that item appears disabled wherever you'd normally select it",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Hovering over the cross icon beside a disabled item explains why it is blocked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
       "quote": "Hover over the cross icon next to the disabled item to see why it's blocked.",
@@ -322,43 +388,54 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 34,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The separate Agent status article describes agents on the standard harness.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status",
+      "quote": "This article describes features used in agents or agent flows powered by the standard harness.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "The standard-harness page documents an Agent status summary on an agent's Overview page.",
+      "claim": "Standard-harness Agent status appears on the agent's Overview page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status",
-      "quote": "This article describes features used in agents or agent flows powered by the standard harness. ... On the Overview page, the Agent status summary provides a single view of issues",
+      "quote": "The Agent status summary appears on the overview page for an agent, under the Copilot details card.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 36,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Selecting Review in the Agent status summary opens the grouped issues.",
+      "claim": "Selecting Review in the standard-harness Agent status summary opens its issue view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status",
-      "quote": "When you select Review in the Agent status summary, you see agent issues grouped by severity:",
+      "quote": "When you select Review in the Agent status summary, you see agent issues grouped by severity",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 37,
       "where": "What's changing; Risk assessment: Change & support; Scope",
       "type": "availability",
-      "claim": "The standard-harness Agent status documentation is marked prerelease and preview.",
+      "claim": "The standard-harness Agent status article is prerelease documentation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status",
-      "quote": "[This section is prerelease documentation and is subject to change.] ... This article contains Microsoft Copilot Studio preview documentation and is subject to change.",
+      "quote": "[This section is prerelease documentation and is subject to change.]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 38,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The standard-harness Agent status summary adds an Info severity.",
+      "claim": "Standard-harness Agent status includes an Info severity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status",
       "quote": "Info | Advisory messages that don't affect readiness",
@@ -366,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 39,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Standard-harness issues identify whether they affect draft, published or both agent states.",
+      "claim": "Standard-harness issues identify whether they affect the draft agent, published agent or both.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status",
       "quote": "State | The state the issue applies to, showing whether it affects the draft agent, the published agent, or both",
@@ -377,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 40,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Policy-blocked channel cards are grayed out on the standard harness.",
+      "claim": "Policy-blocked channel cards appear grayed out in the standard-harness experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status",
       "quote": "On the Channels tab, channel cards blocked by policy appear grayed out.",
@@ -388,7 +465,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 41,
       "where": "What's changing",
       "type": "availability",
       "claim": "Standard-harness agents remain fully supported alongside Microsoft Copilot harness agents.",
@@ -399,10 +476,21 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 42,
+      "where": "Why it matters; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Review reports policy restrictions rather than replacing the policies that enforce them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
+      "quote": "When a data policy or Advanced Connector Policy blocks a tool, connector, AI model, or skill, that item appears disabled wherever you'd normally select it",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "Review reports issues and does not replace admin-level governance or compliance reporting.",
+      "claim": "Review does not replace admin-level governance or compliance reporting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
       "quote": "The Review panel doesn't replace admin-level governance or compliance reporting.",
@@ -410,54 +498,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "No new data access is documented for Review itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio Review agent readiness disable hide panel admin switch default new data access autonomous. Opened both authoring-agent-status pages; neither describes new data access by Review.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Data exposure",
+      "n": 44,
+      "where": "summary; controls[1].governs; Governance guidance",
       "type": "behaviour",
-      "claim": "Review reports agent configuration issues and organisational policy restrictions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
-      "quote": "A data policy blocks a tool, connector, or knowledge source your agent uses. ... No channel is configured ... The agent uses an experimental or preview model",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "No autonomous behaviour is described for Review itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio Review agent readiness disable hide panel admin switch default new data access autonomous. Opened both authoring-agent-status pages; Review lists issues and maker actions, not autonomous actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Change & support",
-      "type": "default",
-      "claim": "A default policy-error message appears when the organisation has not configured contact guidance.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
-      "quote": "If your organization hasn't configured this guidance, a default message appears instead.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "summary; controls[1].governs",
-      "type": "behaviour",
-      "claim": "Configured contact or help guidance appears alongside blocked items and in Review.",
+      "claim": "Administrators can configure a contact email for policy-related errors that appears alongside blocked items and in Review.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
       "quote": "If your organization configured a contact or help link for policy-related errors, that guidance appears alongside blocked items and in the Review panel.",
@@ -465,32 +509,76 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "front matter: licensing.model and notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The consumption model reflects Microsoft Copilot harness usage-based billing measured in Copilot Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Usage is billed based on consumption and measured in Copilot Credits. Creating and using agents, workflows, and apps consumes credits based on usage and rate of consumption.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Using, building, testing and evaluating agents might consume Copilot Credits.",
+      "n": 45,
+      "where": "controls[1].governs; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Administrators can configure a Learn more link for data policy errors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
-      "quote": "The harness used to build this agent uses usage-based billing. Using, building, testing, and evaluating agents might consume Copilot Credits.",
+      "quote": "Admins can configure the contact email and a Learn more link for data policy errors",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 46,
+      "where": "Risk assessment: Change & support",
+      "type": "default",
+      "claim": "A default message appears if the organisation has not configured policy-error contact guidance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
+      "quote": "If your organization hasn't configured this guidance, a default message appears instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "No new data access is documented for the Review reporting feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio agent readiness Review panel new data access autonomous actions; read both authoring-agent-status pages, agents-experience/overview and returned What's new excerpts. No additional data access for Review was described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "No autonomous behaviour is described for Review itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio agent readiness Review panel new data access autonomous actions; Review agent readiness data autonomous. Read both Agent status pages and overview; autonomous agent and Agent Kit results concern other features, not this reporting panel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Review is on for makers while building, without administrators configuring guidance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
+      "quote": "It's always visible while you build your agent ... If your organization hasn't configured this guidance, a default message appears instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot harness entitlement is described as consumption billing measured in Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "Usage-based billing measures consumption in Copilot Credits. ... Microsoft Copilot | Creating and using agents, workflows, and apps consumes credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "front matter: licensing.notes",
       "type": "licensing",
-      "claim": "An individually assigned Copilot Studio user license is not required to access the Microsoft Copilot harness.",
+      "claim": "An individually assigned Copilot Studio user license is not required to access the Microsoft Copilot harness experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview",
       "quote": "You don't need an individually assigned Copilot Studio user license to access the Microsoft Copilot harness experience.",
@@ -498,7 +586,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 52,
       "where": "front matter: licensing.notes",
       "type": "role",
       "claim": "Creating agents depends on applicable Copilot Studio and environment permissions.",
@@ -509,41 +597,85 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No licence specific to the Review panel is documented, and its Learn page names no panel licence.",
+      "claim": "No licence specific to the Review panel is documented, and its Learn page names none.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio Review agent readiness licensing separate price meter Copilot Credits. Opened Review, overview and billing-credit-overview; read billing-licensing search excerpts. No separate Review licence found.",
+      "quote": "Searched: Copilot Studio Review agent readiness panel licensing price meter Copilot Credits. Read Review, overview and billing-credit-overview; billing-licensing and requirements-messages-management excerpts specify harness/product rules, not a separate Review licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
+      "n": 54,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No meter specific to Review is documented, as distinct from harness usage billing.",
+      "claim": "No meter specific to Review itself is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio Review agent readiness licensing separate price meter Copilot Credits. Opened Review and billing-credit-overview; read requirements-messages-management excerpts. No Review-specific meter found.",
+      "quote": "Searched: Copilot Studio Review agent readiness panel licensing price meter Copilot Credits. Opened Review and billing-credit-overview; read billing rates and licensing excerpts. Harness activity consumes credits; no separate Review-panel meter was described.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 55,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published a separate price for the Review panel.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio Review agent readiness panel licensing price meter Copilot Credits. Read Review, billing-credit-overview and returned product billing/licensing excerpts. No price specifically for the Review panel was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The Review page's billing note says building agents might consume Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
+      "quote": "Using, building, testing, and evaluating agents might consume Copilot Credits.",
+      "severity": "minor",
+      "fix": "Retain the attributed Review-page note, but add to Cost and licensing: 'The billing overview states that natural-language creation, previewing and testing an agent, and generating and creating agent evaluations all consume Copilot Credits.' Cite the already-listed https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview. In the cost rationale replace 'building and testing agents might consume Copilot Credits' with 'natural-language creation and previewing or testing an agent consume Copilot Credits, according to the billing overview'. This distinguishes the weaker feature-page note from the more specific billing text without claiming that viewing Review is metered."
+    },
+    {
+      "n": 57,
       "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft has not published a separate Review price at the time of writing.",
+      "type": "cost",
+      "claim": "The Review page's billing note says using agents might consume Copilot Credits.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio Review agent readiness licensing separate price meter Copilot Credits. Opened Review and billing-credit-overview; read requirements-messages-management and billing-licensing excerpts. No separate Review price found.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
+      "quote": "Using, building, testing, and evaluating agents might consume Copilot Credits.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Cost and licensing; controls[2].note; Governance guidance: Before rollout",
+      "n": 58,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The Review page's billing note says testing agents might consume Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
+      "quote": "Using, building, testing, and evaluating agents might consume Copilot Credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The Review page's billing note says evaluating agents might consume Copilot Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-agent-status",
+      "quote": "Using, building, testing, and evaluating agents might consume Copilot Credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[2].note; Cost and licensing; Governance guidance; Governance controls",
       "type": "availability",
       "claim": "Maker guidelines is available only for managed environments.",
       "status": "supported",
@@ -553,7 +685,7 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 61,
       "where": "Cost and licensing: managed-environments parenthetical",
       "type": "licensing",
       "claim": "Managed environments have a licensing condition.",
@@ -561,35 +693,35 @@
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "When you activate managed environments in an environment, all active usage requires one of these standalone licenses or pay-as-you-go meters.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/power-platform/admin/managed-environment-licensing to sources with the title 'Licensing requirements for managed environments', supporting the existing parenthetical."
+      "fix": "Add https://learn.microsoft.com/power-platform/admin/managed-environment-licensing to sources, titled 'Licensing requirements for managed environments', to support the existing licensing-condition parenthetical."
     },
     {
-      "n": 50,
+      "n": 62,
       "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
       "type": "admin-path",
       "claim": "Power Platform admin center > Security > Data and privacy > Data policy > policy > Edit Policy > Next > Next > connector > three dots > Block reaches connector blocking.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-      "quote": "select Security, and then select Data and privacy. ... Select Data policy. ... select the data policy and select Edit Policy. ... Select Next. ... Select Next. ... Select the three dots (⋮) next to the connector ... select Block.",
+      "quote": "select Security, and then select Data and privacy. ... Select Data policy. ... select the data policy and select Edit Policy. ... Select Next. ... Select Next. ... Select the three dots ... To prevent agent makers from using the features associated with the connector, select Block.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "controls[0].api; controls[0].note; Governance controls table",
+      "n": 63,
+      "where": "controls[0].api and note; Governance controls table",
       "type": "command",
-      "claim": "Set-DlpPolicy -PolicyName <policy name> -UpdatedPolicy <DLPPolicyDefinition object> updates the data policy using the supplied policy object.",
+      "claim": "Set-DlpPolicy -PolicyName <policy name> -UpdatedPolicy <DLPPolicyDefinition object> updates the data policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-dlppolicy?view=pa-ps-latest",
-      "quote": "Updates a policy by using the UpdatedPolicy DLPPolicyDefinition object. ... Set-DlpPolicy -PolicyName <String> -UpdatedPolicy <Object>",
+      "quote": "Updates a policy by using the UpdatedPolicy DLPPolicyDefinition object. ... Set-DlpPolicy -PolicyName <String> -UpdatedPolicy <Object> ... -PolicyName: The policy name to update. ... -UpdatedPolicy: The policy update object.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[0].scope; Governance guidance: Before rollout; Governance controls; rationale: risk",
+      "n": 64,
+      "where": "controls[0].scope and note; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "Data policies govern Copilot Studio agents in the environments included in their scope.",
+      "claim": "The data policies reported by Review govern agents in the environments included in their scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
       "quote": "These data policies apply to Copilot Studio agents in the environments included in the policy's scope.",
@@ -597,32 +729,32 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 65,
       "where": "controls[1].ui; Governance controls table",
       "type": "absence",
-      "claim": "No admin UI is documented for the tenant-wide data policy error contact email and Learn more settings.",
+      "claim": "No admin UI is documented for configuring the tenant's data-policy-error contact email and Learn more link.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Platform DLP error settings contact email Learn more link admin center UI New-PowerAppDlpErrorSettings. Opened admin-data-loss-prevention; read powerapps-powershell and dlp-impact-policies-apps-flows excerpts; only PowerShell documented.",
+      "quote": "Searched: Power Platform data policy error settings contact email Learn more admin center UI New-PowerAppDlpErrorSettings. Read admin-data-loss-prevention and PowerShell support/data policy impact excerpts; these document PowerShell, not a UI for the tenant error settings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 66,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "New-PowerAppDlpErrorSettings -TenantId \"<tenant ID>\" -ErrorSettings $ErrorSettingsObj creates tenant error guidance including contact email and a Learn more link.",
+      "claim": "New-PowerAppDlpErrorSettings -TenantId \"<tenant ID>\" -ErrorSettings $ErrorSettingsObj creates tenant error settings carrying contact and help links.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-      "quote": "New-PowerAppDlpErrorSettings -TenantId \"<tenant ID>\" -ErrorSettings $ErrorSettingsObj",
+      "quote": "$ErrorSettingsObj = [pscustomobject] @{ ErrorMessageDetails=$ErrorMessageDetails ContactDetails=$ContactDetails } ... New-PowerAppDlpErrorSettings -TenantId \"<tenant ID>\" -ErrorSettings $ErrorSettingsObj",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 67,
       "where": "controls[1].note; Governance controls table",
       "type": "command",
-      "claim": "Set-PowerAppDlpErrorSettings updates an existing error guidance configuration.",
+      "claim": "Set-PowerAppDlpErrorSettings updates an existing contact and help-link configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
       "quote": "To update an existing configuration, use the same PowerShell script, but replace New-PowerAppDlpErrorSettings with Set-PowerAppDlpErrorSettings.",
@@ -630,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[1].scope and note; Governance guidance: Before rollout; Governance controls table",
+      "n": 68,
+      "where": "controls[1].scope and note; Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "The error guidance settings apply to all Power Platform apps in the specified tenant.",
+      "claim": "The error settings apply to all Power Platform apps in the specified tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
       "quote": "These settings apply to all Power Platform apps within the specified tenant.",
@@ -641,30 +773,30 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 69,
       "where": "controls[2].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Copilot > Settings > Maker guidelines > Environments > environment > Edit setting reaches the Maker guidelines configuration panel.",
+      "claim": "Power Platform admin center > Copilot > Settings > Maker guidelines > Environments > environment > Edit setting reaches Maker guidelines configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
       "quote": "Select Copilot > Settings, and then select Maker guidelines. Select the Environments tab, select the environment, and then select Edit setting. ... Under Where to show the message, select Maker selects Review.",
       "severity": "minor",
-      "fix": "Extend controls[2].ui.path and its rendered copy to 'Copilot > Settings > Maker guidelines > Environments > environment > Edit setting > Where to show the message > Maker selects Review' as documented at https://learn.microsoft.com/power-platform/admin/maker-guidelines."
+      "fix": "Extend controls[2].ui.path and its rendered copy to 'Copilot > Settings > Maker guidelines > Environments > environment > Edit setting > Where to show the message > Maker selects Review', as documented at https://learn.microsoft.com/power-platform/admin/maker-guidelines. The printed path is correct but stops in the configuration panel before the placement control."
     },
     {
-      "n": 58,
-      "where": "controls[2].api; Governance controls table; Governance controls prose",
+      "n": 70,
+      "where": "controls[2].api; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No API or automation operation for Maker guidelines is documented.",
+      "claim": "Microsoft documents no API or automation operation for the Maker guidelines Review message.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Maker guidelines API Power Platform; Maker guidelines table entity; Power Platform Maker guidelines Maker guidance API PowerShell pac admin Dataverse table entity reference. Opened maker-guidelines; read pac admin reference excerpts. No matching operation.",
+      "quote": "Searched: Maker guidelines API rule; Power Platform API environment settings maker guidance guidelines Review message Dataverse table; Maker guidance guidelines pac admin PowerShell automation. Read maker-guidelines, pac admin and organization-table excerpts; no matching operation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[2].note; Governance guidance: At rollout; Governance controls",
+      "n": 71,
+      "where": "controls[2].governs and note; Governance guidance; Governance controls",
       "type": "availability",
       "claim": "Maker guidelines is a preview setting.",
       "status": "supported",
@@ -674,8 +806,8 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[2].note; Scope; Governance guidance: At rollout; Governance controls table",
+      "n": 72,
+      "where": "controls[2].note; Scope; Governance guidance",
       "type": "admin-path",
       "claim": "Environment-group Maker guidelines can be configured through the Environment groups tab and Edit rule in the Copilot area.",
       "status": "supported",
@@ -685,21 +817,21 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Maker selects Review is the message-placement setting for Maker guidelines.",
+      "n": 73,
+      "where": "controls[2].governs; summary; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "The Maker selects Review option shows the configured maker guidelines message in the Review pane.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-      "quote": "Under Where to show the message, select Maker selects Review.",
+      "quote": "Under Where to show the message, select Maker selects Review. ... When a maker selects Review for an agent in Copilot Studio, the pane shows the agent's blockers and warnings together with A message from your admin.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 74,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Maker guidelines messages are plain text with a 400-character maximum.",
+      "claim": "Maker guidelines messages have a 400-character limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
       "quote": "Enter a plain-text message of up to 400 characters.",
@@ -707,43 +839,43 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 75,
       "where": "controls[3].ui; Governance controls table; Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "Copilot > Settings > Copilot Studio > Maker guidance > environment > Edit setting reaches custom guidance configuration.",
+      "claim": "Power Platform admin center > Copilot > Settings > Copilot Studio > Maker guidance > environment > Edit setting reaches custom guidance configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status",
-      "quote": "under the Copilot Studio section, select Maker guidance. ... select the environments or environment groups ... Select Edit setting ... Under Agent status, select either or both ... check boxes.",
+      "quote": "select Copilot, and then select Settings. ... under the Copilot Studio section, select Maker guidance. ... select the environments or environment groups ... Select Edit setting ... Under Agent status, select either or both ... check boxes.",
       "severity": "minor",
-      "fix": "Extend controls[3].ui.path and its rendered copy to 'Copilot > Settings > Copilot Studio > Maker guidance > environment > Edit setting > Agent status > Display guidance messaging in popovers for blocked items' as documented at https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status."
+      "fix": "Extend controls[3].ui.path and its rendered copy to 'Copilot > Settings > Copilot Studio > Maker guidance > environment > Edit setting > Agent status > Display guidance messaging in popovers for blocked items', as documented at https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status. The existing route reaches the right configuration panel but stops before the setting."
     },
     {
-      "n": 64,
-      "where": "controls[3].api; Governance controls table; Governance controls prose",
+      "n": 76,
+      "where": "controls[3].api; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No API or automation operation for Maker guidance is documented.",
+      "claim": "Microsoft documents no API or automation operation for the custom Maker guidance message.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Maker guidance PowerShell API; Maker guidance Power Platform API pac; Maker guidelines Maker guidance Dataverse table entity reference. Opened authoring-agent-status; read pac admin and PowerShell excerpts. No matching operation.",
+      "quote": "Searched: Maker guidance PowerShell API; Power Platform API environment settings maker guidance guidelines Review message Dataverse table; Maker guidance guidelines pac admin PowerShell automation. Read authoring-agent-status, pac admin and organization-table excerpts; no matching operation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[3].note; Governance controls table and prose",
+      "n": 77,
+      "where": "controls[3].governs and note; Governance controls",
       "type": "availability",
-      "claim": "Custom Maker guidance is documented as preview on the standard-harness Agent status page.",
+      "claim": "Custom guidance is documented as preview on the standard-harness Agent status page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status",
-      "quote": "This article describes features used in agents or agent flows powered by the standard harness. ... Custom guidance message (preview)",
+      "quote": "Custom guidance message (preview)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[3].note; Governance controls table; Governance guidance: After rollout",
+      "n": 78,
+      "where": "controls[3].note; Governance controls table",
       "type": "behaviour",
-      "claim": "Custom Maker guidance messages support plain text up to 400 characters.",
+      "claim": "Custom guidance messages support plain text only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status",
       "quote": "Custom guidance messages support plain text only and can be up to 400 characters.",
@@ -751,18 +883,29 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[3].scope; Scope; Governance controls",
+      "n": 79,
+      "where": "controls[3].note; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Custom guidance can be configured per environment or environment group.",
+      "claim": "Custom guidance messages have a 400-character limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status",
-      "quote": "You can configure different messages for different environments and environment groups to tailor guidance by governance zone.",
+      "quote": "Custom guidance messages support plain text only and can be up to 400 characters.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 80,
+      "where": "controls[3].scope and governs; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Custom Maker guidance can be configured for individual environments and environment groups for blocked or disabled capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status",
+      "quote": "you can set an environment-level guidance message for users when they encounter a blocked or disabled capability. ... You can configure different messages for different environments and environment groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Custom guidance messages are not localised.",
@@ -773,7 +916,7 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 82,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "The environment-group custom guidance message overrides the environment-level message.",
@@ -784,41 +927,52 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[4].ui and api; Why it matters; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No tenant switch or API operation to hide or turn off Review is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio Review agent readiness disable hide panel admin switch default new data access autonomous; Copilot Studio Review panel disable hide Power Platform API PowerShell pac admin. Opened both authoring-agent-status pages. No Review switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Governance guidance: Before rollout; controls",
-      "type": "consistency",
-      "claim": "The checklist asks readers to check which environments are managed, but the controls table has no row for that control.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Check which environments are managed, since the maker guidelines setting is documented as available only for managed environments. The table lists data policies, error guidance, Maker guidelines, Maker guidance and the absent Review switch.",
-      "severity": "minor",
-      "fix": "Remove 'Check which environments are managed, since the maker guidelines setting is documented as available only for managed environments.' from Before rollout; that managed-environment control check has no table row. Retain the existing managed-environment prerequisite elsewhere."
-    },
-    {
-      "n": 72,
-      "where": "Governance controls; Open questions; Governance guidance: After rollout",
+      "n": 83,
+      "where": "Governance controls; Open questions",
       "type": "absence",
       "claim": "Microsoft does not document how Maker guidelines and Maker guidance interact when both are configured.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio Maker guidelines Maker guidance interaction precedence. Opened maker-guidelines and both authoring-agent-status pages; no cross-setting interaction documented.",
+      "quote": "Searched: Power Platform Maker guidelines Maker guidance interaction messages precedence. Opened maker-guidelines and standard-harness authoring-agent-status; returned guidance excerpts explain each setting, not cross-setting interaction. Group precedence is documented separately.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 84,
+      "where": "controls[4].ui and api; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant switch or API to hide or turn off the Review panel is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio Review panel hide turn off setting Power Platform; microsoft-copilot-studio Review disable. Opened both Agent status pages; read Copilot hub, settings-features and pac admin excerpts. Other Copilot disable controls do not describe this Review panel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "A previously allowed resource can later be blocked by a new policy, with affected agent states shown by standard-harness Agent status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/authoring-agent-status",
+      "quote": "If a resource (such as a knowledge source) was previously allowed but later blocked by a new policy, Agent status indicates which state (draft, published, or both) is affected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Governance guidance: Before rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist asks readers to check which environments are managed, but no controls-table row covers that check.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check which environments are managed, since the maker guidelines setting is documented as available only for managed environments. ... Table rows cover data policies, error contacts, Maker guidelines, Maker guidance and the absent Review switch, not managed-environment status.",
+      "severity": "minor",
+      "fix": "Remove 'Check which environments are managed, since the maker guidelines setting is documented as available only for managed environments.' from Before rollout because that control check has no table row. Retain the managed-environment prerequisite elsewhere; do not add a row."
     }
   ],
   "precheck": {
-    "at": "2026-11-26T14:10:58.255Z",
+    "at": "2026-12-06T21:53:21.101Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -966,6 +1120,12 @@
     },
     {
       "date": "2026-11-19",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

@@ -31,6 +31,9 @@ sources:
   - title: "teamworkDeviceConfiguration resource type"
     url: "https://learn.microsoft.com/graph/api/resources/teamworkdeviceconfiguration?view=graph-rest-beta"
     kind: "learn"
+  - title: "Multitenant customer management for partners"
+    url: "https://learn.microsoft.com/microsoftteams/rooms/multi-tenant-management-partner"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 548647"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=548647"
     kind: "roadmap"
@@ -94,19 +97,23 @@ changes:
     note: "New briefing: digital signage on Teams Rooms on Android, with the Pro Management portal settings, Teams Rooms Pro licensing and known Android limitations."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 78 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected after the independent check: qualified the cost rationale for provider subscriptions, narrowed the autonomy and portal-only statements, replaced the Export all checklist step and cited the partner multitenant page."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 74
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "ddf97f22e5039d58f2b0cdd02fd0b1e2"
+  claims: 73
+  confirmed: 73
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "8726de93ae91939219ac462a4dfe4456"
 ---
 
 ## What's changing
@@ -134,7 +141,7 @@ Two practical points matter for Android estates. Learn reports that some Teams R
 - Assigning a provider source automatically registers the device with that provider's content management system; content is then managed there, outside Microsoft's portal.
 
 **Autonomy & actions**
-- No change: signage displays content on idle screens and takes no actions.
+- Signage displays content on idle screens.
 
 **Change & support**
 - On some Teams Rooms on Android and Teams panel models, devices do not go into sleep mode when signage is enabled, and Learn gives no workaround.
@@ -175,7 +182,7 @@ Two practical points matter for Android estates. Learn reports that some Teams R
 
 ### After rollout
 - Watch the **Digital signage** health signal and **Incidents** for provider-sourced rooms; it is not available for web URL sources.
-- Recheck assignments with **Export all**, allowing for its two-hour delay.
+- Recheck each device at Rooms > device > Settings > Digital signage to view its latest settings.
 - Review the known issues on Learn for fixes to the sleep-mode and Cisco limitations before extending signage further.
 
 ## Governance controls
@@ -194,7 +201,7 @@ Two practical points matter for Android estates. Learn reports that some Teams R
 </tbody>
 </table>
 
-All signage settings live in the Teams Rooms Pro Management portal. Tenant-level settings (enable, sources, defaults, preferences) need the **Digital signage tenant management** permission; per-room settings need **Digital signage room management**, which selects from the sources already added to the tenant. Microsoft Learn documents no PowerShell cmdlet or Microsoft Graph API for signage settings at the time of writing (December 2026); the Graph beta `teamworkDevice` device management APIs are marked for deprecation. Once a provider source is assigned, which content plays is managed in the provider's own system, not in the portal.
+Microsoft documents signage configuration in the Teams Rooms Pro Management portal. Tenant-level settings (enable, sources, defaults, preferences) need the **Digital signage tenant management** permission; per-room settings need **Digital signage room management**, which selects from the sources already added to the tenant. Microsoft Learn documents no PowerShell cmdlet or Microsoft Graph API for signage settings at the time of writing (December 2026); the Graph beta `teamworkDevice` device management APIs are marked for deprecation. Once a provider source is assigned, which content plays is managed in the provider's own system, not in the portal.
 
 ## Open questions
 
@@ -205,17 +212,6 @@ All signage settings live in the Teams Rooms Pro Management portal. Tenant-level
 
 <!-- rationale
 risk: Low. Signage stays off until an admin enables it and assigns a source; the main exposure is that Appspace or XOGO receive each assigned room name and email address, and some Android models do not go into sleep mode.
-cost: Low. Learn lists a Teams Rooms Pro licence on the room resource account as a prerequisite; Appspace and XOGO need a separate subscription, priced by the provider.
+cost: Low for web URL deployments using existing Teams Rooms Pro licences: admin setup and content production. Appspace and XOGO deployments require a separate provider subscription, with pricing supplied by the provider.
 impact: Low. Only rooms an admin assigns signage to change; people in those rooms see signage on the idle display and tap the console to return to the home screen.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Signage takes no actions. | Found: Searched: 'Teams Rooms digital signage autonomous actions web content scripts configuration only Pro Management portal'; opened Configure digital signage on Teams Rooms and its release notes. Neither states that signage takes no actions. | Fix: Replace 'No change: signage displays content on idle screens and takes no actions.' with 'Signage displays content on idle screens.'
-- [unsupported, major] Governance controls / behaviour: All signage settings live in the Teams Rooms Pro Management portal. | Found: Searched: 'Teams Rooms digital signage autonomous actions web content scripts configuration only Pro Management portal'; read digital-signage, release-note passages and Graph configuration references. They document portal configuration but do not state this universal exclusivity. | Fix: Replace 'All signage settings live in the Teams Rooms Pro Management portal.' with 'Microsoft documents signage configuration in the Teams Rooms Pro Management portal.'
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The unqualified low cost rating means indirect costs only, despite the rationale naming separate provider subscriptions. | Found: cost: "low" Cost rationale: 'Appspace and XOGO need a separate subscription, priced by the provider.' The standard defines low as 'indirect cost only: admin time, communications, training.' | Fix: Keep cost low only by qualifying its rationale: 'Low for web URL deployments using existing Teams Rooms Pro licences: admin setup and content production. Appspace and XOGO deployments require a separate provider subscription, with pricing supplied by the provider.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks readers to inspect Export all, but the controls table has no reporting row for it. | Found: Checklist: 'Recheck assignments with Export all, allowing for its two-hour delay.' The six table rows cover tenant enablement, sources, room settings, screen timeout, roles and signage health, not Export all. | Fix: The 'Recheck assignments with Export all' checklist step has no corresponding table row. Replace that bullet with 'Recheck each device at Rooms > device > Settings > Digital signage to view its latest settings.' This uses the existing per-device control row.
-- [supported, minor] Scope; Open questions / behaviour: The Multitenant Management portal is used by partners to manage customers. | Found: Multitenant management (MTM) in the Teams Rooms Pro Management helps partner organizations manage multiple customers in one place with their own domain credentials. | Fix: Add 'Multitenant customer management for partners' at https://learn.microsoft.com/microsoftteams/rooms/multi-tenant-management-partner to sources to support the reference to the portal being used by partners. | Source: https://learn.microsoft.com/microsoftteams/rooms/multi-tenant-management-partner
 -->

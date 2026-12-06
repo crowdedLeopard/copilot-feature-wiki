@@ -12,7 +12,7 @@ platforms: ["Android"]
 targetDate: "April CY2026"
 previewDate: null
 risk: "low"
-cost: "none"
+cost: "low"
 impact: "low"
 defaultState: "on"
 action: "prepare"
@@ -94,19 +94,23 @@ changes:
     note: "Corrected the Autonomy & actions bullet, and limited the document-name display in the Change & support bullet and impact rationale to Outlook for Android; the default link type path now ends at Specific people."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 48 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Cost rating changed from none to low, with the rationale now naming admin time as the identified cost; the impact rationale no longer limits who notices the change."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 46
-  unconfirmed: 2
-  contradicted: 0
-  attempts: 2
-  hash: "8db2fd5791c384798e147fc9c4a45b1d"
+  claims: 51
+  confirmed: 50
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "5b07e9c75e33a5d73e476e8fce0d6c5a"
 ---
 
 ## What's changing
@@ -195,14 +199,12 @@ Microsoft Learn documents no switch for this feature in Outlook for Android at t
 
 <!-- rationale
 risk: Low. The display change is cosmetic, and shareable links point to OneDrive and SharePoint files, whose available sharing is set by the organisation’s SharePoint sharing settings.
-cost: None. The change is part of Outlook for Android, which commercial users already need a qualifying Microsoft 365 or Office 365 subscription to use; Microsoft publishes no separate licence or meter for it.
-impact: Low. Only people who use Outlook for Android and put file links in meeting descriptions notice it, and in Outlook for Android, shareable links in meeting descriptions show the document name instead of a URL.
+cost: Low. The identified cost is admin time to review sharing defaults and inform Android users; Microsoft has not published a feature-specific charge or meter.
+impact: Low. The change concerns shareable file links in Outlook for Android meeting descriptions, which now show the document name instead of a URL.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: cost; rationale: cost / cost: The change has no additional direct cost, justifying a cost rating of none. | Found: Searched: Outlook Android shareable links meeting descriptions licensing price meter subscription; "Outlook" "shareable links" "cost" "Android". Opened Outlook mobile FAQ, Shareable links in Outlook and mobile release notes; no passage expressly establishes no additional cost for this change. | Fix: Set cost to "low" and replace the cost rationale with: "Low. The identified cost is admin time to review sharing defaults and inform Android users; Microsoft has not published a feature-specific charge or meter." Keep the documented product licensing requirements and the narrower absence statement.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Only people who use Outlook for Android and put file links in meeting descriptions notice the change. | Found: Searched: "Outlook" "Android" "shareable links" "meeting"; Outlook Android shareable links meeting descriptions document name disable app configuration permissions options. Opened Shareable links in Outlook and mobile release notes; neither limits who notices it to people inserting links. | Fix: Replace the impact rationale with: "Low. The change concerns shareable file links in Outlook for Android meeting descriptions, which now show the document name instead of a URL."
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: The low impact rating fits the assessment scale for this automatic user-facing display change. | Found: impact: "low"; defaultState: "on"; The roadmap item says the links "now automatically show as the document name", so the display change reaches Android users without any admin action. | Fix: Set impact to high under the scale's 'change to default behaviour' definition. Replace the impact rationale with: 'High. The default display changes automatically for shareable file links in Outlook for Android meeting descriptions, showing document names instead of URLs.'
 -->

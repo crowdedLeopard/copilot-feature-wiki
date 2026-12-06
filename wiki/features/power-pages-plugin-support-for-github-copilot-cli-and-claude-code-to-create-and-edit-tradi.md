@@ -93,15 +93,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 35 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-06"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 35
-  confirmed: 35
+  claims: 41
+  confirmed: 41
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -183,10 +185,10 @@ cost: Variable. Coding-agent charges depend on the provider and plan; Claude Cod
 impact: Low. It affects developers and makers who adopt the plugin.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Learn documentation comparison / behaviour: Learn describes the plugin for modern SPA sites. | Found: creating, deploying, and managing modern single-page application (SPA) sites on Power Pages. ... The plugin also supports creating and editing non-SPA sites that use web templates and Liquid, in preview. | Fix: Replace 'Learn today describes the plugin for modern SPA sites, with a warning that generated code and configuration can be inaccurate and must be reviewed.' with 'The roadmap still lists In development, while Learn now documents creating and editing non-SPA sites in preview. Learn warns that generated code and configuration can be inaccurate and must be reviewed.' The SPA description remains true, but no longer conveys the current documentation or its preview qualification. | Source: https://learn.microsoft.com/power-pages/configure/create-code-site-using-claude-code
+- [supported, minor] What's changing: Learn documentation comparison / behaviour: Learn today describes the plugin for modern SPA sites. | Found: creating, deploying, and managing modern single-page application (SPA) sites on Power Pages. ... The plugin also supports creating and editing non-SPA sites that use web templates and Liquid, in preview. | Fix: Replace 'Learn today describes the plugin for modern SPA sites, with a warning that generated code and configuration can be inaccurate and must be reviewed.' with 'The roadmap still lists In development, while Learn now documents creating and editing non-SPA sites in preview. Learn warns that generated code and configuration can be inaccurate and must be reviewed.' The SPA description remains true, but omits the newly documented preview for this feature. | Source: https://learn.microsoft.com/power-pages/configure/create-code-site-using-claude-code
 - [supported, minor] front matter: licensing.model / licensing: The feature's licensing model is unknown. | Found: As you work on projects and need to establish permanent sites that don't expire, you can apply Power Pages subscriptions and convert websites from trial to production. | Fix: Set licensing.model to included under the standard's product-level licensing rule. Replace 'Plugin pricing is not published.' in licensing.notes with 'Power Pages subscriptions cover permanent production sites; no plugin-specific price is published.' Retain the coding-agent billing qualification and cite https://learn.microsoft.com/power-pages/go-live/assign-licensing. | Source: https://learn.microsoft.com/power-pages/go-live/assign-licensing
 - [supported, minor] Governance controls: Code sites / behaviour: Code sites follow the same CLI-based development path. | Found: Power Pages SPA sites are managed using the PAC CLI commands upload-code-site and download-code-site. | Fix: Replace '[Code sites](https://learn.microsoft.com/power-pages/configure/create-code-sites) follow the same path.' with '[Code sites](https://learn.microsoft.com/power-pages/configure/create-code-sites) are also managed through PAC CLI, using upload-code-site and download-code-site.' This distinguishes the shared development workflow from the traditional-site commands in the table. | Source: https://learn.microsoft.com/power-pages/configure/create-code-sites
 -->

@@ -46,6 +46,9 @@ sources:
   - title: "AlwaysOpenPdfExternally"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally"
     kind: "learn"
+  - title: "PDF reader in Microsoft Edge"
+    url: "https://learn.microsoft.com/deployedge/microsoft-edge-pdf"
+    kind: "learn"
 videos: []
 related: ["microsoft-edge-pdf-viewer-performance-improvement-and-minor-visual-updates","microsoft-edge-adding-support-for-viewing-sensitivity-labels-applied-to-a-microsoft-inform","microsoft-edge-organize-and-merge-pdf-files-in-the-built-in-pdf-reader","microsoft-edge-review-your-pdf-notes-and-annotations-in-the-notes-pane","group-policy"]
 controls:
@@ -102,19 +105,23 @@ changes:
     note: "New briefing: Adobe-engine PDF reader is the default for enterprise Edge on Windows; NewPDFReaderEnabled opt-out deprecated from version 156, planned obsolete from 162."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 73 statements contradicted, 4 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: Adobe sign-in and Entra statements replaced with the FAQ's wording, Always open PDF files externally and policy delivery restated as documented, and removal timings attributed to the FAQ alone."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 79 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 68
-  unconfirmed: 4
-  contradicted: 1
-  attempts: 1
-  hash: "bea05815fc0df033f5cc8b41de0c84c0"
+  claims: 79
+  confirmed: 77
+  unconfirmed: 0
+  contradicted: 2
+  attempts: 2
+  hash: "ed0cd8ffa0e5a573f72e53b433e9580c"
 ---
 
 ## What's changing
@@ -123,7 +130,7 @@ Microsoft Edge's built-in PDF reader now renders PDF files with Adobe Acrobat's 
 
 The Microsoft Edge Stable release notes for version 141 (October 2, 2025) say the Adobe-powered PDF viewer is now the default experience for enterprise users on Windows, through a phased rollout, and point tenant admins to Message center post MC1154300. Microsoft's FAQ, updated September 29, 2026, says the commercial rollout has completed and shipped to all enterprise customers. Users see an Adobe brand mark in the bottom corner of the PDF view (not a watermark, and not added to saved or printed PDFs) and an option to try Adobe's paid advanced features.
 
-The opt-out is ending. Edge version 156 (Stable, October 22, 2026) marks the NewPDFReaderEnabled policy as deprecated, and its policy page says it is planned to become obsolete starting in Edge version 162, after which organisations can no longer use it to opt out. The WebView2 equivalent, NewPDFReaderWebView2List, follows the same timetable. Two Microsoft pages differ on when the legacy engine goes: the FAQ says it is scheduled to be removed in Edge version 156, and its timeline table says removal is planned approximately three months after the opt-out policy is deprecated, with exact timing subject to change.
+The opt-out is ending. Edge version 156 (Stable, October 22, 2026) marks the NewPDFReaderEnabled policy as deprecated, and its policy page says it is planned to become obsolete starting in Edge version 162, after which organisations can no longer use it to opt out. The WebView2 equivalent, NewPDFReaderWebView2List, follows the same timetable. Microsoft's FAQ gives two different timings for legacy-engine removal: it says the legacy engine is scheduled to be removed in Edge version 156, and its timeline table says removal is planned approximately three months after the opt-out policy is deprecated, with exact timing subject to change.
 
 The roadmap item is Launched, General Availability, with a target of October CY2025, for Worldwide (Standard Multi-Tenant).
 
@@ -140,10 +147,10 @@ The decision now sits with tenants that disabled NewPDFReaderEnabled to keep the
 - The Acrobat subscription button leads users to sign in to Adobe and use the Acrobat extension for advanced features. Microsoft's FAQ does not describe what the extension sends to Adobe; disable the button with ShowAcrobatSubscriptionButton if that route is not approved.
 
 **Security & identity**
-- Microsoft describes the new engine as bringing strong security for PDF handling. Adobe account sign-in through the extension is separate from the user's work account; govern it through the extension and subscription-button policies, not Microsoft Entra.
+- Microsoft describes the new engine as bringing strong security for PDF handling. The FAQ says users can sign in with their existing Adobe Acrobat subscription to use the advanced features. Use ShowAcrobatSubscriptionButton to hide the advanced-features option if that route is not approved.
 
 **Autonomy & actions**
-- No change: the reader renders and annotates documents and takes no action on its own.
+- The built-in reader renders PDFs and lets users annotate them with ink and highlighting.
 
 **Change & support**
 - Rendering, search speed and form behaviour may differ from the legacy engine on specific documents; test business-critical PDFs before the opt-out becomes obsolete.
@@ -199,7 +206,7 @@ The decision now sits with tenants that disabled NewPDFReaderEnabled to keep the
 </tbody>
 </table>
 
-All four controls are Edge browser or WebView2 policies, deployable through Group Policy, Intune or other device management. The first two are deprecated from version 156 and planned to become obsolete from version 162; at the time of writing (December 2026), Microsoft's Edge policy list documents no other policy that keeps the legacy engine. Always open PDF files externally does not change the engine: it stops Edge rendering PDFs at all, and the policy page says that if Edge is the default PDF reader, PDF files continue to open in Edge. NewPDFReaderEnabled does not apply to a profile signed in with a Microsoft account.
+All four controls have documented Group Policy and registry settings. Microsoft's FAQ additionally lists Intune, Group Policy and SCCM for NewPDFReaderEnabled. The first two are deprecated from version 156 and planned to become obsolete from version 162; at the time of writing (December 2026), Microsoft's Edge policy list documents no other policy that keeps the legacy engine. Always open PDF files externally treats PDFs as downloads for the default application; if Microsoft Edge is the default PDF reader, PDFs are not downloaded and continue to open in Edge. NewPDFReaderEnabled does not apply to a profile signed in with a Microsoft account.
 
 ## Open questions
 
@@ -217,12 +224,7 @@ impact: High. The Adobe-powered viewer is the default for enterprise users on Wi
 <!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: Adobe account sign-in through the Acrobat extension is separate from the user's work account. | Found: Searched: 'Microsoft Edge Adobe Acrobat extension Microsoft Entra not work account sign in' and 'Adobe Acrobat Microsoft Entra ID single sign on enterprise application gallery'; read the FAQ and Adobe Identity Management SAML tutorial. Neither establishes this for the Edge extension. | Fix: Replace 'Adobe account sign-in through the extension is separate from the user's work account' with 'The FAQ says users can sign into their existing Adobe Acrobat subscription to use the advanced features.'
-- [unsupported, blocker] Risk assessment: Security & identity / applicability: Administrators should govern Adobe extension sign-in through extension and subscription-button policies, not Microsoft Entra. | Found: Searched: 'Microsoft Edge PDF Adobe Acrobat extension sign in work account Microsoft Entra enterprise single sign on' and the Adobe Entra queries; read FAQ, ShowAcrobatSubscriptionButton and Adobe Identity Management SAML tutorial. No source excludes Entra governance for this sign-in. | Fix: Remove 'govern it through the extension and subscription-button policies, not Microsoft Entra'. Replace it with 'Use ShowAcrobatSubscriptionButton to hide the advanced-features option if that route is not approved.'
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: There is no change to autonomy and the reader takes no action on its own. | Found: Searched: 'Microsoft Edge PDF reader autonomous actions annotations Adobe engine'; read the FAQ, NewPDFReaderEnabled, PDF reader feature excerpts and release-note results. They document rendering and user annotation, not the blanket absence of autonomous actions. | Fix: Replace 'No change: the reader renders and annotates documents and takes no action on its own' with 'The built-in reader renders PDFs and lets users annotate them with ink and highlighting.'
-- [unsupported, blocker] Governance controls: policy delivery / applicability: The controls are Edge browser or WebView2 device policies deployable using Group Policy, Intune or device management. | Found: Searched: 'Microsoft Edge WebView2 policies Intune configure NewPDFReaderWebView2List registry' and 'Microsoft Edge WebView2 configure policies Intune MDM administrative templates'; read WebView2 reference, Edge Intune/MDM excerpts and ADMX-import excerpts. No passage states WebView2 Intune delivery | Fix: Replace 'All four controls are Edge browser or WebView2 policies, deployable through Group Policy, Intune or other device management' with 'All four controls have documented Group Policy and registry settings. Microsoft's FAQ additionally lists Intune, Group Policy and SCCM for NewPDFReaderEnabled.'
-- [contradicted, blocker] Governance controls: it stops Edge rendering PDFs at all / behaviour: AlwaysOpenPdfExternally stops Edge rendering PDFs at all. | Found: If Microsoft Edge is the default PDF reader, PDF files aren't downloaded and continue to open in Microsoft Edge. | Fix: Replace the sentence beginning 'Always open PDF files externally does not change the engine' with 'Always open PDF files externally treats PDFs as downloads for the default application; if Microsoft Edge is the default PDF reader, PDFs are not downloaded and continue to open in Edge.' | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally
+- [contradicted, blocker] rationale: risk and impact; Why it matters / consistency: The rationales say every PDF opened in Edge uses the new engine and anyone opening a PDF sees the Adobe mark, although the body preserves the legacy opt-out. | Found: Every PDF opened in Edge now renders through a new engine / anyone who opens a PDF in Edge sees it / PDFs that users open in Edge on Windows are rendered by Adobe's engine unless the organisation set the opt-out. | Fix: Replace the risk rationale's first clause with 'PDFs opened in Edge on Windows use the new engine by default unless the organisation set the legacy-reader opt-out'. Replace the impact rationale with 'High. The Adobe-powered viewer is the default for enterprise users on Windows; users of that viewer see an Adobe brand mark in the corner.' Keep the remaining risk rationale unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Two Microsoft pages differ / behaviour: Microsoft gives differing legacy-engine removal timings, described as a disagreement between two pages. | Found: scheduled to be removed in Edge version 156; approximately three months after the opt-out policy is deprecated. Exact removal timing is subject to change. | Fix: Replace 'Two Microsoft pages differ on when the legacy engine goes' with 'Microsoft's FAQ gives two different timings for legacy-engine removal'. Both passages are in the same FAQ. | Source: https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: The built-in reader renders and annotates documents. | Found: Microsoft Edge comes with a built-in PDF reader that lets you open your local pdf files, online pdf files, or pdf files embedded in web pages. You can annotate these files with ink and highlighting. | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-pdf to sources for the reader's annotation functionality. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-pdf
+- [contradicted, minor] front matter: action / consistency: The action rating is prepare despite an already-launched, on-by-default change rated medium risk with controls to set. | Found: status: "launched"; defaultState: "on"; risk: "medium"; action: "prepare". The act-now scale includes a launched change reaching users without admin action, with a decision or control and medium-or-higher risk. | Fix: Set action to 'act-now': the enterprise default has launched, the briefing rates risk medium, and administrators have a current decision about the subscription button and deprecated opt-outs.
 -->

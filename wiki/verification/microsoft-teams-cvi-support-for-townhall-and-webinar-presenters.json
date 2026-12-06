@@ -1,0 +1,809 @@
+{
+  "slug": "microsoft-teams-cvi-support-for-townhall-and-webinar-presenters",
+  "roadmapId": 476487,
+  "title": "Microsoft Teams: presenters join town halls from third-party video room systems through Cloud Video Interop",
+  "status": "verified-with-gaps",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 63,
+    "confirmed": 61,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "The briefing passes: Microsoft documents the presenter experience, partner licensing requirement and policy controls, and the release facts match the roadmap. The statement that the partner sets the price needs narrowing, and the events policy's preview qualification and checklist-to-table gaps need minor corrections.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Why it matters; Scope",
+      "type": "behaviour",
+      "claim": "Presenters can join and present in Teams town halls from third-party video conferencing devices through CVI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Presenters can join and present in Teams events optimized for large audiences using their own Video Teleconferencing (VTC) devices, even if they're not Teams Rooms devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "CVI is a third-party service that enables SIP and H.323 video room devices to join Teams meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Cloud Video Interop (CVI) is a Microsoft Qualified third-party solution that enables third-party SIP and H.323 video room devices (VTCs) to join Microsoft Teams meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is May CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap has no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-05-06T23:15:10.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-06T23:15:10\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap title names both town halls and webinar presenters.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Teams: CVI support for Townhall and Webinar presenters\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Scope; Risk assessment; Governance guidance",
+      "type": "availability",
+      "claim": "The CVI page limits event support to events optimized for large audiences, which use town hall settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "In Teams events, this feature is available only in events optimized for large audiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Organizers copy CVI coordinates from Share event under Joining details for organizer, co-organizer and presenter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Select Share event. Under Joining details for organizer, co-organizer and presenter, select Copy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft tells organizers to share the copied joining details separately with co-organizers and presenters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Share the copied details with co-organizers and presenters separately through chat or email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A trusted CVI device using the join code enters the event as an attendee.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "When a trusted CVI device uses the join code, it enters the event as an attendee",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The trusted CVI device is promoted to presenter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "When a trusted CVI device uses the join code, it enters the event as an attendee, gets promoted to a presenter",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The promoted CVI device moves to the green room or live session.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "gets promoted to a presenter, and then moves to the green room or live session.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "CVI presenters can collaborate in the green room before the event starts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "These presenters can also collaborate in the green room before the event begins",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "CVI presenters can use supported features such as private event chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "use all supported features like private event chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "VTCs cannot join when event access is restricted to people and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "VTCs aren't able to join when event access is restricted to people and groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope; Governance guidance: Before rollout; rationale: risk",
+      "type": "availability",
+      "claim": "Microsoft's certified CVI partners include Pexip Infinity, Cisco Webex Video Integration and Poly CloudConnect powered by Pexip.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Only the CVI partners listed in the following table are certified by Microsoft for video interoperability within Teams meetings. Pexip Infinity for Microsoft Teams; Cisco Webex Video Integration for Microsoft Teams; Poly CloudConnect powered by Pexip",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Why it matters; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "CVI deployment requires tenant consent to the partner service, through a consent link the partner provides.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "You must provide permission consent for the video teleconferencing devices (VTCs) to join your organization's meetings via the partner service. Your partner provides the consent link.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope; rationale: risk",
+      "type": "default",
+      "claim": "The capability is admin-opt-in because CVI must be deployed and an administrator must assign a CVI policy before a user can create a CVI meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsvideointeropservicepolicy",
+      "quote": "User needs to be assigned one policy from admin to create a CVI meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The CVI release notes list town hall support for CY25Q2 as Delivered to CVI Partners.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "| CY25Q2 | CVI Support for Teams town halls | Presenters can join and present in Teams town halls using their own Video Teleconferencing (VTC) devices | Delivered to CVI Partners | Available | Available |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "The CVI release notes mark Cisco town hall support Available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "| Release Date | Feature Name | Feature Description | Microsoft Status | Cisco | Pexip |\n| CY25Q2 | CVI Support for Teams town halls | Presenters can join and present in Teams town halls using their own Video Teleconferencing (VTC) devices | Delivered to CVI Partners | Available | Available |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "The CVI release notes mark Pexip town hall support Available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "| Release Date | Feature Name | Feature Description | Microsoft Status | Cisco | Pexip |\n| CY25Q2 | CVI Support for Teams town halls | Presenters can join and present in Teams town halls using their own Video Teleconferencing (VTC) devices | Delivered to CVI Partners | Available | Available |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Third-party services may store, transmit and process organizational customer data on third-party systems.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "These third-party apps and services might involve storing, transmitting, and processing your organization's customer data on third-party systems.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Office 365 compliance and data protection commitments do not cover third-party systems outside Office 365 infrastructure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "The Office 365 compliance and data protection commitments don't cover third-party systems outside of the Office 365 infrastructure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft advises reviewing the third parties' privacy and compliance statements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "You should review the privacy and compliance statements from the third parties when assessing the appropriate use of these services for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The CVI consent permissions include Calls.AccessMedia.All, which gives direct access to call media streams without a signed-in user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "| Calls.AccessMedia.All | Access media streams in a call as an app | Allows the app to get direct access to media streams in a call, without a signed-in user. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The CVI consent permissions include OnlineMeetings.Read.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "| OnlineMeetings.Read.All | Read Online Meeting details | Allows the app to read Online Meeting details in your organization, without a signed-in user. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Using CVI for town hall presenters brings presenter media and shared content into the partner service's reach.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "With Microsoft Teams, you get rich online content collaboration in meetings that include audio, video, and content sharing. Calls.AccessMedia.All: Allows the app to get direct access to media streams in a call, without a signed-in user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Calls.JoinGroupCallasGuest.All permits anonymous joining of group calls and scheduled meetings as a guest.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Calls.JoinGroupCallasGuest.All: Allows the app to anonymously join group calls and scheduled meetings in your organization, without a signed-in user. The app is joined as a guest to meetings in your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "applicability",
+      "claim": "The consented partner app can join group calls and scheduled meetings in the organization without a signed-in user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Calls.JoinGroupCall.All: Allows the app to join group calls and scheduled meetings in your organization, without a signed-in user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft directs CVI troubleshooting to the partner after Teams works on the same network segment and the partner's network and configuration guidance has been followed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "If Teams functions correctly on this segment, and you followed all the networking and configuration guidelines your partner provided, you should contact the partner for further troubleshooting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "CVI policy is cached for six hours, and policy changes take effect after that cache expires.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsvideointeropservicepolicy",
+      "quote": "The policy is cached for 6 hours. Changes to the policy are updated after the cache expires. Check for your changes after 6 hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.model; summary; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "CVI licensing is per user who schedules meetings in which CVI-enabled devices are to join, including the organizers of these CVI-enabled events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "You need a license for each user who schedules meetings in which you want a CVI-enabled device to join.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Exact CVI licensing requirements come from the CVI partner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "You can get the exact licensing requirements from your CVI partner. Licensing must be clear before you start your deployment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing: Price",
+      "type": "absence",
+      "claim": "Microsoft Learn publishes no CVI licence price at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Cloud Video Interop CVI license pricing price per user partner town halls'; 'Cloud Video Interop CVI licenses cost price determined by partner'. Read cloud-video-interop, including its licensing prerequisites; results supplied no CVI price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; rationale: cost",
+      "type": "cost",
+      "claim": "The CVI partner sets the licence price.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Cloud Video Interop CVI licenses cost price determined by partner'. Read cloud-video-interop licensing and pricing search excerpts. Microsoft directs readers to the partner for exact licensing requirements, but does not state who sets the price.",
+      "severity": "major",
+      "fix": "Remove 'the partner sets it' from licensing.notes. In the cost rationale, replace 'the partner sets the price and the licensing terms' with 'exact licensing requirements come from the CVI partner', as stated at https://learn.microsoft.com/microsoftteams/cloud-video-interop."
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Where it is managed; Governance controls",
+      "type": "behaviour",
+      "claim": "Each CVI partner provides an administrative interface with licence management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Each partner provides you with an administrative interface that includes both license and device management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Where it is managed; Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "CVI device management is available in the partner's administrative interface.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "After CVI is deployed, you can manage the devices using our partners' solutions. Each partner provides you with an administrative interface that includes both license and device management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "CVI reporting is available directly from the partner's administrative interface.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "Reporting is also available directly from the partner administrative interface. For more information on reporting capabilities, contact the partner of your choice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Microsoft says self-hosted video interop infrastructure requires VM capacity planning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "If you're self-hosting your video interop infrastructure, plan for capacity of VMs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "The partner's deployment document covers firewall ports, IP ranges and device configuration changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "This document includes firewall ports and IP ranges, configuration changes for your devices, and other settings that need to change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Organisers; controls[2].note; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The Events optimized for a large audience setting governs whether an organizer can create town halls, rather than being a CVI-specific switch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "| Events optimized for a large audience (On,Off) | -AllowTownhalls (Enabled,Disabled) | Controls whether users with this policy can create events optimized for large audiences, such as town halls. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "For GCC High, the Pexip Teams Connector must be hosted in the Arizona or Texas Azure regions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "The Pexip Teams Connector must be hosted in the Arizona or Texas Azure regions for GCC High.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Grant-CsTeamsVideoInteropServicePolicy -PolicyName ServiceProviderDisabled disables CVI tenant-wide except for users with an explicit policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsvideointeropservicepolicy",
+      "quote": "Example 4: Cloud Video Interop has been disabled for the entire tenant, except for those users that have an explicit policy assigned to them.\nGrant-CsTeamsVideoInteropServicePolicy -PolicyName ServiceProviderDisabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].ui; controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no Teams admin center UI for the tenant CVI policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Cloud Video Interop CVI Teams admin center assign video interop service policy tenant user'; 'Teams admin center video interop policy assign CVI UI'. Read cloud-video-interop and Grant-CsTeamsVideoInteropServicePolicy; results document PowerShell, not a CVI policy UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].api; Governance controls table; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Grant-CsTeamsVideoInteropServicePolicy -PolicyName ServiceProviderDisabled -Identity <UserId> disables CVI for a specified user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsvideointeropservicepolicy",
+      "quote": "For specific users who need to disable CVI, specify each user with the Identity parameter and use the value ServiceProviderDisabled for the PolicyName parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no Teams admin center UI for assigning a user's CVI policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Cloud Video Interop CVI Teams admin center assign video interop service policy tenant user'; 'Teams admin center video interop policy assign CVI UI'. Read cloud-video-interop and Grant-CsTeamsVideoInteropServicePolicy; no per-user CVI policy UI was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "A user can be assigned only one CVI policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsvideointeropservicepolicy",
+      "quote": "There could be multiple provides in a tenant, but user can only be assigned only one policy(provide).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].note; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Administrators enable a chosen CVI partner for users by granting that partner's preconstructed policy instead of ServiceProviderDisabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsvideointeropservicepolicy",
+      "quote": "For specific users to try Provider-2, specify each user with the Identity parameter, and use the value Provider-2 for the PolicyName parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Teams admin center path is Meetings > Events policies > policy > Events optimized for a large audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "go to Meetings > Events policies. Select an existing policy or create a new one. For events optimized for large audiences, such as town halls, turn the Events optimized for a large audience toggle On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organizers with that policy from creating large-audience events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
+      "severity": "minor",
+      "fix": "Append to controls[2].note: 'The Set-CsTeamsEventsPolicy reference still labels this policy as preview, although the event setup guide documents these controls without that qualification.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy, whose introduction says 'Note that this policy is currently still in preview.' This qualification is about the policy, not CVI town hall launch status."
+    },
+    {
+      "n": 55,
+      "where": "controls[3].ui and .api; controls[3].note; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no separate UI or API switch for CVI in town halls independently of CVI in meetings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Cloud Video Interop town hall separate disable enable CVI TeamsEventsPolicy PowerShell webinar support'. Read cloud-video-interop, set-up-events and New-CsTeamsEventsPolicy; searched fetched Set-CsTeamsEventsPolicy for CVI and Interop. No separate switch was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Turning the event creation setting Off after scheduling prevents the user from running or starting the event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "If you change the value to Off after a user schedules an event, they can't run or start the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls; controls[0].governs",
+      "type": "behaviour",
+      "claim": "Explicit per-user CVI policy assignments override the tenant-wide policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsvideointeropservicepolicy",
+      "quote": "For specific users to try Provider-2, specify each user with the Identity parameter, and use the value Provider-2 for the PolicyName parameter. Use the value $null to remove the provider and let the user's provider fallback to Global policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Grant-CsTeamsVideoInteropServicePolicy accepts -Group for group policy assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsvideointeropservicepolicy",
+      "quote": "-Group: Specifies the group used for the group policy assignment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Get-CsOnlineUser | Format-List UserPrincipalName,TeamsVideoInteropServicePolicy lists users and their CVI policy assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsvideointeropservicepolicy",
+      "quote": "Command to get full list of user along with their CVI policy: Get-CsOnlineUser | Format-List UserPrincipalName,TeamsVideoInteropServicePolicy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Open questions: trusted devices",
+      "type": "applicability",
+      "claim": "Watermark support in Teams meetings is documented for trusted VTCs with lobby bypass enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "at this time Teams meetings only support Watermark for trusted VTCs, i.e., Lobby Bypass must be enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Open questions: webinars",
+      "type": "behaviour",
+      "claim": "The event setup documentation describes webinars as events with up to 1,000 attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Controls whether users with this policy can create events with up to 1,000 attendees, such as webinars.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Open questions: Poly CloudConnect",
+      "type": "behaviour",
+      "claim": "The CVI release notes provide partner availability columns for Cisco and Pexip, not Poly CloudConnect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+      "quote": "| Release Date | Feature Name | Feature Description | Microsoft Status | Cisco | Pexip |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance; Governance controls table",
+      "type": "consistency",
+      "claim": "Every control the governance checklist asks readers to check or use has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'not restrict event access to people and groups' and 'Use the partner's administrative interface for CVI reporting and device management.' Table: only tenant CVI policy, user CVI policy, town hall creation and the absent separate CVI switch.",
+      "severity": "minor",
+      "fix": "The At rollout instruction to change event access and the After rollout instruction to use partner reporting/device management have no table rows. Without adding rows, remove the After rollout partner-interface bullet and narrow the At rollout sharing bullet to 'Tell organisers to copy joining details from Share event and send them separately to co-organisers and presenters.' The existing Scope and Cost and licensing sections retain the verified access restriction and partner management facts."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T21:53:12.642Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=476487",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/cloud-video-interop",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/plan-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsvideointeropservicepolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamseventspolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether CVI is turned off for the tenant, except for users with an explicit CVI policy",
+        "docs": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsvideointeropservicepolicy",
+        "reachable": true,
+        "token": "Grant-CsTeamsVideoInteropServicePolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which CVI partner, or none, a user who schedules events gets",
+        "docs": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsvideointeropservicepolicy",
+        "reachable": true,
+        "token": "Grant-CsTeamsVideoInteropServicePolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether organisers can create events optimised for a large audience (town halls)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Events policies",
+          "Events optimized for a large audience"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether organisers can create events optimised for a large audience (town halls)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "token": "Set-CsTeamsEventsPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

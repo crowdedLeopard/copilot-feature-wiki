@@ -4,7 +4,7 @@ slug: "microsoft-edge-v-148-password-affiliation-service"
 roadmapId: 537277
 topic: "modern-work"
 products: ["Microsoft Edge"]
-summary: "Edge's password manager now looks up hashed visited URLs with a Microsoft service to suggest saved passwords on related domains. Admins who do not want this must set two Edge policies together, which also turns off password autofill."
+summary: "Edge's password manager can look up hashed visited URLs with a Microsoft service to suggest saved passwords on related domains. Admins who do not want this must set two Edge policies together, which also turns off password autofill."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -14,8 +14,8 @@ previewDate: null
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "on"
-action: "act-now"
+defaultState: "unknown"
+action: "prepare"
 licensing:
   model: "unknown"
   notes: "Not yet published. The Edge release notes and the Microsoft Edge for Business page name no licence for the password affiliation service or the password manager at the time of writing (December 2026)."
@@ -36,6 +36,9 @@ sources:
     kind: "learn"
   - title: "Microsoft Edge for Business"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-for-business"
+    kind: "learn"
+  - title: "Microsoft Edge Mobile - Policies"
+    url: "https://learn.microsoft.com/deployedge/microsoft-edge-mobile-policies#password-manager-and-protection-policies"
     kind: "learn"
   - title: "Microsoft 365 Roadmap: Microsoft Edge: v.148 - Password affiliation service"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=537277"
@@ -85,19 +88,23 @@ changes:
     note: "New briefing: Edge password affiliation service, with the two policies Microsoft's release notes say must be set together to stop affiliation lookups."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: default state is now Not stated, so action moves to prepare; removed an unsupported password-storage claim and the proxy allow-list step; added the WithDevicePassword prompt frequency and the Edge Mobile policy versions."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 61
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "b309392c005201be827784c5da0649d2"
+  claims: 67
+  confirmed: 67
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "55464f74cf01dffebfa9e9d1454b9565"
 ---
 
 ## What's changing
@@ -106,13 +113,13 @@ Microsoft Edge's password manager suggests saved passwords across groups of rela
 
 The roadmap item says admins can control the feature with the PasswordManagerEnabled policy. Microsoft's Edge release notes say more: admins must use both PasswordManagerEnabled and PrimaryPasswordSetting together, and configuring both ensures no passwords get saved, autofill lookups are disabled and the affiliation endpoint is not queried. The PasswordManagerEnabled policy page explains the difference: when it is disabled, users cannot save new passwords but can still use passwords they saved before.
 
-Neither policy restricts anything when left unconfigured: PasswordManagerEnabled then lets users save and add passwords, and PrimaryPasswordSetting applies no authentication step before autofill. Because the release notes tie stopping the lookup to configuring both policies, this briefing treats the feature as on for users of the Edge password manager.
+Neither policy restricts anything when left unconfigured: PasswordManagerEnabled then lets users save and add passwords, and PrimaryPasswordSetting applies no authentication step before autofill. Microsoft has not stated the password affiliation service default.
 
 The roadmap item lists the feature as Launched, General Availability, in Edge version 148, with a target of May CY2026, for the Worldwide (Standard Multi-Tenant) cloud and the Web platform. The Edge Stable release notes list it under version 148.0.3967.54 (May 07, 2026). The archived Stable notes also list it under version 145.0.3800.58 (February 14, 2026), described there as a controlled feature rollout.
 
 ## Why it matters
 
-Two things change without an administrator acting: Edge sends a hashed form of the URLs users visit to a Microsoft service, and a saved password can be offered on domains other than the one it was saved on. Which domains count as affiliated is decided by Microsoft's service. For most organisations this is a browsing-data and password-policy decision rather than an emergency, but it is one the security team should take deliberately.
+The documented feature has two effects: Edge sends a hashed form of the URLs users visit to a Microsoft service, and a saved password can be offered on domains other than the one it was saved on. Which domains count as affiliated is decided by Microsoft's service. For most organisations this is a browsing-data and password-policy decision rather than an emergency, but it is one the security team should take deliberately.
 
 Tenants that already disable Edge's password manager with PasswordManagerEnabled alone should not assume that stops the lookup: the release notes require PrimaryPasswordSetting as well. Tenants that want to keep the password manager but stop the lookup have no separate policy for that at the time of writing (December 2026); the documented route turns off password saving and autofill along with it.
 
@@ -123,7 +130,7 @@ Tenants that already disable Edge's password manager with PasswordManagerEnabled
 - Saved credentials become suggestions on every domain in an affiliated group. Microsoft Learn documents no tenant setting to view or edit the affiliation groups at the time of writing (December 2026) (row 3).
 
 **Security & identity**
-- Password storage is unchanged; what changes is where a saved password is offered. Where PrimaryPasswordSetting is set to WithDevicePassword, the policy page says users must authenticate before a saved password is autofilled into a web form, which adds a check before any suggestion is used.
+- Where PrimaryPasswordSetting is set to WithDevicePassword, the policy page says users must authenticate before a saved password is autofilled into a web form. The authentication prompt defaults to Ask permission once per browsing session; users can change it to Always ask permission.
 - Both policy pages state that they do not apply to a profile signed in with a Microsoft account, so personal profiles on managed devices fall outside these controls.
 
 **Autonomy & actions**
@@ -147,7 +154,7 @@ Tenants that already disable Edge's password manager with PasswordManagerEnabled
 - **Who:** users of Microsoft Edge who save passwords in its built-in password manager.
 - **Cloud and platform (roadmap record):** Worldwide (Standard Multi-Tenant); platform Web; release phase General Availability.
 - **Versions:** Edge Stable 148.0.3967.54 (May 07, 2026) per the release notes; also listed under 145.0.3800.58 (February 14, 2026) as a controlled feature rollout.
-- **Policy support:** PasswordManagerEnabled is supported on Windows and macOS from version 77, Android from 30 and iOS from 84. PrimaryPasswordSetting is supported on Windows and macOS from version 93 (the AutofillOff option from 107) and not on Android or iOS.
+- **Policy support:** the PasswordManagerEnabled reference lists Windows and macOS from version 77, Android from 30 and iOS from 84. The separate [Microsoft Edge Mobile policy reference](https://learn.microsoft.com/deployedge/microsoft-edge-mobile-policies#password-manager-and-protection-policies) lists Android support from version 109, and iOS and iPadOS support from version 109. PrimaryPasswordSetting is supported on Windows and macOS from version 93 (the AutofillOff option from 107) and not on Android or iOS.
 - **Out of scope of the controls:** profiles signed in with a personal Microsoft account, to which neither policy applies.
 
 ## Governance guidance
@@ -159,7 +166,6 @@ Tenants that already disable Edge's password manager with PasswordManagerEnabled
 
 ### At rollout
 - Deploy PasswordManagerEnabled (Disabled) and PrimaryPasswordSetting (AutofillOff) together, under Administrative Templates > Microsoft Edge > Password manager and protection, to the users or devices where the lookup must not run.
-- Add https://edge.microsoft.com/autofillservice/affiliation/lookup to proxy allow lists where Edge's password manager stays on; Microsoft lists it as the service behind this feature.
 - Tell password manager users that saved passwords may now be offered on related sites, or, where you turn autofill off, that saved passwords will no longer be suggested.
 
 ### After rollout
@@ -196,18 +202,5 @@ Tenants that already disable Edge's password manager with PasswordManagerEnabled
 <!-- rationale
 risk: Medium. Edge sends a hash of visited URLs to a Microsoft affiliation service and widens where saved passwords are offered, and the documented off switch is two existing policies that also stop password saving and autofill.
 cost: Low. The cost the sources show is admin time to decide on and deploy two Edge policies, plus user questions about new suggestions; a licence statement for this feature is not yet published.
-impact: Medium. Users who keep passwords in Edge's built-in password manager notice saved passwords being suggested on related domains; users who do not use it see no change.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; What's changing; Why it matters / default: The affiliation feature is on by default and its lookup behaviour changes without administrator action. | Found: Searched: Microsoft Edge password affiliation service default enabled password storage unchanged; "Edge" "affiliation" "default". Read Stable and Beta affiliation entries and both policy references; these describe behaviour and policy defaults, not the affiliation feature's default. | Fix: Set defaultState to unknown. Replace the inference beginning 'Because the release notes tie stopping the lookup' with 'Microsoft has not stated the password affiliation service default.' Replace 'Two things change without an administrator acting' with 'The documented feature has two effects'.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: Password storage is unchanged by the affiliation feature. | Found: Searched: Microsoft Edge password affiliation service default enabled password storage unchanged; "Edge" "password affiliation" "storage". Read Stable/Beta affiliation entries, Edge for Business and password-manager security excerpts; no statement that this feature leaves storage unchanged. | Fix: Remove 'Password storage is unchanged; what changes is where a saved password is offered.' The next sentence already supplies the documented authentication behaviour.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Policy support / availability: PasswordManagerEnabled supports Android from version 30. | Found: Android: ≥ 30 | Fix: Attribute the value to the PasswordManagerEnabled reference and add: 'The separate Microsoft Edge Mobile policy reference lists Android support from version 109.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-mobile-policies#password-manager-and-protection-policies, which states 'Microsoft Edge (Android) since version 109'. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerenabled
-- [supported, minor] Scope: Policy support / availability: PasswordManagerEnabled supports iOS from version 84. | Found: iOS: ≥ 84 | Fix: Attribute the value to the PasswordManagerEnabled reference and add: 'The separate Microsoft Edge Mobile policy reference lists iOS and iPadOS support from version 109.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-mobile-policies#password-manager-and-protection-policies, which states 'Microsoft Edge (iOS and iPadOS) since version 109'. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/passwordmanagerenabled
-- [supported, minor] Risk assessment: Security & identity / behaviour: WithDevicePassword adds an authentication check before any saved-password suggestion is used. | Found: to prove their identity before their password is autofilled. The frequency for authentication prompt is set to 'Ask permission once per browsing session' by default. However, users can change it to the other option, which is 'Always ask permission'. | Fix: Replace ', which adds a check before any suggestion is used' with '. The authentication prompt defaults to Ask permission once per browsing session; users can change it to Always ask permission.' Keep the citation to https://learn.microsoft.com/deployedge/microsoft-edge-policies/primarypasswordsetting. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/primarypasswordsetting
-- [unsupported, minor] rationale: impact / behaviour: Users who do not use Edge's password manager see no change. | Found: Searched: Microsoft Edge password affiliation service default enabled password storage unchanged; "Edge" "affiliation" "default". Read the roadmap and Stable/Beta affiliation entries; the lookup description does not say non-password-manager users are unaffected. | Fix: Remove '; users who do not use it see no change' from the impact rationale.
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist tells administrators to change a proxy allow list but the controls table has no corresponding control row. | Found: Add https://edge.microsoft.com/autofillservice/affiliation/lookup to proxy allow lists where Edge's password manager stays on; controls lists only password saving, password autofill and the absent affiliation-specific policy. | Fix: Remove the 'Add https://edge.microsoft.com/autofillservice/affiliation/lookup to proxy allow lists' checklist bullet. Keep the endpoint reference already present in Governance controls; do not add an unverified proxy control row.
+impact: Medium. Users who keep passwords in Edge's built-in password manager notice saved passwords being suggested on related domains.
 -->

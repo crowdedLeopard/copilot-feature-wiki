@@ -49,6 +49,9 @@ sources:
   - title: "Nightly reboot disabled signal"
     url: "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/nightly-reboot-disabled-signal"
     kind: "learn"
+  - title: "Settings available for remote management in Teams Rooms Pro management portal"
+    url: "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-additional-health-signals-available-for-teams-rooms-on-android-on-pro-mana","microsoft-teams-standard-and-basic-licensed-teams-rooms-on-windows-in-the-pro-management-p","microsoft-teams-ai-assistant-for-admins-in-the-pro-management-portal"]
 controls:
@@ -59,7 +62,7 @@ controls:
       path: "Settings > Signals > signal > Disable"
       docs: "https://learn.microsoft.com/microsoftteams/rooms/signal-settings"
     api: null
-    note: "Disabling closes the signal's active tickets and prevents further tickets or remediation. Needs Global Administrator or Teams Administrator."
+    note: "Disabling closes the signal's active tickets and prevents further tickets or remediation. Requires a role with modify rights on Settings > Signals."
 confidence: "high"
 created: "2026-12-06"
 updated: "2026-12-06"
@@ -69,19 +72,23 @@ changes:
     note: "New briefing: three enhanced nightly signals for Teams Rooms on Windows, their automatic remediation, Pro licensing and the tenant-wide signal switch."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 61 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: qualified Teams Administrator access for Administrative Unit assignments and the signal-settings role note, narrowed the data and test-tone wording and the Nightly Reboot disabled guidance, and removed the NightlyReboot policy check step."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 55
-  unconfirmed: 2
-  contradicted: 4
-  attempts: 1
-  hash: "071062fb4db93efbcf5e22553b8108a0"
+  claims: 68
+  confirmed: 67
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "242343830fe192a686369cb04012ad72"
 ---
 
 ## What's changing
@@ -107,14 +114,14 @@ The release notes describe the checks and remediation as automatic for Pro-licen
 ## Risk assessment
 
 **Data exposure**
-- No change identified: the checks test the room's own speaker, camera and display and report the result to the Pro Management portal, which already receives device telemetry.
+- The checks test the room's own speaker, camera and display and report the result to the Pro Management portal, which already receives device telemetry.
 
 **Security & identity**
-- No change to identities identified: changing which signals run is limited to roles with modify rights on **Settings -> Signals** in the portal, which the role table gives to Global Administrator and Teams Administrator.
+- No change to identities identified: changing which signals run is limited to roles with modify rights on **Settings -> Signals** in the portal, which the role table gives to Global Administrator and Teams Administrator. Teams Administrator assignments scoped to an Administrative Unit cannot access the Teams Rooms Pro Management portal.
 
 **Autonomy & actions**
 - Pro Management can apply configuration changes or reset the device on its own after a failed check. The documented way to stop this for one signal across all devices is to disable it under Settings > Signals, which closes its active tickets and prevents further tickets or remediation.
-- The Audio (Enhanced) check plays a test tone through the room's conferencing speaker during the nightly window, which anyone in or near the room at night will hear.
+- The Audio (Enhanced) check plays a test tone through the room's conferencing speaker during the nightly maintenance window.
 
 **Change & support**
 - Remediation depends on the nightly maintenance window and on the device reporting telemetry. Microsoft says disabling the NightlyReboot scheduled task isn't supported and that doing so can affect the effectiveness of remediations; a device in the Monitoring signal state cannot have automatic remediations run on it. Microsoft lists an Intune policy or Group Policy setting that repeatedly disables the task as one cause.
@@ -135,7 +142,7 @@ Rooms licensed with Teams Rooms Basic do not get the capability; bringing them i
 - **Devices:** Teams Rooms on Windows with a Teams Rooms Pro licence. The Android tabs of the signals page do not list the enhanced signals.
 - **Prerequisite:** automatic remediation needs the device to report telemetry to the Teams Rooms Pro Management portal; the Monitoring signal fires when it does not.
 - **App version:** the feature appears in the Teams Rooms on Windows release notes under 5.6.135.0 (5/27/2026).
-- **Roles:** Global Administrator and Teams Administrator can view and modify signal settings.
+- **Roles:** the portal's role table gives Global Administrator and Teams Administrator view and modify rights on signal settings; Teams Administrator assignments scoped to an Administrative Unit cannot access the Teams Rooms Pro Management portal.
 - **Clouds (roadmap record):** Worldwide (Standard Multi-Tenant), GCC, GCC High.
 - **Platform (roadmap record):** Teams and Surface Devices.
 - **Timing:** the update management page gives the nightly maintenance window, in which updates are typically applied, as 12:00am to 5:00am room local time.
@@ -149,12 +156,11 @@ Rooms licensed with Teams Rooms Basic do not get the capability; bringing them i
 
 ### At rollout
 - Disable any of the three signals under Settings > Signals for which you do not want tickets or automatic remediation.
-- Check that no Group Policy or Intune policy disables the NightlyReboot scheduled task on room devices, so that nightly checks and remediation can run.
 
 ### After rollout
 - Review new Camera (Enhanced), Audio (Enhanced) and Display (Enhanced) incidents and the remediation output recorded in each.
 - Investigate rooms that raise the same enhanced signal repeatedly, since remediation has not fixed them.
-- Watch for Nightly Reboot disabled and Monitoring incidents, which mean remediation cannot run on that room.
+- Watch for Nightly Reboot disabled incidents, which can affect update scheduling or remediation effectiveness, and Monitoring incidents, which mean automatic remediation cannot operate on that room.
 
 ## Governance controls
 
@@ -163,7 +169,7 @@ Rooms licensed with Teams Rooms Basic do not get the capability; bringing them i
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether each enhanced signal raises tickets and triggers automatic remediation on all applicable devices</strong><br><small>Tenant</small><br><small class="controls__note">Disabling closes the signal's active tickets and prevents further tickets or remediation. Needs Global Administrator or Teams Administrator.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › Signals › signal › Disable <a href="https://learn.microsoft.com/microsoftteams/rooms/signal-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether each enhanced signal raises tickets and triggers automatic remediation on all applicable devices</strong><br><small>Tenant</small><br><small class="controls__note">Disabling closes the signal's active tickets and prevents further tickets or remediation. Requires a role with modify rights on Settings &gt; Signals.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › Signals › signal › Disable <a href="https://learn.microsoft.com/microsoftteams/rooms/signal-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -171,7 +177,7 @@ Disabling a signal applies to all applicable devices in the tenant, closes that 
 
 For a single room, the portal's [Suppress ticket](https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal#room-detail-status-and-changes) function on the device's Status tab silences notifications about one signal; Microsoft describes it in terms of notifications, so do not rely on it to stop remediation.
 
-Changing signal settings needs a role with modify rights on Settings -> Signals: the portal's role table gives this to Global Administrator and Teams Administrator. Microsoft Learn documents no PowerShell or API for enabling or disabling Pro Management signals at the time of writing (December 2026).
+Changing signal settings needs a role with modify rights on Settings -> Signals: the portal's role table gives this to Global Administrator and Teams Administrator. Teams Administrator assignments scoped to an Administrative Unit cannot access the Teams Rooms Pro Management portal. Microsoft Learn documents no PowerShell or API for enabling or disabling Pro Management signals at the time of writing (December 2026).
 
 ## Open questions
 
@@ -181,20 +187,13 @@ Changing signal settings needs a role with modify rights on Settings -> Signals:
 - Will Microsoft publish PowerShell or an API for signal settings, so that changes can be scripted and audited?
 
 <!-- rationale
-risk: Low. The checks and fixes run on the room device during the nightly maintenance window and read no new organisational data; each signal can be disabled tenant-wide in the Pro Management portal.
+risk: Low. The checks and fixes run on the room device during the nightly maintenance window; each signal can be disabled tenant-wide in the Pro Management portal.
 cost: None. Microsoft documents the capability for rooms with a Teams Rooms Pro licence, which includes Teams Rooms Pro Management; rooms on Teams Rooms Basic would need Pro to get it.
 impact: Low. Room administrators see new incidents and automatic remediation in the Pro Management portal; meeting room users only notice rooms that are fixed before the working day.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Risk assessment: Security & identity; Scope: Roles; Governance controls / role: Teams Administrator can view and modify signal settings without a qualification on its assignment scope. | Found: Teams Administrator or Teams Devices Administrator assigned to an Administrative Unit (AU), can't access the Teams Rooms Pro Management portal, as AUs aren't currently supported. | Fix: Qualify the Teams Administrator statements and control note: 'Teams Administrator assignments scoped to an Administrative Unit cannot access the Teams Rooms Pro Management portal.' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
-- [unsupported, major] rationale: risk; Risk assessment: Data exposure / behaviour: The new checks read no new organisational data. | Found: Searched: 'Teams Rooms enhanced health diagnostics reads no organizational data privacy camera output'. Read release notes, signals and returned privacy excerpts; none states that these enhanced checks read no new organisational data. | Fix: Remove 'and read no new organisational data' from the risk rationale. Retain the documented description of the speaker, camera and display checks without asserting a complete data-access boundary.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Anyone in or near the room at night will hear the Audio (Enhanced) test tone. | Found: Searched: 'Teams Rooms enhanced diagnostics organizational data camera audio test tone audible volume'. Read signals and returned audio excerpts; Microsoft documents speaker playback, not guaranteed audibility for everyone in or near the room. | Fix: Replace the sentence with: 'The Audio (Enhanced) check plays a test tone through the room's conferencing speaker during the nightly maintenance window.'
-- [contradicted, blocker] Governance guidance: After rollout / behaviour: A Nightly Reboot disabled incident means remediation cannot run on the room. | Found: A Teams Rooms device has been running continuously for two or more days, and the nightly Reboot task is disabled. This can affect scheduling of updates or effectiveness of remediations by the agent. | Fix: Replace the final After rollout bullet with: 'Watch for Nightly Reboot disabled incidents, which can affect update scheduling or remediation effectiveness, and Monitoring incidents, which mean automatic remediation cannot operate on that room.' Cite https://learn.microsoft.com/microsoftteams/rooms/signals. | Source: https://learn.microsoft.com/microsoftteams/rooms/signals
-- [contradicted, blocker] controls[0].note; Governance controls table / role: Changing signal settings requires Global Administrator or Teams Administrator. | Found: Teams Rooms Pro Manager: Has full access to the Microsoft Teams Rooms Pro Management portal. | Fix: Replace 'Needs Global Administrator or Teams Administrator' in the control note and rendered table with 'Requires a role with modify rights on Settings > Signals.' Retain the role-table examples with the Administrative Unit qualification, rather than treating those two roles as an exhaustive requirement. | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; Why it matters / default: The enhanced diagnostics arrive enabled without an administrator turning them on. | Found: | Enhanced diagnostics | Toggle | Enabled by default. | | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/device-settings-available to sources and cite its Device table for defaultState on; it explicitly states that Enhanced diagnostics is enabled by default. | Source: https://learn.microsoft.com/microsoftteams/rooms/device-settings-available
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist asks readers to check policy controls over NightlyReboot, but the controls table has no corresponding row. | Found: Check that no Group Policy or Intune policy disables the NightlyReboot scheduled task on room devices The sole controls-table row governs whether each enhanced signal raises tickets and triggers automatic remediation. | Fix: The At rollout checklist step about Group Policy or Intune disabling NightlyReboot has no corresponding controls-table row; remove that checklist step while retaining the documented NightlyReboot explanation in Risk assessment.
+- [unsupported, minor] rationale: impact / behaviour: Meeting-room users only notice rooms that are fixed before the working day. | Found: Searched: Teams Rooms enhanced diagnostics automatic remediation identity account permissions meeting users nightly. Read rooms-release-note, signals and update-management: they describe attempted remediation during maintenance, not guaranteed repair before work or this exclusive user experience. | Fix: Remove 'meeting room users only notice rooms that are fixed before the working day' from the impact rationale. Retain: 'Low. Room administrators see new incidents and automatic remediation in the Pro Management portal.'
 -->

@@ -46,6 +46,9 @@ sources:
   - title: "Exchange Online service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description"
     kind: "learn"
+  - title: "Share calendar and contacts in Microsoft 365"
+    url: "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/share-calendar-and-contacts"
+    kind: "learn"
 videos: []
 related: ["outlook-support-for-enhanced-calendar-sharing-architecture-in-the-new-outlook-for-windows","outlook-new-scheduling-and-event-creation-experience"]
 controls:
@@ -56,12 +59,15 @@ controls:
     note: "Neither the Outlook on the web mailbox policy cmdlet nor Set-MailboxCalendarConfiguration lists such a parameter at the time of writing (December 2026)."
   - governs: "What colleagues without their own entry can see of a user's calendar (the Default entry)"
     scope: "user"
-    ui: null
+    ui:
+      surface: "Outlook (classic)"
+      path: "Calendar > Home > Calendar Permissions > Permissions"
+      docs: "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/share-calendar-and-contacts"
     api:
       kind: "powershell"
       call: "Set-MailboxFolderPermission -Identity \"<owner>:\\Calendar\" -User Default -AccessRights AvailabilityOnly"
       docs: "https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions"
-    note: "Existing control. Sets what calendars show to colleagues, not whether they are listed. AvailabilityOnly grants free/busy time; LimitedDetails adds subject and location."
+    note: "Existing control. The UI is the calendar owner's own Outlook, not an Exchange admin center or teammates-list switch. Sets what calendars show, not whether they are listed."
 confidence: "low"
 created: "2026-12-06"
 updated: "2026-12-06"
@@ -71,19 +77,23 @@ changes:
     note: "New briefing: teammates' calendars listed by default in Outlook on the web, with the calendar Default permission as the control that decides what colleagues see."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 42 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: the Default entry is described as fallback access for colleagues without their own entry, the owner's Outlook Calendar Permissions path is added, and the support note follows the roadmap's wording."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 39
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "839e3d19d2e9b04fe61102770db531d9"
+  claims: 48
+  confirmed: 48
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "a16c648a023afe9877d359ed42279202"
 ---
 
 ## What's changing
@@ -105,7 +115,7 @@ The feature makes calendars easier to find; it is the calendar's own permissions
 ## Risk assessment
 
 **Data exposure**
-- Calendars become easier to open, but the roadmap describes no change to calendar permissions. What a colleague sees is set by the calendar's Default entry: Microsoft documents that AvailabilityOnly grants free/busy time and LimitedDetails also includes subject and location. Calendars with a wider Default entry are the ones to check (Set-MailboxFolderPermission row).
+- Calendars become easier to open, but the roadmap describes no change to calendar permissions. For an authenticated colleague without an explicit permission entry, the calendar's Default entry sets the fallback access: Microsoft documents that AvailabilityOnly grants free/busy time and LimitedDetails also includes subject and location. Calendars with a wider Default entry are the ones to check (Set-MailboxFolderPermission row).
 
 **Security & identity**
 - No change: the roadmap describes no new sign-in, identity or permission model.
@@ -114,7 +124,7 @@ The feature makes calendars easier to find; it is the calendar's own permissions
 - No change: the feature lists calendars; the roadmap describes no actions taken on users' behalf.
 
 **Change & support**
-- New calendars appear in every user's list without a request. Microsoft Learn documents no admin setting to turn this off at the time of writing (December 2026), so the response is communication, not configuration.
+- The roadmap says users can see colleagues' and direct reports' calendars in the left navigation by default, without manual setup. Microsoft Learn documents no admin setting to turn this off at the time of writing (December 2026), so the response is communication, not configuration.
 - Users of classic Outlook's team calendar option may expect the same rules (Manager attribute, 100 direct reports); Microsoft has not said these apply here.
 
 ## Cost and licensing
@@ -155,7 +165,7 @@ The feature makes calendars easier to find; it is the calendar's own permissions
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant or policy switch to stop teammates' calendars appearing in the left navigation</strong><br><small>Tenant</small><br><small class="controls__note">Neither the Outlook on the web mailbox policy cmdlet nor Set-MailboxCalendarConfiguration lists such a parameter at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>What colleagues without their own entry can see of a user's calendar (the Default entry)</strong><br><small>User</small><br><small class="controls__note">Existing control. Sets what calendars show to colleagues, not whether they are listed. AvailabilityOnly grants free/busy time; LimitedDetails adds subject and location.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MailboxFolderPermission -Identity &quot;&lt;owner&gt;:\Calendar&quot; -User Default -AccessRights AvailabilityOnly</code> <a href="https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>What colleagues without their own entry can see of a user's calendar (the Default entry)</strong><br><small>User</small><br><small class="controls__note">Existing control. The UI is the calendar owner's own Outlook, not an Exchange admin center or teammates-list switch. Sets what calendars show, not whether they are listed.</small></td><td data-label="Admin UI"><strong>Outlook (classic)</strong><br>Calendar › Home › Calendar Permissions › Permissions <a href="https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/share-calendar-and-contacts" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MailboxFolderPermission -Identity &quot;&lt;owner&gt;:\Calendar&quot; -User Default -AccessRights AvailabilityOnly</code> <a href="https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -173,12 +183,4 @@ The Default entry is set per calendar, not per tenant: Microsoft documents it as
 risk: Low. The roadmap describes where calendars are listed, not a change to who may read them; in Exchange Online each calendar's Default entry sets what other people in the organisation without their own entry can see.
 cost: Low. Outlook on the web is listed in every plan in the Exchange Online service description; the only cost shown is admin time and user communication.
 impact: High. The roadmap says the calendars appear by default without manual setup, so most Outlook on the web users will notice new entries in their calendar list.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / applicability: What a colleague sees is set by the calendar's Default entry. | Found: The Default entry applies to authenticated users in the organization who don't have an explicit entry. | Fix: Replace 'What a colleague sees is set by the calendar's Default entry' with 'For an authenticated colleague without an explicit permission entry, the calendar's Default entry sets the fallback access.' This preserves the qualification already stated in Why it matters and in the control row. | Source: https://learn.microsoft.com/exchange/collaboration-exo/shared-calendars/manage-calendar-permissions
-- [contradicted, blocker] controls[1].ui; Governance controls table / absence: Microsoft has not documented a UI for changing a calendar's Default permission. | Found: To change calendar sharing permissions: 1. Select Calendar. 2. Select Home > Calendar Permissions. 3. On the Permissions tab, make any changes to the calendar sharing permissions. | Fix: Replace controls[1].ui=null with surface 'Outlook (classic)', path 'Calendar > Home > Calendar Permissions > Permissions', docs 'https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/share-calendar-and-contacts'. State in the note that this is the calendar owner's Outlook interface, not an Exchange admin center or teammates-list switch. The Default permission's owner-side UI is also documented at https://learn.microsoft.com/troubleshoot/exchange/move-or-migrate-mailboxes/cannot-see-free-busy-information. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/share-calendar-and-contacts
-- [unsupported, blocker] Risk assessment: Change & support / availability: New calendars appear in every user's list without a request. | Found: Searched: Outlook teammates colleagues direct reports calendars left navigation default 560695 remove group manager limit; teammates calendars left navigation Outlook colleague direct reports permissions automatic. Roadmap says 'Users can now see', not that every user receives new entries. | Fix: Replace 'New calendars appear in every user's list without a request' with 'The roadmap says users can see colleagues' and direct reports' calendars in the left navigation by default, without manual setup.' Do not promise new entries for every user when the selection criteria are not published.
 -->

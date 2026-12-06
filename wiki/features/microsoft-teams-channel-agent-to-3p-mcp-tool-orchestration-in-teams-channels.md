@@ -70,7 +70,7 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app-id> -AppAssignmentType Everyone"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Learn says users not enabled for Channel Agent can see the agent's messages but cannot interact with it. Covers Channel Agent as a whole, not MCP separately."
+    note: "Covers Channel Agent as a whole, not MCP separately. Tenants not migrated to unified app management also allow the app on the Integrated apps page in Microsoft 365 admin center; migrated tenants can use either."
   - governs: "Third-party MCP server access from Channel Agent"
     scope: "tenant"
     ui: null
@@ -78,7 +78,7 @@ controls:
     note: "No setting specific to this feature is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
+updated: "2026-12-06"
 roadmapModified: "2025-11-14T23:15:39"
 changes:
   - date: "2026-11-21"
@@ -93,19 +93,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 81 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Correction: added that tenants not migrated to unified app management must also allow the app on the Integrated apps page in Microsoft 365 admin center, to the availability control and the pilot step."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 80
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "a5c41ccd048d20deb8ad820e0bfbe855"
+  contradicted: 0
+  attempts: 0
+  hash: "75183f6c77c9b88ee3c69d59d4e6810b"
 ---
 
 ## What's changing
@@ -172,7 +176,7 @@ The indirect costs are admin time to decide who may use Channel Agent, a pilot g
 ### At rollout
 
 - Follow Microsoft's notice: it asks administrators to enable Channel Agent usage in Teams and to allow apps that integrate with MCP servers such as GitHub, Asana or Jira. Which setting allows those apps is not stated, so confirm it before acting.
-- Start with a pilot group through the availability control in the second row, not the whole tenant.
+- Start with a pilot group through the availability control in the second row, not the whole tenant. For tenants not migrated to unified app management, allow the app in both Teams admin center and the Integrated apps page in Microsoft 365 admin center; for migrated tenants, either admin centre can be used ([app centric management](https://learn.microsoft.com/microsoftteams/app-centric-management)).
 - Test with a non-sensitive channel and record what each reasoning step shows, which tool it calls and whether the user is asked to approve.
 
 ### After rollout
@@ -188,7 +192,7 @@ The indirect costs are admin time to decide who may use Channel Agent, a pilot g
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Channel Agent app is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Turns off the whole Channel Agent, not only third-party MCP use. The cmdlet is the general Teams app cmdlet.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Channel Agent › Actions › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/set-up-channel-agent-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users and groups can use Channel Agent</strong><br><small>Group</small><br><small class="controls__note">Learn says users not enabled for Channel Agent can see the agent's messages but cannot interact with it. Covers Channel Agent as a whole, not MCP separately.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Channel Agent › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users and groups can use Channel Agent</strong><br><small>Group</small><br><small class="controls__note">Covers Channel Agent as a whole, not MCP separately. Tenants not migrated to unified app management also allow the app on the Integrated apps page in Microsoft 365 admin center; migrated tenants can use either.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Channel Agent › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Third-party MCP server access from Channel Agent</strong><br><small>Tenant</small><br><small class="controls__note">No setting specific to this feature is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -211,10 +215,4 @@ The Channel Agent page also describes a toggle at Teams admin center > Teams app
 risk: Medium. Channel Agent would call third-party servers (GitHub, Asana, Atlassian) and Learn documents no setting specific to that; the notice says nothing changes unless admins enable it.
 cost: Medium. Microsoft's notice MC1182703 requires a Microsoft 365 Copilot licence for each user; no separate meter or price for this feature is stated.
 impact: Low. Microsoft's notice says there is no impact unless tenant admins enable it, and rollout is paused, so only an opted-in group of Copilot-licensed users would notice.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; controls[1].note; Governance guidance: At rollout / admin-path: The page gives Teams admin center > Teams apps > Manage apps > Channel Agent > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to as its user-availability control, omitting the prerequisite for non-unified tenants. | Found: If your organization isn't migrated to unified app management, allow apps and Copilot agents in Teams admin center and under the Integrated apps page in Microsoft 365 admin center. | Fix: Keep the printed Teams admin center path, whose labels are supported by the app-centric page and the Channel Agent setup page. Add to controls[1].note and the pilot instruction: 'For tenants not migrated to unified app management, allow the app in both Teams admin center and the Integrated apps page in Microsoft 365 admin center; for migrated tenants, either admin centre can be used.' Cite https://learn.microsoft.com/microsoftteams/app-centric-management. This is a prerequisite, not a replacement path or a request for another control row. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
 -->

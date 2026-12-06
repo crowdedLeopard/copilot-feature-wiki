@@ -17,8 +17,8 @@ impact: "low"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Not yet published. The Teams Calling features page lists federated calling as available with the Microsoft Teams Enterprise license but does not list this protection."
+  model: "included"
+  notes: "Microsoft Teams Enterprise includes native calling features. Microsoft has not published licensing specific to brand impersonation protection for Teams calls."
 audiences: ["m365-admin","security","change-adoption"]
 tags: ["teams","impersonation","external-access","calling-policy","user-reported-messages","threat-detection","gcc"]
 sources:
@@ -43,9 +43,9 @@ sources:
   - title: "Set-CsTeamsCallingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy"
     kind: "docs"
-  - title: "Which external domains users can find, call, chat and meet with (PowerShell)"
+  - title: "Set-CsTenantFederationConfiguration"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration"
-    kind: "learn"
+    kind: "docs"
 videos: []
 related: ["external-access","microsoft-teams-impersonation-protection-for-teams-meetings","user-reported-messages","microsoft-teams-facilitator-s-enhanced-protection-skill-can-alert-you-to-potential-scams","microsoft-teams-qr-code-protection-in-teams-messaging"]
 controls:
@@ -58,13 +58,13 @@ controls:
     scope: "tenant"
     ui:
       surface: "Teams admin center"
-      path: "Users > External access > Teams and Skype for Business users in external organizations"
+      path: "Users > External access > Teams and Skype for Business users in external organizations > Block only specific external domains > Block external domains"
       docs: "https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat"
     api:
       kind: "powershell"
       call: "Set-CsTenantFederationConfiguration -BlockedDomains @{Add=$x}"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration"
-    note: "$x is a domain object created with New-CsEdgeDomainPattern. Blocks communication with listed domains; not specific to impersonation. Default is Allow all external domains."
+    note: "$x is created with New-CsEdgeDomainPattern. Not specific to impersonation. The cmdlet reference says the blocked list is ignored unless AllowedDomains is AllowAllKnownDomains; a custom external access policy can override it."
   - governs: "Whether users can report suspicious Teams calls as a security concern"
     scope: "user"
     ui:
@@ -85,19 +85,23 @@ changes:
     note: "New briefing: brand impersonation protection for Teams calls is rolling out; no admin setting or licensing is documented yet."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: the external access block list is now qualified (custom policies can override it; ignored unless AllowAllKnownDomains); removed unsupported claims about warnings and calls not being blocked; licensing model set to included."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 46
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "cfb42c15fb8be6ad3738cbe82a414202"
+  claims: 58
+  confirmed: 56
+  unconfirmed: 0
+  contradicted: 2
+  attempts: 2
+  hash: "44c073da12c1cd6dd880daf03d2234dd"
 ---
 
 ## What's changing
@@ -110,7 +114,7 @@ The roadmap item is **Rolling out**, with a target of May CY2026, for General Av
 
 ## Why it matters
 
-Calls from outside the organisation are a route for social engineering, and Teams allows them by default: the external access page describes **Allow all external domains** as the default setting, which lets users find, call, chat and meet with people in any external domain. A warning at first contact helps the user who answers, but it is not a block. Users will still decide whether to carry on with the call.
+Calls from outside the organisation are a route for social engineering, and Teams allows them by default: the external access page describes **Allow all external domains** as the default setting, which lets users find, call, chat and meet with people in any external domain.
 
 Microsoft has not stated what happens on arrival or whether administrators can tune it. No source says existing calling behaviour changes, so plan on communication rather than configuration: tell users, help desk and security staff what a flagged call may look like and how to report one.
 
@@ -120,18 +124,18 @@ Microsoft has not stated what happens on arrival or whether administrators can t
 - No change documented: the roadmap item describes identifying impersonation, not reading or storing new data. What Teams inspects to decide that a caller is impersonating a brand is not documented.
 
 **Security & identity**
-- The protection addresses external callers posing as well-known brands. The documented way to stop calls from a known bad domain is the external access block list (row 2 of the controls table), which blocks finding, calling, chatting and meeting with that domain.
+- The protection addresses external callers posing as well-known brands. The documented way to stop calls from a known bad domain is the external access block list (row 2 of the controls table). The tenant blocked-domain list applies when users inherit organisation settings; a custom external access policy can override the organisation domain list.
 - Microsoft has not said which external account types (other organisations, unmanaged Teams accounts) the check covers.
 
 **Autonomy & actions**
-- No change: the roadmap describes identification, and no source says the protection ends or blocks a call.
+- Not stated: the roadmap describes identification but does not say whether this protection blocks or ends a call.
 
 **Change & support**
-- Users may see a warning they have not met before on an incoming external call. Expect help desk questions and false-positive reports. Teams lets users report a call flagged "Scam Suspected" as not a security concern, but Microsoft has not said whether brand impersonation detections use that label.
+- Confirm what recipients see when brand impersonation is identified before briefing users on the interface. Expect help desk questions and false-positive reports. Teams lets users report a call flagged "Scam Suspected" as not a security concern, but Microsoft has not said whether brand impersonation detections use that label.
 
 ## Cost and licensing
 
-Licensing for this protection is not yet published. The Teams Calling features page says "The Microsoft Teams Enterprise license includes native calling features" and lists federated calling (calls with users in federated tenants) under that licence, but it does not list brand impersonation protection.
+Microsoft Teams Enterprise includes native calling features. Microsoft has not published licensing specific to brand impersonation protection for Teams calls. The Teams Calling features page lists federated calling (calls with users in federated tenants) under the Microsoft Teams Enterprise license, but it does not list brand impersonation protection.
 
 No meter is documented for this feature. Reporting suspicious calls (row 3) is documented for organisations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR; that licence is for the reporting feature, not for this protection. The indirect cost is the time to brief users and the help desk.
 
@@ -156,7 +160,7 @@ No meter is documented for this feature. Reporting suspicious calls (row 3) is d
 - Watch Message center for a post about this item that states the default and any admin setting.
 
 ### After rollout
-- Add domains used by confirmed impersonators to the external access block list (row 2).
+- Add domains used by confirmed impersonators to the external access block list (row 2), for users who inherit organisation settings.
 - Review calls users report as security concerns in the Microsoft Defender portal, where reporting is enabled.
 
 ## Governance controls
@@ -167,14 +171,14 @@ No meter is documented for this feature. Reporting suspicious calls (row 3) is d
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether brand impersonation protection applies to Teams calls from external users</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no admin setting or cmdlet parameter for this protection at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which external domains users can find, call, chat and meet with</strong><br><small>Tenant</small><br><small class="controls__note">$x is a domain object created with New-CsEdgeDomainPattern. Blocks communication with listed domains; not specific to impersonation. Default is Allow all external domains.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Teams and Skype for Business users in external organizations <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -BlockedDomains @{Add=$x}</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which external domains users can find, call, chat and meet with</strong><br><small>Tenant</small><br><small class="controls__note">$x is created with New-CsEdgeDomainPattern. Not specific to impersonation. The cmdlet reference says the blocked list is ignored unless AllowedDomains is AllowAllKnownDomains; a custom external access policy can override it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Users › External access › Teams and Skype for Business users in external organizations › Block only specific external domains › Block external domains <a href="https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTenantFederationConfiguration -BlockedDomains @{Add=$x}</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cstenantfederationconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can report suspicious Teams calls as a security concern</strong><br><small>User</small><br><small class="controls__note">Preview. Defender for Office 365 Plan 2 or Microsoft Defender XDR; the Defender portal setting must also be on. The cmdlet reference says -ReportCall has no effect until fully released.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Report call <a href="https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -ReportCall Enabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 Microsoft Learn documents no setting that turns this protection on or off or tunes it at the time of writing (December 2026); row 1 records that gap. Rows 2 and 3 are existing controls that sit beside it and do not govern the protection itself.
 
-The external access block list stops users communicating with a listed domain. When **Allow my security team to manage blocked domains** is turned on under Users > External Access, Security Administrators can manage the same blocked domain list from the Tenant Allow/Block List in the Microsoft Defender portal; that option is in public preview and needs Microsoft Defender for Office 365 Plan 1 or Plan 2. People from blocked domains can still join meetings anonymously if anonymous access is allowed.
+The tenant blocked-domain list applies when users inherit organisation settings; a custom external access policy can override the organisation domain list. When **Allow my security team to manage blocked domains** is turned on under Users > External Access, Security Administrators can manage the same blocked domain list from the Tenant Allow/Block List in the Microsoft Defender portal; that option is in public preview and needs Microsoft Defender for Office 365 Plan 1 or Plan 2. People from blocked domains can still join meetings anonymously if anonymous access is allowed.
 
 The calling policy reference also documents `-VoicePhishingDetection` on `Set-CsTeamsCallingPolicy`, for AI-based detection of voice phishing during live inbound Teams calls, with a note that the setting has no effect until the feature is fully released. Microsoft does not describe it as part of this brand impersonation protection.
 
@@ -188,19 +192,17 @@ The calling policy reference also documents `-VoicePhishingDetection` on `Set-Cs
 
 <!-- rationale
 risk: Medium. By default users can be called by people in any external domain, and Microsoft has not said whether this protection is on by default or adjustable; external access settings remain the documented control.
-cost: Low. The only cost the sources show is admin and communication time; licensing for this protection is not yet published.
+cost: Low. The only cost the sources show is admin and communication time; licensing specific to this protection is not yet published.
 impact: Low. Per the roadmap item, only users of Teams on desktop and Mac who receive a first-contact call from an external user are in scope.
 -->
 
 <!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; Risk assessment: Security & identity; Governance controls; Governance guidance: After rollout / applicability: Adding a domain to the tenant external-access block list stops users communicating with that domain. | Found: Custom policy assigned to user: The value for Allow or block external domains setting in the custom policy takes precedence over organization settings. | Fix: Replace the unconditional block-list statements with: 'The tenant blocked-domain list applies when users inherit organization settings; a custom external access policy can override the organization domain list.' Add to controls[1].note: 'The cmdlet reference says the blocked list is ignored unless AllowedDomains is AllowAllKnownDomains.' Qualify the After rollout bullet with 'for users who inherit organization settings'. Cite the existing external-access and Set-CsTenantFederationConfiguration pages. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
-- [unsupported, major] Why it matters; Risk assessment: Change & support / behaviour: Brand impersonation identification produces a warning to the recipient at first contact. | Found: Searched: Teams brand impersonation calling warning call blocked user continue initial contact. Opened Teams admin release notes, calling policy reference and End user reporting for Teams Calling; none states that brand impersonation identification produces a warning. | Fix: Remove the factual premise 'A warning at first contact helps the user who answers'. Replace the warning sentence in Change & support with: 'Confirm what recipients see when brand impersonation is identified before briefing users on the interface.' Do not reuse the separate VoicePhishingDetection alerts as evidence for this feature.
-- [unsupported, major] Why it matters; Risk assessment: Autonomy & actions / behaviour: This protection is not a block. | Found: Searched: Teams brand impersonation calling warning call blocked user continue initial contact. Read roadmap, calling policy reference and Teams admin release notes. The roadmap says identify, not whether calls are blocked; no calling-protection passage resolves that. | Fix: Remove 'but it is not a block'. In Autonomy & actions replace 'No change:' with 'Not stated:' and use: 'The roadmap describes identification but does not say whether this protection blocks or ends a call.' This also resolves the conflict with What's changing and Open questions.
-- [unsupported, major] Why it matters / behaviour: Users will still decide whether to carry on with a call identified as brand impersonation. | Found: Searched: Teams brand impersonation calling warning call blocked user continue initial contact. Read roadmap, Teams admin release notes and End user reporting for Teams Calling; none describes the recipient's continuation choices for a brand-impersonation call. | Fix: Remove 'Users will still decide whether to carry on with the call.' Keep the existing open question about whether the call still connects; Microsoft has not documented this decision flow.
+- [contradicted, blocker] Why it matters; rationale: risk / default: By default users can find, call, chat and meet with people in any external domain, including receiving their calls. | Found: The default value for this setting is **Blocked** When set to **Blocked**, users from these trial-only tenants aren't able to search and contact your users via chats, Teams calls, and meetings | Fix: Replace the unrestricted-domain statement in Why it matters with: 'Allow all external domains is the default domain setting, but communication requires the other organisation to enable external access, and Teams trial-only tenants are blocked by default.' In the risk rationale replace 'By default users can be called by people in any external domain' with 'External access is enabled by default, subject to reciprocal external access and the default block on Teams trial-only tenants'. Keep the remaining rationale. Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
+- [contradicted, blocker] Governance controls: Allow my security team to manage blocked domains / applicability: Turning on Allow my security team to manage blocked domains lets Security Administrators manage the blocked-domain list in Defender, with no further external access setting stated. | Found: Prerequisites: Teams external access tenant setting configured as one of the following options: **Block only specific external domains** **Allow all external domains** | Fix: Remove the sentence beginning 'When Allow my security team to manage blocked domains is turned on'. The cited procedure requires the tenant external access domain mode to be Block only specific external domains or Allow all external domains, not just the permission toggle. The Defender procedure at https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure also lists additional required settings and explicitly warns that unmet prerequisites cause errors. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost; changes / licensing: The licensing model is unknown because no licence specific to this protection is published. | Found: The Microsoft Teams Enterprise license includes native calling features, and the Teams Phone license unlocks even more features. | Fix: Set licensing.model to included. Replace the licensing notes and opening licensing sentence with: 'Microsoft Teams Enterprise includes native calling features. Microsoft has not published licensing specific to brand impersonation protection for Teams calls.' Retain the cited Teams Calling features URL and narrow the cost rationale and change note to feature-specific licensing. | Source: https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system
-- [supported, minor] controls[1].ui; Governance guidance: Before rollout / admin-path: The external-domain control is at Teams admin center > Users > External access > Teams and Skype for Business users in external organizations. | Found: In the Teams admin center, go to Users > External access. Next to Teams and Skype for Business users in external organizations, choose Block only specific external domains. Select Block external domains. | Fix: For the block-list control, extend controls[1].ui.path to 'Users > External access > Teams and Skype for Business users in external organizations > Block only specific external domains > Block external domains'. The current path reaches the correct page but stops before the choice and button. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
-- [supported, minor] controls[2].ui / admin-path: Report call is at Teams admin center > Voice > Calling policies > policy > Report call. | Found: In the left navigation of the Teams Admin Center, go to Voice > Calling policies. Select a policy. Turn on the setting: Report call. | Fix: Keep the cited path, but add this qualification to the reporting note: 'Microsoft also documents Report a call on the Calling settings page, under General, at https://admin.teams.microsoft.com/one-policy/settings/calling.' Cite https://learn.microsoft.com/defender-office-365/mdo-support-teams-quick-configure, which gives that alternative route. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
+- [supported, minor] Why it matters / behaviour: External calling and real-time collaboration can provide a route for social engineering. | Found: Otherwise, bad actors take advantage of this change in work and life with **phishing** and **spam** campaigns. | Fix: Cite https://learn.microsoft.com/microsoftteams/teams-security-best-practices-for-safer-messaging for the general collaboration security-risk statement. | Source: https://learn.microsoft.com/microsoftteams/teams-security-best-practices-for-safer-messaging
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Teams admin center > Voice > Calling policies > policy > Report call reaches the reporting control for users covered by the policy. | Found: In the left navigation of the Teams Admin Center, go to **Voice > Calling policies**. Select a policy. Turn on the setting: **Report call**. | Fix: Keep the preview page's path, but add to the row note: 'The general Calling policies in Teams guide includes Edit after selecting a policy; the reporting preview guide omits that step.' Both pages are already cited: https://learn.microsoft.com/microsoftteams/teams-calling-policy and https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
+- [supported, minor] Governance controls: Allow my security team to manage blocked domains / licensing: Security-team domain management needs Defender for Office 365 Plan 1 or Plan 2. | Found: Prerequisites: - Microsoft Defender for Office 265 Plan 1 or Plan 2. | Fix: Remove the licence-requirement clause with the sentence identified above. The cited Teams page lists Plan 1 or Plan 2 (with an Office 265 typo), but https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure says 'In all organizations with Microsoft Teams and cloud mailboxes, admins can create and manage block entries' and lists no Defender plan prerequisite. Do not present one page's requirement as uncontested. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
 -->

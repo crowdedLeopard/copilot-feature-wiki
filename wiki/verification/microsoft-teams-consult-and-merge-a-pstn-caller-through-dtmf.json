@@ -4,113 +4,78 @@
   "title": "Microsoft Teams: consult a phone caller through a keypad menu, then merge them into the meeting",
   "status": "held",
   "date": "2026-12-06",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
-  "notes": [
-    "claim 57: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
+  "notes": [],
   "hold": {
     "reason": "failed",
     "since": "2026-12-06",
     "reasons": [
-      "2 blocking findings (claims 35, 42)"
+      "1 blocking finding (claim 47)"
     ]
   },
   "counts": {
-    "claims": 63,
-    "confirmed": 57,
-    "unconfirmed": 3,
-    "contradicted": 3,
-    "blocker": 2,
-    "major": 1,
-    "minor": 5
+    "claims": 68,
+    "confirmed": 66,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
   },
-  "summary": "Hold: the billing guidance incorrectly says dial-outs stop without Communications Credits when the minute pool is exhausted. Microsoft documents post-usage billing for Microsoft Customer Agreement customers, who do not need to purchase those credits; the briefing also asserts consult-call privacy and menu-time billing beyond the published description.",
+  "summary": "Hold: the billing description omits a required step for customers moving to a Microsoft Customer Agreement. Microsoft says automatic recharge must be disabled or billing will not switch to post-usage; the feature description, rollout facts and dial-out controls are supported.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "Meeting organisers can consult PSTN callers from active Teams meetings.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "meeting organizers can seamlessly consult and merge PSTN callers to active Teams meetings",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: targetDate; What's changing",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap target is April CY2026.",
+      "claim": "The capability supports reaching callers behind auto attendants that require DTMF navigation.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"April CY2026\"",
+      "quote": "even if they are behind auto-attendants that require Dual-Tone Multi-Frequency, or DTMF, navigation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: previewDate",
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "Users consult the external party before merging them into the meeting.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "you can connect with and consult a subject matter expert through an audio conference dial-in before adding them to the group discussion.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "front matter: releasePhase; What's changing",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "claim": "The roadmap example is consulting a subject matter expert through an audio conference dial-in.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "quote": "For example, you can connect with and consult a subject matter expert through an audio conference dial-in before adding them to the group discussion.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Desktop and Mac.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-06-03T23:00:57.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-06-03T23:00:57\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "Why it matters; rationale: risk",
       "type": "record",
       "claim": "Users could already dial a phone number and add someone to a meeting.",
@@ -121,32 +86,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "Teams meeting organisers can consult and merge PSTN callers into active meetings, including callers behind auto attendants.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Now, meeting organizers can seamlessly consult and merge PSTN callers to active Teams meetings even if they are behind auto-attendants that require Dual-Tone Multi-Frequency, or DTMF, navigation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 6,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap example is consulting a subject matter expert through an audio conference dial-in before adding them to the discussion.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "For example, you can connect with and consult a subject matter expert through an audio conference dial-in before adding them to the group discussion.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Risk assessment; rationale: impact",
-      "type": "record",
-      "claim": "Users can consult with PSTN or VoIP participants via the Participants panel.",
+      "claim": "MC1183611 describes consulting with PSTN participants.",
       "status": "supported",
       "source": "Message Center post MC1183611",
       "quote": "Users can consult with PSTN or Voice over Internet Protocol (VoIP) participants via the Participants panel.",
@@ -154,10 +97,32 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "summary; What's changing; Risk assessment",
+      "n": 7,
+      "where": "What's changing",
       "type": "record",
-      "claim": "A new interface provides a dial pad to navigate IVR systems and auto attendants using DTMF tones.",
+      "claim": "MC1183611 also describes consulting with VoIP participants.",
+      "status": "supported",
+      "source": "Message Center post MC1183611",
+      "quote": "Users can consult with PSTN or Voice over Internet Protocol (VoIP) participants via the Participants panel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "The consult interface is accessed through the Participants panel.",
+      "status": "supported",
+      "source": "Message Center post MC1183611",
+      "quote": "Users can consult with PSTN or Voice over Internet Protocol (VoIP) participants via the Participants panel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "The new interface supplies a dial pad to navigate IVR systems and auto attendants with DTMF tones.",
       "status": "supported",
       "source": "Message Center post MC1183611",
       "quote": "A new interface will allow users to access a dialpad to navigate IVR systems and auto-attendants using DTMF tones.",
@@ -165,30 +130,8 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "After reaching and consulting the external party, the user can merge them into the ongoing meeting.",
-      "status": "supported",
-      "source": "Message Center post MC1183611",
-      "quote": "Once the external party is reached, users can merge them into the ongoing meeting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "summary; What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "The organiser talks privately with the consulted caller before the caller can hear the meeting.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Teams consult merge PSTN private conversation meeting DTMF billed duration IVR. Read roadmap, MC1183611, meeting dial-out and Teams Calling features; none states audio isolation. Dynamics voice-channel consult results concern a different product.",
-      "severity": "major",
-      "fix": "Replace 'talk privately' in the summary and 'talk to that person privately' in What's changing with 'consult with the caller'. Replace 'speaking to them before they hear the meeting' in Why it matters with 'consulting with them before adding them to the group discussion'."
-    },
-    {
-      "n": 15,
-      "where": "front matter: defaultState; summary; What's changing; controls[1].note",
+      "n": 10,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
       "type": "default",
       "claim": "The feature is on by default.",
       "status": "supported",
@@ -198,10 +141,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Risk assessment; controls[1].note; rationale: risk",
+      "n": 11,
+      "where": "What's changing; controls[1].note; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "Microsoft says existing administrator policies do not change.",
+      "claim": "The rollout does not change existing administrator policies.",
       "status": "supported",
       "source": "Message Center post MC1183611",
       "quote": "No changes to existing administrator policies; feature is enabled by default.",
@@ -209,21 +152,109 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "summary; What's changing; Why it matters",
+      "n": 12,
+      "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "Microsoft says no administrator action is required for this rollout.",
+      "claim": "The notice title mentions group calls, while the roadmap description describes meetings.",
       "status": "supported",
       "source": "Message Center post MC1183611",
-      "quote": "No administrator action is required for this rollout.",
+      "quote": "(Updated) Consult and merge into a meeting or group call via Dual-Tone Multi-Frequency (DTMF)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this specific consult-and-merge DTMF feature in December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams consult merge PSTN DTMF dial pad Participants policy disable licensing billing consult leg; \"consult\" \"DTMF\" \"meeting\" licensing Audio Conferencing. Opened dial-out, Teams Calling features and calling policies; no description of this specific meeting feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Desktop is a listed roadmap platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Mac is a listed roadmap platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "MC1183611 gives Targeted Release as early April 2026 to mid-April 2026.",
+      "claim": "MC1183611 gives Targeted Release rollout from early April 2026 with expected completion by mid-April 2026.",
       "status": "supported",
       "source": "Message Center post MC1183611",
       "quote": "Targeted Release: Rolling out early April 2026 (previously early March), expected to complete by mid-April 2026 (previously mid-March).",
@@ -231,18 +262,18 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 22,
       "where": "What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "MC1183611 gives General Availability as mid-April 2026 to mid-June 2026.",
+      "claim": "MC1183611 gives General Availability rollout from mid-April 2026 with expected completion by mid-June 2026.",
       "status": "supported",
       "source": "Message Center post MC1183611",
-      "quote": "General Availability: Rolling out mid-April 2026 (previously late March), expected to complete by mid-June 2026 (previously late April).",
+      "quote": "General Availability:  Rolling out mid-April 2026 (previously late March), expected to complete by mid-June 2026 (previously late April).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 23,
       "where": "What's changing",
       "type": "record",
       "claim": "The supplied notice sets no act-by date.",
@@ -253,7 +284,73 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 24,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "No administrator action is required for this rollout.",
+      "status": "supported",
+      "source": "Message Center post MC1183611",
+      "quote": "No administrator action is required for this rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Scope: Users",
+      "type": "record",
+      "claim": "The notice names all Teams users who initiate or manage meetings with PSTN participants as affected.",
+      "status": "supported",
+      "source": "Message Center post MC1183611",
+      "quote": "Who is affected: All Microsoft Teams users who initiate or manage meetings with PSTN participants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "Consulting, using the dial pad and merging are actions performed by users.",
+      "status": "supported",
+      "source": "Message Center post MC1183611",
+      "quote": "Users can consult with PSTN or Voice over Internet Protocol (VoIP) participants via the Participants panel. ... allow users to access a dialpad ... Once the external party is reached, users can merge them into the ongoing meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A phone participant joined to the meeting can hear its audio.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-the-call-me-feature-for-your-users",
+      "quote": "Participants listen to the meeting audio on their phone and watch the meeting content that others share through their computer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Audio Conferencing dial-out restriction offers any destination, the organiser's country or region, Zone A only, or no dial-out.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/outbound-calling-restriction-policies",
+      "quote": "Any destination (default)- In the same country or region as the organizer- Zone A countries or regions only- Don't allow",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "This dial-out restriction controls destination categories rather than the identity of the person called.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/outbound-calling-restriction-policies",
+      "quote": "Audio Conferencing PSTN calls | Restricts the type of outbound calls that are allowedfrom within meetings organized by a user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "MC1183611 identifies no compliance considerations.",
@@ -264,54 +361,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Scope: Users",
-      "type": "record",
-      "claim": "The notice names all Teams users who initiate or manage meetings with PSTN participants as affected.",
-      "status": "supported",
-      "source": "Message Center post MC1183611",
-      "quote": "Who is affected: All Microsoft Teams users who initiate or manage meetings with PSTN participants. Administrators overseeing Teams meeting policies and call configurations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The notice title mentions group calls, while the roadmap describes meetings.",
-      "status": "supported",
-      "source": "Message Center post MC1183611",
-      "quote": "(Updated) Consult and merge into a meeting or group call via Dual-Tone Multi-Frequency (DTMF)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this particular consult-and-merge DTMF feature in December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"consult and merge\" \"DTMF\"; Microsoft Teams consult merge PSTN DTMF dialpad meeting Participants policy license billing. Opened meeting dial-out and Teams Calling features; results describe other DTMF implementations, not this meeting feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "Consulting, accessing the dial pad and merging are user-initiated actions rather than autonomous actions.",
-      "status": "supported",
-      "source": "Message Center post MC1183611",
-      "quote": "Users can consult with PSTN or Voice over Internet Protocol (VoIP) participants via the Participants panel. A new interface will allow users to access a dialpad to navigate IVR systems and auto-attendants using DTMF tones.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope: Prerequisites",
+      "n": 31,
+      "where": "Cost and licensing: Licence; licensing.notes; Scope; Risk assessment; Governance guidance",
       "type": "licensing",
-      "claim": "Learn's meeting dial-out prerequisite is an organiser with audio conferencing enabled or online calling plans or Direct Routing for PSTN calls.",
+      "claim": "Learn's meeting dial-out prerequisites are organiser Audio Conferencing enabled or online Calling Plans or Direct Routing for PSTN calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/dialing-out-from-a-teams-meeting-so-other-people-can-join-it",
       "quote": "The meeting organizer either has audio conferencing enabled or uses online calling plans or direct routing to make calls to the Public Switched Telephone Network (PSTN).",
@@ -319,10 +372,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Cost and licensing: Licence; Scope: Prerequisites; controls[0].note",
+      "n": 32,
+      "where": "Cost and licensing: Licence; Scope; controls[0].note",
       "type": "applicability",
-      "claim": "Meeting dial-out requires the organiser to have a dial-out policy enabling dial-out from conferencing.",
+      "claim": "Learn also requires an organiser dial-out policy that enables conferencing dial-out.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/dialing-out-from-a-teams-meeting-so-other-people-can-join-it",
       "quote": "The meeting organizer is Granted an online dial out policy that enables dial out from conferencing enabled.",
@@ -330,373 +383,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Audio Conferencing licences are available as part of Microsoft 365 or Office 365 E5.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
-      "quote": "Audio Conferencing licenses are available as part of a Microsoft 365 or Office 365 E5 plan.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Audio Conferencing is available as an add-on for Microsoft 365 Business Standard, E1 or E3 subscriptions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
-      "quote": "Audio conferencing licenses are also available as an add-on service for a Microsoft 365 Business Standard, E1, or E3 subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The surrounding dial-out licensing model is mixed: licensed conferencing or calling with metered overages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing",
-      "quote": "An Audio Conferencing license is already included in the E5 subscription. Pay-As-You-Go - Dial out and pay per user per minute for all outgoing calls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "absence",
-      "claim": "Microsoft has not published a licence specific to consult and merge.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams consult merge DTMF Audio Conferencing Communications Credits price license consult leg. Read Teams add-on licenses, Plan Audio Conferencing and Teams Calling features; none lists this feature separately.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Cost and licensing: Licence; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a price specific to consult and merge.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams consult merge DTMF Audio Conferencing Communications Credits price license consult leg. Read Teams add-on licenses, dial-out minutes benefit and What are Communication Credits; no consult-and-merge price was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 33,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Learn defines meeting dial-out as calls initiated within a meeting to PSTN numbers, including calls bringing new participants into the meeting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-on-network",
-      "quote": "Teams meeting dial-out calls are initiated from within a meeting in your organization to PSTN numbers, including call-me-at calls and calls to bring new participants to a meeting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Why it matters; Cost and licensing: Not yet published; controls[0].note; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not specified whether the pre-merge consult leg is classified and billed as Audio Conferencing dial-out or an end-user PSTN call.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Teams consult merge PSTN DTMF dialpad meeting Participants policy license billing; Teams consult merge DTMF Audio Conferencing Communications Credits price license consult leg. Read dial-out, on-network, restriction and minutes pages; none identifies the consult leg.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Why it matters",
-      "type": "cost",
-      "claim": "Time spent navigating menus is counted as call time regardless of which billing route the consult leg uses.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Teams consult merge PSTN private conversation meeting DTMF billed duration IVR. Read dial-out minutes benefit, Teams add-on licenses and Communication Credits pages; none specifies the billable start or menu-time treatment of this consult leg.",
-      "severity": "blocker",
-      "fix": "Replace 'Time spent navigating menus is call time either way, so expect consult calls to run longer than a direct dial-out.' with 'Expect consult calls to run longer than a direct dial-out; confirm how the consult leg and time spent navigating menus are billed.'"
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Audio Conferencing outbound restriction options are any destination, the organiser's country or region, Zone A only, or no dial-out.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/outbound-calling-restriction-policies",
-      "quote": "Any destination (default); In the same country or region as the organizer; Zone A countries or regions only; Don't allow",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Data exposure; controls[0].governs",
-      "type": "applicability",
-      "claim": "The dial-out restriction governs destination categories for meetings organised by the user, not the identity of the person called.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/outbound-calling-restriction-policies",
-      "quote": "Audio Conferencing PSTN calls: Restricts the type of outbound calls that are allowed from within meetings organized by a user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "cost",
-      "claim": "Each standard Audio Conferencing subscription includes 60 minutes per user per month for dial-out to non-premium numbers in Zone A.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-subscription-dial-out",
-      "quote": "Each standard Audio Conferencing subscription includes 60 minutes per user, per month, for dial-out calls to non-premium numbers in any Zone A country or region",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "cost",
-      "claim": "The standard Audio Conferencing dial-out allowance is pooled across the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing",
-      "quote": "These minutes are pooled at the tenant level, so if there's one tenant with multiple Audio Conferencing users, the minutes are shared among all users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
-      "type": "cost",
-      "claim": "The cited dial-out benefit page bills calls beyond the pool or outside Zone A per minute through Communications Credits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-subscription-dial-out",
-      "quote": "All dial-out calls exceeding 6,900 minutes per calendar month are billed per minute using Communications Credits at our published rates to that destination.",
-      "severity": "minor",
-      "fix": "Qualify the Communications Credits statements in licensing.notes, the Meter paragraph and the cost rationale with 'for subscriptions using Communications Credits; Microsoft Customer Agreement customers instead use post-usage billing'. Cite https://learn.microsoft.com/microsoftteams/turn-off-communication-credits-auto-recharge-mca-customers, which documents the different billing route."
-    },
-    {
-      "n": 41,
-      "where": "Cost and licensing: Meter",
-      "type": "licensing",
-      "claim": "For the documented Communications Credits route, credits must be set up and the Communications Credits licence assigned to the organiser.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-subscription-dial-out",
-      "quote": "The customer must set up Communications Credits and assign the Communications Credits license to the meeting organizer.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Change & support; Cost and licensing: Meter; Governance guidance: Before rollout",
-      "type": "cost",
-      "claim": "Dial-outs stop when the pool is exhausted unless Communications Credits are set up.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-communications-credits-for-your-organization",
-      "quote": "Microsoft Customer Agreement (MCA) customers don't need to purchase Communication Credits. Instead, MCA customers need to turn off Communication Credits automatic recharge.",
-      "severity": "blocker",
-      "fix": "Remove the blanket stop-without-credits claim from Change & support. Replace the Meter paragraph's last sentence with 'The add-on licensing page describes exhausted allowances and additional payment options; Microsoft Customer Agreement customers do not need to purchase Communications Credits and instead use post-usage billing.' Replace the Before rollout credits bullet with 'Confirm how dial-out overages are funded under your subscription: Communications Credits or, for Microsoft Customer Agreement customers, post-usage billing.' Cite https://learn.microsoft.com/microsoftteams/set-up-communications-credits-for-your-organization and https://learn.microsoft.com/microsoftteams/turn-off-communication-credits-auto-recharge-mca-customers."
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing: Watching spend; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Teams admin center > Analytics & reports > Usage reports > PSTN minute pools shows use of the Zone A dial-out pool.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-subscription-dial-out",
-      "quote": "In the left navigation, go to Analytics & reports > Usage reports, and then select PSTN minute pools. The Zone A dial-out minute pool is labeled in the report as \"Outbound Calls to Zone A Countries and Regions.\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing: Watching spend; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Pool utilisation emails are sent at 80 and 100 percent to administrators including Billing Administrator and Teams Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-subscription-dial-out",
-      "quote": "Email notifications are sent to the following admins when the utilization of your organization's dial-out minutes pool reaches 80 percent and 100 percent: Billing Administrator ... Teams Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Governance guidance: Before rollout",
-      "type": "default",
-      "claim": "Both outbound policy controls allow international and domestic calls by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/outbound-calling-restriction-policies",
-      "quote": "By default, both controls allow international and domestic outbound calls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The per-user restriction is at Teams admin center > Users > Manage users > user > Audio Conferencing > Edit > Dial-out from meetings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/outbound-calling-restriction-policies",
-      "quote": "Select Users > Manage users, and then select the display name of the user ... Next go to Audio Conferencing, select Edit. Under Dial-out from meetings, select the dial-out restriction option you want.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "MicrosoftTeams PowerShell assigns a user's dial-out restriction using Grant-CsDialoutPolicy -Identity <username> -PolicyName <policy name>.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csdialoutpolicy",
-      "quote": "Module: MicrosoftTeams PowerShell module. Grant-CsDialoutPolicy [[-Identity] <string>] [[-PolicyName] <string>]. Use the Grant-CsDialoutPolicy cmdlet to assign the tenant global or a per-user outbound calling restriction policy",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[1].ui and controls[1].api; Open questions",
-      "type": "absence",
-      "claim": "No separate tenant UI or API switch for consult and merge through DTMF is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams consult merge DTMF disable setting PowerShell CsTeamsMeetingPolicy dialout consult billing confirmation. Read calling policies and restriction policies; searched full Set-CsTeamsMeetingPolicy and Set-CsTeamsCallingPolicy references for consult, merge, DTMF and dial-out.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Governance controls: prose",
-      "type": "command",
-      "claim": "Grant-CsDialoutPolicy -PolicyName <policy name> -Global sets the tenant global dial-out policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csdialoutpolicy",
-      "quote": "Grant-CsDialoutPolicy -Global -PolicyName \"DialoutCPCandPSTNInternational\". This example sets the tenant global policy instance to DialoutCPCandPSTNInternational.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Governance controls: prose",
-      "type": "behaviour",
-      "claim": "Users without their own assigned dial-out policy receive the global policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/outbound-calling-restriction-policies",
-      "quote": "All users in the tenant who don't have a dial-out policy assigned receive this policy. Users who already have a dial-out policy assigned remain with their current policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Governance controls: prose",
-      "type": "behaviour",
-      "claim": "Group assignment is not supported for the dial-out policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csdialoutpolicy",
-      "quote": "Group policy assignment is not supported for the outbound calling restriction (Dialout) policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Governance controls: prose",
-      "type": "applicability",
-      "claim": "Grant-CsDialoutPolicy is not supported for Teams resource accounts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csdialoutpolicy",
-      "quote": "The cmdlet is not supported for Teams resource accounts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Governance controls: prose",
-      "type": "behaviour",
-      "claim": "Dial-out policy instances are predefined and cannot be customised.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/outbound-calling-restriction-policies",
-      "quote": "The policy can't be customized, but predefined policy instances are available for each combination of settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[0].note; Governance controls: prose",
-      "type": "behaviour",
-      "claim": "Each dial-out policy instance combines separate Audio Conferencing PSTN and end-user PSTN restrictions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/outbound-calling-restriction-policies",
-      "quote": "A single policy, OnlineDialOutPolicy, controls outbound call restrictions, with a separate restriction attribute for each type of outbound call.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Governance controls: prose",
-      "type": "applicability",
-      "claim": "Outbound calling restriction policies apply to Calling Plan, Direct Routing and Operator Connect.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csdialoutpolicy",
-      "quote": "The policies apply to all the different PSTN connectivity options for Microsoft Teams; Calling Plan, Direct Routing, and Operator Connect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Open questions: dial-out join confirmation",
-      "type": "command",
-      "claim": "Learn documents a tenant dial-out join-confirmation setting named EnableDialOutJoinConfirmation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-meeting-dial-out-confirmation",
-      "quote": "To enable this policy for all meetings in your organization, set the -EnableDialOutJoinConfirmation parameter of the Set-CsOnlineDialInConferencingTenantSettings cmdlet to true.",
-      "severity": "minor",
-      "fix": "Replace the join-confirmation question with 'Does dial-out join confirmation apply after a consult and merge? Learn's setup guide documents EnableDialOutJoinConfirmation for Teams, but the cmdlet reference lists that parameter as not applicable to Teams.' Add https://learn.microsoft.com/powershell/module/microsoftteams/set-csonlinedialinconferencingtenantsettings, whose Description says 'The following parameters are not applicable to Teams: EnableDialOutJoinConfirmation'."
-    },
-    {
-      "n": 57,
-      "where": "rationale: impact",
-      "type": "behaviour",
-      "claim": "Users other than the meeting organisers who bring phone participants into meetings notice nothing.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Microsoft Teams consult merge PSTN DTMF dialpad meeting Participants policy license billing. Read MC1183611 and Plan Audio Conferencing; the notice includes all users initiating or managing PSTN meetings, and Learn says attendees can also dial out.",
-      "severity": "minor",
-      "fix": "Remove '; other users notice nothing' from the impact rationale."
-    },
-    {
-      "n": 58,
-      "where": "Governance guidance: At rollout",
-      "type": "record",
-      "claim": "Microsoft suggests updating custom training or helpdesk documentation.",
-      "status": "supported",
-      "source": "Message Center post MC1183611",
-      "quote": "If your organization uses custom training or helpdesk documentation, consider updating it to reflect this new capability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Governance guidance: Before rollout and After rollout; Governance controls table",
-      "type": "consistency",
-      "claim": "Every control the governance checklist asks readers to configure or monitor is represented in the controls table.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Checklist: 'Decide whether to set up Communications Credits' and 'Watch the PSTN minute pools report'. Table rows: dial-out destination restriction and separate consult-and-merge switch only.",
-      "severity": "minor",
-      "fix": "The Communications Credits decision and PSTN minute pools monitoring step have no corresponding table rows. To resolve without adding unverified rows, remove the credits setup decision from Before rollout and the minute-pool monitoring bullet from After rollout; retain the existing Cost and licensing explanation."
-    },
-    {
-      "n": 60,
-      "where": "front matter: action",
-      "type": "consistency",
-      "claim": "The prepare action rating fits a launched, on-by-default change rated variable cost with an existing dial-out control and billing decisions to take.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "action: prepare; status: launched; defaultState: on; cost: variable. The action scale assigns act-now to launched changes reaching users or spend automatically with a control or decision and medium-or-higher risk or cost.",
-      "severity": "minor",
-      "fix": "Set action to 'act-now': the page reports a launched automatic rollout, metered cost and existing dial-out restrictions and billing decisions."
-    },
-    {
-      "n": 61,
       "where": "Scope: Users",
       "type": "behaviour",
-      "claim": "You can dial out only if you join the meeting using Teams.",
+      "claim": "Meeting dial-out requires joining the meeting using Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/dialing-out-from-a-teams-meeting-so-other-people-can-join-it",
       "quote": "You can dial out only if you join a meeting using Teams.",
@@ -704,7 +394,7 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 34,
       "where": "Scope: Users",
       "type": "availability",
       "claim": "Meeting dial-out is available only in some countries and regions.",
@@ -715,21 +405,384 @@
       "fix": null
     },
     {
+      "n": 35,
+      "where": "Cost and licensing: Licence; licensing.notes",
+      "type": "licensing",
+      "claim": "The Plan Audio Conferencing page lists Audio Conferencing as part of Microsoft 365 or Office 365 E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
+      "quote": "Audio Conferencing licenses are available as part of a Microsoft 365 or Office 365 E5 plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Licence; licensing.notes",
+      "type": "licensing",
+      "claim": "That page lists Audio Conferencing as an add-on for Microsoft 365 Business Standard, E1 or E3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
+      "quote": "Audio conferencing licenses are also available as an add-on service for a Microsoft 365 Business Standard, E1, or E3 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Licence; licensing.notes",
+      "type": "absence",
+      "claim": "No licence specific to this consult-and-merge feature is published at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"DTMF\" \"consult\" \"license\"; \"consult\" \"DTMF\" \"meeting\" licensing Audio Conferencing. Opened meeting dial-out, Plan Audio Conferencing, Teams add-on licenses and Teams Calling features; no separate entitlement for this meeting feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "No price specific to this consult-and-merge feature is published at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"consult and merge\" \"billing\"; Teams meeting DTMF consult merge Audio Conferencing PSTN call billing minutes policy. Opened Teams add-on licenses, dial-out minutes benefit, Communication Credits setup and MCA billing; no feature-specific price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects existing conferencing/calling entitlement and additional usage billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing",
+      "quote": "An Audio Conferencing license is already included in the E5 subscription. Communication Credits- Prepaid budget to support outgoing minutes. Pay-As-You-Go - Dial out and pay per user per minute for all outgoing calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "A standard Audio Conferencing subscription supplies 60 dial-out minutes per user per month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-subscription-dial-out",
+      "quote": "Each standard Audio Conferencing subscription includes 60 minutes per user, per month, for dial-out calls to non-premium numbers in any Zone A country or region",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The standard subscription benefit is for non-premium numbers in Zone A countries and regions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-subscription-dial-out",
+      "quote": "for dial-out calls to non-premium numbers in any Zone A country or region, as defined in this document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "Those dial-out minutes are pooled across the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing",
+      "quote": "These minutes are pooled at the tenant level, so if there's one tenant with multiple Audio Conferencing users, the minutes are shared among all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Meter; licensing.notes; rationale: cost",
+      "type": "cost",
+      "claim": "For subscriptions using Communications Credits, calls exceeding the tenant minute pool are billed per minute at published destination rates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-subscription-dial-out",
+      "quote": "All dial-out calls exceeding 6,900 minutes per calendar month are billed per minute using Communications Credits at our published rates to that destination.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "For subscriptions using Communications Credits, dial-out calls outside Zone A are billed per minute at published rates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-subscription-dial-out",
+      "quote": "Dial-out calls to destinations outside the Zone A countries and regions list are billed per minute at published rates using Communications Credits",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Meter",
+      "type": "licensing",
+      "claim": "Communications Credits billing requires setting up Credits and assigning the licence to the meeting organiser.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-subscription-dial-out",
+      "quote": "provided you set up Communications Credits and assigned the license to the meeting organizer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Meter",
+      "type": "licensing",
+      "claim": "Microsoft Customer Agreement customers do not need to purchase Communications Credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-communications-credits-for-your-organization",
+      "quote": "Microsoft Customer Agreement (MCA) customers don't need to purchase Communication Credits. Instead, MCA customers need to turn off Communication Credits automatic recharge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Meter; licensing.notes; rationale: cost",
+      "type": "cost",
+      "claim": "Microsoft Customer Agreement customers instead use post-usage billing, without any transition qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/turn-off-communication-credits-auto-recharge-mca-customers",
+      "quote": "When switching to an MCA, you need to disable this ATU option. Otherwise, the Communication Credit balance indefinitely refills itself, and the commerce system doesn't switch to the post-usage mechanism under an MCA.",
+      "severity": "blocker",
+      "fix": "Qualify the MCA billing statement in Cost and licensing, licensing.notes and the cost rationale: 'Microsoft Customer Agreement customers use post-usage billing after existing Communication Credits are consumed; customers moving to an MCA must turn off automatic recharge or the billing system will not switch.' Cite https://learn.microsoft.com/microsoftteams/turn-off-communication-credits-auto-recharge-mca-customers."
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Watching spend",
+      "type": "admin-path",
+      "claim": "Teams admin center > Analytics & reports > Usage reports > PSTN minute pools reports Zone A pool usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-subscription-dial-out",
+      "quote": "In the left navigation, go to Analytics & reports > Usage reports, and then select PSTN minute pools. The Zone A dial-out minute pool is labeled in the report as \"Outbound Calls to Zone A Countries and Regions.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Watching spend",
+      "type": "behaviour",
+      "claim": "Microsoft sends email notifications at 80 and 100 percent utilisation of the dial-out pool.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-subscription-dial-out",
+      "quote": "Email notifications are sent to the following admins when the utilization of your organization's dial-out minutes pool reaches 80 percent and 100 percent:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Watching spend",
+      "type": "role",
+      "claim": "Billing Administrator and Teams Administrator are among the recipients of pool utilisation emails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-subscription-dial-out",
+      "quote": "Billing Administrator ... Teams Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters; Cost and licensing: Not yet published; controls[0].note; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether the consult leg is meeting dial-out or an end-user PSTN call for policy and billing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams meeting DTMF consult merge Audio Conferencing PSTN call billing minutes policy; \"Teams\" \"consult and merge\" \"billing\". Opened meeting dial-out, outbound restrictions, On-network Conferencing, minute benefit and calling policies; no consult-leg classification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Teams admin center > Users > Manage users > user > Audio Conferencing > Edit > Dial-out from meetings sets the user's dial-out restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/outbound-calling-restriction-policies",
+      "quote": "select Users > Manage users, and then select the display name of the user from the list of available users. Next go to Audio Conferencing, select Edit. Under Dial-out from meetings, select the dial-out restriction option you want.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Grant-CsDialoutPolicy -Identity <username> -PolicyName <policy name> assigns the user's outbound calling restriction policy in MicrosoftTeams PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csdialoutpolicy",
+      "quote": "Grant-CsDialoutPolicy -Identity \"ken.myer@contoso.com\" -PolicyName \"DialoutCPCandPSTNInternational\"\nThis example assigns the per-user outbound calling restriction policy DialoutCPCandPSTNInternational to the user with the User Principal Name \"ken.myer@contoso.com\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].ui; controls[1].api; Open questions",
+      "type": "absence",
+      "claim": "No separate tenant switch for consult and merge through DTMF is documented on the admin UI or automation surfaces.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams consult merge DTMF disable switch PowerShell CsTeamsCallingPolicy meeting policy. Opened calling policies and outbound restrictions; searched Set-CsTeamsCallingPolicy reference for consult, DTMF and merge. No dedicated switch found; general calling controls are not separate switches.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Grant-CsDialoutPolicy -PolicyName <policy name> -Global sets the tenant global dial-out policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csdialoutpolicy",
+      "quote": "Grant-CsDialoutPolicy -Global -PolicyName \"DialoutCPCandPSTNInternational\"\nThis example sets the tenant global policy instance to DialoutCPCandPSTNInternational.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Users without an individually assigned dial-out policy receive the global policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/outbound-calling-restriction-policies",
+      "quote": "All users in the tenant who don't have a dial-out policy assigned receive this policy. Users who already have a dial-out policy assigned remain with their current policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Group policy assignment is not supported for the dial-out policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csdialoutpolicy",
+      "quote": "Group policy assignment is not supported for the outbound calling restriction (Dialout) policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Grant-CsDialoutPolicy is not supported for Teams resource accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csdialoutpolicy",
+      "quote": "The cmdlet is not supported for Teams resource accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Dial-out policy instances are predefined and cannot be customised.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/outbound-calling-restriction-policies",
+      "quote": "The policy can't be customized, but predefined policy instances are available for each combination of settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls; controls[0].note",
+      "type": "behaviour",
+      "claim": "Each policy combines separate restrictions for Audio Conferencing PSTN calls and end-user PSTN calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/outbound-calling-restriction-policies",
+      "quote": "A single policy, OnlineDialOutPolicy, controls outbound call restrictions, with a separate restriction attribute for each type of outbound call.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Outbound calling restriction policies apply to Calling Plan, Direct Routing and Operator Connect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csdialoutpolicy",
+      "quote": "The policies apply to all the different PSTN connectivity options for Microsoft Teams; Calling Plan, Direct Routing, and Operator Connect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Open questions",
+      "type": "command",
+      "claim": "The Teams setup guide documents EnableDialOutJoinConfirmation on Set-CsOnlineDialInConferencingTenantSettings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-meeting-dial-out-confirmation",
+      "quote": "To enable this policy for all meetings in your organization, set the -EnableDialOutJoinConfirmation parameter of the Set-CsOnlineDialInConferencingTenantSettings cmdlet to true.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 63,
+      "where": "Open questions",
+      "type": "command",
+      "claim": "The cmdlet reference instead lists EnableDialOutJoinConfirmation as not applicable to Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csonlinedialinconferencingtenantsettings",
+      "quote": "The following parameters are not applicable to Teams: EnableDialOutJoinConfirmation, IncludeTollFreeNumberInMeetingInvites, MigrateServiceNumbersOnCrossForestMove, and UseUniqueConferenceIds",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: At rollout",
+      "type": "record",
+      "claim": "MC1183611 suggests updating custom helpdesk or training documentation for the capability.",
+      "status": "supported",
+      "source": "Message Center post MC1183611",
+      "quote": "If your organization uses custom training or helpdesk documentation, consider updating it to reflect this new capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
       "where": "Governance guidance: After rollout",
       "type": "record",
-      "claim": "Microsoft said it would update MC1183611 with new documentation before rollout.",
+      "claim": "Microsoft said it would update the notice with new documentation before rollout.",
       "status": "supported",
       "source": "Message Center post MC1183611",
       "quote": "Before rollout, we will update this post with new documentation.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance guidance: Before rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist asks readers to review the tenant global dial-out policy, but the controls table only lists its user-scoped assignment.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review each organiser's Dial-out from meetings restriction in the Teams admin center and the tenant global dial-out policy; controls[0] scope: user; controls[1]: Separate switch for consult and merge through DTMF.",
+      "severity": "minor",
+      "fix": "Remove 'and the tenant global dial-out policy' from the Before rollout checklist bullet, since that checklist control has no corresponding table row. Keep the verified global-policy explanation in Governance controls."
+    },
+    {
+      "n": 67,
+      "where": "Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "Both outbound call controls allow international and domestic calls by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/outbound-calling-restriction-policies",
+      "quote": "By default, both controls allow international and domestic outbound calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Learn defines meeting dial-out as calls initiated within a meeting to PSTN numbers, including adding new participants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-on-network",
+      "quote": "Teams meeting dial-out calls are initiated from within a meeting in your organization to PSTN numbers, including call-me-at calls and calls to bring new participants to a meeting.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-06T20:12:55.599Z",
+    "at": "2026-12-06T21:53:10.991Z",
     "summary": {
-      "links": 11,
+      "links": 14,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
@@ -792,6 +845,21 @@
         "url": "https://learn.microsoft.com/microsoftteams/set-up-the-call-me-feature-for-your-users",
         "ok": true,
         "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/set-up-communications-credits-for-your-organization",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/turn-off-communication-credits-auto-recharge-mca-customers",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csonlinedialinconferencingtenantsettings",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -822,5 +890,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-06",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

@@ -105,7 +105,21 @@ roadmapModified: "2026-06-09T20:46:16"
 changes:
   - date: "2026-12-06"
     note: "New briefing: covers the launched departing-employee file transfer experience and the access delegation, manager, retention and site collection admin controls behind it."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
+verification:
+  status: "held"
+  date: "2026-12-06"
+  version: 1
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 56
+  confirmed: 51
+  unconfirmed: 0
+  contradicted: 5
+  attempts: 1
+  hash: "363c2cf689267411c916bfbd26c32f9e"
 ---
 
 ## What's changing
@@ -200,4 +214,16 @@ Microsoft has not stated whether the new experience can be switched off or reach
 risk: Medium. By default a deleted user's manager is given access to the whole OneDrive, and the roadmap describes bulk moves that keep sharing; access delegation and the retention period govern this but need checking.
 cost: Low. OneDrive is included in Microsoft 365, Office 365 and SharePoint plans, and Microsoft publishes no separate licence or meter for this feature; the cost is admin time and briefing managers.
 impact: Medium. The people who notice are managers and secondary owners who inherit a departed colleague's OneDrive, plus the admins who run offboarding.
+-->
+
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].ui; Governance controls; Before rollout / admin-path: An administrator can set a user's manager in Microsoft Entra admin center > Entra ID > Users > user > Edit properties > Job information without a source-of-authority qualification. | Found: For users whose source of authority is Windows Server Active Directory, you must use Windows Server Active Directory to update their identity, contact info, or job info. | Fix: Keep the documented Entra path, but add to controls[1].note and the manager-review checklist: 'For users whose source of authority is Windows Server Active Directory, update job information there and wait for the next synchronization cycle.' | Source: https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info
+- [contradicted, blocker] Why it matters / behaviour: Every leaver's OneDrive is handed to a person chosen by tenant settings. | Found: If access delegation is disabled or a manager or secondary owner isn't set for a user, no one has automatic access when the user is deleted or be warned that the OneDrive will be deleted. | Fix: Replace the first sentence of Why it matters with: 'When access delegation is enabled and a manager or secondary owner is configured, the deleted user's OneDrive is handed to that person.' This also removes the conflict with the page's later no-recipient explanation. | Source: https://learn.microsoft.com/sharepoint/retention-and-deletion
+- [contradicted, blocker] Governance controls: retention policies and labels / applicability: Purview retention policies and labels take precedence over OneDrive deletion without an unpaid-archive exception. | Found: After 12 month of Unpaid storage/archive the OneDrive Data might be deleted regardless of Retention settings, retention policies, eDiscovery, and all holds. | Fix: Qualify the retention-and-hold bullet with: 'The same Learn page warns that after 12 months of unpaid storage/archive, OneDrive data might be deleted regardless of retention settings, retention policies, eDiscovery or holds.' | Source: https://learn.microsoft.com/sharepoint/retention-and-deletion
+- [contradicted, blocker] Governance controls: eDiscovery hold / applicability: An eDiscovery hold prevents OneDrive deletion until it is removed, without an unpaid-archive exception. | Found: After 12 month of Unpaid storage/archive the OneDrive Data might be deleted regardless of Retention settings, retention policies, eDiscovery, and all holds. | Fix: Add the same qualification to the existing retention-and-hold bullet: 'The same Learn page warns that after 12 months of unpaid storage/archive, OneDrive data might be deleted regardless of retention settings, retention policies, eDiscovery or holds.' One shared addition resolves both retention findings. | Source: https://learn.microsoft.com/sharepoint/retention-and-deletion
+- [contradicted, blocker] Open questions: consolidated notifications / absence: The recipients of consolidated notifications are not documented and remain an open question. | Found: Consolidated alerts – When six or more files are moved, collaborators receive a single, streamlined notification. | Fix: Remove the question 'Where do the consolidated notifications go: the original sharing recipients, the manager, or both?' Microsoft Support identifies collaborators as recipients when six or more files are moved. | Source: https://support.microsoft.com/office/simplified-file-transfer-for-departing-employees-125a47a6-2a93-42e8-88ac-241ca5c1b118
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing: Storage / behaviour: The cited retention page says all accounts without a valid OneDrive licence are automatically archived on their 93rd unlicensed day. | Found: All OneDrive accounts that don't have a valid OneDrive license are automatically archived on their 93rd unlicensed day. | Fix: Add to the Storage bullet: 'The linked unlicensed-account guidance says these changes do not apply to EDU, GCC or DoD customers and describes day 93 as archive or recycle bin depending on account and retention state.' Cite https://learn.microsoft.com/sharepoint/unlicensed-onedrive-accounts alongside the retention page. | Source: https://learn.microsoft.com/sharepoint/retention-and-deletion
 -->

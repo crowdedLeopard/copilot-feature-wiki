@@ -124,10 +124,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -241,11 +243,11 @@ cost: Variable. Public preview uses usage-based billing with Copilot Credits thr
 impact: Medium. Users who turn it on and the people who call them notice it; tenants that used it in Frontier preview lose call screening if no spending is configured.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Users can watch calls through a live preview. | Found: Users can monitor calls through a live preview and join at any time. | Fix: Replace 'can watch a live preview' with 'can watch a live preview, although the Microsoft Support article says live preview is unavailable when recording and transcription are turned off'. Cite https://support.microsoft.com/teams/copilot/use-copilot-call-delegation-in-microsoft-teams, whose Known issues section states that limitation. | Source: https://learn.microsoft.com/microsoftteams/intelligent-call-delegation
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Users can watch a live preview of calls. | Found: Users can monitor calls through a live preview and join at any time. | Fix: Replace 'can watch a live preview' with 'can watch a live preview, although the Microsoft Support article says live preview is unavailable when recording and transcription are turned off'. Cite https://support.microsoft.com/teams/copilot/use-copilot-call-delegation-in-microsoft-teams, which states 'Live preview is not available when recording and transcription are turned off.' | Source: https://learn.microsoft.com/microsoftteams/intelligent-call-delegation
+- [supported, minor] What's changing; Why it matters; Risk assessment: Change & support / availability: The Learn feature page marks the feature as public preview. | Found: This feature is currently in public preview. | Fix: Keep the public preview statement. Add 'The Microsoft Support article still describes access through the Microsoft Copilot Frontier program.' Cite https://support.microsoft.com/teams/copilot/use-copilot-call-delegation-in-microsoft-teams, which states 'Intelligent Call Delegation is available as part of the Microsoft Copilot Frontier program.' | Source: https://learn.microsoft.com/microsoftteams/intelligent-call-delegation
 - [supported, minor] front matter: platforms; What's changing; Scope: Platforms and cloud / record: The roadmap lists Android, Desktop, iOS and Mac. | Found: "platforms": ["Android", "Desktop", "iOS", "Mac"] | Fix: Keep the roadmap platform list. Add to Scope: 'The Microsoft Support article instead lists Windows desktop (English), Mac desktop (English) and Web, and says iOS and Android are not supported.' Cite https://support.microsoft.com/teams/copilot/use-copilot-call-delegation-in-microsoft-teams.
-- [supported, minor] What's changing; Why it matters; Risk assessment: Change & support / availability: The Learn feature page marks the feature as public preview. | Found: This feature is currently in public preview. | Fix: Keep the public preview statement. Add: 'The Microsoft Support article still describes access through the Microsoft Copilot Frontier program.' Cite https://support.microsoft.com/teams/copilot/use-copilot-call-delegation-in-microsoft-teams, which says 'Intelligent Call Delegation is available as part of the Microsoft Copilot Frontier program.' | Source: https://learn.microsoft.com/microsoftteams/intelligent-call-delegation
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every control the governance checklist tells readers to configure appears in the controls table. | Found: Checklist: 'Switch off Auto-apply new services on the spending policy'. The spending-policy table row governs 'Spending limits' and gives no Auto-apply new services control. | Fix: Remove the At rollout bullet beginning 'Switch off Auto-apply new services'; this setting has no corresponding control row.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The governance checklist tells readers to configure Auto-apply new services, but the controls table has no row for that control. | Found: Switch off Auto-apply new services on the spending policy if you do not want future supported services to join it automatically. The spending-policy row governs: Spending limits for the spending policy that funds Intelligent call delegation. | Fix: Remove the At rollout bullet beginning 'Switch off Auto-apply new services'; that checklist control has no corresponding table row.
 -->
