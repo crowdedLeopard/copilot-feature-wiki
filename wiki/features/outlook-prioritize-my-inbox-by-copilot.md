@@ -4,7 +4,7 @@ slug: "outlook-prioritize-my-inbox-by-copilot"
 roadmapId: 411302
 topic: "m365-copilot"
 products: ["Outlook","Microsoft Copilot (Microsoft 365)"]
-summary: "Copilot in Outlook marks high-priority mail, summarises why it matters and lets users sort and filter by priority. Microsoft has not stated the default; the documented admin control removes all Copilot features in Outlook."
+summary: "Copilot in Outlook marks high-priority mail, summarises why it matters and lets users sort and filter by priority. Users turn on Prioritize during setup; the documented admin control removes all Copilot features in Outlook."
 status: "rolling-out"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -14,17 +14,20 @@ previewDate: null
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "unknown"
+defaultState: "user-opt-in"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "The Microsoft Copilot requirements page says users need a Microsoft Copilot licence for Microsoft Copilot, but not for Copilot Chat. Microsoft has not published which tier, Microsoft 365 Copilot (Basic) or the add-on, includes Prioritize my inbox."
+  model: "included"
+  notes: "Microsoft Copilot requires a Microsoft Copilot licence. Which tier specifically includes Prioritize my inbox is not yet published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["outlook","m365-copilot","new-outlook","group-policy","privacy"]
 sources:
   - title: "Outlook: Prioritize my inbox by Copilot"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=411302"
     kind: "roadmap"
+  - title: "Prioritize my inbox"
+    url: "https://support.microsoft.com/Outlook/copilot-outlook/prioritize-my-inbox"
+    kind: "docs"
   - title: "Data, Privacy, and Security for Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy"
     kind: "learn"
@@ -74,26 +77,30 @@ changes:
     note: "New briefing: Copilot priority marking in Outlook, its licence tier not yet published, and the connected-experiences policy as the documented control."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected the default: Microsoft Support documents that each user turns on Prioritize during setup. Removed an unsupported help-desk statement and set the licensing model to included."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 49
-  confirmed: 47
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "4ad80ad014f478ca340168b3bc99f895"
+  confirmed: 49
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "08cfb3897ebb52e5c35db7e547e3377d"
 ---
 
 ## What's changing
 
 Copilot in Outlook marks the messages in a user's inbox that it judges to be high priority, and shows a short summary of why each one matters in the message list and the reading pane. Users can sort and filter their mail by Copilot's priority. In Outlook on the web and new Outlook for Windows, users can also choose to have Copilot mark low-priority mail.
 
-Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. The roadmap item does not say whether priority marking is switched on when it reaches a user or whether each user turns it on, and it does not say how Copilot decides what is high priority.
+[Microsoft Support documents Prioritize my inbox](https://support.microsoft.com/Outlook/copilot-outlook/prioritize-my-inbox), including user setup and prioritisation criteria. Users turn on Prioritize and provide at least one high-priority instruction during setup.
 
 The roadmap item's status is Rolling out, with a target of April CY2025, for General Availability and Targeted Release in the Worldwide (Standard Multi-Tenant) cloud, on Android, Desktop, iOS, Mac and Web.
 
@@ -101,12 +108,12 @@ The roadmap item's status is Rolling out, with a target of April CY2025, for Gen
 
 This puts Copilot's judgement into the order in which people read their mail. A user who sorts or filters by Copilot's priority reads what Copilot marked first, and may reach mail it did not mark later. The summaries are new text in the message list that users will take as an explanation, so expect questions about why a message was or was not marked.
 
-Microsoft has not stated what happens on arrival: whether marking starts by itself for users who have the feature, or waits for them to turn it on. The control Microsoft documents that reaches this feature is the privacy policy for connected experiences that analyse content, and it removes Copilot features from Outlook as a whole. For most tenants the decision is therefore about communication rather than configuration.
+Users turn on Prioritize and provide at least one high-priority instruction during setup. The control Microsoft documents that reaches this feature is the privacy policy for connected experiences that analyse content, and it removes Copilot features from Outlook as a whole. For most tenants the decision is therefore about communication rather than configuration.
 
 ## Risk assessment
 
 **Data exposure**
-- Copilot reads inbox mail to decide its priority and writes a summary of each high-priority message's importance into the user's own message list and reading pane, as the roadmap item describes. The roadmap describes nothing shown to other people.
+- Copilot reads inbox mail to decide its priority and writes a summary of each high-priority message's importance into the user's own message list and reading pane, as the roadmap item and [Microsoft Support](https://support.microsoft.com/Outlook/copilot-outlook/prioritize-my-inbox) describe. The roadmap describes nothing shown to other people.
 - Microsoft Copilot supports primary mailboxes hosted in Exchange Online and is not available in group mailboxes, according to the Microsoft Copilot requirements page.
 
 **Security & identity**
@@ -117,7 +124,7 @@ Microsoft has not stated what happens on arrival: whether marking starts by itse
 - A wrong mark is the realistic failure: a time-critical message left unmarked, or marked low priority in Outlook on the web or new Outlook for Windows, can be read late by a user who relies on the filter.
 
 **Change & support**
-- Users get new marks, summaries and sort and filter options. Microsoft Learn does not describe how priority is judged, so the help desk cannot explain an individual mark.
+- Users who turn on Prioritize get new marks, summaries and sort and filter options.
 - Disabling *Allow the use of connected experiences in Office that analyze content* removes Copilot features in Outlook on Windows, Mac, iOS and Android, so using it to remove priority marking also removes drafting and summarising.
 
 ## Cost and licensing
@@ -171,7 +178,6 @@ If the policy is not configured, these connected experiences are available, and 
 ## Open questions
 
 - Which licence includes Prioritize my inbox: Microsoft 365 Copilot (Basic) or the Microsoft 365 Copilot add-on? Watch the Microsoft Copilot overview and service description.
-- Is priority marking on for users when the feature reaches them, or does each user turn it on? Watch Message center.
 - Will Microsoft add a setting for this feature alone, in Exchange Online PowerShell or Cloud Policy, separate from the connected-experiences policy?
 - Does priority marking work in shared and delegate mailboxes, and does a mark made in one Outlook client appear in the others?
 - Is priority marking counted in the Microsoft Copilot usage report or recorded in the audit log?
@@ -179,16 +185,11 @@ If the policy is not configured, these connected experiences are available, and 
 <!-- rationale
 risk: Medium. Copilot's judgement now ranks users' inbox mail, and Microsoft documents no setting for this feature alone: the connected-experiences policy that reaches it removes every Copilot feature in Outlook.
 cost: Low. The known cost is communication and support time. Which Copilot licence tier includes priority marking is not yet published.
-impact: Medium. Users who have Copilot in Outlook see new priority marks, summaries and sort and filter options in the message list; how many users that is depends on a licence rule Microsoft has not published.
+impact: Medium. Users who turn on Prioritize see new priority marks, summaries and sort and filter options in the message list; how many users can do so depends on a licence rule Microsoft has not published.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState; summary; What's changing; Why it matters; Open questions / default: Microsoft has not stated whether priority marking starts automatically or requires the user to turn it on. | Found: From there Copilot walks you through turning on Prioritize. You'll need to give it at least one high priority instruction to get it started. | Fix: Set defaultState to user-opt-in. Replace the default-state uncertainty in the summary and body with 'Users turn on Prioritize and provide at least one high-priority instruction during setup.' Remove the default-state open question and cite https://support.microsoft.com/Outlook/copilot-outlook/prioritize-my-inbox. | Source: https://support.microsoft.com/Outlook/copilot-outlook/prioritize-my-inbox
-- [unsupported, major] Risk assessment: Change & support / behaviour: Because Microsoft Learn does not describe how priority is judged, the help desk cannot explain an individual mark. | Found: Searched: 'Outlook Copilot prioritize my inbox enable turn on importance judged default settings'. Opened Prioritize support and Outlook FAQ. Support describes factors and per-message reasoning; no source establishes that the help desk cannot explain a mark. | Fix: Remove 'Microsoft Learn does not describe how priority is judged, so the help desk cannot explain an individual mark.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: second paragraph; Risk assessment: Change & support / absence: Microsoft Learn does not describe this feature or its prioritisation criteria yet. | Found: Searched: '"Prioritize my inbox"'; 'Outlook Copilot prioritize my inbox enable turn on importance judged default settings'. Opened Learn release notes and searched 411302 and inbox-priority terms; no feature entry. Microsoft Support does document the feature. | Fix: Replace the roadmap-only framing with 'Microsoft Support documents Prioritize my inbox, including user setup and prioritisation criteria.' Cite https://support.microsoft.com/Outlook/copilot-outlook/prioritize-my-inbox; do not imply that the roadmap is the only published explanation.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Copilot reads inbox emails to determine their priority. | Found: Copilot reviews your emails as they arrive in your inbox and assigns a priority (high, low, normal) to them based on a list of factors | Fix: Cite https://support.microsoft.com/Outlook/copilot-outlook/prioritize-my-inbox for the statement that Copilot reads inbox mail to determine priority. | Source: https://support.microsoft.com/Outlook/copilot-outlook/prioritize-my-inbox
-- [supported, minor] front matter: licensing.model; notes; Cost and licensing; Scope; Open questions; rationales / licensing: The licensing model is unknown because Microsoft has not published which Copilot tier specifically includes Prioritize my inbox. | Found: Searched: '"Prioritize my inbox" Copilot license default priority criteria'; 'Outlook Copilot prioritize inbox metered Copilot credits licensing'. Opened requirements, overview, service description, license options and Prioritize support; found general licensing, not a feature-tier statement. | Fix: Set licensing.model to included under the standard's rule for an option inside a licensed product. Retain the narrower gap and use notes: 'Microsoft Copilot requires a Microsoft Copilot licence. Which tier specifically includes Prioritize my inbox is not yet published.' The general requirement is at https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements.
+- [supported, minor] summary; controls[0].note; Why it matters; Risk assessment; Governance guidance; rationale: risk / applicability: Disabling connected experiences that analyse content removes Copilot features, including priority marking, in Outlook on Windows, Mac, iOS and Android. | Found: Microsoft Copilot features won't be available to your users in the following apps: ... Outlook ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add 'when running the most current versions of these apps' to the policy-effect sentence in Risk assessment, matching https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy. Retain the separate Windows and non-Windows policy surfaces already described. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
 -->

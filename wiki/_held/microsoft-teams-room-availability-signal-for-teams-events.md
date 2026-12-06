@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap 561647"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=561647"
     kind: "roadmap"
+  - title: "Create an event in the Microsoft Teams Events app"
+    url: "https://support.microsoft.com/teams/meetings-events/create-event-teams-events-app"
+    kind: "docs"
   - title: "Plan for Teams events"
     url: "https://learn.microsoft.com/microsoftteams/plan-events"
     kind: "learn"
@@ -76,26 +79,30 @@ changes:
     note: "New briefing on the room availability signal in the Teams Events app, launched with a June CY2026 target."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 41 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected room booking: Microsoft Support documents selecting an available room as the event Location. Removed the claim that the signal depends on existing room data, and the 'no new sharing or action' clause from the risk rationale."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 37
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "c9e20aeb33298b7bbc03a534311acd39"
+  claims: 47
+  confirmed: 45
+  unconfirmed: 0
+  contradicted: 2
+  attempts: 2
+  hash: "778a286ad9a78f1a19353992bfe78dde"
 ---
 
 ## What's changing
 
-When an organiser creates an event in the Events app in Teams and selects a room or space for it, Teams now shows whether that room is available at the event's scheduled time. Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description.
+When an organiser creates an event in the Events app in Teams and selects a room or space for it, Teams now shows whether that room is available at the event's scheduled time. [Microsoft Support](https://support.microsoft.com/teams/meetings-events/create-event-teams-events-app) documents entering a Location to schedule a shared room, viewing suggested room names with their availability, and selecting an available room. Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description.
 
-The roadmap item states that the feature is available for any Teams event organiser with a Teams Enterprise licence. It does not say that an administrator has to enable it, so on this wording it reaches organisers without admin action. Microsoft has not described how the signal is worked out, what it shows when a room is busy, or whether it also books the room.
+The roadmap item states that the feature is available for any Teams event organiser with a Teams Enterprise licence. It does not say that an administrator has to enable it, so on this wording it reaches organisers without admin action. Microsoft has not described how the signal is worked out or what it shows when a room is busy.
 
 The Events app (formerly the Meet app) is where users create, discover and manage digital and hybrid events, and Microsoft says it is preinstalled for all Teams users. The roadmap item lists the change as **Launched**, with a target of June CY2026, for Teams desktop in the Worldwide (Standard Multi-Tenant) cloud, in General Availability and Targeted Release.
 
@@ -103,7 +110,7 @@ The Events app (formerly the Meet app) is where users create, discover and manag
 
 For hybrid and in-person events, a room chosen without checking its calendar is a common cause of double bookings and last-minute moves. This signal puts that check inside the event form, so expect fewer room clashes reported by organisers and facilities teams.
 
-If nobody acts, organisers with a Teams Enterprise licence get the signal as part of event creation. The value of the signal depends on room data the organisation already maintains; where room resources are missing or out of date, organisers may still pick the wrong space. Nothing here changes who can create events, which existing events policies continue to decide.
+If nobody acts, organisers with a Teams Enterprise licence get the signal as part of event creation. Confirm which room data the signal uses and how it behaves when room information is missing or out of date. Nothing here changes who can create events, which existing events policies continue to decide.
 
 ## Risk assessment
 
@@ -117,7 +124,7 @@ If nobody acts, organisers with a Teams Enterprise licence get the signal as par
 - No change described: the roadmap item describes a signal for the organiser, not an automatic booking or change to the room.
 
 **Change & support**
-- Organisers may assume the signal means the room is reserved. Microsoft has not said whether selecting a room also books it, so expect questions to the help desk or facilities team until that is clear.
+- Microsoft Support documents entering a Location to schedule a shared room and selecting an available room. It does not describe how organisers confirm that the reservation succeeded, so expect questions to the help desk or facilities team.
 
 ## Cost and licensing
 
@@ -137,7 +144,7 @@ No meter or add-on is described for this feature. The only indirect cost is the 
 
 ### Before rollout
 - Confirm which users hold an events policy with **Events up to 1k attendees** or **Events optimized for a large audience** turned on, since those settings decide who can create events.
-- Tell event organisers and the facilities team that the Events app now shows whether a chosen room is free, and that it is not confirmed as a booking.
+- Tell event organisers and the facilities team that the Events app now shows whether a chosen room is free.
 
 ### At rollout
 - Ask a pilot organiser on Teams desktop to create a test event with a room and record what the signal shows when the room is free and when it is busy.
@@ -164,13 +171,13 @@ Microsoft Learn documents no admin setting or PowerShell parameter for the room 
 
 ## Open questions
 
-- Does the availability signal read the room's Exchange resource calendar, and does selecting the room in the Events app book it? Watch the Plan for Teams events page.
+- Does the availability signal read the room's Exchange resource calendar? How can organisers confirm that the room reservation succeeded? Watch the Plan for Teams events page.
 - Do organisers with foundational event licences (Business, Frontline, Education student plans) see the signal, or only those with Teams Enterprise? Watch the Teams events licensing overview.
 - Will the signal reach Teams on the web, Mac or mobile, which the roadmap item does not list? Watch the roadmap and Message center.
 - Will Microsoft add an events policy setting to turn the signal off? Watch the Set-CsTeamsEventsPolicy reference.
 
 <!-- rationale
-risk: Low. The roadmap item describes a yes-or-no availability signal for the room the organiser has already chosen, inside an app organisers already use; it adds no new sharing or action.
+risk: Low. The roadmap item describes a yes-or-no availability signal for the room the organiser has already chosen, inside an app organisers already use.
 cost: None. The roadmap item states the feature is available to any Teams event organiser with a Teams Enterprise licence; no separate charge or meter is described.
 impact: Medium. Event organisers notice it; the roadmap item describes no change for attendees or other users.
 -->
@@ -178,10 +185,7 @@ impact: Medium. Event organisers notice it; the roadmap item describes no change
 <!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Change & support; Governance guidance; Open questions / absence: Microsoft has not said whether selecting a room in the Events app also books it. | Found: Enter a Location if you'd like to schedule a shared room. Start typing the name of the room you'd like to add. Suggested room names will appear, along with their availability. Select the name of an available room. | Fix: Replace the assertions that room booking is undocumented, including the booking caveat in Governance guidance, with: 'Microsoft Support documents entering a Location to schedule a shared room and selecting an available room.' Cite https://support.microsoft.com/teams/meetings-events/create-event-teams-events-app. Replace the booking part of the first Open questions bullet with 'How can organisers confirm that the room reservation succeeded?' Do not claim that clicking a suggestion alone completes or guarantees a reservation. | Source: https://support.microsoft.com/teams/meetings-events/create-event-teams-events-app
-- [unsupported, major] Why it matters / behaviour: The signal depends on room data the organisation already maintains. | Found: Searched: 'Teams Events app availability data room calendar sharing'; 'Events app room availability location calendar bookings'. Opened plan-events and Support create-event-teams-events-app. Places search results describe other room-booking experiences, not this signal's dependency. | Fix: Replace 'The value of the signal depends on room data the organisation already maintains; where room resources are missing or out of date, organisers may still pick the wrong space.' with 'Confirm which room data the signal uses and how it behaves when room information is missing or out of date.'
+- [contradicted, blocker] Cost and licensing / absence: Whether organisers on Business, Frontline or Education licences get the signal is not yet published. | Found: These licenses provide the full Teams events feature set. ... Office 365 A3 for Faculty, A5 for FacultyMicrosoft 365 A3 for Faculty, A5 for Faculty | Fix: Replace the sentence with: 'That page does not list room availability separately; whether organisers on foundational Business, Frontline or Education student licences also get the signal is not yet published.' Education faculty plans are in the Advanced event features category providing the full feature set at https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Risk assessment; rationale: risk / record: Teams event organisers see availability for their selected room or space at the event's scheduled time in the Events app. | Found: In the Events app in Teams, Teams events organizers will now be able to see if the chosen room or space they have selected for their event is available at the designated time or not. | Fix: Add https://support.microsoft.com/teams/meetings-events/create-event-teams-events-app to sources. After the roadmap description, add: 'Microsoft Support also documents entering a Location, viewing suggested room names with their availability, and selecting an available room.'
-- [unsupported, minor] rationale: risk / behaviour: The room availability feature adds no new sharing. | Found: Searched: 'Teams Events app availability data room calendar sharing'. Opened plan-events and Support create-event-teams-events-app. Neither establishes that the new availability display introduces no sharing or changes to information access. | Fix: Remove the entire clause '; it adds no new sharing or action' from the risk rationale. The roadmap and Support document an availability display, not unchanged sharing boundaries.
-- [unsupported, minor] rationale: risk / behaviour: The room availability feature adds no new action. | Found: Searched: 'Teams Events app room availability signal selected room space booking calendar'; 'Teams Events app room book calendar availability'. Opened plan-events and Support create-event-teams-events-app; neither explicitly rules out additional actions associated with the feature. | Fix: Remove the entire clause '; it adds no new sharing or action' from the risk rationale. Retain the description of the availability signal without asserting what it cannot do.
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist asks administrators to check room-resource configuration and calendars, but the controls table has no row for that control. | Found: Check with the facilities or Exchange team that rooms organisers pick for events are set up as bookable resources with current calendars. Controls table: room signal switch, webinar creation, town hall creation. | Fix: Remove the At rollout bullet 'Check with the facilities or Exchange team that rooms organisers pick for events are set up as bookable resources with current calendars.' It asks readers to check a control not represented in the table; do not add an unverified control row.
 -->

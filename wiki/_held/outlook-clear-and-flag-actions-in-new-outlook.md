@@ -49,11 +49,14 @@ sources:
   - title: "Inbox rule in Outlook on the web doesn't appear in Outlook for Windows"
     url: "https://learn.microsoft.com/troubleshoot/outlook/email-management/inbox-rule-does-not-appear-in-outlook-client"
     kind: "learn"
-  - title: "Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows (Exchange admin center)"
+  - title: "View or modify policy properties in Exchange Online for Outlook on the web and the new Outlook for Windows"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties"
     kind: "learn"
-  - title: "Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows (PowerShell)"
+  - title: "Set-OwaMailboxPolicy"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps"
+    kind: "learn"
+  - title: "Specifying Rule Actions"
+    url: "https://learn.microsoft.com/office/vba/outlook/how-to/rules/specifying-rule-actions"
     kind: "learn"
 videos: []
 related: ["outlook-emails-marked-with-external-to-be-supported-as-rules-conditions","outlook-instantly-find-rules-quick-steps-and-more-by-name","outlook-add-custom-flag-descriptions-for-clearer-follow-ups","outlook-sort-by-flag"]
@@ -83,19 +86,23 @@ changes:
     note: "New briefing: inbox rule actions in new Outlook and Outlook on the web that clear categories and set, clear or complete flags, with the mailbox policy setting that governs rules."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 53 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: the page no longer says existing rules and defaults stay unchanged, which the release notes do not state; the Before rollout check now gives the full Inbox Rules path, and a source on classic Outlook rule actions is added."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
-  unconfirmed: 1
-  contradicted: 0
-  attempts: 1
-  hash: "8a90c77e095cc5753da48137bc166b5e"
+  claims: 54
+  confirmed: 53
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "9f59a3437e07e8534f1f8666f74c451e"
 ---
 
 ## What's changing
@@ -110,7 +117,7 @@ The roadmap item has the status Launched, release phase General Availability, wi
 
 This is a user productivity change with little for a service owner to configure. Users who manage follow-up with flags, or who move from classic Outlook with rules built around flags and categories, can now automate the same steps in new Outlook. Expect questions from users rebuilding rules after switching, and about how rules made in new Outlook behave in classic Outlook.
 
-If nobody acts, existing rules carry on as they are and nothing is added to them: on the roadmap's and the release notes' description, each user chooses whether to add these actions to a rule. Users can do so wherever their Outlook on the web mailbox policy allows inbox rules, which is the default.
+The release notes describe additional actions users can select when creating inbox rules; they do not state whether existing rules or defaults change. On the roadmap's and the release notes' description, each user chooses whether to add these actions to a rule, and can do so wherever their Outlook on the web mailbox policy allows inbox rules, which is the default.
 
 ## Risk assessment
 
@@ -147,7 +154,7 @@ If nobody acts, existing rules carry on as they are and nothing is added to them
 ## Governance guidance
 
 ### Before rollout
-- Check whether the Outlook on the web mailbox policies assigned to your users have **Inbox Rules** enabled (Exchange admin center > Roles > Outlook web app policies), since that setting decides whether users can create and edit rules in new Outlook and Outlook on the web.
+- Check whether the Outlook on the web mailbox policies assigned to your users have **Inbox Rules** enabled (Exchange admin center > Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules), since that setting decides whether users can create and edit rules in new Outlook and Outlook on the web.
 - Tell users moving from classic Outlook that new Outlook rules can now clear categories and set, clear or complete flags, so they can rebuild flag-based rules there.
 
 ### At rollout
@@ -183,15 +190,11 @@ The [New-InboxRule](https://learn.microsoft.com/powershell/module/exchangepowers
 <!-- rationale
 risk: Low. The actions only change categories and follow-up flags on mail already in the user's mailbox, and rules as a whole stay under the existing Inbox Rules mailbox policy setting.
 cost: Low. The actions come with the Outlook the user already has: new Outlook for Windows needs a plan with the desktop apps. Microsoft publishes no meter; the cost is user communication and helpdesk time.
-impact: Low. Only users who add the new actions to their own rules notice a change; no existing rule or default changes on the roadmap's description.
+impact: Low. Only users who add the new actions to their own rules notice a change.
 -->
 
 <!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters: If nobody acts; rationale: impact / default: Existing rules carry on unchanged, nothing is added to them, and no existing rule or default changes when this feature arrives. | Found: Searched: new Outlook clear categories flag rule actions existing rules automatically unchanged default opt in; read roadmap, both release-note pages and New-InboxRule. They describe additional actions users can select, but do not state that existing rules or defaults remain unchanged. | Fix: Replace the opening of the 'If nobody acts' paragraph with 'The release notes describe additional actions users can select when creating inbox rules; they do not state whether existing rules or defaults change.' Remove 'no existing rule or default changes on the roadmap's description' from the impact rationale; retain its statement about users choosing the actions.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: users moving from classic Outlook / behaviour: Classic Outlook already supports rules built around flags and categories. | Found: The following table lists all the rule actions supported by the Rules and Alerts Wizard ... Clear all categories for the message. ... Clear the message flag ... Flag the message for action in days specified | Fix: Add https://learn.microsoft.com/office/vba/outlook/how-to/rules/specifying-rule-actions to sources for the statement that classic Outlook already supports flag and category rule actions. | Source: https://learn.microsoft.com/office/vba/outlook/how-to/rules/specifying-rule-actions
-- [supported, minor] Governance controls: Exchange PowerShell warning / behaviour: New-InboxRule warns that creating, modifying, removing, enabling or disabling an inbox rule in Exchange PowerShell removes client-side rules disabled by Outlook and outbound rules. | Found: When you create, modify, remove, enable, or disable an Inbox rule in Exchange PowerShell, any client-side rules disabled by Microsoft Outlook and outbound rules are removed. | Fix: Retain the warning as attributed to New-InboxRule, and add: 'The Set-InboxRule description gives a broader warning that any client-side rules created by Microsoft Outlook are removed.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-inboxrule?view=exchange-ps, whose description states that warning. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Exchange admin center > Roles > Outlook web app policies takes an administrator to the policies to check Inbox Rules. | Found: go to Roles > Outlook web app policies ... select the policy ... Features: Select Manage features ... Information management | Fix: Replace the abbreviated path in the first Before rollout bullet with 'Exchange admin center > Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules', matching the existing controls row. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
+- [contradicted, blocker] Scope: Users; Cost and licensing: Licence; front matter: licensing.notes / licensing: New Outlook for Windows users are in scope only with an account whose licence includes desktop apps, without a secondary-account exception. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Remove '(with an account whose licence includes the desktop apps; see Cost and licensing)' from Scope. In the licensing notes and Licence paragraph, qualify the desktop-app requirement with: 'This is the single-account requirement; once a qualifying account is added, secondary accounts such as Business Basic or E1 can be added without desktop-app licences.' Keep the existing licensing-page citation: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
 -->

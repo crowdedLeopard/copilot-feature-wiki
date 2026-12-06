@@ -109,18 +109,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 92 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
+  status: "held"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 83
+  claims: 92
+  confirmed: 90
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "222ab15f02ed511d2002414fa17eaa49"
 ---
 
@@ -227,9 +229,12 @@ cost: Variable. Cowork is billed by usage in Copilot Credits, and the plugin als
 impact: Medium. Service representatives and their supervisors notice it; other users are unaffected unless the Service app is also assigned to them.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: spending-policy update API / command: The spending-policy update API changes only a policy's display name, limits and billing methods. | Found: When billingMethods changes stored funding from non-pay-as-you-go to a value that includes payAsYouGo, including prepaidCredits,payAsYouGo, also supply a billingInstrument with all three writable coordinates: billingSubscriptionId, billingResourceGroup, and billingRegion. | Fix: Replace the sentence with 'The spending-policy update API can change a policy's display name, limits and billing methods; adding Cowork to a policy is a separate service-settings call.' Removing 'only' avoids incorrectly excluding the billingInstrument documented at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; rendered controls table / admin-path: The spending-policy UI route is Copilot > Cost Management > Configuration > + Add spending policy > Scope user and group > Specific groups > Select agents and services. | Found: go to Copilot > Cost Management > Configuration and select + Add spending policy. ... On the Scope user and group step, choose Specific groups ... On the Select agents and services step, select Cowork. | Fix: Append ' > Cowork' to controls[0].ui.path and the corresponding rendered path. The cited page explicitly ends the selection step at Cowork; the current note already names that selection. | Source: https://learn.microsoft.com/copilot/cowork/cowork-admin-governance
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist tells administrators to confirm Customer Service MCP configuration, but the controls table has no row for that configuration. | Found: confirm ... the Customer Service MCP configuration the Learn page says must be in place. / Controls: Cowork spending policies; Service app availability; Service app blocking. | Fix: Replace that checklist bullet with 'Ask the Dynamics 365 administrator to confirm the Customer Service licensing for the pilot representatives.' Do not add a controls-table row.
+- [supported, minor] controls[0].ui; rendered Governance controls table / admin-path: The group Cowork access route is Copilot > Cost Management > Configuration > + Add spending policy > Scope user and group > Specific groups > Select agents and services. | Found: go to Copilot > Cost Management > Configuration and select + Add spending policy. ... On the Scope user and group step, choose Specific groups ... On the Select agents and services step, select Cowork. | Fix: Set controls[0].ui.path and its rendered path to 'Copilot > Cost Management > Configuration > + Add spending policy > Scope user and group > Specific groups > Select agents and services > Cowork'. The existing note already states the final selection. | Source: https://learn.microsoft.com/copilot/cowork/cowork-admin-governance
+- [supported, minor] Governance controls: Dynamics 365 security roles / applicability: Dynamics 365 security roles are managed in Dynamics 365 rather than by the listed Cowork and Service app controls. | Found: You can create and assign custom security roles in the Microsoft Dynamics 365 admin center. | Fix: Add https://learn.microsoft.com/dynamics365/customer-service/administer/role-persona-mapping to sources for the existing statement that Dynamics 365 security roles are managed in Dynamics 365. | Source: https://learn.microsoft.com/dynamics365/customer-service/administer/role-persona-mapping
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The governance checklist asks administrators to confirm Customer Service MCP configuration, but that control has no table row. | Found: confirm ... the Customer Service MCP configuration the Learn page says must be in place. / Table rows: Cowork spending-policy access; Service app availability; Service app blocking. | Fix: Replace that checklist bullet with 'Ask the Dynamics 365 administrator to confirm the Customer Service licensing for the pilot representatives.' Do not add a controls-table row.
 -->

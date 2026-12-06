@@ -46,6 +46,9 @@ sources:
   - title: "2025 Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes"
     kind: "learn"
+  - title: "Get started with Microsoft Copilot in Teams Phone"
+    url: "https://support.microsoft.com/office/97c55ffb-1499-4b0a-8caa-980ebb4b697b"
+    kind: "docs"
 videos: []
 related: ["microsoft-teams-copilot-chat-for-teams-chats-channels-calling-and-meetings","meeting-transcripts","intelligent-recap","microsoft-teams-intelligent-call-recaps-in-queues-app","licensing"]
 controls:
@@ -100,26 +103,30 @@ changes:
     note: "Corrected the summary so the transcription or recording dependency is stated for Teams phones only, and set the action to review, since sending a transfer summary is each user's choice."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 55 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Corrected the desktop caveat: Microsoft Support documents Copilot transfer notes for transcribed or recorded calls, with a draft the user reviews before selecting Keep it; removed the open question on whether desktop needs transcription."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 54
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "708e5ebcf662cc6740f8a1316984a34b"
+  contradicted: 0
+  attempts: 0
+  hash: "2e4a940f1b0195bd0896d0c2a0ed7cf9"
 ---
 
 ## What's changing
 
 Copilot can write a short briefing on a Teams call for the colleague the call is being transferred to. The roadmap item states that when a call is forwarded or transferred, users can prompt Copilot to summarise the context and open questions of the call for the receiving colleague. The roadmap lists Teams on Desktop and Mac.
 
-Microsoft Learn documents the same capability on Teams phone devices ([Manage Microsoft Copilot for Teams phones](https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones)). There, the user turns on the **Generate call summary** option before completing the transfer (on the phone: **Transfer**, then **Generate and send call summary with transfer**, then **Transfer now**). The summary includes the caller's name, the reason for the call, actions already taken and suggested next steps. The recipient sees the call topic on the incoming call screen and the summary in the call window after answering. Microsoft states that Copilot doesn't generate a summary if transcription or recording isn't turned on. Microsoft Learn does not describe the desktop and Mac version at the time of writing (December 2026), so what this page says about desktop rests on the roadmap description and the phone documentation, and the two may differ.
+Microsoft Learn documents the same capability on Teams phone devices ([Manage Microsoft Copilot for Teams phones](https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones)). There, the user turns on the **Generate call summary** option before completing the transfer (on the phone: **Transfer**, then **Generate and send call summary with transfer**, then **Transfer now**). The summary includes the caller's name, the reason for the call, actions already taken and suggested next steps. The recipient sees the call topic on the incoming call screen and the summary in the call window after answering. Microsoft states that Copilot doesn't generate a summary if transcription or recording isn't turned on. Microsoft Learn provides phone-device instructions; Microsoft Support also documents transferring a transcribed or recorded call with Copilot notes, including reviewing and modifying the draft before selecting **Keep it** ([Get started with Microsoft Copilot in Teams Phone](https://support.microsoft.com/office/97c55ffb-1499-4b0a-8caa-980ebb4b697b)).
 
 The roadmap record shows the item as Rolling out, with a target of June CY2025, for General Availability and Targeted Release, in Worldwide (Standard Multi-Tenant) and GCC. Microsoft's Teams admin release notes for June 13, 2025 list Copilot generated summaries for call transfers on Teams Phone devices.
 
@@ -127,7 +134,7 @@ The roadmap record shows the item as Rolling out, with a target of June CY2025, 
 
 This is a new route for call content: a summary of what a caller said, including an external caller on a phone line, goes to a colleague who was not on the call. For reception, service desk and HR lines that is the point of the feature, and also the thing to decide on. Expect the summary to be only as complete as the transcript behind it: Microsoft warns that starting transcription late in a call might lose early details.
 
-If nobody acts, each licensed user decides at each transfer whether to send a summary, within whatever the Copilot, transcription and recording settings in their calling policy allow. On Teams phones, transcription and cloud recording for calls are off by default in calling policies, so a phone summary needs an admin to turn one of them on. Whether the desktop version has the same dependency is not documented.
+If nobody acts, each licensed user decides at each transfer whether to send a summary, within whatever the Copilot, transcription and recording settings in their calling policy allow. On Teams phones, transcription and cloud recording for calls are off by default in calling policies, so a phone summary needs an admin to turn one of them on. Microsoft Support documents transfer summaries for transcribed or recorded calls ([Get started with Microsoft Copilot in Teams Phone](https://support.microsoft.com/office/97c55ffb-1499-4b0a-8caa-980ebb4b697b)).
 
 ## Risk assessment
 
@@ -199,7 +206,6 @@ The default is reported two ways. [Manage Microsoft Copilot in Teams calls](http
 
 ## Open questions
 
-- Does the desktop and Mac transfer summary need transcription or recording, as on Teams phones, or does it work with the **Copilot** setting at **On** and no saved transcript? Watch the Manage Microsoft Copilot in Teams calls page.
 - Where is the transfer summary stored after the call, and is it covered by retention and eDiscovery? Watch the Teams phones Copilot page and Message center.
 - Does the receiving colleague need a Microsoft Copilot licence to see the summary, and what happens when the call goes to an external number?
 - Will Microsoft add a calling policy setting for transfer summaries separate from the **Copilot** setting?
@@ -210,12 +216,8 @@ cost: Low. It uses the add-on Microsoft Copilot licence that Copilot in Teams ca
 impact: Medium. Noticed by licensed users who transfer calls, such as receptionists and service desk staff, and by the colleagues who receive those calls.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: desktop dependency; Open questions: first question / absence: Whether the desktop transfer summary requires transcription or recording is not documented. | Found: When a transcribed or recorded call is forwarded/transferred to another colleague, you can prompt Copilot to automatically create AI notes for the call as a briefing for the receiving colleague. | Fix: Replace 'Whether the desktop version has the same dependency is not documented' with 'Microsoft Support documents transfer summaries for transcribed or recorded calls.' Cite https://support.microsoft.com/office/97c55ffb-1499-4b0a-8caa-980ebb4b697b. Remove the first Open questions bullet, which asks whether that documented experience works without either. Keep any platform-specific uncertainty narrowly about explicit Mac coverage, not the documented call prerequisite. | Source: https://support.microsoft.com/office/97c55ffb-1499-4b0a-8caa-980ebb4b697b
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; controls[1].governs; controls[2].governs; Risk assessment; Governance guidance / behaviour: Phone transfer summaries require transcription or recording to be turned on. | Found: Copilot doesn't generate a summary if transcription or recording isn't turned on. | Fix: Add this qualification to the phone prerequisite paragraph and cite https://learn.microsoft.com/microsoftteams/devices/devices-release-notes#may-26,-2025: 'The Teams device release notes additionally say that transcription must be enabled in calling policies for both the transferor and transferee.' This preserves the cited phone page's transcription-or-recording wording while reporting the other Microsoft page's stricter prerequisite. | Source: https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones
-- [supported, minor] What's changing: desktop documentation caveat / absence: Microsoft Learn does not describe the desktop and Mac transfer-summary experience at the time of writing. | Found: Searched: Teams Copilot transfer summary desktop Mac transcription recording; Copilot transfer summary desktop. Read phones/copilot-teams-phones, copilot-teams-calling-transcription and previous-year-release-notes. Found non-device instructions on Microsoft Support, not Learn. | Fix: Replace the caveat with 'Microsoft Learn provides phone-device instructions; Microsoft Support also documents transferring a transcribed or recorded call with Copilot notes, including reviewing and modifying the draft before selecting Keep it.' Cite https://support.microsoft.com/office/97c55ffb-1499-4b0a-8caa-980ebb4b697b. Do not say desktop behaviour rests only on the roadmap and phone-device documentation.
-- [supported, minor] front matter: licensing.model; licensing.notes; summary; Cost and licensing; Scope; rationale: cost / licensing: Copilot in Teams calls requires an add-on Microsoft Copilot licence, and phone transfer summaries require a Microsoft Copilot licence. | Found: For 1:1 Teams calls, assign an add-on Microsoft Copilot license for your intended users. | Fix: Keep the cited Teams calling prerequisite, but add 'The current Microsoft Copilot licensing page also lists Microsoft 365 E7 as including Microsoft Copilot, rather than requiring a separately purchased add-on.' Cite https://learn.microsoft.com/copilot/plan/copilot-license-options. This reports the broader licensing page's alternative without removing the supported Teams-specific wording. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription
+- [supported, minor] summary; What's changing; Why it matters; controls[1-2].governs; Risk assessment / behaviour: Teams phone transfer summaries depend on transcription or recording being turned on. | Found: Copilot doesn't generate a summary if transcription or recording isn't turned on. | Fix: Add to the existing phone prerequisite discussion: 'Microsoft Support's Teams phone-device instructions specifically require the admin to allow transcription, while Microsoft Learn also describes recording as an alternative.' Cite https://support.microsoft.com/office/97c55ffb-1499-4b0a-8caa-980ebb4b697b alongside the existing Learn link. | Source: https://learn.microsoft.com/microsoftteams/phones/copilot-teams-phones
 -->

@@ -101,18 +101,20 @@ changes:
     note: "Corrected after verification: the unified exclusion list note now says the settings page links to Viva Feature Access Management guidance, and Scope notes the feature-access-management overview lists Global admin for the web app control."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 92 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-24"
+  status: "held"
+  date: "2026-12-06"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 85
+  claims: 92
+  confirmed: 88
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 4
+  attempts: 1
   hash: "c50c0bbc7638eca49c04371560da195b"
 ---
 
@@ -207,4 +209,15 @@ The Viva Feature Access Management policies take effect within 24 hours unless a
 risk: Medium. Learn says the dashboard is on by default and shows agent names and usage by group to leaders and analysts; existing controls (policy, minimum group size) cover it but need setting.
 cost: Medium. The Agent 365 view needs Agent 365 licensing on top of at least 50 Microsoft Copilot licences; Microsoft licenses Agent 365 per user.
 impact: Medium. Senior leaders, analysts and their delegates see it; Learn says the analysed population includes every employee who has had agent activity.
+-->
+
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] summary; licensing.notes; Why it matters; Cost and licensing; Scope; Before rollout; rationale: cost / licensing: Learn requires Agent 365 licensing in addition to the Copilot Agent Dashboard prerequisites to display the Agent 365 view. | Found: Agent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view. If your organization doesn't meet this requirement, the All agents toggle won't appear in the dashboard. | Fix: Replace the additional Agent 365 licence prerequisite throughout the summary, licensing notes, Why it matters, Cost and licensing, Scope, Before rollout and cost rationale with: 'Learn lists the same prerequisites for both dashboard views: at least 50 assigned Microsoft Copilot licences and agent activity.' Retain the separately attributed roadmap description and the documented history-start condition; neither establishes an additional current Learn licensing prerequisite. Cite https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
+- [contradicted, blocker] front matter: licensing.model / licensing: The feature's entitlement model is per-user Agent 365 licensing. | Found: Agent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view. | Fix: Set licensing.model to 'included' and licensing.notes to 'Learn lists the same requirements as the Copilot Agent Dashboard: at least 50 assigned Microsoft Copilot licences and agent activity. The page publishes no separate dashboard price.' The current feature prerequisite is the existing Copilot licensing requirement, not a separate per-user Agent 365 entitlement. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
+- [contradicted, blocker] Open questions: second bullet / licensing: The Agent Dashboard page says 'Agent 365 licensing' as a toggle prerequisite without giving a quantity. | Found: Agent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view. | Fix: Remove the second Open questions bullet: the current licensing requirements section no longer says 'Agent 365 licensing'. Remove the corresponding Agent 365 licence-quantity question in Cost and licensing rather than implying that this remains a published toggle prerequisite. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
+- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The medium cost rating is justified by an additional Agent 365 licence requirement on top of the Copilot licences. | Found: Briefing: 'Medium. The Agent 365 view needs Agent 365 licensing on top of at least 50 Microsoft Copilot licences'. Learn: 'Agent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view.' | Fix: Set cost to 'low' and replace the cost rationale with: 'Low. The documented prerequisites are the same as the Copilot Agent Dashboard: at least 50 assigned Microsoft Copilot licences and agent activity. The known incremental work is configuring access and briefing leaders; the dashboard page publishes no separate price.' | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing: first paragraph / admin-path: Clearing All agents returns to the Copilot Agent Dashboard view. | Found: Clear All Agents to view the Copilot Agent Dashboard. ... The public preview of the Copilot Agent Dashboard view within the Agent Dashboard will end on January 15, 2027. | Fix: After this sentence add: 'The Copilot Agent Dashboard public preview and its associated export end on January 15, 2027. Export historical data before January 15, 2027 to keep it; agent reporting continues through the Agent 365 Dashboard.' Cite https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
 -->

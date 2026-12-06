@@ -107,15 +107,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-06"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 91
+  claims: 103
+  confirmed: 103
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -230,8 +232,8 @@ cost: Low. Learn names no licence or meter for these views, so the known cost is
 impact: Medium. The reporting change reaches specific roles: Insights Analysts with global partition access, Managers and Microsoft 365 Global Administrators, rather than most users.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Identification is reached through Microsoft 365 admin center > Settings > Org settings > Viva feature access > Viva Insights > identification feature. | Found: Go to Settings > Org settings > Viva feature access, select Viva Insights, choose the identification feature, and add a policy. | Fix: Append to controls[0].note and the matching table note: 'After choosing the identification feature, add a policy.' The printed route is supported but stops before this documented policy-creation step. | Source: https://learn.microsoft.com/viva/insights/identification-copilot-analytics
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The identification route is Microsoft 365 admin center > Settings > Org settings > Viva feature access > Viva Insights > identification feature. | Found: Go to Settings > Org settings > Viva feature access, select Viva Insights, choose the identification feature, and add a policy. | Fix: Append to controls[0].note and the matching table note: 'After choosing the identification feature, add a policy.' The printed route reaches the correct feature but stops before the documented policy-creation step. | Source: https://learn.microsoft.com/viva/insights/identification-copilot-analytics
 -->

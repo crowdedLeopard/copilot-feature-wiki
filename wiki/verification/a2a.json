@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "A2A (Agent2Agent protocol): how agents hand tasks to other agents, and where you can stop them",
   "status": "verified-with-gaps",
-  "date": "2026-12-04",
+  "date": "2026-12-06",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,19 +15,19 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 110,
-    "confirmed": 110,
+    "claims": 104,
+    "confirmed": 104,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The documented controls, commands and Work IQ billing statements are supported by current Microsoft documentation, including the changed Copilot Credits overview. Minor corrections should clarify the connected-agent acquisition prerequisite, acknowledge conflicting consent-role guidance and extend the Copilot Studio path to its authentication control.",
+  "summary": "The documented controls and behaviour are supported, including the updated spending-policy API. Minor corrections should mention the connected-agent acquisition prerequisite, distinguish the Foundry consent role, and extend the Copilot Studio path to Authentication.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What it is",
+      "where": "title; summary; What it is",
       "type": "behaviour",
       "claim": "A2A is an open standard for communication and collaboration between agents.",
       "status": "supported",
@@ -38,12 +38,12 @@
     },
     {
       "n": 2,
-      "where": "summary; What it is",
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "A2A lets one agent send tasks to another agent.",
+      "claim": "A2A lets an agent send tasks to external agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
-      "quote": "It enables an orchestrator or agent to:\n- Send tasks to external agents.",
+      "quote": "Send tasks to external agents.",
       "severity": null,
       "fix": null
     },
@@ -51,7 +51,7 @@
       "n": 3,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "A2A tasks can carry structured metadata.",
+      "claim": "A2A supports rich structured metadata.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
       "quote": "Provide rich, structured metadata.",
@@ -62,7 +62,7 @@
       "n": 4,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "A2A provides agent responses in a predictable format.",
+      "claim": "A2A provides responses in a predictable format.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
       "quote": "Receive agent responses in a predictable format.",
@@ -73,7 +73,7 @@
       "n": 5,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "A2A enables delegation to an agent rather than merely calling an API.",
+      "claim": "A2A enables delegation rather than merely calling APIs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
       "quote": "By using A2A, Copilot Studio can delegate tasks to another agent, not just call APIs.",
@@ -82,12 +82,12 @@
     },
     {
       "n": 6,
-      "where": "What it is: Work IQ table row",
+      "where": "What it is: Work IQ table row; summary",
       "type": "behaviour",
-      "claim": "Work IQ hosts Agent Cards for its agents.",
+      "claim": "An app or agent can call Work IQ.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/overview",
-      "quote": "Work IQ hosts Agent Cards for its available agents at the standard `/.well-known/agent-card.json` endpoint.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
+      "quote": "Work IQ provides multiple protocols to interact with agents - Agent-to-Agent (A2A), Model Context Protocol (MCP), and REST",
       "severity": null,
       "fix": null
     },
@@ -95,16 +95,16 @@
       "n": 7,
       "where": "What it is: Work IQ table row",
       "type": "behaviour",
-      "claim": "Apps or agents can send A2A messages to Work IQ.",
+      "claim": "Work IQ hosts Agent Cards.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/overview",
-      "quote": "The Agent-to-Agent (A2A) protocol enables AI agents to communicate and collaborate with Work IQ.",
+      "quote": "Work IQ hosts Agent Cards for its available agents at the standard `/.well-known/agent-card.json` endpoint.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "What it is: Work IQ table row; Risks and limits",
+      "where": "What it is: Work IQ table row",
       "type": "behaviour",
       "claim": "Work IQ A2A uses Microsoft Entra ID delegated authentication.",
       "status": "supported",
@@ -115,9 +115,86 @@
     },
     {
       "n": 9,
+      "where": "What it is: Copilot Studio table row; summary",
+      "type": "behaviour",
+      "claim": "A Copilot Studio agent can call an external A2A agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
+      "quote": "You can connect your custom agent to another agent that supports the A2A protocol.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What it is: Microsoft 365 connected agents table row",
+      "type": "behaviour",
+      "claim": "A Microsoft 365 primary agent can invoke a connected agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
+      "quote": "For connected agents to work, both the primary agent and the connected agent must be acquired for the user.",
+      "severity": "minor",
+      "fix": "After the connected-agent description, add: 'Both the primary agent and the connected agent must be acquired for the user before delegation works.'"
+    },
+    {
+      "n": 11,
+      "where": "What it is: Copilot Studio and connected agents",
+      "type": "behaviour",
+      "claim": "Primary agents can connect to declarative agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
+      "quote": "Primary agents can connect to declarative agents and agents that are available over the Agent2Agent (A2A) protocol.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is: Copilot Studio and connected agents",
+      "type": "behaviour",
+      "claim": "Primary agents can connect to A2A agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
+      "quote": "Primary agents can connect to declarative agents and agents that are available over the Agent2Agent (A2A) protocol.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is: Microsoft 365 connected agents table row",
+      "type": "behaviour",
+      "claim": "Administrators can add connected agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
+      "quote": "You can also add connected agents to Researcher and Sales.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is: Microsoft 365 connected agents table row",
+      "type": "behaviour",
+      "claim": "Connected agents can be developer-configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
+      "quote": "For other agents, you can view the connections configured by the agent developer, but you can't add or remove them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What it is: Foundry table row",
+      "type": "availability",
+      "claim": "The Foundry Work IQ integration is preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq",
+      "quote": "Connect agents to Microsoft 365 with Work IQ (preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "What it is: Foundry table row",
       "type": "behaviour",
-      "claim": "Foundry forwards an agent's query to Work IQ as a peer agent over A2A.",
+      "claim": "Foundry forwards a natural-language query to Work IQ as a peer agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq",
       "quote": "Foundry uses the Agent-to-Agent (A2A) protocol to forward the natural-language query to Work IQ as a peer agent.",
@@ -125,43 +202,32 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What it is: Foundry table row",
-      "type": "availability",
-      "claim": "The built-in Foundry Work IQ A2A integration is in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq",
-      "quote": "The built-in Work IQ tool (`work_iq_preview`) is in preview and calls the Work IQ A2A endpoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
+      "n": 17,
       "where": "What it is: Work IQ as an A2A agent",
       "type": "behaviour",
       "claim": "Work IQ supports A2A versions 1.0 and 0.3.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/overview",
-      "quote": "Work IQ supports both A2A version 1.0 and 0.3, dispatched via the `A2A-Version` request header.",
+      "quote": "Work IQ supports both A2A version 1.0 and 0.3",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 18,
       "where": "What it is: Work IQ as an A2A agent",
       "type": "behaviour",
-      "claim": "The A2A-Version request header selects the Work IQ A2A version.",
+      "claim": "The A2A-Version request header selects the protocol version.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/overview",
-      "quote": "Use version 1.0 by setting `A2A-Version: 1.0` in your request headers.",
+      "quote": "dispatched via the `A2A-Version` request header.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 19,
       "where": "What it is: Work IQ as an A2A agent",
       "type": "default",
-      "claim": "Work IQ defaults to A2A 0.3 when the A2A-Version header is omitted.",
+      "claim": "Work IQ defaults to A2A 0.3 when the version header is omitted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/overview",
       "quote": "If the `A2A-Version` header is omitted, Work IQ defaults to 0.3 for backward compatibility.",
@@ -169,10 +235,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 20,
       "where": "What it is: Work IQ as an A2A agent",
       "type": "behaviour",
-      "claim": "Work IQ supports SendMessage for synchronous conversations.",
+      "claim": "Work IQ supports SendMessage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/overview",
       "quote": "Work IQ supports sending messages in synchronous mode (SendMessage) and streaming mode (SendStreamingMessage).",
@@ -180,10 +246,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 21,
       "where": "What it is: Work IQ as an A2A agent",
       "type": "behaviour",
-      "claim": "Work IQ supports SendStreamingMessage for streaming conversations.",
+      "claim": "Work IQ supports SendStreamingMessage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/overview",
       "quote": "Work IQ supports sending messages in synchronous mode (SendMessage) and streaming mode (SendStreamingMessage).",
@@ -191,7 +257,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 22,
       "where": "What it is: Work IQ as an A2A agent",
       "type": "behaviour",
       "claim": "Work IQ supports GetTask.",
@@ -202,7 +268,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 23,
       "where": "What it is: Work IQ as an A2A agent",
       "type": "behaviour",
       "claim": "Work IQ supports CancelTask.",
@@ -213,7 +279,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 24,
       "where": "What it is: Work IQ as an A2A agent",
       "type": "behaviour",
       "claim": "Work IQ supports SubscribeToTask.",
@@ -224,29 +290,29 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 25,
       "where": "What it is: Copilot Studio and connected agents; Open questions",
       "type": "behaviour",
       "claim": "Copilot Studio A2A connections use custom connector infrastructure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
-      "quote": "Because A2A connections use the custom connector infrastructure, you can also use them to connect to A2A agents running on-premises or within a virtual network.",
+      "quote": "Because A2A connections use the custom connector infrastructure",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 26,
       "where": "What it is: Copilot Studio and connected agents",
       "type": "behaviour",
       "claim": "A typical Copilot Studio A2A payload includes contextId.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
-      "quote": "A typical A2A message payload includes:\n- A unique `contextId`",
+      "quote": "A typical A2A message payload includes:\n\n- A unique `contextId`",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 27,
       "where": "What it is: Copilot Studio and connected agents",
       "type": "behaviour",
       "claim": "A typical Copilot Studio A2A payload includes message IDs.",
@@ -257,7 +323,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 28,
       "where": "What it is: Copilot Studio and connected agents",
       "type": "behaviour",
       "claim": "A typical Copilot Studio A2A payload includes locale information.",
@@ -268,10 +334,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 29,
       "where": "What it is: Copilot Studio and connected agents; Risks and limits",
       "type": "behaviour",
-      "claim": "Copilot Studio includes full chat history, not just the latest user utterance, in the documented A2A payload.",
+      "claim": "Copilot Studio sends full chat history rather than only the latest utterance to the A2A agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
       "quote": "Full chat history, not just the latest user utterance",
@@ -279,76 +345,32 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What it is: Microsoft 365 connected agents table row",
-      "type": "behaviour",
-      "claim": "A Microsoft 365 primary agent can invoke a connected agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
-      "quote": "Connected agents are other Copilot-enabled agents that a primary agent can invoke during a conversation. For connected agents to work, both the primary agent and the connected agent must be acquired for the user.",
-      "severity": "minor",
-      "fix": "After the Microsoft 365 connected-agent description, add: 'Both the primary agent and the connected agent must be acquired for the user before delegation works.' The prerequisite is stated at https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents."
-    },
-    {
-      "n": 25,
+      "n": 30,
       "where": "What it is: Copilot Studio and connected agents",
-      "type": "behaviour",
-      "claim": "Microsoft 365 primary agents can connect to declarative agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
-      "quote": "Primary agents can connect to declarative agents and agents that are available over the Agent2Agent (A2A) protocol.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What it is: Copilot Studio and connected agents",
-      "type": "behaviour",
-      "claim": "Microsoft 365 primary agents can connect to agents available over A2A.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
-      "quote": "Primary agents can connect to declarative agents and agents that are available over the Agent2Agent (A2A) protocol.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What it is: Copilot Studio and connected agents",
-      "type": "behaviour",
-      "claim": "External connected agents must be registered in the Microsoft Agent 365 agent registry.",
+      "type": "applicability",
+      "claim": "An external A2A connected agent must be registered in the Microsoft Agent 365 registry with an agent card.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/declarative-agent-connected-agent",
-      "quote": "You must register connected agents in the Microsoft Agent 365 agent registry.",
+      "quote": "You must register connected agents in the Microsoft Agent 365 agent registry. ... The other agent must be a declarative agent or have a registered Agent2Agent agent card.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What it is: Copilot Studio and connected agents",
-      "type": "behaviour",
-      "claim": "An external A2A connected agent requires a registered agent card.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/declarative-agent-connected-agent",
-      "quote": "The other agent must be a declarative agent or have a registered Agent2Agent agent card.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
+      "n": 31,
       "where": "What it is: Copilot Studio and connected agents",
       "type": "behaviour",
       "claim": "Manage connected agents documents a limit of 10 connected agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
-      "quote": "Limit - An agent can connect to up to 10 other agents.",
+      "quote": "An agent can connect to up to 10 other agents.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 32,
       "where": "What it is: Copilot Studio and connected agents",
       "type": "behaviour",
-      "claim": "Understand agent details describes the 10-agent limit as excluding maker-added agents.",
+      "claim": "Agent details describes the 10-agent limit as excluding maker-added agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details",
       "quote": "You can connect up to 10 agents to the selected agent, excluding those added by the agent's maker.",
@@ -356,10 +378,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Why it matters",
+      "n": 33,
+      "where": "Why it matters; Governance controls",
       "type": "applicability",
-      "claim": "The Work IQ permissions reference requires an administrator to enable Work IQ before applications use its permissions.",
+      "claim": "The Work IQ permissions reference requires administrator enablement before applications use its permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions",
       "quote": "An organization administrator must enable Work IQ in your organization before these permissions can be used by applications.",
@@ -367,10 +389,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 34,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "The Work IQ MCP overview also says that first use automatically creates the service principal.",
+      "claim": "The MCP overview says the Work IQ service principal is automatically created on first use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
       "quote": "The Work IQ service principal is created automatically in the tenant when you use Work IQ for the first time.",
@@ -378,18 +400,18 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Why it matters; controls[1]; What to check",
+      "n": 35,
+      "where": "Why it matters; Governance controls; What to check",
       "type": "applicability",
       "claim": "WorkIQAgent.Ask requires administrator consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions",
-      "quote": "WorkIQAgent.Ask\nAdminConsentRequired | - | Yes",
+      "quote": "### WorkIQAgent.Ask\n\n| Category | Application | Delegated | ... | AdminConsentRequired | - | Yes |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 36,
       "where": "Why it matters; Risks and limits",
       "type": "behaviour",
       "claim": "WorkIQAgent.Ask includes read access to Microsoft 365 resources accessible to Work IQ agents.",
@@ -400,7 +422,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 37,
       "where": "Why it matters; Risks and limits",
       "type": "behaviour",
       "claim": "WorkIQAgent.Ask includes write access to Microsoft 365 resources accessible to Work IQ agents.",
@@ -411,10 +433,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 38,
       "where": "Why it matters; Risks and limits",
       "type": "behaviour",
-      "claim": "Work IQ requests act in the signed-in user's context.",
+      "claim": "Work IQ calls and WorkIQAgent.Ask access are scoped to the signed-in user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "Requests run in the context of the signed-in user.",
@@ -422,7 +444,7 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 39,
       "where": "Risks and limits: Work IQ consent is broad",
       "type": "behaviour",
       "claim": "Work IQ does not support application-only authentication.",
@@ -433,35 +455,13 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Why it matters; Risks and limits: External connected agents can receive context",
-      "type": "behaviour",
-      "claim": "An external Microsoft 365 connected agent can receive information from the primary agent's context.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
-      "quote": "If a connected agent is external to your organization, the primary agent can include information from its context in the prompt it sends to the connected agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risks and limits: External connected agents can receive context",
-      "type": "behaviour",
-      "claim": "The primary agent determines the context needed by an external connected agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
-      "quote": "The primary agent determines what information is needed for the connected agent to respond accurately.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 40,
       "where": "Why it matters",
       "type": "absence",
-      "claim": "Microsoft has not documented defaults for every inbound permission, external connection and Work IQ spending decision described here.",
+      "claim": "Microsoft does not document a default for every connection decision discussed here.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Work IQ connected agents Copilot Studio A2A default enabled consent connections'; read Work IQ permissions, enable-work-iq, MCP overview, manage-connected-agents and Studio add-agent-agent-to-agent. No complete set of defaults is stated.",
+      "quote": "Searched: Work IQ A2A default connections administrator; WorkIQAgent.Ask default. Read A2A overview, permissions, enable-work-iq, MCP overview, manage-connected-agents and Studio add-agent-agent-to-agent; no exhaustive default for external connections is stated.",
       "severity": null,
       "fix": null
     },
@@ -469,18 +469,18 @@
       "n": 41,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The cited pages publish no price for the A2A protocol itself, distinct from hosting-service costs.",
+      "claim": "The cited documentation publishes no price for the A2A protocol itself.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Work IQ A2A Copilot Credits rate per call Agent2Agent protocol price'; read Studio A2A, Work IQ A2A/API overviews, Foundry Work IQ and plugins/cost-considerations. These document service costs, not a protocol price.",
+      "quote": "Searched: A2A protocol price Copilot. Read Studio add-agent-agent-to-agent, Work IQ A2A and API overviews, Foundry Work IQ, cost-considerations and Copilot Credits overview; they discuss hosted-service consumption, not a protocol price.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Cost and licensing; summary; What to check",
+      "where": "Cost and licensing; summary",
       "type": "cost",
-      "claim": "Work IQ API use is billed on a usage-based model using Copilot Credits.",
+      "claim": "Work IQ API usage is billed through a usage-based model using Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "You pay for use of the Work IQ API through a usage-based model that uses Copilot Credits.",
@@ -491,7 +491,7 @@
       "n": 43,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Work IQ setup page lists a usage-based billing plan set up in Copilot Studio as a prerequisite.",
+      "claim": "Work IQ setup lists a usage-based billing plan in Copilot Studio as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
       "quote": "A usage-based billing plan set up in Copilot Studio with an Azure subscription and resource group assigned.",
@@ -502,7 +502,7 @@
       "n": 44,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Work IQ setup prerequisite includes an assigned Azure subscription.",
+      "claim": "That billing plan prerequisite includes an assigned Azure subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
       "quote": "A usage-based billing plan set up in Copilot Studio with an Azure subscription and resource group assigned.",
@@ -513,7 +513,7 @@
       "n": 45,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Work IQ setup prerequisite includes an assigned resource group.",
+      "claim": "That billing plan prerequisite includes an assigned resource group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
       "quote": "A usage-based billing plan set up in Copilot Studio with an Azure subscription and resource group assigned.",
@@ -524,26 +524,15 @@
       "n": 46,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The cited standard-harness Copilot Studio A2A connection page names no licence.",
+      "claim": "The cited standard-harness Studio A2A article names no licence or meter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Studio add A2A agent connection configure API automation'; read microsoft-copilot-studio/add-agent-agent-to-agent in full, including prerequisites. That specific article names no licence.",
+      "quote": "Searched: licence, license, billing, credit, meter in https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent (read in full). Its prerequisites and connection instructions name no licence or meter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The cited standard-harness Copilot Studio A2A connection page names no meter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Studio A2A API connection automate'; read microsoft-copilot-studio/add-agent-agent-to-agent in full. That article names no meter; this does not assert that Copilot Studio is unmetered.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
       "where": "Cost and licensing; controls[3].note; Governance controls",
       "type": "licensing",
       "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
@@ -554,10 +543,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 48,
       "where": "Risks and limits: Authentication can be None",
       "type": "behaviour",
-      "claim": "Microsoft recommends proper authentication for production deployments in its Copilot Studio A2A guidance.",
+      "claim": "Microsoft recommends proper authentication for production A2A hosting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
       "quote": "For production scenarios, deploy the agent as a secure web app or containerized service by using proper authentication.",
@@ -565,10 +554,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 49,
       "where": "Risks and limits: Responsibility sits with you",
       "type": "behaviour",
-      "claim": "Microsoft makes customers responsible for their use of agents connected outside Copilot Studio.",
+      "claim": "Users connecting outside Studio are responsible for agent use and appropriate data flows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
       "quote": "When you connect to agents outside of Copilot Studio, you're responsible for the use of such agents.",
@@ -576,21 +565,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 50,
       "where": "Risks and limits: Responsibility sits with you",
       "type": "behaviour",
-      "claim": "Microsoft includes inter-agent data flows and data sharing in that responsibility.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
-      "quote": "Data flows, data handling, and data sharing between agents are appropriate for your use case and meet relevant requirements and laws",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Risks and limits: Responsibility sits with you",
-      "type": "behaviour",
-      "claim": "Microsoft includes appropriate permissions, boundaries and approvals in that responsibility.",
+      "claim": "Microsoft includes provisioning appropriate permissions and boundaries in that responsibility.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
       "quote": "Appropriate permissions, boundaries, and approvals are provisioned, if prudent for your use case",
@@ -598,10 +576,32 @@
       "fix": null
     },
     {
+      "n": 51,
+      "where": "Risks and limits: External connected agents can receive context",
+      "type": "behaviour",
+      "claim": "An external connected agent can receive context from its primary agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
+      "quote": "If a connected agent is external to your organization, the primary agent can include information from its context in the prompt it sends to the connected agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risks and limits: External connected agents can receive context",
+      "type": "behaviour",
+      "claim": "The primary agent determines the context information to send.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
+      "quote": "The primary agent determines what information is needed for the connected agent to respond accurately.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 53,
       "where": "Risks and limits: Foundry routes beyond its own boundary",
       "type": "behaviour",
-      "claim": "Data from Foundry requests to Work IQ can be processed outside the Azure compliance boundary.",
+      "claim": "Foundry Work IQ request data might be processed outside the Azure compliance boundary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq",
       "quote": "When a Foundry agent calls Work IQ, request data goes beyond the Foundry service boundary and might be processed outside the Azure compliance boundary.",
@@ -610,64 +610,42 @@
     },
     {
       "n": 54,
-      "where": "Risks and limits; controls[3].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Blocking an agent or package does not necessarily revoke connected-service permissions.",
+      "where": "Risks and limits: Spend limits stop access; Governance controls",
+      "type": "applicability",
+      "claim": "Reaching a spending-policy limit stops access to the covered agents and services.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Don't treat package approval or blocking as granting or revoking connected-service permissions or credentials.",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "When users hit the limit, they lose access to agents and services for the rest of the month until credits reset on the first of the month.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Risks and limits; controls[3].note; Governance controls",
+      "where": "Risks and limits: Spend limits stop access",
       "type": "behaviour",
-      "claim": "Blocking an agent or package does not necessarily revoke connected-service credentials.",
+      "claim": "Credits reset on the first of the month.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Agent approval or blocking doesn't necessarily grant or revoke connected-service permissions or credentials.",
+      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
+      "quote": "until credits reset on the first of the month.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Risks and limits: Spend limits stop access",
-      "type": "cost",
-      "claim": "Reaching a spending-policy limit removes access to the covered agents and services for the rest of the month.",
+      "where": "controls[0].ui",
+      "type": "absence",
+      "claim": "A dedicated tenant Work IQ enablement admin-centre screen is not documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "When users hit the limit, they lose access to agents and services for the rest of the month until credits reset on the first of the month.",
+      "source": null,
+      "quote": "Searched: Work IQ enable tenant admin center UI service principal enable Work IQ A2A. Read enable-work-iq, MCP overview and Work IQ A2A quickstart excerpts; the Admin center tab actually directs readers to Graph Explorer.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Risks and limits: Spend limits stop access",
-      "type": "cost",
-      "claim": "Spending-policy credits reset on the first of the month.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "When users hit the limit, they lose access to agents and services for the rest of the month until credits reset on the first of the month.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "absence",
-      "claim": "No admin-centre UI control is documented for provisioning the Work IQ service principal.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Work IQ enable tenant admin center UI service principal enable Work IQ default'; read enable-work-iq and MCP overview. The Admin center tab gives Graph Explorer, not portal navigation; the other route is Azure CLI.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[0].api; Governance controls table",
+      "where": "controls[0].api",
       "type": "command",
-      "claim": "POST /v1.0/servicePrincipals is the documented Graph operation used to provision Work IQ in a tenant.",
+      "claim": "POST /v1.0/servicePrincipals provisions the Work IQ resource in the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
       "quote": "Set the method to POST and the URL to `https://graph.microsoft.com/v1.0/servicePrincipals`.",
@@ -675,10 +653,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 58,
       "where": "controls[0].note; Governance controls; What to check",
       "type": "role",
-      "claim": "The documented one-time Work IQ organisation setup requires a Global Administrator.",
+      "claim": "Work IQ setup requires a Global Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
       "quote": "A user with Global Administrator role for the one-time Work IQ setup",
@@ -686,21 +664,32 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The Work IQ provisioning request body sets appId.",
+      "n": 59,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Work IQ enablement is a one-time per-organisation setup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
-      "quote": "{\n  \"appId\": \"fdcc1f02-fc51-4226-8753-f668596af7f7\"\n}",
+      "quote": "one-time per organization.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[0].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "The Work IQ setup page's Admin center procedure runs in Graph Explorer rather than an admin-centre settings screen.",
+      "n": 60,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The Work IQ service principal creation body sets appId.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
+      "quote": "\"appId\": \"fdcc1f02-fc51-4226-8753-f668596af7f7\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[0].note",
+      "type": "admin-path",
+      "claim": "The cited enablement steps run in Graph Explorer, not an admin-centre screen.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
       "quote": "Go to Graph Explorer and sign in with an admin account.",
@@ -708,43 +697,43 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[1].ui; Governance controls table",
+      "n": 62,
+      "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "Tenant-wide app consent is reached in Entra through Entra ID > Enterprise apps > All applications > application > Security > Permissions > Grant admin consent.",
+      "claim": "Admin consent is reached at Entra ID > Enterprise apps > All applications > application > Security > Permissions > Grant admin consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
-      "quote": "Browse to Entra ID > Enterprise apps > All applications. Select Permissions under Security. If you agree with the permissions the application requires, select Grant admin consent.",
+      "quote": "Browse to Entra ID > Enterprise apps > All applications. ... select the application from the search results. ... Select Permissions under Security. ... select Grant admin consent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "az ad app permission admin-consent --id <app-id> grants administrator consent to the application's permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/cli/azure/ad/app/permission",
+      "quote": "az ad app permission admin-consent --id ... --id: Identifier uri, application id, or object id.",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "az ad app permission admin-consent --id <app-id> grants application and delegated permissions through admin consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/cli/azure/ad/app/permission",
-      "quote": "az ad app permission admin-consent --id\nGrant Application & Delegated permissions through admin-consent.\n--id\nIdentifier uri, application id, or object id.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
       "where": "controls[1].note; Governance controls",
       "type": "role",
-      "claim": "The cited Entra portal consent procedure requires at least Cloud Application Administrator.",
+      "claim": "The Entra portal consent procedure requires at least Cloud Application Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
       "quote": "Sign in to the Microsoft Entra admin center as at least a Cloud Application Administrator.",
       "severity": "minor",
-      "fix": "Retain the Entra portal role statement and add: 'The Foundry Work IQ setup guide instead requires Global Administrator for its one-time tenant-wide consent step.' Cite https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq#set-up-your-microsoft-entra-app-one-time-per-organization, which says that granting tenant-wide admin consent requires Global Administrator."
+      "fix": "Retain this portal role and add: 'The Foundry Work IQ setup guide instead requires Global Administrator for its one-time tenant-wide consent step.' Cite https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq#set-up-your-microsoft-entra-app-one-time-per-organization."
     },
     {
-      "n": 66,
-      "where": "controls[1].note; Governance controls table",
+      "n": 65,
+      "where": "controls[1].note",
       "type": "role",
-      "claim": "The Azure CLI admin-consent reference says to sign in as a global administrator.",
+      "claim": "The Azure CLI consent reference requires signing in as a global administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/cli/azure/ad/app/permission",
       "quote": "You must login as a global administrator.",
@@ -752,65 +741,54 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[2].ui; Governance controls table",
+      "n": 66,
+      "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "Spending limits are edited in Microsoft 365 admin center through Copilot > Cost Management > Configuration > spending policy > Spending limits.",
+      "claim": "Spending limits are reached at Copilot > Cost Management > Configuration > spending policy > Spending limits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits",
-      "quote": "Go to Copilot > Cost Management. Select the Configuration tab. Select the spending policy you want to edit. The spending policy details fly-out opens, where you can modify its settings. This includes: Spending limits",
+      "quote": "go to Copilot > Cost Management. ... Select the Configuration tab. ... Select the spending policy you want to edit. ... Spending limits",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates the policy's spending limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "PATCH /copilot/costManagement/spendingPolicies/{id}\n... PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "controls[2].api; Governance controls table",
+      "where": "controls[2].note",
       "type": "command",
-      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates spending-policy limits.",
+      "claim": "periodLimit is an updatable request-body property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b\nThe following properties can be updated: `displayName`, `periodLimit`, `perUserLimit`, and `billingMethods`.",
+      "quote": "The following properties can be updated: `displayName`, `periodLimit`, `perUserLimit`, and `billingMethods`.",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "controls[2].note; Governance controls table",
-      "type": "availability",
-      "claim": "The spendingPolicy update API is beta.",
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "perUserLimit is an updatable request-body property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "APIs under the `/beta` version are subject to change. Use of these APIs in production applications is not supported.",
+      "quote": "The following properties can be updated: `displayName`, `periodLimit`, `perUserLimit`, and `billingMethods`.",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
-      "where": "controls[2].note; Governance controls table",
+      "where": "controls[2].note",
       "type": "command",
-      "claim": "The spendingPolicy update body can set periodLimit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "The following properties can be updated: `displayName`, `periodLimit`, `perUserLimit`, and `billingMethods`.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "controls[2].note; Governance controls table",
-      "type": "command",
-      "claim": "The spendingPolicy update body can set perUserLimit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "The following properties can be updated: `displayName`, `periodLimit`, `perUserLimit`, and `billingMethods`.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "controls[2].note; Governance controls table",
-      "type": "command",
-      "claim": "Updating a spendingPolicy requires the If-Match header.",
+      "claim": "The spending-policy PATCH requires the If-Match header.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
       "quote": "`If-Match` | The ETag of the spending policy. Required.",
@@ -818,85 +796,74 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "controls[2].governs; controls[2].scope; What to check",
-      "type": "applicability",
-      "claim": "Group-scoped spending policies can govern monthly policy and per-user Copilot Credit limits for Work IQ API.",
+      "n": 71,
+      "where": "controls[2].note",
+      "type": "availability",
+      "claim": "The spending-policy API is beta.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/cost-considerations",
-      "quote": "Include Cowork and exclude Work IQ API from a policy when its users shouldn't consume credits through Work IQ API. Set policy and per-user limits | Limit monthly consumption for selected user groups and the services covered by their policies.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "APIs under the `/beta` version are subject to change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[3].ui; Governance controls; What to check",
+      "type": "admin-path",
+      "claim": "Plugin package blocking is reached at Agents > Tools > Plugins > plugin > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Select Agents > Tools > Plugins. ... From the list, select the plugin or skill that you want to block. ... Select Block, and then select Block again to confirm.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage.\n... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "controls[3].ui; Governance controls; What to check",
-      "type": "admin-path",
-      "claim": "A package is blocked in Microsoft 365 admin center through Agents > Tools > Plugins > plugin > Block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Select Agents > Tools > Plugins. From the list, select the plugin or skill that you want to block. Select Block, and then select Block again to confirm.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "controls[3].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
       "where": "controls[3].note; Governance controls",
       "type": "availability",
       "claim": "The Package Management block API is beta.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the `/beta` version are subject to change. Use of these APIs in production applications is not supported.",
+      "quote": "APIs under the `/beta` version are subject to change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[4].ui; Governance controls; What to check",
+      "type": "admin-path",
+      "claim": "Researcher connections are reached at Agents > All agents > Researcher > Connected Agents > + Connect agents, with the same procedure for Sales.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
+      "quote": "go to Agents > All agents. ... Select Researcher or Sales, and then select the Connected Agents tab. ... Select + Connect agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[4].api",
+      "type": "absence",
+      "claim": "An API for adding or removing administrator-added Researcher and Sales connections is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph connected agents Researcher Sales worker_agents add remove API; Researcher connected agents API Microsoft Graph; Researcher connected copilot/admin. Read manage-connected-agents and graph-api; the latter documents inventory reads, not connection updates.",
       "severity": null,
       "fix": null
     },
     {
       "n": 77,
-      "where": "controls[3].governs; controls[3].scope; Governance controls",
-      "type": "applicability",
-      "claim": "Plugin-package blocking prevents package use across the organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "You can block a plugin or skill package across your entire organization by using the Microsoft 365 admin center. When you block it, agents can no longer use it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "controls[4].ui; Governance controls table; What to check",
-      "type": "admin-path",
-      "claim": "Researcher connected agents are configured through Agents > All agents > Researcher > Connected Agents > + Connect agents, with the same route for Sales.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
-      "quote": "Go to Agents > All agents. Select Researcher or Sales, and then select the Connected Agents tab. Select + Connect agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "controls[4].api; Governance controls table",
-      "type": "absence",
-      "claim": "No API operation is documented for administrators to change Researcher or Sales connected-agent lists.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Researcher Sales connected agents add remove Microsoft Graph API connections' and 'Microsoft 365 connected agents Researcher Sales configure connections Graph API worker_agents'; read manage-connected-agents and declarative-agent-connected-agent. No admin-list API found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "controls[4].note; Governance controls table",
+      "where": "controls[4].note",
       "type": "behaviour",
       "claim": "Sales accepts only declarative connected agents.",
       "status": "supported",
@@ -906,10 +873,10 @@
       "fix": null
     },
     {
-      "n": 81,
+      "n": 78,
       "where": "controls[4].note; Governance controls",
       "type": "behaviour",
-      "claim": "Manage connected agents says administrators cannot remove developer-configured connected agents.",
+      "claim": "Manage connected agents says administrators cannot remove developer-configured connections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
       "quote": "You can't remove an agent configured by the agent developer.",
@@ -917,10 +884,10 @@
       "fix": null
     },
     {
-      "n": 82,
+      "n": 79,
       "where": "controls[4].note; Governance controls",
       "type": "behaviour",
-      "claim": "Understand agent details says removal may depend on how the maker connected the agents.",
+      "claim": "Agent details says removal may depend on how the maker connected the agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details",
       "quote": "Depending on how the agent maker connected the agents, you might be able to remove them.",
@@ -928,43 +895,32 @@
       "fix": null
     },
     {
-      "n": 83,
-      "where": "controls[5].ui; Governance controls table",
+      "n": 80,
+      "where": "controls[5].ui",
       "type": "absence",
-      "claim": "No admin UI is documented for creating the external A2A agent-card registration represented by this API.",
+      "claim": "A UI for creating the external agent-card registration represented by agentRegistration is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Agent Registration A2A agent card register Microsoft 365 admin center user interface' and 'agentRegistration admin center card register'; read registration overview/create and registry search excerpts. ZIP upload and viewing cards don't document creating this registration.",
+      "quote": "Searched: agentRegistration external A2A agent card register admin center UI; agentRegistrations Microsoft 365 admin center register agent card. Read registration overview/create and registry upload excerpts; ZIP-package upload is distinct from creating an agent-card registration.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 84,
-      "where": "controls[5].api; Governance controls table; What to check",
+      "n": 81,
+      "where": "controls[5].api; What to check",
       "type": "command",
-      "claim": "POST /beta/copilot/agentRegistrations creates an agent registration for Microsoft 365.",
+      "claim": "POST /beta/copilot/agentRegistrations creates an agent registration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/agent-registration/agentregistration-create",
-      "quote": "Create a new agentRegistration object.\nPOST https://graph.microsoft.com/beta/copilot/agentRegistrations",
+      "quote": "Create a new agentRegistration object.\n... POST https://graph.microsoft.com/beta/copilot/agentRegistrations",
       "severity": null,
       "fix": null
     },
     {
-      "n": 85,
-      "where": "controls[5].note; Governance controls table",
-      "type": "availability",
-      "claim": "The Agent Registration API is beta.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/agent-registration/agentregistration-create",
-      "quote": "APIs under the `/beta` version are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "controls[5].note; Governance controls table",
+      "n": 82,
+      "where": "controls[5].note",
       "type": "command",
-      "claim": "Create agentRegistration supports delegated AgentRegistration.ReadWrite.All permission.",
+      "claim": "The create-registration API supports delegated AgentRegistration.ReadWrite.All permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/agent-registration/agentregistration-create",
       "quote": "Delegated (work or school account) | AgentRegistration.ReadWrite.All | Not available.",
@@ -972,10 +928,10 @@
       "fix": null
     },
     {
-      "n": 87,
-      "where": "controls[5].note; Governance controls table",
+      "n": 83,
+      "where": "controls[5].note",
       "type": "command",
-      "claim": "Create agentRegistration supports application AgentRegistration.ReadWrite.All permission.",
+      "claim": "The create-registration API supports application AgentRegistration.ReadWrite.All permission.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/agent-registration/agentregistration-create",
       "quote": "Application | AgentRegistration.ReadWrite.All | Not available.",
@@ -983,43 +939,54 @@
       "fix": null
     },
     {
-      "n": 88,
-      "where": "controls[5].note; Governance controls table",
+      "n": 84,
+      "where": "controls[5].note",
       "type": "command",
-      "claim": "The registration creation body carries the agent card in agentCard.",
+      "claim": "The create-registration request can carry the card in agentCard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/agent-registration/agentregistration-create",
-      "quote": "\"agentCard\": {\n    \"name\": \"Contoso Travel Booking Agent\",\n    \"version\": \"1.0.0\",\n    \"description\": \"Helps users search and book flights and hotels\",",
+      "quote": "\"agentCard\": {\n    \"name\": \"Contoso Travel Booking Agent\",\n    \"version\": \"1.0.0\",",
       "severity": null,
       "fix": null
     },
     {
-      "n": 89,
-      "where": "controls[6].ui; What it is; Governance controls table",
+      "n": 85,
+      "where": "controls[5].note",
+      "type": "availability",
+      "claim": "The agent-registration API is beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/agent-registration/agentregistration-create",
+      "quote": "APIs under the `/beta` version are subject to change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "controls[6].ui; What it is: Copilot Studio table row",
       "type": "admin-path",
-      "claim": "The standard-harness Copilot Studio A2A configuration is reached through agent > Agents > Add agent > A2A agent.",
+      "claim": "Standard-harness A2A delegation and authentication configuration is reached through agent > Agents > Add agent > A2A agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
-      "quote": "Go to the Agents page for your main agent and select Add agent. Select A2A agent. Select the appropriate authentication method, depending on how your SDK agent is configured, from the Authentication dropdown.",
+      "quote": "Go to the Agents page for your main agent and select Add agent. ... Select A2A agent. ... Select the appropriate authentication method ... from the Authentication dropdown.",
       "severity": "minor",
-      "fix": "Extend controls[6].ui.path and the corresponding rendered path to 'agent > Agents > Add agent > A2A agent > Authentication'. The existing route reaches the correct form but stops before the authentication control named by the row."
+      "fix": "Extend controls[6].ui.path and its rendered table path to 'agent > Agents > Add agent > A2A agent > Authentication'. The current path reaches the correct form but stops before the authentication control named by the row."
     },
     {
-      "n": 90,
-      "where": "controls[6].api; Governance controls table",
+      "n": 87,
+      "where": "controls[6].api",
       "type": "absence",
-      "claim": "No API operation is documented for configuring a standard-harness Copilot Studio external A2A agent connection.",
+      "claim": "An API specifically configuring the standard-harness A2A delegation and authentication setting is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Studio add A2A agent connection configure API automation' and 'Copilot Studio A2A API connection automate'; read add-agent-agent-to-agent and returned A2A configuration excerpts. No operation configures this delegation relationship and authentication.",
+      "quote": "Searched: Copilot Studio A2A connection configure Dataverse table Web API agent custom connector; A2A botcomponent connector Dataverse Web API. Read Studio A2A article and botcomponent Web API reference; no A2A configuration property or operation is described.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 91,
-      "where": "controls[6].note; Governance controls table",
+      "n": 88,
+      "where": "controls[6].note",
       "type": "applicability",
-      "claim": "The cited Copilot Studio A2A configuration instructions apply to agents using the standard harness.",
+      "claim": "The cited Copilot Studio procedure applies to agents using the standard harness.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
       "quote": "This article describes features used in agents or agent flows powered by the standard harness.",
@@ -1027,32 +994,21 @@
       "fix": null
     },
     {
-      "n": 92,
-      "where": "controls[6].scope; controls[6].note; Governance controls",
-      "type": "applicability",
-      "claim": "The Copilot Studio A2A connection is configured on the maker side of the main agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
-      "quote": "A Copilot Studio environment with permissions to:\n- Edit agents\n- Configure connections",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 93,
+      "n": 89,
       "where": "controls[6].note; Risks and limits; What to check",
       "type": "behaviour",
-      "claim": "Copilot Studio offers None as an A2A authentication option.",
+      "claim": "Copilot Studio offers None as an A2A authentication choice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
-      "quote": "None: Select this option if your agent doesn't require authentication or if you're using the sample agent provided in this documentation, which doesn't have authentication enabled.",
+      "quote": "None: Select this option if your agent doesn't require authentication",
       "severity": null,
       "fix": null
     },
     {
-      "n": 94,
+      "n": 90,
       "where": "controls[6].note; Risks and limits",
       "type": "behaviour",
-      "claim": "Copilot Studio offers API key authentication for an A2A agent.",
+      "claim": "Copilot Studio offers API key as an A2A authentication choice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
       "quote": "API key: Select this option if your agent requires an API key for authentication.",
@@ -1060,10 +1016,10 @@
       "fix": null
     },
     {
-      "n": 95,
+      "n": 91,
       "where": "controls[6].note; Risks and limits",
       "type": "behaviour",
-      "claim": "Copilot Studio offers OAuth 2.0 authentication for an A2A agent.",
+      "claim": "Copilot Studio offers OAuth 2.0 as an A2A authentication choice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
       "quote": "OAuth 2.0: Select this option if your agent uses OAuth 2.0 for authentication.",
@@ -1071,10 +1027,10 @@
       "fix": null
     },
     {
-      "n": 96,
-      "where": "controls[6].note; What it is: Copilot Studio table row",
+      "n": 92,
+      "where": "controls[6].note",
       "type": "behaviour",
-      "claim": "After entering the endpoint and authentication settings, the maker selects or creates a connection to the A2A agent.",
+      "claim": "After authentication configuration, the maker selects or creates a connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
       "quote": "Select the desired connection from the list of available connections or create a new connection between your A2A agent and your Copilot Studio agent.",
@@ -1082,65 +1038,43 @@
       "fix": null
     },
     {
-      "n": 97,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Administrators install and connect agents through the Microsoft 365 admin centre agent registry.",
+      "n": 93,
+      "where": "Governance controls; summary",
+      "type": "applicability",
+      "claim": "The Microsoft 365 admin-centre agent registry governs agent availability and installation for users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details",
-      "quote": "You can view and manage agent details for each agent listed in the agent registry within Microsoft 365 admin center. Install | Deploys and installs the agent for the selected users at your organizations. Connected Agents | This tab allows you to connect the selected agent with other agents.",
+      "quote": "Who can discover and install an agent\n... Which users have the agent preinstalled\n... Whether the agent is available organization-wide or to specific groups",
       "severity": null,
       "fix": null
     },
     {
-      "n": 98,
-      "where": "Governance controls",
+      "n": 94,
+      "where": "What to check: application consent",
       "type": "applicability",
-      "claim": "Agent registry availability settings govern which users can install an agent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details",
-      "quote": "Available to | Controls which users can install and use an agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 99,
-      "where": "summary; Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "Administrator consent controls which applications can access Work IQ on behalf of users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq",
-      "quote": "Admin consent for `WorkIQAgent.Ask` is required before any user in your organization can authenticate through the app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 100,
-      "where": "What to check",
-      "type": "applicability",
-      "claim": "WorkIQ.Read is an administrator-consented Work IQ permission that applications may hold.",
+      "claim": "WorkIQ.Read is a Work IQ permission requiring administrator consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions",
-      "quote": "WorkIQ.Read\nAllows the app to use WorkIQ to read Microsoft 365 data that the signed-in user can access.\nAdminConsentRequired | - | Yes",
+      "quote": "### WorkIQ.Read\n... | AdminConsentRequired | - | Yes |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 101,
-      "where": "What to check",
+      "n": 95,
+      "where": "What to check: application consent",
       "type": "applicability",
-      "claim": "WorkIQ.Act is an administrator-consented Work IQ permission that applications may hold.",
+      "claim": "WorkIQ.Act is a Work IQ permission requiring administrator consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions",
-      "quote": "WorkIQ.Act\nAllows the app to use WorkIQ to read and make changes to Microsoft 365 data that the signed-in user can access.\nAdminConsentRequired | - | Yes",
+      "quote": "### WorkIQ.Act\n... | AdminConsentRequired | - | Yes |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 102,
+      "n": 96,
       "where": "Open questions: data policies",
       "type": "applicability",
-      "claim": "Power Platform data policies apply to Copilot Studio agents in the environments within the policy scope.",
+      "claim": "Power Platform data policies apply to Studio agents in environments in policy scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
       "quote": "These data policies apply to Copilot Studio agents in the environments included in the policy's scope.",
@@ -1148,115 +1082,115 @@
       "fix": null
     },
     {
-      "n": 103,
+      "n": 97,
       "where": "Open questions: custom connector classification",
       "type": "applicability",
       "claim": "Custom connectors can be classified as Blocked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/dlp-custom-connector-parity",
-      "quote": "Similar to prebuilt connectors, you can classify custom connectors into Blocked, Business, or Non-Business categories.",
+      "quote": "you can classify custom connectors into Blocked, Business, or Non-Business categories.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 104,
+      "n": 98,
       "where": "Open questions: custom connector classification",
       "type": "applicability",
       "claim": "Custom connectors can be classified as Business.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/dlp-custom-connector-parity",
-      "quote": "Similar to prebuilt connectors, you can classify custom connectors into Blocked, Business, or Non-Business categories.",
+      "quote": "you can classify custom connectors into Blocked, Business, or Non-Business categories.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 105,
+      "n": 99,
       "where": "Open questions: custom connector classification",
       "type": "applicability",
       "claim": "Custom connectors can be classified as Non-Business.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/dlp-custom-connector-parity",
-      "quote": "Similar to prebuilt connectors, you can classify custom connectors into Blocked, Business, or Non-Business categories.",
+      "quote": "you can classify custom connectors into Blocked, Business, or Non-Business categories.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 106,
-      "where": "Open questions: tenant-level policies",
+      "n": 100,
+      "where": "Open questions: host URL patterns",
       "type": "applicability",
-      "claim": "Tenant-level data policies can classify custom connector host URL patterns as Blocked.",
+      "claim": "Tenant-level data policies classify custom connectors by their host URL patterns.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/dlp-custom-connector-parity",
-      "quote": "Tenant admins can use the Power Platform admin center and PowerShell to classify custom connector by their Host URL endpoints using a pattern matching construct for tenant-level data policies. Admins can tag the `*` pattern to Blocked, Business, Non-business, or Ignore.",
+      "quote": "The Power Platform admin center has support for tenant admins to classify custom connectors by their Host URL endpoints by using a pattern-matching construct for tenant-level data policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 107,
-      "where": "Open questions: tenant-level policies",
+      "n": 101,
+      "where": "controls[3].note; Risks and limits; Governance controls",
+      "type": "behaviour",
+      "claim": "Blocking an agent does not necessarily revoke connected-service permissions or credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Agent approval or blocking doesn't necessarily grant or revoke connected-service permissions or credentials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 102,
+      "where": "Open questions: host URL patterns",
       "type": "applicability",
-      "claim": "The wildcard * pattern applies to all custom connectors.",
+      "claim": "The wildcard host URL pattern applies to all custom connectors and can be classified as Blocked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/dlp-custom-connector-parity",
-      "quote": "The rule for the wildcard character (*) is that it's always the last entry in the list, which applies to all custom connectors.",
+      "quote": "The rule for the wildcard character (*) is that it's always the last entry in the list, which applies to all custom connectors. Admins can tag the `*` pattern to Blocked, Business, Non-business, or Ignore.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 108,
-      "where": "Open questions: tenant-level policies",
+      "n": 103,
+      "where": "controls[6].scope; controls[6].note; Governance controls",
       "type": "applicability",
-      "claim": "The host-pattern policy described here is a custom-connector control rather than an A2A-specific switch.",
+      "claim": "The Copilot Studio A2A connection is configured by an agent maker.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/dlp-custom-connector-parity",
-      "quote": "Custom connector URL patterns in tenant-level data policies apply only to the host URL in the connector definition, not to the endpoints that custom code calls.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
+      "quote": "A Copilot Studio environment with permissions to:\n    - Edit agents\n    - Configure connections",
       "severity": null,
       "fix": null
     },
     {
-      "n": 109,
-      "where": "Open questions: Work IQ A2A rate",
-      "type": "absence",
-      "claim": "The question of a published Copilot Credit rate specific to a Work IQ A2A call remains unanswered in the sources found.",
+      "n": 104,
+      "where": "controls[2].governs; Cost and licensing; What to check",
+      "type": "applicability",
+      "claim": "Microsoft 365 spending policies govern Work IQ API consumption for scoped users and groups.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Work IQ A2A Copilot Credits rate per call Agent2Agent protocol price', 'Work IQ A2A rate Credits pricing', and 'Work IQ A2A credit rate'; read API/A2A overviews, Copilot Credits billing overview, cost-considerations and June 2026 pricing announcement excerpt. No A2A-specific rate found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 110,
-      "where": "Open questions: registry blocking",
-      "type": "absence",
-      "claim": "The sources found do not explicitly settle blocking for an agent registered only through an A2A agent card.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'A2A agent card registered block agent registry Copilot package' and 'A2A agent card block Microsoft 365'; read agent-actions, package block, registration overview/create and declarative-agent-connected-agent. General blocking exists, but this precise registration-only case is not stated.",
+      "source": "https://learn.microsoft.com/plugins/cost-considerations",
+      "quote": "Include Cowork and exclude Work IQ API from a policy when its users shouldn't consume credits through Work IQ API. ... Limit monthly consumption for selected user groups and the services covered by their policies.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T04:15:26.074Z",
+    "at": "2026-12-06T07:04:46.016Z",
     "summary": {
       "links": 24,
-      "unreachable": 11,
+      "unreachable": 0,
       "uiPaths": 5,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 5,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions",
@@ -1280,28 +1214,28 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/manage-connected-agents",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/plugins/declarative-agent-connected-agent",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/agent-registration/overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/agent-registration/agentregistration-create",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq",
@@ -1335,13 +1269,13 @@
       },
       {
         "url": "https://learn.microsoft.com/cli/azure/ad/app/permission",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-details",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
@@ -1360,13 +1294,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/dlp-custom-connector-parity",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1401,9 +1335,9 @@
         "side": "api",
         "governs": "Which apps may call Work IQ agents on a user's behalf (admin consent for WorkIQAgent.Ask)",
         "docs": "https://learn.microsoft.com/cli/azure/ad/app/permission",
-        "reachable": false,
+        "reachable": true,
         "token": "az ad app",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
@@ -1458,7 +1392,7 @@
         "side": "ui",
         "governs": "Which agents Researcher and Sales can invoke as connected agents",
         "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "All agents",
@@ -1466,39 +1400,29 @@
           "Connected Agents",
           "+ Connect agents"
         ],
-        "missing": [
-          "Agents",
-          "All agents",
-          "Researcher",
-          "Connected Agents",
-          "+ Connect agents"
-        ]
+        "missing": []
       },
       {
         "index": 5,
         "side": "api",
         "governs": "Registration of an external agent and its agent card for Microsoft 365 Copilot",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/agent-registration/agentregistration-create",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/copilot/agentRegistrations",
-        "found": false
+        "found": true
       },
       {
         "index": 6,
         "side": "ui",
         "governs": "Whether a Copilot Studio agent delegates to an external A2A agent, and how it authenticates",
         "docs": "https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "Add agent",
           "A2A agent"
         ],
-        "missing": [
-          "Agents",
-          "Add agent",
-          "A2A agent"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -1530,6 +1454,12 @@
     },
     {
       "date": "2026-12-01",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

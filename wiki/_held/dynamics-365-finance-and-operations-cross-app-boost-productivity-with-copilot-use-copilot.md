@@ -125,18 +125,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 105 statements confirmed"
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 110 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
+  status: "held"
+  date: "2026-12-06"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 107
-  confirmed: 107
+  claims: 110
+  confirmed: 109
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "c64333308538b9b089fa892b9cd9fe58"
 ---
 
@@ -236,8 +238,8 @@ cost: Variable. Cowork usage is metered in Copilot Credits, on top of a Microsof
 impact: Medium. Only users who hold both licences and are given Cowork access notice it, mainly finance and supply chain staff; administrators carry the setup.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].governs; Why it matters; Governance guidance: At rollout / applicability: Administrators can block a plugin where they do not want users to access it. | Found: Blocking takes effect for new conversations. Conversations already in progress that use the plugin continue until they end. | Fix: Append to controls[1].note and its rendered table note: 'Blocking takes effect for new conversations; conversations already using the plugin continue until they end.' This qualification is documented at https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-manage-plugins#block-a-plugin-thats-already-been-shared. | Source: https://learn.microsoft.com/microsoft-365/copilot/cowork/cowork-manage-plugins
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Why it matters: default-state paragraph / availability: Once Cowork enablement, billing and the Dataverse prerequisites are in place, licensed users can install the ERP plugin unless it is blocked or scoped. | Found: Don't use the Dynamics 365 ERP apps plugin and the Business apps plugin at the same time. If you enable the Business apps plugin, the Dynamics 365 ERP apps plugin is disabled. | Fix: Replace the sentence beginning 'Once those are in place' with: 'Once those are in place, licensed users can install the plugin themselves unless it is blocked or scoped, or the Business apps plugin is enabled: enabling Business apps disables the Dynamics 365 ERP apps plugin.' This qualification is stated at https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp. | Source: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/enable-copilot-cowork-erp
 -->

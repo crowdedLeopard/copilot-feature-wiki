@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
-  notes: "The Agent Dashboard page says the Copilot Agent Dashboard view needs at least 50 Microsoft Copilot licences assigned and agent activity; the Agent 365 Dashboard view adds Agent 365 licensing. Nothing specific to this item is published."
+  notes: "The Agent Dashboard page says the Copilot Agent Dashboard view needs at least 50 Microsoft Copilot licences assigned and agent activity; the Agent 365 Dashboard view has the same licensing requirements. Nothing specific to this item is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["viva-insights","sharepoint-agents","sharepoint","analytics","agents","viva-feature-access-management","copilot-control-system"]
 sources:
@@ -33,6 +33,12 @@ sources:
     kind: "learn"
   - title: "Monitor agent usage in SharePoint"
     url: "https://learn.microsoft.com/sharepoint/monitor-agent-usage"
+    kind: "learn"
+  - title: "Add-VivaModuleFeaturePolicy"
+    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy"
+    kind: "learn"
+  - title: "Environment requirements for Viva Insights"
+    url: "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements"
     kind: "learn"
 videos: []
 related: ["microsoft-viva-copilot-analytics-agent-dashboard","viva-feature-access-management","sharepoint-sharepoint-agent-usage-statistics-across-all-sharepoint-sites","sharepoint-agent-access-insights-heatmap-for-sharepoint-and-onedrive-sites","microsoft-viva-agent-metrics-for-custom-reporting-in-insights-analyst-workbench"]
@@ -69,7 +75,7 @@ controls:
     note: "Path is for tenants without a Viva Insights licence; with one, a Viva Insights Administrator changes it in Viva Insights privacy settings. Default 10, at least five."
 confidence: "medium"
 created: "2026-11-25"
-updated: "2026-11-25"
+updated: "2026-12-06"
 roadmapModified: "2026-01-06T00:15:27"
 changes:
   - date: "2026-11-25"
@@ -82,19 +88,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Corrected the Agent 365 Dashboard licensing: the Agent Dashboard page gives it the same requirements as the Copilot Agent Dashboard view, and the All agents toggle depends on that requirement, not on Agent 365 licensing."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 73
+  claims: 72
+  confirmed: 70
   unconfirmed: 0
   contradicted: 2
-  attempts: 1
-  hash: "531b86c189c8d51c085c6103fc7594a2"
+  attempts: 2
+  hash: "e0f9a1e54f5d3c08da5192151235bad1"
 ---
 
 ## What's changing
@@ -130,7 +140,7 @@ Microsoft has not stated what happens on arrival for this item, so no source say
 
 ## Cost and licensing
 
-**Licence.** The Agent Dashboard page says the Copilot Agent Dashboard view needs at least 50 Microsoft Copilot licences assigned and agent activity. The Agent 365 Dashboard view needs the same plus Agent 365 licensing; without it the **All agents** toggle does not appear. Treat these as the requirements of the dashboard this item sits beside, not as a statement Microsoft has made about this item.
+**Licence.** The Agent Dashboard page says the Copilot Agent Dashboard view needs at least 50 Microsoft Copilot licences assigned and agent activity. The Agent Dashboard page gives the Agent 365 Dashboard view the same licensing requirements as the Copilot Agent Dashboard view. The page says the **All agents** toggle does not appear if the organisation does not meet the requirement of at least 50 assigned Microsoft Copilot licences and agent activity. Treat these as the requirements of the dashboard this item sits beside, not as a statement Microsoft has made about this item.
 
 **Meter.** The dashboard reports Copilot Credit usage for agents used by employees who do not have Microsoft Copilot licences; that is reporting on use, and Microsoft's page does not describe the dashboard as itself charging. A price or meter specific to this feature is not yet published.
 
@@ -196,12 +206,7 @@ impact: Low. Leaders, analysts and admins who use the dashboard notice it; Micro
 <!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: The Agent Dashboard page says the Agent 365 Dashboard view adds Agent 365 licensing to the Copilot Agent Dashboard requirements. | Found: Agent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view. If your organization doesn't meet this requirement, the All agents toggle won't appear in the dashboard. | Fix: Replace 'the Agent 365 Dashboard view adds Agent 365 licensing' in licensing.notes with 'the Agent 365 Dashboard view has the same licensing requirements'. Replace 'The Agent 365 Dashboard view needs the same plus Agent 365 licensing' in Cost and licensing with 'The Agent Dashboard page gives the Agent 365 Dashboard view the same licensing requirements as the Copilot Agent Dashboard view.' Keep the qualification that these are dashboard requirements, not confirmed requirements for this roadmap item. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
-- [contradicted, blocker] Cost and licensing / licensing: The All agents toggle does not appear without Agent 365 licensing. | Found: Agent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view. If your organization doesn't meet this requirement, the All agents toggle won't appear in the dashboard. | Fix: Replace 'without it the All agents toggle does not appear' with 'The page says the All agents toggle does not appear if the organization does not meet the requirement of at least 50 assigned Microsoft Copilot licenses and agent activity.' Cite https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
+- [contradicted, blocker] Risk assessment: Change & support; Governance guidance: After rollout / role: SharePoint administrators already have the Microsoft Purview audit log as a tool for agent usage reporting, without an additional permission qualification. | Found: SharePoint admins with Compliance admin permissions can use the Microsoft Purview audit log to monitor agent creation and usage details across the organization. | Fix: Replace the tool sentence with 'SharePoint admins have the separate SharePoint Agent Insights report; those with Compliance admin permissions and Purview access can also use the Microsoft Purview audit log.' Qualify the After rollout comparison with 'using someone with Compliance admin permissions and Purview access for the audit records'. The requirement is at https://learn.microsoft.com/sharepoint/monitor-agent-usage. | Source: https://learn.microsoft.com/sharepoint/monitor-agent-usage
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; controls[0].note; Risk assessment / behaviour: The related Agent Dashboard is documented as a public preview. | Found: The public preview of the Copilot Agent Dashboard view within the Agent Dashboard will end on January 15, 2027. After this date, this view and its associated export will no longer be available. To keep historical data, export it before January 15, 2027. | Fix: After the preview sentence in What's changing, add: 'The Copilot Agent Dashboard view and its export retire on January 15, 2027; Microsoft says to export historical data before that date. Agent reporting continues through the Agent 365 Dashboard.' This is documented at https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
-- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost / licensing: The Agent Dashboard page requires at least 50 assigned Microsoft Copilot licenses for the Copilot Agent Dashboard view. | Found: Copilot Agent Dashboard: Your organization must have at least 50 Microsoft Copilot licenses assigned and have agent activity. | Fix: Add to Cost and licensing: 'Microsoft documentation differs: the Copilot Dashboard licensing table also includes Agent Dashboard with at least 50 assigned Viva Insights licenses, whereas the Agent Dashboard page requires at least 50 assigned Microsoft Copilot licenses.' Cite https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#feature-availability-based-on-licenses and add it to sources; keep these distinct from requirements for this roadmap item. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is included, based on the surrounding product's licensing rather than a published item-specific entitlement. | Found: Microsoft Copilot plans also include manager, leader, and advanced analysis for all employees who have an assigned Copilot license. | Fix: Keep licensing.model as included, but add to licensing.notes: 'Microsoft Copilot plans include manager, leader, and advanced analysis for employees with an assigned Copilot license; licensing specific to this roadmap item is not published.' Add https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements to sources. | Source: https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements
-- [supported, minor] controls[0].api; Governance controls / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AgentDashboard -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone sets a tenant-wide disabled Agent Dashboard policy. | Found: Example: Turn off the Agent Dashboard for all users in your tenant: ModuleId : VivaInsights; FeatureId : AgentDashboard; Name : DisableFeatureForAll; IsFeatureEnabled : false; Everyone | Fix: Keep the call and its settings-page docs link. Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources: its syntax confirms -ModuleId, -FeatureId, -Name, -IsFeatureEnabled and -Everyone, and its parameter reference confirms $false disables the feature and -Everyone targets all users. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [supported, minor] controls[1].api; Governance controls / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId "Viva Insights web app" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone sets a tenant-wide disabled Viva Insights web app policy. | Found: Example: Turn off the Viva Insights web app for all users in your tenant: ModuleId : VivaInsights; FeatureId : Viva Insights web app; Name : DisableFeatureForAll; IsFeatureEnabled : false; Everyone | Fix: Keep the call and its settings-page docs link. Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources for the checked cmdlet syntax, $false value and -Everyone parameter. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks readers to compare the SharePoint Agent Insights report and Purview audit records, but neither reporting control appears in the controls table. | Found: Compare the report with the SharePoint Agent Insights report and Purview audit records if a figure looks wrong. | The table contains only Agent Dashboard availability, Viva Insights web app availability and minimum group size. | Fix: Remove the After rollout comparison bullet: the SharePoint Agent Insights report and Purview audit reporting have no controls-table rows. Do not add rows as part of this correction.
 -->

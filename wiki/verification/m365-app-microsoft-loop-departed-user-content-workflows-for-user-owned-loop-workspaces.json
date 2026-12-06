@@ -1,0 +1,943 @@
+{
+  "slug": "m365-app-microsoft-loop-departed-user-content-workflows-for-user-owned-loop-workspaces",
+  "roadmapId": 421612,
+  "title": "Microsoft Loop: departed-user handoff for personal containers holding Copilot Pages, Copilot Notebooks and My workspace",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "3 blocking findings (claims 35, 62, 64)"
+    ]
+  },
+  "counts": {
+    "claims": 68,
+    "confirmed": 63,
+    "unconfirmed": 1,
+    "contradicted": 4,
+    "blocker": 3,
+    "major": 1,
+    "minor": 7
+  },
+  "summary": "Hold: the risk rationale says content is permanently deleted when the initial retention period ends, although the page also documents a subsequent recoverable recycle-bin period. The Purview retention location presented as an open question is already documented. The listed administration paths and commands check out, but Microsoft's storage pages disagree about whether this workflow covers all or only legacy Copilot Pages and Notebooks.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap associates this change with Microsoft 365 app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365 app\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-07-06T23:00:50.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-07-06T23:00:50\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap describes notification and temporary access for other employees or administrators before deletion policies take effect.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Notify and provide temporary access to other employees or administrators to save important data before deletion policies take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Scope: Content covered",
+      "type": "behaviour",
+      "claim": "A user's single user-owned SharePoint Embedded container holds their Copilot Pages, Copilot Notebooks and Loop My workspace.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "User-owned: A single container per user that holds their Copilot Pages, Copilot Notebooks, and Loop My workspace content.",
+      "severity": "minor",
+      "fix": "Add this qualification to Scope and narrow the title, summary and storage references to content in user-owned containers: 'Microsoft's grant-access and Loop storage pages describe the shared container without a legacy qualification. Its Copilot Pages and Notebooks storage page instead says content created before November 2025 remains in SharePoint Embedded, while newer content is stored in OneDrive for Business. This briefing covers the SharePoint Embedded container workflow.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage alongside https://learn.microsoft.com/microsoft-365/loop/grant-access; do not silently choose between them."
+    },
+    {
+      "n": 11,
+      "where": "What's changing: SharePoint Embedded explanation",
+      "type": "behaviour",
+      "claim": "SharePoint Embedded provides app-managed file storage rather than a conventional site experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/embedded/overview#key-concepts-in-60-seconds",
+      "quote": "Think of a container as an API-only document library.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/sharepoint/dev/embedded/overview to sources for the parenthetical explanation of SharePoint Embedded."
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope: Trigger; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Account deletion starts the container's lifecycle of configurable active retention, recycle-bin retention and eventual permanent deletion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "after the user account is deleted, the container stays active for a configurable retention period, moves to the recycle bin for a period, and is then permanently deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Why it matters; controls[2].note; rationale: risk",
+      "type": "behaviour",
+      "claim": "User-owned containers do not receive automatic access delegation or notification at departure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "A user-owned container has no automatic delegation or notification, so the IT admin completes that one step manually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: OneDrive comparison; Why it matters",
+      "type": "behaviour",
+      "claim": "OneDrive automatically delegates access to a departed user's manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "OneDrive automatically delegates access to the user's manager and emails them.",
+      "severity": "minor",
+      "fix": "Qualify the comparison: 'By default, OneDrive delegates access and sends notification emails to the configured manager; if access delegation is disabled or neither a manager nor secondary owner is configured, nobody receives automatic access or notification.' The detailed conditions are in the already-cited https://learn.microsoft.com/sharepoint/retention-and-deletion."
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Why it matters: OneDrive reminder emails",
+      "type": "behaviour",
+      "claim": "OneDrive sends an access notification and a deletion reminder to the configured manager or secondary owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "Seven days before the OneDrive retention period expires, a second email is sent to the manager or secondary owner as a reminder that the OneDrive will be deleted in seven days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing: preserve-content option",
+      "type": "behaviour",
+      "claim": "The preservation handoff consists of adding a custodian as an owner and sending the container link so they can copy content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "Add a custodian as an owner, then notify them with the container link so they can copy what needs to be kept before the container is deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Administrators can permanently transfer the entire user-owned container to another user with PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "Permanently transfer the entire container to a different user with the SharePoint Embedded principal owner transfer capability in PowerShell, which is supported only for user-owned containers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[3].note; Governance controls: principal owner transfer",
+      "type": "behaviour",
+      "claim": "Principal owner transfer resets the deletion schedule to the new owner's account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "The new user becomes the principal owner, which resets the deletion schedule to their account and removes the container from the previous owner's schedule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: OneDrive ownership comparison",
+      "type": "behaviour",
+      "claim": "OneDrive does not support this ownership reassignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "Reassign the container to a new owner (not available for OneDrive).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Links to the original container stop working after deletion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "Links to the original container stop working after deletion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Adding a custodian as an owner grants access to all content in the container.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "Adding an owner grants access to all content in the container but doesn't change the principal owner",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Personal container content is private by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-storage",
+      "quote": "This personal content is private by default, allowing users to work without forced sharing or coauthoring, similar to OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Administrators can revoke custodian access by removing additional owners.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "You can revoke access at any time by removing the additional owners.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot Notebook chat conversations are not stored in the container.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "| Chat conversations | Not stored in the container | Can't be preserved or copied |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Notebook chat conversations cannot be preserved or copied through the documented custodian workflow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "| Chat conversations | Not stored in the container | Can't be preserved or copied |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure: 'lost whatever the custodian does'",
+      "type": "behaviour",
+      "claim": "Notebook chat conversations are inevitably lost regardless of what the custodian does.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Copilot Notebook chat conversations departed user principal owner transfer preserved retention'. Read grant-access and Purview retention-policies-copilot excerpts; inability to copy through this workflow does not establish inevitable loss under every preservation mechanism.",
+      "severity": "major",
+      "fix": "Remove 'so they are lost whatever the custodian does'. Use 'Copilot Notebook chat conversations are not stored in the container and cannot be preserved or copied through this custodian workflow.' In the manager guidance, replace 'cannot be kept' with 'cannot be copied through this workflow'."
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The documented notebook copying workflow has no bulk transfer operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "There's no bulk workflow for transferring a Copilot Notebook to a new owner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Re-creating a notebook through the custodian workflow requires manual copying and re-creation of references, sharing and custom instructions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "To re-create a notebook, the new owner works through the content manually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Not covered",
+      "type": "behaviour",
+      "claim": "Referenced files remain in their source locations and are not deleted with the container.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "Referenced files (items with a hyperlink overlay in the References section) are stored in their original location and aren't deleted when the container is deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Risk assessment: Security & identity; Scope: Roles",
+      "type": "role",
+      "claim": "The SharePoint Embedded Administrator role permits adding custodians to containers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spocontaineruser",
+      "quote": "You must be a SharePoint Embedded Administrator to run this cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[4].note; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "SharePoint Embedded Administrators and Global Administrators can manage and restore containers in the admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/embedded/concepts/admin-exp/consuming-tenant-admin/ctaux",
+      "quote": "To manage SharePoint Embedded containers, assign the SharePoint Embedded Administrator role. A Global Administrator can also perform these tasks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].note; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The principal-owner-transfer cmdlet requires the SharePoint Embedded Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spocontainer",
+      "quote": "You must be a SharePoint Embedded Administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[4].note; Scope: Roles",
+      "type": "role",
+      "claim": "The restore cmdlet reference requires at least a SharePoint Online Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/restore-spodeletedcontainer",
+      "quote": "You must be at least a SharePoint Online Administrator to run this cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The workflow page's prerequisites name the SharePoint Embedded administrator role and SharePoint admin center access, but no licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "Prerequisites: SharePoint Embedded administrator role; Access to the SharePoint admin center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Copilot Pages require a OneDrive licence and an active OneDrive site.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Users need a OneDrive license and an active OneDrive site. If a OneDrive site exists and the license is later removed, Copilot Pages continue to work.",
+      "severity": "blocker",
+      "fix": "Append the source's qualification in licensing notes and the licence paragraph: 'If a OneDrive site exists and the licence is later removed, Copilot Pages continue to work.'"
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Copilot Notebooks require a Microsoft Copilot or Copilot Chat licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Users need the Microsoft Copilot or Copilot Chat license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "Licensing is unknown for this workflow, although the content's product-level requirements are published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+      "quote": "Users need a OneDrive license and an active OneDrive site. Users need the Microsoft Copilot or Copilot Chat license.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included' under the standard's rule for a new control inside licensed products. Keep the published OneDrive and Microsoft Copilot or Copilot Chat content requirements, and narrow the gap to 'The grant-access prerequisites do not name a workflow-specific licence.' Use that narrower sentence in the cost rationale too; do not claim that administrators require the content creators' licences."
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter specific to the departed-user workflow is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Loop departed user grant access workflow licensing billing meter SharePoint Embedded'. Read grant-access, cpcn-storage, loop-storage and billing-meters excerpts; Loop quota management is distinguished from developer PAYG, and admin PowerShell transactions aren't application transactions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Indirect costs; rationale: cost",
+      "type": "cost",
+      "claim": "Retained user-owned SharePoint Embedded container content consumes the organisation's SharePoint storage quota.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage",
+      "quote": "All legacy Copilot Pages and legacy Copilot Notebooks count against your organization's SharePoint storage quota.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The retention control is at SharePoint admin center > Settings > Retention > Days to retain files a deleted user's OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/set-retention",
+      "quote": "Go to Settings in the new SharePoint admin center. Select the Retention setting. Enter a value from 30 through 3650 in the Days to retain files a deleted user's OneDrive box.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOTenant -OrphanedPersonalSitesRetentionPeriod <int32> configures the retention period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "See Set the OneDrive retention for deleted users or by using the PowerShell cmdlet Set-SPOTenant -OrphanedPersonalSitesRetentionPeriod <int32>.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The retention setting accepts 30 through 3650 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/set-retention",
+      "quote": "Enter a value from 30 through 3650 in the Days to retain files a deleted user's OneDrive box.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].note; Governance controls table",
+      "type": "default",
+      "claim": "The default retention period is 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+      "quote": "The default retention period for OneDrive is also 30 days, but you can change this in the SharePoint admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].note; What's changing; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "A single retention control governs both OneDrive and user-owned containers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "A single control governs both OneDrive and user-owned containers, so the configured retention period applies the same lifetime to both",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Custodian access is added at SharePoint admin center > SharePoint Embedded > Active containers > container > Membership > Add owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "Expand SharePoint Embedded, and then select Active containers. Select the container. In the container details panel, on the Membership tab, select Add owner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].api; Governance controls table; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Add-SPOContainerUser -ContainerId <ContainerId> -LoginName <UserPrincipalName> -Role Owner adds a container owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spocontaineruser",
+      "quote": "Add-SPOContainerUser [-ContainerId] <String> -LoginName <String> -Role <String>. Accepted values: Owner, Reader, Writer, Manager. The user's login name to assign to the container. This is the User Principal Name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].note; Scope: Content covered",
+      "type": "admin-path",
+      "claim": "The relevant containers can be found using the Application name: Loop filter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "Copilot Pages, Copilot Notebooks, and Loop workspace containers all appear under Application name: Loop",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Content covered",
+      "type": "behaviour",
+      "claim": "The container may be named Pages or My workspace depending on which app the user visited first.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "The user-owned container might be named \"Pages\" or \"My workspace\" depending on whether the user visited the Microsoft Copilot app or the Loop app first.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].ui; controls[2].api; Governance controls: Enable access delegation",
+      "type": "absence",
+      "claim": "Neither a UI nor an API for built-in automatic manager delegation and departure notification is documented for user-owned containers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Loop user-owned containers automatic access delegation manager notification PowerShell Graph'. Read grant-access, retention-and-deletion and spe-management excerpts; the documented OneDrive delegation differs from containers' manual grant and notification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No admin-center path is documented for transferring a container's principal owner.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint Embedded principal owner transfer UI admin center user-owned container'. Read ctaux, grant-access, Set-SPOContainer and Graph transferPrincipalOwnership excerpts; membership role reassignment is distinct from principal owner transfer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[3].api; Governance controls table; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Set-SPOContainer -Identity <ContainerId> -CurrentPrincipalOwner <current owner> -NewPrincipalOwner <new owner> transfers the principal owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spocontainer",
+      "quote": "PrincipalOwnerTransfer: Set-SPOContainer [-Identity] <SPOContainerPipeBind> -CurrentPrincipalOwner <String> -NewPrincipalOwner <String>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[3].note; Governance controls: principal owner transfer",
+      "type": "applicability",
+      "claim": "Principal owner transfer is supported only for user-owned containers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spocontainer",
+      "quote": "The principal owner transfer operation is supported only for containers that are user-owned. Attempting to perform this operation on non user-owned containers will result in an error.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[4].ui; Governance controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Recovery is at SharePoint admin center > SharePoint Embedded > Deleted containers > container > Restore.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/embedded/concepts/admin-exp/consuming-tenant-admin/ctaux",
+      "quote": "In the left navigation, expand SharePoint Embedded. Open Deleted containers. Select the container. Select Restore.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "Restore-SPODeletedContainer -Identity <ContainerId> restores a deleted container.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/restore-spodeletedcontainer",
+      "quote": "Restore-SPODeletedContainer [-Identity] <SPOContainerPipeBind>. Use this parameter to specify the ContainerId of the deleted container to be restored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[4].governs; Governance controls; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Deleted containers are purged after 93 days unless retention policies change the outcome.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/embedded/concepts/admin-exp/consuming-tenant-admin/ctaux",
+      "quote": "Deleted containers are permanently purged after 93 days unless a retention policy changes the outcome.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls: adding an owner",
+      "type": "behaviour",
+      "claim": "Adding an owner leaves the principal owner and the associated deletion schedule unchanged.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "Adding an owner grants access to all content in the container but doesn't change the principal owner—the user the container belongs to. When the principal owner's account is deleted, the container is scheduled for deletion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "front matter: defaultState; Why it matters: 'nothing is handed over'",
+      "type": "default",
+      "claim": "The handoff control is admin-opt-in: an administrator must assign a custodian or transfer ownership before someone receives the handoff.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "A user-owned container has no automatic delegation or notification, so the IT admin completes that one step manually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: Indirect costs; Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft suggests PowerShell access grants and Power Automate notifications for large organisations, and an offboarding checklist for smaller ones.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "Large organizations can automate this step by using PowerShell to grant access and Power Automate to send the notification; smaller organizations should add it to their offboarding checklist.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft supplies a departure notification template using the Container Redirect URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "User departure (user-owned containers): Use this template when a user left the organization and their container is scheduled for deletion:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Remove-SPOContainerUser can remove a custodian from a container.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/embedded/admin/manage-containers-powershell",
+      "quote": "Remove-SPOContainerUser -ContainerId <ContainerId> -LoginName <UserPrincipalName>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: preservation alternatives",
+      "type": "applicability",
+      "claim": "Microsoft lists Purview export, Graph API export and container retention policies as preservation options before departure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
+      "quote": "To preserve content before departure, export it using Purview or the Graph API, or add the container to a retention policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "rationale: risk; Why it matters; What's changing; Governance controls",
+      "type": "consistency",
+      "claim": "The page says permanent deletion occurs at the end of the initial OneDrive retention period while also describing a subsequent recoverable recycle-bin period.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "rationale: 'permanently deleted at the end of the OneDrive retention period'; What's changing: 'moves to the recycle bin, and is then permanently deleted'; Governance controls: 'deleted containers are purged after 93 days unless a retention policy changes the outcome'.",
+      "severity": "blocker",
+      "fix": "Replace the risk rationale with 'Medium. A departed user's personal container has no automatic manager access or notification. Without preservation or reassignment, it moves to the recycle bin after the configured retention period and is permanently purged after 93 days unless a retention policy changes the outcome.' In Why it matters, replace the permanent-deletion-at-retention-expiry wording with 'Microsoft warns that the manual handoff is easy to miss. After the configured retention period the container enters the recycle bin; it is permanently purged after 93 days unless a retention policy changes the outcome.' These stages are documented at https://learn.microsoft.com/microsoft-365/loop/grant-access and https://learn.microsoft.com/sharepoint/dev/embedded/concepts/admin-exp/consuming-tenant-admin/ctaux."
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist tells administrators to remove custodian owners, but the controls table has no removal row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "After rollout: 'Remove custodian owners from containers once copying is finished, using the Membership tab or Remove-SPOContainerUser.' The table documents custodian grants, not removal.",
+      "severity": "minor",
+      "fix": "The After rollout custodian-removal step has no corresponding table row. Do not add a new row during correction; remove this checklist bullet, leaving the already-supported revocation advice in Risk assessment."
+    },
+    {
+      "n": 64,
+      "where": "Open questions: Purview retention-policy location",
+      "type": "absence",
+      "claim": "Which Purview retention-policy location covers a user-owned Loop container remains an open documentation question.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
+      "quote": "Retention policies from Microsoft Purview Data Lifecycle Management configured for all SharePoint sites are enforced for all Copilot Pages and Copilot Notebooks.",
+      "severity": "blocker",
+      "fix": "Replace the retention-location question with 'Microsoft documents retention policies configured for All SharePoint Sites as covering these containers.' Remove the question about whether a OneDrive-only policy extends to a SharePoint Embedded container; the documented scope for containers is SharePoint sites, not the user's OneDrive. The already-cited https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary states the scope, and https://learn.microsoft.com/microsoft-365/loop/purview-management explicitly includes user-, group- and tenant-owned containers."
+    },
+    {
+      "n": 65,
+      "where": "Scope: Not covered",
+      "type": "applicability",
+      "claim": "Tenant-owned and group-owned shared Loop workspaces have lifecycles distinct from the user-owned departure workflow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/loop-storage",
+      "quote": "If all owners leave the company, the workspace becomes ownerless, remains in the tenant, and isn't automatically deleted. The Microsoft 365 Group permissions and manages the lifetime of group-owned shared Loop workspaces",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Preserving content through the custodian copying workflow uses copying rather than moving files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+      "quote": "| Content transfer | Move or copy files | Copy files |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Why it matters: AI-generated work",
+      "type": "behaviour",
+      "claim": "Users can keep Copilot-generated work in Copilot Pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#may-13,-2025",
+      "quote": "With Pages, users can turn Copilot responses into something durable with a side-by-side page where users can edit and share with others to collaborate.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes to sources for the statement about keeping AI-generated work in Copilot Pages."
+    },
+    {
+      "n": 68,
+      "where": "Why it matters: AI-generated work",
+      "type": "behaviour",
+      "claim": "Users can organise generated content in Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#october-27,-2026",
+      "quote": "Copilot Notebooks in the Microsoft Copilot app (iOS) now lets users organize related chats, output creations, and references into a persistent AI workspace.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-365/copilot/release-notes to sources for the statement about keeping AI-generated work in Copilot Notebooks."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T07:04:35.318Z",
+    "summary": {
+      "links": 13,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/loop-storage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-storage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/dev/embedded/admin/manage-containers-powershell",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=421612",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/set-retention",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spocontaineruser",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spocontainer",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/dev/embedded/concepts/admin-exp/consuming-tenant-admin/ctaux",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/restore-spodeletedcontainer",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "How long a deleted user's OneDrive and user-owned Loop container stay before deletion",
+        "docs": "https://learn.microsoft.com/sharepoint/set-retention",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Retention",
+          "Days to retain files a deleted user's OneDrive"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "How long a deleted user's OneDrive and user-owned Loop container stay before deletion",
+        "docs": "https://learn.microsoft.com/sharepoint/retention-and-deletion",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Custodian access to a departed user's personal container",
+        "docs": "https://learn.microsoft.com/microsoft-365/loop/grant-access",
+        "reachable": true,
+        "segments": [
+          "SharePoint Embedded",
+          "Active containers",
+          "container",
+          "Membership",
+          "Add owner"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Custodian access to a departed user's personal container",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spocontaineruser",
+        "reachable": true,
+        "token": "Add-SPOContainerUser",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Permanent reassignment of a user-owned container to a new principal owner",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spocontainer",
+        "reachable": true,
+        "token": "Set-SPOContainer",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Recovery of a deleted container during the 93-day recycle bin period",
+        "docs": "https://learn.microsoft.com/sharepoint/dev/embedded/concepts/admin-exp/consuming-tenant-admin/ctaux",
+        "reachable": true,
+        "segments": [
+          "SharePoint Embedded",
+          "Deleted containers",
+          "container",
+          "Restore"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Recovery of a deleted container during the 93-day recycle bin period",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/restore-spodeletedcontainer",
+        "reachable": true,
+        "token": "Restore-SPODeletedContainer",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

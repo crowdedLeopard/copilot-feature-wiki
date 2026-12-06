@@ -31,6 +31,9 @@ sources:
   - title: "Meetings and events feature and capacity comparison"
     url: "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison"
     kind: "learn"
+  - title: "Limits and specifications for Microsoft Teams"
+    url: "https://learn.microsoft.com/microsoftteams/limits-specifications-teams"
+    kind: "learn"
   - title: "Teams settings and policies reference"
     url: "https://learn.microsoft.com/microsoftteams/settings-policies-reference"
     kind: "learn"
@@ -42,6 +45,9 @@ sources:
     kind: "learn"
   - title: "Manage meeting and events policies in Microsoft Teams"
     url: "https://learn.microsoft.com/microsoftteams/meeting-policies-overview"
+    kind: "learn"
+  - title: "Get-CsTeamsMeetingPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsmeetingpolicy"
     kind: "learn"
   - title: "Whether users with the meeting policy can use breakout rooms (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
@@ -71,26 +77,30 @@ changes:
     note: "New briefing: breakout rooms in Teams meetings rise from 300 to 1,000 attendees, on by default under the PowerShell-only AllowBreakoutRooms policy."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 45 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: the policy check now uses Get-CsTeamsMeetingPolicy rather than Set-CsTeamsMeetingPolicy; removed an unsupported autonomy statement; added the Limits and specifications page's wording on the 1,000-attendee limit."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 43
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "5ca9db7948e125e9bdac2437c69caae7"
+  claims: 46
+  confirmed: 46
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "b1dd49cc5ebfd8c3ceebeeadcddc82bf"
 ---
 
 ## What's changing
 
 Breakout rooms in Microsoft Teams meetings now work in meetings with up to 1,000 attendees. Microsoft's notice MC1330891 gives the previous limit as 300 attendees and says organisers can create up to 100 breakout rooms per meeting, so they no longer need to keep a meeting small to use breakout rooms.
 
-The notice says the feature is enabled by default and respects existing Teams meeting policies, and that there is no change to the breakout room experience for meetings under the previous 300-attendee limit. Microsoft's [Meetings and events feature and capacity comparison](https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison) page now reads: "Users can use breakout rooms in meetings and events with up to 1,000 attendees. If the number of attendees increases to above 1,000, breakout rooms aren't supported."
+The notice says the feature is enabled by default and respects existing Teams meeting policies, and that there is no change to the breakout room experience for meetings under the previous 300-attendee limit. Microsoft's [Meetings and events feature and capacity comparison](https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison) page now reads: "Users can use breakout rooms in meetings and events with up to 1,000 attendees. If the number of attendees increases to above 1,000, breakout rooms aren't supported." The [Limits and specifications for Microsoft Teams](https://learn.microsoft.com/microsoftteams/limits-specifications-teams) page additionally says that creating breakout rooms automatically limits meeting or event attendance to 1,000; Microsoft describes the threshold differently on these two pages.
 
 The roadmap item is **Rolling out** with a target of July CY2026, for General Availability and Targeted Release, on Desktop and Mac, in Worldwide, GCC, GCC High and DoD. MC1330891 (updated 3 November 2026) gives a later window: Targeted Release from early July 2026 to late July 2026, and General Availability (Worldwide, GCC, GCCH and DoD) from mid-August 2026 (previously July), expected to complete by end of November 2026 (previously end of October). The notice sets no act-by date.
 
@@ -109,7 +119,7 @@ The support load is in the edge cases. Breakout rooms stop being supported once 
 - No change described: MC1330891 says the feature respects existing Teams meeting policies and describes no new access path.
 
 **Autonomy & actions**
-- No change: breakout rooms are created and run by the organiser; nothing acts on its own.
+- No change: breakout rooms are created and run by the organiser.
 
 **Change & support**
 - Organisers of meetings that grow past 1,000 attendees lose breakout room support, per the comparison page footnote. Tell them before large sessions.
@@ -132,7 +142,7 @@ The support load is in the edge cases. Breakout rooms stop being supported once 
 ## Governance guidance
 
 ### Before rollout
-- Check the `AllowBreakoutRooms` value in the meeting policies assigned to organisers who run large meetings, using Set-CsTeamsMeetingPolicy, since the larger capacity follows existing meeting policies.
+- Check the `AllowBreakoutRooms` value in the meeting policies assigned to organisers who run large meetings, using [`Get-CsTeamsMeetingPolicy -Identity <policy name>`](https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsmeetingpolicy), since the larger capacity follows existing meeting policies.
 - Update internal guidance and training material that reference the 300-attendee breakout room limit, as MC1330891 suggests.
 - Tell meeting organisers and training owners about the 1,000-attendee and 100-room limits.
 
@@ -170,11 +180,8 @@ cost: Low. Breakout rooms are part of Teams meetings, which the Teams service de
 impact: Medium. Organisers and trainers who run meetings of more than 300 people notice; meetings under the previous 300-attendee limit see no change to the breakout room experience.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing in breakout rooms acts on its own. | Found: Searched: 'Teams breakout rooms created managed organizer automatic room timer capacity increase 1000'; read Plan for Teams meetings and excerpts from archived release notes and ACS breakout rooms. Sources document user controls and configured automation, not this blanket assertion. | Fix: Remove '; nothing acts on its own', leaving 'Breakout rooms are created and run by the organiser.'
-- [contradicted, blocker] Governance guidance: Before rollout, first bullet / command: Administrators can check the AllowBreakoutRooms value using Set-CsTeamsMeetingPolicy. | Found: The Get-CsTeamsMeetingPolicy cmdlet enables you to return information about all the meeting policies that have been configured for use in your organization. | Fix: Replace the first checklist bullet with 'Check the AllowBreakoutRooms value in the meeting policies assigned to organisers who run large meetings, using Get-CsTeamsMeetingPolicy -Identity <policy name>, since the larger capacity follows existing meeting policies.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsmeetingpolicy. Keep the controls table's Set command unchanged: it correctly disables the feature. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsmeetingpolicy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Why it matters; Risk assessment; Scope; Governance guidance / behaviour: The comparison page says breakout rooms are not supported when attendee numbers exceed 1,000. | Found: Users can use breakout rooms in meetings and events with up to 1,000 attendees. If the number of attendees increases to above 1,000, breakout rooms aren't supported. | Fix: After the comparison-page quotation, add: 'The Limits and specifications for Microsoft Teams page additionally says that creating breakout rooms automatically limits meeting or event attendance to 1,000; Microsoft describes the threshold differently on these two pages.' Cite https://learn.microsoft.com/microsoftteams/limits-specifications-teams. Its text is: 'Additionally, creating breakout rooms in a meeting or event automatically limits the number of attendees to 1,000.' | Source: https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison
+- [supported, minor] Open questions / absence: The cmdlet reference does not say whether AllowBreakoutRooms is applied per organiser or per participant. | Found: Searched: AllowBreakoutRooms per organizer per participant policy implementation. Read Set-CsTeamsMeetingPolicy's parameter text; it does not specify this. However, utcm-teams-resources says the setting governs meetings created by users with this policy. | Fix: Replace the question and its following sentence with: 'Microsoft's Teams resource reference says AllowBreakoutRooms determines whether meetings created by users with this policy can use breakout rooms.' Cite https://learn.microsoft.com/graph/utcm-teams-resources#meetingpolicy-resource-type, which states: 'Determines whether or not meetings created by users with this policy are able to utilize the Breakout Rooms feature.'
 -->

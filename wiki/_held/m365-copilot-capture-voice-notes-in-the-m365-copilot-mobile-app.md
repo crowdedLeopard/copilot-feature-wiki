@@ -95,18 +95,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-06"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 51
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "d1f80fa05439a89baae8587e52c3656f"
 ---
 
@@ -197,4 +199,10 @@ Licence assignment requires at least the License Administrator or User Administr
 risk: Medium. The feature turns spoken offline discussions into structured, searchable content, and Microsoft has not yet published where voice-note recordings and feature-specific saved artifacts are kept or which controls cover them.
 cost: Medium. Voice notes require the Microsoft 365 Copilot entitlement, available through an add-on or Microsoft 365 E7. Tenants that already hold the required entitlement mainly face licence-assignment and communication time; no separate voice-notes price or meter is published.
 impact: Medium. Licensed users on Android and iOS notice it, and the roadmap record does not say whether it arrives for them automatically or by choice.
+-->
+
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing / licensing: Microsoft's Copilot requirements page says users need a Microsoft Copilot licence and a qualifying prerequisite licence. | Found: Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the requirements-page clause with: "Microsoft's Copilot requirements page says users need a Microsoft Copilot licence, which can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot." Keep the service-description statement separately attributed to that page. The current requirements and licence-options pages explicitly allow purchase without a qualifying subscription: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements and https://learn.microsoft.com/copilot/plan/copilot-license-options. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 -->

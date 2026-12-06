@@ -1,0 +1,549 @@
+{
+  "slug": "outlook-support-for-storing-s-mime-certificates-in-contacts-in-new-outlook",
+  "roadmapId": 518288,
+  "title": "Outlook: store S/MIME encryption certificates on contacts in new Outlook for Windows",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 26: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page",
+    "claim 27: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "2 blocking findings (claims 10, 40)"
+    ]
+  },
+  "counts": {
+    "claims": 41,
+    "confirmed": 36,
+    "unconfirmed": 3,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 1,
+    "minor": 5
+  },
+  "summary": "Hold: the licensing guidance omits the documented desktop-app licensing condition for several listed plans. The page also dismisses the certificate-authority collection as a control over this feature even though Microsoft describes its reach across S/MIME certificates, and several claims about unchanged data access and existing users lack support.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "record",
+      "claim": "New Outlook for Windows allows users to store S/MIME encryption certificates in contact entries.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The new Outlook will now allow users to store S/MIME encryption certificates within their Contacts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Users can use certificates saved on contacts to send S/MIME-encrypted email to those contacts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This enables users to save certificates directly in contact entries and use them to send S/MIME encrypted emails to the contacts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Desktop is the only platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "default",
+      "claim": "This is a user-opt-in capability: users choose to save a certificate and use it for encrypted email.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This enables users to save certificates directly in contact entries and use them to send S/MIME encrypted emails to the contacts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.model and notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Licensing is included in the listed Exchange Online plans, without a qualification about licensing the Windows client.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Connecting an Office 365 E1, Microsoft 365 Business Basic, Microsoft Exchange Online P1 or P2 to Outlook for Windows, classic Outlook for Windows, and Outlook for Mac requires that those applications first be licensed with an account that includes the rights to Microsoft 365 desktop apps.",
+      "severity": "blocker",
+      "fix": "Keep model 'included', but add to the licensing notes and Licence bullet: 'For Office 365 E1, Microsoft 365 Business Basic and Exchange Online Plan 1 or Plan 2, connecting to Outlook for Windows requires the application first to be licensed with an account that includes rights to Microsoft 365 desktop apps.' Cite footnote 8 at https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description."
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Exchange Online service description marks S/MIME available in every compared plan, including the named Business, Enterprise, F3 and standalone plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Encryption of data at rest (BitLocker), Messaging Records Management (MRM), S/MIME, Journaling, eDiscovery content search^3^, Transport rules^4^ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "Nothing specific to licensing certificate storage on contacts is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook storing S/MIME certificates contacts licensing price meter'; opened Exchange Online service description and new Outlook release notes. Found general S/MIME entitlement, not a separate contact-certificate licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook storing S/MIME certificates contacts licensing price meter'; opened Exchange Online service description and new Outlook release notes. Neither documents a contact-certificate meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "S/MIME stands for Secure/Multipurpose Internet Mail Extensions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "S/MIME (Secure/Multipurpose Internet Mail Extensions) is a widely accepted protocol for sending digitally signed and encrypted messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The sender's email client uses the recipient's public certificate to encrypt the message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "The sender's email client uses the recipient's public certificate to encrypt the message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no dedicated page describing storage of S/MIME certificates on contacts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook for Windows save recipient S/MIME certificate contacts external recipients' and 'new Outlook storing S/MIME certificates contacts licensing price meter'; opened release notes and Configure S/MIME. Results document contact fallback, not a dedicated storage procedure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The October 30, 2026 release notes say Outlook checks personal contacts for S/MIME certificates when none is found in the organisation's address list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "## October 30, 2026\nOutlook now checks personal contacts for Secure/Multipurpose Internet Mail Extensions (S/MIME) certificates when it cannot find them in your organization's address list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The October 30, 2026 release notes add LDAP directories for searching contacts and selecting certificates for encrypted email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "## October 30, 2026\nYou can now add Lightweight Directory Access Protocol (LDAP) directories to search contacts and select certificates for encrypted email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The February 28, 2025 new Outlook release notes document support for S/MIME signing and encryption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "## February 28, 2025\nS/MIME (Secure/Multipurpose Internet Mail extensions) signing and encryption is now supported.",
+      "severity": "minor",
+      "fix": "Add: 'The separate Security and compliance in new Outlook for Windows page still labels S/MIME encryption \"Coming soon\", whereas the February 28, 2025 release notes document support.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/security/security-compliance#encrypt-messages."
+    },
+    {
+      "n": 20,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Those February 28, 2025 release notes say new and existing S/MIME configurations work without explicit administrator action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "All new and existing S/MIME configurations work without any explicit action from your administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The documented Exchange Online certificate-distribution route publishes user certificates to on-premises Active Directory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "You publish these certificates to your on-premises Active Directory for distribution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "That directory route synchronises user certificates to Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "Microsoft Entra Connect synchronizes the userCertificate and userSMIMECertificate attributes for each user object for S/MIME signing and encryption of email messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Scope: Prerequisites; Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Each user requires their own certificate issued for signing and encryption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "Each user in your organization requires their own certificate that's issued for the purposes of signing and encryption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Certificates saved on contacts do not come through the organisation's directory publishing process.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'new Outlook for Windows save recipient S/MIME certificate contacts external recipients'; opened Configure S/MIME and release notes. They describe directory publication and personal-contact lookup, not the provenance of every certificate saved on a contact.",
+      "severity": "major",
+      "fix": "Replace the assertions that contact certificates sit outside or do not come through directory publishing with: 'The October 30, 2026 release notes document personal contacts as a fallback when Outlook cannot find a certificate in the organisation's address list.'"
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Users can send S/MIME-encrypted messages to outside contacts with suitable encryption certificates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/security/operating-system-security/data-protection/email-protection",
+      "quote": "When you use Secure/Multipurpose Internet Mail Extensions (S/MIME), you can send encrypted messages to people in your organization and to external contacts who have the right encryption certificates.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/windows/security/operating-system-security/data-protection/email-protection to sources for the external-recipient claim."
+    },
+    {
+      "n": 26,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The change reads no new organisational data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'new Outlook for Windows S/MIME encryption contact certificates no new data only user sends'; opened release notes and read Email protection and Security and compliance excerpts. None states that this change reads no new organisational data.",
+      "severity": "minor",
+      "fix": "Remove 'it reads no new organisational data' from the risk rationale."
+    },
+    {
+      "n": 27,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The change only matters to users who already send S/MIME-encrypted mail.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'new Outlook for Windows S/MIME encryption contact certificates no new data only user sends'; read the roadmap, release notes and Email protection excerpt. They describe S/MIME users and capabilities, not an exclusive restriction to existing senders.",
+      "severity": "minor",
+      "fix": "Replace 'only matters to users who already send S/MIME-encrypted mail' with 'is relevant to users who send S/MIME-encrypted mail'."
+    },
+    {
+      "n": 28,
+      "where": "controls[0]; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No tenant UI or API setting specifically stops storing S/MIME certificates on contacts or using those contact certificates.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook S/MIME certificates contacts disable admin setting Exchange admin center Set-OwaMailboxPolicy'; opened Set-SmimeConfig and Set-OwaMailboxPolicy. No contact-certificate switch; ContactsEnabled is on-premises only and SMimeEnabled is functional only in Exchange Server 2010.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note",
+      "type": "absence",
+      "claim": "Set-SmimeConfig has no contact-related parameter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook S/MIME certificates contacts disable admin setting Exchange admin center Set-OwaMailboxPolicy'; opened Set-SmimeConfig, read its syntax, and searched its full text for 'contact': no match.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "No admin UI is documented for setting the S/MIME certificate-authority collection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Exchange admin center UI SMIMECertificateIssuingCA OWACheckCRLOnSend S/MIME settings'; opened Configure S/MIME and read S/MIME settings for Outlook on the web search excerpt. They document Set-SmimeConfig, not an admin-centre path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].api; Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Set-SmimeConfig -SMIMECertificateIssuingCA ([System.IO.File]::ReadAllBytes('<Path>\\<FileName>')) sets the S/MIME certificate-authority collection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
+      "quote": "The SMIMECertificateIssuingCA parameter specifies the serialized certificate store (SST) that contains the Certificate Authority (CA) signing and intermediate certificate information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].governs and note; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The virtual certificate collection validates S/MIME certificates in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "The virtual certificate collection is responsible for validating S/MIME certificates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note",
+      "type": "applicability",
+      "claim": "The correctly documented certificate-authority collection control is labelled not documented as applying to certificates saved on contacts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "The virtual certificate collection is responsible for validating S/MIME certificates.",
+      "severity": "minor",
+      "fix": "Replace 'Not documented as applying to certificates saved on contacts' with 'Microsoft describes the virtual certificate collection as responsible for validating S/MIME certificates.' This uses the documented general reach without inventing a contact-specific validation sequence."
+    },
+    {
+      "n": 34,
+      "where": "controls[2].ui",
+      "type": "absence",
+      "claim": "No admin UI is documented for OWACheckCRLOnSend.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Exchange admin center UI SMIMECertificateIssuingCA OWACheckCRLOnSend S/MIME settings'; opened Configure S/MIME and Set-SmimeConfig and read S/MIME settings for Outlook on the web excerpt. No admin-centre path for this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].api; Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Set-SmimeConfig -OWACheckCRLOnSend $true prevents signed or encrypted messages being sent when the CRL distribution point is inaccessible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
+      "quote": "$true: When the CRL distribution point is inaccessible, Outlook on the web displays a warning dialog box and prevents signed or encrypted messages from being sent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].note",
+      "type": "default",
+      "claim": "OWACheckCRLOnSend defaults to $false, allowing sending when the CRL distribution point is inaccessible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
+      "quote": "$false: When the CRL distribution point is inaccessible, Outlook on the web allows signed or encrypted messages to be sent. This value is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The OWACheckCRLOnSend parameter description refers to Outlook on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
+      "quote": "The OWACheckCRLOnSend parameter specifies how the certificate revocation list (CRL) check is enforced when an email message is sent in Outlook on the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "Set-SmimeConfig is an organisation-level S/MIME configuration cmdlet for Outlook on the web and new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
+      "quote": "Use the Set-SmimeConfig cmdlet to modify the S/MIME configuration for Outlook on the web (formerly known as Outlook Web App or OWA) and new Outlook for Windows.\n[[-Identity] <OrganizationIdParameter>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly described the revocation check for certificates saved on contacts in new Outlook for Windows.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook contact S/MIME certificates virtual certificate collection revocation OWACheckCRLOnSend'; opened Set-SmimeConfig and release notes. The CRL parameter describes Outlook on the web; no text describes new Outlook's contact-certificate revocation sequence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft has not said whether the certificate-authority collection applies to contact certificates, so the collection should not be treated as a control over this feature.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+      "quote": "The virtual certificate collection is responsible for validating S/MIME certificates.",
+      "severity": "blocker",
+      "fix": "Replace the sentence beginning 'Microsoft has not said whether' with: 'Microsoft describes the virtual certificate collection as responsible for validating S/MIME certificates. The OWACheckCRLOnSend parameter description refers to Outlook on the web and does not explicitly describe revocation checks for certificates saved on contacts in new Outlook for Windows.'"
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Running Set-SmimeConfig requires assigned Exchange permissions, and its reference directs administrators to the cmdlet-permissions lookup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
+      "quote": "You need to be assigned permissions before you can run this cmdlet. ... To find the permissions required to run any cmdlet or parameter in your organization, see Find the permissions required to run any Exchange cmdlet.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T07:04:42.315Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=518288",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/security-and-compliance/smime-exo/configure-smime-exo",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which certificate authorities Exchange Online trusts to validate S/MIME certificates",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-SmimeConfig",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether signed or encrypted mail is blocked when the certificate revocation list cannot be reached",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-SmimeConfig",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

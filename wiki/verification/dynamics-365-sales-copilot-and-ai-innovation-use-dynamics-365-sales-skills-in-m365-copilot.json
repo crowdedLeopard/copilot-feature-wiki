@@ -3,7 +3,7 @@
   "roadmapId": 576850,
   "title": "Dynamics 365 Sales: sales skills in Microsoft 365 Copilot Cowork",
   "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "date": "2026-12-06",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 97,
-    "confirmed": 97,
+    "claims": 90,
+    "confirmed": 90,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 5
+    "minor": 7
   },
-  "summary": "The briefing passes: the roadmap facts, licensing, billing and documented controls are supported, and all cited pages opened successfully despite the earlier rate-limit findings. Minor corrections should complete three admin paths and explicitly report Microsoft's differing descriptions of Sales plugin enablement and its access toggle.",
+  "summary": "The briefing's licensing, billing and control calls remain supported, including the two recently changed Graph references. Minor corrections should complete the administrative paths and distinguish default access from the user-facing plugin state, which Microsoft documents inconsistently.",
   "claims": [
     {
       "n": 1,
@@ -31,7 +31,7 @@
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
@@ -39,10 +39,10 @@
       "n": 2,
       "where": "front matter: targetDate; What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The General Availability target is June CY2026.",
+      "claim": "The roadmap gives a General Availability target of June CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"June CY2026\"",
+      "quote": "\"targetDate\": \"June CY2026\"; \"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "front matter: previewDate; What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The Preview date is May CY2026.",
+      "claim": "The roadmap preview date is May CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"May CY2026\"",
@@ -92,9 +92,9 @@
     },
     {
       "n": 7,
-      "where": "front matter: products; title",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The feature concerns Microsoft Copilot (Microsoft 365) and Dynamics 365 Sales.",
+      "claim": "The roadmap products are Microsoft Copilot (Microsoft 365) and Dynamics 365 Sales.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Sales\"]",
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The roadmap says the Dynamics 365 Sales plugin is installed by default in Copilot Cowork.",
+      "claim": "The roadmap states that the Dynamics 365 Sales plugin is installed by default in Cowork.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The Dynamics 365 Sales plugin is installed by default in Copilot Cowork",
@@ -116,7 +116,7 @@
       "n": 9,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says the plugin is available to all users who have access to Cowork.",
+      "claim": "The roadmap states that the plugin is available to all users who have access to Cowork.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "available to all users who have access to Cowork.",
@@ -127,7 +127,7 @@
       "n": 10,
       "where": "What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The roadmap says the feature is enabled for end users automatically.",
+      "claim": "The roadmap states that the feature is enabled for end users automatically.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enabled for end users automatically",
@@ -136,548 +136,31 @@
     },
     {
       "n": 11,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "The feature is on by default for eligible users without administrator action.",
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "Sellers can use Dynamics 365 Sales skills inside Microsoft 365 Copilot Cowork.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "By default, all eligible users have access unless you configure access restrictions.",
-      "severity": "minor",
-      "fix": "Keep defaultState: on for default administrative availability. Replace 'Administrators who do nothing leave the Sales plugin on for every eligible user' with 'Administrators who do nothing leave Sales plugin access available to eligible users.' Add to Open questions: 'The installation page says the Cowork Sales plugin is visible but turned off by default and users can turn it on, whereas the Cowork plugin administration page says Sales integrations are enabled by default.' Cite https://learn.microsoft.com/microsoft-sales-copilot/install-sales-app, whose Cowork row states 'The Sales plugin is visible after installation but is turned off by default.'"
+      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
+      "quote": "Sales skills in Microsoft Copilot Cowork help you drive better outcomes across your sales organization.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is mixed, combining licence requirements and usage billing.",
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The skills combine Dynamics 365 Sales data with Microsoft 365 emails, meetings and collaboration activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "A Sales Enterprise or Sales Premium license to use the Sales plugin in Copilot Cowork. ... Cowork requires an appropriate license for access and is also billed based on usage.",
+      "quote": "Use Copilot Cowork when you need to orchestrate multi-step tasks that require coordination across your sales data and Microsoft 365 context, including emails, meetings, and collaboration activity.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users and licences; rationales",
-      "type": "licensing",
-      "claim": "The Sales plugin requires a Sales Enterprise or Sales Premium licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "A Sales Enterprise or Sales Premium license to use the Sales plugin in Copilot Cowork.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users and licences",
-      "type": "licensing",
-      "claim": "Sales plugin users also need an appropriate licence to access Microsoft Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "An appropriate license to access Microsoft Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users and licences",
-      "type": "licensing",
-      "claim": "The Cowork plugin administration page requires assigned Microsoft 365 Copilot licences for plugin users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Microsoft 365 Copilot licenses: Users who use Cowork plugins must have Microsoft 365 Copilot licenses assigned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "CRM-agnostic Sales for Cowork skills require an appropriate Microsoft Copilot access licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "For CRM-agnostic sales skills, you need an appropriate license to access Microsoft Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "summary; Why it matters; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Cowork is billed based on usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "Cowork requires an appropriate license for access and is also billed based on usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "cost",
-      "claim": "Cowork usage charges are not part of a fixed licence plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "Charges aren't part of a fixed license plan",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Cowork charges vary based on token usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "they vary based on token usage",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The user prompt affects token usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "token usage, which depends on factors such as the user prompt, task duration, and underlying model.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Task duration affects token usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "token usage, which depends on factors such as the user prompt, task duration, and underlying model.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The underlying model affects token usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "token usage, which depends on factors such as the user prompt, task duration, and underlying model.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Cost and licensing; front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "Cowork usage is measured in credits, supporting the variable cost rating.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-cost",
-      "quote": "When you use usage-based features in Microsoft Copilot, that usage is measured in credits. These features are available in experiences such as Chat, Cowork, Code, and Autopilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The organisation manages the monthly credit limits applying to Cowork usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-cost",
-      "quote": "Your organization manages the monthly credit limits that apply to your usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A credit rate specific to the Sales skills is not stated on the pages read.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Cowork Dynamics 365 Sales skills credit rate pricing token usage. Read Sales skills, Cowork administration, credit usage and returned billing excerpts; none states a Sales-skills-specific rate.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Cowork access uses Microsoft 365 admin center > Copilot > Cost Management > Configuration > Add spending policy > Identity > Select agents and services > Cowork.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
-      "quote": "go to Copilot > Cost Management > Configuration and select + Add spending policy. ... On the Scope user and group step, choose Specific groups ... On the Select agents and services step, select Cowork.",
-      "severity": "minor",
-      "fix": "Replace the path with 'Copilot > Cost Management > Configuration > Add spending policy > Identity > Scope user and group > Specific groups > group > Select agents and services > Cowork'. The omitted target-selection step is documented on the cited Cowork page; Identity is documented by the already-cited https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits."
-    },
-    {
-      "n": 27,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings adds a service to an existing spending policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
-      "quote": "Create a new spendingPolicyServiceSetting object to add a service to an existing spending policy. ... POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b/serviceSettings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The serviceId request-body property can identify Cowork as cowork.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
-      "quote": "serviceId ... The key identifying a governed service category, such as cowork or workIQ. ... Required on create.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "The state request-body property accepts enabled to govern the service under the policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
-      "quote": "state ... Whether the service is governed (enabled) or excluded (disabled). Required on create.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[0].note; Governance controls table",
-      "type": "applicability",
-      "claim": "A service setting has no effect while its parent policy is disabled or provisioning.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
-      "quote": "A service setting has no effect while the parent policy is disabled or provisioning.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].note; controls[1].note; controls[2].note",
-      "type": "command",
-      "claim": "The three printed Graph operations are beta APIs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Cowork credit limits use Microsoft 365 admin center > Copilot > Cost Management > Configuration > Add spending policy > Identity > Select agents and services > Cowork > Set limits and alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits",
-      "quote": "Create and name the policy and then choose Identity as the scope. ... Select agents and services ... Set limits and alerts ... Limited monthly budget",
-      "severity": "minor",
-      "fix": "For the policy-level limit, replace the path with 'Copilot > Cost Management > Configuration > Add spending policy > Identity > Scope user and group > Specific groups > group > Select agents and services > Cowork > Set limits and alerts > Limited monthly budget'. The cited page supplies the budget control; the already-cited https://learn.microsoft.com/copilot/cowork/cowork-admin-governance supplies Scope user and group. The printed path reaches the limits page but omits target selection and stops early."
-    },
-    {
-      "n": 33,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates spending-policy properties.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "Update a spendingPolicy object. ... PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The update operation can set periodLimit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The update operation can set perUserLimit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-      "quote": "The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[1].note; Cost and licensing",
-      "type": "applicability",
-      "claim": "A low credit limit does not prevent initial Cowork access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-access",
-      "quote": "Setting a very low credit limit doesn't prevent access. A user can still open Cowork and start work until the limit is reached.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[1].note; Cost and licensing",
-      "type": "cost",
-      "claim": "Credit consumption and limit enforcement are evaluated asynchronously.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-access",
-      "quote": "Credit consumption and limit enforcement are evaluated asynchronously",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[1].note; Cost and licensing",
-      "type": "cost",
-      "claim": "Users might start additional tasks after reaching a limit before enforcement takes effect.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-access",
-      "quote": "a user might be able to start one or more tasks after their limit is reached before enforcement takes effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[0].governs; Cost and licensing; Governance controls",
-      "type": "applicability",
-      "claim": "A spending policy whose scope includes the user and selects Cowork grants Cowork access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
-      "quote": "Users in the scope of a spending policy that selects Cowork can use Cowork. To remove access for a user, remove them from every spending policy that includes Cowork.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Change & support; Governance controls",
-      "type": "applicability",
-      "claim": "The Cowork agent entry under Agents > All Agents no longer controls Cowork access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
-      "quote": "The Cowork agent entry is still visible under Agents > All Agents, but any configuration on it has no effect on who can use Cowork. Access is granted only through a spending policy that selects Cowork.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "A plugin is blocked through Microsoft 365 admin center > Agents > Tools > plugin > Users > Block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "select Agents > Tools. ... Find the plugin you want to manage and go to the Users tab. ... Select Block: No users in your tenant can access the plugin.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[2].api; Governance controls table; Governance controls prose",
-      "type": "command",
-      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks the identified Copilot package.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[2].note; Governance controls prose",
-      "type": "licensing",
-      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[2].note; Governance controls prose",
-      "type": "applicability",
-      "claim": "Copilot package tools can have AgentConnectors and AgentSkills element types.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/resources/copilotpackage",
-      "quote": "For tools, possible values include AgentConnectors and AgentSkills.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[2].note; Scope: Roles",
-      "type": "role",
-      "claim": "Managing Cowork plugins requires tenant administrator access or the Copilot administrator role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Microsoft 365 admin center access: You must be a tenant administrator, or have the Copilot administrator role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[3].ui; Governance controls table; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Sales plugin access groups use Outlook or Teams Sales > Settings > Tenant > Access settings > Allow access to Dynamics 365 Sales plugins > Who can use this feature? > Set access restrictions > Allow access or Restrict access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Under Tenant, select Access settings. ... Select Allow access to Dynamics 365 Sales plugins. ... In the Dynamics 365 Sales plugins pane ... Who can use this feature? ... Set access restrictions ... Allow access ... Restrict access",
-      "severity": "minor",
-      "fix": "Replace the path with 'Sales > Settings > Tenant > Access settings > Allow access to Dynamics 365 Sales plugins > Dynamics 365 Sales plugins > Who can use this feature? > Set access restrictions > Allow access or Restrict access'. The omitted pane heading is documented on the cited page. The already-cited https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app supports the Sales personal app and Sales > Settings entry."
-    },
-    {
-      "n": 47,
-      "where": "controls[3].note; Scope: Roles",
-      "type": "role",
-      "claim": "The Sales plugin tenant access settings require Global Administrator, Exchange Administrator or Power Platform Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "You must have one of the following Microsoft Entra roles: Global Administrator; Exchange Administrator; Power Platform Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[3].api; Governance controls prose",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no API for the Sales plugin tenant access setting at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dynamics 365 Sales plugins tenant access settings API PowerShell Allow access Cowork security groups; \"Sales\" \"tenant\" \"access settings\" \"API\" \"PowerShell\"; \"Sales plugins\" \"API\" \"settings\". Read access-settings-apps and returned excerpts; no operation for this setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[3].governs; controls[3].note; Governance controls",
-      "type": "applicability",
-      "claim": "Tenant Sales plugin settings control eligible users' access to Sales skills in Cowork.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Dynamics 365 Sales plugins: Manage access to sales skills in Copilot Cowork, Copilot Code, and Microsoft Scout. ... These settings control access only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The Sales plugin tenant access setting does not install apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "They don't install apps, assign licenses, connect to a CRM environment, or grant access to CRM data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[3].note; Governance controls",
-      "type": "licensing",
-      "claim": "The Sales plugin tenant access setting does not assign licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "They don't install apps, assign licenses, connect to a CRM environment, or grant access to CRM data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The Sales plugin tenant access setting does not connect to a CRM environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "They don't install apps, assign licenses, connect to a CRM environment, or grant access to CRM data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[3].note; Risk assessment: Data exposure; Governance controls",
-      "type": "applicability",
-      "claim": "Tenant access settings do not grant CRM data access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Tenant access settings don't grant access to CRM data",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
       "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Tenant access settings do not override licensing, environment or security requirements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Tenant access settings don't grant access to CRM data and don't override licensing, environment, or security requirements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Assigned CRM security roles and privileges determine the records users can access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Users can access only the CRM environments, records, tables, and fields permitted by their assigned security roles and privileges.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[4].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The MCP server environment switch uses Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Allow MCP clients to interact with Dataverse MCP server.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-      "quote": "Select Manage > Environments. ... select Settings. Under Settings, select Product > Features. Scroll down to locate Dataverse Model Context Protocol and make sure Allow MCP clients to interact with Dataverse MCP server is turned on.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[4].note; Scope: Roles",
-      "type": "role",
-      "claim": "Accessing Dataverse MCP server environment settings requires the Power Platform administrator role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-      "quote": "Power Platform administrator role in order to access Dataverse MCP server environment settings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[4].api; Governance controls prose",
-      "type": "absence",
-      "claim": "No API for the Dataverse MCP environment-level server switch is documented at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Dataverse MCP server Allow MCP clients interact Organization table Web API; \"Dataverse MCP\" \"Power Platform API\" settings enable. Read MCP configuration and API excerpts; searched Organization reference for MCP/model context. No server-switch property; client enablement is distinct.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[4].note; Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "Disabling the Dataverse MCP server stops tools and agents that rely on it in the environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-      "quote": "Disabling the Dataverse MCP Server stops all tools and agents that rely on it. Any ongoing development or AI integration testing using MCP is also interrupted.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "Sales skills combine Dynamics 365 Sales data with Microsoft 365 email, meetings, calendars and collaboration context.",
+      "claim": "The described business context also includes calendars.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "By combining customer, opportunity, account, lead, activity, and pipeline information with emails, meetings, calendars, and collaboration signals",
@@ -685,29 +168,95 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn lists 18 packaged sales skills.",
+      "claim": "Sales skills include deal catch-ups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "The following table lists the skills included in the Sales and Sales for Cowork plugins. ... Reconcile my opportunity ... Sales Research Agent ... Segment analysis ... Stage advance readiness ... Team activity coaching ... Team pipeline review",
+      "quote": "Deal catch-up | Quickly understand changes and updates to your deals with a comprehensive summary of what's new.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The packaged sales skills are offered in Sales and Sales for Cowork plugins.",
+      "claim": "Sales skills include pipeline and forecast reviews.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "The following table lists the skills included in the Sales and Sales for Cowork plugins.",
+      "quote": "Team pipeline review | Analyze team pipeline health, velocity, and forecast accuracy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Sales skills include meeting preparation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
+      "quote": "Meeting preparation | Automatically prepare for customer meetings by pulling relevant account, opportunity, and activity context.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Sales skills include outreach drafts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
+      "quote": "Draft outreach | Generate personalized customer communications and outreach templates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Sales skills include competitive strategy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
+      "quote": "Competitive strategy | Analyze competitive threats and develop counter-strategies for your deals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A seller can coordinate sales work in one request.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
+      "quote": "Although the experience is simple for sellers—one request, one result—it is supported by a governed agentic flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn lists 18 skills across the Sales and Sales for Cowork plugins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
+      "quote": "The following table lists the skills included in the Sales and Sales for Cowork plugins. As sales skills continue to evolve, check the Skills section of the plugin page in Cowork for the latest list of packaged skills.",
+      "severity": "minor",
+      "fix": "Replace the sentence's opening with 'The Sales skills page lists 18 skills across two plugins; Microsoft's available-plugins page lists a different, larger Sales for Cowork skill set, so check the plugin's Skills section for its current contents.' Cite https://learn.microsoft.com/copilot/cowork/cowork-available-plugins#role-based-and-industry-plugins, which lists 19 Sales for Cowork skills."
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Cost and licensing; Scope: Users and licences",
+      "type": "behaviour",
+      "claim": "Sales for Cowork is CRM-agnostic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
+      "quote": "Sales for Cowork plugin (CRM-agnostic)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "CRM-agnostic sales skills work with uploaded data.",
@@ -718,65 +267,153 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Sales skills support deal catch-ups.",
+      "n": 23,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The feature is on by default for eligible users without administrator action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "By default, all eligible users have access unless you configure access restrictions.",
+      "severity": "minor",
+      "fix": "Keep defaultState: on for default administrative availability. Replace 'Administrators who do nothing leave the Sales plugin on for every eligible user' with 'Administrators who do nothing leave Sales plugin access available to eligible users.' Add: 'The installation page says the Cowork Sales plugin is visible but turned off by default and users can turn it on, whereas the Cowork plugin administration page says Sales integrations are enabled by default.' Cite https://learn.microsoft.com/microsoft-sales-copilot/install-sales-app."
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing; Scope; rationale: cost and impact",
+      "type": "licensing",
+      "claim": "The Sales plugin requires a Sales Enterprise or Sales Premium licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "Deal catch-up | Quickly understand changes and updates to your deals with a comprehensive summary of what's new.",
+      "quote": "A Sales Enterprise or Sales Premium license to use the Sales plugin in Copilot Cowork.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Sales skills support pipeline and forecast reviews.",
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users and licences",
+      "type": "licensing",
+      "claim": "Sales plugin users also require an appropriate licence to access Microsoft Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "Team pipeline review | Analyze team pipeline health, velocity, and forecast accuracy.",
+      "quote": "An appropriate license to access Microsoft Copilot.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Sales skills support meeting preparation.",
+      "n": 26,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "CRM-agnostic Sales for Cowork skills require an appropriate licence to access Microsoft Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "Meeting preparation | Automatically prepare for customer meetings by pulling relevant account, opportunity, and activity context.",
+      "quote": "For CRM-agnostic sales skills, you need an appropriate license to access Microsoft Copilot.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Sales skills support outreach drafts.",
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users and licences",
+      "type": "licensing",
+      "claim": "The Cowork plugin administration page requires Microsoft 365 Copilot licences assigned to plugin users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "Draft outreach | Generate personalized customer communications and outreach templates.",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "Users who use Cowork plugins must have Microsoft 365 Copilot licenses assigned.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Sales skills support competitive strategy.",
+      "n": 28,
+      "where": "Scope: Users and licences",
+      "type": "licensing",
+      "claim": "Users without a CRM licence can use Sales for Cowork.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "Competitive strategy | Analyze competitive threats and develop counter-strategies for your deals.",
+      "quote": "If you don't have a CRM license, turn on the Sales for Cowork toggle to access CRM-agnostic sales skills.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "What's changing; Open questions",
+      "n": 29,
+      "where": "front matter: cost and licensing.model; summary; Cost and licensing; Why it matters; rationale: cost",
+      "type": "cost",
+      "claim": "Cowork is billed by usage as well as requiring a licence, supporting variable cost and mixed licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
+      "quote": "Cowork requires an appropriate license for access and is also billed based on usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "cost",
+      "claim": "Cowork usage charges are not part of a fixed licence plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
+      "quote": "Charges aren't part of a fixed license plan",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Cowork charges vary with token usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
+      "quote": "they vary based on token usage",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Token usage depends on factors including the prompt, task duration and underlying model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
+      "quote": "token usage, which depends on factors such as the user prompt, task duration, and underlying model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Usage-based Cowork consumption is measured in credits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-cost",
+      "quote": "When you use usage-based features in Microsoft Copilot, that usage is measured in credits. These features are available in experiences such as Chat, Cowork, Code, and Autopilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The organisation manages the monthly credit limits that apply to usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-cost",
+      "quote": "Your organization manages the monthly credit limits that apply to your usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing; rationale: cost; Open questions",
+      "type": "absence",
+      "claim": "A credit rate specific to Sales skills in Cowork is not stated on the referenced pages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Cowork Dynamics 365 Sales skills credit rate pricing. Opened use-copilot-cowork-sales-skills, usage-based-billing-copilot-credits-cost and cowork-admin-governance; no Sales-specific rate. Search also returned Copilot Studio rates, which concern a different product.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing",
       "type": "admin-path",
-      "claim": "Learn tells users to enable the Sales toggle under Customize in Cowork.",
+      "claim": "Users enable Sales through Cowork > Customize > Sales.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
       "quote": "In Microsoft Copilot, select the Cowork tab. ... Select Customize from the left navigation pane. ... Turn on the toggle for Sales to enable the plugin for Dynamics 365 Sales.",
@@ -784,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 37,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Users do not see the Sales option in the plugin list if the plugin is not installed.",
+      "claim": "If the plugin is not installed, the Sales option does not appear in the plugin list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
       "quote": "If the plugin isn't installed, you won't see the Sales option in the plugin list.",
@@ -795,8 +432,19 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "What's changing; Risk assessment: Data exposure; controls[4].governs; rationale: risk",
+      "n": 38,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "The Cowork plugin administration page says Customer Service and Sales integrations are enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "Dynamics 365 Customer Service and Sales integrations are enabled by default",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Risk assessment: Data exposure; Scope: Prerequisites; rationale: risk",
       "type": "applicability",
       "claim": "The Sales plugin uses the Dataverse MCP server to access Dynamics 365 Sales data.",
       "status": "supported",
@@ -806,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 40,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Learn's Sales page says the first sales-specific prompt asks the user to select a Dynamics 365 environment.",
+      "claim": "The first sales-specific prompt asks the user to select a Dynamics 365 environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
       "quote": "When you enter a sales-specific prompt in Cowork for the first time, it prompts you to select the Dynamics 365 environment from which to pull the data.",
@@ -817,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 41,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Cowork remembers the selected environment for future prompts.",
+      "claim": "Cowork remembers the selected environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
       "quote": "Cowork remembers your selection for future prompts.",
@@ -828,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 42,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The Cowork plugin administration page says one available Dynamics 365 environment is selected automatically.",
+      "claim": "Cowork automatically selects an environment when only one is available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
       "quote": "If only one environment is available, Cowork selects it automatically.",
@@ -839,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 43,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Cowork prompts users to choose when multiple Dynamics 365 environments are available.",
+      "claim": "Users select an environment when multiple Dynamics 365 environments are available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
       "quote": "If multiple environments are available, Cowork prompts the user to choose one.",
@@ -850,21 +498,10 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Dynamics 365 plugins use Microsoft Entra ID authentication.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Dynamics 365 plugins (Customer Service, Sales, and ERP) use Microsoft Entra ID authentication",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
+      "n": 44,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn's Sales page says Cowork does not take consequential actions autonomously.",
+      "claim": "The Sales skills page says Cowork does not take consequential actions autonomously.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
       "quote": "Cowork doesn't take any consequential actions autonomously.",
@@ -872,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 78,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance; rationale: risk",
+      "n": 45,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout; rationale: risk",
       "type": "behaviour",
-      "claim": "Learn's Sales page says Cowork asks for confirmation before updating records.",
+      "claim": "The Sales skills page says Cowork asks for confirmation before updating records, sending emails or creating tasks.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
       "quote": "It asks you to confirm before executing any actions such as updating records, sending emails, or creating tasks.",
@@ -883,29 +520,7 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "behaviour",
-      "claim": "Learn's Sales page says Cowork asks for confirmation before sending emails.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "It asks you to confirm before executing any actions such as updating records, sending emails, or creating tasks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Learn's Sales page says Cowork asks for confirmation before creating tasks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "It asks you to confirm before executing any actions such as updating records, sending emails, or creating tasks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
+      "n": 46,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "applicability",
       "claim": "Automated Cowork tasks use the same governance as interactive conversations.",
@@ -916,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 82,
+      "n": 47,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "default",
-      "claim": "Automated tasks ask for approval by default before emailing, posting a message or changing a shared system.",
+      "claim": "Automated tasks request approval by default before emailing, posting messages or changing a shared system.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
       "quote": "By default, Cowork asks the user for approval before an automated task sends an email, posts a message, or changes a shared system.",
@@ -927,7 +542,7 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 48,
       "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
       "type": "behaviour",
       "claim": "Users can pre-authorise actions when creating an automated task.",
@@ -938,120 +553,10 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Learn says Sales skills activity is auditable end to end.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "All activity is auditable from end to end.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Microsoft Purview audit logs capture Copilot activities including Cowork and plugin interactions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Microsoft Purview audit logs capture Copilot activities for your organization, including interactions with Cowork and its plugins. Audit entries appear under Copilot activities in Microsoft Purview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "Scope: Prerequisites; Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "The Sales app must be installed and available for the organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "Ensure that the Sales app is installed and available for your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "Open questions",
-      "type": "behaviour",
-      "claim": "The Sales app is automatically installed for eligible organisations and users based on licensing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "The app includes the Sales plugin for Copilot Cowork and is automatically installed for eligible organizations and users based on their license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "Scope: Prerequisites; Governance guidance: Before rollout; Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "The Sales plugin must not be blocked under Agents > Tools.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "Ensure that the Sales plugin and the Dynamics 365 Sales MCP component aren't blocked in the Microsoft 365 admin center, under Agents > Tools.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
-      "where": "Scope: Prerequisites; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "The Dynamics 365 Sales MCP component must not be blocked under Agents > Tools.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "Ensure that the Sales plugin and the Dynamics 365 Sales MCP component aren't blocked in the Microsoft 365 admin center, under Agents > Tools.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 90,
-      "where": "Scope: Prerequisites",
-      "type": "admin-path",
-      "claim": "Learn's Sales skills page requires the Copilot Cowork, Copilot Code, and Microsoft Scout toggle enabled in Sales agent administrator settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "Ensure that the Copilot Cowork, Copilot Code, and Microsoft Scout toggle is enabled in Sales agent administrator settings.",
-      "severity": "minor",
-      "fix": "Add immediately after the prerequisite: 'The linked access-settings page instead describes this as the toggle in the Dynamics 365 Sales plugins pane under Tenant > Access settings > Allow access to Dynamics 365 Sales plugins.' The differing description is at the already-cited https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps."
-    },
-    {
-      "n": 91,
-      "where": "Governance guidance: At rollout",
-      "type": "date",
-      "claim": "Sales access-setting changes can take up to 15 minutes to take effect.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-      "quote": "Access setting changes can take up to 15 minutes to take effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 92,
-      "where": "Scope: Users and licences",
-      "type": "licensing",
-      "claim": "Users without a CRM licence can use the CRM-agnostic Sales for Cowork plugin.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "If you don't have a CRM license, turn on the Sales for Cowork toggle to access CRM-agnostic sales skills.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 93,
-      "where": "Open questions",
-      "type": "behaviour",
-      "claim": "The Sales app includes the Sales plugin for Copilot Cowork.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "The app includes the Sales plugin for Copilot Cowork",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 94,
+      "n": 49,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Identity and access controls determine what Sales skills users can discover and use.",
+      "claim": "Identity and access controls determine what users can discover and use during Sales skill requests.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
       "quote": "Identity and access controls determine what users can discover and use",
@@ -1059,48 +564,466 @@
       "fix": null
     },
     {
-      "n": 95,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Cowork can orchestrate multi-step sales tasks from one user request.",
+      "n": 50,
+      "where": "Risk assessment: Data exposure; controls[3].note; Governance controls",
+      "type": "applicability",
+      "claim": "Sales tenant access settings do not grant CRM data access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "Use Copilot Cowork when you need to orchestrate multi-step tasks that require coordination across your sales data and Microsoft 365 context ... one request, one result",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "These settings control access only. They don't install apps, assign licenses, connect to a CRM environment, or grant access to CRM data.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 96,
-      "where": "What's changing",
-      "type": "default",
-      "claim": "The Cowork plugin administration page says Dynamics 365 Customer Service and Sales integrations are enabled by default.",
+      "n": 51,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Tenant access settings do not override licensing, environment or security requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Tenant access settings don't grant access to CRM data and don't override licensing, environment, or security requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Assigned Dynamics 365 security roles and privileges determine which CRM records users can access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Users can access only the CRM environments, records, tables, and fields permitted by their assigned security roles and privileges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Dynamics 365 plugins authenticate using Microsoft Entra ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-      "quote": "Dynamics 365 Customer Service and Sales integrations are enabled by default",
+      "quote": "Dynamics 365 plugins (Customer Service, Sales, and ERP) use Microsoft Entra ID authentication",
       "severity": null,
       "fix": null
     },
     {
-      "n": 97,
-      "where": "Scope: Prerequisites; Governance guidance: Before rollout; summary",
-      "type": "applicability",
-      "claim": "The Dataverse MCP server must be enabled for the environment where sellers use the Sales plugin.",
+      "n": 54,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Learn says Sales skill activity is auditable end to end.",
       "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-      "quote": "Ensure that the Dataverse MCP server is enabled for your environment. The Sales plugin in Copilot Cowork uses this server to access your Dynamics 365 Sales data.",
+      "quote": "All activity is auditable from end to end.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Microsoft Purview audit logs record Copilot activities including Cowork and plugin interactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "Microsoft Purview audit logs capture Copilot activities for your organization, including interactions with Cowork and its plugins. Audit entries appear under Copilot activities in Microsoft Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing; Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "A spending policy whose scope includes a user and selects Cowork grants that user Cowork access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-access",
+      "quote": "A user has access to Cowork when a policy's scope includes them (directly through All users, or through a security group) and that policy selects Cowork under Select agents and services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].note; Cost and licensing",
+      "type": "applicability",
+      "claim": "A very low credit limit does not prevent users from starting Cowork work before the limit is reached.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-access",
+      "quote": "Setting a very low credit limit doesn't prevent access. A user can still open Cowork and start work until the limit is reached.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[1].note; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Credit consumption and limit enforcement are asynchronous, allowing additional tasks before enforcement takes effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-access",
+      "quote": "Credit consumption and limit enforcement are evaluated asynchronously, so a user might be able to start one or more tasks after their limit is reached before enforcement takes effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[1].note; Cost and licensing",
+      "type": "applicability",
+      "claim": "Policy scope, rather than a low credit limit, controls access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-access",
+      "quote": "To control access, use policy scope rather than the credit limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "The Cowork agent entry under Agents > All Agents no longer controls Cowork access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+      "quote": "The Cowork agent entry is still visible under Agents > All Agents, but any configuration on it has no effect on who can use Cowork. Access is granted only through a spending policy that selects Cowork.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Cowork access uses Microsoft 365 admin center > Copilot > Cost Management > Configuration > Add spending policy > Identity > Select agents and services > Cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+      "quote": "go to Copilot > Cost Management > Configuration and select + Add spending policy. ... On the Scope user and group step, choose Specific groups ... On the Select agents and services step, select Cowork.",
+      "severity": "minor",
+      "fix": "Replace controls[0].ui.path and its rendered path with 'Copilot > Cost Management > Configuration > Add spending policy > Identity > Scope user and group > Specific groups > group > Select agents and services > Cowork'. The cited page supplies target selection; the already-cited https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits supplies Identity."
+    },
+    {
+      "n": 62,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings adds a service to an existing spending policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
+      "quote": "Create a new spendingPolicyServiceSetting object to add a service to an existing spending policy. ... POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b/serviceSettings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The service setting request body identifies Cowork with serviceId: cowork and governs it with state: enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
+      "quote": "serviceId ... The key identifying a governed service category, such as cowork or workIQ. ... state ... Whether the service is governed (enabled) or excluded (disabled). Required on create.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[0].note; Governance controls table",
+      "type": "applicability",
+      "claim": "A service setting has no effect while its parent policy is disabled or provisioning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
+      "quote": "A service setting has no effect while the parent policy is disabled or provisioning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Cowork credit limits use Microsoft 365 admin center > Copilot > Cost Management > Configuration > Add spending policy > Identity > Select agents and services > Cowork > Set limits and alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits",
+      "quote": "Create and name the policy and then choose Identity as the scope. ... Select agents and services ... Set limits and alerts ... Limited monthly budget",
+      "severity": "minor",
+      "fix": "For the policy-level limit, replace controls[1].ui.path and its rendered path with 'Copilot > Cost Management > Configuration > Add spending policy > Identity > Scope user and group > Specific groups > group > Select agents and services > Cowork > Set limits and alerts > Limited monthly budget'. The already-cited https://learn.microsoft.com/copilot/cowork/cowork-admin-governance supplies Scope user and group. The printed route reaches the limits page but stops early."
+    },
+    {
+      "n": 66,
+      "where": "controls[1].api; controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /beta/copilot/costManagement/spendingPolicies/{id} can update periodLimit or perUserLimit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods. ... PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/3f9e2c1a-0000-0000-0000-00000000c21b",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[2].ui; Governance controls table; Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "A Cowork plugin can be blocked in Microsoft 365 admin center > Agents > Tools > plugin > Users > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "select Agents > Tools. ... Find the plugin you want to manage and go to the Users tab. ... Select Block: No users in your tenant can access the plugin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[2].api; Governance controls table; Governance controls prose",
+      "type": "command",
+      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks the identified Copilot package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[2].note; Governance controls prose",
+      "type": "licensing",
+      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[2].note; Governance controls prose",
+      "type": "applicability",
+      "claim": "Copilot packages include tools with AgentConnectors and AgentSkills element types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/resources/copilotpackage",
+      "quote": "For tools, possible values include AgentConnectors and AgentSkills.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[0].note; controls[1].note; controls[2].note",
+      "type": "availability",
+      "claim": "The three printed Graph operations are beta APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[2].note; Scope: Roles",
+      "type": "role",
+      "claim": "Managing Cowork plugins requires tenant administrator access or the Copilot administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
+      "quote": "Microsoft 365 admin center access: You must be a tenant administrator, or have the Copilot administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[3].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Sales plugin access uses Outlook or Teams Sales > Settings > Tenant > Access settings > Allow access to Dynamics 365 Sales plugins > Who can use this feature? > Set access restrictions > Allow access or Restrict access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Under Tenant, select Access settings. ... Select Allow access to Dynamics 365 Sales plugins. ... In the Dynamics 365 Sales plugins pane ... Who can use this feature? ... Set access restrictions ... Allow access ... Restrict access",
+      "severity": "minor",
+      "fix": "Replace controls[3].ui.path and its rendered path with 'Sales > Settings > Tenant > Access settings > Allow access to Dynamics 365 Sales plugins > Dynamics 365 Sales plugins > Who can use this feature? > Set access restrictions > Allow access or Restrict access'. The omitted pane heading is documented on the cited page; the already-cited https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app supplies the personal app and Sales > Settings entry."
+    },
+    {
+      "n": 74,
+      "where": "controls[3].note; Scope: Roles",
+      "type": "role",
+      "claim": "Managing Sales tenant access requires Global Administrator, Exchange Administrator or Power Platform Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "You must have one of the following Microsoft Entra roles: Global Administrator; Exchange Administrator; Power Platform Administrator",
+      "severity": "minor",
+      "fix": "Keep the stated tenant-access roles. Add to Scope: Roles: 'The administrator-settings entry page additionally says Dynamics 365 administrator settings are visible to users with the System Administrator or System Customizer role, while the tenant-access page lists the Microsoft Entra roles above.' Both pages are already cited: https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app and https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps."
+    },
+    {
+      "n": 75,
+      "where": "controls[3].api; Governance controls prose",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API for the Sales plugin tenant access setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Sales plugins access settings API; Sales plugins access table entity reference; Dynamics 365 Sales plugins tenant access settings API Dataverse table Allow access Cowork. Read access-settings-apps, administrator-settings-sales-app and returned table excerpts; none maps this setting to an API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Dataverse MCP uses Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > Dataverse Model Context Protocol > Allow MCP clients to interact with Dataverse MCP server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
+      "quote": "Select Manage > Environments. ... select Settings. ... select Product > Features. Scroll down to locate Dataverse Model Context Protocol and make sure Allow MCP clients to interact with Dataverse MCP server is turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[4].api; Governance controls prose",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API for the Dataverse MCP environment-wide enablement setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Dataverse MCP server environment Allow MCP clients setting API PowerShell pac admin; Dataverse MCP organization Web API enabled setting; Dataverse MCP Set-TenantSettings pac admin Power Platform API. Read MCP configuration and pac admin excerpts; allowedmcpclient governs clients, not this switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[4].note; Scope: Roles",
+      "type": "role",
+      "claim": "Accessing the Dataverse MCP environment settings requires the Power Platform administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
+      "quote": "Power Platform administrator role in order to access Dataverse MCP server environment settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[4].note; Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Disabling the Dataverse MCP server stops tools and agents that rely on it in the environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
+      "quote": "Disabling the Dataverse MCP Server stops all tools and agents that rely on it. Any ongoing development or AI integration testing using MCP is also interrupted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Scope: Prerequisites",
+      "type": "admin-path",
+      "claim": "The Sales skills page requires the Copilot Cowork, Copilot Code, and Microsoft Scout toggle enabled in Sales agent administrator settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
+      "quote": "Ensure that the Copilot Cowork, Copilot Code, and Microsoft Scout toggle is enabled in Sales agent administrator settings.",
+      "severity": "minor",
+      "fix": "Add immediately after the prerequisite: 'The linked access-settings page instead describes this as the toggle in the Dynamics 365 Sales plugins pane under Tenant > Access settings > Allow access to Dynamics 365 Sales plugins.' The already-cited https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps supplies that description."
+    },
+    {
+      "n": 81,
+      "where": "Scope: Prerequisites; Cost and licensing; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "The Dataverse MCP server must be enabled in the environment used by the Sales plugin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
+      "quote": "Ensure that the Dataverse MCP server is enabled for your environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Scope: Prerequisites; Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "The Sales app must be installed and available to the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
+      "quote": "Ensure that the Sales app is installed and available for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "The Sales app includes the Sales plugin and is automatically installed for eligible organisations and users based on their licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
+      "quote": "The app includes the Sales plugin for Copilot Cowork and is automatically installed for eligible organizations and users based on their license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "The Sales plugin and Dynamics 365 Sales MCP component must not be blocked under Microsoft 365 admin center > Agents > Tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
+      "quote": "Ensure that the Sales plugin and the Dynamics 365 Sales MCP component aren't blocked in the Microsoft 365 admin center, under Agents > Tools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Sales tenant access settings do not install apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "These settings control access only. They don't install apps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "controls[3].note; Governance controls",
+      "type": "applicability",
+      "claim": "Sales tenant access settings do not assign licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "They don't install apps, assign licenses, connect to a CRM environment, or grant access to CRM data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Sales tenant access settings do not connect users to a CRM environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "They don't install apps, assign licenses, connect to a CRM environment, or grant access to CRM data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "controls[3].governs; Governance guidance: Before rollout and At rollout",
+      "type": "applicability",
+      "claim": "Microsoft Entra security groups can restrict access to Dynamics 365 Sales plugins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Set access restrictions: Use Microsoft Entra security groups to control access. ... Allow access: Search for and add security groups whose members can use Dynamics 365 Sales plugins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Access setting changes can take up to 15 minutes to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
+      "quote": "Access setting changes can take up to 15 minutes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Cowork access and Sales plugin access are separate administrative controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+      "quote": "Access is granted only through a spending policy that selects Cowork. ... As an admin, you control which plugins are available, how they're deployed, and who can use them.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T02:11:18.536Z",
+    "at": "2026-12-06T07:04:47.086Z",
     "summary": {
       "links": 15,
-      "unreachable": 13,
+      "unreachable": 0,
       "uiPaths": 5,
-      "uiPathsWithMissingWords": 5,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1111,63 +1034,63 @@
       },
       {
         "url": "https://learn.microsoft.com/dynamics365/sales/use-copilot-cowork-sales-skills",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-sales-copilot/administrator-settings-sales-app",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/cowork/cowork-access",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-copilot-credits-cost",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/resources/spendingpolicyservicesetting",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
@@ -1176,8 +1099,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/resources/copilotpackage",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1186,7 +1109,7 @@
         "side": "ui",
         "governs": "Who can use Cowork at all, through a spending policy that selects Cowork",
         "docs": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot",
           "Cost Management",
@@ -1197,13 +1120,7 @@
           "Cowork"
         ],
         "missing": [
-          "Copilot",
-          "Cost Management",
-          "Configuration",
-          "Add spending policy",
-          "Identity",
-          "Select agents and services",
-          "Cowork"
+          "Identity"
         ]
       },
       {
@@ -1211,16 +1128,16 @@
         "side": "api",
         "governs": "Who can use Cowork at all, through a spending policy that selects Cowork",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/copilot/costManagement",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Credit limits for Cowork usage in a spending policy",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-manage-copilot-credits",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot",
           "Cost Management",
@@ -1231,32 +1148,23 @@
           "Cowork",
           "Set limits and alerts"
         ],
-        "missing": [
-          "Copilot",
-          "Cost Management",
-          "Configuration",
-          "Add spending policy",
-          "Identity",
-          "Select agents and services",
-          "Cowork",
-          "Set limits and alerts"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Credit limits for Cowork usage in a spending policy",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/copilot/costManagement",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether the Sales plugin is available to users in Cowork",
         "docs": "https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Agents",
           "Tools",
@@ -1264,13 +1172,7 @@
           "Users",
           "Block"
         ],
-        "missing": [
-          "Agents",
-          "Tools",
-          "plugin",
-          "Users",
-          "Block"
-        ]
+        "missing": []
       },
       {
         "index": 2,
@@ -1286,7 +1188,7 @@
         "side": "ui",
         "governs": "Which users or groups can access Dynamics 365 Sales plugins in Cowork",
         "docs": "https://learn.microsoft.com/microsoft-sales-copilot/access-settings-apps",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Sales",
           "Settings",
@@ -1297,12 +1199,6 @@
           "Allow access or Restrict access"
         ],
         "missing": [
-          "Sales",
-          "Settings",
-          "Access settings",
-          "Allow access to Dynamics 365 Sales plugins",
-          "Who can use this feature?",
-          "Set access restrictions",
           "Allow access or Restrict access"
         ]
       },
@@ -1311,7 +1207,7 @@
         "side": "ui",
         "governs": "Whether the Dataverse MCP server the Sales plugin uses is on for an environment",
         "docs": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-disable",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
@@ -1321,15 +1217,7 @@
           "Dataverse Model Context Protocol",
           "Allow MCP clients to interact with Dataverse MCP server"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "Settings",
-          "Product",
-          "Features",
-          "Dataverse Model Context Protocol",
-          "Allow MCP clients to interact with Dataverse MCP server"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -1343,6 +1231,12 @@
     },
     {
       "date": "2026-11-23",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

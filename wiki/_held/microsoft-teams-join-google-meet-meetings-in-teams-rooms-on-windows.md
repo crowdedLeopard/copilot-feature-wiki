@@ -43,6 +43,18 @@ sources:
   - title: "Use Booking Attendant logs to investigate resource booking issues"
     url: "https://learn.microsoft.com/troubleshoot/exchange/calendars/use-resource-booking-attendant-logs"
     kind: "learn"
+  - title: "IT Admins - Manage lobby options in Microsoft Teams"
+    url: "https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby"
+    kind: "learn"
+  - title: "Set-CalendarProcessing"
+    url: "https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing"
+    kind: "learn"
+  - title: "Configure Microsoft Teams Rooms Pro Management portal settings"
+    url: "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings"
+    kind: "learn"
+  - title: "Feature permissions in Exchange Online"
+    url: "https://learn.microsoft.com/exchange/permissions-exo/feature-permissions"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-enhanced-media-quality-for-direct-guest-join","microsoft-teams-enhanced-cross-platform-join-via-sip-for-teams-rooms-on-android","microsoft-teams-standard-and-basic-licensed-teams-rooms-on-windows-in-the-pro-management-p"]
 controls:
@@ -85,24 +97,28 @@ changes:
     note: "New briefing: Google Meet Direct Guest Join on Teams Rooms on Windows, with the per-room setting, mailbox change and licensing."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 77 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: DGJ described as WebRTC-based, not browser-based; the Google Meet device join gap narrowed to the undocumented join identity, with Teams lobby policies cited; autonomy bullet now gives only the roadmap's join methods."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 72
-  unconfirmed: 3
+  claims: 66
+  confirmed: 64
+  unconfirmed: 0
   contradicted: 2
-  attempts: 1
-  hash: "d9690f833111192499a045fcb7a04691"
+  attempts: 2
+  hash: "ce4d0f32c58217620b8fcd15f4f8caae"
 ---
 
 ## What's changing
 
-Microsoft Teams Rooms on Windows can now join Google Meet meetings through Direct Guest Join (DGJ), a browser-based (WebRTC) way for a Teams Room to join another platform's meeting as a guest. The roadmap item describes it as two-way: Teams Rooms on Windows devices can join Google Meet meetings, and Google Meet devices can join Teams meetings, with one-click join from the calendar or join by meeting ID. The Teams Rooms release notes include it in the entry for Teams Rooms on Windows version 5.5.129.0 (1/28/2026).
+Microsoft Teams Rooms on Windows can now join Google Meet meetings through Direct Guest Join (DGJ), a WebRTC-based way for a Teams Room to join another platform's meeting as a guest. The roadmap item describes it as two-way: Teams Rooms on Windows devices can join Google Meet meetings, and Google Meet devices can join Teams meetings, with one-click join from the calendar or join by meeting ID. The Teams Rooms release notes include it in the entry for Teams Rooms on Windows version 5.5.129.0 (1/28/2026).
 
 On the room, Google Meet join is a setting that is disabled by default. Microsoft's Third-party meetings on Teams Rooms page lists four steps before a room can join: pick DGJ or SIP join, let the room mailbox process external invites and keep the invite body, make sure no tenant policy blocks the room from reaching the other service, and turn the platform on for the room. If SIP calling is enabled on the room, it uses SIP for enabled third-party meetings and falls back to DGJ only from the calendar join button.
 
@@ -114,7 +130,7 @@ The roadmap item is **Rolling out**, General Availability, with a target of July
 
 For organisations that meet with Google Workspace customers or partners, rooms can now join those meetings directly instead of someone joining from a laptop. That requires changes outside Teams: the room mailbox must accept invites from outside the organisation and keep their body text, and the room must reach Google's service directly over the internet. Each of those widens what the room does, so decide room by room.
 
-If nobody acts, the Teams Rooms side stays off: the Google Meet setting on each room is disabled by default. Microsoft has not stated what governs Google Meet devices joining your Teams meetings, so treat that half as something to confirm.
+If nobody acts, the Teams Rooms side stays off: the Google Meet setting on each room is disabled by default. Microsoft has not documented the join identity used by Google Meet devices; confirm that identity before assessing [Teams meeting join and lobby policies](https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby).
 
 ## Risk assessment
 
@@ -127,7 +143,7 @@ If nobody acts, the Teams Rooms side stays off: the Google Meet setting on each 
 - DGJ connects the room directly to Google's website, and Microsoft asks for firewalls and web filters to allow that traffic without authentication.
 
 **Autonomy & actions**
-- No change: the room joins only when someone selects the join button or enters a meeting ID.
+- The roadmap describes one-click join from the calendar or join by meeting ID.
 
 **Change & support**
 - With SIP calling enabled, join by ID fails for meetings without SIP capabilities; only the calendar join button falls back to DGJ.
@@ -198,13 +214,7 @@ impact: Low. Only people using rooms where an administrator turns on Google Meet
 <!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters / absence: Microsoft has not stated what governs Google Meet devices joining the organisation's Teams meetings. | Found: This is a per-organizer policy. This setting controls which types of participants (except participants dialing in by phone) join a meeting directly. ... For people outside the organization to join meetings, the following settings must be enabled: | Fix: Replace 'Microsoft has not stated what governs Google Meet devices joining your Teams meetings, so treat that half as something to confirm' with 'Microsoft has not documented the join identity used by Google Meet devices; confirm that identity before assessing Teams meeting join and lobby policies.' Cite https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby for the general controls. Its participant classes include internal, guest, trusted-organisation and anonymous participants; no claim that Google Meet devices are anonymous is warranted. | Source: https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A room joins only when someone selects the join button or enters a meeting ID. | Found: Searched: Teams Rooms Google Meet Direct Guest Join automatically joins meetings without user interaction. Opened third-party-join, xml-config-file and rooms-release-note; no exclusive manual-join statement. | Fix: Replace the autonomy bullet with 'The roadmap describes one-click join from the calendar or join by meeting ID.' The record supports those methods, not the assertion that they are the only possible join triggers.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature makes no change to room autonomy or join actions. | Found: Searched: Teams Rooms Google Meet Direct Guest Join automatically joins meetings without user interaction. Opened third-party-join, xml-config-file and rooms-release-note; none states that autonomy or join actions are unchanged. | Fix: Remove 'No change' from the autonomy bullet; use the replacement sentence given for the unsupported exclusive manual-join claim.
-- [unsupported, major] What's changing / behaviour: Google Meet Direct Guest Join on Teams Rooms on Windows is browser-based. | Found: Searched: Microsoft Teams Rooms Direct Guest Join WebRTC browser based; Teams Rooms security Direct Guest Join embedded browser WebRTC. Opened third-party-join and xml-config-file; results document WebRTC, but explicit browser wording concerned Surface Hub's Zoom/Webex experience. | Fix: Replace 'a browser-based (WebRTC) way' with 'a WebRTC-based way', as documented at https://learn.microsoft.com/microsoftteams/rooms/third-party-join.
+- [contradicted, blocker] Risk assessment: Data exposure; controls[2].note; Governance guidance: Before rollout / applicability: Setting DeleteComments to false preserves the room's invitation body, without qualifying the mailbox's calendar-processing mode. | Found: $false: Preserve any text in the message body of incoming meeting requests. This parameter is used only on resource mailboxes where the AutomateProcessing parameter is set to AutoAccept. | Fix: Replace the Data exposure sentence with 'For resource mailboxes with AutomateProcessing set to AutoAccept, setting -DeleteComments $False preserves the invitation body, which Teams Rooms reads to generate third-party join buttons.' Add 'DeleteComments applies only when AutomateProcessing is AutoAccept' to controls[2].note and qualify the existing Before rollout mailbox instruction the same way. Cite https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing. | Source: https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure; controls[2].governs / behaviour: Setting -DeleteComments $False preserves the incoming meeting request body. | Found: $false: Preserve any text in the message body of incoming meeting requests. ... This parameter is used only on resource mailboxes where the AutomateProcessing parameter is set to AutoAccept. | Fix: Add 'on resource mailboxes where AutomateProcessing is set to AutoAccept' to the -DeleteComments explanation and cite https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing. The printed command itself matches Microsoft's Teams Rooms instructions. | Source: https://learn.microsoft.com/powershell/module/exchange/set-calendarprocessing
-- [supported, minor] Scope: Who configures / role: Pro Management portal administrators can configure room settings. | Found: In the Microsoft Teams Rooms Pro Management portal, you can configure settings for Microsoft Teams devices ... provided you have the necessary role-based access control permissions for Rooms Management. | Fix: Cite https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings for the portal administrator statement; its opening paragraph specifies Rooms Management RBAC permissions. | Source: https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings
-- [supported, minor] Scope: Who configures / role: Exchange administrators can configure the room mailbox. | Found: Mailbox settings | Organization Management ... Recipient Management; Recipients | Organization Management ... Recipient Management | Fix: Cite https://learn.microsoft.com/exchange/permissions-exo/feature-permissions for the Exchange administrator statement. | Source: https://learn.microsoft.com/exchange/permissions-exo/feature-permissions
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist's firewall/web-filter allowance and third-party URL rewrite exceptions are not represented in the controls table. | Found: Ask the network team to allow the rooms to reach Google Meet without authentication ... Add *.meet.google.com/* to the rewrite exception list ... Controls table: Google Meet enablement, custom join information, and room mailbox processing only. | Fix: The Before rollout steps about firewall/web-filter allowances and third-party URL rewrite exceptions have no controls-table rows. Do not add rows as part of this correction; no Microsoft-documented paths for the organisation's third-party products were verified.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist directs administrators to configure firewall/web-filter access and URL-rewrite exceptions, but neither control appears in the table. | Found: Ask the network team to allow the rooms to reach Google Meet without authentication. Add `*.meet.google.com/*` to the rewrite exception list. The table contains only Google Meet enablement, join identity and mailbox processing. | Fix: Remove the two Before rollout checklist bullets about network access and non-Microsoft URL-rewrite exceptions; their existing explanatory coverage in Risk assessment can remain. These checklist controls have no corresponding table rows.
 -->

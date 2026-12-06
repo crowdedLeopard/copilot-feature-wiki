@@ -1,0 +1,831 @@
+{
+  "slug": "microsoft-teams-microsoft-teams-secure-reliable-transport-srt-support-for-teams-town-halls",
+  "roadmapId": 554931,
+  "title": "Microsoft Teams: stream town halls from an external encoder with Secure Reliable Transport (SRT-In)",
+  "status": "verified-with-gaps",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 66,
+    "confirmed": 65,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 1
+  },
+  "summary": "The policy path, PowerShell commands and rollout facts are supported, and the briefing reports Microsoft's conflicting statements about the default. Narrow the blanket statement about autonomous behaviour and distinguish the published Teams licence prerequisite from the still-unpublished SRT-specific entitlement.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap plans Secure Reliable Transport support for Teams town halls.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams will soon support Secure Reliable Transport (SRT) streaming in Teams town halls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed Desktop and Mac platforms mean Teams for Windows desktop and Teams for Mac desktop.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "This message applies to Teams for Windows desktop and Teams for Mac desktop and is associated with Roadmap ID 554931.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap was modified at 2026-06-30T22:57:58.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-30T22:57:58\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Scope; rationale: risk",
+      "type": "behaviour",
+      "claim": "SRT-In lets meeting and event organisers produce from an external hardware or software encoder using SRT.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+      "quote": "SRT-In enables meeting and event organizers to produce their meetings and events directly from an external hardware or software-based encoder using the Secure Reliable Transport (SRT) protocol.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "SRT is an additional inbound protocol alongside the existing RTMP protocol.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "SRT will be available alongside Real-Time Messaging Protocol (RTMP), the existing inbound streaming protocol commonly used with external encoders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft's notice says events can have a primary and a backup SRT stream.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "Events can be configured with a primary and backup SRT stream with automatic failover",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Governance guidance; Open questions",
+      "type": "record",
+      "claim": "Microsoft's notice says the backup SRT stream supports automatic failover.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "Events can be configured with a primary and backup SRT stream with automatic failover",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Microsoft's notice says existing RTMP workflows remain supported and unchanged.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "Existing RTMP workflows remain supported and unchanged",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; rationale: risk; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft's notice says there is no impact to users attending events.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "No impact to users attending events",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The first part of Microsoft's notice says the feature is available by default.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "The feature is available by default; no admin policy changes are required",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary; What's changing; Open questions",
+      "type": "record",
+      "claim": "The first part of Microsoft's notice says no admin policy changes are required.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "The feature is available by default; no admin policy changes are required",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Why it matters; Open questions",
+      "type": "record",
+      "claim": "The later part of Microsoft's notice says admins must explicitly allow SRT in AllowedStreamingMediaInput.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "To enable users to access and use SRT-In, IT admins must explicitly allow the “SRT” setting in the AllowedStreamingMediaInput parameter within CsTeamsMeetingPolicy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Microsoft updated MC1323270 on 3 November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "Updated November 3, 2026: We have updated the timeline. Thank you for your patience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice gives early June 2026 as the Targeted Release rollout start.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "Targeted Release: Rollout begins in early June 2026 and is expected to complete by mid-June 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice gives mid-June 2026 as the expected Targeted Release completion.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "Targeted Release: Rollout begins in early June 2026 and is expected to complete by mid-June 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice gives late June 2026 as the General Availability rollout start.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "General Availability (Worldwide, GCC): Rollout begins in late June 2026 (previously mid-June)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice gives end of November 2026 as the expected General Availability completion.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "is expected to complete by end of November 2026 (previously end of October)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice's General Availability rollout covers Worldwide and GCC.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "General Availability (Worldwide, GCC)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied notice sets no act-by date.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "Act by: none",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The briefing treats SRT-In as requiring admin opt-in while explicitly reporting the conflicting default statement.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "To enable users to access and use SRT-In, IT admins must explicitly allow the “SRT” setting in the AllowedStreamingMediaInput parameter within CsTeamsMeetingPolicy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "The Teams settings reference lists the default of Allow streaming media input as blank.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference#meetings",
+      "quote": "| Allow streaming media input | (blank) | When On, meeting and event organizers can produce their meetings and events directly from an external hardware or software-based encoder using Real-Time Messaging Protocol (RTMP). |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].ui; Governance controls; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The SRT control is at Teams admin center > Meetings > Meeting policies > policy > Audio & video > Allowed streaming media input > SRT.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+      "quote": "go to Meetings > Meeting policies. Select an existing policy or create a new one. Go to the Audio & video section. For Allowed streaming media input, select or clear the SRT checkbox from the dropdown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowedStreamingMediaInput \"RTMP,SRT\" enables both protocols for the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+      "quote": "To turn on RTMP-In and SRT-In for organizers with this policy, run the following command: Set-CsTeamsMeetingPolicy -Identity Global -AllowedStreamingMediaInput \"RTMP,SRT\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].scope; controls[0].note; Scope: Who; Governance controls",
+      "type": "applicability",
+      "claim": "The meeting policy controls SRT-In for organisers who are assigned that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+      "quote": "As an admin, you can use meeting policies to turn on SRT-In for meeting and event organizers. Organizers with this policy can access the SRT link that they need to start streaming from the encoder through their Meeting options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "The AllowedStreamingMediaInput value \"SRT\" enables SRT-In only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+      "quote": "To turn on SRT-In for organizers with this policy, run the following command: Set-CsTeamsMeetingPolicy -Identity Global -AllowedStreamingMediaInput \"SRT\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
+      "type": "command",
+      "claim": "An empty AllowedStreamingMediaInput value turns SRT-In off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+      "quote": "To turn off SRT-In for organizers with this policy, use a null value with the -AllowedStreamingMediaInput parameter. For example: Set-CsTeamsMeetingPolicy -Identity Global -AllowedStreamingMediaInput \"\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "command",
+      "claim": "The same empty AllowedStreamingMediaInput value turns RTMP-In off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/en-us/microsoftteams/meetings-rtmp-in",
+      "quote": "To turn off RTMP-In for organizers with this policy, use a null value with -AllowedStreamingMediaInput. For example: Set-CsTeamsMeetingPolicy -Identity Global -AllowedStreamingMediaInput \"\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "SRT-In and RTMP-In share AllowedStreamingMediaInput, so clearing it removes both rather than preserving RTMP.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/en-us/microsoftteams/meetings-rtmp-in",
+      "quote": "To turn on RTMP-In for organizers with this policy, use the following script: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowedStreamingMediaInput \"RTMP\". To turn off RTMP-In for organizers with this policy, use a null value with -AllowedStreamingMediaInput.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Get-CsTeamsMeetingPolicy -Identity <policy name>|fl AllowedStreamingMediaInput displays the policy's current input setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+      "quote": "To view the current status of SRT-In for a meeting policy, run the following command: Get-CsTeamsMeetingPolicy -Identity <policy name>|fl AllowedStreamingMediaInput",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The organiser turns SRT-In on in the event's Meeting options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
+      "quote": "The organizer must turn on RTMP-In or SRT-In in their Meeting options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "SRT-In creates an SRT endpoint for the scheduled event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
+      "quote": "SRT-In creates an SRT endpoint, which is provided with an SRT URL. The encoder uses the URL to connect to the SRT endpoint for the scheduled event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "SRT-In provides an SRT URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
+      "quote": "SRT-In creates an SRT endpoint, which is provided with an SRT URL.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The encoder uses the SRT URL to connect to the event's SRT endpoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
+      "quote": "The encoder uses the URL to connect to the SRT endpoint for the scheduled event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "RTMP-In creates an RTMP endpoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
+      "quote": "RTMP-In creates an RTMP endpoint, which is provided with an RTMP(S) URL and corresponding stream key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "RTMP-In provides an RTMP(S) URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
+      "quote": "RTMP-In creates an RTMP endpoint, which is provided with an RTMP(S) URL and corresponding stream key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "RTMP-In provides a corresponding stream key used by the encoder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
+      "quote": "The encoder uses the URL and stream key to connect to the RTMP endpoint for the scheduled event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing; Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Learn lists H.264 (AVC) and H.265 (HEVC) as the incoming SRT video's codec requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+      "quote": "The incoming SRT feed must deliver: H.264 Advanced Video Coding (AVC) and H.265 High Efficiency Video Coding (HEVC)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing; Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Learn lists constant or variable bitrate for 1080p in the SRT feed requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+      "quote": "Constant Bitrate (CBR) and Variable Bitrate (VBR) for 1080p",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What's changing; Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The SRT feed must have at least 29.97 or 30 frames per second.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+      "quote": "Frame rate of least 29.97 fps or 30 fps or higher",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What's changing; Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The SRT feed must use square pixel aspect ratio.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+      "quote": "Square Pixel Aspect Ratio (PAR)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters; Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "SRT ingest requires access to *.rtmpingest.mcr.teams.cloud.microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+      "quote": "Verify that you also have the following domain and port: Domain: *.rtmpingest.mcr.teams.cloud.microsoft Port: 49891 (SRT)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Why it matters; Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "SRT ingest requires access to port 49891.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+      "quote": "Verify that you also have the following domain and port: Domain: *.rtmpingest.mcr.teams.cloud.microsoft Port: 49891 (SRT)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Why it matters; Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "The required encoder connectivity is outbound from the encoder towards Teams' ingest endpoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
+      "quote": "The encoder uses the URL to connect to the SRT endpoint for the scheduled event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The town hall's SRT video travels inbound to Teams over the public internet.",
+      "status": "supported",
+      "source": "Message Center post MC1323270",
+      "quote": "Microsoft Teams town halls and live events will soon support Secure Reliable Transport (SRT), a secure and resilient video streaming protocol designed to deliver high-quality, low-latency video over the public internet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Learn describes no new access to Microsoft 365 content for SRT-In.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"SRT-In\" \"content\" \"automatically\" encoder'; read https://learn.microsoft.com/microsoftteams/meetings-events-srt-in and https://learn.microsoft.com/microsoftteams/teams-encoder-setup. Neither describes new Microsoft 365 content access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "SRT-In does nothing on its own.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"SRT-In\" \"content\" \"automatically\" encoder' and 'Teams town hall organizer schedules event start encoder SRT streaming manually'; read meetings-events-srt-in and teams-encoder-setup. They describe organiser setup, not a blanket absence of autonomous behaviour.",
+      "severity": "major",
+      "fix": "Replace 'No change: SRT-In does nothing on its own' with 'The organiser must turn SRT-In on in Meeting options', as stated at https://learn.microsoft.com/microsoftteams/teams-encoder-setup. Do not extend that prerequisite into an absolute statement about all subsequent behaviour."
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "An organiser schedules the event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
+      "quote": "Organizers can use templates to schedule town halls and create events from scratch to tailor the experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The organiser starts streaming from the encoder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+      "quote": "Organizers with this policy can access the SRT link that they need to start streaming from the encoder through their Meeting options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Change & support; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft's validated encoder table marks Blackmagic Web Presenter HD for RTMP but not SRT.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
+      "quote": "Microsoft validated the following video encoders for live streaming with Teams. Encoder | Encoder Type | RTMP | SRT: Blackmagic Web Presenter HD | Hardware | [checkmark for yes] | [blank]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Change & support; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft's validated encoder table marks Telestream Wirecast for RTMP but not SRT.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
+      "quote": "Encoder | Encoder Type | RTMP | SRT: Telestream Wirecast | Software | [checkmark for yes] | [blank]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Scope: Where",
+      "type": "date",
+      "claim": "Learn records Teams live events as retired on 30 June 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
+      "quote": "Teams live events retired on June 30, 2026. Events scheduled before June 30, 2026 are supported through February 28, 2027.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Teams events licensing page lists RTMP-In as an Advanced event feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Organizers with a license in the Advanced event features category have all foundational event capabilities plus the following advanced event features. RTMP-In | Organizers can produce their event directly from an external hardware or software-based encoder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 E1, E3 and E5 are in the Advanced event features licence category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Enterprise | Not applicable | Office 365 E1, E3, E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 E3, E5 and E7 are in the Advanced event features licence category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Enterprise | Not applicable | Office 365 E1, E3, E5 Microsoft 365 E3, E5, E7",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 A3 and A5 for Faculty are in the Advanced event features licence category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Office 365 A3 for Faculty, A5 for Faculty",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 A3 and A5 for Faculty are in the Advanced event features licence category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Microsoft 365 A3 for Faculty, A5 for Faculty",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams Premium Legacy is in the Advanced event features licence category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Other | Microsoft Teams Exploratory Microsoft Teams Trial Microsoft Teams Essentials | Teams Premium Legacy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "SRT-In is absent from the events licensing page's feature tables, and an SRT-specific licence requirement is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"SRT\" \"Teams\" \"license\"' and '\"SRT-In\" \"license\" \"prerequisites\" Teams'; read events-licensing, meetings-events-srt-in, teams-encoder-setup, user-access and meetings-events-feature-comparison. SRT appears in the capacity comparison, not a licence-specific table.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is unknown because an SRT-In-specific entitlement is not published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included' for the published product-level Teams licence prerequisite. Add to licensing.notes and Cost and licensing: 'Organisers must have a Teams licence to use Teams; Microsoft has not published an SRT-In-specific entitlement.' Cite https://learn.microsoft.com/microsoftteams/user-access. Retain the distinction from RTMP-In rather than asserting that its Advanced event entitlement also covers SRT-In."
+    },
+    {
+      "n": 66,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No SRT-In meter is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams SRT-In licensing price meter AllowedStreamingMediaInput default' and '\"SRT-In\" \"meter\" \"cost\"'; read https://learn.microsoft.com/microsoftteams/events-licensing and https://learn.microsoft.com/microsoftteams/meetings-events-srt-in. No SRT-In meter found.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T07:04:38.991Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=554931",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1323270",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-encoder-setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/events-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether organisers with a meeting policy can use SRT-In to stream from an external encoder",
+        "docs": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Audio & video",
+          "Allowed streaming media input",
+          "SRT"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether organisers with a meeting policy can use SRT-In to stream from an external encoder",
+        "docs": "https://learn.microsoft.com/microsoftteams/meetings-events-srt-in",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

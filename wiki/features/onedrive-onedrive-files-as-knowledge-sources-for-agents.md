@@ -52,6 +52,9 @@ sources:
   - title: "Set up file storage and sharing in Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365/admin/setup/set-up-file-storage-and-sharing"
     kind: "learn"
+  - title: "Share and manage agents built in Agent Builder"
+    url: "https://learn.microsoft.com/plugins/agent-builder-share-manage-agents"
+    kind: "learn"
   - title: "Which users hold the Copilot licence needed to create agents in SharePoint (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -119,7 +122,7 @@ controls:
       kind: "graph"
       call: "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
-    note: "For agents created in SharePoint, blocking only affects Copilot Chat. The Graph API is beta and needs a Microsoft Agent 365 licence."
+    note: "Blocking a legacy .agent-file agent only affects Copilot Chat; blocking an Agent Builder agent also affects Teams and other host products. Graph API is beta and needs a Microsoft Agent 365 licence."
   - governs: "Whether a SharePoint site's content can be added to agents (Restricted Content Discovery)"
     scope: "site"
     ui:
@@ -137,7 +140,7 @@ controls:
     api: null
 confidence: "medium"
 created: "2026-11-25"
-updated: "2026-11-25"
+updated: "2026-12-06"
 roadmapModified: "2026-03-09T23:15:17"
 changes:
   - date: "2026-11-25"
@@ -154,19 +157,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 89 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-06"
+    note: "Corrected: creating an agent now cites a Copilot licence and User access to agents and plugins; the blocking caveat now separates legacy .agent-file agents from Agent Builder agents; cited the Agent Builder sharing page."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 92 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 87
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "b83d241a24411b5ca19bb796eb3e85b8"
+  claims: 92
+  confirmed: 92
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "ad3d68344508911162eb739f9d3cc12d"
 ---
 
 ## What's changing
@@ -181,7 +188,7 @@ The roadmap record lists the item as Launched, General Availability, with a targ
 
 ## Why it matters
 
-OneDrive is personal storage: [when a file is stored in OneDrive, only its owner can access it unless they share it](https://learn.microsoft.com/microsoft-365/admin/setup/set-up-file-storage-and-sharing). In the wiki's view, that leaves unshared OneDrive files outside the site-level governance most tenants built for Copilot. This feature lets a maker build an agent over those files and share the agent. Because answers follow each user's file permissions, sharing the agent does not by itself expose the files: access to an agent doesn't grant access to its underlying SharePoint or OneDrive content. The practical effect is that makers who want colleagues to get useful answers have a reason to share OneDrive files more widely, and site-level tools such as Restricted Content Discovery do not reach OneDrive.
+OneDrive is personal storage: [when a file is stored in OneDrive, only its owner can access it unless they share it](https://learn.microsoft.com/microsoft-365/admin/setup/set-up-file-storage-and-sharing). In the wiki's view, that leaves unshared OneDrive files outside the site-level governance most tenants built for Copilot. This feature lets a maker build an agent over those files and share the agent. Because answers follow each user's file permissions, sharing the agent does not by itself expose the files: [access to an agent doesn't grant access to its underlying SharePoint or OneDrive content](https://learn.microsoft.com/plugins/agent-builder-share-manage-agents). The practical effect is that makers who want colleagues to get useful answers have a reason to share OneDrive files more widely, and site-level tools such as Restricted Content Discovery do not reach OneDrive.
 
 Agents in SharePoint need no activation: once users hold a Copilot licence, or pay-as-you-go billing covers them, the agents become available to them. Adding OneDrive files is then each maker's choice in the builder. Microsoft Learn documents no tenant setting for OneDrive sources on their own at the time of writing (November 2026), so the levers are the licence, the agent settings in the Microsoft 365 admin center, and the permissions and labels on the files.
 
@@ -199,12 +206,12 @@ Agents in SharePoint need no activation: once users hold a Copilot licence, or p
 - No change: the feature adds a knowledge source and does not add actions.
 
 **Change & support**
-- Blocking an agent created in SharePoint in the Microsoft 365 admin center only affects its availability in Copilot Chat, not in OneDrive, SharePoint or Teams.
+- Blocking a legacy .agent-file agent only affects its availability in Copilot Chat, not OneDrive, SharePoint or Teams. Blocking an Agent Builder agent also affects other host products, including Teams and other Microsoft 365 applications.
 - From mid-November 2026, new agents are created in Agent Builder, and .agent files stop responding after March 2027. Users who built .agent-file agents over OneDrive files will need to upgrade them.
 
 ## Cost and licensing
 
-**Licence.** The [SharePoint agents getting-started page](https://learn.microsoft.com/sharepoint/get-started-sharepoint-agents) requires a Copilot licence to create an agent, plus the ability to add new files to a SharePoint site. The [declarative-agent knowledge-sources page](https://learn.microsoft.com/plugins/knowledge-sources#sharepoint-and-onedrive) states that SharePoint and OneDrive knowledge sources require the signed-in user to have an active Microsoft 365 Copilot license. Its introductory table nevertheless lists OneDrive as requiring a licence or metered usage.
+**Licence.** The [SharePoint agents getting-started page](https://learn.microsoft.com/sharepoint/get-started-sharepoint-agents) requires a Copilot licence and User access to agents and plugins to create an agent. The [declarative-agent knowledge-sources page](https://learn.microsoft.com/plugins/knowledge-sources#sharepoint-and-onedrive) states that SharePoint and OneDrive knowledge sources require the signed-in user to have an active Microsoft 365 Copilot license. Its introductory table nevertheless lists OneDrive as requiring a licence or metered usage.
 
 **Meter.** For .agent-file agents, the [pay-as-you-go billing page](https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing) bills unlicensed use at 12 messages per interaction (10 for tenant graph grounding, 2 for generative answers). Charges appear under the Copilot Studio meter on the invoice. Interactive use by authenticated Microsoft Copilot users is included at no extra cost. Only users in the security group assigned to the billing policy can use SharePoint agents under pay-as-you-go. Microsoft Cost Management budgets send alerts when spending reaches a threshold.
 
@@ -214,7 +221,7 @@ Microsoft has published no rate specific to OneDrive knowledge sources.
 
 ## Scope
 
-- **Users:** Copilot-licensed users who can add files to a SharePoint site can create agents. Unlicensed users can use .agent-file agents only where pay-as-you-go billing covers them.
+- **Users:** Creating an agent requires a Copilot licence and User access to agents and plugins. Unlicensed users can use .agent-file agents only where pay-as-you-go billing covers them.
 - **Roles:** License Administrator or User Administrator to assign licences; SharePoint administrator, plus Owner or Contributor Azure roles on both the Azure subscription and a resource group linked to that subscription, to set up SharePoint agents pay-as-you-go.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it.
 - **Platforms:** Web.
@@ -232,7 +239,7 @@ Microsoft has published no rate specific to OneDrive knowledge sources.
 - Tell makers that each colleague only gets answers from OneDrive files they can already open, so they should not widen file sharing just to make an agent work.
 
 ### After rollout
-- Block an agent in **Agents > All agents** when it must stop, and remember that for SharePoint-created agents this only removes it from Copilot Chat.
+- Block an agent in **Agents > All agents** when it must stop, and remember that blocking a legacy .agent-file agent only affects its availability in Copilot Chat, while blocking an Agent Builder agent also affects Teams and other Microsoft 365 applications.
 - Inventory .agent-file agents grounded in OneDrive and plan their upgrade before .agent files stop responding after March 2027.
 
 ## Governance controls
@@ -245,7 +252,7 @@ Microsoft has published no rate specific to OneDrive knowledge sources.
 <tr><td data-label="Control"><strong>Which users hold the Copilot licence needed to create agents in SharePoint</strong><br><small>User</small><br><small class="controls__note">License Administrator or User Administrator at least.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a licensed user can use Copilot experiences on SharePoint, including agents</strong><br><small>User</small><br><small class="controls__note">Service plan 'Microsoft Copilot for SharePoint'; $addLicenses sets SkuId and DisabledPlans. Also disables Copilot in OneDrive.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses › Turn apps and services on or off <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses $addLicenses -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users or groups can access agents and plugins</strong><br><small>Tenant</small><br><small class="controls__note">Default is All users. Applies to agents in the agent registry, including Agent Builder agents. Preview: applyOnce, resourceType microsoft.agent.useraccess; userAssignmentCategory sets everyone or noOne.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › User access <a href="https://learn.microsoft.com/microsoft-365/admin/manage/agent-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Blocking or unblocking an agent for the whole organisation</strong><br><small>Agent</small><br><small class="controls__note">For agents created in SharePoint, blocking only affects Copilot Chat. The Graph API is beta and needs a Microsoft Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Blocking or unblocking an agent for the whole organisation</strong><br><small>Agent</small><br><small class="controls__note">Blocking a legacy .agent-file agent only affects Copilot Chat; blocking an Agent Builder agent also affects Teams and other host products. Graph API is beta and needs a Microsoft Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a SharePoint site's content can be added to agents (Restricted Content Discovery)</strong><br><small>Site</small><br><small class="controls__note">Not supported for OneDrive sites, so it does not govern OneDrive files as knowledge sources.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Sites › Active sites › site › Settings › Restrict content from Microsoft Copilot <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSite -Identity &lt;site-url&gt; -RestrictContentOrgWideSearch $true</code> <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant switch for OneDrive files as an agent knowledge source</strong><br><small>Tenant</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -254,9 +261,9 @@ Microsoft has published no rate specific to OneDrive knowledge sources.
 Microsoft Learn documents no tenant setting at the time of writing (November 2026) that allows or blocks OneDrive files as a knowledge source on their own. The controls above act on who can build or use agents at all.
 
 - Turning off the **Microsoft Copilot for SharePoint** service plan blocks a user from agents on SharePoint, but also disables Copilot in OneDrive and SharePoint page authoring Copilot for that user.
-- Blocking an agent created in SharePoint only affects Copilot Chat. The Graph block operation needs a Microsoft Agent 365 licence and delegated CopilotPackages.ReadWrite.All.
+- Blocking a legacy .agent-file agent only affects its availability in Copilot Chat, not OneDrive, SharePoint or Teams. Blocking an Agent Builder agent also affects other host products, including Teams and other Microsoft 365 applications. The Graph block operation needs a Microsoft Agent 365 licence and delegated CopilotPackages.ReadWrite.All.
 - The Graph route for **User access** is a preview [Tenant Configuration Management](https://learn.microsoft.com/graph/utcm-agent-resources) baseline applied once (mode applyOnce, resourceVersion 1). It does not document specific-user or group selection. It requires delegated ConfigurationMonitoring.ReadWrite.All for the caller, CopilotPolicySettings.ReadWrite for the TCM service principal, and an AI Administrator signed-in user.
-- The **Sharing** setting under Agents > Settings applies only to agents built with Microsoft Copilot Agent Builder, which is how agents for SharePoint and OneDrive are created from mid-November 2026.
+- The **Sharing** setting under [Agents > Settings](https://learn.microsoft.com/plugins/agent-builder-share-manage-agents) applies only to agents built with Microsoft Copilot Agent Builder, which is how agents for SharePoint and OneDrive are created from mid-November 2026.
 - Restricted Content Discovery stops a SharePoint site's content being added to agents, but it is not supported for OneDrive sites. For OneDrive, the SharePoint guidance points to [restricted access control](https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint) and Purview DLP with sensitivity labels.
 
 ## Open questions
@@ -270,14 +277,4 @@ Microsoft Learn documents no tenant setting at the time of writing (November 202
 risk: Medium. Makers can point agents at personal OneDrive files, but answers follow each user's own file permissions and labels; Restricted Content Discovery does not cover OneDrive.
 cost: Variable. Interactive use by authenticated Microsoft Copilot users is included at no extra cost, while unlicensed .agent-file use is metered at 12 messages per interaction under the Copilot Studio meter.
 impact: Medium. Copilot-licensed users who build agents in SharePoint or OneDrive notice it; other users see it only through agents shared with them.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing: Licence; Scope: Users / applicability: Creating these agents requires the ability to add new files to a SharePoint site, according to the getting-started page. | Found: Searched: SharePoint create agents requirements add new files site permission Agent Builder User access. Read get-started-sharepoint-agents and manage-access-agents-in-sharepoint; file permissions apply to legacy .agent files, not the current creation table. | Fix: Replace the Licence sentence with: 'The SharePoint agents getting-started page requires a Copilot licence and User access to agents and plugins to create an agent.' In Scope: Users replace 'Copilot-licensed users who can add files to a SharePoint site can create agents' with 'Creating an agent requires a Copilot licence and User access to agents and plugins.' Cite https://learn.microsoft.com/sharepoint/get-started-sharepoint-agents.
-- [contradicted, blocker] controls[3].note; Risk assessment; Governance guidance; Governance controls / applicability: Blocking an agent created in SharePoint only affects Copilot Chat, not OneDrive, SharePoint or Teams. | Found: Currently, blocking a .agent file agent only affects its availability in Copilot Chat. It doesn't apply to OneDrive, SharePoint, or Teams. Upgrade this agent to take advantage of the all the governance and lifecycle management capabilities | Fix: Replace the blocking caveat everywhere it occurs, including controls[3].note and the rendered table, with: 'Blocking a legacy .agent-file agent only affects its availability in Copilot Chat, not OneDrive, SharePoint or Teams. Blocking an Agent Builder agent also affects other host products, including Teams and other Microsoft 365 applications.' The first sentence is supported by https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint; the second by https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions, which explicitly distinguishes Agent Builder blocking from legacy SharePoint blocking. Keep the existing API licence and beta qualifications. | Source: https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Sharing an agent alone does not grant access to its underlying SharePoint or OneDrive source content. | Found: SharePoint and OneDrive sources: Existing file permissions and sensitivity labels apply. Sharing the agent alone doesn't grant access to all its source content. | Fix: Cite https://learn.microsoft.com/plugins/agent-builder-share-manage-agents for the sentence that sharing an agent alone does not grant access to underlying SharePoint or OneDrive content, and add that URL to sources. | Source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
-- [supported, minor] Governance controls: Sharing / admin-path: The Sharing control is under Microsoft 365 admin center > Agents > Settings > Sharing. | Found: Org-wide sharing: In Agents > Settings > Sharing, control who can share agents built in Agent Builder with the organization. | Fix: Add https://learn.microsoft.com/plugins/agent-builder-share-manage-agents to sources and cite it for the 'Agents > Settings > Sharing' navigation in Governance controls. | Source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
 -->

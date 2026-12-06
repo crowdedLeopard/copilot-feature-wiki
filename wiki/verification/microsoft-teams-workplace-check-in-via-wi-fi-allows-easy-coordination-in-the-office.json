@@ -1,0 +1,863 @@
+{
+  "slug": "microsoft-teams-workplace-check-in-via-wi-fi-allows-easy-coordination-in-the-office",
+  "roadmapId": 488800,
+  "title": "Microsoft Teams: workplace check-in updates users' work location from corporate Wi-Fi",
+  "status": "verified-with-gaps",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 67,
+    "confirmed": 66,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 6
+  },
+  "summary": "The default, licensing and PowerShell controls are supported, with no publication blockers. Minor corrections should acknowledge conflicting Microsoft documentation about preview status, SSID parameters and peripheral consent, clarify the scope of PowerShell-only administration, and cite the settings readback reference.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": "minor",
+      "fix": "Keep the roadmap phase, but append: 'The separate Enable work plans page still labels wireless automatic updates as preview, whereas the roadmap lists this item as Launched, General Availability.' Cite https://learn.microsoft.com/microsoft-365/places/configuring-places/enable-work-plans, whose note says 'Automatic Update via wireless networks is currently in preview and is expected to be generally available soon.'"
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the supplied roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-06-25T23:15:45.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-25T23:15:45\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This is a Microsoft Teams feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Why it matters; rationale: impact",
+      "type": "behaviour",
+      "claim": "Teams workplace check-in updates actual work location from corporate Wi-Fi, including a specific building when mapped.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Once the configuration is complete, Teams can update users' work location to the building associated to the BSSID that the device is connected to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Wi-Fi check-in extends existing building or reserved-desk check-in capabilities.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Workplace Check-in via Wi-Fi acts as an extension of existing capabilities to check in to a building or a reserved desk",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The TeamsWorkLocationDetectionPolicy governs both desk-peripheral and Wi-Fi check-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "The same policy controls workplace check-in based on desk peripherals and wireless networks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Workplace check-in does not change the planned work location users enter in their work plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Workplace check-in applies to the actual work location signal. Planned location remains unchanged.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk and impact",
+      "type": "default",
+      "claim": "Workplace check-in is off in every tenant until administrators explicitly enable and configure it, supporting admin-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Workplace check-in is off by default in every tenant and must be enabled and configured by admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Data exposure; controls[1].note; rationale: risk",
+      "type": "behaviour",
+      "claim": "Ask mode does not share the user's Wi-Fi-detected location with coworkers unless the user opts in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "In this mode, a user’s location is not shared with coworkers unless they choose to opt in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; controls[1].note",
+      "type": "behaviour",
+      "claim": "Inform mode shares the user's location with coworkers unless the user opts out.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "In this mode, a user’s location will be shared with coworkers unless they opt out.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "Users see informational Teams banners in both Ask and Inform modes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Inform mode. Users see an informational banner in Microsoft Teams when workplace check-in becomes active for them. ... Ask mode. Users see an informational banner in Microsoft Teams when workplace check-in becomes available to them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "In Ask and Inform modes, users can subsequently turn workplace check-in on or off in Teams Settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "In Inform and Ask modes, users can change their mind at any time, and turn workplace check-in on or off in Teams Settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Teams requires the user's operating-system location permission on Windows or macOS for workplace check-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Workplace check-in requires users to allow the Teams app to access their location through their operating system's location settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; controls[4].note",
+      "type": "behaviour",
+      "claim": "Configuring only the SSID list results in an In the office location rather than a specific building.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "If you configure the SSID list but not the BSSID list, users' locations will show as In the office when they connect to a wireless network.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "Building-level Wi-Fi location requires BSSID access-point mappings to buildings in the Places directory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "To enable building-level work location, you must also configure the BSSID list. ... To map BSSIDs to buildings in the Places directory:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Actual work location is cleared at the end of the user's working hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "At the end of a user’s working hours, their actual location is cleared, and the history of actual location isn't available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Manually setting or clearing work location overrides check-in and prevents further check-ins for the rest of that day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Manually setting or clearing the work location overrides workplace check-in and prevents further workplace check-ins from being triggered for the remainder of the day.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Users can manually set, override or clear their work location at any time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Users can manually set, override, or clear their work location at any time, whether they're inside or outside corpnet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Work location can only be shared inside the user's organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Work location can only be shared inside users' organization and is not visible to Microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft states that work location is not visible to Microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Work location can only be shared inside users' organization and is not visible to Microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "behaviour",
+      "claim": "Check-in reacts only to networks or peripherals configured in the user's tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Workplace check-in only works when users connect to a peripheral or a wireless network configured in their tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Connecting to another organisation's networks or peripherals is ignored.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Connecting to the networks or peripherals of another organization is ignored (it won't update users' work location to that organization's buildings).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Wi-Fi check-in uses network-change events, including joining Wi-Fi, switching networks and waking from sleep.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Workplace check-in uses network change events, such as connecting to a Wi-Fi network, switching between Wi-Fi networks, or waking a device from sleep.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Workplace check-in does not continuously poll location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Workplace check-in doesn't continuously poll location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Scope: Clients",
+      "type": "availability",
+      "claim": "Workplace check-in requires the Teams desktop app on Windows or macOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Workplace check-in requires Microsoft Teams desktop app, on either Windows or macOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support; Scope: Clients",
+      "type": "availability",
+      "claim": "Teams web and mobile clients do not support workplace check-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Web and mobile versions of Teams are not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "availability",
+      "claim": "Wi-Fi workplace check-in is not supported while the device is connected to Ethernet, directly or through a docking station.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Workplace check-in via Wi-Fi is not supported when the device is connected to Ethernet, either directly or through a docking station.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Change & support; Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "Users with Exchange on-premises mailboxes can see their own Teams work-location changes but cannot share them with colleagues.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "While the option to update work location is visible in Microsoft Teams, any changes made are only visible to the individual user and aren't shared with colleagues or reflected across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Automatic update of work location is included as a Core Places feature in the supported user plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "These features are available to all users with one of these plans. ... Automatic detection of work location",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Supported plans include Business Basic/Standard/Premium, Microsoft 365 or Office 365 E1/E3/E5 and A1/A3/A5, Microsoft 365 F1/F3, and Teams Enterprise/Essentials/standalone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft 365 Business Basic, Standard, Premium; Microsoft 365 or Office 365 (E1, E3, E5); Microsoft 365 or Office 365 for Education (A1, A3, A5); Microsoft 365 for frontline workers (F1, F3); Microsoft Teams Enterprise; Microsoft Teams Essentials; Microsoft Teams standalone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing table lists automatic update in the Teams desktop app as Core both before 1 April 2026 and under the new requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "| Automatic update of work location | Automatically check in when connecting to corporate WiFi or a supported peripheral. | Teams desktop app | Core | Core |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No consumption meter is documented for workplace check-in.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Places automatic update work location WiFi check-in pricing billing meter consumption; \"Microsoft Places\" \"Automatic update of work location\" license price meter. Opened License requirements and Configure workplace check-in; no check-in meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "summary; controls[0].note; Scope: Roles; Governance guidance: At rollout",
+      "type": "role",
+      "claim": "A Microsoft Teams administrator enables workplace check-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "You must be a Microsoft Teams administrator to enable workplace check-in in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[3].note; Scope: Roles; Governance guidance: At rollout",
+      "type": "role",
+      "claim": "The check-in page requires a Microsoft Exchange administrator to configure the SSID and BSSID lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "You must be a Microsoft Exchange administrator to configure the SSID list and to configure the BSSID list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[3].note; Scope: Roles",
+      "type": "role",
+      "claim": "The Set-PlacesSettings reference requires both Exchange MailRecipients and Places TenantPlacesManagement roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+      "quote": "You must have both the Exchange MailRecipients role and the Places TenantPlacesManagement role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Wi-Fi deployment starts with configured Places buildings, followed by SSID and BSSID configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "To enable workplace check-in via connection to a wireless network, an admin must first configure buildings and floors, then configure the SSID list and configure the BSSID list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsWorkLocationDetectionPolicy -Identity <policy name> -EnableWorkLocationDetection $true enables detection for an existing policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsworklocationdetectionpolicy",
+      "quote": "Set-CsTeamsWorkLocationDetectionPolicy -Identity ExistingPolicyInstance -EnableWorkLocationDetection $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].api; Risk assessment: Data exposure; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsWorkLocationDetectionPolicy -Identity <policy name> -UserSettingsDefault Disabled selects Ask mode, the documented default value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsworklocationdetectionpolicy",
+      "quote": "Set-CsTeamsWorkLocationDetectionPolicy [-EnableWorkLocationDetection <Boolean>] [-UserSettingsDefault <String>] [-Identity] <String> ... Disabled (default): Users must explicitly opt in (Ask mode).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].api; Scope: Users; Governance guidance: At rollout; Governance controls table",
+      "type": "command",
+      "claim": "Grant-CsTeamsWorkLocationDetectionPolicy -PolicyName <policy name> -Group <group id> -Rank <rank> assigns the policy to a group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsworklocationdetectionpolicy",
+      "quote": "Grant-CsTeamsWorkLocationDetectionPolicy [[-PolicyName] <String>] [-Group] <String> -Rank <Int32> [<CommonParameters>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[2].note; Scope: Users; Governance controls table",
+      "type": "command",
+      "claim": "Grant-CsTeamsWorkLocationDetectionPolicy uses -Identity <user> to assign a policy to an individual.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsworklocationdetectionpolicy",
+      "quote": "Grant-CsTeamsWorkLocationDetectionPolicy -PolicyName sms-policy -Identity testuser@test.onmicrosoft.com",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].note; Scope: Users; Governance guidance: At rollout; Governance controls table",
+      "type": "command",
+      "claim": "Grant-CsTeamsWorkLocationDetectionPolicy uses -Global for tenant-wide assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsworklocationdetectionpolicy",
+      "quote": "Grant-CsTeamsWorkLocationDetectionPolicy -Global -PolicyName wld-policy ... Assigns a given policy to the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[3].api; Governance guidance: At rollout; Governance controls table",
+      "type": "command",
+      "claim": "Set-PlacesSettings -Collection Presence -WorkplaceWifiNetworkSSIDList 'Default:<SSID-1>;<SSID-2>' configures the tenant's corporate SSIDs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Set-PlacesSettings -Collection Presence -WorkplaceWifiNetworkSSIDList 'Default:SSID-1;SSID-2'",
+      "severity": "minor",
+      "fix": "Keep the command and append to its note: 'The check-in guide documents this SSID command, but the Set-PlacesSettings reference omits these parameters and cautions that additional parameters not covered there are unsupported.' The disagreeing reference is https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings."
+    },
+    {
+      "n": 48,
+      "where": "controls[4].api; Governance guidance: At rollout; Governance controls table",
+      "type": "command",
+      "claim": "Add-WifiDevices -Action UploadEntries -InputFilePath <bssid-file.csv> -BuildingMappingFile <mapping-file.csv> uploads BSSID-to-building mappings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Upload the BSSID list: ... Add-WifiDevices -Action UploadEntries -InputFilePath test-file.csv -BuildingMappingFile mapping-file.csv",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].ui; Governance controls table and notes; Open questions",
+      "type": "absence",
+      "claim": "No admin UI is documented for enabling the workplace check-in policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: workplace check-in Teams admin center EnableWorkLocationDetection UserSettingsDefault policy assignment UI. Opened Configure workplace check-in and New/Set policy references; results document PowerShell, not an administrator UI path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].ui; Governance controls table and notes",
+      "type": "absence",
+      "claim": "No admin UI is documented for selecting Ask or Inform mode.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: workplace check-in Teams admin center EnableWorkLocationDetection UserSettingsDefault policy assignment UI. Opened Configure workplace check-in and Set-CsTeamsWorkLocationDetectionPolicy; no administrator mode-selection UI found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].ui; Governance controls table and notes",
+      "type": "absence",
+      "claim": "No admin UI is documented for assigning this workplace check-in policy to users, groups or the tenant.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: workplace check-in Teams admin center EnableWorkLocationDetection UserSettingsDefault policy assignment UI. Opened Configure workplace check-in and Grant-CsTeamsWorkLocationDetectionPolicy; no policy-assignment UI found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[3].ui; Governance controls table and notes",
+      "type": "absence",
+      "claim": "No administrator UI is documented for configuring workplace Wi-Fi SSIDs.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Places management portal workplace check-in Wi-Fi SSID BSSID configure network mapping UI. Opened Configure workplace check-in and Enable work plans; SSID configuration is given as Set-PlacesSettings, not a portal path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[4].ui; Governance controls table and notes",
+      "type": "absence",
+      "claim": "No administrator UI is documented for mapping Wi-Fi BSSIDs to Places buildings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Places management portal workplace check-in Wi-Fi SSID BSSID configure network mapping UI. Opened Configure workplace check-in and Enable work plans; results document Add-WifiDevices and PlaceDevice cmdlets, not a BSSID portal path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[5]; Why it matters; Governance controls table",
+      "type": "absence",
+      "claim": "Workplace check-in supplies administrators neither monitoring/reporting views nor historical location data on the UI or API surfaces.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "Workplace check-in doesn't provide admins with monitoring or reporting views, nor with historical location data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].note; Governance guidance: At rollout; Governance controls table",
+      "type": "command",
+      "claim": "New-CsTeamsWorkLocationDetectionPolicy creates a policy instance with EnableWorkLocationDetection and UserSettingsDefault configuration parameters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamsworklocationdetectionpolicy",
+      "quote": "New-CsTeamsWorkLocationDetectionPolicy [-EnableWorkLocationDetection <Boolean>] [-UserSettingsDefault <String>] [-Identity] <String> ... Creates a new instance of the TeamsWorkLocationDetectionPolicy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Setting EnableWorkLocationDetection to False disables both peripheral and Wi-Fi check-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamsworklocationdetectionpolicy",
+      "quote": "| False | (ignored) | Peripheral and Wi-Fi check-in are disabled. UserSettingsDefault is ignored. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "A newly created policy defaults EnableWorkLocationDetection to False when that parameter is omitted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamsworklocationdetectionpolicy",
+      "quote": "EnableWorkLocationDetection defaults to False and UserSettingsDefault is set to Enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "UserSettingsDefault is ignored when EnableWorkLocationDetection is False.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamsworklocationdetectionpolicy",
+      "quote": "UserSettingsDefault is ignored when EnableWorkLocationDetection is set to False.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "UserSettingsDefault applies only to Wi-Fi, not peripheral detection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsworklocationdetectionpolicy",
+      "quote": "This parameter specifies the default user consent behavior when automatic update of work location is enabled and only applies to WiFi, and has no impact on device-based detection.",
+      "severity": "minor",
+      "fix": "Retain the Wi-Fi-only statement but append in Governance controls: 'Microsoft documentation is inconsistent here: the Set reference says UserSettingsDefault has no impact on device-based detection, while the New reference also says peripheral and Wi-Fi signals follow the same consent model.' The latter statement appears under Notes on behavior at https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamsworklocationdetectionpolicy."
+    },
+    {
+      "n": 60,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The user control is Teams > Settings > Privacy > Manage my work location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "In Teams, go to Settings > Privacy, and verify that Manage my work location is turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Get-PlacesSettings can be used to inspect tenant Places settings after network changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/get-placessettings",
+      "quote": "You can use Get-PlacesSettings to view all Microsoft Places features settings configured on your tenant.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/microsoft-365/places/powershell/get-placessettings in sources. Replace the final After rollout bullet with: 'Re-run Get-PlacesSettings -ReadFromPrimary after network changes to inspect the current tenant settings and check the SSID list against current corporate networks.' The reference explains that without -ReadFromPrimary the response comes from cache and might not reflect current information."
+    },
+    {
+      "n": 62,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The Teams workplace check-in policy cmdlets belong to the MicrosoftTeams PowerShell module.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsworklocationdetectionpolicy",
+      "quote": "Module: MicrosoftTeams PowerShell module",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Places network settings are administered with the MicrosoftPlaces PowerShell module.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+      "quote": "Ensure that you're running the latest version of the Places PowerShell client. ... Install-Module -Name MicrosoftPlaces -Force",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Places setup and workplace check-in administration are done in PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/get-started/quick-setup-buildings-floors",
+      "quote": "Manual setup for the floor can be done in two ways: 1. Using Places management portal 2. Using PowerShell",
+      "severity": "minor",
+      "fix": "Narrow the final sentence of Why it matters to: 'The workplace check-in policy and Wi-Fi network lists are configured in PowerShell.' This preserves the documented route without implying that building setup or communications are PowerShell-only. The buildings reference also documents portal setup; no additional control row or setup procedure is needed."
+    },
+    {
+      "n": 65,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "Teams may clear or retain an existing Wi-Fi work location after switching to Ethernet, depending on the scenario.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+      "quote": "If a user switches to Ethernet after connecting to Wi-Fi, Teams may clear or retain location depending on the scenario.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "The cited check-in page does not enumerate the Ethernet scenarios that determine whether location is cleared or retained.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"workplace check-in\" \"Ethernet\" \"clear\" \"retain\" scenarios. Read Configure workplace check-in in full and the Places Frequently Asked Questions excerpt; both say depending on the scenario without enumerating those cases.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance guidance: Before rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist asks readers to check Places buildings and prepare guidance on OS location permission and Manage my work location, but those controls have no table rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Confirm buildings exist in Microsoft Places ... Prepare user guidance on granting Teams location permission and on Settings > Privacy > Manage my work location ... Controls rows cover policy, mode, assignment, SSIDs, BSSIDs and admin reporting only.",
+      "severity": "minor",
+      "fix": "The Before rollout steps about confirming Places buildings and preparing guidance on OS permission and Teams Manage my work location have no corresponding controls rows. Record this checklist/table mismatch; do not add rows or expand the briefing as part of the correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T07:04:40.519Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 5,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=488800",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamsworklocationdetectionpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsworklocationdetectionpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsworklocationdetectionpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether workplace check-in (Wi-Fi and peripheral) runs for users assigned a policy",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsworklocationdetectionpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsWorkLocationDetectionPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether Wi-Fi check-in starts in Ask mode (opt-in) or Inform mode (opt-out)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsworklocationdetectionpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsWorkLocationDetectionPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which users, groups or the whole tenant a workplace check-in policy applies to",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsworklocationdetectionpolicy",
+        "reachable": true,
+        "token": "Grant-CsTeamsWorkLocationDetectionPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which Wi-Fi networks (SSIDs) count as workplace networks",
+        "docs": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+        "reachable": true,
+        "token": "Set-PlacesSettings",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Which Wi-Fi access points (BSSIDs) map to which Places building",
+        "docs": "https://learn.microsoft.com/microsoft-365/places/configure-auto-detect-work-location",
+        "reachable": true,
+        "token": "Add-WifiDevices",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

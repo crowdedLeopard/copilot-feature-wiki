@@ -85,15 +85,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
+  claims: 85
+  confirmed: 84
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -207,9 +209,9 @@ cost: Variable. Learn lists creating entire sites and solutions as advanced work
 impact: Medium. The preview page requires a Copilot licence, permission to create sites and tenant preview enablement using All Sites or Exclude Selected Sites; the Get started page lists creating entire sites under capabilities requiring Copilot Credits.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The restriction is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the path. Add to its note: 'Microsoft's readiness guide instead labels this setting Restrict content discovery > On.' Cite https://learn.microsoft.com/sharepoint/get-ready-copilot-sharepoint-advanced-management, which says 'Under Restrict content discovery, select On.' | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
-- [contradicted, minor] Governance guidance: After rollout, first bullet / consistency: The ownership-and-sharing review in the governance checklist has corresponding controls in the controls table. | Found: Review newly created sites for ownership and sharing before they are opened to more people. The table covers only Copilot/AI entry-point restrictions and Copilot Credits limits and billing. | Fix: Remove the checklist bullet 'Review newly created sites for ownership and sharing before they are opened to more people.' It names controls absent from the table; do not add a control row in this correction.
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: At rollout / admin-path: The restriction is at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand Sites and select Active sites. Select the site you want to configure. Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the path. Add to the control note: "Microsoft's readiness guide instead labels this setting Restrict content discovery > On." Cite https://learn.microsoft.com/sharepoint/get-ready-copilot-sharepoint-advanced-management, which states "Under Restrict content discovery, select On." | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [contradicted, minor] Governance guidance: After rollout, first bullet / consistency: The governance checklist's ownership-and-sharing review has corresponding controls in the controls table. | Found: Review newly created sites for ownership and sharing before they are opened to more people. The table covers only Copilot/AI entry-point restrictions and Copilot Credits limits and billing. | Fix: Remove the checklist bullet "Review newly created sites for ownership and sharing before they are opened to more people." It names controls absent from the table; do not add a control row.
 -->

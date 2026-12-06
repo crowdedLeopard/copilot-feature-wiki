@@ -63,18 +63,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 32 statements confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 34 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-25"
+  status: "held"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 40
-  unconfirmed: 0
+  claims: 34
+  confirmed: 33
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "a3b3c865014106587c0b92139f37046c"
 ---
 
@@ -164,4 +166,10 @@ The row sets the organisation default. The release notes describe a separate use
 risk: Low. The policy only sets the default for a mail-composition preference; the cited sources describe no new data access, and Learn lists $true (commas separate recipients) as the value that applies when nothing is set.
 cost: Low. The only cost the sources show is admin time to run one cmdlet and tell users; Microsoft has not published a licence or meter specific to this setting.
 impact: Low. This is an administrator-configured recipient-delimiter default. The roadmap lists Web; whether the tenant default also affects new Outlook for Windows is not stated for this parameter.
+-->
+
+<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] front matter: defaultState / default: The tenant policy is admin-opt-in, meaning it restricts nothing until an administrator configures it. | Found: Searched: RecipientDelimiters Exchange admin center tenant comma delimiter default user override new Outlook Windows; Outlook RecipientDelimiters tenant default existing user preference new Outlook Windows. Read Set-OrganizationConfig and Government Cloud release notes; neither states policy opt-in. | Fix: Set defaultState to unknown. Add: 'Microsoft documents $true as the parameter's default value, but does not state whether the tenant policy starts enforcing on arrival.' Keep the separately quoted $true and None descriptions; neither establishes that the new policy restricts nothing until configured.
 -->

@@ -34,6 +34,9 @@ sources:
   - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
     kind: "learn"
+  - title: "Learn about retention for Copilot & AI apps"
+    url: "https://learn.microsoft.com/purview/retention-policies-copilot"
+    kind: "learn"
   - title: "Which users hold the Microsoft Copilot licence that Copilot in Teams requires (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -68,19 +71,23 @@ changes:
     note: "New briefing: stop button for Copilot responses in Teams, shipped per the August 5, 2025 release notes; no admin setting documented."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 40 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-06"
+    note: "Corrected: narrowed the compliance-record gap to how a partial response is captured after Stop, citing Purview retention for Copilot, and removed an unsupported statement about Copilot's data reach."
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-06"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 38
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "69c301aebd908d57ce041ce0a6de1192"
+  claims: 41
+  confirmed: 41
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "33b376aa0b01675364c95a301e20ac44"
 ---
 
 ## What's changing
@@ -95,12 +102,12 @@ The roadmap item lists the status as Rolling out, with a target of May CY2025, f
 
 For a service owner this is a usability change, not a governance one. Users who send the wrong prompt, or see a long answer heading in the wrong direction, can end it and try again rather than waiting. Microsoft documents it as present in Copilot in Teams with no admin step, so licensed desktop users get it as the rollout reaches them.
 
-The practical effect lands on support and adoption teams: expect questions about whether a stopped answer was saved or counted, which Microsoft has not documented. A line in Copilot training material is enough.
+The practical effect lands on support and adoption teams: expect questions about what happens to a stopped answer, and Microsoft has not documented how a partial response is captured after Stop. A line in Copilot training material is enough.
 
 ## Risk assessment
 
 **Data exposure**
-- No change described: Microsoft's description of the button adds no new data source or sharing path. Copilot in Teams reaches the same content it did before.
+- No change described: Microsoft's description of the button adds no new data source or sharing path.
 
 **Security & identity**
 - No change: the button acts within the user's own Copilot session, and Microsoft describes no new identity, permission or consent.
@@ -109,7 +116,7 @@ The practical effect lands on support and adoption teams: expect questions about
 - The change reduces rather than adds autonomy: the user can end a response Copilot is producing. Microsoft has not documented whether stopping also halts any work Copilot started on the user's behalf beyond writing the answer.
 
 **Change & support**
-- Users may ask whether a stopped prompt and partial answer stay in their Copilot history or in compliance records. Microsoft Learn does not say, so the help desk has no documented answer yet.
+- Users may ask whether a stopped prompt and partial answer stay in their Copilot history. For compliance records, Microsoft's [retention page for Copilot and AI apps](https://learn.microsoft.com/purview/retention-policies-copilot) says retention policies include user prompts and responses for Microsoft 365 Copilot, but Microsoft has not documented how a partial response is captured after Stop, so the help desk has no documented answer on that point yet.
 
 ## Cost and licensing
 
@@ -139,7 +146,7 @@ The only indirect cost is a short mention in user communications.
 
 ### After rollout
 - Watch Message center and the Microsoft 365 Copilot release notes for any statement on how stopped responses are kept or recorded.
-- Ask compliance owners to confirm, from a test exchange, how a stopped prompt appears in Copilot interaction records before relying on it in an investigation.
+- Ask compliance owners to confirm, from a test exchange, how a partial response stopped mid-generation appears in Copilot interaction records before relying on it in an investigation.
 
 ## Governance controls
 
@@ -159,7 +166,7 @@ Who sees the button follows who has Copilot in Teams. The licence assignment row
 
 ## Open questions
 
-- Is a stopped prompt, and any partial response, kept in the user's Copilot chat history and in the records compliance tools read? Watch the Microsoft 365 Copilot release notes and Microsoft Purview documentation.
+- Is a stopped prompt kept in the user's Copilot chat history, and how is a partial response captured after Stop in the records compliance tools read? Watch the Microsoft 365 Copilot release notes and Microsoft Purview documentation.
 - Does the stop button also appear in the Copilot Chat app in Teams for users without a Microsoft Copilot licence? Watch the Teams AI overview page.
 - Will the button reach Teams on Mac, web or mobile? The roadmap item lists Desktop and the release note tags Windows; watch the roadmap item and release notes.
 
@@ -167,11 +174,4 @@ Who sees the button follows who has Copilot in Teams. The licence assignment row
 risk: Low. The button only lets a user end a Copilot response they started; Microsoft describes no new data access or action.
 cost: Low. The button is part of Copilot in Teams, which Microsoft lists as needing the Microsoft Copilot licence; no separate charge is published, so the only cost is a line in user communications.
 impact: Low. Only users of Copilot in Teams on desktop see the new button, and it changes nothing unless they choose to press it.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support; Why it matters; Open questions / absence: Microsoft has not documented whether the submitted prompt of a stopped exchange is kept in compliance records. | Found: Retention policies for AI apps include user prompts and responses for Microsoft 365 Copilot and Copilot Studio, and also user prompts and responses for other Microsoft Copilots and generative AI apps when they have a collection policy with the setting to capture content. | Fix: Narrow the compliance-record gap throughout the page to 'Microsoft has not documented how a partial response is captured after Stop.' Remove the suggestion that retention of submitted prompts is undocumented. Cite https://learn.microsoft.com/purview/retention-policies-copilot for 'Retention policies include user prompts and responses for Microsoft 365 Copilot.' | Source: https://learn.microsoft.com/purview/retention-policies-copilot
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Copilot in Teams reaches exactly the same content it did before this change. | Found: Searched: "Teams" "Copilot" "stop button" "data". Read roadmap description, release note and Teams AI overview; none states a before-and-after equivalence of data access for this change. | Fix: Remove 'Copilot in Teams reaches the same content it did before.' Retain the narrower statement that Microsoft's button description adds no new data source or sharing path.
 -->

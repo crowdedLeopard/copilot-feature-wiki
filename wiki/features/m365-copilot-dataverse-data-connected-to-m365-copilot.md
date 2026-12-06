@@ -130,15 +130,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 120 statements not yet confirmed"
+  - date: "2026-12-06"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 119 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-06"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 120
-  confirmed: 120
+  claims: 119
+  confirmed: 119
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -253,10 +255,10 @@ cost: Variable. Copilot Cowork and Work IQ API use of business data is metered i
 impact: Medium. People who use model-driven apps and Dynamics 365 in new production environments, plus makers and environment admins, notice it; Microsoft's notice does not say it changes anything for users elsewhere.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api; Governance controls table and prose / command: POST /api/data/v9.2/SaveSettingValue creates or updates an app-level setting override. | Found: SaveSettingValue Action ... Creates or updates app/organization level override. | Fix: Keep the call and add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/use-web-api-actions to sources. That guide states that actions use POST and shows the /api/data/v9.2/ unbound-action route; the cited action reference supplies SaveSettingValue and its parameters. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue
-- [supported, minor] controls[3].governs and note; Risk assessment: Autonomy & actions; Governance controls table / applicability: The MCP availability control applies to the whole Work IQ MCP server, separately from Copilot audience and App Access controls. | Found: This control applies to the entire Work IQ MCP server, separate from Copilot audience settings or App Access. | Fix: Replace 'Whether the Work IQ MCP server is available at all' with 'Whether the Work IQ MCP server is available through governed Agent 365 and Microsoft 365 admin center pathways'. Add to the note: 'Blocking does not automatically disable direct access to the underlying API or service outside those pathways.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers, which gives this qualification. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access
-- [supported, minor] What's changing: Status / availability: The user guide describes access through Microsoft Copilot Studio as generally available. | Found: Access to Business Applications through Work IQ Model Context Protocol (MCP) and Microsoft Copilot Studio is generally available. | Fix: Replace the Studio availability clause with: 'The Business Applications user guide says access through Microsoft Copilot Studio is generally available, but the Copilot Studio Work IQ page labels Business apps as preview and requires preview workloads to be enabled.' Add https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq to sources. | Source: https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq
+- [supported, minor] controls[2].api; Governance controls table and prose / command: POST /api/data/v9.2/SaveSettingValue creates or updates the app-level setting override. | Found: SaveSettingValue Action ... Creates or updates app/organization level override. | Fix: Keep POST /api/data/v9.2/SaveSettingValue and add https://learn.microsoft.com/power-apps/developer/data-platform/webapi/use-web-api-actions to sources. It documents POST for actions and the /api/data/v9.2/ unbound-action route; the existing action reference documents the operation and parameters. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue
+- [supported, minor] controls[3].governs and note; Risk assessment: Autonomy & actions; Governance controls table / applicability: The availability control applies to the entire Work IQ MCP server, separately from Copilot audience and App Access. | Found: This control applies to the entire Work IQ MCP server, separate from Copilot audience settings or App Access. | Fix: Replace 'Whether the Work IQ MCP server is available at all' with 'Whether the Work IQ MCP server is available through governed Agent 365 and Microsoft 365 admin center pathways'. Add to its note: 'Blocking does not automatically disable the underlying API or service endpoint outside those governed pathways.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers, which states this boundary. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access
+- [supported, minor] What's changing: Status / availability: The Business Applications user guide describes access through Microsoft Copilot Studio as generally available. | Found: Access to Business Applications through Work IQ Model Context Protocol (MCP) and Microsoft Copilot Studio is generally available. | Fix: Replace the Studio availability clause with: 'The Business Applications user guide says access through Microsoft Copilot Studio is generally available, but the Copilot Studio Work IQ page labels Business apps as preview and requires preview workloads to be enabled.' Add https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq to sources. | Source: https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq
 -->

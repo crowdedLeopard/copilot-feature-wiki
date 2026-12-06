@@ -1,0 +1,929 @@
+{
+  "slug": "microsoft-viva-viva-glint-survey-designer-role",
+  "roadmapId": 548640,
+  "title": "Viva Glint: Survey Designers role for running surveys without Service Admin access",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "2 blocking findings (claims 15, 36)"
+    ]
+  },
+  "counts": {
+    "claims": 67,
+    "confirmed": 64,
+    "unconfirmed": 0,
+    "contradicted": 3,
+    "blocker": 2,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the briefing understates who can change Survey Designers membership and overstates the reach of custom Focus Area access. Microsoft also permits individual membership changes by non-Service Admin users with Manage Role Membership, and custom Focus Area access does not govern dashboard viewing. The roadmap facts, licensing model and audit API endpoint are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "Survey Designers is a preconfigured Viva Glint user role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "The roles in this table are preconfigured in Viva Glint: ... Survey Designers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing",
+      "type": "role",
+      "claim": "Survey Designers can create and run surveys without being made Service Admins.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This role grants a user just enough permissions to run a Viva Glint survey without full access to platform settings and sensitive data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Survey Designers can view results for surveys they create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Employees with just enough permissions to create surveys and view the results for surveys they have created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "role",
+      "claim": "Survey Designers are administrative owners and results viewers for surveys they create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Administrative owner and results viewer for surveys they create",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "The roadmap's purpose is additional employee listening programmes such as AI transformation and change management, without full platform and sensitive-data access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "To empower organizations to run additional employee listening programs, like AI transformation or change management cases, we are creating a dedicated Survey Designer role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap specifies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The role is admin-opt-in: nobody receives it automatically, so leaving it unassigned does not grant new access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "This role is not automatically granted to any employee and attribute filters are not defined.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; controls[2].note",
+      "type": "default",
+      "claim": "Survey Designers attribute filters are not defined on arrival.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "This role is not automatically granted to any employee and attribute filters are not defined.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; controls[0].note",
+      "type": "role",
+      "claim": "A Viva Glint Service Admin can add members inside Viva Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "In the User Roles feature, admins assign multiple roles with specific permissions ... Select the Add/Edit Employees button.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; Risk assessment: Security & identity; Governance guidance: Before rollout; rationale",
+      "type": "role",
+      "claim": "Survey Designers membership depends exclusively on a Service Admin adding members.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Users in non-Service Admin roles can't access the User roles feature but can manage role membership for individual users by going to People, choosing a user, and selecting the pencil symbol next to their User Roles list.",
+      "severity": "blocker",
+      "fix": "Replace the summary's second sentence with 'The role is not automatically granted; review who should hold it.' Replace 'Who can change the role depends on who holds Viva Glint Service Admin' with 'Service Admins manage role definitions; users in other roles with Manage Role Membership can change individual role memberships from People.' In the Before rollout Service Admin check, replace 'since those people decide who becomes a Survey Designer' with 'since those people manage the role definition'. In the rationales, replace 'until a Service Admin adds members' with 'until members are assigned' and 'Only the people a Service Admin adds to the role notice it' with 'The people assigned to the role gain its capabilities'. Keep the existing non-Service Admin explanation in Governance controls. Source: https://learn.microsoft.com/viva/glint/setup/set-up-user-roles."
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope; controls[1].note",
+      "type": "role",
+      "claim": "Service Admins can modify predefined roles, including Survey Designers permissions and report attributes, using the same process as other roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Viva Glint Service Admins can modify predefined Viva Glint product roles. ... The process to modify any product role or a custom role is the same.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].note; Risk assessment: Data exposure; Governance guidance",
+      "type": "applicability",
+      "claim": "A permission added to the role applies to every member.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "The permissions in a user role define what global feature access members of this role have within the Viva Glint app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
+      "type": "role",
+      "claim": "Manage Sensitive Comments is Microsoft's example of an additional Survey Designers permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "As an example, let's grant Survey Designers additional permissions and attributes: ... Select Permissions. ... Let's add Manage Sensitive Comments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Users with multiple Glint roles receive the union of permissions and data access, including combined comment access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Access is cumulative (the union of all roles), not restricted to the overlap between them. ... a user with both roles can view comments across the combined population.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft advises auditing users who have multiple roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Consider auditing users with multiple roles to confirm their resulting access aligns with intended confidentiality controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters; rationale: risk",
+      "type": "role",
+      "claim": "Service Admins have access to all administrative functionality and all survey data, a broader grant than Survey Designers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users in this role are the \"owners\" of the Viva Glint app, having access to all administrative functionality and all survey data within the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters",
+      "type": "role",
+      "claim": "Microsoft recommends typically keeping Service Admins to about five people.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "At least one Service Admin is required, and typically no more than 5 users assigned to this role is recommended.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Survey Designers membership is a Viva Glint in-app user role rather than a Microsoft Entra directory role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "The roles in this table are preconfigured in Viva Glint: ... Survey Designers ... Select the Add/Edit Employees button.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Users need ACTIVE status to access Viva Glint dashboards or My Surveys.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Users that need to access Viva Glint dashboards, or the My Surveys tab, need to have an \"ACTIVE\" status and to exist in the Active Employees role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Scope; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Users must belong to Active Employees to access dashboards or My Surveys.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Users that need to access Viva Glint dashboards, or the My Surveys tab, need to have an \"ACTIVE\" status and to exist in the Active Employees role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Filtering results through too many attributes makes identifying respondents easier.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Filtering through results across too many attributes makes identifying survey respondents easier.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Membership is managed at Viva Glint admin dashboard > Configuration > User Roles > role > Add/Edit Employees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "From your admin dashboard, choose the Configuration symbol and then select User Roles. ... From the User Roles page, select a role to view or edit. ... Select the Add/Edit Employees button.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].api; Risk assessment: Security & identity; Governance controls: Automation",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API or PowerShell operation for Glint user-role membership in December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint user roles membership permissions report attributes API PowerShell Microsoft Graph reference. Read set-up-user-roles and Graph role excerpts: Glint uses UI/import; Graph operations concern Engage or Entra.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].ui; Governance controls table; Risk assessment; Governance guidance",
+      "type": "admin-path",
+      "claim": "Role permissions are at Viva Glint admin dashboard > Configuration > User Roles > role > Permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "From your admin dashboard, choose the Configuration symbol and then select User Roles. ... Navigate to the Survey Designer role. ... Select Permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].api; Governance controls: Automation",
+      "type": "absence",
+      "claim": "No API or PowerShell operation for changing Glint role permissions is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint user roles membership permissions report attributes API PowerShell Microsoft Graph reference. Read set-up-user-roles and Graph permissions excerpts; no Glint role-permission operation appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Role reporting attributes are at Viva Glint admin dashboard > Configuration > User Roles > role > Report Attributes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "From your admin dashboard, choose the Configuration symbol and then select User Roles. ... Navigate to the Survey Designer role. ... navigate to the Report Attributes section of the Survey Designer Role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].api; Governance controls: Automation",
+      "type": "absence",
+      "claim": "No API or PowerShell operation for changing Glint role reporting attributes is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint user roles membership permissions report attributes API PowerShell Microsoft Graph reference. Read set-up-user-roles and matching role/attribute excerpts; no automation operation appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[3].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Custom population and programme access is reached at Configuration > User roles > role > Permissions > Team access > Custom.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/custom-user-role",
+      "quote": "Select Permissions and go to Team access. ... Select Custom and in the Populations access section, select Define populations. ... in the Access permissions scope pane ... go to the Programs tab.",
+      "severity": "minor",
+      "fix": "Extend controls[3].ui.path and the matching rendered path to 'Configuration > User roles > role > Permissions > Team access > Custom > Populations access > Define populations > Access permissions scope'. This reaches the pane where the existing note says populations and programmes are chosen. Source: https://learn.microsoft.com/viva/glint/setup/custom-user-role."
+    },
+    {
+      "n": 34,
+      "where": "controls[3].api; Governance controls: Automation",
+      "type": "absence",
+      "claim": "No API or PowerShell operation for Glint custom role population and programme access is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint custom role population access API PowerShell. Read custom-user-role and custom-access excerpts, including Advanced Configuration MANAGERS_UPLOAD instructions. Results document UI and file uploads, not a role-access API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[3].note; Governance controls: Interaction",
+      "type": "applicability",
+      "claim": "Role-level custom access applies the selected population to Admin access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/custom-user-role",
+      "quote": "Setting custom access at the User role level applies the selected population for the role's Admin, Focus Area, and Survey access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[3].note; Governance controls table; Governance controls: Interaction",
+      "type": "applicability",
+      "claim": "Role-level custom access governs Focus Area access without any dashboard exception.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/glint/setup/custom-user-role",
+      "quote": "Focus area access applies only to the Focus Area Overview Report and doesn't apply to viewing focus areas through the dashboard.",
+      "severity": "blocker",
+      "fix": "Append 'Focus Area access applies only to the Focus Area Overview Report, not to viewing focus areas through the dashboard.' to controls[3].note, its rendered note, and the Interaction bullet after the statement about Admin, Focus Area and Survey access. Source: https://learn.microsoft.com/viva/glint/setup/custom-user-role."
+    },
+    {
+      "n": 37,
+      "where": "controls[3].note; Governance controls: Interaction",
+      "type": "applicability",
+      "claim": "Role-level custom access applies the selected population to Survey access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/custom-user-role",
+      "quote": "Setting custom access at the User role level applies the selected population for the role's Admin, Focus Area, and Survey access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls: Interaction",
+      "type": "behaviour",
+      "claim": "Custom access granted at role level can only be edited there, not on individual user profiles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/custom-user-role",
+      "quote": "Custom access granted at the role level can only be edited at the role level, and no edits can be made to access on a user's profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Assign Service Admins at Microsoft 365 admin center > Settings > Viva > Viva Glint > Assign Glint service admin > Add users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Go to Settings and select Viva. ... In the list of applications, select Viva Glint. ... Select Assign Glint service admin and choose Add users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[4].api",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API for assigning the Viva Glint Service Admin in-app role.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Service Administrator assign role Microsoft Graph API PowerShell. Read post-provisioning-next-steps, role-definitions, and Graph/PowerShell role-assignment excerpts. Those automate Entra/app roles; none identifies Glint Service Admin assignment as that operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[4].note; Risk assessment: Security & identity; Scope; Governance controls: Roles required",
+      "type": "role",
+      "claim": "Only Microsoft 365 Global Administrators or Viva Glint Tenant Administrators can add or remove Service Admins from the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center.",
+      "severity": "minor",
+      "fix": "Append to controls[4].note and the Roles required bullet: 'For Viva Glint Tenant Admins using a PIM-enabled account, Microsoft requires direct rather than group assignment to manage these settings.' The authorised role names remain correct; this preserves the documented access prerequisite. Source: https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps."
+    },
+    {
+      "n": 42,
+      "where": "controls[5].ui; Governance controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The Glint audit log is at Viva Glint admin dashboard > Configuration > Service Configuration > Activity Audit Log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "From the admin dashboard, select the Configuration symbol, then in Service Configuration, choose Activity Audit Log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[5].api; Governance controls table",
+      "type": "command",
+      "claim": "GET https://manage.office.com/api/v1.0/{tenant_id}/activity/feed/subscriptions/content lists audit content available for retrieval.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-reference",
+      "quote": "https://manage.office.com/api/v1.0/{tenant_id}/activity/feed/{operation} ... GET {root}/subscriptions/content?contentType=Audit.SharePoint&PublisherIdentifier=46b472a7-c68e-4adf-8ade-3db49497518e",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[5].governs; Governance controls table; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The Glint Activity Audit Log records User Role changes, encompassing changes to Survey Designers membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "The log gives details on some user activity, User Role changes, raw data exports, data imports, and error or warning information for failed data imports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[5].note; Governance controls table; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The Glint Activity Audit Log keeps a rolling year of platform activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "The Activity Audit Log keeps a rolling year of platform activity and files are downloadable for 28 days (example: data file upload error files).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[5].note; Governance controls table; Governance controls: Audit",
+      "type": "role",
+      "claim": "Service Admins can view the Glint Activity Audit Log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "Microsoft Viva Glint Service Admin users have access to the Activity Audit Log to view actions taken in the platform.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls: Audit",
+      "type": "behaviour",
+      "claim": "Support user activity does not appear in the Glint Activity Audit Log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "Support user activity doesn't appear in the Activity Audit Log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[5].note; Governance controls table; Governance controls: Audit",
+      "type": "behaviour",
+      "claim": "Purview records Viva Glint Assigned User Role as AssignRole.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities#viva-glint-activities",
+      "quote": "Assigned User Role | AssignRole | A user is assigned to a new role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[5].note; Governance controls table; Governance controls: Audit",
+      "type": "behaviour",
+      "claim": "Purview records Viva Glint Unassigned User Role as UnassignRole.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities#viva-glint-activities",
+      "quote": "Unassigned User Role | UnassignRole | A user is removed from a role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls: Audit",
+      "type": "applicability",
+      "claim": "The Office 365 Management Activity API can retrieve Glint audit content for external retention or a central log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-reference",
+      "quote": "Audit.General (includes all other workloads not included in the previous content types) ... To retrieve a content blob, make a GET request against the corresponding content URI that is included in the list of available content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Survey Designers is an included capability of Viva Glint, whose general entitlement requires a Viva Suite or Viva Glint subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Active subscription licences should cover at least the number of active users in Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "The total number of active licenses in your subscriptions should be greater than or equal to the number of active users in the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Individual user licence assignment is not required to use Viva Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "Individual user license assignment isn't required for using Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No separate licence specifically for Survey Designers is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"Survey Designers\" licensing pricing meter. Read glint-order-teams and the Survey Designers role table in set-up-user-roles; a general subscription is required, with no role-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The Viva Glint licensing page publishes no separate Survey Designers role price.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"Survey Designers\" licensing pricing meter. Opened and read the complete glint-order-teams page; it specifies subscriptions and active-user counts, but no Survey Designers role price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented for the Survey Designers role.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"Survey Designers\" licensing pricing meter. Read glint-order-teams and the Survey Designers role table in set-up-user-roles; no role-specific consumption meter was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls: Automation",
+      "type": "behaviour",
+      "claim": "Bulk Glint user-role changes use Export and Import files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "On the Role Settings page, select Export. ... Add or delete email addresses, as needed. ... Return to the Role Settings page and select Import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls: Roles required",
+      "type": "role",
+      "claim": "Only preset Service Admin users can use User roles to create role definitions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "The Manage Role Membership option only grants permission for users in the preset Service Admin role to create new roles with the User roles feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls: Roles required",
+      "type": "role",
+      "claim": "Non-Service Admin users with Manage Role Membership can change individual users' roles through People.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Users in non-Service Admin roles can't access the User roles feature but can manage role membership for individual users by going to People, choosing a user, and selecting the pencil symbol next to their User Roles list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Autonomy & actions; Open questions: survey population",
+      "type": "absence",
+      "claim": "The documentation does not specify which employees the preconfigured Survey Designers role can send surveys to.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Survey Designers role licensing price meter default permissions comments survey recipients. Read set-up-user-roles and custom-user-role: Admin Access governs distribution lists, but this role's default Admin Access is not given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Open questions: default permissions",
+      "type": "absence",
+      "claim": "The individual default Survey Designers permissions beyond creating surveys and viewing their results are not listed.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"Survey Designers\" permissions comments. Read set-up-user-roles: its table gives a capability summary; Modify predefined roles shows adding Manage Sensitive Comments, not a complete default permission list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Open questions: comments",
+      "type": "absence",
+      "claim": "Microsoft does not state whether Survey Designers have comment visibility on their surveys by default.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"Survey Designers\" permissions comments. Read set-up-user-roles and comments/sensitive-comments search excerpts; they describe configurable comment permissions and processing, not the preconfigured role's default View Comments permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: Before rollout and At rollout",
+      "type": "consistency",
+      "claim": "The checklist asks readers to check ACTIVE status, Active Employees membership and each member's other Glint roles, but the controls table does not cover those checks.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check that each intended member has ACTIVE status and is in the Active Employees role ... Check each new member's other Glint roles ... Table: Who holds the Survey Designers role",
+      "severity": "minor",
+      "fix": "Remove the Before rollout bullet starting 'Check that each intended member has ACTIVE status' and the At rollout bullet starting 'Check each new member's other Glint roles'; these checks have no corresponding table row. Retain the verified requirements and cumulative-access explanation in Scope and Risk assessment. Do not add controls rows in this correction."
+    },
+    {
+      "n": 64,
+      "where": "controls[0].note; Governance controls table; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Members can be added through Import using CSV or XLSX files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Import: Use a CSV or XLSX file to import employees for this User Role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[0].note; Governance controls table; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Learn's attribute-rule-based role instructions exclude preconfigured roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Attribute rule-based User Roles ... Choose any role - excluding preconfigured roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[2].governs; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Report Attributes determines the filters and reporting attributes available to members of the role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "The attributes piece of a user role defines which attributes a user can filter with in the various areas of reporting in Viva Glint. ... Select all attributes and hierarchies that this role should be allowed to view",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Members can be removed from a Glint user role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Remove a user from a User Role ... Hover over a user's name. ... Select the trash can symbol. ... Select Yes, Remove.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T07:04:41.428Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 6,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=548640",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/custom-user-role",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/start/role-definitions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-log-activities",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-reference",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Who holds the Survey Designers role",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+        "reachable": true,
+        "segments": [
+          "Configuration",
+          "User Roles",
+          "role",
+          "Add/Edit Employees"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which Glint permissions Survey Designers have",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+        "reachable": true,
+        "segments": [
+          "Configuration",
+          "User Roles",
+          "role",
+          "Permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which attributes Survey Designers can filter results by",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+        "reachable": true,
+        "segments": [
+          "Configuration",
+          "User Roles",
+          "role",
+          "Report Attributes"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which populations and survey programmes a role's members can access",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/custom-user-role",
+        "reachable": true,
+        "segments": [
+          "Configuration",
+          "User roles",
+          "role",
+          "Permissions",
+          "Team access",
+          "Custom"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Who holds the Viva Glint Service Admin role that manages Survey Designers",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Viva Glint",
+          "Assign Glint service admin",
+          "Add users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "Record of Glint user role changes, including Survey Designers membership",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+        "reachable": true,
+        "segments": [
+          "Configuration",
+          "Service Configuration",
+          "Activity Audit Log"
+        ],
+        "missing": []
+      },
+      {
+        "index": 5,
+        "side": "api",
+        "governs": "Record of Glint user role changes, including Survey Designers membership",
+        "docs": "https://learn.microsoft.com/office/office-365-management-api/office-365-management-activity-api-reference",
+        "reachable": true,
+        "token": "/v1.0/activity/feed",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

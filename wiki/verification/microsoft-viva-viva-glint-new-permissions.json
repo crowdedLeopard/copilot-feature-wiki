@@ -1,0 +1,797 @@
+{
+  "slug": "microsoft-viva-viva-glint-new-permissions",
+  "roadmapId": 547837,
+  "title": "Viva Glint: granular admin permissions and Service Admin assignment moves to the Microsoft 365 admin center",
+  "status": "held",
+  "date": "2026-12-06",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 47: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page",
+    "claim 48: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-06",
+    "reasons": [
+      "2 blocking findings (claims 15, 45)"
+    ]
+  },
+  "counts": {
+    "claims": 56,
+    "confirmed": 51,
+    "unconfirmed": 3,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 1,
+    "minor": 4
+  },
+  "summary": "Hold: the guidance on narrower integration roles omits the Manage Surveys permission needed for full Viva Integrations functionality. The audit automation gap is also too broad: Microsoft documents APIs for reviewing Glint events in the unified audit log, although not for the in-app log.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing; summary; title",
+      "type": "record",
+      "claim": "The change adds granular administrative permissions for Advanced Configuration, Nudges, General Settings and Viva Integrations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Adding new, more granular permissions for Viva Glint administration. These areas include Advanced Configuration, Nudges, General Settings, and Viva Integrations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; summary; title",
+      "type": "record",
+      "claim": "The highest privileged role is renamed Viva Glint Service Admin.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Updating the name of the highest privileged role in Viva Glint to “Viva Glint Service Admin”",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; summary; title",
+      "type": "record",
+      "claim": "The roadmap restricts assignment of new Viva Glint Service Admins to the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "for increased security, restricting the ability to assign new Viva Glint Service Admins to the MAC only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Viva Glint is Microsoft's employee survey platform.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "User roles grant permissions to use features in Viva Glint, as well as provide controls around the specific populations and attributes that members of this role can view when analyzing survey results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "role",
+      "claim": "Viva Glint Service Admin was formerly called Company Admin within the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "This role was formerly known as \"Company Admin\" within the Viva Glint app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters; Scope; Governance controls; controls[0].note",
+      "type": "role",
+      "claim": "Only Global Administrators or Viva Glint Tenant Administrators can add or remove Service Admins through the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center.",
+      "severity": "minor",
+      "fix": "Qualify the restriction as applying to employee Service Admin assignment. Add: 'Microsoft separately documents adding support users inside Viva Glint with the Service Admin User Role selected by default; do not assign those users through the Microsoft 365 admin center.' Cite https://learn.microsoft.com/viva/glint/setup/add-external-user. The provisioning page also still says admins can be added within the product: https://learn.microsoft.com/viva/glint/setup/viva-glint-tenant-provision#complete-the-welcome-to-viva-glint-page."
+    },
+    {
+      "n": 13,
+      "where": "What's changing; controls[2].governs",
+      "type": "behaviour",
+      "claim": "User role permissions include Advanced Configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "The Advanced Configuration permission grants access to powerful functionality, which can cause permanent changes to your Viva Glint app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The User Roles page includes a Notifications permission section.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Notifications ![Screenshot that shows nudge notification permissions.](../../media/glint/setup/nudgesperms.png)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Why it matters; controls[2].governs; Governance guidance",
+      "type": "applicability",
+      "claim": "Manage Integrations lets a narrower role grant the Viva Integrations area instead of full Service Admin, without naming another required permission.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "The Manage Integrations permission requires a user to have Manage Surveys as well to access all the functionality in the Viva Integrations area.",
+      "severity": "blocker",
+      "fix": "Add to the Manage Integrations description and controls[2].note: 'Manage Integrations also requires Manage Surveys to access all functionality in the Viva Integrations area.' Replace the one-area example in Why it matters with: 'A narrower role can grant Viva Integrations access instead of full Service Admin, but full integration functionality also requires Manage Surveys.'"
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not name a separate General Settings permission label.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint new permissions existing custom roles automatically General Settings Nudges Notifications default; \"Viva Glint\" \"General Settings\" \"permission\". Read set-up-user-roles and searched manage-general-settings; no separate General Settings permission label found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether existing custom roles automatically received the new permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Glint\" \"existing\" \"roles\" \"permissions\" \"new\"; \"Viva Glint\" \"new permissions\" \"default\". Read set-up-user-roles and post-provisioning-next-steps; neither states whether existing custom roles automatically received the new permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The Service Admin assignment restriction is already enforced, with no administrator enablement step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment; rationale: risk",
+      "type": "role",
+      "claim": "Service Admins have all administrative functionality and all survey data in the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users in this role are the \"owners\" of the Viva Glint app, having access to all administrative functionality and all survey data within the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "At least one Service Admin is required.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "At least one Service Admin is required",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure",
+      "type": "role",
+      "claim": "Microsoft typically recommends no more than five Service Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "typically no more than 5 users assigned to this role is recommended.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment; controls[2].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "Permissions and data access combine across every role a user holds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "When a user is assigned more than one role, Viva Glint combines permissions and data access across all assigned roles. Access is cumulative (the union of all roles), not restricted to the overlap between them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment; controls[1].note; Governance guidance",
+      "type": "role",
+      "claim": "Tenant Admins using PIM must have direct rather than group assignment or encounter access errors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "PIM users assigned access through group assignment will encounter access errors until access rights are assigned through direct assignment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "This feature adds no automated action.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Glint new permissions survey takers managers no change automated actions data access. Read the roadmap, set-up-user-roles and understand-advanced-configuration; none explicitly establishes that this change adds no automated action.",
+      "severity": "major",
+      "fix": "Replace 'No change: the feature adds no automated action.' with 'The roadmap describes administrative permissions and Service Admin assignment, rather than an autonomous capability.'"
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Advanced Configuration can cause permanent changes and Microsoft recommends granting it only to advanced users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "The Advanced Configuration permission grants access to powerful functionality, which can cause permanent changes to your Viva Glint app. It should only be given to advanced Viva Glint users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment; controls[0].note",
+      "type": "role",
+      "claim": "Support users assigned Service Admin through the Microsoft 365 admin center cannot sign in to Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Don't add support users to the Viva Glint Service Admin role by assigning them in the Microsoft 365 admin center. Users aren't able to successfully log in to Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment; controls[2].note",
+      "type": "behaviour",
+      "claim": "User role definitions, including custom roles, cannot be deleted once created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Viva Glint doesn't currently support deleting user role definitions (including custom roles) after they're created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "These administrative permissions are included within Viva Glint, which requires a Viva Suite or Viva Glint subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Individual user licence assignment is not required to use Viva Glint itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "Individual user license assignment isn't required for using Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price or meter for these permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint granular permissions Advanced Configuration Manage Integrations licensing separate price meter. Read glint-order-teams, set-up-user-roles and understand-advanced-configuration; no permissions-specific price or meter was published in the results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope; controls[2].note",
+      "type": "role",
+      "claim": "Only Service Admins can access User Roles to create or edit roles and permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Users in non-Service Admin roles can't access the User roles feature but can manage role membership for individual users by going to People",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Service Admins need First Name, Last Name, Employee ID and Email populated in Microsoft Entra before assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Ensure that all Viva Glint Service Admin users have their First Name, Last Name, Employee ID, and Email populated in Microsoft Entra.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Service Admin assignment is at Microsoft 365 admin center > Settings > Viva > Viva Glint > Assign Glint service admin > Add users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Go to Settings and select Viva. In the list of applications, select Viva Glint. Select Assign Glint service admin and choose Add users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API for assigning Viva Glint Service Admins themselves.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Service Admin assignment API Microsoft Graph PowerShell assign service administrators; \"Viva Glint\" \"Service Admin\" \"API\". Read post-provisioning-next-steps and Entra's Glint role definition; directory role APIs delegate Tenant Admin, not the in-app Service Admin role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Tenant Administrator assignment is at Microsoft 365 admin center > Roles > Role assignments > Viva Glint Tenant Administrator > Assigned > Add users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Go to the Roles section and select Role assignments in the menu on the left. Search for \"Viva Glint Tenant Administrator\" in the list of available roles. Select the role and choose the Assigned tab. Choose Add users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].api; controls[1].note",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns an Entra role using roleDefinitionId and principalId in the body.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... \"roleDefinitionId\": \"c2cf284d-6c41-4e6b-afac-4b80928c9034\", \"principalId\": \"f8ca5a85-489a-49a0-b555-0a6d81e56f0d\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note",
+      "type": "role",
+      "claim": "Privileged Role Administrator is the least privileged signed-in role supported for the directory role assignment call.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "For delegated access using work or school accounts, the signed-in user must be assigned a supported Microsoft Entra role or a custom role that grants the permissions required for this operation. Privileged Role Administrator is the least privileged role supported for this operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls; controls[1].governs",
+      "type": "applicability",
+      "claim": "Assigning the Viva Glint Tenant Administrator Entra role delegates assignment or removal of Glint Service Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
+      "quote": "Assign the Viva Glint Tenant Administrator role to users who need to do the following tasks: ... Assign or remove Viva Glint service admins",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Role permissions are at Viva Glint admin dashboard > Configuration > Employees > User Roles > role > Permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "Select the Configuration symbol. In the Employees section, select User Roles. ... Navigate to the Survey Designer role. Select Permissions. ... The process to modify any product role or a custom role is the same.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API for editing Viva Glint user role permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint user role permissions Advanced Configuration access profile API REST Microsoft Graph. Read set-up-user-roles and understand-advanced-configuration; Graph results describe audit records or unrelated Viva Engage roles, not operations that edit Glint permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Profile Advanced Configuration access is at Configuration > Employees > People > user > Service Admin: Advanced Configuration Access in Viva Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration",
+      "quote": "On the user's detail page, in Service Admin: Advanced Configuration Access, select the pencil symbol to edit. In the dialog, turn on Advanced Configuration access and select Save.",
+      "severity": "minor",
+      "fix": "Complete controls[3].ui.path as 'Configuration > Employees > People > user > Service Admin: Advanced Configuration Access > Advanced Configuration access'. The existing path reaches the correct profile section but omits the setting in its edit dialog."
+    },
+    {
+      "n": 42,
+      "where": "controls[3].api",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API for changing profile Advanced Configuration access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint user role permissions Advanced Configuration access profile API REST Microsoft Graph. Read understand-advanced-configuration and set-up-user-roles; no endpoint or PowerShell operation for the profile access switch was returned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[3].note",
+      "type": "role",
+      "claim": "Viva Glint Admins can update their own Advanced Configuration access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration",
+      "quote": "Viva Glint Admins can update their own access to Advanced Configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "The Activity Audit Log is at Viva Glint admin dashboard > Configuration > Service Configuration > Activity Audit Log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "From the admin dashboard, select the Configuration symbol, then in Service Configuration, choose Activity Audit Log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[4].api",
+      "type": "absence",
+      "claim": "No API is documented for reviewing Glint admin activity, including Service Admin and User Role changes.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/api/security-auditlogquery-list-records?view=graph-rest-1.0",
+      "quote": "Get a list of the auditLogRecord objects and their properties. ... GET /security/auditLog/queries/{auditLogQueryId}/records",
+      "severity": "blocker",
+      "fix": "Narrow controls[4].governs to 'Review of the in-app Viva Glint Activity Audit Log' and append to its note: 'The API gap refers only to this in-app log, not the Microsoft 365 unified audit log.' Glint user and role events are documented in the unified log, whose API is https://learn.microsoft.com/graph/api/security-auditlogquery-list-records?view=graph-rest-1.0; queries are created at https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0."
+    },
+    {
+      "n": 46,
+      "where": "controls[4].note",
+      "type": "behaviour",
+      "claim": "The Activity Audit Log keeps a rolling year of activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "The Activity Audit Log keeps a rolling year of platform activity and files are downloadable for 28 days",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The change reads no new data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Glint new permissions survey takers managers no change automated actions data access. Read roadmap, set-up-user-roles and understand-advanced-configuration; sources describe permissions and their data reach, not an assurance that this change reads no new data.",
+      "severity": "minor",
+      "fix": "Remove '; it reads no new data' from the risk rationale. Retain the verified statements about granular permissions, assignment restrictions and existing Service Admin survey-data access."
+    },
+    {
+      "n": 48,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Survey takers and managers see no change, and only administrators notice.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Glint new permissions survey takers managers no change automated actions data access; \"Viva Glint\" \"new permissions\" \"default\". Read roadmap and set-up-user-roles; neither promises unchanged experiences for all survey takers and managers.",
+      "severity": "minor",
+      "fix": "Replace the impact rationale with: 'Low. The roadmap describes changes to administration permissions and Service Admin assignment; we expect administrators to be the main audience affected.'"
+    },
+    {
+      "n": 49,
+      "where": "controls[4].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Support user activity does not appear in the Activity Audit Log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "Support user activity doesn't appear in the Activity Audit Log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[4].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Viva Glint events also reach the Microsoft 365 unified audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/security-vivaglintuserauditrecord?view=graph-rest-1.0",
+      "quote": "Represents an audit record for Viva Glint user events. This resource captures information about these activities as part of the Microsoft 365 unified audit log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: After rollout; controls[4].governs",
+      "type": "behaviour",
+      "claim": "The Activity Audit Log records Service Admin added events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "| Service Admin added | A user was added to the Service Admin role. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: After rollout; controls[4].governs",
+      "type": "behaviour",
+      "claim": "The Activity Audit Log records Service Admin removed events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "| Service Admin removed | A user was removed from the Service Admin role. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The Activity Audit Log records Access enabled events for Advanced Configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "| Access enabled | A Service Admin user enabled Advanced Configuration access. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[4].governs",
+      "type": "behaviour",
+      "claim": "The Activity Audit Log includes User Role changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+      "quote": "The log gives details on some user activity, User Role changes, raw data exports, data imports, and error or warning information for failed data imports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Advanced Configuration also needs Manage Surveys, Manage Users, View Attribute Data, Manage User File Uploads and Manage Service Configuration for all its functionality.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+      "quote": "It also requires Manage Surveys, Manage Users, View Attribute Data, Manage User File Uploads, and Manage Service Configuration to access all the functionality in Advanced Configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-07-06T23:00:50.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-07-06T23:00:50\"",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-06T07:04:41.144Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=547837",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/security-vivaglintuserauditrecord?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Who holds the Viva Glint Service Admin role",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Viva Glint",
+          "Assign Glint service admin",
+          "Add users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who holds the Viva Glint Tenant Administrator role that can assign or remove Service Admins",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+        "reachable": true,
+        "segments": [
+          "Roles",
+          "Role assignments",
+          "Viva Glint Tenant Administrator",
+          "Assigned",
+          "Add users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Who holds the Viva Glint Tenant Administrator role that can assign or remove Service Admins",
+        "docs": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/roleManagement/directory",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which admin permissions a Viva Glint user role grants, including Advanced Configuration and Manage Integrations",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles",
+        "reachable": true,
+        "segments": [
+          "Configuration",
+          "Employees",
+          "User Roles",
+          "role",
+          "Permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether an admin user has Advanced Configuration access on their profile",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/understand-advanced-configuration",
+        "reachable": true,
+        "segments": [
+          "Configuration",
+          "Employees",
+          "People",
+          "Service Admin: Advanced Configuration Access"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Review of Glint admin activity, including Service Admin and User Role changes",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
+        "reachable": true,
+        "segments": [
+          "Configuration",
+          "Service Configuration",
+          "Activity Audit Log"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -3,7 +3,7 @@
   "roadmapId": 567005,
   "title": "Microsoft Viva: Cowork adoption and impact in the Consumption Dashboard and Copilot Dashboard",
   "status": "verified-with-gaps",
-  "date": "2026-12-03",
+  "date": "2026-12-06",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 91,
-    "confirmed": 91,
+    "claims": 103,
+    "confirmed": 103,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: the roadmap facts, licensing qualifications, defaults and governance controls are supported. The identification navigation stops just before the documented policy-creation step, a minor omission. The briefing appropriately flags the conflicting export, manager-access and delegation documentation.",
+  "summary": "The briefing's roadmap facts, licensing qualifications, privacy controls and Cowork reporting descriptions are supported. The identification route stops on the correct feature page but should mention adding a policy; the briefing appropriately preserves the conflicting Microsoft guidance on manager export and delegated access.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "behaviour",
-      "claim": "Cowork adoption and impact metrics are available in the Consumption Dashboard in Viva Insights.",
+      "claim": "The Consumption Dashboard in Viva Insights contains Cowork adoption and impact reporting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
       "quote": "At the top of the page, cards summarize Copilot Cowork usage trends and assisted value: Cowork active users; Cowork Credit usage; and Average tasks per user.",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap calls the Consumption Dashboard the AI Cost dashboard.",
+      "claim": "The roadmap calls the dashboard the AI Cost dashboard.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Deeper insights into Cowork adoption and impact accessible from the new AI Cost dashboard and Copilot dashboard.",
@@ -48,7 +48,18 @@
     },
     {
       "n": 3,
-      "where": "What's changing; Open questions",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says Cowork adoption and impact insights are accessible from the AI Cost dashboard.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Deeper insights into Cowork adoption and impact accessible from the new AI Cost dashboard and Copilot dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "title; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap says Cowork adoption and impact insights are accessible from the Copilot dashboard.",
       "status": "supported",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap includes export capability.",
@@ -69,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says analysts can query all metrics using a new query in advanced insights.",
+      "claim": "The roadmap says analysts can query all metrics using the new AI cost query in advanced insights.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "All metrics can be queried by analysts with the new AI cost query in advanced insights.",
@@ -80,239 +91,19 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The October 06, 2026 Microsoft 365 Copilot release notes describe this change.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "October 06, 2026\nUpdates released between September 22, 2026, and October 06, 2026.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 7,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Cowork page has a Cowork active users card.",
+      "type": "date",
+      "claim": "The October 06, 2026 Microsoft 365 Copilot release notes describe this Cowork reporting change.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-      "quote": "At the top of the page, cards summarize Copilot Cowork usage trends and assisted value: Cowork active users; Cowork Credit usage; and Average tasks per user.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#october-06,-2026",
+      "quote": "October 06, 2026\nCopilot Analytics - Cowork adoption and impact [Web]\nDeeper insights into Cowork adoption and impact, accessible from Copilot dashboard and Consumption dashboard in the Microsoft 365 services tab.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Cowork page has a Cowork Credit usage card.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-      "quote": "At the top of the page, cards summarize Copilot Cowork usage trends and assisted value: Cowork active users; Cowork Credit usage; and Average tasks per user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Cowork page has an Average tasks per user card.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-      "quote": "At the top of the page, cards summarize Copilot Cowork usage trends and assisted value: Cowork active users; Cowork Credit usage; and Average tasks per user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Cowork usage charts break down usage by task category.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-      "quote": "The graph in this section shows the total usage and average assisted value for each task category.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Cowork usage is broken down between user-initiated and scheduled tasks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-      "quote": "This section also breaks down the percentage of tasks that are user-initiated versus automatically scheduled using Copilot Cowork, and provides a list of the top tasks by task count.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Cowork views can be filtered by group, job function, organization or policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-      "quote": "Select View by to filter by group, job function, organization, or policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Change & support",
-      "type": "behaviour",
-      "claim": "Cowork tasks and sessions measure different activity and can have different totals.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-      "quote": "Copilot Cowork tasks and Cowork sessions measure different types of activity. \"Tasks\" count tasks completed by Cowork, while \"sessions\" count Cowork sessions for those tasks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Multiple Cowork tasks, particularly scheduled tasks, can map to one billed session.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-      "quote": "Multiple Cowork tasks, particularly scheduled tasks, can map to one billed session, so the totals might be different.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Cowork assisted hours estimates employee hours that benefited from Cowork.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metrics",
-      "quote": "Cowork assisted hours | Estimate of employee hours that benefited from Copilot Cowork during the selected time period.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The dashboard export supports daily user-level credit metrics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
-      "quote": "You can download user-level credit usage (AI cost) metrics using the Consumption Dashboard's data export feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The dashboard export supports weekly as well as daily aggregation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
-      "quote": "Exports are available at the daily and weekly level, to help you build custom cost reports, reviews, and analyses outside the dashboard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The export is a .zip containing two .csv files.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
-      "quote": "Each .zip file contains two .csv files, which join on PeopleHistoricalId:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The exported ServiceName column can contain Copilot Cowork.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
-      "quote": "ServiceName | The AI capability used, such as Copilot Cowork, WorkIQ, Researcher, BizChat, Deepwork, Outlook, or WXP",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "admin-path",
-      "claim": "The consumption query is reached in Viva Insights through Create analysis > Create custom query > Consumption query.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/ai-cost-query",
-      "quote": "In the Viva Insights web app, on the left, select Create analysis. Select Create custom query, then select Consumption query.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing; Open questions",
-      "type": "behaviour",
-      "claim": "The consumption query has four preselected consumption metrics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/ai-cost-query",
-      "quote": "Total Copilot Credits used | number |\n| Session count | number |\n| User limit | number |\n| Spending policy limit | number",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Other metric categories cannot be added to a consumption query.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/ai-cost-query",
-      "quote": "You can't add other metric categories. To remove a metric, select the \"X\" on it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Consumption query source data has one row per person, service and day.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/ai-cost-query",
-      "quote": "Source data is PersonId, ServiceId, and MetricDate (one row per person, per service, per day).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing",
-      "type": "default",
-      "claim": "Consumption queries group by week by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/ai-cost-query",
-      "quote": "By default, consumption queries are grouped by week.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing",
-      "type": "admin-path",
-      "claim": "Daily query grouping is selected through More Settings under Description and Group by > Day.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/ai-cost-query",
-      "quote": "To change this to day or month, select More Settings under the Description box.\nMore settings: Next to Group by, select Day.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "The detailed Copilot Dashboard guide and metrics reference do not identify which Cowork metrics appear on the Copilot Dashboard itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Dashboard\" \"Cowork\" metrics person query; \"Cowork\" \"Copilot Dashboard\" \"metrics\" \"assisted\". Read dashboard guide (no Cowork match), metrics Cowork table (Consumption only), and October 6 release notes (general availability statement, no individual metric list).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
@@ -322,8 +113,8 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: releasePhase; What's changing",
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing; Risk assessment; Open questions",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
@@ -333,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 10,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is July CY2026.",
@@ -344,18 +135,7 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
+      "n": 11,
       "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -366,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 12,
       "where": "front matter: platforms; Scope",
       "type": "record",
       "claim": "The roadmap lists the Web platform.",
@@ -377,43 +157,32 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "What's changing; Change & support; Open questions",
-      "type": "availability",
-      "claim": "The Learn export page still marks the export as public preview, unlike the roadmap's GA phase.",
+      "n": 13,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
-      "quote": "This feature is for public preview customers only. Features in preview might not be complete and could undergo changes before becoming available in the broader release.",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Why it matters; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Dashboard credit figures are for reference only, not the official bill.",
+      "n": 14,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product list is Microsoft Viva and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-      "quote": "Credit usage information in this dashboard is for reference only.",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Viva\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Why it matters; Cost and licensing; Governance guidance",
-      "type": "cost",
-      "claim": "Official Copilot Credits billing and detailed charges are in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-      "quote": "For official billing and detailed charges, visit the Microsoft 365 admin center for Copilot Credits or GitHub.com for GitHub AI credits.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
+      "n": 15,
       "where": "front matter: defaultState; Why it matters; Scope",
       "type": "default",
-      "claim": "The feature's default state is on for eligible audiences, based on the on-by-default Viva Insights web app.",
+      "claim": "The Viva Insights web app is on by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "The Viva Insights web app is on by default.",
@@ -421,8 +190,8 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Why it matters",
+      "n": 16,
+      "where": "front matter: defaultState; Why it matters",
       "type": "default",
       "claim": "Consumption Dashboard export is on by default for eligible tenants and users.",
       "status": "supported",
@@ -432,98 +201,32 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Why it matters; Scope",
-      "type": "absence",
-      "claim": "No separate Cowork reporting-view enablement or rollout switch is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Insights Cowork Consumption Dashboard enable disable feature access management. Read Consumption Dashboard, manager settings, identification, dashboard settings and VFAM feature table; found app, audience and identification controls, not a Cowork-view rollout switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Data exposure",
-      "type": "behaviour",
-      "claim": "The export contains one row per person, service and date.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
-      "quote": "One row per person, service, and date.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Data exposure",
-      "type": "behaviour",
-      "claim": "The export covers licensed and unlicensed users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
-      "quote": "Includes both licensed and unlicensed users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Data exposure",
-      "type": "behaviour",
-      "claim": "The export contains spending policy limits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
-      "quote": "SpendingPolicyLimit | Credit limit set for the spending policy",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Data exposure",
-      "type": "behaviour",
-      "claim": "The export contains user limits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
-      "quote": "UserLimit | Credit limit set for the individual user",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Data exposure",
-      "type": "behaviour",
-      "claim": "The export contains credits consumed for the person, service and date.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
-      "quote": "TotalCreditsUsed | Credits consumed by the person for that service on that date",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Data exposure; Governance guidance; rationale: risk",
-      "type": "default",
-      "claim": "Export identifiers are hashed unless an administrator enables identifiable export for the recipient.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
-      "quote": "Personal identifiers are available with hashed IDs, unless your administrator has enabled identifiable export for you. If your administrator has enabled identifiable export, the export also includes identifiable fields.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Data exposure; controls[0]; Governance controls",
-      "type": "applicability",
-      "claim": "A dedicated VFAM policy governs named-user identification and identified outputs, including Consumption Dashboard export.",
+      "n": 17,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The identification route is Microsoft 365 admin center > Settings > Org settings > Viva feature access > Viva Insights > identification feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
-      "quote": "Consumption Dashboard data export and Consumption Dashboard insights\nAccess is governed by a dedicated Viva Feature Access Management (VFAM) policy, so administrators decide exactly who in the organization can identify users and view identified outputs.",
+      "quote": "Go to Settings > Org settings > Viva feature access, select Viva Insights, choose the identification feature, and add a policy.",
+      "severity": "minor",
+      "fix": "Append to controls[0].note and the matching table note: 'After choosing the identification feature, add a policy.' The printed route reaches the correct feature but stops before the documented policy-creation step."
+    },
+    {
+      "n": 18,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId <FeatureId> -Name <PolicyName> -IsFeatureEnabled $true creates an enabling feature policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
+      "quote": "Add-VivaModuleFeaturePolicy -FeatureId <String> -IsFeatureEnabled <Boolean> -ModuleId <String> -Name <String>\n$true: The feature is enabled by the policy.\nAdd-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Reflection",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[0].note; Data exposure; Governance controls",
+      "n": 19,
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
       "type": "role",
-      "claim": "Only Microsoft 365 Global Administrators and AI Administrators can create and manage identification policies, through either admin UI or PowerShell.",
+      "claim": "Only a Microsoft 365 Global Administrator or AI Administrator can create and manage identification policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
       "quote": "Only a Microsoft 365 Global Administrator or an AI Administrator can create and manage identification access policies. Either role can perform every step, in both the Microsoft 365 admin center and PowerShell.",
@@ -531,43 +234,54 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Governance controls",
+      "n": 20,
+      "where": "controls[0].governs; Governance controls table",
       "type": "applicability",
-      "claim": "Identification access policies can target groups, users or the whole tenant.",
+      "claim": "Identification policy governs Consumption Dashboard export and insights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
-      "quote": "VFAM lets you enable or disable specific Microsoft 365 and Viva features for chosen groups, users, or your whole tenant",
+      "quote": "Identification is available for the following Viva Insights features:\nConsumption Dashboard data export and Consumption Dashboard insights",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Identification is reached through Microsoft 365 admin center > Settings > Org settings > Viva feature access > Viva Insights > identification feature.",
+      "n": 21,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "A dedicated VFAM policy governs who can identify users and view identified outputs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
-      "quote": "Go to Settings > Org settings > Viva feature access, select Viva Insights, choose the identification feature, and add a policy.",
-      "severity": "minor",
-      "fix": "Append to controls[0].note and the matching table note: 'After choosing the identification feature, add a policy.' The printed route is supported but stops before this documented policy-creation step."
-    },
-    {
-      "n": 49,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId <FeatureId> -Name <PolicyName> -IsFeatureEnabled $true creates an enabling feature-access policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
-      "quote": "Add-VivaModuleFeaturePolicy\n    -FeatureId <String>\n    -IsFeatureEnabled <Boolean>\n    -ModuleId <String>\n    -Name <String>\n$true: The feature is enabled by the policy.",
+      "quote": "Access is governed by a dedicated Viva Feature Access Management (VFAM) policy, so administrators decide exactly who in the organization can identify users and view identified outputs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 22,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Identification policies can target groups or individual users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
+      "quote": "Group or user level | Pilots, phased rollouts, and specific cohorts. Targets Microsoft Entra groups or individual users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].scope; Governance controls",
+      "type": "applicability",
+      "claim": "Identification policies can apply tenant-wide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
+      "quote": "Tenant level | A global default applied to everyone in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "controls[0].note; Governance controls table",
       "type": "behaviour",
-      "claim": "A group or user identification policy can target up to 20 users or groups.",
+      "claim": "A group or user identification policy allows up to 20 users or groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
       "quote": "Up to 20 users/groups per policy; up to 10 policies per feature.",
@@ -575,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 25,
       "where": "controls[0].note; Governance controls table",
       "type": "behaviour",
       "claim": "One tenant-wide identification policy is allowed per feature.",
@@ -586,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 26,
       "where": "Governance controls",
       "type": "command",
-      "claim": "The Add-VivaModuleFeaturePolicy reference directs admins to obtain FeatureId using Get-VivaModuleFeature.",
+      "claim": "The Add-VivaModuleFeaturePolicy reference says to obtain FeatureId using Get-VivaModuleFeature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
       "quote": "To view details about the features in a Viva module that support feature access controls, use the Get-VivaModuleFeature cmdlet. The FeatureId value is returned in the output of the cmdlet.",
@@ -597,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 27,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "In the Viva Insights Admin portal, Settings > Manager settings > Grant managers scoped access to Consumption insights controls manager consumption access.",
+      "claim": "Manager consumption access is configured in the Viva Insights Admin portal through Settings > Manager settings > Grant managers scoped access to Consumption insights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
       "quote": "Sign in to the Viva Insights Admin portal with your admin credentials.\nOn the left, select Settings, then Manager settings.\nOptionally, select Grant managers scoped access to Consumption insights.",
@@ -608,21 +322,21 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 28,
       "where": "controls[1].api; Governance controls table",
       "type": "absence",
-      "claim": "No API or PowerShell equivalent is documented for the manager scoped Consumption insights setting.",
+      "claim": "An automation equivalent for the manager Consumption insights setting is not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Grant managers scoped access\" \"Consumption\" \"PowerShell\"; \"Viva Insights\" \"manager settings\" \"Graph\" API. Read manager settings, Consumption Dashboard access, dashboard settings and VFAM feature table; no automation for the scoped manager setting found.",
+      "quote": "Searched: Viva Insights manager settings Consumption insights PowerShell Microsoft Graph configure manager access; \"Consumption insights\" \"PowerShell\" \"Graph\" manager settings. Read manager-settings and manage-settings-copilot-dashboard; no operation for this manager setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 29,
       "where": "controls[1].note; Governance controls",
       "type": "role",
-      "claim": "A Viva Insights Administrator or AI admin can configure manager access.",
+      "claim": "A Viva Insights Administrator or AI admin configures manager settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
       "quote": "Applies to: Viva Insights Administrator, AI admin",
@@ -630,32 +344,21 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[1].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Managers must meet the configured Minimum team size, whose lowest allowed value is five.",
+      "n": 30,
+      "where": "controls[1].governs; controls[1].scope; Governance controls table",
+      "type": "applicability",
+      "claim": "The manager Consumption insights setting grants team-scoped dashboard and export access, subject to the separately stated current export restriction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
-      "quote": "Only managers whose team size meets or exceeds the Minimum team size setting can access insights in the Viva Insights web app. The minimum team size must be set to at least five.",
+      "quote": "When you select this, you'll allow managers with the minimum team size to access their team-scoped data in the Consumption Dashboard and export data.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[1].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "The manager counts toward Minimum team size.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
-      "quote": "This setting limits access to only those managers who have teams equal to or more than that number, which includes the manager in the team count.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
+      "n": 31,
       "where": "controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "Managers cannot receive scoped Consumption insights without scoped Copilot insights.",
+      "claim": "Managers cannot be granted Consumption insights without also being granted Copilot insights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
       "quote": "You can't grant managers scoped access to Consumption insights if you don't grant them access to Copilot insights.",
@@ -663,10 +366,43 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 32,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Managers' teams must meet the configured Minimum team size to access insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
+      "quote": "Only managers whose team size meets or exceeds the Minimum team size setting can access insights in the Viva Insights web app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Minimum team size must be at least five.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
+      "quote": "The minimum team size must be set to at least five.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The team size includes the manager.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
+      "quote": "Team size includes:\nThe manager\nAll employees who directly report to the manager\nAll employees who indirectly report to the manager through the organizational reporting hierarchy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Manager setting changes apply after one hour.",
+      "claim": "Manager settings changes apply after one hour.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
       "quote": "Changes to these settings will apply after one hour.",
@@ -674,63 +410,8 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Security & identity; Scope; rationale: impact",
-      "type": "role",
-      "claim": "Insights Analysts with global partition access can use the dashboard and consumption queries across the organization.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-      "quote": "Insights Analysts with global partition access | Yes, scoped to the entire organization | Yes, scoped to the entire organization",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Scope; rationale: impact",
-      "type": "role",
-      "claim": "Managers have group-scoped dashboard access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-      "quote": "Managers | Yes, scoped to their group | No",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Scope; rationale: impact",
-      "type": "role",
-      "claim": "Microsoft 365 Global Administrators have organization-wide dashboard access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-      "quote": "Microsoft 365 Global Administrators | Yes, scoped to the entire organization | No",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Security & identity",
-      "type": "role",
-      "claim": "Analysts in non-global partitions cannot run consumption queries.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-      "quote": "Insights Analysts with access to a partition other than the global partition can't run queries with consumption metrics.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "Removing analysts from the global partition removes their consumption access and access to all experiences in that partition.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-      "quote": "To remove access to consumption insights for specific analysts, remove them from the global partition.\nIf you remove an analyst from the global partition, they lose access to all experiences in the global partition.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Security & identity; Open questions",
+      "n": 36,
+      "where": "Risk assessment: Security & identity; Open questions",
       "type": "default",
       "claim": "The Consumption Dashboard guide says consumption insights are enabled for all managers by default.",
       "status": "supported",
@@ -740,228 +421,30 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Security & identity; Open questions; controls[1]",
-      "type": "applicability",
-      "claim": "The manager settings page instead presents Consumption insights as an optional selection granting scoped dashboard and export access.",
+      "n": 37,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "behaviour",
+      "claim": "The manager settings guide presents granting Consumption insights as optional.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings",
-      "quote": "Optionally, select Grant managers scoped access to Consumption insights. When you select this, you'll allow managers with the minimum team size to access their team-scoped data in the Consumption Dashboard and export data.",
+      "quote": "Optionally, select Grant managers scoped access to Consumption insights.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
-      "where": "Security & identity; Why it matters",
-      "type": "applicability",
-      "claim": "Users can ask tenant admins to exclude them from Consumption Dashboard analysis.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-      "quote": "To be excluded from analysis in the Consumption Dashboard, users can ask their tenant admin to add them to the exclusion list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "The exclusion-list policy must be turned on for an exclusion list to apply.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
-      "quote": "To use an exclusion list, you must turn on the policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Autonomy & actions",
-      "type": "behaviour",
-      "claim": "This change supplies reporting views and export rather than changing Cowork's operational capabilities or access.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Deeper insights into Cowork adoption and impact accessible from the new AI Cost dashboard and Copilot dashboard. Includes export capability. All metrics can be queried by analysts with the new AI cost query in advanced insights.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Change & support",
-      "type": "behaviour",
-      "claim": "The latest query credit-consumption data is available up to one to two days before the current date.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/ai-cost-query",
-      "quote": "The most recent credit consumption data is available up to one to two days before the current date.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Change & support",
-      "type": "behaviour",
-      "claim": "Export freshness differs between weekly and daily options.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
-      "quote": "Data usually reflects activity from 2 - 8 days before the export date, depending on weekly processing cycles.\nData usually reflects activity up to two days before the export date, but timing might vary.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Viva Insights requires applicable Viva Insights licensing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
-      "quote": "Viva Insights requires the applicable Viva Insights licensing and a Microsoft 365 or Office 365 tenant with Exchange Online Plan 1 or Plan 2.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Viva Insights requires a Microsoft 365 or Office 365 tenant with Exchange Online Plan 1 or Plan 2.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
-      "quote": "Viva Insights requires the applicable Viva Insights licensing and a Microsoft 365 or Office 365 tenant with Exchange Online Plan 1 or Plan 2.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Copilot plans include manager, leader and advanced analysis for employees assigned a Copilot license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
-      "quote": "Microsoft Copilot plans also include manager, leader, and advanced analysis for all employees who have an assigned Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Advanced analysis, which includes consumption queries, requires at least 50 assigned Viva Insights service-plan licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
-      "quote": "At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The 50-license threshold can combine Copilot and Viva Insights licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
-      "quote": "For example, 30 assigned Microsoft Copilot licenses (which include the Viva Insights service plan) + 20 assigned Viva Insights licenses = 50 assigned Viva Insights licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "A license specifically for these Cowork reporting views has not been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Consumption Dashboard\" \"license\" \"Cowork\" pricing. Read Consumption Dashboard, export, consumption query, environment requirements and Cowork billing pages; found general licensing, not a Cowork-analytics-specific license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included within the product's applicable licensing rather than a separately documented Cowork analytics add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
-      "quote": "Microsoft Copilot plans also include manager, leader, and advanced analysis for all employees who have an assigned Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The Copilot Dashboard guide makes the dashboard available to business or enterprise Microsoft 365 or Office 365 subscribers with an active Exchange Online account.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "The Microsoft Copilot Dashboard in Viva Insights is available to any customer with a Microsoft 365 or Office 365 subscription for business or enterprise, and who has an active Exchange Online account.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The Copilot Dashboard guide says data processing requires 50 assigned Viva Insights licenses or one assigned Copilot license.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-      "quote": "A minimum of 50 assigned Viva Insights licenses, or 1 assigned Copilot license (including the Viva Insights service plan), is required for data processing to kick off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 81,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The environment requirements page still states a 50-license minimum for advanced analysis and the Copilot Dashboard, differing from the dashboard guide.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
-      "quote": "At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard. This minimum threshold can be achieved through a combination of licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No separate meter for using these reporting views is documented on the researched pages.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Insights Consumption Dashboard Cowork licensing price export consumption query license; \"Consumption Dashboard\" \"license\" \"Cowork\" pricing. Read dashboard, export, query, environment requirements and Cowork usage-based billing; no separate reporting-view meter was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Copilot Credits are the common currency for eligible Microsoft services with usage-based billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metrics",
-      "quote": "Copilot Credits are the common currency for eligible Microsoft services with usage-based billing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "Cost and licensing: Caps",
-      "type": "behaviour",
-      "claim": "The dashboard displays spending-policy limits and numbers of users near or at those limits rather than configuring them.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-      "quote": "Spending limit | The credit limit defined by the policy |\n| # of users near or at their limit | Users in your group at or near their spending limit",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "controls[1].note; Scope",
+      "n": 38,
+      "where": "controls[1].note; Scope; Governance controls table",
       "type": "role",
-      "claim": "The export page currently restricts export to analysts with global partition access and Microsoft 365 Global Administrators.",
+      "claim": "The export page currently limits export to analysts with global partition access and Microsoft 365 Global Administrators.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
-      "quote": "Data export is currently only available to the following roles:\n- Analysts with global partition access.\n- Microsoft 365 Global Administrators.",
+      "quote": "Data export is currently only available to the following roles:\nAnalysts with global partition access.\nMicrosoft 365 Global Administrators.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 86,
-      "where": "Scope; Open questions; Governance guidance",
+      "n": 39,
+      "where": "Scope; Open questions",
       "type": "date",
       "claim": "The export page says manager export will be available by the end of July.",
       "status": "supported",
@@ -971,7 +454,623 @@
       "fix": null
     },
     {
+      "n": 40,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Cowork page contains a Cowork active users card.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "At the top of the page, cards summarize Copilot Cowork usage trends and assisted value: Cowork active users; Cowork Credit usage; and Average tasks per user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Cowork page contains a Cowork Credit usage card.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "At the top of the page, cards summarize Copilot Cowork usage trends and assisted value: Cowork active users; Cowork Credit usage; and Average tasks per user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Cowork page contains an Average tasks per user card.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "At the top of the page, cards summarize Copilot Cowork usage trends and assisted value: Cowork active users; Cowork Credit usage; and Average tasks per user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Cowork reporting breaks usage down by task category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "The graph in this section shows the total usage and average assisted value for each task category.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Cowork reporting distinguishes user-initiated and scheduled tasks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "This section also breaks down the percentage of tasks that are user-initiated versus automatically scheduled using Copilot Cowork",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Cowork charts can be broken down by group, job function, organisation or policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "View by - Break the trend down by group, job function, organization, or policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Cowork tasks and sessions differ because multiple tasks, especially scheduled tasks, can map to one billed session.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "Multiple Cowork tasks, particularly scheduled tasks, can map to one billed session, so the totals might be different.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Cowork assisted hours estimates employee hours that benefited from Cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metrics",
+      "quote": "Cowork assisted hours | Estimate of employee hours that benefited from Copilot Cowork during the selected time period.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Consumption Dashboard export offers daily user-level credit metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
+      "quote": "You can download user-level credit usage (AI cost) metrics using the Consumption Dashboard's data export feature.\nExports are available at the daily and weekly level",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Consumption Dashboard export offers weekly user-level credit metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
+      "quote": "Exports are available at the daily and weekly level",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The dashboard export downloads a .zip containing two .csv files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
+      "quote": "Each .zip file contains two .csv files, which join on PeopleHistoricalId:\nPersonServiceCreditsMetrics.csv - credit consumption metrics\nPeopleMetaData.csv - people metadata",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Export includes a ServiceName column that can contain Copilot Cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
+      "quote": "ServiceName | The AI capability used, such as Copilot Cowork, WorkIQ, Researcher, BizChat, Deepwork, Outlook, or WXP",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The credit export contains one row per person, service and date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
+      "quote": "One row per person, service, and date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The export includes licensed and unlicensed users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
+      "quote": "Includes both licensed and unlicensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The export includes the spending policy limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
+      "quote": "SpendingPolicyLimit | Credit limit set for the spending policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The export includes the user credit limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
+      "quote": "UserLimit | Credit limit set for the individual user",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The export includes credits used by the person for the service on the date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
+      "quote": "TotalCreditsUsed | Credits consumed by the person for that service on that date",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout; rationale: risk",
+      "type": "default",
+      "claim": "Export person identifiers are hashed unless an administrator enables identifiable export for the recipient.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
+      "quote": "Personal identifiers are available with hashed IDs, unless your administrator has enabled identifiable export for you. If your administrator has enabled identifiable export, the export also includes identifiable fields.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "The consumption query route in Viva Insights is Create analysis > Create custom query > Consumption query.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/ai-cost-query",
+      "quote": "In the Viva Insights web app, on the left, select Create analysis. Select Create custom query, then select Consumption query.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The consumption query has four preselected consumption metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/ai-cost-query",
+      "quote": "These consumption metrics are automatically added on every run.\nTotal Copilot Credits used | number\nSession count | number\nUser limit | number\nSpending policy limit | number",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The consumption query cannot add other metric categories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/ai-cost-query",
+      "quote": "You can't add other metric categories.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Consumption query source data is per person, service and day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/ai-cost-query",
+      "quote": "Source data is PersonId, ServiceId, and MetricDate (one row per person, per service, per day).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "Consumption queries are grouped by week by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/ai-cost-query",
+      "quote": "By default, consumption queries are grouped by week.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "Daily grouping is selected through More Settings beneath Description, then Group by > Day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/ai-cost-query",
+      "quote": "To change this to day or month, select More Settings under the Description box.\nMore settings: Next to Group by, select Day.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The latest credit consumption data is available up to one to two days before the current date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/ai-cost-query",
+      "quote": "The most recent credit consumption data is available up to one to two days before the current date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Export data timing differs between daily and weekly options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
+      "quote": "Export by week: Data usually reflects activity from 2 - 8 days before the export date, depending on weekly processing cycles.\nExport by day: Data usually reflects activity up to two days before the export date, but timing might vary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "The Copilot Dashboard guide and metrics reference do not list Cowork metrics on the Copilot Dashboard itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Dashboard\" \"Cowork metrics\". Searched the fetched copilot-dashboard guide for Cowork (no matches); read metrics#copilot-cowork-metrics (Consumption Dashboard Y, Copilot Dashboard blank). Release notes separately state broader availability, which the briefing acknowledges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing; Governance guidance",
+      "type": "cost",
+      "claim": "Dashboard credit figures are for reference; official Copilot Credits billing and detailed charges are in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "Credit usage information in this dashboard is for reference only. For official billing and detailed charges, visit the Microsoft 365 admin center for Copilot Credits or GitHub.com for GitHub AI credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Risk assessment: Security & identity; Scope; rationale: impact",
+      "type": "role",
+      "claim": "Insights Analysts with global partition access can access the organisation-wide dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "Insights Analysts with global partition access | Yes, scoped to the entire organization | Yes, scoped to the entire organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Risk assessment: Security & identity; Scope; rationale: impact",
+      "type": "role",
+      "claim": "Managers have dashboard access scoped to their group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "Managers | Yes, scoped to their group | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Risk assessment: Security & identity; Scope; rationale: impact",
+      "type": "role",
+      "claim": "Microsoft 365 Global Administrators have dashboard access scoped to the entire organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "Microsoft 365 Global Administrators | Yes, scoped to the entire organization | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Analysts with access to a partition other than the global partition cannot run consumption queries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "Insights Analysts with access to a partition other than the global partition can't run queries with consumption metrics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Removing an analyst from the global partition removes access to all experiences in that partition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "If you remove an analyst from the global partition, they lose access to all experiences in the global partition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Users can ask their tenant admin to add them to the exclusion list for Consumption Dashboard analysis.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "To be excluded from analysis in the Consumption Dashboard, users can ask their tenant admin to add them to the exclusion list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "The exclusion policy must be turned on for an exclusion list to apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
+      "quote": "To use an exclusion list, you must turn on the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "This change adds reporting views and export, rather than changing Cowork task execution.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Deeper insights into Cowork adoption and impact accessible from the new AI Cost dashboard and Copilot dashboard. Includes export capability. All metrics can be queried by analysts with the new AI cost query in advanced insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "applicability",
+      "claim": "The reporting views do not grant users access to Cowork itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+      "quote": "Access is granted only through a spending policy that selects Cowork.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "The Consumption Dashboard guide names access roles but no licence requirement for the views.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "Consumption insights are available to Insights Analysts with global partition access, Managers, and Microsoft 365 Global Administrators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Viva Insights requires applicable Viva Insights licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "Viva Insights requires the applicable Viva Insights licensing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Viva Insights requires a Microsoft 365 or Office 365 tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "Viva Insights requires the applicable Viva Insights licensing and a Microsoft 365 or Office 365 tenant with Exchange Online Plan 1 or Plan 2.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Viva Insights tenant prerequisite includes Exchange Online Plan 1 or Plan 2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "a Microsoft 365 or Office 365 tenant with Exchange Online Plan 1 or Plan 2.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft Copilot plans include manager, leader and advanced analysis for employees assigned a Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "Microsoft Copilot plans also include manager, leader, and advanced analysis for all employees who have an assigned Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Advanced analysis, including consumption queries, requires at least 50 assigned Viva Insights service-plan licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The 50-licence threshold can be achieved with a combination of Copilot and Viva Insights licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "30 assigned Microsoft Copilot licenses (which include the Viva Insights service plan) + 20 assigned Viva Insights licenses = 50 assigned Viva Insights licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "No licence specific to the Cowork reporting views is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Consumption Dashboard\" \"license\" \"Cowork\" Viva Insights. Read ai-cost-dashboard, export-ai-cost-metrics, ai-cost-query and environment-requirements; only general Insights licensing is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The reporting capability uses the included licensing model of its Viva Insights product, with the general requirements stated in the notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "Microsoft Copilot plans also include manager, leader, and advanced analysis for all employees who have an assigned Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Copilot Dashboard guide makes the dashboard available to customers with a Microsoft 365 or Office 365 business or enterprise subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "The Microsoft Copilot Dashboard in Viva Insights is available to any customer with a Microsoft 365 or Office 365 subscription for business or enterprise",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 87,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Copilot Dashboard guide also requires an active Exchange Online account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "and who has an active Exchange Online account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Copilot Dashboard guide says data processing requires 50 assigned Viva Insights licences or one assigned Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
+      "quote": "A minimum of 50 assigned Viva Insights licenses, or 1 assigned Copilot license (including the Viva Insights service plan), is required for data processing to kick off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The environment requirements page still states a 50-licence requirement for advanced analysis and the Copilot Dashboard, differing from the dashboard guide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "The Microsoft pages do not publish a separate meter for these reporting views.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Consumption Dashboard\" export pricing meter billing charge. Read ai-cost-dashboard, export-ai-cost-metrics, ai-cost-query, environment-requirements and cowork-admin-governance#usage-based-billing; no reporting-view meter was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The metrics reference calls Copilot Credits the common currency for eligible Microsoft services with usage-based billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metrics",
+      "quote": "Copilot Credits are the common currency for eligible Microsoft services with usage-based billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "Cost and licensing: Caps",
+      "type": "behaviour",
+      "claim": "The dashboard displays spending policy limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "Spending limit | The credit limit defined by the policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Cost and licensing: Caps",
+      "type": "behaviour",
+      "claim": "The dashboard displays counts of users near or at their spending limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "# of users near or at their limit | Users in your group at or near their spending limit",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Cost and licensing: Caps",
+      "type": "applicability",
+      "claim": "The Consumption Dashboard displays spending limits rather than setting them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/reference/metrics",
+      "quote": "Spending policy limit | The maximum number of Copilot Credits that a spending policy, or the group of users it applies to, can use per month. This limit is set in the Microsoft 365 admin center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "Why it matters; rationale: cost",
+      "type": "cost",
+      "claim": "Cowork activity itself is billed through usage-based consumption, separately from these reporting views.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance#usage-based-billing",
+      "quote": "Cowork uses a usage-based billing model. Activities such as model responses, tool and skill calls, image generation, and browser tasks count toward your organization's consumption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
       "where": "Scope",
       "type": "availability",
       "claim": "Consumption data on the Microsoft 365 services page is currently available only for Copilot Cowork and the Work IQ API.",
@@ -982,10 +1081,10 @@
       "fix": null
     },
     {
-      "n": 88,
+      "n": 97,
       "where": "Scope",
       "type": "availability",
-      "claim": "The Consumption Dashboard guide says it is unavailable to users who have access to the Microsoft Copilot and Agent Dashboard in Viva Insights.",
+      "claim": "The Consumption Dashboard guide says the dashboard is not available to users who have access to the Microsoft Copilot and Agent Dashboard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
       "quote": "The Consumption Dashboard is not available for users who have access to the Microsoft Copilot and Agent Dashboard in the Viva Insights web app",
@@ -993,21 +1092,32 @@
       "fix": null
     },
     {
-      "n": 89,
+      "n": 98,
       "where": "Scope",
       "type": "availability",
-      "claim": "The delegation FAQ separately says Combined access can grant Consumption Dashboard access, creating a documentation inconsistency.",
+      "claim": "The delegation documentation separately says Combined access can give delegates Consumption Dashboard access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/org-team-insights/delegate-access",
-      "quote": "The Consumption Dashboard isn't included in the \"Your company\" scope. To give a delegate access, assign the \"Combined access\" scope, which is available if you have both company-level and group access.",
+      "quote": "To provide delegate access to the Consumption Dashboard together with company-level features, assign delegates \"Combined access.\" With this scope, the delegate sees exactly what you see. Combined access is available only if you have both company-level and group manager access.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 90,
+      "n": 99,
+      "where": "Why it matters; Scope",
+      "type": "absence",
+      "claim": "No Cowork-reporting-specific admin switch or separate rollout enablement step is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Cowork\" \"Insights\" \"enable\" dashboard switch. Read ai-cost-dashboard, export-ai-cost-metrics and manage-settings-copilot-dashboard; controls are app access, identification and manager access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 100,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Turning off the Viva Insights web app disables the entire app, including the Copilot Dashboard, Copilot Analytics reports and advanced analysis.",
+      "claim": "Turning off the Viva Insights web app control disables the entire app, including Copilot Dashboard, Copilot Analytics reports and advanced analysis.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
       "quote": "Turning this control off disables the entire app, which includes the Microsoft Copilot Dashboard, Copilot Analytics reports, and advanced analysis and admin tools.",
@@ -1015,24 +1125,46 @@
       "fix": null
     },
     {
-      "n": 91,
-      "where": "Why it matters; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Cowork activity underlying the reports is billed separately through usage-based consumption.",
+      "n": 101,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "availability",
+      "claim": "The Consumption Dashboard export page still marks export as public preview despite the roadmap's General Availability phase.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance#usage-based-billing",
-      "quote": "Cowork uses a usage-based billing model. Activities such as model responses, tool and skill calls, image generation, and browser tasks count toward your organization's consumption.",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
+      "quote": "Export AI cost metrics from the Consumption Dashboard (preview)\nThis feature is for public preview customers only. Features in preview might not be complete and could undergo changes before becoming available in the broader release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 102,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Insights Analysts with global partition access can run consumption queries scoped to the entire organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
+      "quote": "Role | Consumption Dashboard | Run queries with consumption metrics (excluding GitHub data)\nInsights Analysts with global partition access | Yes, scoped to the entire organization | Yes, scoped to the entire organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 103,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "The release notes say Cowork usage data can be queried through the Person query.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#october-06,-2026",
+      "quote": "All metrics can be queried by analysts with the new Consumption query (credit usage data) and through the Person query (Cowork usage data) in advanced insights.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-03T07:41:57.966Z",
+    "at": "2026-12-06T07:04:48.352Z",
     "summary": {
       "links": 15,
-      "unreachable": 0,
+      "unreachable": 9,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -1050,28 +1182,28 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/org-team-insights/export-ai-cost-metrics",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/advanced/analyst/ai-cost-query",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/advanced/reference/metrics",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard",
@@ -1085,8 +1217,8 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
@@ -1100,18 +1232,18 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/org-team-insights/delegate-access",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance#usage-based-billing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/viva/insights/org-team-insights/delegate-access#faqs",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -1120,7 +1252,7 @@
         "side": "ui",
         "governs": "Who can identify named users and see identified outputs, including Consumption Dashboard export",
         "docs": "https://learn.microsoft.com/viva/insights/identification-copilot-analytics",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Org settings",
@@ -1128,7 +1260,13 @@
           "Viva Insights",
           "identification feature"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Org settings",
+          "Viva feature access",
+          "Viva Insights",
+          "identification feature"
+        ]
       },
       {
         "index": 0,
@@ -1176,6 +1314,12 @@
     },
     {
       "date": "2026-11-25",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-03",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"
