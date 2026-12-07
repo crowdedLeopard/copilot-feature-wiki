@@ -18,7 +18,7 @@ defaultState: "on"
 action: "act-now"
 licensing:
   model: "mixed"
-  notes: "Learn makes meeting dial-out depend on the organiser having Audio Conferencing (part of E5, an add-on for Business Standard, E1 and E3) or Calling Plans or Direct Routing; dial-out beyond the minute pool uses Communications Credits for subscriptions using Communications Credits; Microsoft Customer Agreement customers instead use post-usage billing. Nothing specific to this feature is published."
+  notes: "Dial-out needs the organiser's Audio Conferencing (part of E5, an add-on for Business Standard, E1 and E3), Calling Plans or Direct Routing; overage uses Communications Credits. Microsoft Customer Agreement customers use post-usage billing after existing credits are consumed, with auto recharge off. Nothing specific to this feature is published."
 audiences: ["m365-admin","service-owner","finops","change-adoption"]
 tags: ["teams","pstn","audio-conferencing","communications-credits","gcc","gcc-high","dod"]
 sources:
@@ -85,7 +85,7 @@ controls:
     note: "MC1183611 says the feature is enabled by default with no change to existing administrator policies."
 confidence: "medium"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-07"
 roadmapModified: "2026-06-03T23:00:57"
 changes:
   - date: "2026-12-06"
@@ -96,19 +96,23 @@ changes:
     note: "Corrected: consult wording no longer claims a private conversation; removed unsupported menu-time billing and pool-exhaustion claims; added Microsoft Customer Agreement post-usage billing; reworded the join-confirmation question; action set to act-now."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-07"
+    note: "Corrected: Microsoft Customer Agreement post-usage billing is now qualified (existing Communication Credits are used first, and auto recharge must be turned off); the Before rollout checklist no longer names the global dial-out policy."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-06"
-  version: 2
+  status: "verified"
+  date: "2026-12-07"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 66
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "195dad1f70e59ca437b41170285332e4"
+  contradicted: 0
+  attempts: 0
+  hash: "457b0e1da54bd6203cc244158ba6f035"
 ---
 
 ## What's changing
@@ -143,7 +147,7 @@ The open point is billing and policy for the consult leg. Learn describes meetin
 
 **Licence.** Learn's dial-out page says the meeting organiser either has audio conferencing enabled or uses online calling plans or Direct Routing to make PSTN calls, and has been granted a dial-out policy that enables dial out from conferencing. The Plan Audio Conferencing page says Audio Conferencing licences are part of a Microsoft 365 or Office 365 E5 plan and are available as an add-on for Microsoft 365 Business Standard, E1 or E3. Microsoft has published no licence or price specific to consult and merge at the time of writing (December 2026).
 
-**Meter.** Each standard Audio Conferencing subscription includes 60 minutes per user per month for dial-out calls to non-premium numbers in Zone A countries and regions, pooled across the tenant. Dial-out calls beyond the pool, or to destinations outside Zone A, are billed per minute at published rates through Communications Credits, provided Communications Credits are set up and the licence is assigned to the meeting organiser, for subscriptions using Communications Credits; Microsoft Customer Agreement customers instead use post-usage billing. The add-on licensing page describes exhausted allowances and additional payment options; Microsoft Customer Agreement customers do not need to purchase Communications Credits and instead use post-usage billing.
+**Meter.** Each standard Audio Conferencing subscription includes 60 minutes per user per month for dial-out calls to non-premium numbers in Zone A countries and regions, pooled across the tenant. Dial-out calls beyond the pool, or to destinations outside Zone A, are billed per minute at published rates through Communications Credits, provided Communications Credits are set up and the licence is assigned to the meeting organiser, for subscriptions using Communications Credits. Microsoft Customer Agreement customers use post-usage billing after existing Communication Credits are consumed; customers moving to a Microsoft Customer Agreement must turn off automatic recharge, or the billing system will not switch. The add-on licensing page describes exhausted allowances and additional payment options.
 
 **Watching spend.** Teams admin center > Analytics & reports > Usage reports > PSTN minute pools shows use against the Zone A pool, and Microsoft emails administrators, including Billing Administrator and Teams Administrator, at 80 and 100 percent of the pool.
 
@@ -161,7 +165,7 @@ The open point is billing and policy for the consult leg. Learn describes meetin
 
 ### Before rollout
 - Check which meeting organisers hold an Audio Conferencing licence, a Calling Plan or Direct Routing, since Learn lists these as dial-out prerequisites.
-- Review each organiser's Dial-out from meetings restriction in the Teams admin center and the tenant global dial-out policy; by default both outbound controls allow international and domestic calls.
+- Review each organiser's Dial-out from meetings restriction in the Teams admin center; by default both outbound controls allow international and domestic calls.
 
 ### At rollout
 - Update helpdesk and training material to show the dial pad and consult step in the Participants panel, as MC1183611 suggests.
@@ -193,14 +197,6 @@ The Teams admin center path sets the restriction one user at a time. For the who
 
 <!-- rationale
 risk: Low. It extends the existing ability to dial a phone number into a meeting; each consult, keypress and merge is a user action, and Microsoft says existing administrator policies do not change.
-cost: Variable. Meeting dial-out draws on the tenant's Audio Conferencing pool of 60 Zone A minutes per licensed user a month, and calls beyond it or outside Zone A are billed per minute through Communications Credits, for subscriptions using Communications Credits; Microsoft Customer Agreement customers instead use post-usage billing. No price specific to this feature is published.
+cost: Variable. Meeting dial-out draws on the tenant's Audio Conferencing pool of 60 Zone A minutes per licensed user a month; calls beyond it or outside Zone A are billed per minute through Communications Credits. Microsoft Customer Agreement customers use post-usage billing after existing Communication Credits are consumed. No price specific to this feature is published.
 impact: Medium. Meeting organisers who bring phone participants into meetings see a new consult and dial pad option in the Participants panel.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Meter; licensing.notes; rationale: cost / cost: Microsoft Customer Agreement customers instead use post-usage billing, without any transition qualification. | Found: When switching to an MCA, you need to disable this ATU option. Otherwise, the Communication Credit balance indefinitely refills itself, and the commerce system doesn't switch to the post-usage mechanism under an MCA. | Fix: Qualify the MCA billing statement in Cost and licensing, licensing.notes and the cost rationale: 'Microsoft Customer Agreement customers use post-usage billing after existing Communication Credits are consumed; customers moving to an MCA must turn off automatic recharge or the billing system will not switch.' Cite https://learn.microsoft.com/microsoftteams/turn-off-communication-credits-auto-recharge-mca-customers. | Source: https://learn.microsoft.com/microsoftteams/turn-off-communication-credits-auto-recharge-mca-customers
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist asks readers to review the tenant global dial-out policy, but the controls table only lists its user-scoped assignment. | Found: Review each organiser's Dial-out from meetings restriction in the Teams admin center and the tenant global dial-out policy; controls[0] scope: user; controls[1]: Separate switch for consult and merge through DTMF. | Fix: Remove 'and the tenant global dial-out policy' from the Before rollout checklist bullet, since that checklist control has no corresponding table row. Keep the verified global-policy explanation in Governance controls.
 -->

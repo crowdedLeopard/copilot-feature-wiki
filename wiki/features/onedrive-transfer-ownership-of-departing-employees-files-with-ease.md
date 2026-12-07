@@ -37,6 +37,9 @@ sources:
   - title: "OneDrive service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description"
     kind: "learn"
+  - title: "Manage unlicensed OneDrive user accounts"
+    url: "https://learn.microsoft.com/sharepoint/unlicensed-onedrive-accounts"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 493946"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=493946"
     kind: "roadmap"
@@ -70,7 +73,7 @@ controls:
       kind: "graph"
       call: "PUT /v1.0/users/{id}/manager/$ref"
       docs: "https://learn.microsoft.com/graph/api/user-post-manager?view=graph-rest-1.0"
-    note: "Manager is set under Job information. At least User Administrator. The request body passes an @odata.id with the manager's read URL; permission User.ReadWrite.All."
+    note: "Manager is set under Job information. At least User Administrator. For users whose source of authority is Windows Server Active Directory, update job information there and wait for the next synchronization cycle."
   - governs: "How many days a deleted user's OneDrive is kept before it moves to the recycle bin"
     scope: "tenant"
     ui:
@@ -100,26 +103,30 @@ controls:
     note: "Microsoft Learn documents no setting for this experience at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-07"
 roadmapModified: "2026-06-09T20:46:16"
 changes:
   - date: "2026-12-06"
     note: "New briefing: covers the launched departing-employee file transfer experience and the access delegation, manager, retention and site collection admin controls behind it."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected after the independent check: qualified the manager handover and the Entra path for on-premises synced users, added the 12-month unpaid-archive warning to the retention and hold note, and removed the open question on consolidated notification recipients."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-06"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-07"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 51
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 5
-  attempts: 1
-  hash: "363c2cf689267411c916bfbd26c32f9e"
+  contradicted: 0
+  attempts: 0
+  hash: "a4c7277686ce9569bc77ff5b042ea9f3"
 ---
 
 ## What's changing
@@ -132,7 +139,7 @@ The roadmap record lists the item as **Launched**, with a target of October CY20
 
 ## Why it matters
 
-Every leaver's OneDrive is handed to a person chosen by the tenant's settings, not by the leaver: the manager recorded in Microsoft Entra ID, or the secondary owner if none is recorded. A wrong or stale manager attribute sends the whole OneDrive, and the cleanup emails, to the wrong person; an empty one with no secondary owner means nobody is given access or warned before deletion. The new emails and bulk transfer make it more likely that managers act on the handover, which is the point, and also more likely that content moves out of the leaver's OneDrive into places where it lives on.
+When access delegation is enabled and a manager or secondary owner is configured, the deleted user's OneDrive is handed to that person. A wrong or stale manager attribute sends the whole OneDrive, and the cleanup emails, to the wrong person; an empty one with no secondary owner means nobody is given access or warned before deletion. The new emails and bulk transfer make it more likely that managers act on the handover, which is the point, and also more likely that content moves out of the leaver's OneDrive into places where it lives on.
 
 Microsoft has not stated whether the new experience can be switched off or reaches every tenant without admin action. No source says the underlying access delegation or retention behaviour has changed. Plan to brief managers, and check the delegation settings before the next leaver rather than after.
 
@@ -171,7 +178,7 @@ Microsoft has not stated whether the new experience can be switched off or reach
 
 ### Before rollout
 - Check in the SharePoint admin centre that **Enable access delegation** is selected under **My Site Cleanup**, and name a secondary owner account that is monitored.
-- Review the manager attribute in Microsoft Entra ID for staff likely to leave, since that person inherits the OneDrive.
+- Review the manager attribute in Microsoft Entra ID for staff likely to leave, since that person inherits the OneDrive. For users whose source of authority is Windows Server Active Directory, update job information there and wait for the next synchronization cycle.
 - Decide the **Days to retain files a deleted user's OneDrive** value (30 to 3650) and set it in the SharePoint admin centre or with `Set-SPOTenant`.
 - Confirm, from the support article the Learn page links to, what Move and keep sharing does to existing links before recommending it to managers.
 
@@ -191,7 +198,7 @@ Microsoft has not stated whether the new experience can be switched off or reach
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether a deleted user's manager, or a secondary owner, is automatically given access to their OneDrive</strong><br><small>Tenant</small><br><small class="controls__note">The secondary owner account is entered in the same My Site Cleanup section and receives access and emails when no manager is set. Needs SharePoint admin permissions.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>More features › User profiles › Open › My Site Settings › Setup My Sites › My Site Cleanup › Enable access delegation <a href="https://learn.microsoft.com/sharepoint/retention-and-deletion" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which person counts as a user's manager and inherits their OneDrive</strong><br><small>User</small><br><small class="controls__note">Manager is set under Job information. At least User Administrator. The request body passes an @odata.id with the manager's read URL; permission User.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Users › user › Edit properties › Job information <a href="https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PUT /v1.0/users/{id}/manager/$ref</code> <a href="https://learn.microsoft.com/graph/api/user-post-manager?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which person counts as a user's manager and inherits their OneDrive</strong><br><small>User</small><br><small class="controls__note">Manager is set under Job information. At least User Administrator. For users whose source of authority is Windows Server Active Directory, update job information there and wait for the next synchronization cycle.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Users › user › Edit properties › Job information <a href="https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PUT /v1.0/users/{id}/manager/$ref</code> <a href="https://learn.microsoft.com/graph/api/user-post-manager?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>How many days a deleted user's OneDrive is kept before it moves to the recycle bin</strong><br><small>Tenant</small><br><small class="controls__note">Value from 30 through 3650 days; default 30. Applies to the next deleted user and those already being deleted.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Settings › Retention › Days to retain files a deleted user's OneDrive <a href="https://learn.microsoft.com/sharepoint/set-retention" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -OrphanedPersonalSitesRetentionPeriod &lt;Int32&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who else can open a former employee's OneDrive as site collection administrator</strong><br><small>User</small><br><small class="controls__note">Today's manual route alongside access delegation; use $false to remove access. At least SharePoint administrator.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>More features › User profiles › Open › People › Manage User Profiles › user › Manage site collection owners › Site collection administrators <a href="https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee-step-5" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOUser -Site &lt;OneDrive URL&gt; -LoginName &lt;user&gt; -IsSiteCollectionAdmin $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spouser?view=sharepoint-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant switch for the new filters, cleanup emails and bulk Move and keep sharing</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for this experience at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -200,14 +207,13 @@ Microsoft has not stated whether the new experience can be switched off or reach
 
 - Access delegation and the secondary owner are tenant-wide; the manager attribute is per user. If delegation is disabled, or no manager or secondary owner is set, nobody gets automatic access and nobody is warned of deletion.
 - Microsoft Learn documents no PowerShell or API equivalent for **Enable access delegation** or the secondary owner at the time of writing (December 2026).
-- Retention policies and retention labels in Microsoft Purview take precedence over the OneDrive deletion process, and an eDiscovery hold stops the OneDrive being deleted until the hold is removed; managers still receive the deletion email.
+- Retention policies and retention labels in Microsoft Purview take precedence over the OneDrive deletion process, and an eDiscovery hold stops the OneDrive being deleted until the hold is removed; managers still receive the deletion email. The same Learn page warns that after 12 months of unpaid storage/archive, OneDrive data might be deleted regardless of retention settings, retention policies, eDiscovery or holds.
 - Microsoft Learn documents no setting that turns the new filters, emails or Move and keep sharing on or off at the time of writing (December 2026).
 
 ## Open questions
 
 - What does Move and keep sharing do to existing sharing links, guest access and sensitivity labels when files move in bulk? Watch the support article linked from the OneDrive retention and deletion page.
 - Can an admin switch off or restrict the new departing-employee experience, or is it on for every tenant? Watch Message center and the OneDrive admin documentation.
-- Where do the consolidated notifications go: the original sharing recipients, the manager, or both?
 - Are bulk transfers recorded in the unified audit log under a distinct activity that compliance teams can search?
 
 <!-- rationale
@@ -216,14 +222,13 @@ cost: Low. OneDrive is included in Microsoft 365, Office 365 and SharePoint plan
 impact: Medium. The people who notice are managers and secondary owners who inherit a departed colleague's OneDrive, plus the admins who run offboarding.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; Governance controls; Before rollout / admin-path: An administrator can set a user's manager in Microsoft Entra admin center > Entra ID > Users > user > Edit properties > Job information without a source-of-authority qualification. | Found: For users whose source of authority is Windows Server Active Directory, you must use Windows Server Active Directory to update their identity, contact info, or job info. | Fix: Keep the documented Entra path, but add to controls[1].note and the manager-review checklist: 'For users whose source of authority is Windows Server Active Directory, update job information there and wait for the next synchronization cycle.' | Source: https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info
-- [contradicted, blocker] Why it matters / behaviour: Every leaver's OneDrive is handed to a person chosen by tenant settings. | Found: If access delegation is disabled or a manager or secondary owner isn't set for a user, no one has automatic access when the user is deleted or be warned that the OneDrive will be deleted. | Fix: Replace the first sentence of Why it matters with: 'When access delegation is enabled and a manager or secondary owner is configured, the deleted user's OneDrive is handed to that person.' This also removes the conflict with the page's later no-recipient explanation. | Source: https://learn.microsoft.com/sharepoint/retention-and-deletion
-- [contradicted, blocker] Governance controls: retention policies and labels / applicability: Purview retention policies and labels take precedence over OneDrive deletion without an unpaid-archive exception. | Found: After 12 month of Unpaid storage/archive the OneDrive Data might be deleted regardless of Retention settings, retention policies, eDiscovery, and all holds. | Fix: Qualify the retention-and-hold bullet with: 'The same Learn page warns that after 12 months of unpaid storage/archive, OneDrive data might be deleted regardless of retention settings, retention policies, eDiscovery or holds.' | Source: https://learn.microsoft.com/sharepoint/retention-and-deletion
-- [contradicted, blocker] Governance controls: eDiscovery hold / applicability: An eDiscovery hold prevents OneDrive deletion until it is removed, without an unpaid-archive exception. | Found: After 12 month of Unpaid storage/archive the OneDrive Data might be deleted regardless of Retention settings, retention policies, eDiscovery, and all holds. | Fix: Add the same qualification to the existing retention-and-hold bullet: 'The same Learn page warns that after 12 months of unpaid storage/archive, OneDrive data might be deleted regardless of retention settings, retention policies, eDiscovery or holds.' One shared addition resolves both retention findings. | Source: https://learn.microsoft.com/sharepoint/retention-and-deletion
-- [contradicted, blocker] Open questions: consolidated notifications / absence: The recipients of consolidated notifications are not documented and remain an open question. | Found: Consolidated alerts – When six or more files are moved, collaborators receive a single, streamlined notification. | Fix: Remove the question 'Where do the consolidated notifications go: the original sharing recipients, the manager, or both?' Microsoft Support identifies collaborators as recipients when six or more files are moved. | Source: https://support.microsoft.com/office/simplified-file-transfer-for-departing-employees-125a47a6-2a93-42e8-88ac-241ca5c1b118
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Storage / behaviour: The cited retention page says all accounts without a valid OneDrive licence are automatically archived on their 93rd unlicensed day. | Found: All OneDrive accounts that don't have a valid OneDrive license are automatically archived on their 93rd unlicensed day. | Fix: Add to the Storage bullet: 'The linked unlicensed-account guidance says these changes do not apply to EDU, GCC or DoD customers and describes day 93 as archive or recycle bin depending on account and retention state.' Cite https://learn.microsoft.com/sharepoint/unlicensed-onedrive-accounts alongside the retention page. | Source: https://learn.microsoft.com/sharepoint/retention-and-deletion
+- [supported, minor] What's changing: Microsoft Learn does not describe these three changes yet / absence: Microsoft Learn does not describe the new emails, filters and bulk transfers, so their behaviour is presented from the roadmap. | Found: Searched: OneDrive departing employees Move and keep sharing filters notifications; opened retention-and-deletion and the linked Simplified file transfer for departing employees. Learn links to Support, which describes all three changes. | Fix: Replace the final sentence of the first What's changing paragraph with: 'Microsoft's linked support article, Simplified file transfer for departing employees, also documents these changes.' Use https://support.microsoft.com/office/simplified-file-transfer-for-departing-employees-125a47a6-2a93-42e8-88ac-241ca5c1b118. The Learn-only absence is narrower than an absence of Microsoft documentation.
+- [supported, minor] controls[1].api / command: PUT /v1.0/users/{id}/manager/$ref assigns the user's manager. | Found: Assign a user's manager. ... PUT https://graph.microsoft.com/v1.0/users/10f17b99-784c-4526-8747-aec8a3159d6a/manager/$ref ... pass an @odata.id parameter with the read URL | Fix: Keep the call unchanged. Add to controls[1].note: 'The request body sets @odata.id to the read URL of the manager object.' The reference at https://learn.microsoft.com/graph/api/user-post-manager?view=graph-rest-1.0 documents both the v1.0 call and this deciding request property; the automatic pre-check missed the placeholder-bearing path. | Source: https://learn.microsoft.com/graph/api/user-post-manager?view=graph-rest-1.0
+- [supported, minor] Scope: Roles; controls[0].note / role: SharePoint administrator permissions cover the delegation and retention settings. | Found: Users assigned the SharePoint Administrator role have access to the SharePoint admin center and can create and manage sites, designate site admins, manage sharing settings | Fix: Add https://learn.microsoft.com/sharepoint/sharepoint-admin-role to sources, titled 'About the SharePoint Administrator role in Microsoft 365'. The delegation and retention pages link to it for their required admin permissions. | Source: https://learn.microsoft.com/sharepoint/sharepoint-admin-role
+- [supported, minor] Cost and licensing: Storage / behaviour: The retention and deletion page says all OneDrive accounts without a valid licence are archived on their 93rd unlicensed day. | Found: All OneDrive accounts that don't have a valid OneDrive license are automatically archived on their 93rd unlicensed day. | Fix: Keep the attribution to OneDrive retention and deletion, then add: 'However, the linked Manage unlicensed OneDrive user accounts page says these changes do not apply to EDU, GCC or DoD customers and documents a configurable active-storage period.' Cite https://learn.microsoft.com/sharepoint/unlicensed-onedrive-accounts. These Microsoft pages differ; do not silently present the first page's universal wording as their agreed scope. | Source: https://learn.microsoft.com/sharepoint/retention-and-deletion
+- [supported, minor] Governance controls: unpaid storage/archive warning / behaviour: The retention and deletion page warns that OneDrive data might be deleted after 12 months of unpaid storage/archive regardless of retention policies or holds. | Found: After 12 month of Unpaid storage/archive the OneDrive Data might be deleted regardless of Retention settings, retention policies, eDiscovery, and all holds. | Fix: After the existing attributed warning, add: 'The linked Manage unlicensed OneDrive user accounts page describes this as a cumulative 365-day nonpayment clock from July 1, 2026, with deletion risk no earlier than July 1, 2027 for accounts already unlicensed and unpaid on July 1, 2026; it excludes EDU, GCC and DoD customers.' Cite https://learn.microsoft.com/sharepoint/unlicensed-onedrive-accounts. This reports the more specific account-page wording alongside the quoted retention-page warning. | Source: https://learn.microsoft.com/sharepoint/retention-and-deletion
+- [supported, minor] Risk assessment: Data exposure; Open questions / absence: Microsoft Learn does not describe what happens to existing sharing links and permissions in this bulk transfer. | Found: Searched: OneDrive Move and keep sharing links permissions; read Learn sharing search excerpts, retention-and-deletion and the linked Support article. No feature-specific Learn passage found; Support expressly documents preservation of existing sharing permissions. | Fix: Replace the second Data exposure bullet's second sentence with: 'The linked Microsoft Support article says Move and keep sharing preserves existing sharing permissions.' Cite https://support.microsoft.com/office/simplified-file-transfer-for-departing-employees-125a47a6-2a93-42e8-88ac-241ca5c1b118. Narrow the first Open question to 'What happens to existing sharing-link URLs, guest access and sensitivity labels when files move in bulk?' The literal Learn-only absence should not obscure the permission behaviour Microsoft documents on Support.
 -->

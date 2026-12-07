@@ -4,7 +4,7 @@ slug: "m365-modernized-access-denied-web-experience"
 roadmapId: 553214
 topic: "modern-work"
 products: ["Microsoft 365","OneDrive","SharePoint"]
-summary: "The web page people see when they open a file, site or meeting recording they cannot reach gets a new design and clearer wording. Launched May CY2026. No admin action is documented; brief the helpdesk and check access request settings."
+summary: "The web page users see when they open a file, site or meeting recording they can't reach gets a new design and clearer wording. Roadmap status: Launched; target date: May CY2026. No admin action is documented; brief the helpdesk, check access request settings."
 status: "launched"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -95,7 +95,7 @@ controls:
     note: "Operation names from the Sharing and access request activities table of the audit log activities page."
 confidence: "low"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-07"
 roadmapModified: "2026-05-11T23:15:11"
 changes:
   - date: "2026-12-06"
@@ -106,19 +106,23 @@ changes:
     note: "Corrected: approval roles now note the Owners group needs Full Control of the Access Requests list; replaced the unsupported autonomy statement and impact rationale; removed the Check User Access checklist step; linked the CSOM reference."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 66 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-07"
+    note: "Corrected: the summary now gives the roadmap status and May CY2026 target date rather than a launch month, and Why it matters no longer describes a changed request button."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-06"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-07"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
+  claims: 64
   confirmed: 64
-  unconfirmed: 2
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "15f72bf7c4976891be658ac9a8858a80"
+  attempts: 0
+  hash: "1873813fd39d4f23989f273e5442b730"
 ---
 
 ## What's changing
@@ -133,7 +137,7 @@ The roadmap item lists the change as **Launched**, with a target date of May CY2
 
 The roadmap describes a change to what people see, and no source says it changes who can reach what. Expect it to matter mostly to the helpdesk: the wording users quote when they ring in ("Access Denied", "You need permission to access this site") is what support scripts and knowledge articles are keyed to, and a redesigned page with new messaging may not match them. Microsoft has not stated what happens on arrival, or whether the redesign can be turned off or deferred.
 
-The page is also a reminder of a setting many tenants never look at. Whether a person who hits the page can ask for access, and whose inbox the request lands in, is decided site by site and, for OneDrive, by a tenant policy. A clearer request button means more requests reach owners on sites where requests are allowed, so it is worth knowing which sites allow them and who answers.
+The page is also a reminder of a setting many tenants never look at. Whether a person who hits the page can ask for access, and whose inbox the request lands in, is decided site by site and, for OneDrive, by a tenant policy. Clearer messaging may lead more people to request access on sites where requests are allowed, so it is worth knowing which sites allow them and who answers.
 
 ## Risk assessment
 
@@ -216,12 +220,9 @@ cost: Low. The OneDrive service description lists sharing and collaboration feat
 impact: Medium. The roadmap describes a visual refresh of the web experience for requesting access to files, sites and meeting recordings. Site and OneDrive owners may need to handle more requests.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary / date: The feature launched in May CY2026. | Found: Searched: "Modernized Access Denied Web Experience" "May"; read roadmap record and cited access-request troubleshooting pages. The record has targetDate May CY2026 and status Launched, but no actual launch date; no matching Microsoft passage established the launch month. | Fix: Replace 'Launched May CY2026.' with 'Roadmap status: Launched; target date: May CY2026.' The record states a target date, not when launch actually occurred.
-- [unsupported, major] Why it matters: second paragraph / behaviour: The redesign makes the request button clearer. | Found: Searched: "Access Denied" "redesigned" "button"; Microsoft 365 "Access Denied" "Fluent". Read roadmap and access-request troubleshooting. The record promises clearer messaging but does not describe a changed or clearer request button. | Fix: Replace 'A clearer request button means more requests reach owners on sites where requests are allowed' with 'Clearer messaging may lead more people to request access on sites where requests are allowed'. This preserves the analysis without inventing a button change.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls / role: Site owners configure the access-request setting inside the site. | Found: Site owners can set up the access request feature so that it sends them an email when someone requests access to a site. | Fix: Add https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3 to sources and cite it for the site-owner configuration statement. | Source: https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3
-- [supported, minor] Risk assessment: Data exposure; Scope: Roles today; Governance guidance / role: Only site admins or members of the site's Owners group can process requests in the Access Requests list. | Found: These issues occur because the affected users are not site admins (previously called site collection administrators) or members of the Owners group for the site. Only users with these specific permissions can process requests to the Access Requests list. | Fix: Keep the troubleshooting page's role statement, but append: 'Microsoft Support also lists SharePoint administrators in Microsoft 365 among the roles permitted to use the Access Requests page.' Cite https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3, which states that additional role. | Source: https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-approval-failed
+- [supported, minor] controls[1].note; Governance controls / role: Site owners can configure the site's access-request feature. | Found: As a site owner, you can configure the feature to send you mail when someone requests access to a site. | Fix: Add https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3 to sources for the statement that site owners configure access requests. | Source: https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3
+- [supported, minor] Risk assessment: Data exposure; Scope: Roles today; Governance guidance / role: Only site admins or members of the site's Owners group can process requests in the Access Requests list. | Found: These issues occur because the affected users are not site admins (previously called site collection administrators) or members of the Owners group for the site. Only users with these specific permissions can process requests to the Access Requests list. | Fix: Keep the cited troubleshooting statement and add: 'Microsoft's Set up and manage access requests article also names SharePoint administrators in Microsoft 365 among users permitted to use the Access Requests page.' Cite https://support.microsoft.com/office/set-up-and-manage-access-requests-94b26e0b-2822-49d4-929a-8455698654b3. | Source: https://learn.microsoft.com/troubleshoot/sharepoint/sharing-and-permissions/request-approval-failed
 -->

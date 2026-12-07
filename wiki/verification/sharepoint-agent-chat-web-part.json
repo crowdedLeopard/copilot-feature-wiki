@@ -2,31 +2,37 @@
   "slug": "sharepoint-agent-chat-web-part",
   "roadmapId": 575298,
   "title": "SharePoint: Agent Chat web part embeds Microsoft 365 Copilot agents in pages",
-  "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "status": "held",
+  "date": "2026-12-07",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 55,
-    "confirmed": 55,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
-    "minor": 3
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "3 blocking findings (claims 26, 28, 30)"
+    ]
   },
-  "summary": "The briefing passes: its rollout dates, user requirements and existing agent-blocking control are supported. Three minor wording corrections would distinguish what Microsoft explicitly states from what its documentation does not describe.",
+  "counts": {
+    "claims": 50,
+    "confirmed": 46,
+    "unconfirmed": 0,
+    "contradicted": 4,
+    "blocker": 3,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "Hold: Microsoft now documents an option that lets unlicensed visitors chat through pay-as-you-go billing, contradicting the briefing's licensing restriction and indirect-cost-only assessment. The roadmap and notice dates and both Block control paths are supported, but the briefing needs to reflect the published preview documentation.",
   "claims": [
     {
       "n": 1,
-      "where": "title; What's changing",
+      "where": "title; summary; What's changing",
       "type": "record",
       "claim": "Agent Chat is a new web part for modern SharePoint page editors.",
       "status": "supported",
@@ -48,73 +54,40 @@
     },
     {
       "n": 3,
-      "where": "summary; What's changing",
+      "where": "What's changing; Risk assessment: Security & identity; Scope: Prerequisites",
       "type": "record",
-      "claim": "Organizations can embed existing Microsoft 365 Copilot agents in SharePoint pages.",
+      "claim": "The notice says authors select published agents already available to them in Microsoft 365 Copilot.",
       "status": "supported",
       "source": "Message Center post MC1559633",
-      "quote": "We're introducing the Agent Chat web part in SharePoint, allowing organizations to embed their existing Microsoft 365 Copilot agents directly into SharePoint pages.",
+      "quote": "Authors can select published agents already available to them in Microsoft 365 Copilot.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing; Scope: Who and where",
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "SharePoint Online page authors add the web part using the standard page editing experience.",
+      "claim": "Users can chat with an agent directly on a SharePoint page.",
       "status": "supported",
       "source": "Message Center post MC1559633",
-      "quote": "Platforms/Services: SharePoint Online, Microsoft 365 Copilot, Microsoft Copilot Studio. What will happen: SharePoint page authors can add the Agent Chat web part to pages using the standard page editing experience.",
+      "quote": "Users can interact with agents directly from SharePoint pages",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "What's changing; Scope: Prerequisites",
-      "type": "record",
-      "claim": "Authors select agents that are already published.",
-      "status": "supported",
-      "source": "Message Center post MC1559633",
-      "quote": "Authors can select published agents already available to them in Microsoft 365 Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Scope: Prerequisites",
-      "type": "record",
-      "claim": "The selected agent must already be available to the author in Microsoft 365 Copilot.",
-      "status": "supported",
-      "source": "Message Center post MC1559633",
-      "quote": "Authors can select published agents already available to them in Microsoft 365 Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "Users interact with the agent directly from a SharePoint page.",
-      "status": "supported",
-      "source": "Message Center post MC1559633",
-      "quote": "Users can interact with agents directly from SharePoint pages and continue conversations in a full-screen chat experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "Users can continue the conversation in a full-screen chat experience.",
       "status": "supported",
       "source": "Message Center post MC1559633",
-      "quote": "Users can interact with agents directly from SharePoint pages and continue conversations in a full-screen chat experience.",
+      "quote": "and continue conversations in a full-screen chat experience.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
+      "n": 6,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance; rationale: risk",
       "type": "record",
       "claim": "SharePoint page permissions and agent access permissions remain independent.",
       "status": "supported",
@@ -124,10 +97,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 7,
       "where": "What's changing; Why it matters; Risk assessment: Security & identity",
       "type": "record",
-      "claim": "Adding an agent to a page does not automatically grant users access to that agent.",
+      "claim": "Adding an agent to a page does not grant page viewers access to the agent.",
       "status": "supported",
       "source": "Message Center post MC1559633",
       "quote": "Adding an agent to a page does not automatically grant users access to that agent.",
@@ -135,7 +108,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 8,
       "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "record",
       "claim": "SharePoint page content is not automatically passed to the agent.",
@@ -146,40 +119,40 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 9,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "SharePoint does not store Copilot agent chat data.",
+      "claim": "The notice says SharePoint does not store Copilot agent chat data.",
       "status": "supported",
       "source": "Message Center post MC1559633",
-      "quote": "SharePoint does not store Copilot agent chat data or change how agent data is processed.",
+      "quote": "SharePoint does not store Copilot agent chat data",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 10,
       "where": "What's changing",
       "type": "record",
-      "claim": "SharePoint does not change how agent data is processed.",
+      "claim": "The notice says this change does not change how agent data is processed.",
       "status": "supported",
       "source": "Message Center post MC1559633",
-      "quote": "SharePoint does not store Copilot agent chat data or change how agent data is processed.",
+      "quote": "or change how agent data is processed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 11,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice was published on 18 November 2026.",
+      "claim": "MC1559633 was published on 18 November 2026.",
       "status": "supported",
       "source": "Message Center post MC1559633",
-      "quote": "Published 2026-11-18; last updated 2026-11-18; Microsoft's end date 2027-05-15",
+      "quote": "Published 2026-11-18; last updated 2026-11-18",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 12,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -190,7 +163,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 13,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap General Availability target is January CY2027.",
@@ -201,7 +174,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 14,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview target is November CY2026.",
@@ -212,7 +185,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 15,
       "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -223,8 +196,8 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "front matter: platforms; What's changing; Scope",
+      "n": 16,
+      "where": "front matter: platforms; What's changing; Scope: Who and where",
       "type": "record",
       "claim": "The roadmap platform is Web.",
       "status": "supported",
@@ -234,8 +207,8 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "front matter: releasePhase",
+      "n": 17,
+      "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phases are General Availability and Preview.",
       "status": "supported",
@@ -245,10 +218,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Scope: Rollout",
+      "n": 18,
+      "where": "What's changing; Scope: Clouds and Rollout",
       "type": "record",
-      "claim": "Worldwide Public Preview begins in mid-November 2026 and is expected to finish by late January 2027.",
+      "claim": "The notice gives Worldwide Public Preview rollout from mid-November 2026, expected to complete by late January 2027.",
       "status": "supported",
       "source": "Message Center post MC1559633",
       "quote": "Public Preview (Worldwide): We will begin rolling out in mid-November 2026 and expect to complete by late January 2027.",
@@ -256,10 +229,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 19,
       "where": "What's changing; Scope: Clouds and Rollout",
       "type": "record",
-      "claim": "Worldwide General Availability begins in mid-January 2027 and is expected to finish by late March 2027.",
+      "claim": "The notice gives GA rollout from mid-January 2027, expected to complete by late March 2027, in all four listed clouds.",
       "status": "supported",
       "source": "Message Center post MC1559633",
       "quote": "General Availability (Worldwide): We will begin rolling out in mid-January 2027 and expect to complete by late March 2027.",
@@ -267,43 +240,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Scope: Clouds and Rollout",
-      "type": "record",
-      "claim": "GCC General Availability begins in mid-January 2027 and is expected to finish by late March 2027.",
-      "status": "supported",
-      "source": "Message Center post MC1559633",
-      "quote": "General Availability (GCC): We will begin rolling out in mid-January 2027 and expect to complete by late March 2027.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing; Scope: Clouds and Rollout",
-      "type": "record",
-      "claim": "GCC High General Availability begins in mid-January 2027 and is expected to finish by late March 2027.",
-      "status": "supported",
-      "source": "Message Center post MC1559633",
-      "quote": "General Availability (GCC High): We will begin rolling out in mid-January 2027 and expect to complete by late March 2027.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Scope: Clouds and Rollout",
-      "type": "record",
-      "claim": "DoD General Availability begins in mid-January 2027 and is expected to finish by late March 2027.",
-      "status": "supported",
-      "source": "Message Center post MC1559633",
-      "quote": "General Availability (DoD): We will begin rolling out in mid-January 2027 and expect to complete by late March 2027.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
+      "n": 20,
       "where": "What's changing; Scope: Clouds",
       "type": "record",
-      "claim": "The notice lists a Public Preview rollout for Worldwide only, not for the US Government clouds.",
+      "claim": "The supplied notice lists no Public Preview rollout for US Government clouds.",
       "status": "supported",
       "source": "Message Center post MC1559633",
       "quote": "Public Preview (Worldwide): We will begin rolling out in mid-November 2026 and expect to complete by late January 2027.",
@@ -311,40 +251,7 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "summary; Why it matters",
-      "type": "record",
-      "claim": "No admin action is required before rollout.",
-      "status": "supported",
-      "source": "Message Center post MC1559633",
-      "quote": "No admin action is required before rollout.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Change & support",
-      "type": "record",
-      "claim": "The web part becomes available in the page editing experience as part of rollout.",
-      "status": "supported",
-      "source": "Message Center post MC1559633",
-      "quote": "The Agent Chat web part becomes available as part of the rollout.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Why it matters; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "Microsoft recommends informing SharePoint page authors and support teams.",
-      "status": "supported",
-      "source": "Message Center post MC1559633",
-      "quote": "We recommend informing SharePoint page authors and support teams about this capability and reviewing the documentation: Use Agent Chat web part in SharePoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
+      "n": 21,
       "where": "Scope: Rollout",
       "type": "record",
       "claim": "The notice sets no act-by date.",
@@ -355,10 +262,65 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.model; summary; Why it matters; Cost and licensing; Scope; rationale",
+      "n": 22,
+      "where": "summary; Why it matters",
+      "type": "record",
+      "claim": "No admin action is required before rollout.",
+      "status": "supported",
+      "source": "Message Center post MC1559633",
+      "quote": "No admin action is required before rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Change & support",
+      "type": "record",
+      "claim": "The web part becomes available as part of the rollout.",
+      "status": "supported",
+      "source": "Message Center post MC1559633",
+      "quote": "The Agent Chat web part becomes available as part of the rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Microsoft recommends informing page authors and support teams about this capability.",
+      "status": "supported",
+      "source": "Message Center post MC1559633",
+      "quote": "We recommend informing SharePoint page authors and support teams about this capability",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: defaultState; Risk assessment: Change & support; rationales: risk and impact",
+      "type": "default",
+      "claim": "The capability is user-opt-in: authors choose to add the web part, without a feature-specific admin enablement.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/sharepoint/pages-in-sharepoint/use-agent-chat-web-part",
+      "quote": "There's no customer-accessible tenant or SharePoint admin control specifically for turning the Agent Chat web part on or off. After rollout, the web part is available to licensed users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing: Licence; Scope: Who and where",
       "type": "licensing",
-      "claim": "The notice names users with a Microsoft 365 Copilot licence and access to the configured agent, supporting per-user entitlement.",
+      "claim": "The web part's licensing model is per-user Microsoft 365 Copilot licensing.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/sharepoint/pages-in-sharepoint/use-agent-chat-web-part",
+      "quote": "If the page author turned on Show for unlicensed Copilot users, visitors without a license can also chat with the agent, and their experience is governed by your organization's pay-as-you-go setup.",
+      "severity": "blocker",
+      "fix": "Set licensing.model to mixed. Replace the licence and scope wording with: 'Page authors need a Microsoft 365 Copilot licence. Visitors need that licence unless the author enables Show for unlicensed Copilot users, which is off by default; unlicensed visitors then use the organisation's pay-as-you-go setup. Page, agent and grounding-source access remain separate requirements.' Cite https://support.microsoft.com/sharepoint/pages-in-sharepoint/use-agent-chat-web-part and identify this as preview documentation."
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope: Who and where",
+      "type": "record",
+      "claim": "MC1559633 names page authors and users with a Microsoft 365 Copilot licence and configured-agent access as affected.",
       "status": "supported",
       "source": "Message Center post MC1559633",
       "quote": "Who is affected: SharePoint page authors who want to embed Copilot agents. Users with a Microsoft 365 Copilot license and access to the configured agent.",
@@ -366,40 +328,73 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: impact",
-      "type": "record",
-      "claim": "The notice names page authors who want to embed Copilot agents as affected.",
+      "n": 28,
+      "where": "Why it matters",
+      "type": "licensing",
+      "claim": "People without a Microsoft 365 Copilot licence will be unable to use an agent shown on a page.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/sharepoint/pages-in-sharepoint/use-agent-chat-web-part",
+      "quote": "To let visitors without a license see and chat with the agent, turn it on. For these visitors, the agent experience is governed by your organization's pay-as-you-go setup.",
+      "severity": "blocker",
+      "fix": "Replace the sentence's conclusion with: 'Visitors without access to the configured agent cannot interact with it. Unlicensed visitors cannot see the web part unless the author enables Show for unlicensed Copilot users; when enabled, they can chat under the organisation's pay-as-you-go setup.' Cite https://support.microsoft.com/sharepoint/pages-in-sharepoint/use-agent-chat-web-part."
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No separate price, credit rate or meter specific to the web part has been published.",
       "status": "supported",
-      "source": "Message Center post MC1559633",
-      "quote": "Who is affected: SharePoint page authors who want to embed Copilot agents.",
+      "source": null,
+      "quote": "Searched: 'SharePoint \"Agent Chat web part\" pricing meter admin switch disable'. Read Use the Agent chat web part, billing-licensing, pay-as-you-go-overview and pay-as-you-go-meters. They describe agent billing, not a separate web-part meter.",
+      "severity": "minor",
+      "fix": "In the cost rationale, replace 'and states no separate meter or price for the web part' with 'and Microsoft documents pay-as-you-go agent use for unlicensed visitors, but no separate web-part meter'. Cite https://support.microsoft.com/sharepoint/pages-in-sharepoint/use-agent-chat-web-part. This is an absence, not an explicit no-charge statement by the notice."
+    },
+    {
+      "n": 30,
+      "where": "front matter: cost; rationale: cost",
+      "type": "consistency",
+      "claim": "The cost rating is low because the known costs are only author and support-team time.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/sharepoint/pages-in-sharepoint/use-agent-chat-web-part",
+      "quote": "For these visitors, the agent experience is governed by your organization's pay-as-you-go setup.",
+      "severity": "blocker",
+      "fix": "Set cost to variable. Replace the cost rationale with: 'Variable. Authors can enable unlicensed visitors to chat through the organisation's pay-as-you-go setup, with agent usage billed through the Copilot Studio message meter to Azure; author and support-team time are additional indirect costs.' Cite https://support.microsoft.com/sharepoint/pages-in-sharepoint/use-agent-chat-web-part and https://learn.microsoft.com/copilot/plan/pay-as-you-go-meters."
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Copilot Studio documents billing conditions for agents used in SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
+      "quote": "If you have a Microsoft 365 Copilot license, using agents in Copilot Chat, Microsoft Teams, or SharePoint for classic answers, generative answers, or Microsoft Graph tenant grounding isn't charged when the agent runs with your authenticated identity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified the identity used by the web part itself when it calls the agent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint \"Agent Chat web part\" \"identity\"' and '\"Agent Chat web part\" block remove admin approval identity web part ID'. Read the web-part FAQ, manage-access-agents-in-sharepoint and billing-licensing. Existing agent authentication applies; no web-part calling identity is named.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "front matter: defaultState; rationale: risk and impact; Risk assessment: Change & support",
-      "type": "default",
-      "claim": "The capability is user-opt-in: authors choose to add it, with no documented web-part-specific admin enablement switch.",
+      "where": "Risk assessment: Change & support; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "There is no published feature-specific admin switch for the web part.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'SharePoint \"Agent Chat\" web part disable admin identity license pricing'; 'SharePoint \"Agent Chat\" \"web part\" \"DisabledWebPartIds\"'. Read MC1559633, Manage access to agents in SharePoint and Set-SPOTenant; authors add the part and no specific enablement switch was found.",
-      "severity": null,
-      "fix": null
+      "source": "https://support.microsoft.com/sharepoint/pages-in-sharepoint/use-agent-chat-web-part",
+      "quote": "There's no customer-accessible tenant or SharePoint admin control specifically for turning the Agent Chat web part on or off.",
+      "severity": "minor",
+      "fix": "Replace 'the notice states no admin switch for it' with 'Microsoft's web-part FAQ states that there is no customer-accessible tenant or SharePoint admin control specifically for turning this web part on or off'. Cite https://support.microsoft.com/sharepoint/pages-in-sharepoint/use-agent-chat-web-part and remove the corresponding unresolved admin-switch question."
     },
     {
       "n": 34,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No Microsoft Learn page describing the Agent Chat web part was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Agent Chat web part\" SharePoint'; '\"Agent Chat\" SharePoint \"identity\" \"disable\" \"pricing\"'. Results describe surrounding agents or unrelated chat products; read Manage access to agents in SharePoint, agent-actions, authentication and billing pages, none describing this web part.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "An agent's configured capabilities define the scope of its accessible knowledge sources.",
@@ -410,87 +405,43 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described which identity this web part uses when calling the agent or its sign-in experience.",
+      "n": 35,
+      "where": "Scope: Who and where",
+      "type": "record",
+      "claim": "SharePoint Online page authors add the web part using the standard page editing experience.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Agent Chat web part\" authentication sign in identity'. Read MC1559633 and Configure user authentication in Copilot Studio; the latter describes agent authentication in SharePoint generally, not this web part's calling identity or sign-in experience.",
+      "source": "Message Center post MC1559633",
+      "quote": "Platforms/Services: SharePoint Online, Microsoft 365 Copilot, Microsoft Copilot Studio. What will happen: SharePoint page authors can add the Agent Chat web part to pages using the standard page editing experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].ui; Governance guidance: Before rollout; rendered controls table",
+      "type": "admin-path",
+      "claim": "The Block control is at Microsoft 365 admin center > Agents > All agents > agent > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents. In the All agents page, select an agent from the list of agents. In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The notice does not describe an approval step added by the web part.",
+      "where": "controls[0].api; rendered controls table",
+      "type": "command",
+      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Agent Chat\" SharePoint \"approval\"'. Read MC1559633 in full and the returned Publish an agent to SharePoint excerpt; the notice describes published-agent selection and chat, not a web-part approval step.",
+      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage. POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Risk assessment: Change & support",
-      "type": "absence",
-      "claim": "The notice states no admin switch for the web part.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'SharePoint \"Agent Chat\" web part disable admin identity license pricing'; '\"Agent Chat web part\" block Copilot admin'. Read MC1559633, agent-actions, Manage access to agents in SharePoint and Set-SPOTenant. No web-part-specific switch found; the notice says no admin action is required.",
-      "severity": "minor",
-      "fix": "Replace 'the notice states no admin switch for it' with 'the notice says no admin action is required before rollout'. The notice does not explicitly say that no switch exists."
-    },
-    {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No price, credit rate or meter specific to the web part is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Agent Chat web part\" license meter cost'. Read MC1559633, Licensing for agents powered by the standard harness and Meters for Microsoft Copilot pay-as-you-go services. General agent billing is described, but none names a price or meter specific to the web part.",
-      "severity": "minor",
-      "fix": "In the cost rationale, replace 'and states no separate meter or price for the web part' with 'and no price or meter specific to the web part was found in Microsoft documentation at the time of writing (November 2026)'. This distinguishes a confirmed absence from an explicit Microsoft statement."
-    },
-    {
-      "n": 40,
-      "where": "Cost and licensing: Meter",
-      "type": "licensing",
-      "claim": "Copilot Studio documents billing conditions for agents used in SharePoint.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
-      "quote": "If you have a Microsoft 365 Copilot license, using agents in Copilot Chat, Microsoft Teams, or SharePoint for classic answers, generative answers, or Microsoft Graph tenant grounding isn't charged when the agent runs with your authenticated identity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "The agent-blocking path is Microsoft 365 admin center > Agents > All agents > agent > Block.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "POST /beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package to prevent usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[0].scope; Governance controls",
+      "where": "controls[0].scope and governs; Governance controls",
       "type": "applicability",
-      "claim": "Agent blocking is an existing tenant-wide control.",
+      "claim": "Blocking an agent is an existing organisation-wide control over that agent's use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "Block or unblock agents for the entire organization by using the same controls that work for any other app in the Microsoft 365 admin center.",
@@ -498,19 +449,19 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 39,
       "where": "controls[0].note; Governance controls; Open questions",
       "type": "applicability",
-      "claim": "Blocking agents created in SharePoint or Foundry affects Microsoft Copilot Chat only.",
+      "claim": "The cited agent-actions page says blocking SharePoint-created or Foundry-created agents affects Copilot Chat only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
       "quote": "However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "Keep the cited limitation but append: 'The updated SharePoint access page narrows its Copilot-Chat-only limitation to .agent file agents and directs administrators to upgrade those agents for full governance; upgraded agents use Agent Builder.' Cite https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint and https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents. These Microsoft pages differ in how they describe SharePoint-created agents."
     },
     {
-      "n": 45,
-      "where": "controls[0].note",
+      "n": 40,
+      "where": "controls[0].note; rendered controls table",
       "type": "availability",
       "claim": "The block API is available in the Global service.",
       "status": "supported",
@@ -520,8 +471,8 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[0].note",
+      "n": 41,
+      "where": "controls[0].note; rendered controls table",
       "type": "availability",
       "claim": "The block API is not supported in US Government L4.",
       "status": "supported",
@@ -531,8 +482,8 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[0].note",
+      "n": 42,
+      "where": "controls[0].note; rendered controls table",
       "type": "availability",
       "claim": "The block API is not supported in US Government L5 (DOD).",
       "status": "supported",
@@ -542,8 +493,8 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[0].note",
+      "n": 43,
+      "where": "controls[0].note; rendered controls table",
       "type": "availability",
       "claim": "The block API is not supported in China operated by 21Vianet.",
       "status": "supported",
@@ -553,10 +504,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 44,
       "where": "Governance controls",
       "type": "licensing",
-      "claim": "The Package Management API requires a Microsoft Agent 365 licence.",
+      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
@@ -564,10 +515,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 45,
       "where": "Governance controls",
-      "type": "availability",
-      "claim": "The block API operation is a preview operation.",
+      "type": "behaviour",
+      "claim": "The block operation uses the preview beta API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
@@ -575,21 +526,21 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 46,
       "where": "Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft does not state whether blocking also removes the agent from this web part.",
+      "claim": "Microsoft does not state whether blocking also removes the agent from the web part.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Agent Chat web part\" block Copilot admin'. Read agent-actions, copilotPackage: block and Manage access to agents in SharePoint. Host availability effects are documented, including SharePoint-created agents' Chat-only blocking; removal from this web part is not described.",
+      "quote": "Searched: '\"Agent Chat web part\" block remove admin approval identity web part ID'. Read agent-actions, manage-access-agents-in-sharepoint, upgrade-sharepoint-agents and the web-part FAQ. Blocking changes availability, but no passage describes removing the embedded agent from the page.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 47,
       "where": "Governance controls: Set-SPOTenant paragraph",
       "type": "command",
-      "claim": "Set-SPOTenant has a -DisabledWebPartIds parameter.",
+      "claim": "The Set-SPOTenant reference lists the -DisabledWebPartIds parameter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps",
       "quote": "### -DisabledWebPartIds ... Allows administrators to prevent certain web parts from being added to pages or rendering on pages on which they were previously added.",
@@ -597,41 +548,41 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 48,
       "where": "Governance controls: Set-SPOTenant paragraph; Open questions",
       "type": "absence",
-      "claim": "No page found states that -DisabledWebPartIds covers Agent Chat or gives its web part ID.",
+      "claim": "No documentation found states that -DisabledWebPartIds supports Agent Chat or supplies its ID.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'SharePoint \"Agent Chat\" \"web part\" \"DisabledWebPartIds\"'. Read and searched Set-SPOTenant for DisabledWebPartIds, Agent Chat and AgentChat. Its supported list includes Amazon Kindle, YouTube, Twitter, Embed, Microsoft Bookings and Stream only; no Agent Chat ID found.",
+      "quote": "Searched: '\"Set-SPOTenant\" \"DisabledWebPartIds\"' and '\"Agent Chat web part\" block remove admin approval identity web part ID'. Read the parameter reference and searched it for Agent Chat and AgentChat; neither occurs. Read the web-part FAQ, which explicitly rules out a specific admin control.",
       "severity": "minor",
-      "fix": "Replace the sentence beginning 'The Set-SPOTenant reference lists' with 'The Set-SPOTenant reference documents -DisabledWebPartIds for Amazon Kindle, YouTube, Twitter, Embed, Microsoft Bookings and Stream only; it does not list Agent Chat.' The reference explicitly restricts the supported web parts."
+      "fix": "Replace the sentence beginning 'The Set-SPOTenant reference lists' with: 'The Set-SPOTenant reference documents -DisabledWebPartIds for Amazon Kindle, YouTube, Twitter, Embed, Microsoft Bookings and Stream only; it does not list Agent Chat.' Keep the existing reference link."
     },
     {
-      "n": 54,
-      "where": "front matter: roadmapModified",
+      "n": 49,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-13T23:01:05.",
+      "claim": "MC1559633 does not describe an additional approval step introduced by the web part.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-13T23:01:05\"",
+      "source": "Message Center post MC1559633",
+      "quote": "Authors can select published agents already available to them in Microsoft 365 Copilot. Users can interact with agents directly from SharePoint pages and continue conversations in a full-screen chat experience.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no setting named specifically for this web part.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'SharePoint \"Agent Chat\" web part disable admin identity license pricing'; 'SharePoint \"Agent Chat\" \"web part\" \"DisabledWebPartIds\"'; '\"Agent Chat web part\" block Copilot admin'. Read Set-SPOTenant, Manage access to agents in SharePoint and agent-actions; no named setting found.",
-      "severity": null,
-      "fix": null
+      "n": 50,
+      "where": "Governance guidance: At rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist asks readers to check data access, but the controls table contains only agent blocking.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check that the embedded agent answers only from data its users may already read ... [The sole table row governs] Whether an agent is blocked in Microsoft Copilot",
+      "severity": "minor",
+      "fix": "Remove the At rollout checklist bullet beginning 'Check that the embedded agent answers only from data'. It names a data-access control absent from the table and assumes a uniform user-permission model; the web-part FAQ says source-permission enforcement depends on agent type, source and authentication. Do not add a control row."
     }
   ],
   "precheck": {
-    "at": "2026-11-26T22:51:29.007Z",
+    "at": "2026-12-07T02:13:48.467Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -718,6 +669,12 @@
     },
     {
       "date": "2026-11-19",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

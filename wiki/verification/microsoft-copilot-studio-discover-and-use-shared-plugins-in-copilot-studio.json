@@ -3,7 +3,7 @@
   "roadmapId": 570669,
   "title": "Copilot Studio: discover and use shared plugins from Microsoft's plugin registry",
   "status": "verified-with-gaps",
-  "date": "2026-11-26",
+  "date": "2026-12-07",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 82,
-    "confirmed": 82,
+    "claims": 84,
+    "confirmed": 84,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 2
   },
-  "summary": "The roadmap facts, documented general controls and licensing background are supported. The discoverability statement needs narrowing to availability restrictions in the Copilot channel; it should not imply that every blocked plugin remains visible in every experience. Searches did not find documentation for the specific Copilot Studio registry connection.",
+  "summary": "The briefing passes: the roadmap details, administration paths, commands and harness-qualified licensing are supported. Plugin discoverability needs a narrower description, and an older Microsoft licensing FAQ still uses the superseded messages terminology.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; Scope",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Copilot Studio.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot Studio\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap describes a connection from Copilot Studio to Microsoft's shared plugin registry.",
+      "claim": "The roadmap describes Copilot Studio connecting to Microsoft's shared plugin registry.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Copilot Studio now connects to Microsoft's shared plugin registry",
@@ -47,10 +36,21 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "The planned connection makes it easier for makers to discover and use plugins.",
+      "claim": "The roadmap says the connection makes discovering and using plugins easier for makers.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "making it easier for makers to discover and use plugins, connectors, and other available capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap includes discovering and using connectors.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "making it easier for makers to discover and use plugins, connectors, and other available capabilities.",
@@ -59,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "What's changing; rationale: impact",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The planned connection makes it easier for makers to discover and use connectors.",
+      "claim": "The roadmap includes other available capabilities.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "making it easier for makers to discover and use plugins, connectors, and other available capabilities.",
@@ -72,15 +72,26 @@
       "n": 5,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap also describes discovery and use of other available capabilities.",
+      "claim": "The recorded dates are targets rather than availability commitments.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "making it easier for makers to discover and use plugins, connectors, and other available capabilities.",
+      "quote": "\"status\": \"In development\", \"targetDate\": \"November CY2026\", \"previewDate\": \"October CY2026\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
+      "where": "front matter: products; Scope",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Copilot Studio.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot Studio\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -91,21 +102,21 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is November CY2026, not a committed release date.",
+      "claim": "The roadmap target is November CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"targetDate\": \"November CY2026\"",
+      "quote": "\"targetDate\": \"November CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The roadmap preview target is October CY2026.",
+      "claim": "The roadmap preview date is October CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"October CY2026\"",
@@ -113,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The listed release phases are General Availability and Preview.",
+      "claim": "General Availability is a recorded release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -124,10 +135,21 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "Preview is a recorded release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed, without asserting exclusion of other clouds.",
+      "claim": "The recorded cloud is Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -135,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 13,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The recorded platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -146,73 +168,40 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
       "where": "What's changing",
       "type": "record",
       "claim": "The record does not explicitly map each release phase to a date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"November CY2026\", \"previewDate\": \"October CY2026\"; \"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap names no licence specific to the registry connection.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This integration provides a more consistent way to extend agents with capabilities across Microsoft's AI ecosystem.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap names no meter specific to the registry connection.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Copilot Studio now connects to Microsoft's shared plugin registry, making it easier for makers to discover and use plugins, connectors, and other available capabilities.",
+      "quote": "\"targetDate\": \"November CY2026\", \"previewDate\": \"October CY2026\", \"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "summary; What's changing; Governance guidance: After rollout",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the specific Copilot Studio shared-registry integration.",
+      "where": "Scope",
+      "type": "record",
+      "claim": "Other clouds are not listed in the record.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio shared plugin registry discover plugins enable admin switch default licensing identity harness. Opened plugins/overview, Copilot Studio/add-tools-custom-agent and extensibility/overview; results describe adjacent experiences, not this integration.",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "front matter: defaultState; summary; Why it matters; Scope; Open questions",
-      "type": "default",
-      "claim": "The integration's arrival default, including universal maker visibility or required admin enablement, is not stated.",
+      "where": "summary; What's changing; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "Learn does not describe this specific Copilot Studio shared-plugin-registry integration.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio shared plugin registry discovery adding plugins pricing licence charge default rollout approval identity harness. Read roadmap, add-tools-custom-agent, plugins/overview and tenant-settings excerpts; none states this integration's default.",
+      "quote": "Searched: \"Copilot Studio\" \"shared plugin registry\"; \"Copilot Studio\" \"plugin registry\" enable. Read Learn plugins/overview, plugins/govern-plugins and microsoft-copilot-studio/add-tools-custom-agent; results describe neighbouring experiences, not this integration.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source found states that this connection changes existing behaviour on arrival.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio shared plugin registry discovery adding plugins pricing licence charge default rollout approval identity harness. Read roadmap, plugins/overview and add-tools-custom-agent; no existing-behaviour replacement or automatic transition is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "A Microsoft 365 Copilot plugin is an installable package.",
@@ -223,10 +212,21 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing",
+      "n": 18,
+      "where": "What's changing; rationale: risk",
       "type": "behaviour",
-      "claim": "A plugin can bring together skills.",
+      "claim": "A plugin can package skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/overview",
+      "quote": "It brings together the skills, tools, and optional agents needed for a job in one unit that people can find, install, share, and manage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "A plugin can package tools.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview",
       "quote": "It brings together the skills, tools, and optional agents needed for a job in one unit that people can find, install, share, and manage.",
@@ -237,7 +237,7 @@
       "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "A plugin can bring together tools.",
+      "claim": "Agents are optional components of a plugin.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview",
       "quote": "It brings together the skills, tools, and optional agents needed for a job in one unit that people can find, install, share, and manage.",
@@ -248,26 +248,15 @@
       "n": 21,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "A plugin can include optional agents.",
+      "claim": "A plugin registry is a destination for plugins published or shared with a selected audience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/plugins/overview",
-      "quote": "It brings together the skills, tools, and optional agents needed for a job in one unit that people can find, install, share, and manage.",
+      "quote": "Plugin registry | A destination for plugins published or shared with a selected audience.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "A plugin registry is a destination for plugins published or shared with a selected audience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/overview",
-      "quote": "| Plugin registry | A destination for plugins published or shared with a selected audience. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Tools added in Copilot Studio belong to the agent.",
@@ -278,24 +267,35 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Makers manage those agent tools in Copilot Studio.",
+      "claim": "Makers manage their agent's tools in Copilot Studio.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-tools-custom-agent",
-      "quote": "| Who manages it? | Makers in Copilot Studio. Power Platform data policies control which tools makers can add. | Admins, in the Microsoft 365 admin center. |",
+      "quote": "Who manages it? | Makers in Copilot Studio. Power Platform data policies control which tools makers can add.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Why it matters; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Administrators generally manage plugins in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-tools-custom-agent",
+      "quote": "Admins manage plugins, including the skills and MCP servers they contain, in the Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "What's changing; Why it matters; Scope; Governance guidance; Governance controls",
-      "type": "behaviour",
-      "claim": "Administrators generally manage plugin availability in the Microsoft 365 admin center.",
+      "where": "What's changing; Scope",
+      "type": "absence",
+      "claim": "Microsoft has not said how registry-discovered plugins appear in the Copilot Studio maker experience.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Administrators can view the complete list of plugins available to their organization in the Microsoft 365 admin center.",
+      "source": null,
+      "quote": "Searched: \"Copilot Studio\" \"shared plugin registry\"; \"Copilot Studio\" \"plugin registry\" authentication identity approval makers add plugin harness. Read Learn plugins/overview and microsoft-copilot-studio/add-tools-custom-agent; neither specifies registry discovery screens.",
       "severity": null,
       "fix": null
     },
@@ -303,10 +303,10 @@
       "n": 26,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft has not described the maker presentation or attachment procedure for plugins found through this registry connection.",
+      "claim": "Microsoft has not said how a plugin found through this registry is attached to a Copilot Studio agent.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio shared plugin registry discover plugins enable admin switch default licensing identity harness. Opened add-tools-custom-agent and plugins/overview; neither documents presentation or attachment of shared-registry plugin packages in Copilot Studio.",
+      "quote": "Searched: \"Copilot Studio\" \"plugin registry\" authentication identity approval makers add plugin harness. Read Learn microsoft-copilot-studio/add-tools-custom-agent and plugins/overview; ordinary tool configuration is documented, not attaching a registry plugin package.",
       "severity": null,
       "fix": null
     },
@@ -314,37 +314,70 @@
       "n": 27,
       "where": "Why it matters",
       "type": "absence",
-      "claim": "Microsoft has not confirmed the approval flow for this specific Copilot Studio integration.",
+      "claim": "Microsoft has not confirmed the approval flow for this specific Copilot Studio registry integration.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio shared plugin registry discovery adding plugins pricing licence charge default rollout approval identity harness. Read plugins/govern-plugins and manage-plugins-skills-mcp-servers; they give general package and MCP flows, not this integration's approval flow.",
+      "quote": "Searched: \"Copilot Studio\" \"plugin registry\" authentication identity approval makers add plugin harness. Read Learn plugins/govern-plugins and microsoft-agent-365/admin/manage-plugins-skills-mcp-servers; these document package and MCP requests, not this registry integration's flow.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Package approval does not replace Power Platform policies.",
+      "where": "front matter: defaultState; summary; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The registry connection's default state, including visibility to all makers or required admin enablement, is unknown.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/govern-plugins",
-      "quote": "Package approval doesn't replace Power Platform policies or service permissions.",
+      "source": null,
+      "quote": "Searched: Copilot Studio shared plugin registry discovery default enable licensing registry connection; \"Copilot Studio\" \"plugin registry\" enable. Read roadmap, Learn plugins/overview and microsoft-copilot-studio/add-tools-custom-agent; no registry-on-arrival default is stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Plugin tools can connect to apps and data, including Copilot connectors and remote MCP integrations.",
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The sources do not say this registry connection changes existing behaviour automatically.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/overview",
-      "quote": "| Tools | Connect to apps and data, including supported Copilot connectors and remote MCP integrations. |",
+      "source": null,
+      "quote": "Searched: \"Copilot Studio\" \"shared plugin registry\"; \"Copilot Studio\" \"plugin registry\" enable. Read roadmap, Learn plugins/overview and microsoft-copilot-studio/add-tools-custom-agent; no automatic replacement or existing-behaviour change is stated for this integration.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Plugin tools can connect to apps and data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/overview",
+      "quote": "Tools | Connect to apps and data, including supported Copilot connectors and remote MCP integrations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Plugin tools can include supported Copilot connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/overview",
+      "quote": "Tools | Connect to apps and data, including supported Copilot connectors and remote MCP integrations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Plugins can include remote MCP integrations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/overview",
+      "quote": "External services, such as remote MCP servers, can run separately from the package.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Users might still need to sign in after plugin installation.",
@@ -355,7 +388,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Users might still need to grant consent after plugin installation.",
@@ -366,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 35,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Users might still need to configure a service connection after plugin installation.",
+      "claim": "Users might still need to configure a connection after plugin installation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "Users might still need to sign in, grant consent, or configure a service connection after installation, depending on the component and product.",
@@ -377,8 +410,8 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Data exposure; controls[1].note; rationale: risk",
+      "n": 36,
+      "where": "controls[1].note; Risk assessment: Data exposure; Governance controls; rationale: risk",
       "type": "applicability",
       "claim": "Data policies apply to Copilot Studio agents in environments included in the policy's scope.",
       "status": "supported",
@@ -388,21 +421,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risk assessment: Data exposure; controls[1].note; Governance guidance; Governance controls",
+      "n": 37,
+      "where": "controls[1].note; Risk assessment: Data exposure; Governance controls",
       "type": "applicability",
-      "claim": "Data policies govern which Power Platform connector tools makers can use in Copilot Studio agents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-      "quote": "To prevent agent makers from using Power Platform connectors as tools in Copilot Studio agents, configure a data policy with the connectors you want to block.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Data exposure; controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The Power Platform connectors governed by this rule are not Copilot connectors.",
+      "claim": "The connector-tool data policy control concerns Power Platform connectors, not Copilot connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
       "quote": "Power Platform connectors refers to Power Platform connectors used as tools in an agent. They don't refer to Copilot connectors.",
@@ -410,21 +432,32 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 38,
       "where": "Risk assessment: Data exposure; Governance controls; Open questions; rationale: risk",
       "type": "absence",
-      "claim": "The shared-registry experience's mapping from plugin capabilities to Power Platform connectors and data groups is not documented.",
+      "claim": "Microsoft has not documented how this shared-registry experience maps plugin capabilities to Power Platform connectors.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio shared registry plugins Power Platform connectors mapping Microsoft 365 plugin block user availability publisher controls. Read admin-data-loss-prevention, add-tools-custom-agent and extensibility/overview; no registry-specific mapping is given.",
+      "quote": "Searched: \"Copilot Studio\" \"shared plugin registry\"; \"Copilot Studio\" \"plugin registry\" authentication identity approval makers add plugin harness. Read Learn admin-data-loss-prevention, add-tools-custom-agent and extensibility/overview; no registry-specific capability mapping is given.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 39,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Plugin approval does not replace service permissions or Power Platform policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/govern-plugins",
+      "quote": "Package approval doesn't replace Power Platform policies or service permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Plugin approval does not replace connected-service permissions or connection setup.",
+      "claim": "Plugin approval does not replace connection setup required by connected services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "Approval grants access to the requested plugin; it doesn't replace permissions or connection setup required by its connected services.",
@@ -432,7 +465,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 41,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "An approved MCP server becomes available to agent-building surfaces only after Microsoft Entra consent is granted.",
@@ -443,18 +476,18 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 42,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "The identity Copilot Studio would use for a plugin obtained through this registry connection is not stated.",
+      "claim": "Microsoft has not stated which identity this Copilot Studio registry integration uses for a plugin.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio shared plugin registry discovery adding plugins pricing licence charge default rollout approval identity harness. Read add-tools-custom-agent and manage-plugins-skills-mcp-servers; neither specifies this integration's runtime identity.",
+      "quote": "Searched: \"Copilot Studio\" \"plugin registry\" authentication identity approval makers add plugin harness. Read Learn add-tools-custom-agent and govern-agents-identities-overview search excerpts; ordinary tool credentials and agent identities are described, not registry-plugin identity.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 43,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "The plugin catalog can include third-party plugins.",
@@ -465,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 44,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "The plugin catalog can include plugins published by Microsoft.",
@@ -476,21 +509,21 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 45,
       "where": "Risk assessment: Autonomy & actions",
       "type": "default",
-      "claim": "Generative orchestration is on by default for the current standard-harness tools documented in Copilot Studio.",
+      "claim": "Generative orchestration is on by default for the tools described by the standard-harness tools page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-tools-custom-agent",
-      "quote": "Generative orchestration is on by default. Your agent picks the best tool, topic, or knowledge source for each request.",
+      "quote": "Generative orchestration (automatically): Generative orchestration is on by default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 46,
       "where": "Risk assessment: Autonomy & actions",
       "type": "default",
-      "claim": "A new tool is on by default in the documented current tool experience.",
+      "claim": "A new tool is on by default in the documented Copilot Studio tools experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-tools-custom-agent",
       "quote": "A new tool is on by default. Turning a tool off stops your agent from using it, but keeps it connected so you can turn it back on later.",
@@ -498,29 +531,29 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 47,
       "where": "Risk assessment: Autonomy & actions",
       "type": "default",
-      "claim": "Ask the end user before running is No by default for the documented tools.",
+      "claim": "Ask the end user before running is No by default in the documented tools experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-tools-custom-agent",
-      "quote": "| Ask the end user before running | Asks the user to confirm before the tool runs. Set to No by default. |",
+      "quote": "Ask the end user before running | Asks the user to confirm before the tool runs. Set to No by default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 48,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "Microsoft has not stated whether registry-sourced capabilities have these same tool defaults.",
+      "claim": "Microsoft has not stated whether capabilities obtained through this registry use those same tool defaults.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio shared plugin registry discover plugins enable admin switch default licensing identity harness. Read add-tools-custom-agent and plugins/overview; the tool defaults are not attributed to registry-sourced plugin capabilities.",
+      "quote": "Searched: Copilot Studio shared plugin registry discovery default enable licensing registry connection; \"Copilot Studio\" \"shared plugin registry\". Read Learn microsoft-copilot-studio/add-tools-custom-agent and plugins/overview; no default mapping for registry capabilities is stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 49,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "A plugin blocked by organisational settings stays discoverable.",
@@ -528,13 +561,13 @@
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "If a plugin is restricted by organization-level availability settings or by its user availability configuration, users can still discover the plugin in the Copilot channel.",
       "severity": "minor",
-      "fix": "Replace the discoverability clause with: 'A plugin restricted by organization-level availability settings or its user availability configuration remains discoverable in the Copilot channel.' Keep this as background, not a statement about the Copilot Studio registry view. The same source also says Cowork tenant settings can prevent visibility, so do not generalise across experiences."
+      "fix": "Replace the discoverability clause with: 'A plugin restricted by organization-level availability settings or its user availability configuration remains discoverable in the Copilot channel.' Keep it as background, not a claim about the Copilot Studio registry view. The same source says Cowork tenant settings can prevent visibility."
     },
     {
-      "n": 47,
+      "n": 50,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The documented organisational availability restriction shows 'This plugin is blocked by your organization's policy.'",
+      "claim": "The documented organisational availability restriction shows the message This plugin is blocked by your organization's policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "If you don't select a category, affected plugins remain discoverable but display the message: \"This plugin is blocked by your organization's policy.\"",
@@ -542,7 +575,7 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 51,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "After approval and consent, an MCP server can take up to 30 minutes to appear in all Copilot Studio environments in the tenant.",
@@ -553,57 +586,24 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The adding-tools page describes available tool types without stating a licence for plugin packages.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio shared plugin registry discovery adding plugins pricing licence charge default rollout approval identity harness. Read add-tools-custom-agent in full, including tool types and plugin comparison; it states no plugin-package licence requirement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "licensing.notes; Cost and licensing; Scope; Open questions",
-      "type": "absence",
-      "claim": "An additional licence specific to registry discovery or adding a plugin is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio shared plugin registry discovery adding plugins pricing licence charge default rollout approval identity harness. Read billing-licensing, plugins/cost-considerations and add-tools-custom-agent; no separate entitlement for this registry connection is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "summary; licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "An additional charge or meter specific to registry discovery or adding a plugin is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio shared plugin registry discovery adding plugins pricing licence charge default rollout approval identity harness. Read plugins/cost-considerations, billing-licensing, requirements-messages-management and billing-credit-overview; no registry-specific charge is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 52,
-      "where": "front matter: licensing.model",
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Copilot Studio's documented licensing background is mixed authoring entitlement and consumption, rather than wholly unknown.",
+      "claim": "Mixed describes Copilot Studio's documented authoring entitlements and Copilot Credits consumption, with registry-specific licensing left open.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
-      "quote": "To use Copilot Studio, you need one of the following configurations: ... Copilot Studio user license (free). ... Microsoft 365 Copilot license ... Copilot Credits are the common currency across Copilot Studio capabilities.",
+      "quote": "To use Copilot Studio, you need one of the following configurations: ... Copilot Studio user license (free). ... Copilot Studio authors role in Power Platform admin center. ... Microsoft 365 Copilot license ... Copilot Credits are the common currency across Copilot Studio capabilities.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "licensing.notes; Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Copilot Studio has documented authoring access requirements, with licensing guidance selected by agent harness.",
+      "claim": "Copilot Studio has documented authoring-access requirements.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/plugins/cost-considerations",
-      "quote": "Copilot Studio: Follow the licensing guidance for your agent's harness, starting with the Copilot Studio overview; for the standard harness, see licensing and billing rates and management.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
+      "quote": "To use Copilot Studio, you need one of the following configurations: ... Copilot Studio user license (free). ... Copilot Studio authors role in Power Platform admin center. ... Microsoft 365 Copilot license ... Copilot Studio trial license.",
       "severity": null,
       "fix": null
     },
@@ -611,27 +611,71 @@
       "n": 54,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "Copilot Credits are the common currency across Copilot Studio capabilities.",
+      "claim": "Learn describes Copilot Credits as the common currency across Copilot Studio capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
-      "quote": "Copilot Credits are the common currency across Copilot Studio capabilities. You can get them through pay-as-you-go meters, prepurchase plans, and Copilot Credit prepaid pack subscriptions.",
-      "severity": null,
-      "fix": null
+      "quote": "Copilot Credits are the common currency across Copilot Studio capabilities. ... Starting on September 1, 2025, the common currency for agents changed from messages to Copilot Credits.",
+      "severity": "minor",
+      "fix": "Add this qualification with its source: 'The Power Platform licensing FAQ still describes Copilot Studio capacity in messages; the current Copilot Studio licensing page says the common currency changed to Copilot Credits on September 1, 2025.' Cite https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#microsoft-copilot-studio alongside the existing licensing source."
     },
     {
       "n": 55,
-      "where": "licensing.notes; Cost and licensing; Open questions",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "cost",
-      "claim": "Copilot Studio agent usage is measured in Copilot Credits under applicable harness rules and licensing inclusions.",
+      "claim": "Copilot Studio agent usage is measured in Copilot Credits under the applicable harness rules and licensing inclusions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "Copilot Credits are the unit that measures agent usage. ... Agents powered by the Microsoft Copilot harness are billed differently. Learn more in Overview of usage-based billing.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "Copilot Credits measure usage across agents, workflows, apps, and customer conversations. ... The activities that consume credits differ by harness.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "controls[0].note; Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions",
+      "type": "absence",
+      "claim": "An additional licence specifically for registry discovery or adding a plugin is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Studio\" \"plugin\" \"registry\" discovery licensing charge credits; \"plugin registry\" \"Copilot Studio\" pricing. Read Learn billing-licensing, plugins/cost-considerations and billing-credit-overview; product entitlements are stated, not an extra registry-discovery licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "summary; licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "An additional charge specifically for registry discovery or adding a plugin is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"plugin registry\" \"Copilot Studio\" pricing; Copilot Studio plugin registry discovery licensing charge credits. Read Learn plugins/cost-considerations, billing-licensing, requirements-messages-management and billing-credit-overview; no separate discovery/addition charge is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap names no licence or meter specific to this feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This integration provides a more consistent way to extend agents with capabilities across Microsoft's AI ecosystem.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The cited custom-agent tools page describes tool types without specifying a licence for plugins.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Studio\" \"plugin registry\" pricing. Read the complete Learn microsoft-copilot-studio/add-tools-custom-agent page, including its tools/plugin comparison and tool-type table; it gives no plugin licence requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[0].note; Cost and licensing; Governance controls",
       "type": "licensing",
       "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
       "status": "supported",
@@ -641,98 +685,21 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "The Package Management API can list plugin packages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-      "quote": "Admin retrieves an inventory of the plugins, MCP servers, and skills in the organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "The Package Management API can block packages to prevent usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-      "quote": "Admin blocks a package to prevent its usage across the organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Reviewing and approving MCP registration requests requires access to the Tools page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "You must have access to the Tools page in the Microsoft 365 admin center to manage agent tools and review MCP server registration requests.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Completing MCP review and approval also requires the ability to grant tenant-wide consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "To complete the review and approval process, you must meet two requirements: ... You must be able to grant tenant-wide consent.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 61,
-      "where": "Scope",
-      "type": "role",
-      "claim": "AI Administrator meets both MCP review and tenant-wide consent requirements.",
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "The Package Management API can list and block plugin packages.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Two roles meet both requirements: AI Administrator. Global Administrator.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+      "quote": "Get the agents in the organization, and optionally tools such as plugins, MCP servers, and skills. ... Block a package to prevent its usage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Global Administrator meets both MCP review and tenant-wide consent requirements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Two roles meet both requirements: AI Administrator. Global Administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "The adding-tools page describes agents or agent flows powered by the standard harness.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-tools-custom-agent",
-      "quote": "This article describes features used in agents or agent flows powered by the standard harness.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "A harness dependency specific to the shared-registry connection has not been stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio shared plugin registry discovery adding plugins pricing licence charge default rollout approval identity harness. Read harnesses-overview and add-tools-custom-agent; they describe agent runtimes, not a harness requirement for this discovery connection.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[0].ui; Governance controls table",
+      "where": "controls[0].ui; Governance controls; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "A plugin package can be blocked at Microsoft 365 admin center > Agents > Tools > Plugins > plugin > Block.",
+      "claim": "Microsoft 365 admin center > Agents > Tools > Plugins > plugin > Block blocks a plugin package across the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "Select Agents > Tools > Plugins. ... From the list, select the plugin or skill that you want to block. ... Select Block, and then select Block again to confirm.",
@@ -740,10 +707,10 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[0].api; controls[0].note; Governance controls table",
+      "n": 63,
+      "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "The beta package-block operation is POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block.",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block prevents package usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
       "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
@@ -751,32 +718,43 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 64,
+      "where": "controls[0].note; Governance controls",
+      "type": "availability",
+      "claim": "The printed package-block API is beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
       "where": "controls[0].note; Governance guidance: At rollout; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not specifically confirmed how Microsoft 365 plugin block, user availability and publisher-category controls govern the Copilot Studio registry connection.",
+      "claim": "Microsoft has not confirmed that these general package controls decide access through this specific Copilot Studio registry view.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio shared registry plugins Power Platform connectors mapping Microsoft 365 plugin block user availability publisher controls. Read manage-plugins-skills-mcp-servers and govern-plugins; they describe general controls but not this registry connection's visibility or enforcement.",
+      "quote": "Searched: \"Copilot Studio\" \"plugin registry\" enable; \"plugin registry\" \"Copilot Studio\" API. Read Learn manage-plugins-skills-mcp-servers, plugins/govern-plugins and add-tools-custom-agent; they distinguish management routes and do not specify this registry view.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[1].ui; Governance controls table",
+      "n": 66,
+      "where": "controls[1].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Connector blocking is at Power Platform admin center > Security > Data and privacy > Data policy > policy > Edit Policy > Next > Next > Assign connectors > connector > three dots > Block.",
+      "claim": "The documented Power Platform admin center path is Security > Data and privacy > Data policy > policy > Edit Policy > Next > Next > Assign connectors > connector > three dots > Block.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-      "quote": "Select Security ... Data and privacy. ... Select Data policy. ... select the data policy and select Edit Policy. ... Select Next. ... Select Next. The Assign connectors page appears. ... Select the three dots ... select Block.",
+      "quote": "select Security, and then select Data and privacy. ... Select Data policy. ... select the data policy and select Edit Policy. ... Select Next. ... Select Next. The Assign connectors page appears. ... Select the three dots ... select Block.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[1].api; Governance controls table",
+      "n": 67,
+      "where": "controls[1].api; Governance controls",
       "type": "command",
-      "claim": "Add-ConnectorsToPolicy -PolicyName <policy GUID> -Connectors <connector objects> -Classification Blocked classifies the specified connectors as blocked.",
+      "claim": "Add-ConnectorsToPolicy -PolicyName <policy GUID> -Connectors <connector objects> -Classification Blocked sets the connectors' classification to Blocked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy",
       "quote": "Add-ConnectorsToPolicy [-PolicyName] <String> [-Classification] <String> [-Connectors] <Object[]> ... Allowed values are 'General', 'Confidential', and 'Blocked' ... The policy name (GUID).",
@@ -784,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[1].note; Governance controls table",
+      "n": 68,
+      "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "The command moves connectors already in another group into the specified Blocked group.",
+      "claim": "The cmdlet moves connectors already classified elsewhere to the requested group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy",
       "quote": "If any of the connectors are already classified in a different group, they are moved to the specified group.",
@@ -795,54 +773,98 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "controls[1].note; Governance controls table",
+      "n": 69,
+      "where": "controls[1].note; Governance controls",
       "type": "command",
-      "claim": "Each connector object supplied to the command requires an id property.",
+      "claim": "Each connector object needs id, type and name.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy",
-      "quote": "Each entry in the list is required to have 3 properties: ... id: The unique identifier of the connector.",
+      "quote": "Each entry in the list is required to have 3 properties: ... id: The unique identifier of the connector. ... type: The type of the connector: ... name: The friendly name of the connector",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[2]; Governance controls; Scope; Open questions",
+      "type": "absence",
+      "claim": "No dedicated Copilot Studio UI switch or API for enabling this shared plugin registry connection is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio plugin registry enable; plugin registry Copilot Studio API; Copilot Studio plugin registry default enable admin setting PowerShell Graph Dataverse table. Read add-tools-custom-agent, Package Management API overview and pac copilot-studio search excerpt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Approving MCP registration requests requires access to the Microsoft 365 admin center Tools page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "You must have access to the Tools page in the Microsoft 365 admin center to manage agent tools and review MCP server registration requests.",
       "severity": null,
       "fix": null
     },
     {
       "n": 72,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "Each connector object supplied to the command requires a type property.",
+      "where": "Scope",
+      "type": "role",
+      "claim": "Completing MCP registration approval requires the ability to grant tenant-wide consent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy",
-      "quote": "Each entry in the list is required to have 3 properties: ... type: The type of the connector",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "To complete the review and approval process, you must meet two requirements: ... You must be able to grant tenant-wide consent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 73,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "Each connector object supplied to the command requires a name property.",
+      "where": "Scope",
+      "type": "role",
+      "claim": "AI Administrator meets both documented requirements for MCP request review and approval.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy",
-      "quote": "Each entry in the list is required to have 3 properties: ... name: The friendly name of the connector",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Two roles meet both requirements: ... AI Administrator. ... Global Administrator.",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "controls[2].ui and controls[2].api; Scope; Governance controls",
-      "type": "absence",
-      "claim": "No Copilot Studio tenant switch for this registry connection is documented on either the UI or automation surface.",
+      "where": "Scope",
+      "type": "role",
+      "claim": "Global Administrator meets both documented requirements for MCP request review and approval.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio shared plugin registry connection tenant setting enable disable Power Platform API pac admin Dataverse plugin registry table. Read tenant-settings and settings-features excerpts, add-tools-custom-agent and package API overview; no connection-specific switch found.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Two roles meet both requirements: ... AI Administrator. ... Global Administrator.",
       "severity": null,
       "fix": null
     },
     {
       "n": 75,
-      "where": "Governance controls prose",
+      "where": "Scope; Risk assessment: Autonomy & actions",
+      "type": "applicability",
+      "claim": "The cited custom-agent tools page describes agents or agent flows powered by the standard harness.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/add-tools-custom-agent",
+      "quote": "This article describes features used in agents or agent flows powered by the standard harness.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether this registry integration requires a particular harness.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Studio\" \"plugin registry\" authentication identity approval makers add plugin harness. Read Learn harnesses-overview and add-tools-custom-agent; the general harness descriptions do not assign this registry feature to a particular harness.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Governance controls",
       "type": "admin-path",
-      "claim": "General plugin availability by publisher category is managed under Microsoft 365 admin center > Agents > Settings > Agent and plugin access.",
+      "claim": "Publisher-category availability is managed under Microsoft 365 admin center > Agents > Settings > Agent and plugin access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "Select Agents > Settings > Agent and plugin access. ... Under the installation settings, choose which publisher categories users can access: Microsoft, your organization, or certified external publishers.",
@@ -850,43 +872,21 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Governance controls prose",
-      "type": "behaviour",
-      "claim": "General plugin administration includes per-plugin user availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "Administrators can control who can use an individual plugin in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Governance controls prose",
-      "type": "behaviour",
-      "claim": "General plugin administration includes an install action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "From the list, select the plugin or skill that you want to install, and then select Install.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 78,
-      "where": "Governance controls prose",
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "General plugin administration includes an uninstall action.",
+      "claim": "The Microsoft 365 admin center documents per-plugin user availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
-      "quote": "From the list, select the plugin or skill that you want to uninstall, and then select Uninstall.",
+      "quote": "Administrators can control who can use an individual plugin in the Microsoft 365 admin center. ... All users ... No users ... Specific users and groups",
       "severity": null,
       "fix": null
     },
     {
       "n": 79,
-      "where": "controls[0].governs; Governance controls prose",
+      "where": "controls[0].governs; Governance controls",
       "type": "behaviour",
-      "claim": "Blocking a plugin package blocks its included agents.",
+      "claim": "Blocking a plugin package blocks access to its included agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "Blocking a plugin package blocks its included agents because they share the same governance controls.",
@@ -895,9 +895,9 @@
     },
     {
       "n": 80,
-      "where": "Governance controls prose",
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Associated MCP servers remain available to other plugins after a package block.",
+      "claim": "Associated connectors remain available to other plugins when a plugin package is blocked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "Associated MCP servers and connectors remain available to other plugins.",
@@ -906,9 +906,9 @@
     },
     {
       "n": 81,
-      "where": "Governance controls prose",
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Associated connectors remain available to other plugins, so a package block need not block a connector.",
+      "claim": "Associated MCP servers remain available to other plugins when a plugin package is blocked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "Associated MCP servers and connectors remain available to other plugins.",
@@ -917,25 +917,47 @@
     },
     {
       "n": 82,
-      "where": "Governance controls prose",
-      "type": "behaviour",
+      "where": "Governance controls; Governance guidance: Before rollout",
+      "type": "applicability",
       "claim": "Copilot Studio and Power Platform can have separate controls for their components and connections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
       "quote": "Copilot Studio and Power Platform can have separate controls for their components and connections.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 83,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-10-09T22:04:35.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-09T22:04:35\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "rationale: impact",
+      "type": "record",
+      "claim": "The roadmap description names makers, not end users, as the beneficiaries of easier discovery.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "making it easier for makers to discover and use plugins, connectors, and other available capabilities.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-26T06:54:04.692Z",
+    "at": "2026-12-07T02:13:45.987Z",
     "summary": {
       "links": 15,
-      "unreachable": 12,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -946,13 +968,13 @@
       },
       {
         "url": "https://learn.microsoft.com/plugins/overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/add-tools-custom-agent",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
@@ -961,18 +983,18 @@
       },
       {
         "url": "https://learn.microsoft.com/plugins/govern-plugins",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
@@ -981,38 +1003,38 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/plugins/cost-considerations",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/plugins/cost-considerations#check-product-specific-licensing-and-billing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1045,7 +1067,7 @@
         "side": "ui",
         "governs": "Which connectors and tools makers can use in Copilot Studio agents",
         "docs": "https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Security",
           "Data and privacy",
@@ -1057,26 +1079,16 @@
           "three dots",
           "Block"
         ],
-        "missing": [
-          "Security",
-          "Data and privacy",
-          "Data policy",
-          "Edit Policy",
-          "Next",
-          "Next",
-          "Assign connectors",
-          "three dots",
-          "Block"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which connectors and tools makers can use in Copilot Studio agents",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectorstopolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Add-ConnectorsToPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1114,6 +1126,12 @@
     },
     {
       "date": "2026-11-25",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-26",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

@@ -147,15 +147,17 @@ changes:
     note: "Corrected after verification: the spending-policy role sentence now says the Billing Administrator or Global Administrator requirement applies to delegated access, and that application calls must pass application-authorization checks."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 102 statements confirmed"
 version: 7
 verification:
   status: "verified"
-  date: "2026-12-05"
+  date: "2026-12-07"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 94
+  claims: 102
+  confirmed: 102
   unconfirmed: 0
   contradicted: 0
   attempts: 0

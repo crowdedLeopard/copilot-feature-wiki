@@ -78,7 +78,7 @@ controls:
     note: "Per device. The on-device guest setting is Allow guest attendee. Access to Teams admin settings can differ by device manufacturer; consult the device documentation if that option is absent."
 confidence: "high"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-07"
 roadmapModified: "2026-05-20T23:15:13"
 changes:
   - date: "2026-12-06"
@@ -89,19 +89,23 @@ changes:
     note: "Corrected the three admin paths (the Edit step in Teams admin center, and the Settings > Device settings > Teams admin settings route on the panel), narrowed a data-exposure statement, and removed an answered check-in question and an unsupported checklist step."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-07"
+    note: "Corrected the guest-entry default sentence to name both the Teams admin center and on-device settings, reworded the user-notice risk bullet, and restated the Graph beta API deprecation in Microsoft's words."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-06"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-07"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 52
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 2
-  hash: "81547ffcc6a8e02ac7ae8ee6338562ab"
+  claims: 57
+  confirmed: 57
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "ed51e87c13baf191ecba5b519eb10275"
 ---
 
 ## What's changing
@@ -116,7 +120,7 @@ The roadmap item is **Rolling out**, General Availability, with a target of May 
 
 Until a configuration profile says otherwise, anyone standing at a panel can now hold the room for later today or tomorrow, not just for an immediate meeting. Microsoft's FAQ says the room is the organiser of these meetings, and that the reservation stays on the room calendar even if the guest declines, so it is not automatically released. Expect rooms with panels to show more bookings that nobody turns up for, and expect facilities or room owners to be asked who made them.
 
-The guest option is the part that reaches beyond the room: it sends a calendar invitation from a shared device. Because it is off by default, nothing is sent to anyone else until an admin turns on **Enable guest name entry**. Decide before then whether walk-up guest invitations suit your rooms.
+The guest option is the part that reaches beyond the room: it sends a calendar invitation from a shared device. Guest entry is off by default; an admin can enable it with **Enable guest name entry** in Teams admin center or **Allow guest attendee** on the device. Decide before either is turned on whether walk-up guest invitations suit your rooms.
 
 ## Risk assessment
 
@@ -130,7 +134,7 @@ The guest option is the part that reaches beyond the room: it sends a calendar i
 - Each future reservation books the room and creates a Teams meeting automatically. For ad hoc meetings booked from panels, Microsoft's panels guide says the space can't be released through panels once reserved and that only admins of the device's resource account can cancel the meeting in Outlook or Teams calendar.
 
 **Change & support**
-- Future booking is on by default, so room users see a new option without notice. Expect questions about unused bookings, because a reservation whose guest declines stays on the room calendar.
+- Future booking is on by default, so plan to tell room users about the new option. Expect questions about unused bookings, because a reservation whose guest declines stays on the room calendar.
 - Panels below app version 1449/1.0.97.2026164101, or without a supported licence, do not show the option.
 
 ## Cost and licensing
@@ -178,7 +182,7 @@ So a panel that is already licensed to run gets the feature with that licence. M
 
 Each setting exists twice: on the device (**Allow future reservations**, **Allow guest attendee**) and in a Teams admin center configuration profile (**Enable future reservations from device**, **Enable guest name entry**). Microsoft's feature page says the guest setting becomes available only once future booking is enabled. Microsoft Learn does not say which value wins when a device setting and its configuration profile disagree.
 
-Microsoft Graph's teamworkDeviceConfiguration resource documents only a Get method, and that beta device API is marked for deprecation; Microsoft Learn documents no PowerShell or Graph operation that sets these panel settings at the time of writing (December 2026).
+Microsoft Graph's teamworkDeviceConfiguration resource documents only a Get method, and Microsoft states that those beta device-management APIs are no longer supported after November 2025; Microsoft Learn documents no PowerShell or Graph operation that sets these panel settings at the time of writing (December 2026).
 
 ## Open questions
 
@@ -192,12 +196,9 @@ cost: Low. The feature comes with the Teams Rooms Pro or Teams Shared Space lice
 impact: Medium. People who book or use rooms fitted with panels, and the facilities team that manages them, notice new future bookings appearing on room calendars.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters / default: Nothing is sent to anyone else until an admin turns on Enable guest name entry. | Found: These settings can be configured either on the device or centrally through the Teams Admin Center. ... On-device: Allow guest attendee; In TAC: Enable guest name entry | Fix: Replace the sentence with: 'Guest entry is off by default; an admin can enable it with Enable guest name entry in Teams admin center or Allow guest attendee on the device.' The feature page documents both routes: https://learn.microsoft.com/microsoftteams/devices/book-future-meetings-from-panel-device. | Source: https://learn.microsoft.com/microsoftteams/devices/book-future-meetings-from-panel-device
-- [unsupported, major] Risk assessment: Change & support / behaviour: Room users see the new option without notice. | Found: Searched: Teams panels book future meetings future reservations guest name entry. Read feature page, May 2026 release-notes excerpt and use-panels guide; they state the default and describe the UI, but do not state that users receive no notice. | Fix: Replace 'Future booking is on by default, so room users see a new option without notice' with 'Future booking is on by default, so plan to tell room users about the new option.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: The panels guide says a reserved ad hoc space cannot be released through panels. | Found: However, once reserved, you can't release or unreserve that meeting space through panels. Only admins of the device's resource account can cancel the ad hoc meeting (via Outlook or Teams calendar) to unreserve the space. | Fix: Append: 'The same guide also documents Allow early check-out, which lets end users manually end a current reservation when enabled; its sections therefore disagree about release through panels.' Cite https://learn.microsoft.com/microsoftteams/devices/use-teams-panels#enable-or-disable-check-out-manual-room-release. Keep the specific statement about calendar cancellation attributed to the guide. | Source: https://learn.microsoft.com/microsoftteams/devices/use-teams-panels
-- [supported, minor] Governance controls / behaviour: The beta device-management API is marked for deprecation. | Found: The Microsoft Graph beta APIs related to device management under the teamworkDevice resource type will be deprecated by November 2025 and will no longer be supported after that date. | Fix: Replace 'that beta device API is marked for deprecation' with 'Microsoft states that those beta device-management APIs are no longer supported after November 2025', retaining https://learn.microsoft.com/graph/api/resources/teamworkdeviceconfiguration?view=graph-rest-beta. | Source: https://learn.microsoft.com/graph/api/resources/teamworkdeviceconfiguration?view=graph-rest-beta
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: The panels guide says an ad hoc reservation cannot be released or unreserved through the panel. | Found: However, once reserved, you can't release or unreserve that meeting space through panels. | Fix: Append: "Microsoft's guidance is inconsistent here: the same guide's manual-release section says users can release a room when check out is enabled, and the Teams panels overview also describes early release (https://learn.microsoft.com/microsoftteams/devices/overview-teams-panels)." Add that overview URL to sources. | Source: https://learn.microsoft.com/microsoftteams/devices/use-teams-panels
+- [supported, minor] controls[0].note; Governance guidance: Before rollout / applicability: A panels configuration profile applies to the devices assigned to that profile. | Found: If your organization already uses configuration profiles in Teams Admin Center (TAC) for Teams Rooms on Android devices, IP phones, or Teams Panels, you can import those profiles ... Room assignments - devices from the TAC profile that are enrolled in PMP are pre-selected | Fix: Add https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings ("Managing settings for Teams devices") to sources; its configuration-profile import section documents device assignments for Teams Panels profiles. | Source: https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings
 -->

@@ -80,7 +80,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Cost management > Classic Billing & usage > Billing policies > Add a billing policy > Choose users"
+      path: "Copilot > Cost management > Classic Billing & usage > Billing policies > Add a billing policy > Billing details > Choose users > Specific group"
       docs: "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot"
     api: null
     note: "Choose users step: All users or one group (Copilot Chat); SharePoint agents use a security group. Roles: Billing, AI or Global Administrator."
@@ -96,13 +96,13 @@ controls:
     scope: "agent"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot Control System > Agents"
-      docs: "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint"
+      path: "Agents > All agents > agent > Block"
+      docs: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions"
     api:
       kind: "graph"
       call: "POST /beta/copilot/admin/catalog/packages/{id}/block"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
-    note: "Tenant admins and AI admins. Availability, not billing. Blocking a SharePoint-created agent affects Copilot Chat only. API: preview, Agent 365 licence, delegated CopilotPackages.ReadWrite.All."
+    note: "Tenant admins and AI admins. Availability, not billing. Blocking a legacy .agent file agent affects Copilot Chat only, not OneDrive, SharePoint or Teams. API: preview, Agent 365 licence, delegated CopilotPackages.ReadWrite.All."
   - governs: "Spending limit and billing method for individual Copilot Studio agents or environments"
     scope: "agent"
     ui:
@@ -115,7 +115,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Billing & usage > Pay-as-you-go services > Microsoft Copilot Chat > Copilot credit policies > Create a Copilot credit policy"
+      path: "Copilot > Billing & usage > Pay-as-you-go services > Microsoft Copilot Chat > Copilot credit policies > Create a Copilot credit policy > Scope"
       docs: "https://learn.microsoft.com/copilot/implement/copilot-capacity-packs"
     api: null
     note: "Global Administrator to create. Copilot Chat only, not SharePoint agents."
@@ -140,7 +140,7 @@ controls:
     note: "Budgets alert and do not stop usage. Scope: the subscription used for SharePoint agents. Deploy the quickstart No filter Bicep template saved as main.bicep, with start date, end date and contact emails."
 confidence: "medium"
 created: "2026-11-13"
-updated: "2026-11-19"
+updated: "2026-12-07"
 roadmapModified: "2026-01-22T00:00:09"
 changes:
   - date: "2026-11-13"
@@ -163,19 +163,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 99 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-07"
+    note: "Corrected after verification: agent blocking path is now Agents > All agents > agent > Block; narrowed the blocking scope note to legacy .agent file agents; completed the billing-policy and credit-policy paths; removed checklist items with no matching control."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
+version: 6
 verification:
-  status: "held"
-  date: "2026-12-06"
-  version: 5
+  status: "verified-with-gaps"
+  date: "2026-12-07"
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 99
-  confirmed: 97
+  claims: 102
+  confirmed: 102
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "ba9e1eeb254e5b7cae80a275f98c3266"
+  contradicted: 0
+  attempts: 0
+  hash: "5777d3dbd20f41094c5770c0e199e0bc"
 ---
 
 ## What's changing
@@ -234,19 +238,18 @@ If nobody acts, nothing is billed: Microsoft states that pay-as-you-go billing i
 
 ### Before rollout
 - Decide which agents your unlicensed users need, and list those that access shared tenant data, because only those are metered.
-- Create a security group per business unit that will use metered agents, and name an owner who answers for its membership.
-- Confirm the Azure subscription, resource group and who holds the Owner or Contributor role during setup.
-- Check the Agents section of the Copilot Control System for agents you would block.
+- Confirm the Azure subscription and resource group.
+- Check Agents > All agents in the Microsoft 365 admin center for agents you would block.
 
 ### At rollout
 - Create the billing policy and choose its group.
 - Connect the policy to Microsoft Copilot Chat or SharePoint agents on the Pay-as-you-go services tab, one service at a time.
-- Block any agent you do not want available in Copilot Chat, remembering that blocking an agent created in SharePoint affects only its availability in Copilot Chat.
+- Block any agent you do not want available in Copilot Chat, remembering that blocking a legacy .agent file agent affects Copilot Chat only, not OneDrive, SharePoint or Teams.
 - Create an Azure budget on the same subscription, since the Microsoft 365 budget does not stop usage.
 
 ### After rollout
 - Review the Credits report weekly at first for users or agents crossing the alert thresholds.
-- Compare credits per agent with the group that uses it, and remove users who no longer need metered access.
+- Compare credits per agent with the group that uses it.
 - Re-check Message center and the roadmap item for the agent-level controls the item describes, and re-assess then.
 
 ## Governance controls
@@ -256,11 +259,11 @@ If nobody acts, nothing is billed: Microsoft states that pay-as-you-go billing i
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users can use metered agents, via a billing policy and its group</strong><br><small>Group</small><br><small class="controls__note">Choose users step: All users or one group (Copilot Chat); SharePoint agents use a security group. Roles: Billing, AI or Global Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management › Classic Billing &amp; usage › Billing policies › Add a billing policy › Choose users <a href="https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users can use metered agents, via a billing policy and its group</strong><br><small>Group</small><br><small class="controls__note">Choose users step: All users or one group (Copilot Chat); SharePoint agents use a security group. Roles: Billing, AI or Global Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management › Classic Billing &amp; usage › Billing policies › Add a billing policy › Billing details › Choose users › Specific group <a href="https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which service (Copilot Chat or SharePoint agents) a billing policy pays for</strong><br><small>Tenant</small><br><small class="controls__note">Service-level, not per agent. Disconnecting can take up to two hours to take effect.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Billing &amp; usage › Pay-as-you-go services › service › billing policy <a href="https://learn.microsoft.com/copilot/implement/setup-pay-as-you-go" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether an agent is available in Copilot Chat (block or unblock)</strong><br><small>Agent</small><br><small class="controls__note">Tenant admins and AI admins. Availability, not billing. Blocking a SharePoint-created agent affects Copilot Chat only. API: preview, Agent 365 licence, delegated CopilotPackages.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot Control System › Agents <a href="https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether an agent is available in Copilot Chat (block or unblock)</strong><br><small>Agent</small><br><small class="controls__note">Tenant admins and AI admins. Availability, not billing. Blocking a legacy .agent file agent affects Copilot Chat only, not OneDrive, SharePoint or Teams. API: preview, Agent 365 licence, delegated CopilotPackages.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Spending limit and billing method for individual Copilot Studio agents or environments</strong><br><small>Agent</small><br><small class="controls__note">Copilot Studio agents only; not documented for Copilot Chat or SharePoint agents. Select the agents, set the monthly limit and optional per-agent limit, choose the billing method; for environments choose Specific or All environments.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › Add spending policy › Resources › Specific resources <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Prepaid Copilot credits for specific user groups in Copilot Chat</strong><br><small>Group</small><br><small class="controls__note">Global Administrator to create. Copilot Chat only, not SharePoint agents.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Billing &amp; usage › Pay-as-you-go services › Microsoft Copilot Chat › Copilot credit policies › Create a Copilot credit policy <a href="https://learn.microsoft.com/copilot/implement/copilot-capacity-packs" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Prepaid Copilot credits for specific user groups in Copilot Chat</strong><br><small>Group</small><br><small class="controls__note">Global Administrator to create. Copilot Chat only, not SharePoint agents.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Billing &amp; usage › Pay-as-you-go services › Microsoft Copilot Chat › Copilot credit policies › Create a Copilot credit policy › Scope <a href="https://learn.microsoft.com/copilot/implement/copilot-capacity-packs" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Credits consumed per user, agent and billing policy</strong><br><small>Tenant</small><br><small class="controls__note">Documentation mentions preview: 30 days of history; alerts for users above 2,000 credits.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Reports › Usage › Reports › Microsoft Copilot › Credits <a href="https://learn.microsoft.com/microsoft-365/admin/activity-reports/microsoft-365-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Azure cost analysis and budget alerts for the billing subscription</strong><br><small>Tenant</small><br><small class="controls__note">Budgets alert and do not stop usage. Scope: the subscription used for SharePoint agents. Deploy the quickstart No filter Bicep template saved as main.bicep, with start date, end date and contact emails.</small></td><td data-label="Admin UI"><strong>Azure portal (Microsoft Cost Management)</strong><br>scope › Monitoring › Budgets <a href="https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Azure CLI</strong><br><code>az deployment sub create --name &lt;deployment-name&gt; --location &lt;location&gt; --template-file main.bicep --parameters startDate=&lt;start-date&gt; endDate=&lt;end-date&gt; contactEmails=&lt;contact-emails-array&gt;</code> <a href="https://learn.microsoft.com/azure/cost-management-billing/costs/quick-create-budget-bicep" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -284,14 +287,10 @@ cost: Variable. The meter is Copilot Credits, billed to an Azure subscription fo
 impact: Medium. Users without a Microsoft Copilot licence, SharePoint and Copilot administrators and the finance owner of the Azure subscription notice it; licensed users are not metered for interactive SharePoint agent use.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].ui; Governance guidance: Before rollout; Governance controls table / admin-path: Agent blocking is reached through Microsoft 365 admin center > Copilot Control System > Agents. | Found: under the Agents section of Microsoft 365 admin center ... with the ability to view details and block or unblock any agent for use in Microsoft Copilot | Fix: Replace controls[2].ui.path with 'Agents > All agents > agent > Block' and controls[2].ui.docs with 'https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions'. Replace the Before rollout instruction with 'Check Agents > All agents in the Microsoft 365 admin center for agents you would block.' The already-cited agent-actions page documents this route and Unblock as the alternative. | Source: https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: User scoping is reached through Copilot > Cost management > Classic Billing & usage > Billing policies > Add a billing policy > Choose users. | Found: go to Copilot > Cost management ... select Classic Billing & usage. ... On the Billing policies tab, select Add a billing policy. ... On the Choose users page, select All users or a Specific group. | Fix: Extend controls[0].ui.path to 'Copilot > Cost management > Classic Billing & usage > Billing policies > Add a billing policy > Billing details > Choose users > Specific group'. Keep the note naming All users as the alternative; the intervening billing fields and Next buttons remain procedural details. | Source: https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot
-- [supported, minor] controls[2].note; Governance guidance: At rollout; Governance controls table / applicability: Blocking an agent created in SharePoint affects only its availability in Copilot Chat. | Found: However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat. | Fix: Narrow the note and At rollout reminder to 'Blocking a legacy .agent file agent affects Copilot Chat only, not OneDrive, SharePoint or Teams.' Cite https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint for that wording. The agent-actions page still gives the broader SharePoint wording, but https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents says upgraded agents use Agent Builder, and agent-actions says blocking Agent Builder agents affects other host products too. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
-- [supported, minor] controls[4].ui; Governance controls table / admin-path: A Copilot credit policy is created through Copilot > Billing & usage > Pay-as-you-go services > Microsoft Copilot Chat > Copilot credit policies > Create a Copilot credit policy. | Found: go to Copilot > Billing & usage. ... select Microsoft Copilot Chat. ... In the Copilot credit policies section, select Create a Copilot credit policy. ... Under Scope, select the user groups that this policy applies to. | Fix: Append '> Scope' to controls[4].ui.path so the group-scoping route ends at the control rather than the policy-creation entry point. | Source: https://learn.microsoft.com/copilot/implement/copilot-capacity-packs
-- [supported, minor] controls[6].ui; Governance controls table / admin-path: Azure subscription budgets are reached through the selected scope > Monitoring > Budgets. | Found: change the scope to select the subscription that is being used for agents in SharePoint. ... You can quickly create a budget under Monitoring > Budgets for your selected scope. ... Select Alert conditions | Fix: Extend controls[6].ui.path to 'scope > Monitoring > Budgets > Add > Alert conditions'. The existing tutorial-acm-create-budgets source documents Add, and the row's SharePoint source documents Alert conditions. | Source: https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing
-- [contradicted, minor] Governance guidance: Before rollout; After rollout / consistency: The checklist's group creation, ownership, membership and Azure-role checks have matching controls-table rows. | Found: Create a security group per business unit ... name an owner ... Confirm ... who holds the Owner or Contributor role ... remove users who no longer need metered access. The table covers billing-policy group selection, not group administration or Azure role assignments. | Fix: Remove the checklist bullet 'Create a security group per business unit that will use metered agents, and name an owner who answers for its membership.' Replace the Azure check with 'Confirm the Azure subscription and resource group.' Replace the After rollout comparison bullet with 'Compare credits per agent with the group that uses it.' Do not add control rows.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: A service is connected at Copilot > Billing & usage > Pay-as-you-go services > service > billing policy. | Found: go to Copilot > Billing & usage. On the Billing & usage page, select the Pay-as-you-go services tab. Select Microsoft Copilot Chat or SharePoint agents and select the billing policy you created. | Fix: Complete the path as 'Copilot > Billing & usage > Pay-as-you-go services > service > Manage billing policy connections > billing policy > Connection status', and say to set Connection status to Connected. The final setting is documented at https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot; that page is already cited. | Source: https://learn.microsoft.com/copilot/implement/setup-pay-as-you-go
+- [supported, minor] controls[3].ui; What's changing; Governance controls table / admin-path: Resource spending policies are configured at Copilot > Cost Management > Configuration > Add spending policy > Resources > Specific resources. | Found: go to Copilot > Cost Management. Select Configuration, and then select Add spending policy. Enter a name for the policy, then select Resources as its scope. Specific resources: Choose Specific resources when particular agents need their own policy or billing method. | Fix: Add the documented heading to the path: 'Copilot > Cost Management > Configuration > Add spending policy > Policy scope > Resources > Specific resources'. Retain the existing note explaining agent selection, monthly and per-agent limits, and the billing method. Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs
+- [supported, minor] controls[6].ui; Governance controls table / admin-path: Azure budget configuration is reached in Microsoft Cost Management at scope > Monitoring > Budgets. | Found: If needed, change the scope to select the subscription that is being used for agents in SharePoint. ... You can quickly create a budget under Monitoring > Budgets for your selected scope. | Fix: Complete the route into budget creation as 'scope > Monitoring > Budgets > Add'. The Add step is documented at the already-cited https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets. Keep the existing subscription scope and alert note. | Source: https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing
 -->

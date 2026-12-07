@@ -62,7 +62,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowedStreamingMediaInput \"RTMP\""
       docs: "https://learn.microsoft.com/microsoftteams/meetings-rtmp-in"
-    note: "Governs RTMP-In; Microsoft has not stated that it governs the backup stream. An empty value turns RTMP-In off. Shared with SRT-In (\"RTMP,SRT\")."
+    note: "An empty value turns RTMP-In off; the cmdlet reference says it will not allow the user access to any streaming encoders. Shared with SRT-In (\"RTMP,SRT\")."
   - governs: "Separate admin switch for the backup RTMP stream"
     scope: "user"
     ui: null
@@ -70,26 +70,30 @@ controls:
     note: "MC1261595 says the feature is available by default and no admin configuration is required."
 confidence: "medium"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-07"
 roadmapModified: "2026-04-22T23:30:25"
 changes:
   - date: "2026-12-06"
     note: "New briefing: backup RTMP stream for town halls per MC1261595, the RTMP-In meeting policy setting and cmdlet, and the ingest endpoints to allow."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected: replaced the caveat that Microsoft had not said whether the RTMP-In policy covers the backup stream with the cmdlet reference's wording; removed the endpoint open question and two checklist steps with no control row."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-06"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-07"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 50
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "79020107bcc823cf1fc0d3ccc701744e"
+  contradicted: 0
+  attempts: 0
+  hash: "abc3d38c3e88206dae0f6cabd23caaa1"
 ---
 
 ## What's changing
@@ -104,7 +108,7 @@ The roadmap item is **Rolling out**, targeted for April CY2026, for Teams deskto
 
 For organisations that run high-visibility town halls from a production desk, a broadcast fed by one RTMP stream depends on that one link. A backup stream with automatic failover lowers that risk without changing what attendees do. The admin work is small: confirm that producers' meeting policies allow RTMP-In, and that the network the encoders sit on can reach the RTMP ingest endpoints Learn lists.
 
-If nobody acts, expect organisers who already use RTMP-In to find the backup option in their event setup, since MC1261595 says it is available by default with no admin configuration. Organisers whose meeting policy does not allow RTMP-In are a separate case: Learn says users need a meeting policy with RTMP-In or SRT-In enabled to stream from an encoder, and Microsoft has not said whether the backup stream follows the same setting.
+If nobody acts, expect organisers who already use RTMP-In to find the backup option in their event setup, since MC1261595 says it is available by default with no admin configuration. Organisers whose meeting policy does not allow RTMP-In are a separate case: Learn says users need a meeting policy with RTMP-In or SRT-In enabled to stream from an encoder, and the Set-CsTeamsMeetingPolicy reference says an empty AllowedStreamingMediaInput value will not allow the user access to any streaming encoders.
 
 ## Risk assessment
 
@@ -143,11 +147,10 @@ If nobody acts, expect organisers who already use RTMP-In to find the backup opt
 
 ### Before rollout
 - Identify the meeting policies your town hall producers hold and run Get-CsTeamsMeetingPolicy -Identity <policy name>|fl AllowedStreamingMediaInput to confirm RTMP is allowed.
-- Ask network owners to allow outbound traffic from the encoders' network to *.rtmpingest.mcr.teams.cloud.microsoft on ports 50118/50119, and to *.rtmpingest.mcr.teams.microsoft.com on 1935/1936 until the move Learn describes for the end of 2026.
 - Confirm with the production team and encoder vendor that their set-up can push a second RTMP stream.
 
 ### At rollout
-- Tell producers that the backup stream is set up in **Meeting options** under **Production tools**, as MC1261595 describes, and update event run-books.
+- Update event run-books for town hall producers.
 - Keep **RTMP** selected under **Allowed streaming media input** on producer policies; clearing it turns RTMP-In off for that policy.
 
 ### After rollout
@@ -161,17 +164,15 @@ If nobody acts, expect organisers who already use RTMP-In to find the backup opt
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether organisers with a meeting policy can use RTMP-In to produce meetings and events from an external encoder</strong><br><small>User</small><br><small class="controls__note">Governs RTMP-In; Microsoft has not stated that it governs the backup stream. An empty value turns RTMP-In off. Shared with SRT-In (&quot;RTMP,SRT&quot;).</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Audio &amp; video › Allowed streaming media input › RTMP <a href="https://learn.microsoft.com/microsoftteams/meetings-rtmp-in" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowedStreamingMediaInput &quot;RTMP&quot;</code> <a href="https://learn.microsoft.com/microsoftteams/meetings-rtmp-in" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether organisers with a meeting policy can use RTMP-In to produce meetings and events from an external encoder</strong><br><small>User</small><br><small class="controls__note">An empty value turns RTMP-In off; the cmdlet reference says it will not allow the user access to any streaming encoders. Shared with SRT-In (&quot;RTMP,SRT&quot;).</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Audio &amp; video › Allowed streaming media input › RTMP <a href="https://learn.microsoft.com/microsoftteams/meetings-rtmp-in" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowedStreamingMediaInput &quot;RTMP&quot;</code> <a href="https://learn.microsoft.com/microsoftteams/meetings-rtmp-in" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate admin switch for the backup RTMP stream</strong><br><small>User</small><br><small class="controls__note">MC1261595 says the feature is available by default and no admin configuration is required.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no admin setting specific to the backup stream at the time of writing (December 2026), and MC1261595 says no admin configuration is required. The documented admin control is the RTMP-In meeting policy setting, which applies to organisers assigned the policy; the cmdlet reference says -AllowedStreamingMediaInput enables RTMP-In or SRT-In in Teams meetings, webinars and town halls. Microsoft has not stated that it also governs the backup stream. The same setting holds SRT-In (see [SRT-In for town halls](/features/microsoft-teams-microsoft-teams-secure-reliable-transport-srt-support-for-teams-town-halls/)), so set "RTMP,SRT" where producers use both.
+Microsoft Learn documents no admin setting specific to the backup stream at the time of writing (December 2026), and MC1261595 says no admin configuration is required. The documented admin control is the RTMP-In meeting policy setting, which applies to organisers assigned the policy; the cmdlet reference says -AllowedStreamingMediaInput enables RTMP-In or SRT-In in Teams meetings, webinars and town halls, and that an empty value will not allow the user access to any streaming encoders. The same setting holds SRT-In (see [SRT-In for town halls](/features/microsoft-teams-microsoft-teams-secure-reliable-transport-srt-support-for-teams-town-halls/)), so set "RTMP,SRT" where producers use both.
 
 ## Open questions
 
-- Does the backup stream follow the RTMP-In meeting policy setting, or can an organiser without RTMP-In use it? Watch MC1261595 and Learn's RTMP-In page.
-- Which ingest endpoint and port does the backup stream use: the "Additional RTMP Stream" entry on Learn's RTMP-In page, or another?
 - Does the backup stream have its own link and key, and can an organiser reset them if they leak?
 - Is the backup stream an Advanced event feature like RTMP-In? Watch the Teams events licensing overview.
 - Will Teams event insights or usage reports show when a failover occurred during an event?
@@ -182,14 +183,8 @@ cost: Low. RTMP-In is listed as an Advanced event feature of licences such as Of
 impact: Low. Organisers and producers who run town halls from an external RTMP encoder notice it; MC1261595 says there is no change to the attendee experience.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Governance controls; Open questions: first question / absence: Microsoft has not said whether RTMP-In policy restrictions cover the backup stream or whether users without RTMP-In can use it. | Found: "" - this setting will not allow the user access to any streaming encoders. RTMP - this setting will allow the user access to RTMP-In streaming encoders during a Teams meeting, webinar or town hall. | Fix: Replace the prose caveats with 'RTMP-In access is controlled by AllowedStreamingMediaInput; an empty value prevents access to streaming encoders. Microsoft Support describes the backup as an additional RTMP-In source.' Remove the first open question and cite https://support.microsoft.com/office/use-rtmp-in-in-microsoft-teams-789d6090-8511-4e2e-add6-52a9f551be7f alongside the cited policy reference. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
-- [contradicted, blocker] Open questions: ingest endpoint / absence: It remains unknown whether the backup uses the documented Additional RTMP Stream ingest endpoint. | Found: Teams RTMP-In can support an additional RTMP source that will automatically failover if the first RTMP stream drops from the meeting or event. | Fix: Remove the endpoint open question. Microsoft Support identifies the failover stream as the additional RTMP source, and https://learn.microsoft.com/microsoftteams/meetings-rtmp-in supplies its endpoint. If replacing the question with prose, use: 'The additional RTMP stream uses *.rtmpingest.mcr.teams.cloud.microsoft on ports 50118/50119 (RTMP/RTMPS).' Cite both pages. | Source: https://support.microsoft.com/office/use-rtmp-in-in-microsoft-teams-789d6090-8511-4e2e-add6-52a9f551be7f
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Autonomy & actions; summary / record: MC1261595 says Teams automatically fails over to the backup if the primary stream fails, without manual intervention. | Found: If the primary RTMP stream fails, Teams will automatically fail over to the backup stream with no manual intervention. | Fix: Keep the notice attribution, then add: 'Microsoft Support clarifies that failover occurs only when the primary RTMP-In source completely drops from the meeting or event, not when streaming quality deteriorates.' Cite https://support.microsoft.com/office/use-rtmp-in-in-microsoft-teams-789d6090-8511-4e2e-add6-52a9f551be7f.
-- [supported, minor] controls[0].note / applicability: The correctly documented RTMP-In policy row caveats its applicability to backup streaming. | Found: "" - this setting will not allow the user access to any streaming encoders. | Fix: Replace 'Microsoft has not stated that it governs the backup stream' in the row note with 'An empty value prevents access to streaming encoders, including RTMP-In sources.' Microsoft Support identifies the backup as an additional RTMP-In source: https://support.microsoft.com/office/use-rtmp-in-in-microsoft-teams-789d6090-8511-4e2e-add6-52a9f551be7f. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist tells producers to configure backup streaming in Production tools, but the controls table has no organiser-side row. | Found: Tell producers that the backup stream is set up in Meeting options under Production tools ... [Table rows: RTMP-In meeting policy; Separate admin switch for the backup RTMP stream.] | Fix: The At rollout step concerning organiser configuration of backup streaming has no controls-table row. Remove that configuration instruction from the checklist, retaining 'Update event run-books'; do not add a new control row as part of this correction.
-- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: The checklist asks network owners to set outbound firewall rules, but the controls table has no firewall-control row. | Found: Ask network owners to allow outbound traffic from the encoders' network ... [Table rows: RTMP-In meeting policy; Separate admin switch for the backup RTMP stream.] | Fix: The Before rollout firewall-setting step has no controls-table row. Remove that checklist bullet; retain the documented ingest endpoint facts in Risk assessment. Do not add an unverified firewall-control row.
+- [supported, minor] summary; What's changing; Risk assessment: Autonomy & actions / record: MC1261595 says Teams automatically fails over to the backup stream if the primary stream fails, with no manual intervention. | Found: If the primary RTMP stream fails, Teams will automatically fail over to the backup stream with no manual intervention. | Fix: Keep the attribution to MC1261595, then add: 'Microsoft Support clarifies that failover occurs only when the primary RTMP-In source completely drops from the meeting or event, not for streaming quality issues.' Cite https://support.microsoft.com/office/use-rtmp-in-in-microsoft-teams-789d6090-8511-4e2e-add6-52a9f551be7f in sources. Its note says: 'An additional RTMP-In source will only failover when the primary RTMP-In source completely drops from the meeting or event. It will not failover in the event of streaming quality issues.'
 -->

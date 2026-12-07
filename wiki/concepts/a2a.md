@@ -171,14 +171,16 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 104 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-07"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 104
-  confirmed: 104
+  claims: 107
+  confirmed: 107
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -267,10 +269,10 @@ The controls act at different points. Consent and enabling decide whether a call
 - Tenant-level data policies can classify custom connector host URL patterns as Blocked; the * pattern applies to all custom connectors. This is a custom-connector control, not a separate A2A switch.
 - Does Block in the agent registry apply to an agent registered only through an A2A agent card?
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: Microsoft 365 connected agents table row / behaviour: A Microsoft 365 primary agent can invoke a connected agent. | Found: For connected agents to work, both the primary agent and the connected agent must be acquired for the user. | Fix: After the connected-agent description, add: 'Both the primary agent and the connected agent must be acquired for the user before delegation works.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents
-- [supported, minor] controls[1].note; Governance controls / role: The Entra portal consent procedure requires at least Cloud Application Administrator. | Found: Sign in to the Microsoft Entra admin center as at least a Cloud Application Administrator. | Fix: Retain this portal role and add: 'The Foundry Work IQ setup guide instead requires Global Administrator for its one-time tenant-wide consent step.' Cite https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq#set-up-your-microsoft-entra-app-one-time-per-organization. | Source: https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent
-- [supported, minor] controls[6].ui; What it is: Copilot Studio table row / admin-path: Standard-harness A2A delegation and authentication configuration is reached through agent > Agents > Add agent > A2A agent. | Found: Go to the Agents page for your main agent and select Add agent. ... Select A2A agent. ... Select the appropriate authentication method ... from the Authentication dropdown. | Fix: Extend controls[6].ui.path and its rendered table path to 'agent > Agents > Add agent > A2A agent > Authentication'. The current path reaches the correct form but stops before the authentication control named by the row. | Source: https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent
+- [supported, minor] What it is: Microsoft 365 connected agents table row / behaviour: A Microsoft 365 primary agent can invoke a connected agent. | Found: For connected agents to work, both the primary agent and the connected agent must be acquired for the user. | Fix: After the connected-agent description, add: 'Both the primary agent and the connected agent must be acquired for the user before delegation works.' Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents
+- [supported, minor] controls[1].note; Governance controls / role: The documented Entra Enterprise apps consent procedure requires at least Cloud Application Administrator. | Found: Sign in to the Microsoft Entra admin center as at least a Cloud Application Administrator. | Fix: Retain the portal role and add: 'The Foundry Work IQ guide instead requires Global Administrator for tenant-wide consent when setting up its custom Entra app.' Cite https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq#authentication-and-security, which states that its consent step requires Global Administrator. | Source: https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent
+- [supported, minor] controls[6].ui; Governance controls table; What it is / admin-path: Copilot Studio standard-harness A2A delegation and authentication configuration is reached through agent > Agents > Add agent > A2A agent. | Found: Go to the Agents page for your main agent and select Add agent. ... Select A2A agent. ... Select the appropriate authentication method ... from the Authentication dropdown. | Fix: Extend controls[6].ui.path and the rendered path to 'agent > Agents > Add agent > A2A agent > Authentication'. The current path reaches the correct form but stops before the authentication control named by the row. Source: https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent. | Source: https://learn.microsoft.com/microsoft-copilot-studio/add-agent-agent-to-agent
 -->

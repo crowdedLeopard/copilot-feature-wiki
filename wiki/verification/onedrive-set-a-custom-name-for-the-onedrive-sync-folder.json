@@ -1,0 +1,688 @@
+{
+  "slug": "onedrive-set-a-custom-name-for-the-onedrive-sync-folder",
+  "roadmapId": 557562,
+  "title": "OneDrive sync app: Group Policy to set a custom name for the sync folder on Windows",
+  "status": "verified-with-gaps",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 50,
+    "confirmed": 48,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 0,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "The policy paths, registry values, naming restrictions, opt-in default and relink requirements are supported by Microsoft documentation, and the roadmap facts match. Minor corrections should clarify the template-store alternative and identify checklist controls missing from the table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The OneDrive change lets IT administrators customise the local sync root folder name on Windows computers.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "IT admins can now customize the local OneDrive sync root folder name on users' Windows computers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-03-18T23:15:26.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-18T23:15:26\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing",
+      "type": "default",
+      "claim": "The default sync root folder name is OneDrive - {organization name}.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "By default, the folder name is OneDrive - {organization name}.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Shortening the sync root folder name increases available path length and reduces the likelihood of max path errors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Shortening this name increases the available path length for nested folders and files. ... Use as few characters as possible to minimize the likelihood of hitting max path errors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Group Policy Management Editor exposes the name policy at Computer Configuration > Policies > Administrative Templates > OneDrive > Set a custom name for the OneDrive folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Under Computer Configuration\\Policies\\Administrative Templates\\OneDrive ... Computer Configuration policies in the Group Policy Management Editor ... Set a custom name for the OneDrive folder",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].api; What's changing; Governance controls",
+      "type": "command",
+      "claim": "The name policy writes [HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive\\CustomSyncRootFolderName] \"TenantID\"=\"CustomFolderName\".",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "[HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive\\CustomSyncRootFolderName] \"TenantID\"=\"CustomFolderName\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Configuring the name policy uses the tenant ID as the Value Name and the custom folder name as the Value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "To configure the setting, in the Options box, select Show, enter your tenant ID in the Value Name field, and then enter the custom folder name in the Value field.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].note; What's changing; Scope; Governance controls; rationale: impact",
+      "type": "behaviour",
+      "claim": "When enabled, the policy supplies the name when OneDrive creates the sync root folder for new users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "If you enable this setting and provide a custom folder name, OneDrive will use that name when creating the sync root folder for new users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; controls[0].note; What's changing; Why it matters; Scope; Governance controls; rationales",
+      "type": "behaviour",
+      "claim": "Users already syncing must unlink and relink their account for the custom name to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Users who are already syncing will need to unlink and relink their account for the change to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationales: risk, impact",
+      "type": "default",
+      "claim": "The default state is admin-opt-in: an unconfigured policy leaves the default folder name in use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "If you do not configure this setting, the default folder name will be used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Disabling the policy reverts the folder name to OneDrive - {organization name}.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "If you disable this setting, the folder name will revert to OneDrive - {organization name}.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Users with the custom name must unlink and relink again for disabling the policy to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Users who were using a custom folder name will need to unlink and relink their account for the change to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "The policy page marks the custom name policy Applies to: Group Policy, unlike neighbouring policies that also list Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Set a custom name for the OneDrive folder: Applies to: Group Policy. ... Set the default location for the OneDrive folder: Applies to: Group Policy, Intune.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A custom folder name must contain at least one character.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "You must provide at least one character for the custom folder name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The custom folder name cannot be OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "The custom folder name cannot be \"OneDrive\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The custom folder name cannot contain characters invalid for Windows folders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Custom folder names cannot contain characters that are invalid for Windows folders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The full sync root folder path cannot exceed 120 characters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "The full OneDrive sync root folder path (for example, C:\\Users\\{alias}\\OneDrive - {organization name}) cannot exceed 120 characters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope: Prerequisites; Open questions",
+      "type": "date",
+      "claim": "Windows Production ring build 26.032.0217.0003, dated March 6, 2026, lists the custom folder name among features gradually rolling out.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-release-notes",
+      "quote": "26.032.0217.0003 (March 6, 2026) ... New features gradually rolling out: ... Custom OneDrive folder name: Administrators can now set a custom name for the local OneDrive sync folder on users' computers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Windows Deferred ring build 26.040.0301.0001, dated June 1, 2026, lists the custom folder name feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-release-notes",
+      "quote": "Windows Deferred Ring ... 26.040.0301.0001 (June 1, 2026) ... Custom OneDrive folder name: Administrators can now set a custom name for the local OneDrive sync folder on users' computers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The release notes describe gradual rollout of OneDrive versions and the custom folder name feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/sync-release-notes",
+      "quote": "New versions roll out gradually ... 26.032.0217.0003 (March 6, 2026) ... New features gradually rolling out: ... Custom OneDrive folder name",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft recommends stopping backup before existing users unlink and relink to avoid duplicated files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "To avoid file duplications, users should follow the steps below. ... Click on Stop backup and choose where to keep files. Choose Only in OneDrive option",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Microsoft's backup procedure uses Manage backup, Stop backup and choose where to keep files, and Only in OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Go to OneDrive settings and click on Manage backup button. Click on Stop backup and choose where to keep files. Choose Only in OneDrive option",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "After relinking, users can restart backup when signing back into OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "After the new local OneDrive sync root folder name is set, users must relink their account, and they can start backup when they sign back into their OneDrive account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment; Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Returning a configured OneDrive policy to Not configured leaves the registry key unchanged; subsequent configuration should use Enabled or Disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "If you later change the setting back to Not configured, the corresponding registry key isn't modified, and the change doesn't take effect. After you configure a setting, set it to Enabled or Disabled, going forward.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Group Policy Management Editor exposes the default location policy at User Configuration > Policies > Administrative Templates > OneDrive > Set the default location for the OneDrive folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Find User Configuration policies under User Configuration\\Policies\\Administrative Templates\\OneDrive. ... OneDrive settings in Group Policy Management Editor ... Set the default location for the OneDrive folder",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].api; controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The default location policy writes [HKCU\\SOFTWARE\\Policies\\Microsoft\\OneDrive\\DefaultRootDir] \"1111-2222-3333-4444\"=\"{User path}\", with the tenant ID as the value name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "[HKCU\\SOFTWARE\\Policies\\Microsoft\\OneDrive\\DefaultRootDir] \"1111-2222-3333-4444\"=\"{User path}\" ... where \"1111-2222-3333-4444\" is the tenant ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].governs; Why it matters",
+      "type": "behaviour",
+      "claim": "The existing default location policy specifies the default path for the OneDrive folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "This setting lets you set a specific path as the default location of the OneDrive folder on users' computers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft suggests customising the default folder location to reduce local path length further.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "To further reduce the local path length, customize the default location for the OneDrive folder: Set the default location for the OneDrive folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Group Policy Management Editor exposes the location restriction at User Configuration > Policies > Administrative Templates > OneDrive > Prevent users from changing the location of their OneDrive folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Find User Configuration policies under User Configuration\\Policies\\Administrative Templates\\OneDrive. ... OneDrive settings in Group Policy Management Editor ... Prevent users from changing the location of their OneDrive folder",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].api; Governance controls",
+      "type": "command",
+      "claim": "The location restriction writes [HKCU\\Software\\Policies\\Microsoft\\OneDrive\\DisableCustomRoot] \"1111-2222-3333-4444\"=dword:00000001.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "[HKCU\\Software\\Policies\\Microsoft\\OneDrive\\DisableCustomRoot] \"1111-2222-3333-4444\"=dword:00000001",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].governs; controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The location restriction hides Change location in OneDrive Setup and governs the folder location rather than the custom name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "This setting lets you block users from changing the location of the OneDrive folder on their computer. ... If you enable this setting, the Change location link is hidden in OneDrive Setup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The OneDrive service description lists Sync features as available across stand-alone, small business, enterprise, education, government and nonprofit plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "Feature | Stand-alone plans | Small business | Enterprise | Education | Government | Nonprofits ... Sync features | Yes | Yes | Yes | Yes | Yes | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description lists IT admin, security, and compliance features as available in every plan column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "IT admin, security, and compliance features | Yes | Yes | Yes | Yes | Yes | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.model, licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing model is included under OneDrive's product entitlement, which is included in Microsoft 365, Office 365 and SharePoint plans or purchased as a standalone plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan. ... Sync features | Yes | Yes | Yes | Yes | Yes | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence statement specific to the custom folder name policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive custom sync root folder name policy separate license price billing meter CustomSyncRootFolderName. Read use-group-policy, OneDrive service description, and OneDrive business plans and pricing; no policy-specific licence was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price for this policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive custom sync root folder name policy separate license price billing meter CustomSyncRootFolderName. Read use-group-policy, OneDrive service description, and OneDrive business plans and pricing; no price for this policy was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter for this policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive custom sync root folder name policy separate license price billing meter CustomSyncRootFolderName. Read use-group-policy, OneDrive service description, and OneDrive business plans and pricing; no meter for this policy was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Users; Governance controls",
+      "type": "applicability",
+      "claim": "By default the linked GPO setting applies to all user and computer objects within its linked container.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "By default, a setting is applied to all user and computer objects within the container to which it's linked",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Users; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Security filtering narrows the policy's application to a subset of users or computers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "you can use security filtering to narrow the scope of the policy's application to a subset of users or computers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The deployment procedure uses the OneDrive build's .admx and .adml templates in the domain Central Store.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Paste the .admx file in your domain's Central Store ... and the .adml file in the appropriate language subfolder ... or use your local policy store under %windir%\\policydefinitions.",
+      "severity": "minor",
+      "fix": "In Scope, change 'the OneDrive administrative template files from that build in the Central Store' to 'the OneDrive administrative template files from that build in the domain Central Store or the local policy store under %windir%\\policydefinitions', as documented at https://learn.microsoft.com/sharepoint/use-group-policy."
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The policy description concerns the local sync root folder name and describes no change to what is synced or shared.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "This setting lets you customize the local OneDrive sync root folder name on users' computers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Security & identity; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The tenant-keyed computer policy can be checked through its registry value; its description introduces no change to sign-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "You can use the registry key information in this article to confirm that a setting is enabled. ... [HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive\\CustomSyncRootFolderName] \"TenantID\"=\"CustomFolderName\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: At rollout, security filtering; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist tells administrators to use security filtering, but the controls table has no security filtering row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "use security filtering to limit the computers it reaches ... Table controls: Name of the local OneDrive sync root folder; Default location of the OneDrive folder; Whether users can change the OneDrive folder location",
+      "severity": "minor",
+      "fix": "The At rollout bullet 'Link the GPO to a pilot organisational unit first and use security filtering to limit the computers it reaches' names security filtering, which has no controls-table row. No additional row is requested by this correction."
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: At rollout, stop and restart backup; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist tells users to stop and restart backup, but the controls table has no backup control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Stop backup and choose where to keep files ... relink and restart backup. ... Table controls: Name of the local OneDrive sync root folder; Default location of the OneDrive folder; Whether users can change the OneDrive folder location",
+      "severity": "minor",
+      "fix": "The At rollout bullet beginning 'Brief existing users on the steps' names the backup control, which has no controls-table row. No additional row is requested by this correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T02:13:38.509Z",
+    "summary": {
+      "links": 4,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/sync-release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=557562",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Name of the local OneDrive sync root folder on Windows",
+        "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "reachable": true,
+        "segments": [
+          "Computer Configuration",
+          "Policies",
+          "Administrative Templates",
+          "OneDrive",
+          "Set a custom name for the OneDrive folder"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Name of the local OneDrive sync root folder on Windows",
+        "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "reachable": true,
+        "token": "[HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive\\CustomSyncRootFolderName] \"TenantID\"=\"CustomFolderName\"",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Default location of the OneDrive folder on Windows",
+        "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "reachable": true,
+        "segments": [
+          "User Configuration",
+          "Policies",
+          "Administrative Templates",
+          "OneDrive",
+          "Set the default location for the OneDrive folder"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Default location of the OneDrive folder on Windows",
+        "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "reachable": true,
+        "token": "[HKCU\\SOFTWARE\\Policies\\Microsoft\\OneDrive\\DefaultRootDir] \"1111-2222-3333-4444\"=\"{User",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can change the OneDrive folder location in OneDrive Setup",
+        "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "reachable": true,
+        "segments": [
+          "User Configuration",
+          "Policies",
+          "Administrative Templates",
+          "OneDrive",
+          "Prevent users from changing the location of their OneDrive folder"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can change the OneDrive folder location in OneDrive Setup",
+        "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "reachable": true,
+        "token": "[HKCU\\Software\\Policies\\Microsoft\\OneDrive\\DisableCustomRoot] \"1111-2222-3333-4444\"=dword:00000001",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

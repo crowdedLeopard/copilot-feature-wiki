@@ -15,7 +15,7 @@ risk: "medium"
 cost: "low"
 impact: "high"
 defaultState: "on"
-action: "prepare"
+action: "act-now"
 licensing:
   model: "included"
   notes: "Microsoft's Edge and Adobe FAQ says the built-in Edge PDF solution will continue to be free. Adobe Acrobat's advanced features in Edge need the Acrobat extension and a paid Adobe Acrobat subscription."
@@ -98,7 +98,7 @@ controls:
     note: "Treats PDFs as downloads; if Edge is the default PDF reader, PDFs still open in Edge. Does not choose the engine."
 confidence: "high"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-07"
 roadmapModified: "2026-05-18T22:30:51"
 changes:
   - date: "2026-12-06"
@@ -109,19 +109,23 @@ changes:
     note: "Corrected: Adobe sign-in and Entra statements replaced with the FAQ's wording, Always open PDF files externally and policy delivery restated as documented, and removal timings attributed to the FAQ alone."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 79 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-07"
+    note: "Corrected: the risk and impact ratings now say the Adobe engine is the Windows enterprise default unless the legacy-reader opt-out is set, and the action is now act-now because the change has launched."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-06"
-  version: 2
+  status: "verified"
+  date: "2026-12-07"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 77
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "ed0cd8ffa0e5a573f72e53b433e9580c"
+  contradicted: 0
+  attempts: 0
+  hash: "d7709bed86117591254c21e557e6139e"
 ---
 
 ## What's changing
@@ -216,15 +220,7 @@ All four controls have documented Group Policy and registry settings. Microsoft'
 - In which release will the legacy engine actually be removed, given the FAQ's "approximately three months" after deprecation? Watch the Edge Stable release notes and Message center.
 
 <!-- rationale
-risk: Medium. Every PDF opened in Edge now renders through a new engine, and by default the viewer shows a button inviting users to buy an Adobe Acrobat subscription; existing Edge policies cover both, but need setting.
+risk: Medium. PDFs opened in Edge on Windows use the new engine by default unless the organisation set the legacy-reader opt-out, and by default the viewer shows a button inviting users to buy an Adobe Acrobat subscription; existing Edge policies cover both, but need setting.
 cost: Low. Microsoft says the built-in Edge PDF solution will continue to be free; the cost is admin time to test PDF workflows and retire the opt-out policy. Advanced features need a paid Adobe Acrobat subscription.
-impact: High. The Adobe-powered viewer is the default for enterprise users on Windows, so anyone who opens a PDF in Edge sees it, including an Adobe brand mark in the corner of the view.
--->
-
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] rationale: risk and impact; Why it matters / consistency: The rationales say every PDF opened in Edge uses the new engine and anyone opening a PDF sees the Adobe mark, although the body preserves the legacy opt-out. | Found: Every PDF opened in Edge now renders through a new engine / anyone who opens a PDF in Edge sees it / PDFs that users open in Edge on Windows are rendered by Adobe's engine unless the organisation set the opt-out. | Fix: Replace the risk rationale's first clause with 'PDFs opened in Edge on Windows use the new engine by default unless the organisation set the legacy-reader opt-out'. Replace the impact rationale with 'High. The Adobe-powered viewer is the default for enterprise users on Windows; users of that viewer see an Adobe brand mark in the corner.' Keep the remaining risk rationale unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The action rating is prepare despite an already-launched, on-by-default change rated medium risk with controls to set. | Found: status: "launched"; defaultState: "on"; risk: "medium"; action: "prepare". The act-now scale includes a launched change reaching users without admin action, with a decision or control and medium-or-higher risk. | Fix: Set action to 'act-now': the enterprise default has launched, the briefing rates risk medium, and administrators have a current decision about the subscription button and deprecated opt-outs.
+impact: High. The Adobe-powered viewer is the default for enterprise users on Windows; users of that viewer see an Adobe brand mark in the corner.
 -->

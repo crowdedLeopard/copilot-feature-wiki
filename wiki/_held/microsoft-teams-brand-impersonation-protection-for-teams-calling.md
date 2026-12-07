@@ -40,6 +40,9 @@ sources:
   - title: "Teams Calling features"
     url: "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system"
     kind: "learn"
+  - title: "Security best practices for Microsoft Teams"
+    url: "https://learn.microsoft.com/microsoftteams/teams-security-best-practices-for-safer-messaging"
+    kind: "learn"
   - title: "Set-CsTeamsCallingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy"
     kind: "docs"
@@ -78,7 +81,7 @@ controls:
     note: "Preview. Defender for Office 365 Plan 2 or Microsoft Defender XDR; the Defender portal setting must also be on. The cmdlet reference says -ReportCall has no effect until fully released."
 confidence: "low"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-07"
 roadmapModified: "2026-05-12T23:00:33"
 changes:
   - date: "2026-12-06"
@@ -89,19 +92,23 @@ changes:
     note: "Corrected: the external access block list is now qualified (custom policies can override it; ignored unless AllowAllKnownDomains); removed unsupported claims about warnings and calls not being blocked; licensing model set to included."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-07"
+    note: "Corrected: the external access default now notes that the other organisation must enable external access and that Teams trial-only tenants are blocked by default; removed the sentence on letting the security team manage blocked domains in Defender."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 59 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
   status: "held"
-  date: "2026-12-06"
-  version: 2
+  date: "2026-12-07"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 56
+  claims: 59
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "44c073da12c1cd6dd880daf03d2234dd"
+  contradicted: 1
+  attempts: 3
+  hash: "3da966c01137f5149d6c4d4b035c33ef"
 ---
 
 ## What's changing
@@ -114,7 +121,7 @@ The roadmap item is **Rolling out**, with a target of May CY2026, for General Av
 
 ## Why it matters
 
-Calls from outside the organisation are a route for social engineering, and Teams allows them by default: the external access page describes **Allow all external domains** as the default setting, which lets users find, call, chat and meet with people in any external domain.
+Calls from outside the organisation are a route for social engineering. **Allow all external domains** is the default domain setting, but communication requires the other organisation to enable external access, and Teams trial-only tenants are blocked by default.
 
 Microsoft has not stated what happens on arrival or whether administrators can tune it. No source says existing calling behaviour changes, so plan on communication rather than configuration: tell users, help desk and security staff what a flagged call may look like and how to report one.
 
@@ -178,7 +185,7 @@ No meter is documented for this feature. Reporting suspicious calls (row 3) is d
 
 Microsoft Learn documents no setting that turns this protection on or off or tunes it at the time of writing (December 2026); row 1 records that gap. Rows 2 and 3 are existing controls that sit beside it and do not govern the protection itself.
 
-The tenant blocked-domain list applies when users inherit organisation settings; a custom external access policy can override the organisation domain list. When **Allow my security team to manage blocked domains** is turned on under Users > External Access, Security Administrators can manage the same blocked domain list from the Tenant Allow/Block List in the Microsoft Defender portal; that option is in public preview and needs Microsoft Defender for Office 365 Plan 1 or Plan 2. People from blocked domains can still join meetings anonymously if anonymous access is allowed.
+The tenant blocked-domain list applies when users inherit organisation settings; a custom external access policy can override the organisation domain list. People from blocked domains can still join meetings anonymously if anonymous access is allowed.
 
 The calling policy reference also documents `-VoicePhishingDetection` on `Set-CsTeamsCallingPolicy`, for AI-based detection of voice phishing during live inbound Teams calls, with a note that the setting has no effect until the feature is fully released. Microsoft does not describe it as part of this brand impersonation protection.
 
@@ -187,22 +194,20 @@ The calling policy reference also documents `-VoicePhishingDetection` on `Set-Cs
 - Is brand impersonation protection for calls on by default, and will a Teams calling policy or external access setting let administrators turn it off or change it? Watch Message center and the Calling policies in Teams page.
 - What does the user see when a caller is flagged, and does the call still connect?
 - Do flagged calls use the "Scam Suspected" label that users can report as not a security concern, and do detections appear in the Microsoft Defender portal?
-- Which external callers are checked: users in other Microsoft 365 organisations, Teams users not managed by an organisation, or both?
+- Which external callers are checked: users in other Microsoft 365 organisations, Teams users not managed by an organization, or both?
 - Is the protection related to the `-VoicePhishingDetection` calling policy setting, or separate from it?
 
 <!-- rationale
-risk: Medium. By default users can be called by people in any external domain, and Microsoft has not said whether this protection is on by default or adjustable; external access settings remain the documented control.
+risk: Medium. External access is enabled by default, subject to reciprocal external access and the default block on Teams trial-only tenants, and Microsoft has not said whether this protection is on by default or adjustable; external access settings remain the documented control.
 cost: Low. The only cost the sources show is admin and communication time; licensing specific to this protection is not yet published.
 impact: Low. Per the roadmap item, only users of Teams on desktop and Mac who receive a first-contact call from an external user are in scope.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; rationale: risk / default: By default users can find, call, chat and meet with people in any external domain, including receiving their calls. | Found: The default value for this setting is **Blocked** When set to **Blocked**, users from these trial-only tenants aren't able to search and contact your users via chats, Teams calls, and meetings | Fix: Replace the unrestricted-domain statement in Why it matters with: 'Allow all external domains is the default domain setting, but communication requires the other organisation to enable external access, and Teams trial-only tenants are blocked by default.' In the risk rationale replace 'By default users can be called by people in any external domain' with 'External access is enabled by default, subject to reciprocal external access and the default block on Teams trial-only tenants'. Keep the remaining rationale. Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
-- [contradicted, blocker] Governance controls: Allow my security team to manage blocked domains / applicability: Turning on Allow my security team to manage blocked domains lets Security Administrators manage the blocked-domain list in Defender, with no further external access setting stated. | Found: Prerequisites: Teams external access tenant setting configured as one of the following options: **Block only specific external domains** **Allow all external domains** | Fix: Remove the sentence beginning 'When Allow my security team to manage blocked domains is turned on'. The cited procedure requires the tenant external access domain mode to be Block only specific external domains or Allow all external domains, not just the permission toggle. The Defender procedure at https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure also lists additional required settings and explicitly warns that unmet prerequisites cause errors. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
+- [contradicted, blocker] controls[2].note; Governance guidance: Before rollout and After rollout / applicability: The briefing offers Teams call reporting to its in-scope readers, including GCC, conditional on licensing and reporting settings but without a cloud restriction. | Found: User reporting of calls, meetings, and messages in Teams is not supported in U.S. Government organizations (Microsoft 365 GCC, GCC High, and DoD). | Fix: Add to controls[2].note and the reporting paragraph in Cost and licensing: 'User reporting of Teams calls is not supported in Microsoft 365 GCC, GCC High or DoD.' Prefix the reporting-specific Before rollout and After rollout checklist bullets with 'For non-government tenants,'. Cite https://learn.microsoft.com/defender-office-365/submissions-teams; keep GCC in the protection's roadmap scope. | Source: https://learn.microsoft.com/defender-office-365/submissions-teams
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: External calling and real-time collaboration can provide a route for social engineering. | Found: Otherwise, bad actors take advantage of this change in work and life with **phishing** and **spam** campaigns. | Fix: Cite https://learn.microsoft.com/microsoftteams/teams-security-best-practices-for-safer-messaging for the general collaboration security-risk statement. | Source: https://learn.microsoft.com/microsoftteams/teams-security-best-practices-for-safer-messaging
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Teams admin center > Voice > Calling policies > policy > Report call reaches the reporting control for users covered by the policy. | Found: In the left navigation of the Teams Admin Center, go to **Voice > Calling policies**. Select a policy. Turn on the setting: **Report call**. | Fix: Keep the preview page's path, but add to the row note: 'The general Calling policies in Teams guide includes Edit after selecting a policy; the reporting preview guide omits that step.' Both pages are already cited: https://learn.microsoft.com/microsoftteams/teams-calling-policy and https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
-- [supported, minor] Governance controls: Allow my security team to manage blocked domains / licensing: Security-team domain management needs Defender for Office 365 Plan 1 or Plan 2. | Found: Prerequisites: - Microsoft Defender for Office 265 Plan 1 or Plan 2. | Fix: Remove the licence-requirement clause with the sentence identified above. The cited Teams page lists Plan 1 or Plan 2 (with an Office 265 typo), but https://learn.microsoft.com/defender-office-365/tenant-allow-block-list-teams-domains-configure says 'In all organizations with Microsoft Teams and cloud mailboxes, admins can create and manage block entries' and lists no Defender plan prerequisite. Do not present one page's requirement as uncontested. | Source: https://learn.microsoft.com/microsoftteams/trusted-organizations-external-meetings-chat
+- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: Before rollout / admin-path: Teams admin center > Voice > Calling policies > policy > Report call reaches the reporting control on the cited page. | Found: 2. In the left navigation of the Teams Admin Center, go to **Voice > Calling policies**. 3. Select a policy. 4. Turn on the setting: **Report call**. | Fix: Keep the cited path, but add to controls[2].note: 'Microsoft's User reported settings in Microsoft Teams page instead documents Calling settings > General > Report a call, at https://admin.teams.microsoft.com/one-policy/settings/calling.' Cite https://learn.microsoft.com/defender-office-365/submissions-teams for that alternative. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
+- [supported, minor] controls[2].note; Cost and licensing; Governance guidance: Before rollout / licensing: The cited reporting page documents reporting for organisations with Defender for Office 365 Plan 2 or Microsoft Defender XDR. | Found: In organizations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR, admins can decide whether users can report malicious or suspicious calls in Microsoft Teams. | Fix: Retain the attribution to the calling-preview page and add: 'The User reported settings in Microsoft Teams page also lists Defender for Office 365 Plan 1, alongside Plan 2 or Microsoft Defender XDR.' Cite https://learn.microsoft.com/defender-office-365/submissions-teams; do not present Plan 2 as the only published Defender for Office 365 plan for reporting. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
 -->

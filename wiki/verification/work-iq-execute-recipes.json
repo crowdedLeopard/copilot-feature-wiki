@@ -3,7 +3,7 @@
   "roadmapId": 570866,
   "title": "Work IQ: agents can execute reusable recipes",
   "status": "verified",
-  "date": "2026-12-04",
+  "date": "2026-12-07",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 45,
-    "confirmed": 45,
+    "claims": 53,
+    "confirmed": 53,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing matches the roadmap's description, status and target dates. Microsoft documentation supports the general Work IQ controls and billing background; the briefing appropriately leaves recipe-specific behaviour, defaults and licensing unconfirmed.",
+  "summary": "The briefing passes: its roadmap dates and documented Work IQ controls are supported by the current sources, including the updated app-consent guidance. Searches found no recipe-specific documentation establishing configuration, identity, or billing, and the briefing keeps those gaps separate from documented general Work IQ behaviour.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; rationale: risk",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap plans agent execution of reusable Work IQ recipes coordinating supported tools and actions.",
+      "claim": "The roadmap plans to enable agents to execute reusable Work IQ recipes.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enable agents to execute reusable Work IQ recipes that coordinate supported tools and actions.",
@@ -37,17 +37,39 @@
     },
     {
       "n": 2,
-      "where": "front matter: products",
+      "where": "summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "The listed products are Work IQ and Microsoft Copilot (Microsoft 365).",
+      "claim": "The planned recipes coordinate supported tools.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Work IQ\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "quote": "Enable agents to execute reusable Work IQ recipes that coordinate supported tools and actions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
+      "where": "summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "The planned recipes coordinate supported actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enable agents to execute reusable Work IQ recipes that coordinate supported tools and actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The quoted sentence is the full description in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"description\": \"Enable agents to execute reusable Work IQ recipes that coordinate supported tools and actions.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -58,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is February CY2027.",
@@ -69,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is January CY2027.",
@@ -80,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -91,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
       "where": "front matter: platforms; Scope",
       "type": "record",
-      "claim": "The roadmap lists Web.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -102,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
-      "claim": "The roadmap release phases are General Availability and Preview.",
+      "claim": "The roadmap lists General Availability as a release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -113,10 +135,43 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
+      "where": "front matter: releasePhase; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Preview as a release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "Work IQ is a product listed for this item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Work IQ\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "Microsoft Copilot (Microsoft 365) is a product listed for this item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Work IQ\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-12-04T00:17:04.",
+      "claim": "The roadmap item was modified at 2026-12-04T00:17:04.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-12-04T00:17:04\"",
@@ -124,21 +179,54 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing; Open questions; Governance controls",
+      "n": 15,
+      "where": "What's changing; Governance controls",
       "type": "absence",
-      "claim": "No recipe-specific Learn description confirming format, authoring, sharing, versioning, supported tools or limits was found.",
+      "claim": "No Microsoft Learn page describing Work IQ recipes was found at review time.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Work IQ\" \"recipes\"; \"Work IQ\" \"recipes\" identity permissions execution records format authoring limits. Opened Work IQ overview, API overview and MCP policy governance; no recipe-specific documentation found.",
+      "quote": "Searched: \"Work IQ\" \"recipes\"; Work IQ execute recipes authoring licensing default policy API. Opened Work IQ overview, API overview, enablement, MCP policy, retrieve and Foundry Work IQ guidance; no recipe description found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 16,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "The format of Work IQ recipes is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Work IQ\" \"recipes\" default identity authoring limits execute; \"Work IQ\" \"recipes\". Opened Work IQ overview and API overview; no recipe format found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Recipe authoring details are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Work IQ\" \"recipes\" default identity authoring limits execute; \"Work IQ\" \"recipes\". Opened Work IQ overview, API overview and Foundry Work IQ guidance; no recipe authoring instructions found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Recipe-specific limits are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Work IQ\" \"recipes\" default identity authoring limits execute. Opened Work IQ overview, API overview and MCP policy governance; no recipe-specific limits found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Work IQ exposes Microsoft 365 work context to agents.",
+      "claim": "Work IQ exposes Microsoft 365 work context to agents through MCP.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "Use remote MCP to expose Microsoft 365 work context as tools for AI assistants running in developer environments.",
@@ -146,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Work IQ supports MCP.",
+      "claim": "Work IQ supports the A2A protocol for agent interactions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "Work IQ provides multiple protocols to interact with agents - Agent-to-Agent (A2A), Model Context Protocol (MCP), and REST",
@@ -157,21 +245,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Work IQ supports A2A.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
-      "quote": "Work IQ provides multiple protocols to interact with agents - Agent-to-Agent (A2A), Model Context Protocol (MCP), and REST",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
+      "n": 21,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Work IQ uses delegated Microsoft Entra authentication.",
+      "claim": "Work IQ uses Microsoft Entra ID delegated authentication.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "Work IQ uses Microsoft Entra ID delegated authentication.",
@@ -179,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 22,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "General Work IQ API requests run in the context of the signed-in user.",
@@ -190,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 23,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Work IQ does not support application-only authentication.",
@@ -201,54 +278,54 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 24,
       "where": "Risk assessment: Data exposure",
       "type": "absence",
-      "claim": "A recipe-specific execution identity model is not documented.",
+      "claim": "Microsoft has not documented the identity model specifically for recipes.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Work IQ\" \"recipes\" identity permissions execution records format authoring limits. Opened Work IQ API overview and Work IQ overview; both describe user-scoped Work IQ generally, not a recipe execution identity model.",
+      "quote": "Searched: \"Work IQ\" \"recipes\" default identity authoring limits execute. Opened API overview and Foundry Work IQ authentication guidance; both document general delegated access, neither describes recipe execution identity.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 25,
       "where": "Risk assessment: Data exposure",
       "type": "absence",
-      "claim": "The exact data reach of recipes is not documented.",
+      "claim": "Microsoft has not documented the exact data reach specifically for recipes.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Work IQ\" \"recipes\" identity permissions execution records format authoring limits. Opened Work IQ overview, API overview and MCP policy governance; none specifies recipe data reach.",
+      "quote": "Searched: \"Work IQ\" \"recipes\" default identity authoring limits execute; Work IQ execute recipes authoring licensing default policy API. Opened Work IQ overview, API overview and MCP policy governance; no recipe-specific data reach found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
+      "n": 26,
       "where": "front matter: defaultState",
       "type": "default",
-      "claim": "The recipe feature's default state is unknown.",
+      "claim": "Microsoft has not stated the arrival default for recipe execution.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Work IQ\" \"recipes\" default enabled permissions authoring audit. Read roadmap record, Work IQ overview, API overview and MCP policy governance; no recipe arrival default found.",
+      "quote": "Searched: \"Work IQ\" \"recipes\" default identity authoring limits execute. Read roadmap description, Work IQ overview, API overview, enablement and MCP policy governance; general setup and mutation defaults do not state a recipe arrival default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 27,
       "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The licensing model for recipe execution has not yet been published.",
+      "claim": "The licensing model for recipes has not been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Work IQ\" \"recipes\" licensing Copilot Credits execute. Opened Work IQ overview, API overview and Copilot Credits billing overview. They cover existing API billing but do not place planned recipe execution in a documented licensing category.",
+      "quote": "Searched: \"Work IQ\" \"recipes\" licensing billing spending policies Copilot Credits. Opened Work IQ overview, API overview, enablement and retrieve; general API usage is metered, but no source establishes recipes' consuming experience or entitlement.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "front matter: licensing.notes; Governance controls",
-      "type": "cost",
-      "claim": "Work IQ API usage is billed in Copilot Credits.",
+      "n": 28,
+      "where": "front matter: licensing.notes",
+      "type": "licensing",
+      "claim": "Documented Work IQ API usage requires Copilot Credits billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/api-overview",
       "quote": "You pay for use of the Work IQ API through a usage-based model that uses Copilot Credits.",
@@ -256,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 29,
       "where": "Cost and licensing",
       "type": "availability",
       "claim": "The Work IQ retrieve tool is in public preview.",
@@ -267,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 30,
       "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The retrieve tool requires Copilot Credits usage-based billing setup.",
+      "type": "licensing",
+      "claim": "Using retrieve requires setting up usage-based billing for Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/retrieve",
       "quote": "Set up usage-based billing for Copilot Credits and assign the calling users to a spending policy that includes Work IQ API.",
@@ -278,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 31,
       "where": "Cost and licensing",
       "type": "applicability",
-      "claim": "Calling users of retrieve must be assigned to a spending policy that includes Work IQ API.",
+      "claim": "Retrieve's calling users must be assigned to a spending policy that includes Work IQ API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/retrieve",
       "quote": "Set up usage-based billing for Copilot Credits and assign the calling users to a spending policy that includes Work IQ API.",
@@ -289,43 +366,43 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "POST /v1.0/servicePrincipals provisions the Work IQ service principal for the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq#enable-work-iq-api-in-your-organization",
-      "quote": "This section creates the Work IQ service principal in your organization, which provisions the Work IQ resource so your applications can request tokens for it. ... Set the method to POST and the URL to https://graph.microsoft.com/v1.0/servicePrincipals.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].note",
-      "type": "command",
-      "claim": "The service principal creation request sets appId to fdcc1f02-fc51-4226-8753-f668596af7f7.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq",
-      "quote": "\"appId\": \"fdcc1f02-fc51-4226-8753-f668596af7f7\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
+      "n": 32,
       "where": "controls[0].ui",
       "type": "absence",
-      "claim": "No admin-center navigation path for manually enabling the Work IQ API is documented.",
+      "claim": "No admin-centre UI control is documented for provisioning the organisation's Work IQ API service principal.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Work IQ\" enable tenant admin center service principal. Opened Enable your tenant for Work IQ: its Admin center tab gives Graph Explorer POST steps, not an admin-center navigation path; the other tab gives Azure CLI.",
+      "quote": "Searched: Work IQ enable service principal Microsoft Entra admin center user interface; Work IQ service principal Entra Enterprise applications New application create. Opened enablement and Foundry guidance; setup uses a Graph Explorer POST or Azure CLI, not an admin-centre setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 33,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "POST /v1.0/servicePrincipals provisions Work IQ in the organisation when its appId is supplied.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq#enable-work-iq-api-in-your-organization",
+      "quote": "This section creates the Work IQ service principal in your organization, which provisions the Work IQ resource so your applications can request tokens for it. Set the method to POST and the URL to https://graph.microsoft.com/v1.0/servicePrincipals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The Work IQ service-principal request body sets appId to fdcc1f02-fc51-4226-8753-f668596af7f7.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq#enable-work-iq-api-in-your-organization",
+      "quote": "Enter the following in the Request body. { \"appId\": \"fdcc1f02-fc51-4226-8753-f668596af7f7\" }",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "App consent is granted in Microsoft Entra admin center at Entra ID > App registrations > app > API permissions > Grant admin consent for [your tenant].",
+      "claim": "App consent for WorkIQAgent.Ask is granted in Microsoft Entra admin center at Entra ID > App registrations > app > API permissions > Grant admin consent for [your tenant].",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq#admin-management",
       "quote": "Grant consent: In the Microsoft Entra admin center, go to Entra ID > App registrations > select the app > API permissions. Select Grant admin consent for [your tenant].",
@@ -333,32 +410,32 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 36,
       "where": "controls[1].api",
       "type": "command",
-      "claim": "POST /v1.0/oauth2PermissionGrants creates the delegated permission grant used for app consent.",
+      "claim": "POST /v1.0/oauth2PermissionGrants can grant an app tenant-wide delegated consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/permissions-grant-via-msgraph",
-      "quote": "Here is an example request body for granting consent on behalf of all users:\n\nPOST https://graph.microsoft.com/v1.0/oauth2PermissionGrants",
+      "quote": "POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants\nThe consentType is AllPrincipals, indicating that you're consenting on behalf of all users in the tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[1].note: clientId",
+      "n": 37,
+      "where": "controls[1].note",
       "type": "command",
-      "claim": "clientId is the object ID of the client service principal.",
+      "claim": "clientId is the client service principal object ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/oauth2permissiongrant-post?view=graph-rest-1.0",
-      "quote": "The object id (not appId) of the client service principal for the application which is authorized to act on behalf of a signed-in user when accessing an API.",
+      "quote": "clientId | String | The object id (not appId) of the client service principal for the application which is authorized to act on behalf of a signed-in user when accessing an API. Required.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[1].note: consentType",
+      "n": 38,
+      "where": "controls[1].note",
       "type": "command",
-      "claim": "consentType AllPrincipals grants consent on behalf of all users in the tenant.",
+      "claim": "consentType is set to AllPrincipals for tenant-wide consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/permissions-grant-via-msgraph",
       "quote": "The consentType is AllPrincipals, indicating that you're consenting on behalf of all users in the tenant.",
@@ -366,21 +443,21 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[1].note: resourceId",
+      "n": 39,
+      "where": "controls[1].note",
       "type": "command",
-      "claim": "resourceId identifies the resource service principal, which is Work IQ for this grant.",
+      "claim": "resourceId identifies the Work IQ resource service principal by its object ID.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/oauth2permissiongrant-post?view=graph-rest-1.0",
-      "quote": "The id of the resource service principal to which access is authorized. This identifies the API which the client is authorized to attempt to call on behalf of a signed-in user.",
+      "quote": "resourceId | String | The id of the resource service principal to which access is authorized. This identifies the API which the client is authorized to attempt to call on behalf of a signed-in user.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[1].note: scope",
+      "n": 40,
+      "where": "controls[1].note",
       "type": "command",
-      "claim": "The delegated permission value for asking Work IQ is WorkIQAgent.Ask.",
+      "claim": "WorkIQAgent.Ask is the delegated permission value to place in scope for the app's Work IQ ask consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq#admin-management",
       "quote": "Admin consent for WorkIQAgent.Ask is required before any user in your organization can authenticate through the app.",
@@ -388,63 +465,63 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 41,
       "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "Tenant Work IQ MCP policy is managed in Microsoft 365 admin center at Agents > Tools > Work IQ MCP > Policy.",
+      "claim": "Tenant Work IQ MCP policy can be turned on or off in Microsoft 365 admin center at Agents > Tools > Work IQ MCP > Policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp#open-policy-settings-in-the-microsoft-365-admin-center",
-      "quote": "In the left navigation, select Agents > Tools. ... In the tools registry, select Work IQ MCP. ... On the Work IQ MCP details pane, select the Policy tab when it's available.",
+      "quote": "In the left navigation, select Agents > Tools. In the tools registry, select Work IQ MCP. On the Work IQ MCP details pane, select the Policy tab when it's available. Review the current policy state, then turn policy on or off for the tenant as needed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 42,
       "where": "controls[2].api",
       "type": "absence",
-      "claim": "An API or automation operation for toggling Work IQ MCP tenant policy is not documented.",
+      "claim": "No API operation for toggling tenant Work IQ MCP policy is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Work IQ MCP\" policy settings Microsoft Graph beta update API PowerShell; \"Work IQ MCP\" \"policy\" \"PATCH\". Opened MCP policy governance and read MCP overview/tool-reference excerpts; no policy-setting operation or versioned endpoint found.",
+      "quote": "Searched: \"Work IQ MCP\" policy settings Microsoft Graph API update; \"Work IQ MCP\" \"policy\" \"/beta\". Opened policy-governance-mcp; reviewed tool-reference and MCP overview search excerpts. No versioned policy-update operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[3]; Governance controls; rationale: risk",
+      "n": 43,
+      "where": "controls[3].ui; controls[3].api; rationale: risk",
       "type": "absence",
       "claim": "Neither an admin UI nor an API control specific to recipes is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Work IQ\" \"recipes\" \"policy\" API; \"Work IQ\" \"recipes\" default enabled permissions authoring audit. Opened Work IQ overview, API overview and MCP policy governance; no recipe-specific control found on either surface.",
+      "quote": "Searched: \"Work IQ\" recipes tenant control API Microsoft Graph Dataverse table; \"Work IQ\" \"recipes\". Opened Work IQ overview, API overview, enablement, Foundry guidance and MCP policy governance; no recipe-specific UI or API control found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Governance controls: applicability caveat",
+      "n": 44,
+      "where": "Governance controls: general-control qualification",
       "type": "absence",
-      "claim": "How the listed general Work IQ controls apply to recipe execution is not confirmed.",
+      "claim": "Microsoft has not specified how the listed general Work IQ controls apply to recipes.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Work IQ\" \"recipes\" \"policy\" API. Opened API overview, tenant enablement, Foundry Work IQ admin management and MCP policy governance; they describe general API/app/MCP controls without placing recipe execution in those interfaces.",
+      "quote": "Searched: Work IQ execute recipes authoring licensing default policy API; \"Work IQ\" recipes tenant control API Microsoft Graph Dataverse table. Opened enablement, Foundry consent and MCP policy guidance; none identifies recipes as an API or MCP execution case.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Governance controls: mutation default",
+      "n": 45,
+      "where": "Governance controls: mutation-policy paragraph",
       "type": "default",
-      "claim": "Work IQ MCP policy documentation says mutation operations are disallowed by default.",
+      "claim": "Work IQ MCP mutation operations are not allowed by default for safety.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
-      "quote": "By default, mutation operations aren't allowed for safety. This restriction includes create, update, delete, and action requests that modify data, such as sending email.",
+      "quote": "By default, mutation operations aren't allowed for safety.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Governance controls: mutation enablement",
+      "n": 46,
+      "where": "Governance controls: mutation-policy paragraph",
       "type": "behaviour",
       "claim": "Administrators can enable supported MCP mutation scenarios through tenant policy.",
       "status": "supported",
@@ -454,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Governance controls: revoke consent UI",
+      "n": 47,
+      "where": "Governance controls: revoke-consent paragraph",
       "type": "admin-path",
-      "claim": "On the app's API permissions page, select WorkIQAgent.Ask and Revoke admin consent to revoke consent.",
+      "claim": "On the app's API permissions page, select WorkIQAgent.Ask > Revoke admin consent to revoke consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq#admin-management",
       "quote": "Revoke consent: On the same API permissions page, select the WorkIQAgent.Ask permission and select Revoke admin consent.",
@@ -465,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Governance controls: token validity after revocation",
+      "n": 48,
+      "where": "Governance controls: revoke-consent paragraph",
       "type": "behaviour",
-      "claim": "Existing tokens remain valid until they expire after admin consent is revoked.",
+      "claim": "Existing tokens remain valid until expiry after consent is revoked.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq#admin-management",
       "quote": "Existing tokens remain valid until they expire; no new tokens can be issued after revocation.",
@@ -476,32 +553,32 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Governance controls: revoke consent API",
+      "n": 49,
+      "where": "Governance controls: revoke-consent paragraph",
       "type": "command",
       "claim": "DELETE /v1.0/oauth2PermissionGrants/{grant-id} revokes a delegated grant object.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/permissions-grant-via-msgraph",
-      "quote": "DELETE https://graph.microsoft.com/v1.0/oauth2PermissionGrants/47nZsM8O_UuNq5Jz3QValETpqX7OcT1EgRxx6AR7VXqdkr0_VoxiRIUeDrmns6Kl",
+      "quote": "To revoke all grants, send a DELETE request to the oauth2PermissionGrant object.\nDELETE https://graph.microsoft.com/v1.0/oauth2PermissionGrants/47nZsM8O_UuNq5Jz3QValETpqX7OcT1EgRxx6AR7VXqdkr0_VoxiRIUeDrmns6Kl",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Governance controls: revoke consent API effect",
+      "n": 50,
+      "where": "Governance controls: revoke-consent paragraph",
       "type": "behaviour",
-      "claim": "Deleting the delegated grant object revokes all grants in that object.",
+      "claim": "Deleting the grant object revokes all delegated permissions contained in that object.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/permissions-grant-via-msgraph",
-      "quote": "To revoke all grants, send a DELETE request to the oauth2PermissionGrant object.",
+      "quote": "To revoke one or more grants, run a PATCH request on the oauth2PermissionGrant object and specify only the delegated permissions to retain in the scope parameter. To revoke all grants, send a DELETE request to the oauth2PermissionGrant object.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Governance controls: spending controls",
+      "n": 51,
+      "where": "Governance controls: spending-controls paragraph",
       "type": "applicability",
-      "claim": "Work IQ API usage has Copilot Credits spending controls.",
+      "claim": "General Work IQ API usage has Copilot Credits spending controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/retrieve",
       "quote": "Set up usage-based billing for Copilot Credits and assign the calling users to a spending policy that includes Work IQ API.",
@@ -509,19 +586,30 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Governance controls: recipe spending coverage; Open questions",
+      "n": 52,
+      "where": "Cost and licensing; Governance controls; rationale: cost; Open questions",
       "type": "absence",
-      "claim": "Recipe-specific charging, metering, spending-policy coverage and audit records have not been published.",
+      "claim": "Microsoft has not published how recipe execution is charged or metered.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Work IQ\" \"recipes\" licensing Copilot Credits execute; \"Work IQ\" \"recipes\" default enabled permissions authoring audit. Opened Work IQ overview, API overview, retrieve and Copilot Credits billing overview; no recipe-specific billing or audit details found.",
+      "quote": "Searched: \"Work IQ\" \"recipes\" licensing billing spending policies Copilot Credits. Opened API overview, Work IQ overview, retrieve and Copilot Credits billing setup; reviewed Business Applications cost guidance excerpts. No recipe-specific charging model found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: spending-controls paragraph",
+      "type": "absence",
+      "claim": "Microsoft has not specified which spending policies cover recipe usage.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Work IQ\" \"recipes\" licensing billing spending policies Copilot Credits. Opened Work IQ overview, API overview, retrieve and Copilot Credits billing setup; general policies cover named services, but no source identifies recipe usage's consuming service.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T02:13:20.171Z",
+    "at": "2026-12-07T02:13:43.718Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -650,6 +738,12 @@
       "date": "2026-11-26",
       "status": "verified-with-gaps",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-04",
+      "status": "verified",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

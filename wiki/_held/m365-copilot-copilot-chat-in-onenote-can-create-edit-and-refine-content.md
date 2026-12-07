@@ -18,7 +18,7 @@ defaultState: "on"
 action: "act-now"
 licensing:
   model: "per-user"
-  notes: "For Copilot-related Frontier features, users need a Microsoft Copilot license or a license that includes access to Copilot. The general-availability entitlement for OneNote edit mode is not yet published."
+  notes: "Microsoft's service description lists Edit with Copilot in Word, Excel, PowerPoint, and OneNote as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot license. For Copilot-related Frontier features, users need a Microsoft Copilot license or a license that includes access to Copilot."
 audiences: ["m365-admin","service-owner","security","change-adoption"]
 tags: ["onenote","copilot-chat","m365-copilot","frontier-program","work-iq","write-actions","document-generation"]
 sources:
@@ -28,6 +28,9 @@ sources:
   - title: "MC1559641: New Copilot experience in OneNote"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1559641"
     kind: "message-center"
+  - title: "Microsoft Copilot"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
+    kind: "learn"
   - title: "Get started with the Microsoft Frontier Program"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier"
     kind: "learn"
@@ -59,8 +62,8 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Settings > View all > Copilot Frontier"
-      docs: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
+      path: "Copilot > Settings > View all > Copilot Frontier > Turn on Frontier > Specific users and groups"
+      docs: "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier"
     api: null
     note: "The documented microsoft.copilot.frontier resource covers Microsoft 365 web apps; coverage of desktop OneNote is unconfirmed. Requires AI Administrator, Security Administrator or Office Apps Administrator."
   - governs: "Tenant-wide switch for Copilot edit mode in OneNote"
@@ -70,7 +73,7 @@ controls:
     note: "Learn documents no OneNote-specific setting at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-11-19"
+updated: "2026-12-07"
 roadmapModified: "2026-11-11T00:51:09"
 changes:
   - date: "2026-11-19"
@@ -91,19 +94,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-07"
+    note: "Corrected after the independent check: the service description now lists Edit with Copilot in OneNote as needing a Microsoft 365 Copilot licence; corrected the Copilot licence requirement and Copilot Chat attribution; extended the Frontier paths to Specific users and groups."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
   status: "held"
-  date: "2026-12-06"
-  version: 3
+  date: "2026-12-07"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 85
+  claims: 76
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "6be52a546b26e0b31eba14d03db01486"
+  contradicted: 1
+  attempts: 2
+  hash: "8676e8e88911e6e50f94a388ae41f340"
 ---
 
 ## What's changing
@@ -114,7 +121,7 @@ Microsoft's notice MC1559641 (published 18 November 2026) calls it a refreshed C
 
 The notice gives the schedule: Frontier Public began in November 2026, and general availability (Worldwide) is expected to begin in January 2027. The roadmap item is In development, with a preview target of November CY2026 and a general availability target of January CY2027. The notice sets no act-by date and says no immediate admin action is required; it recommends informing affected users and updating internal OneNote and Copilot guidance and training.
 
-Microsoft Learn does not describe OneNote edit mode at the time of writing (November 2026). What this page says about behaviour is the roadmap's and the notice's description.
+Microsoft Learn now lists Edit with Copilot in Word, Excel, PowerPoint, and OneNote as available in Commercial/Worldwide and requiring a Microsoft 365 Copilot licence ([Microsoft Copilot service description](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot)), while this roadmap item remains In development and MC1559641 expects rollout from January 2027. The behavioural description on this page remains attributed to the roadmap and MC1559641.
 
 ## Why it matters
 
@@ -145,7 +152,7 @@ Microsoft's notice describes general availability as a rollout to eligible users
 
 ## Cost and licensing
 
-Learn's requirements page says users of Microsoft Copilot need a Microsoft Copilot licence and a qualifying prerequisite licence, and that Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription ([Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements)). Microsoft's notice refers to "eligible users" without naming a licence. For Copilot-related Frontier features, Learn says users need a Microsoft Copilot license or a license that includes access to Copilot ([Get started with the Microsoft Frontier Program](https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier)). The general-availability entitlement for OneNote edit mode is not yet published.
+Learn says users need a Microsoft Copilot licence; Copilot can be purchased without a qualifying Microsoft 365 subscription, but users need licences for the Microsoft 365 apps and services where they plan to use it ([Microsoft Copilot requirements](https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements)). Learn's overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences ([Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview)). Microsoft's notice refers to "eligible users" without naming a licence. For Copilot-related Frontier features, Learn says users need a Microsoft Copilot license or a license that includes access to Copilot ([Get started with the Microsoft Frontier Program](https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier)). Microsoft's service description lists Edit with Copilot in Word, Excel, PowerPoint, and OneNote as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot licence ([Microsoft Copilot service description](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot)).
 
 For the Frontier phase, Learn says certain Frontier experiences may only be available on a paid basis and points to the Microsoft Copilot Credits Guide for credit consumption requirements ([Get started with the Microsoft Frontier Program](https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier)). A credit rate or separate charge for this feature is not yet published. Indirect cost is admin and communication time, and the support load of new edit behaviour.
 
@@ -187,40 +194,33 @@ For the Frontier phase, Learn says certain Frontier experiences may only be avai
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users get Frontier preview features, including the Frontier phase of OneNote edit mode</strong><br><small>Tenant</small><br><small class="controls__note">The documented microsoft.copilot.frontier resource covers Microsoft 365 web apps; coverage of desktop OneNote is unconfirmed. Requires AI Administrator, Security Administrator or Office Apps Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › Copilot Frontier <a href="https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users get Frontier preview features, including the Frontier phase of OneNote edit mode</strong><br><small>Tenant</small><br><small class="controls__note">The documented microsoft.copilot.frontier resource covers Microsoft 365 web apps; coverage of desktop OneNote is unconfirmed. Requires AI Administrator, Security Administrator or Office Apps Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › Copilot Frontier › Turn on Frontier › Specific users and groups <a href="https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch for Copilot edit mode in OneNote</strong><br><small>Tenant</small><br><small class="controls__note">Learn documents no OneNote-specific setting at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 The Frontier setting is the documented control over who gets preview features, so it governs this feature while the roadmap's preview phase lasts. Microsoft's notice describes general availability as a rollout to eligible users, and Learn describes Frontier as access before general availability, so expect that gate to stop mattering once general availability starts.
 
-Learn also describes a unified release preferences experience (Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences) for Frontier that is rolling out gradually from mid-November 2026. Learn's Tenant Configuration Management reference lists a preview microsoft.copilot.frontier resource, described as governing Frontier features in Microsoft 365 web apps. It is not documented as automation for selecting Frontier users, and coverage of OneNote on Windows is unconfirmed.
+Learn also describes a unified release preferences experience (Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences > Turn on Frontier > Specific users and groups) for Frontier that is rolling out gradually from mid-November 2026. Learn's Tenant Configuration Management reference lists a preview microsoft.copilot.frontier resource, described as governing Frontier features in Microsoft 365 web apps. It is not documented as automation for selecting Frontier users, and coverage of OneNote on Windows is unconfirmed.
 
 Microsoft Learn documents no setting specific to OneNote edit mode at the time of writing, hence the second row.
 
 ## Open questions
 
 - Does edit mode ask the user to approve each create, rename or delete before it is applied, and can a change be undone? Watch the Microsoft 365 Roadmap item and Message center.
-- Which licence covers edit mode at general availability: a Microsoft Copilot licence, or Copilot Chat with an eligible Microsoft 365 subscription? Is any credit rate or other charge attached?
+- Is any credit rate or other charge attached to edit mode in OneNote, beyond the Microsoft 365 Copilot licence the service description lists?
 - Which data does Copilot read when it brings in content from across Work IQ?
 - Where are the Word, Excel and PowerPoint files that Copilot creates from OneNote saved?
 - Will an admin setting for OneNote edit mode be documented before general availability in January 2027?
 
 <!-- rationale
 risk: High. The roadmap describes edit mode as able to delete pages, sections and notebooks and to draw on Work IQ. Microsoft's notice says it reaches eligible users without admin action, and Learn documents no OneNote-specific switch at the time of writing (November 2026).
-cost: Low. The only cost the sources show is admin and communication time. For Copilot-related Frontier features users need a Microsoft Copilot licence or a licence that includes access to Copilot; the general-availability entitlement and any credit rate for edit mode are not yet published, so this rating may move.
+cost: Low. The only cost the sources show is admin and communication time. Microsoft's service description lists Edit with Copilot in Word, Excel, PowerPoint, and OneNote as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot licence; any credit rate for edit mode is not yet published, so this rating may move.
 impact: Medium. Eligible OneNote users on Windows and iPad get broader Copilot behaviour that can change their notebooks. Mac, iPhone, Android and web are not in this rollout, per Microsoft's notice.
 -->
 
-<!-- verifier-findings (2026-12-06, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: Learn documentation gap / absence: Microsoft Learn does not describe OneNote edit mode. | Found: | Edit with Copilot in Word, Excel, PowerPoint, and OneNote^2^ | Yes | Not currently available | Not currently available | Not currently available | | Fix: Replace the documentation-gap paragraph with: 'Microsoft Learn now lists Edit with Copilot in Word, Excel, PowerPoint, and OneNote as available in Commercial/Worldwide and requiring a Microsoft 365 Copilot license. The linked support article describes Word, Excel and PowerPoint, not detailed OneNote edit-mode behaviour; the behavioural description here remains attributed to the roadmap and MC1559641.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot and https://support.microsoft.com/office/copilot-frontier/get-started-editing-with-copilot-in-office. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [contradicted, blocker] Cost and licensing: qualifying prerequisite / licensing: Users of Microsoft Copilot need a qualifying prerequisite license in addition to their Copilot license. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the Microsoft Copilot requirement clause with: 'Learn says users need a Microsoft Copilot license; Copilot can be purchased without a qualifying Microsoft 365 subscription, but users need licenses for the Microsoft 365 apps and services where they plan to use it.' Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements and https://learn.microsoft.com/copilot/plan/copilot-license-options. The fetched current pages give this rule even though search also returned an older prerequisite-license excerpt. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost / absence: The general-availability entitlement for OneNote edit mode is not yet published. | Found: Edit with Copilot in Word, Excel, PowerPoint, and OneNote^2^ ... ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature. | Fix: Replace the unpublished-entitlement statement wherever it appears with: 'Microsoft's service description lists Edit with Copilot in Word, Excel, PowerPoint, and OneNote as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot license.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. Remove the open question asking whether Copilot Chat alone is the published entitlement; retain the separate question about any feature-specific credit rate or charge. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: status; What's changing / record: The roadmap item is In development. | Found: "status": "In development" | Fix: Retain the roadmap status and dates. Add: 'Microsoft's service description now lists Edit with Copilot in Word, Excel, PowerPoint, and OneNote as available in Commercial/Worldwide, while this roadmap item remains In development and MC1559641 expects rollout from January 2027.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot; do not infer a changed rollout date from the table.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Microsoft 365 admin center > Copilot > Settings > View all > Copilot Frontier reaches Frontier access settings. | Found: Copilot Frontier | Choose which users or groups can access eligible preview features. | Copilot > Settings > View all > Copilot Frontier. | Fix: Extend the path to 'Copilot > Settings > View all > Copilot Frontier > Turn on Frontier > Specific users and groups' for selective enrollment, as documented at https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier. Retain the existing docs link, which gives the Frontier portion of the route. | Source: https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center
-- [supported, minor] Cost and licensing: Copilot Chat entitlement / licensing: Microsoft Copilot Chat is available with eligible Microsoft 365 subscriptions. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Attribute the eligible-subscription clause to the cited overview rather than to the current requirements page: 'Learn's overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licenses.' Link https://learn.microsoft.com/copilot/plan/copilot-overview. The fetched requirements page now states that a Microsoft Copilot license isn't required for Copilot Chat. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-- [supported, minor] Governance controls: unified release preferences path / admin-path: Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences reaches unified Frontier release preferences. | Found: In the Microsoft 365 admin center, go to Settings > Org settings. Under the Organization profile tab, select Release preferences. To opt in to Frontier preview, toggle Turn on Frontier to On. | Fix: Extend the route to 'Microsoft 365 admin center > Settings > Org settings > Organization profile > Release preferences > Turn on Frontier > Specific users and groups' for selective enrollment, as documented at https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier
+- [contradicted, blocker] front matter: cost; rationale: cost / consistency: Cost is low because the only published cost is admin and communication time. | Found: Page: "The only cost the sources show is admin and communication time." Source: "Microsoft 365 Copilot is an add-on plan"; "A Microsoft 365 Copilot license is required to access this feature." | Fix: Set cost to medium. Replace the cost rationale with: "Medium. Edit with Copilot in OneNote requires the Microsoft 365 Copilot licence, which Microsoft's service description describes as an add-on plan; a credit rate specific to this edit mode is not yet published." Retain the existing service-description citation. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

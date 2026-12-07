@@ -102,15 +102,17 @@ changes:
     note: "Corrected after the independent check: both Graph calls now give only the method and path, with request-body properties in the notes; the dates in the text now follow the roadmap record (February CY2027 target, January CY2027 preview)."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-07"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
   contradicted: 0
   attempts: 0

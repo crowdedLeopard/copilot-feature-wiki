@@ -1,0 +1,794 @@
+{
+  "slug": "microsoft-viva-experts-and-verified-answers-in-communities-in-engage-and-teams-for-ios-and",
+  "roadmapId": 537270,
+  "title": "Viva Engage: community experts and verified answers in the Engage mobile apps and Engage in Teams",
+  "status": "held",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 56: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "4 blocking findings (claims 25, 27, 32, 33)"
+    ]
+  },
+  "counts": {
+    "claims": 57,
+    "confirmed": 52,
+    "unconfirmed": 2,
+    "contradicted": 3,
+    "blocker": 4,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "Hold: Microsoft documents an API for assigning community admins, contrary to the table, and tenant administrators can manage expert assignments in private content mode. The Community Agent control also overstates its reach: it filters community conversations, not every knowledge source.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The change introduces community experts in Engage for Android and Engage in Teams for iOS and Android.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In the Engage app for Android and Engage app in Teams for iOS and Android, we are introducing the Community Expert.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope; rationale: risk",
+      "type": "record",
+      "claim": "Experts can endorse accurate and credible answers.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Experts will be able to endorse accurate and credible answers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "type": "record",
+      "claim": "Community experts have a special label next to their name.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "be recognized as community experts with a special label next to their name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Scope; Risk assessment",
+      "type": "record",
+      "claim": "Experts can mark answers to questions as verified.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "experts & community admins will be able to mark answers to questions as verified answers to signal a credible and accurate answer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; controls[1].governs; Scope; Risk assessment",
+      "type": "record",
+      "claim": "Community admins can mark answers to questions as verified.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "experts & community admins will be able to mark answers to questions as verified answers to signal a credible and accurate answer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "summary; What's changing; Why it matters; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "Verified answers receive their own special label signalling credibility and accuracy.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "mark answers to questions as verified answers to signal a credible and accurate answer. Verified answers will receive its own special label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "The record lists Android and iOS, but its description does not list the standalone Engage app on iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Android\", \"iOS\" ]; In the Engage app for Android and Engage app in Teams for iOS and Android",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is Current Channel.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"Current Channel\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The record associates this change with Microsoft Teams and Microsoft Viva.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [ \"Microsoft Teams\", \"Microsoft Viva\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-04-10T21:45:06.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-10T21:45:06\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn has no standalone page describing this mobile community-experts and verified-answers feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"community experts\" \"verified answers\"; Viva Engage community experts verified answers mobile enable default prerequisites licensing price. Opened Answers setup, Community Agent, private content mode and service descriptions; results concern surrounding features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether this specific feature is on when it arrives or requires enabling.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"community expert\" default enable prerequisites. Read roadmap, Answers setup, Engage setup, Community Agent and VFAM. Defaults found concern Answers and Community Agent, not this mobile label feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source found describes this change altering existing questions, best answers or community roles on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"community experts\" \"verified answers\"; \"Viva Engage\" \"community expert\" default enable prerequisites. Read roadmap, Answers setup, Community Agent and service descriptions; no migration of existing questions, best answers or roles is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The private content mode page lists assigning and removing community experts among community settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/monitor-private-content",
+      "quote": "Manage the following settings for the community: ... Assign/remove community experts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The private content mode page lists managing user requests to be a community expert.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/monitor-private-content",
+      "quote": "Manage user requests to be a community expert",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Community Agent answers approved after review carry a Verified Answer label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/community-agent",
+      "quote": "Approved answers appear as replies to the original questions and include a Verified Answer label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; controls[2].note; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Community Agent is in public preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/community-agent",
+      "quote": "The Community Agent feature is in public preview. Features in preview may change before general availability release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Community Agent uses its earlier answers only after a community admin or expert marks them verified.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/community-agent",
+      "quote": "Answers written by Community Agent are used only if a community admin or expert has marked them as verified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Only use expert and verified content limits the community conversations used to best answers, verified answers and content from admins and experts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/community-agent",
+      "quote": "Turn on Only use expert and verified content to limit the community conversations the agent uses to best answers, verified answers, and content written or created by community admins and experts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].note; Risk assessment",
+      "type": "default",
+      "claim": "Only use expert and verified content is off by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/community-agent",
+      "quote": "This setting is off by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].governs; Governance controls: third table row",
+      "type": "applicability",
+      "claim": "This control decides whether Community Agent draws only on best answers, verified answers and expert content.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/engage/community-agent",
+      "quote": "limit the community conversations the agent uses to best answers, verified answers, and content written or created by community admins and experts. ... The community's connected SharePoint library | Included automatically.",
+      "severity": "blocker",
+      "fix": "Replace controls[2].governs and its rendered table heading with 'Whether Community Agent limits community conversations to best answers, verified answers and content from community admins and experts'. The documented filter concerns community conversations, not all knowledge sources."
+    },
+    {
+      "n": 26,
+      "where": "controls[1].ui; Governance controls: second table row; Governance guidance",
+      "type": "admin-path",
+      "claim": "On a Viva Engage community page, Settings > Manage Members and Admins > user > Make Admin assigns a community admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "On the community page, select Settings icon > Manage Members and Admins. Choose a user and select either Make Admin or Revoke Admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].api; Governance controls: second table row",
+      "type": "absence",
+      "claim": "No API or automation is documented for assigning a community admin.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+      "quote": "Add a community admin | POST /groups/{groupId}/owners/$ref | When a user is added as a group owner, they automatically become an admin of the associated community.",
+      "severity": "blocker",
+      "fix": "Set controls[1].api to kind 'graph', call 'POST /v1.0/groups/{groupId}/owners/$ref', docs 'https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0'. Add to its note: 'For native-mode networks, add an owner to the associated Microsoft 365 group; the request body identifies the user with @odata.id.' Cite https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0 and update the rendered API cell."
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "The creator of an Engage community automatically becomes its community admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "any Engage user who creates a community is automatically assigned the community admin role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "Community admins can assign up to 100 other community admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Community admins can assign up to 100 other community admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Engage admins can assign community admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Engage admins can assign community admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Network and verified admins can prevent users from creating communities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Network admins and verified admins can prevent Engage users from creating communities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment: Security & identity; rationale: risk; rationale: impact",
+      "type": "role",
+      "claim": "Community admins appoint the community experts for this feature.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Engage community expert assign community admin verified admin private content mode. Read roles and private content mode; Copilot adoption search excerpts concern a specific community type. No passage establishes the appointing role for this mobile feature in general communities.",
+      "severity": "blocker",
+      "fix": "Replace factual assertions that community admins appoint or choose these experts with 'The roadmap names experts and community admins as the people who can mark verified answers, but does not specify who appoints experts.' In the impact rationale, replace 'the people they mark as experts' with 'community experts'. Keep advice to agree or confirm expert assignments as advice."
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Governance guidance: At rollout; Governance controls",
+      "type": "role",
+      "claim": "Control over the labels and expert assignments sits with community admins and experts, not tenant administrators or IT.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/monitor-private-content",
+      "quote": "Private Content Mode allows verified admins and Engage admins to temporarily grant themselves access to private communities ... Manage the following settings for the community: ... Assign/remove community experts",
+      "severity": "blocker",
+      "fix": "Remove 'not with tenant administrators' and 'not by IT', and replace 'Control over the labels sits with community admins' with 'The roadmap names experts and community admins as the people who can mark verified answers.' Do not present community admin permissions as the exclusive control over expert assignments."
+    },
+    {
+      "n": 34,
+      "where": "controls[2].ui; Governance controls: third table row",
+      "type": "admin-path",
+      "claim": "The Community Agent filter is at More items (...) > Settings > Agent settings > Knowledge > Only use expert and verified content on the community page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/community-agent",
+      "quote": "open the More items (...) menu in the community header, select Settings > Agent settings. ... Manage the sources and settings below in the Knowledge section of Agent settings. ... Turn on Only use expert and verified content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].api; Governance controls: third table row",
+      "type": "absence",
+      "claim": "No API that sets Only use expert and verified content is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage Community Agent Only use expert and verified content settings API PowerShell. Opened Community Agent and Graph engagement API overview. Found community UI configuration and data export, not an operation setting this filter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].note; Governance controls: third table row",
+      "type": "applicability",
+      "claim": "The Community Agent knowledge setting concerns communities where a community admin has added the agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/community-agent",
+      "quote": "Community admins can add one Community Agent per community. ... To change the agent's settings, open the More items (...) menu in the community header, select Settings > Agent settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3].ui; Governance controls: fourth table row",
+      "type": "admin-path",
+      "claim": "Enable Answers is at Feature management > Answers > Enable Answers in the Viva Engage admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-answers-overview-set-up",
+      "quote": "Go to the Viva Engage admin center. On the Feature management tab, select Answers to open Answers configuration. Use the Enable Answers toggle to enable or disable Answers for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[3].note; Governance controls",
+      "type": "role",
+      "claim": "Configuring Answers requires a Microsoft 365 Global admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-answers-overview-set-up",
+      "quote": "You must be a Microsoft 365 Global admin to configure Answers and Answers-related options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[3].governs; Governance controls",
+      "type": "behaviour",
+      "claim": "Enable Answers enables or disables Answers in Viva for the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-answers-overview-set-up",
+      "quote": "Use the Enable Answers toggle to enable or disable Answers for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[3].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft does not state whether disabling Answers removes community expert labels or verified answers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage Enable Answers toggle PowerShell API tenant community experts verified answers switch. Opened Answers setup and VFAM. Answers setup describes hiding the Answers experience, not removal of expert or verified labels in communities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[3].api; Governance controls: fourth table row",
+      "type": "absence",
+      "claim": "No API or PowerShell operation is documented for the Enable Answers toggle.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage Enable Answers toggle PowerShell API tenant community experts verified answers switch. Opened Answers setup, VFAM and Graph engagement API overview. Found UI instructions, not an operation that sets Enable Answers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[4].ui; Governance controls: fifth table row",
+      "type": "admin-path",
+      "claim": "An app is allowed or blocked at Teams apps > Manage apps > app > Allow or Block in Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. Select the app on the Manage apps page and select Allow or Block option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[4].api; Governance controls: fifth table row",
+      "type": "command",
+      "claim": "MicrosoftTeams provides Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> to update an app's tenant state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Module: MicrosoftTeams PowerShell module ... Update-M365TeamsApp -Id <String> [-IsBlocked <Boolean>] ... -Id: Application ID of Microsoft Teams app. ... -IsBlocked: The state of the app in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[4].note; Governance controls",
+      "type": "applicability",
+      "claim": "Allowing or blocking Viva Engage in Teams acts on the app, not just its expert and verified-answer feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "You can allow or block specific agents and apps on either the Manage apps page or in the app details page. ... Screenshot of Viva Engage app details in Teams admin center with Status toggle set to Allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "VFAM's feature table lists AI Summarization as its only Viva Engage feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "App | Feature | Control for user opt-out? | Who can manage access | ModuleID ... AI Summarization | Yes | Engage admin | Viva Engage",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "VFAM does not document access policies reaching this expert-label and verified-answer feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage tenant community experts verified answers enable disable feature access management. Opened VFAM and Answers setup; read the full VFAM feature table. Its Viva Engage entry is AI Summarization, not community experts or verified answers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].ui and api; summary; Governance controls",
+      "type": "absence",
+      "claim": "No network-wide switch specifically for community experts and verified answers is documented on either UI or automation surfaces.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage tenant community experts verified answers enable disable feature access management; Viva Engage Enable Answers toggle PowerShell API tenant community experts verified answers switch. Opened VFAM, Answers setup, Engage setup and Graph overview; no specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licence entitlement for community experts and verified answers is not yet published, so the licensing model is unknown.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "If you do enforce Viva Engage licensing ... each user must have the following: a Microsoft 365 license. a Viva Engage Core Service Plan.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included' under the standard's product-level licensing rule. Add to the notes and Cost and licensing: 'For Viva Engage Core, if licensing enforcement is enabled, each user needs a Microsoft 365 license and a Viva Engage Core Service Plan; without enforcement, users can still access the Core experience. Microsoft has not published an entitlement specific to community experts and verified answers.' Cite https://learn.microsoft.com/viva/engage/setup. Do not claim the feature is free or establish an unverified premium requirement."
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Answers setup lists the Viva Engage Knowledge service plan in Viva Suite, Viva Employee Communications and Viva Employee Communities for the full Answers experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-answers-overview-set-up",
+      "quote": "The Viva Engage Knowledge service plan is part of the following licenses: Microsoft Viva Suite license; Microsoft Viva Employee Communications license; Microsoft Viva Employee Communities license.",
+      "severity": "minor",
+      "fix": "Add immediately after the Answers licensing background: 'The separately cited Viva Engage Features service description instead lists Answers in Viva as licensed through Viva Topics or Viva Suite; these pages give different licensing descriptions.' Reference https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features. Keep this as Answers background, not a verified requirement for the mobile labels."
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Users without the Knowledge service plan can ask, view, vote on and respond to questions in communities they belong to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-answers-overview-set-up",
+      "quote": "Users without the Viva Engage Knowledge service plan don't have the full Answers experience. Those users can ask questions, and view, vote, and respond to questions from communities in which they're a member.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Viva Engage service description lists marking best answers in Small Business, Enterprise and Education.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
+      "quote": "Feature | Small Business | Enterprise | Education ... Mark best answer to questions | Yes | Yes | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Neither Answers setup nor the Viva Engage service description names community experts or verified answers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"community experts\" \"verified answers\"; \"Viva Engage\" \"verified answers\" licensing meter price. Opened and read Answers setup and Viva Engage service description in full; neither names community experts or verified answers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for this feature at the time of writing in December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"verified answers\" licensing meter price; Viva Engage community experts verified answers mobile enable default prerequisites licensing price. Opened Engage setup, Answers setup and both Engage service descriptions; no meter for these labels found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "Prerequisites specific to this mobile community-experts and verified-answers change are not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"community expert\" default enable prerequisites. Opened Engage setup, Answers setup and Engage Features service description. Product prerequisites exist, but none explicitly defines prerequisites for this mobile change.",
+      "severity": "minor",
+      "fix": "Replace 'Prerequisites: Not yet published' with 'Prerequisites specific to this mobile change: Not yet published.' This narrows the gap without implying Viva Engage itself has no published prerequisites."
+    },
+    {
+      "n": 55,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "At general availability a new network-wide Community Agent setting will replace its preview toggle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/community-agent",
+      "quote": "At general availability, a new network-wide Community Agent setting will replace this preview toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "This change reaches no new data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"community experts\" \"verified answers\"; Viva Engage community experts verified answers mobile enable default prerequisites licensing price. Read roadmap and surrounding Learn pages; none states an exhaustive data-access boundary for this feature.",
+      "severity": "minor",
+      "fix": "Replace 'reaches no new data' with 'the roadmap names no new data source'. This matches the narrower, attributed statement already in Risk assessment."
+    },
+    {
+      "n": 57,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Community admin can be revoked using the community's member and admin management control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "On the community page, select Settings icon > Manage Members and Admins. Choose a user and select either Make Admin or Revoke Admin.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T02:13:37.762Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=537270",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/eac-answers-overview-set-up",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/community-agent",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/monitor-private-content",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/feature-access-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which community members hold community admin and can mark verified answers",
+        "docs": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Manage Members and Admins",
+          "Make Admin"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether Community Agent draws only on best answers, verified answers and expert content",
+        "docs": "https://learn.microsoft.com/viva/engage/community-agent",
+        "reachable": true,
+        "segments": [
+          "More items",
+          "Settings",
+          "Agent settings",
+          "Knowledge",
+          "Only use expert and verified content"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether Answers in Viva is enabled for the organisation",
+        "docs": "https://learn.microsoft.com/viva/engage/eac-answers-overview-set-up",
+        "reachable": true,
+        "segments": [
+          "Feature management",
+          "Answers",
+          "Enable Answers"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether the Viva Engage app is allowed or blocked in Teams",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Allow or Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether the Viva Engage app is allowed or blocked in Teams",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -58,18 +58,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 40 statements not yet confirmed"
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 40 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 43 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
+  status: "held"
+  date: "2026-12-07"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 38
+  claims: 43
+  confirmed: 40
   unconfirmed: 1
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "809668f60974a59c74839bbec2359de3"
 ---
 
@@ -165,12 +167,14 @@ cost: Low. The only cost the sources show is admin time to brief users; Microsof
 impact: Low. Learn says the panel appears only for users signed in to more than one account or organisation, so a minority of users notice it.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Before this change, users could see another tenant's activity only after switching tenants. | Found: Searched: 'Teams other accounts organizations notifications before switching tenants multitenant organizations'; opened activity-in-other-accounts-orgs and read Plan for multitenant organizations search excerpts. Neither establishes that historical restriction. | Fix: Replace the first sentence with 'For a service owner, the panel brings another tenant's activity notifications together in the main Teams window.' Remove 'rather than only after switching tenants'.
+- [unsupported, major] Why it matters / behaviour: Before this change, users could see another tenant's activity only after switching tenants. | Found: Searched: Teams activity other organizations guest tenants notifications before switching tenants. Opened activity-in-other-accounts-orgs; read plan-multi-tenant-org-overview and external-guest-access excerpts. No passage establishes that historical restriction. | Fix: Replace the first sentence of Why it matters with: 'For a service owner, the panel brings another tenant's activity notifications together in the main Teams window.' Remove 'rather than only after switching tenants'.
+- [contradicted, blocker] Risk assessment: Security & identity; Open questions / absence: Microsoft has not said whether the panel lists guest tenants rather than only tenants where users have their own accounts. | Found: Guest accounts can be pinned only when the guest organization and the account’s home organization are in the same cloud. Cross-cloud guest accounts can’t be pinned, regardless of the cloud combination. This limitation applies to pinning, not to the availability of the activity panel. | Fix: Delete 'Microsoft has not said whether the panel lists guest tenants' from Risk assessment and remove the Open questions bullet asking whether the panel lists guest tenants. The qualification added to the pinning statement states what the updated Learn page documents. | Source: https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Change & support; Governance guidance: Before rollout / behaviour: The panel shows only 10 notifications per tenant. | Found: Only 10 notifications are shown per tenant in the panel with an option to see all. | Fix: Qualify the notification-count statements and help-desk advice with 'with an option to see all', as documented at https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs. Replace 'the 10-notification limit' with 'the initial display of 10 notifications per tenant, with an option to see all'. | Source: https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs
-- [supported, minor] front matter: licensing.model; summary; Cost and licensing; Open questions; rationale: cost / licensing: Licensing is recorded as unknown because Microsoft has not published a feature-specific licence requirement. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to 'included' and cite https://learn.microsoft.com/microsoftteams/user-access. Replace the licensing explanation with 'Manage Teams licenses states that, except for joining Teams meetings anonymously, each user in your organisation needs a Teams licence to use Teams. No panel-specific licence requirement is published.' In the summary, replace 'any licence' with 'a panel-specific licence requirement'; narrow the licensing question and rationale to panel-specific licensing. | Source: https://learn.microsoft.com/microsoftteams/user-access
-- [contradicted, minor] front matter: action; summary; Governance guidance / consistency: The review action rating fits improvements to an existing interface for which the briefing recommends preparing users and the help desk before rollout. | Found: action: "review"; 'tell them the panel and its notification previews are coming'; 'Brief the help desk on the 10-notification limit'. | Fix: Set action to 'prepare' and replace 'admins should review it' in the summary with 'admins should prepare user communications'. The standard assigns prepare to improvements or redesigns of existing behaviour needing communication, even with an unknown default.
+- [supported, minor] What's changing; Risk assessment: Change & support; Governance guidance: Before rollout / behaviour: The panel shows only 10 notifications per tenant, described in the help-desk guidance as a 10-notification limit. | Found: Only 10 notifications are shown per tenant in the panel with an option to see all. | Fix: Add 'with an option to see all' to each statement about the display of 10 notifications. Replace 'the 10-notification limit' in Governance guidance with 'the initial display of 10 notifications per tenant, with an option to see all'. | Source: https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs
+- [supported, minor] What's changing / behaviour: Users can pin up to three tenants to the left sidebar. | Found: Users can pin up to three tenants to the left sidebar for quick access. Guest accounts can be pinned only when the guest organization and the account’s home organization are in the same cloud. | Fix: Keep the three-tenant statement and append: 'Guest accounts can be pinned only when the guest organisation and the account's home organisation are in the same cloud; cross-cloud guest accounts cannot be pinned. This restriction applies to pinning, not to activity-panel availability.' | Source: https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs
+- [supported, minor] front matter: licensing.model; summary; Cost and licensing; Open questions; rationale: cost / licensing: The licensing model is unknown because no panel-specific licence requirement is published. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to 'included' and add https://learn.microsoft.com/microsoftteams/user-access to sources. Replace the licensing explanation with: 'Manage Teams licenses states that, except for joining Teams meetings anonymously, each user in your organisation needs a Teams licence to use Teams. No panel-specific licence requirement is published.' In the summary replace 'any licence' with 'a panel-specific licence requirement'; narrow the licensing question and cost rationale to panel-specific licensing. | Source: https://learn.microsoft.com/microsoftteams/user-access
+- [contradicted, minor] front matter: action; summary; Governance guidance / consistency: The review action rating fits improvements to an existing panel that the briefing says need user and help-desk communications before rollout. | Found: action: "review"; 'tell them the panel and its notification previews are coming'; 'Brief the help desk on the 10-notification limit'. | Fix: Set action to 'prepare' and replace 'admins should review it' in the summary with 'admins should prepare user communications'. The standard assigns prepare to redesigns or improvements of existing behaviour needing communication, even when the default is unknown.
 -->

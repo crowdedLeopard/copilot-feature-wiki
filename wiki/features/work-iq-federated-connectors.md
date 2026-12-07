@@ -173,15 +173,17 @@ changes:
     note: "Correction: removed the sentence saying Microsoft Learn documents no automation for staged rollout; the page still notes that the block and unblock calls do not configure staged rollout."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 9
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-07"
   version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -267,8 +269,8 @@ cost: Variable. Work IQ API usage consumes Copilot Credits; connector-backed Mic
 impact: Medium. Affects users of Work IQ-enabled agents and admins who approve connectors.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: An administrator can reach connector enable, disable or staged rollout controls through Microsoft 365 admin center > Copilot > Connectors > Your connections > connector > Enable / Disable / Staged rollout. | Found: Enable / Disable | Copilot > Connectors > Your connections | Turns an individual connector on or pauses it without removing configuration. Staged rollout | Copilot > Connectors > Your connections > Staged rollout | Fix: Keep the Enable / Disable route. For the staging alternative, give 'Copilot > Connectors > Your connections > connector > Staged rollout > Users / Groups', as documented at https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors#stage-the-rollout. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Connector availability controls are reached through Copilot > Connectors > Your connections > connector > Enable / Disable / Staged rollout. | Found: Enable / Disable | Copilot > Connectors > Your connections | Turns an individual connector on or pauses it without removing configuration. Staged rollout | Copilot > Connectors > Your connections > Staged rollout | Fix: Keep the Enable / Disable route. For staging, give 'Copilot > Connectors > Your connections > connector > Staged rollout > Users / Groups', as documented at https://learn.microsoft.com/microsoft-365/copilot/connectors/set-up-custom-federated-connectors#stage-the-rollout. The cited management page supports the route; the custom connector page supplies the audience selection. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors
 -->

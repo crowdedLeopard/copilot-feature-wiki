@@ -1,0 +1,797 @@
+{
+  "slug": "microsoft-viva-engage-community-membership-management-in-teams-for-ios-and-android",
+  "roadmapId": 532722,
+  "title": "Viva Engage: community admins add and remove members in Teams for iOS and Android",
+  "status": "held",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "1 blocking finding (claim 35)"
+    ]
+  },
+  "counts": {
+    "claims": 57,
+    "confirmed": 55,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 4
+  },
+  "summary": "Hold: the statement that every membership change is made by a community admin is incorrect; Microsoft also documents automatic membership updates. The roadmap facts, licensing, default and listed control paths are supported, but the historical desktop-only claim and several small documentation gaps need correction.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "Community admins can add and remove members of their communities in Teams for iOS and Android.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Viva: Engage community membership management in Teams for iOS & Android; Community admins will be able to add and remove members from their communities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Android and iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap products are Microsoft Teams and Microsoft Viva.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Viva\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap description gives no further implementation detail.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"description\": \"Community admins will be able to add and remove members from their communities.\", \"moreInfoLink\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; controls[2].note; rationale: impact",
+      "type": "role",
+      "claim": "Teams community membership management is a community-admin-only capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Manage community settings, membership, admin, and expert roles seamlessly from the new experience (community admin only).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The cited Teams experiences page does not mention iOS or Android.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage Teams iOS Android membership community admin previously web desktop only'; opened teams-viva-experiences in full and checked for iOS and Android. Neither platform is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; summary; Why it matters; controls[0].note; Governance guidance",
+      "type": "default",
+      "claim": "Communities in Teams, which includes community-admin membership management, is on by default without an admin enabling it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Viva Engage experiences in Teams include communities and storylines. Both are enabled by default across your organization, and each has its own setting so it can be disabled independently in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "availability",
+      "claim": "The Teams page calls Engage communities in Teams public preview, unlike the roadmap's General Availability phase.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "The Engage communities experience in Teams is currently in public preview. Features in public preview might not be complete and could undergo changes before the public GA release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; controls[0].note; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The PowerShell reference says Communities is not fully released and its setting currently has no effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "This feature has not been fully released yet, so the setting will have no effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; Why it matters; Risk assessment; rationale: risk",
+      "type": "role",
+      "claim": "The change uses the existing community admin permission to add and remove members within their own communities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Community admins only have permissions in their communities: Add and remove members and community admins",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Community admins previously needed a desktop or browser to change community membership.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage Teams iOS Android membership community admin previously web desktop only'; opened setup, teams-viva-experiences and eac-key-admin-roles-permissions. None states the prior desktop-or-browser-only restriction.",
+      "severity": "major",
+      "fix": "Replace 'Community admins no longer need a desktop or browser to change who belongs to a community' with 'Community admins can manage membership from Teams on iOS and Android.'"
+    },
+    {
+      "n": 17,
+      "where": "What's changing; controls[1].governs; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "A connected community's membership can be managed through its Microsoft 365 group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+      "quote": "The community object references the associated Microsoft 365 group ID that you can use for community membership and ownership management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Membership changes concern the same connected community and group, regardless of which supported management surface is used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/engage-microsoft-365-groups",
+      "quote": "Edit group membership from other Microsoft 365 apps. You can perform the following tasks in the Microsoft 365 admin center: Add or remove group members; Manage group ownership",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Teams admin center route is Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Viva Engage > communities in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "select Settings & policies. Select either Global (Org-wide default) settings or Custom policies for users & groups. ... select Messaging. On the Messaging settings page, find the Viva Engage section. To enable communities in Teams, switch on the toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMessagingConfiguration -Communities Disabled is a documented MicrosoftTeams command, subject to the stated no-effect caveat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "[-Communities <String>]; Disabled: Viva Engage Communities integration is disabled for the tenant. This feature has not been fully released yet, so the setting will have no effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].governs; controls[0].scope; controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Communities control covers the whole communities experience, and the PowerShell parameter is tenant-wide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "This setting enables/disables Viva Engage Communities integration across the whole tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "The Teams page offers the Communities setting in global settings and custom policies for users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Select either Global (Org-wide default) settings or Custom policies for users & groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center route for adding members is Active groups > group > Membership > Members > Add members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups",
+      "quote": "In the admin center, go to the Active groups page. Click a group name. In the details pane, on the Membership tab, select Members, and then select Add members.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/groups/{groupId}/members/$ref adds a connected community member.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+      "quote": "Add members to a community | POST /groups/{groupId}/members/$ref | When new members are added to a group, the associated membership of the community is automatically updated.",
+      "severity": "minor",
+      "fix": "Keep the call. Add to controls[1].note: 'The POST request body uses @odata.id to identify the user to add.' This property is documented at https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0."
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "DELETE /v1.0/groups/{groupId}/members/{userId}/$ref is the documented operation for removing a community member.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+      "quote": "Remove a member from a community | DELETE /groups/{groupId}/members/{userId}/$ref | When a member is removed from a group, the associated membership of the community is automatically updated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center route for adding group owners is Active groups > group > Membership > Owners > Add owners.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups",
+      "quote": "In the admin center, go to the Active groups page. Click a group name. In the details pane, on the Membership tab, select Owners. Select Add owners.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/groups/{groupId}/owners/$ref adds a community admin through connected group ownership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+      "quote": "Add a community admin | POST /groups/{groupId}/owners/$ref | When a user is added as a group owner, they automatically become an admin of the associated community.",
+      "severity": "minor",
+      "fix": "Keep the call. Add to controls[2].note: 'The POST request body uses @odata.id to identify the user to add as owner.' This property is documented at https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0."
+    },
+    {
+      "n": 28,
+      "where": "controls[2].governs; controls[2].note; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Adding a user as a connected group owner makes that user an admin of the associated community.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+      "quote": "When a user is added as a group owner, they automatically become an admin of the associated community.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Viva Engage API in Microsoft Graph is supported only for networks in native mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+      "quote": "The Viva Engage API in Microsoft Graph is only supported for Viva Engage networks in native mode. You can't use this API to manage legacy or external Viva Engage networks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "The cited Microsoft 365 admin center page restricts these group membership changes to Exchange, Groups or user administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups",
+      "quote": "Only an Exchange administrator, Groups administrator, or user administrator can make these changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "role",
+      "claim": "Engage admins can assign community admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Engage admins can assign community admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "An Engage user who creates a community automatically becomes its community admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Additionally, any Engage user who creates a community is automatically assigned the community admin role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Who",
+      "type": "role",
+      "claim": "Each community can have up to 100 community admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/limits-viva-engage#viva-engage-community-limits",
+      "quote": "Number of admins per community | 100 per community.",
+      "severity": "minor",
+      "fix": "Keep the limit and add https://learn.microsoft.com/office365/servicedescriptions/limits-viva-engage to sources; the roles page instead says community admins can assign up to 100 other community admins."
+    },
+    {
+      "n": 34,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "Community admins can assign other community admins from the Viva Engage community page using Settings > Manage Members and Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "On the community page, select Settings icon > Manage Members and Admins. Choose a user and select either Make Admin or Revoke Admin.",
+      "severity": "minor",
+      "fix": "Replace the parenthetical path with 'community page > Settings > Manage Members and Admins > user > Make Admin'. The existing path reaches the right page but stops before the assigning control."
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Every membership change is made by a person who holds the community admin role.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/engage/manage-viva-engage-groups/create-a-dynamic-group",
+      "quote": "When a user's Microsoft Entra attributes update in your organization, dynamic groups automatically update. Existing Engage groups that are connected to Microsoft 365 can be set up as dynamic groups.",
+      "severity": "blocker",
+      "fix": "Replace 'Every membership change is made by a person who holds the community admin role' with 'This change adds a manual membership-management surface for community admins.' This narrows the statement to the roadmap feature without denying existing automatic or central-admin changes."
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The Teams page says community creation is usable only in the Viva Engage app or web experience, not in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "The following Engage features and activities are usable only in the Viva Engage App or web experience: ... Create communities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Teams experiences page requires a Microsoft 365 licence for Teams users accessing Engage features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "To access Engage features, Teams users must have the following: A Microsoft 365 license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Teams experiences page also requires a Microsoft Teams licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "To access Engage features, Teams users must have the following: ... A Microsoft Teams license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Teams users must have access to Viva Engage, with or without Viva Engage licence enforcement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Access to Viva Engage either with or without Viva Engage license enforcement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Viva Engage Core service plan enables communities and comes with Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Users can still access the Core experience when Viva Engage licensing is not enforced.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "If you don't enforce Viva Engage licensing, users can still access the Viva Engage Core experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Community analytics in Teams is marked as requiring a premium Viva Engage licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Review analytics for insight into engagement trends (requires premium Viva Engage license).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no premium licence requirement specific to community membership management in Teams.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage community membership Teams pricing meter premium license'; opened setup and teams-viva-experiences. Membership management has no premium note; communities are listed under Core.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included in the product licences named in the notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft documents no meter or charge specific to this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage community membership Teams pricing meter premium license'; opened setup, teams-viva-experiences and service-description search excerpts. No membership-management meter or separate charge was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "Cost none fits an included option in the existing Microsoft 365 and Teams licensed experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Cloud",
+      "type": "availability",
+      "claim": "The Teams experiences page excludes educational tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Engage experiences in Teams aren't available for educational (EDU) tenants",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Cloud",
+      "type": "availability",
+      "claim": "The Teams experiences page excludes GCC tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Engage experiences in Teams aren't available ... for tenants that don't support the Engage app, such as special clouds, GCC, and GCC-H.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Cloud",
+      "type": "availability",
+      "claim": "The Teams experiences page excludes GCC-H tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Engage experiences in Teams aren't available ... for tenants that don't support the Engage app, such as special clouds, GCC, and GCC-H.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Exclusions",
+      "type": "availability",
+      "claim": "Engage experiences in Teams are not usable by organisations using network segmentation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Engage experiences in Teams aren't usable for organizations that configure and use segmentation in their network.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Exclusions",
+      "type": "availability",
+      "claim": "Members of spoke tenants cannot see multi-tenant organisation communities in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "For multi-tenant organizations (MTOs), members of hub tenants can see MTO communities in the Teams navigation. Members of spoke tenants can't see MTO communities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope: Prerequisites",
+      "type": "applicability",
+      "claim": "The tenant must not block Viva Engage IP addresses and URLs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Ensure that your tenant doesn't block Viva Engage's IPs and URLs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Prerequisites",
+      "type": "applicability",
+      "claim": "Sign-ins must be enabled for the Viva Engage enterprise application in Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Enable sign-ins for the Office 365 Viva Engage service in Microsoft Entra ID: ... Enterprise Applications > Viva Engage > Properties. Select Yes for the Enabled for users to sign-in? option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[3].ui; controls[3].api; controls[3].note; Open questions",
+      "type": "absence",
+      "claim": "No separate UI or automation switch for membership management in Teams is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage Teams community membership management separate disable setting PowerShell Graph iOS Android'; 'Set-CsTeamsMessagingPolicy membership management Communities disable Teams Viva Engage Microsoft Graph setting'. Opened Teams experiences, messaging configuration and Graph overview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The only Teams-side control documented specifically for this membership-management surface is the whole communities experience setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Graph Teams messaging configuration Viva Engage membership management disable'; 'Set-CsTeamsMessagingPolicy parameters Communities membership'. Read Teams experiences and messaging configuration; no separate membership-management setting was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Open questions",
+      "type": "behaviour",
+      "claim": "Guests must accept community invitations in a desktop app or web browser; Android and iOS devices do not support invitation acceptance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/azure-ad-b2b-guests-viva-engage",
+      "quote": "External users must accept guest invitations on the desktop app or in a web browser. Mobile devices don't support that feature (Android or iOS).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Microsoft 365 admin center page says removal from a private group takes 5 minutes to block the person.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups",
+      "quote": "When you remove a member from a private group, it takes 5 minutes for the person to be blocked from the group.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T02:13:37.239Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 2,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/engage-microsoft-365-groups",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/azure-ad-b2b-guests-viva-engage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=532722",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Viva Engage communities, including membership management, appear in Teams",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+        "reachable": true,
+        "segments": [
+          "Settings & policies",
+          "Global  settings",
+          "Messaging",
+          "Messaging settings",
+          "Viva Engage",
+          "communities in Teams"
+        ],
+        "missing": [
+          "Global  settings"
+        ]
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Viva Engage communities, including membership management, appear in Teams",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+        "reachable": true,
+        "token": "Set-CsTeamsMessagingConfiguration",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who is a member of a community, through its connected Microsoft 365 group",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups",
+        "reachable": true,
+        "segments": [
+          "Active groups",
+          "Membership",
+          "Members",
+          "Add members"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Who is a member of a community, through its connected Microsoft 365 group",
+        "docs": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/groups/members",
+        "found": false
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Who is a community admin, through ownership of the connected group",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/create-groups/add-or-remove-members-from-groups",
+        "reachable": true,
+        "segments": [
+          "Active groups",
+          "Membership",
+          "Owners",
+          "Add owners"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Who is a community admin, through ownership of the connected group",
+        "docs": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/groups/owners",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}
