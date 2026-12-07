@@ -2,66 +2,58 @@
   "slug": "m365-copilot-service-agent-in-m365-your-dedicated-service-specialist",
   "roadmapId": 577829,
   "title": "Microsoft 365 Copilot: Service Agent in Microsoft 365 as a dedicated service specialist",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-07",
-  "version": 3,
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
-  "notes": [
-    "claim 76: severity blocker on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-07",
-    "reasons": [
-      "11 blocking findings (claims 37, 49, 54, 55, 58, 59, 60, 63, 64, 75, 78)"
-    ]
-  },
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
     "claims": 81,
-    "confirmed": 68,
+    "confirmed": 80,
     "unconfirmed": 0,
-    "contradicted": 13,
-    "blocker": 11,
+    "contradicted": 1,
+    "blocker": 0,
     "major": 0,
-    "minor": 7
+    "minor": 4
   },
-  "summary": "Hold: Microsoft now documents administrator activation, hiring and configuration roles, response approval and escalation settings, and connected-source permissions that the briefing reports as unstated or undocumented. The billing figures and blocking controls are supported, but administrators would miss important setup and governance decisions if they followed this page.",
+  "summary": "The briefing's licensing, administrator activation requirement and blocking controls are supported. It should distinguish the roadmap's fully autonomous ambition from the preview's human-oversight limitations and make the documented preview availability clearer.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: roadmapId; sources",
+      "where": "title; front matter: products",
       "type": "record",
-      "claim": "This briefing concerns roadmap item 577829.",
+      "claim": "The roadmap identifies this as Service Agent in Microsoft 365 under Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 577829",
+      "quote": "Microsoft Copilot (Microsoft 365): Service Agent in Microsoft 365 - your dedicated service specialist",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; front matter: products",
-      "type": "record",
-      "claim": "The roadmap describes Service Agent in Microsoft 365 under Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"title\": \"Microsoft Copilot (Microsoft 365): Service Agent in Microsoft 365 - your dedicated service specialist\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; front matter: previewDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap preview target is December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"December CY2026\"",
       "severity": null,
       "fix": null
     },
@@ -69,7 +61,7 @@
       "n": 4,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "General availability is targeted for December CY2027, not committed.",
+      "claim": "The roadmap general availability target is December CY2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"December CY2027\"",
@@ -78,64 +70,64 @@
     },
     {
       "n": 5,
-      "where": "summary; front matter: previewDate; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap preview target is December CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"December CY2026\"",
-      "severity": "minor",
-      "fix": "Keep the roadmap target and status, but add to What's changing: 'Microsoft 365 Resources for Agents lists Service Agent Public Preview availability for Frontier customers as December 7, 2026, while the roadmap still says In development.' The availability table was read at https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents."
-    },
-    {
-      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The record lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The record lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; Scope",
+      "type": "record",
+      "claim": "The record lists General Availability and Preview as release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "front matter: releasePhase; Scope",
+      "where": "What's changing, first paragraph",
       "type": "record",
-      "claim": "General Availability is a listed release phase.",
+      "claim": "The roadmap describes hiring and onboarding the agent with company knowledge sources.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "Service Agent in Microsoft 365 can be hired and onboard with your company's knowledge sources, communication guidelines and escalation rules etc. in minutes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "front matter: releasePhase; Scope",
+      "where": "What's changing, first paragraph",
       "type": "record",
-      "claim": "Preview is a listed release phase.",
+      "claim": "The roadmap describes onboarding with company communication guidelines.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "Service Agent in Microsoft 365 can be hired and onboard with your company's knowledge sources, communication guidelines and escalation rules etc. in minutes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing: first paragraph",
+      "where": "What's changing, first paragraph",
       "type": "record",
-      "claim": "The roadmap describes an agent that can be hired and onboarded.",
+      "claim": "The roadmap describes onboarding with company escalation rules.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Service Agent in Microsoft 365 can be hired and onboard with your company's knowledge sources, communication guidelines and escalation rules etc. in minutes.",
@@ -144,61 +136,17 @@
     },
     {
       "n": 11,
-      "where": "What's changing; Cost and licensing: indirect costs",
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "The roadmap onboarding includes company knowledge sources.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "can be hired and onboard with your company's knowledge sources",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Cost and licensing: indirect costs",
-      "type": "record",
-      "claim": "The roadmap onboarding includes communication guidelines.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "your company's knowledge sources, communication guidelines and escalation rules",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Cost and licensing: indirect costs",
-      "type": "record",
-      "claim": "The roadmap onboarding includes escalation rules.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "your company's knowledge sources, communication guidelines and escalation rules",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "summary; What's changing; Why it matters; Governance guidance",
-      "type": "record",
-      "claim": "The roadmap says a manager can choose a semi-autonomous mode.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Manager can choose the semi or full autonomous mode.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "summary; What's changing; Risk assessment: Autonomy; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap says a manager can choose a fully autonomous mode.",
+      "claim": "The roadmap says the manager can choose semi-autonomous or fully autonomous mode.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Manager can choose the semi or full autonomous mode.",
       "severity": "minor",
-      "fix": "Retain the roadmap attribution and add: 'The Public Preview transparency note says Service Agent is not intended for fully autonomous operation without human oversight and requires manager approval for all customer-facing responses by default.' Cite https://learn.microsoft.com/dynamics365/customer-service/administer/service-agent-microsoft-365-apps-transparency-note, whose intended-use and default-mode passages were read."
+      "fix": "Keep the roadmap attribution and add: 'The Public Preview transparency note says Service Agent is not intended for fully autonomous operation without human oversight and requires manager approval for customer-facing responses in its default semiautonomous mode.' Cite https://learn.microsoft.com/dynamics365/customer-service/administer/service-agent-microsoft-365-apps-transparency-note."
     },
     {
-      "n": 16,
+      "n": 12,
       "where": "summary; What's changing",
       "type": "record",
       "claim": "The roadmap says the agent handles customer inquiries 24/7.",
@@ -209,8 +157,8 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing",
+      "n": 13,
+      "where": "What's changing, second paragraph",
       "type": "record",
       "claim": "The roadmap says the agent connects natively to the Microsoft 365 ecosystem.",
       "status": "supported",
@@ -220,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 14,
       "where": "Risk assessment: Data exposure",
       "type": "record",
       "claim": "The roadmap says the agent accesses real-time data.",
@@ -231,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 15,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
       "claim": "The roadmap says the agent accesses documents.",
@@ -242,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 16,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
       "claim": "The roadmap says the agent accesses CRM records.",
@@ -253,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 17,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
       "claim": "The roadmap says the agent accesses knowledge connectors.",
@@ -264,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 18,
       "where": "What's changing; Cost and licensing",
       "type": "record",
-      "claim": "The roadmap says Service Agent is built from the Agent 365 platform.",
+      "claim": "The roadmap says the agent is built from the Agent 365 platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Built from A365 platform and natively leverage WorkIQ",
@@ -275,18 +223,18 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 19,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The roadmap says Service Agent uses Work IQ.",
+      "claim": "The roadmap says the agent uses Work IQ for enterprise knowledge.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Built from A365 platform and natively leverage WorkIQ",
+      "quote": "Built from A365 platform and natively leverage WorkIQ, Service Agent in Microsoft 365 has both the intelligence of customer’s enterprise knowledge and enterprise-grade identity",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 20,
       "where": "What's changing; Scope",
       "type": "record",
       "claim": "The roadmap says a CRM is not a prerequisite.",
@@ -297,21 +245,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Why it matters; Risk assessment: Autonomy",
+      "n": 21,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap says customers can connect a CRM to create a ticket.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "customers can choose to connect to their CRMs to create a ticket or other operations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Why it matters; Risk assessment: Autonomy",
-      "type": "record",
-      "claim": "The roadmap says connected CRMs can support other operations.",
+      "claim": "The roadmap says customers can connect CRMs as tools to create tickets.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We treat CRMs as tools; customers can choose to connect to their CRMs to create a ticket or other operations.",
@@ -319,10 +256,21 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Risk assessment: Autonomy; rationale: risk",
+      "n": 22,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap says Service Agent can connect to various MCP tools.",
+      "claim": "The roadmap says customers can connect CRMs to perform other operations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "customers can choose to connect to their CRMs to create a ticket or other operations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap says the agent can connect to various MCP tools.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Service Agent can connect to various MCP tools",
@@ -330,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Risk assessment: Autonomy",
+      "n": 24,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap allows custom skills and capabilities.",
+      "claim": "The roadmap says custom skills and capabilities can extend the agent.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "you are also allowed to create custom skills and capabilities rather than just use the out of box ones.",
@@ -341,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Risk assessment: Change; Governance guidance",
+      "n": 25,
+      "where": "What's changing, second paragraph",
       "type": "record",
-      "claim": "The roadmap says managers can monitor agent activity.",
+      "claim": "The roadmap says managers can monitor the agent's activity.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Managers can monitor the Service Agent's activities",
@@ -352,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing; Risk assessment: Change; Governance guidance",
+      "n": 26,
+      "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap says managers can drill through to see the agent's reasoning.",
+      "claim": "The roadmap describes drilling through to see the agent's reasoning.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "drill through to see the reasoning (why it answers in this way)",
@@ -363,8 +311,8 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing; Risk assessment: Change; Governance guidance",
+      "n": 27,
+      "where": "What's changing, second paragraph",
       "type": "record",
       "claim": "The roadmap says managers can see performance metrics.",
       "status": "supported",
@@ -374,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 28,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap describes enterprise-grade identity.",
@@ -385,62 +333,249 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "What's changing: documentation paragraph",
-      "type": "behaviour",
-      "claim": "Microsoft Learn documents Public Preview resources, billing and prerequisites for Service Agent.",
+      "n": 29,
+      "where": "What's changing, third and fourth paragraphs",
+      "type": "availability",
+      "claim": "Microsoft Learn documents Public Preview resources, billing and prerequisites for Service Agent while the roadmap remains In development.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
-      "quote": "Sales Development Agent and Service Agent ... All charges are billed consumptively via Copilot Credits: ... All licensing terms apply to Public Preview.",
+      "quote": "| Public Preview availability³ | November 30, 2026 | December 7, 2026 | December 7, 2026 |",
+      "severity": "minor",
+      "fix": "Add to the existing roadmap-versus-Learn paragraph: 'The Microsoft 365 Resources for Agents page lists Service Agent Public Preview availability as December 7, 2026, for Frontier customers; the roadmap still records In development and a December CY2026 preview target.' Use the existing Resources for Agents citation."
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "Learn documents a Dynamics 365 Customer Service assistant that is also a Microsoft 365 Copilot agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/service-agent-overview",
+      "quote": "Service Agent is an AI-powered assistant in Dynamics 365 Customer Service that helps customer service representatives resolve cases by completing supported tasks directly in Copilot Service workspace. ... Service Agent is also a Microsoft 365 Copilot agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not establish how the assisted Customer Service scenarios relate to the roadmap's CRM-optional autonomous capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Service Agent Microsoft 365 Dynamics 365 Customer Service assistant relationship autonomous CRM optional. Read Overview of Service Agent, Service Agent in Microsoft 365 overview, integration and transparency note; none explicitly maps the two experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Public Preview requires administrator activation before approved users can create instances, supporting admin-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps",
+      "quote": "Activation is an administrative governance step that makes Service Agent available for approved users or groups to create instances.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Scope; rationale: impact",
+      "type": "role",
+      "claim": "Administrators select the users or security groups allowed to create Service Agent instances.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps",
+      "quote": "Select the users or security groups that can create Service Agent instances.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "What's changing: documentation paragraph; Open questions",
+      "where": "Why it matters, second paragraph",
       "type": "behaviour",
-      "claim": "Learn describes a Service Agent assistant in Dynamics 365 Customer Service.",
+      "claim": "An authorised user then creates and configures an instance.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/service-agent-overview",
-      "quote": "Service Agent is an AI-powered assistant in Dynamics 365 Customer Service that helps customer service representatives resolve cases by completing supported tasks directly in Copilot Service workspace.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps",
+      "quote": "An authorized user then creates and configures an instance, assigns team members, tests its behavior, and supervises its work.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "What's changing: documentation paragraph; Open questions",
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "That Dynamics 365 assistant is also a Microsoft 365 Copilot agent.",
+      "claim": "Public Preview provides persistent access to the agent's own mailbox.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/service-agent-overview",
-      "quote": "Service Agent is also a Microsoft 365 Copilot agent.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
+      "quote": "Supported agents are equipped with persistent access to their own mailbox, calendar, and OneDrive workspace for file storage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "What's changing: documentation paragraph; Open questions",
-      "type": "absence",
-      "claim": "Documentation does not explicitly establish how the assisted Dynamics 365 scenarios relate to the roadmap's CRM-optional autonomous capability.",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Public Preview provides persistent access to the agent's own calendar.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Service Agent Dynamics 365 assistant relationship Service Agent in Microsoft 365 CRM optional autonomous preview. Read both Service Agent overviews, configure-service-agent, activate-service-agent-microsoft-365-apps and integrate-with-customerservice; no explicit mapping between the designs.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
+      "quote": "Supported agents are equipped with persistent access to their own mailbox, calendar, and OneDrive workspace for file storage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The default state is unknown because Microsoft has not stated what happens on arrival.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps",
-      "quote": "An administrator activates Service Agent and controls who can create instances. An authorized user then creates and configures an instance, assigns team members, tests its behavior, and supervises its work.",
-      "severity": "blocker",
-      "fix": "Set defaultState to 'admin-opt-in'. Replace the first sentence of Why it matters' second paragraph with: 'For Public Preview, an administrator must activate Service Agent and approve who can create instances; an authorized user then creates and configures an instance.' Cite https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps."
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Public Preview provides persistent access to the agent's own OneDrive workspace.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
+      "quote": "Supported agents are equipped with persistent access to their own mailbox, calendar, and OneDrive workspace for file storage.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 38,
+      "where": "Risk assessment: Data exposure; Security & identity",
+      "type": "applicability",
+      "claim": "For Microsoft Entra-integrated knowledge sources, access is granted to the agent's own account through access-granting groups or direct read permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps",
+      "quote": "For sources integrated with Microsoft Entra, add the agent's account to the groups that grant access to the required content, or assign read permissions directly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "For non-Microsoft knowledge sources, use a supported agent account or identity mapping with read permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps",
+      "quote": "For non-Microsoft sources, use the supported method to create an account for the agent or map its identity to an account in that system. Ensure that the account has permission to read the required content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Resources for Agents lists an own account for Service Agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
+      "quote": "| Feature | Autopilot | Sales Development Agent and Service Agent | Copilot Studio |\n| Own account for the agent | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Microsoft Entra Agent ID is required for Public Preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
+      "quote": "the following controls are required for all products above: ... Identity platform: Microsoft Entra Agent ID (provisioned automatically).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft Entra Agent ID is provisioned automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
+      "quote": "Identity platform: Microsoft Entra Agent ID (provisioned automatically).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Managers can configure MCP tool access by requester role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps",
+      "quote": "As a manager, you can control which tools the agent can use based on who makes a request: a Manager, Collaborator, or Customer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Requester-role tool settings do not grant or replace the agent's connected-system permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps",
+      "quote": "They don't assign people to roles or replace the agent's permissions in the connected system. ... Tool settings and policies don't grant these permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure, second bullet",
+      "type": "absence",
+      "claim": "What data leaves the tenant for connected CRMs is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Service Agent Microsoft 365 CRM integration data leaves tenant Dataverse third party data transfer; Service Agent third-party CRM data. Read integration, use, overview and transparency pages; handoff contents are described, but CRM-specific tenant-egress boundaries are not.",
+      "severity": "minor",
+      "fix": "Narrow the sentence to 'Third-party CRM-specific data-transfer details are not yet documented as of December 2026.' This avoids obscuring the documented handoff contents: customer details, a conversation summary and a link to the source email, described at https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent-microsoft-365-apps."
+    },
+    {
+      "n": 46,
+      "where": "summary; Why it matters; Risk assessment: Autonomy & actions; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "An administrator-specific control for limiting the semi/full autonomy mode is not yet documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Service Agent Microsoft 365 administrator semi fully autonomous mode restrict approval settings; Service Agent Microsoft 365 autonomy administrator. Read activation, management, overview, agent actions and transparency pages; manager guardrails, not an admin semi/full switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Change & support",
+      "type": "role",
+      "claim": "Hiring managers and backup managers can review agent interactions in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent-microsoft-365-apps",
+      "quote": "Hiring managers and backup managers can use the Activity tab in Teams to review agent interactions across supported Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "The Teams Activity tab exposes agent interactions for review.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent-microsoft-365-apps",
+      "quote": "Select the Activity tab. ... Review the action, timestamp, and context for each interaction. ... Open an activity to investigate the related inquiry or agent action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Daily email report Key Metrics cover customer-email inquiry volume, handling outcomes, resolution, escalation and response times.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/review-service-agent-daily-reports",
+      "quote": "The report covers customer-email engagements. ... Key Metrics | Inquiry volume, handling outcomes, resolution, escalation, and response-time measurements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The daily report does not summarise every action across Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/review-service-agent-daily-reports",
+      "quote": "It doesn't summarize every action that Service Agent performs across Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "front matter: licensing.model; summary; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Public Preview uses consumption billing in Copilot Credits.",
@@ -451,7 +586,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 52,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "The agent account, email address and persistent Microsoft 365 resource access cost 100 Copilot Credits per agent per month.",
@@ -462,19 +597,19 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 53,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "Agent activity, including tool usage, is billed consumptively in addition.",
+      "claim": "Agent activity is billed consumptively in addition to the recurring resource charge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
-      "quote": "All agent activity is billed consumptively. This includes: ... Any model, context, tools, or runtime usage.",
+      "quote": "All agent activity is billed consumptively.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Cost and licensing",
+      "n": 54,
+      "where": "Cost and licensing, first paragraph",
       "type": "cost",
       "claim": "Consumption billing begins when the product becomes available.",
       "status": "supported",
@@ -484,7 +619,7 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 55,
       "where": "Cost and licensing; Scope",
       "type": "licensing",
       "claim": "Public Preview requires Frontier enrollment.",
@@ -495,21 +630,21 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Cost and licensing",
+      "n": 56,
+      "where": "Cost and licensing, first paragraph",
       "type": "licensing",
-      "claim": "Frontier requires at least one Microsoft 365 Copilot or E7 license in the tenant.",
+      "claim": "The Frontier requirement is at least one Microsoft 365 Copilot or E7 license in the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
       "quote": "Public Preview customers must be enrolled in the Frontier program, which requires the tenant has at least one Microsoft 365 Copilot or E7 license.",
-      "severity": "minor",
-      "fix": "Add: 'The Service Agent activation prerequisites specify at least one Microsoft 365 Copilot licence in the tenant, or an administrator with a Microsoft 365 E7 licence for the current Frontier offer.' Cite https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps, whose prerequisites were read and qualify the E7 route more specifically than the cited resources page."
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 44,
+      "n": 57,
       "where": "front matter: licensing.notes; Cost and licensing; Scope",
       "type": "licensing",
-      "claim": "The accountable user responsible for Service Agent needs consumption billing enabled.",
+      "claim": "The accountable user responsible for Service Agent must have consumption billing enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
       "quote": "Sales Development Agent and Service Agent: The person responsible for the agent (that is, the accountable user to whom the agent is assigned) is required to have consumption billing enabled.",
@@ -517,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 58,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "licensing",
-      "claim": "Additional requirements may apply for general availability.",
+      "claim": "The published licensing terms are for Public Preview and additional requirements may apply at general availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
       "quote": "All licensing terms apply to Public Preview. Additional requirements and Security guidance may apply for Global Availability.",
@@ -528,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Cost and licensing",
+      "n": 59,
+      "where": "Cost and licensing, first paragraph",
       "type": "record",
-      "claim": "The roadmap does not name Agent 365 as a licence prerequisite.",
+      "claim": "The roadmap does not state an Agent 365 licence prerequisite.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Built from A365 platform and natively leverage WorkIQ",
@@ -539,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Cost and licensing: platform paragraph",
+      "n": 60,
+      "where": "Cost and licensing, second paragraph",
       "type": "licensing",
-      "claim": "Microsoft Agent 365 is licensed on a per-user basis.",
+      "claim": "Microsoft Agent 365 is licensed per user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/overview",
       "quote": "Microsoft Agent 365 is licensed on a per-user basis.",
@@ -550,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Cost and licensing: platform paragraph",
+      "n": 61,
+      "where": "Cost and licensing, second paragraph",
       "type": "licensing",
-      "claim": "At least one user must hold a qualifying Agent 365 licence to enable Agent 365.",
+      "claim": "At least one user must have a qualifying Microsoft Agent 365 licence to enable Agent 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-agent-365/overview",
       "quote": "At least one user must be licensed with a qualifying Microsoft Agent 365 license to enable Agent 365.",
@@ -561,260 +696,95 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Cost and licensing: platform paragraph; Open questions",
-      "type": "absence",
-      "claim": "Whether the Agent 365 licence requirement applies to this Agent 365-based Microsoft 365 agent is unconfirmed.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/entra/fundamentals/licensing#microsoft-entra-agent-id",
-      "quote": "Microsoft Agent 365 enables agents to operate across Microsoft 365 services and enterprise workflows, which requires a Microsoft Agent 365 license for each user.",
-      "severity": "blocker",
-      "fix": "Remove 'Whether that applies to this agent is unconfirmed.' and the corresponding 'does the agent need a Microsoft Agent 365 licence?' part of Open questions. Microsoft Entra licensing states the requirement for Agent 365 agents operating across Microsoft 365 services; do not treat this platform-wide requirement as wholly undocumented."
-    },
-    {
-      "n": 50,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Public Preview gives Service Agent persistent access to its own mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
-      "quote": "Supported agents are equipped with persistent access to their own mailbox, calendar, and OneDrive workspace for file storage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Public Preview gives Service Agent persistent access to its own calendar.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
-      "quote": "Supported agents are equipped with persistent access to their own mailbox, calendar, and OneDrive workspace for file storage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Public Preview gives Service Agent persistent access to its own OneDrive workspace.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
-      "quote": "Supported agents are equipped with persistent access to their own mailbox, calendar, and OneDrive workspace for file storage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Risk assessment: Security & identity; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "Public Preview requires Microsoft Entra Agent ID.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
-      "quote": "the following controls are required for all products above: ... Identity platform: Microsoft Entra Agent ID (provisioned automatically).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Risk assessment: Data exposure; Security & identity",
-      "type": "absence",
-      "claim": "Feature-specific permissions for additional connected knowledge sources are undocumented.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps",
-      "quote": "For sources integrated with Microsoft Entra, add the agent's account to the groups that grant access to the required content, or assign read permissions directly.",
-      "severity": "blocker",
-      "fix": "Replace this absence in both risk bullets with: 'For connected knowledge sources, grant access to the agent's own identity: use access-granting groups or direct read permissions for Microsoft Entra-integrated sources; for non-Microsoft sources, use a supported agent account or identity mapping with read permission.' Cite https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps."
-    },
-    {
-      "n": 55,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "Feature-specific permissions for connected tools remain undocumented.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps",
-      "quote": "As a manager, you can control which tools the agent can use based on who makes a request: a Manager, Collaborator, or Customer. ... They don't ... replace the agent's permissions in the connected system.",
-      "severity": "blocker",
-      "fix": "Replace the tool-permissions absence with: 'Managers can configure MCP tool access by requester role; these settings do not grant or replace the agent's permissions in connected systems.' Cite https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps. Narrow the corresponding Open question to permission details for a particular third-party integration rather than claiming no feature-specific permission model is documented."
-    },
-    {
-      "n": 56,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "The exact data sent out of the tenant to third-party CRM systems is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Service Agent in Microsoft 365\" data third-party outside. Read the M365 overview, transparency note, onboarding and Customer Service integration, plus configure-service-agent. These describe boundaries and integration controls, not the exact payload sent to each third-party CRM.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Why it matters; Risk assessment: Autonomy; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "An administrator-specific switch limiting the roadmap's semi/full autonomy mode is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Service Agent in Microsoft 365\" administrator autonomy approval. Read onboarding, Manage Service Agent, transparency note and agent-actions. Activation, manager approval settings and role-based tools are documented; no administrator-specific semi/full mode switch is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "summary; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not documented an autonomy setting specific to Service Agent in Microsoft 365.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps",
-      "quote": "Configure approval requirements, follow-up timing, the maximum number of follow-ups, and other operational guardrails that are available to your instance.",
-      "severity": "blocker",
-      "fix": "Replace the general autonomy-settings absence in the summary, Governance controls and risk rationale with: 'Manager-configured approval requirements are documented for Public Preview; an administrator-specific semi/full mode switch is not yet documented as of December 2026.' Cite https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps."
-    },
-    {
-      "n": 59,
-      "where": "Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not documented feature-specific escalation-rule configuration.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps",
-      "quote": "Under Escalation rules, specify when the agent should escalate instead of drafting a normal response. Triggers can include keywords, low confidence, missing knowledge, sensitive topics, or customer sentiment.",
-      "severity": "blocker",
-      "fix": "Replace the escalation-setting absence with: 'During Public Preview onboarding, the manager configures Escalation rules to specify when the agent should escalate instead of drafting a normal response.' Cite https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps, and remove the claim that escalation settings remain undocumented from the risk rationale."
-    },
-    {
-      "n": 60,
-      "where": "Risk assessment: Change & support; Governance guidance: After rollout; Open questions",
-      "type": "absence",
-      "claim": "Where managers can review Service Agent activity is not documented.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent-microsoft-365-apps#monitor-activity-in-teams",
-      "quote": "Hiring managers and backup managers can use the Activity tab in Teams to review agent interactions across supported Microsoft 365 apps.",
-      "severity": "blocker",
-      "fix": "Replace the activity-view absence in Risk assessment with: 'Hiring managers and backup managers review interactions on the Activity tab in Teams.' Cite https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent-microsoft-365-apps. Do not imply this view shows an undocumented reasoning drill-through."
-    },
-    {
-      "n": 61,
-      "where": "Scope",
-      "type": "role",
-      "claim": "AI Administrator has tenant-wide governance authority for agents in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "The AI Administrator and Global Administrator roles have tenant-wide visibility and governance authority",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 62,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Global Administrator has tenant-wide governance authority for agents in the Microsoft 365 admin center.",
+      "where": "Cost and licensing, final paragraph",
+      "type": "cost",
+      "claim": "Consumptively billed agent activity includes tool usage.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
-      "quote": "The AI Administrator and Global Administrator roles have tenant-wide visibility and governance authority",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
+      "quote": "All agent activity is billed consumptively. This includes: ... Any model, context, tools, or runtime usage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Who can hire the planned capability is not published.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps",
-      "quote": "Activation is an administrative governance step that makes Service Agent available for approved users or groups to create instances.",
-      "severity": "blocker",
-      "fix": "Replace the hiring-role absence with: 'For Public Preview, administrators approve the users or security groups that can create Service Agent instances.' Cite https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps."
+      "where": "Scope, second paragraph",
+      "type": "role",
+      "claim": "AI Administrator has tenant-wide agent governance authority in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
+      "quote": "The AI Administrator and Global Administrator roles have tenant-wide visibility and governance authority",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 64,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Feature-specific configuration roles are not published.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/service-agent-microsoft-365-apps-overview",
-      "quote": "Hiring manager: Creates, configures, and supervises the agent. ... Backup manager: Performs the hiring manager's responsibilities when the hiring manager is unavailable.",
-      "severity": "blocker",
-      "fix": "Replace the configuration-role absence with: 'For Public Preview, the hiring manager creates, configures and supervises the agent; the backup manager covers these responsibilities when the hiring manager is unavailable.' Cite https://learn.microsoft.com/dynamics365/customer-service/administer/service-agent-microsoft-365-apps-overview."
+      "where": "Scope, second paragraph",
+      "type": "role",
+      "claim": "Global Administrator has tenant-wide agent governance authority in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-roles-perms",
+      "quote": "The AI Administrator and Global Administrator roles have tenant-wide visibility and governance authority",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 65,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The tenant-wide blocking control is Microsoft 365 admin center > Agents > All agents > select an agent > Block.",
+      "where": "Scope, second paragraph",
+      "type": "role",
+      "claim": "The hiring manager creates, configures and supervises the preview agent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Select Agents > All agents. ... select an agent from the list of agents. ... immediately under the agent's name, select Block or Unblock.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/service-agent-microsoft-365-apps-overview",
+      "quote": "Hiring manager: Creates, configures, and supervises the agent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks the package representing an agent across the organisation.",
+      "where": "Scope, second paragraph",
+      "type": "role",
+      "claim": "The backup manager performs the hiring manager's responsibilities when the hiring manager is unavailable.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
-      "severity": "minor",
-      "fix": "Add 'Agent 365 Package Management API overview' at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview to sources with kind 'learn'. Its text, read in this run, states that a package represents an agent or tool and that blocking a package prevents its usage across the organisation. Keep the printed call unchanged."
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/service-agent-microsoft-365-apps-overview",
+      "quote": "Backup manager: Performs the hiring manager's responsibilities when the hiring manager is unavailable.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 67,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The Block action applies to the selected agent.",
+      "where": "Governance controls; rationale: risk",
+      "type": "role",
+      "claim": "Managers can configure approval requirements during Public Preview onboarding.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "These actions apply to the selected agent.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps",
+      "quote": "Configure approval requirements, follow-up timing, the maximum number of follow-ups, and other operational guardrails that are available to your instance.",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "controls[0].note; Governance controls",
+      "where": "Governance controls, first paragraph",
       "type": "behaviour",
-      "claim": "Agent blocking does not necessarily revoke connected-service permissions or credentials.",
+      "claim": "Escalation rules specify when the preview agent should escalate instead of drafting a normal response.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
-      "quote": "Agent approval or blocking doesn't necessarily grant or revoke connected-service permissions or credentials.",
+      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps",
+      "quote": "Under Escalation rules, specify when the agent should escalate instead of drafting a normal response.",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "controls[0].note; Governance controls",
-      "type": "availability",
-      "claim": "The Graph block API is beta.",
+      "where": "Governance controls, first paragraph",
+      "type": "applicability",
+      "claim": "Public Preview requires Microsoft Execution Containers (MXC).",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
+      "quote": "the following controls are required for all products above: ... Isolated runtime environment: Microsoft Execution Containers (MXC).",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
-      "where": "controls[0].note; Governance controls",
-      "type": "licensing",
-      "claim": "The Graph block API requires a Microsoft Agent 365 licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Governance controls: Public Preview prerequisites",
-      "type": "applicability",
-      "claim": "Public Preview requires the MXC isolated runtime, called Microsoft local containers in the briefing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
-      "quote": "the following controls are required for all products above: ... Isolated runtime environment: Microsoft Execution Containers (MXC).",
-      "severity": "minor",
-      "fix": "Replace 'Microsoft local containers (MXC)' with 'Microsoft Execution Containers (MXC)' in Governance controls."
-    },
-    {
-      "n": 72,
       "where": "Governance controls; rationale: risk",
       "type": "applicability",
       "claim": "Public Preview requires Microsoft 365 audit logs.",
@@ -825,8 +795,8 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Governance controls",
+      "n": 71,
+      "where": "Governance controls, first paragraph",
       "type": "applicability",
       "claim": "Public Preview requires Agent 365 cost management.",
       "status": "supported",
@@ -836,8 +806,74 @@
       "fix": null
     },
     {
+      "n": 72,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Agents > All agents > select an agent > Block reaches organisation-wide blocking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a package to prevent its usage across the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 74,
-      "where": "Governance controls: final paragraph",
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Block action applies to the selected agent in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "These actions apply to the selected agent. ... Block and unblock | Restrict access to an agent across the organization, preventing any user from using it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Blocking does not necessarily revoke connected-service permissions or credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Agent approval or blocking doesn't necessarily grant or revoke connected-service permissions or credentials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Graph block API is beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[0].note; Governance controls",
+      "type": "licensing",
+      "claim": "The Graph block API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance controls, second paragraph",
       "type": "applicability",
       "claim": "Agent 365 documents tenant-wide control of plugins, skills, connectors and Microsoft MCP servers accessible to Copilot and Microsoft-platform agents.",
       "status": "supported",
@@ -847,87 +883,43 @@
       "fix": null
     },
     {
-      "n": 75,
-      "where": "Governance controls: final paragraph; Governance guidance: Before rollout",
-      "type": "absence",
-      "claim": "Connection-specific setup for this capability remains undocumented.",
-      "status": "contradicted",
+      "n": 79,
+      "where": "Governance controls, second paragraph",
+      "type": "behaviour",
+      "claim": "Service Agent connects to Dynamics 365 Customer Service through the Dataverse MCP server.",
+      "status": "supported",
       "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/integrate-with-customerservice",
       "quote": "Service Agent connects to Dynamics 365 through the Dataverse Model Context Protocol (MCP) server.",
-      "severity": "blocker",
-      "fix": "Replace the broad connection-setup absence with: 'Microsoft documents Service Agent's Dynamics 365 Customer Service connection through the Dataverse MCP server.' Cite https://learn.microsoft.com/dynamics365/customer-service/administer/integrate-with-customerservice. Remove 'once Microsoft documents how this agent uses them' from the checklist's MCP-approval advice, since onboarding now documents tool use and administrator approval."
-    },
-    {
-      "n": 76,
-      "where": "rationale: impact",
-      "type": "absence",
-      "claim": "Microsoft has not said who gets Service Agent.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps",
-      "quote": "After activation, Service Agent is available to the approved audience in Teams and the Microsoft 365 Copilot agent store.",
-      "severity": "minor",
-      "fix": "Replace 'Microsoft has not said who gets it.' with 'For Public Preview, administrators select the users or security groups that can create instances.' Cite https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps."
-    },
-    {
-      "n": 77,
-      "where": "Governance guidance: After rollout; Governance controls table",
-      "type": "consistency",
-      "claim": "The checklist tells readers to review activity and performance views, but the controls table contains only the blocking control.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Review the activity, reasoning and performance views the roadmap describes once they are documented. ... Whether an agent is blocked for the whole organisation",
-      "severity": "minor",
-      "fix": "The After rollout checklist step 'Review the activity, reasoning and performance views' has no corresponding monitoring row in the controls table. Remove that checklist step; the corrected monitoring description can remain in Risk assessment. Do not add a control row as part of this correction."
-    },
-    {
-      "n": 78,
-      "where": "Risk assessment: Change & support; Governance guidance: After rollout; Open questions",
-      "type": "absence",
-      "claim": "Where managers can review Service Agent performance metrics is not documented.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/dynamics365/customer-service/use/review-service-agent-daily-reports",
-      "quote": "Key Metrics | Inquiry volume, handling outcomes, resolution, escalation, and response-time measurements.",
-      "severity": "blocker",
-      "fix": "Replace the metrics-view absence with: 'The daily email report includes Key Metrics for customer-email inquiry volume, handling outcomes, resolution, escalation and response times; it does not summarize every action across Microsoft 365.' Cite https://learn.microsoft.com/dynamics365/customer-service/use/review-service-agent-daily-reports."
-    },
-    {
-      "n": 79,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "The location of the roadmap's reasoning drill-through view is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Service Agent in Microsoft 365\" reasoning audit. Read both overviews, transparency note, onboarding, Manage Service Agent, daily reports and the Teams Activity search excerpt. These document activity and metrics, not a named reasoning drill-through view.",
       "severity": null,
       "fix": null
     },
     {
       "n": 80,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Public Preview gives Service Agent its own account.",
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The variable cost rating follows the standard because Public Preview is metered in Copilot Credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
-      "quote": "Microsoft 365 Resources for Agents equips supported agents with their own identity (agent account), email address, and secured Microsoft 365 resources to work across supported Microsoft 365 experiences.",
+      "quote": "All charges are billed consumptively via Copilot Credits",
       "severity": null,
       "fix": null
     },
     {
       "n": 81,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Microsoft Entra Agent ID is provisioned automatically.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-resources-for-agents",
-      "quote": "Identity platform: Microsoft Entra Agent ID (provisioned automatically).",
-      "severity": null,
-      "fix": null
+      "where": "Governance guidance: Before rollout and At rollout",
+      "type": "consistency",
+      "claim": "The checklist names MCP approval, autonomy mode, escalation testing and registry ownership checks that are not represented by the sole blocking control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Decide who will approve connecting any MCP tools. ... Start any preview with the semi-autonomous mode ... Check the agent appears ... record who owns it. ... Test escalation to a person ... Table: Whether an agent is blocked for the whole organisation.",
+      "severity": "minor",
+      "fix": "The MCP approval, autonomy-mode, registry ownership and escalation-test checklist steps have no corresponding table rows. Remove those checklist bullets to reconcile the checklist with the existing table; do not add control rows during this correction."
     }
   ],
   "precheck": {
-    "at": "2026-12-07T02:13:44.026Z",
+    "at": "2026-12-07T03:55:32.375Z",
     "summary": {
-      "links": 8,
+      "links": 14,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
@@ -973,6 +965,36 @@
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/dynamics365/customer-service/administer/activate-service-agent-microsoft-365-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/dynamics365/customer-service/administer/service-agent-microsoft-365-apps-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/dynamics365/customer-service/use/use-service-agent-microsoft-365-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/dynamics365/customer-service/use/review-service-agent-daily-reports",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/dynamics365/customer-service/administer/integrate-with-customerservice",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
         "ok": true,
         "status": 200
       }
@@ -1044,6 +1066,12 @@
     {
       "date": "2026-12-06",
       "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
+      "status": "held",
       "version": 3,
       "model": "gpt-6.1-sol"
     }

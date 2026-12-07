@@ -46,6 +46,9 @@ sources:
   - title: "Work with Microsoft Entra B2B guests in Viva Engage communities"
     url: "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/azure-ad-b2b-guests-viva-engage"
     kind: "learn"
+  - title: "Limits in Viva Engage for Microsoft 365"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/limits-viva-engage"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 532722"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=532722"
     kind: "roadmap"
@@ -99,19 +102,23 @@ changes:
     note: "New briefing: community membership management in Teams for iOS and Android, with the communities in Teams setting and the group membership controls."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected: removed the claim that community admins previously needed a desktop or browser, narrowed the autonomy statement, completed the Make Admin path and cited the Viva Engage limits page."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 55
+  claims: 67
+  confirmed: 66
   unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "cb3a9b03ea7f07a9f41689c611ff8962"
+  contradicted: 0
+  attempts: 0
+  hash: "5e398b8b713ac28f78c6d4afe1ec53a3"
 ---
 
 ## What's changing
@@ -124,7 +131,7 @@ The roadmap item lists the feature as Launched and General Availability, with a 
 
 ## Why it matters
 
-Community admins no longer need a desktop or browser to change who belongs to a community. That helps frontline and mobile-first organisations whose community admins work mainly from phones. The permission belongs to the existing community admin role. Learn already lists it among that role's rights.
+Community admins can manage membership from Teams on iOS and Android. That helps frontline and mobile-first organisations whose community admins work mainly from phones. The permission belongs to the existing community admin role. Learn already lists it among that role's rights.
 
 The communities experience in Teams is on by default, so community admins who use Teams on iOS or Android will see these options without any admin action. For most tenants the only work is to tell community admins and to know where to check membership centrally. Expect a few support questions where the Learn pages and the roadmap item describe the release differently.
 
@@ -138,7 +145,7 @@ The communities experience in Teams is on by default, so community admins who us
 - No new role. Learn's Viva Engage roles page lists adding and removing members as a community admin permission. Engage admins assign community admins, and anyone who creates a community becomes its admin automatically.
 
 **Autonomy & actions**
-- No change. Every membership change is made by a person who holds the community admin role.
+- This change adds a manual membership-management surface for community admins.
 
 **Change & support**
 - The Learn pages and the roadmap item disagree about whether communities in Teams is generally available. That can confuse helpdesk staff who check the documentation.
@@ -190,7 +197,7 @@ The communities experience in Teams is on by default, so community admins who us
 
 At the time of writing (December 2026), the only Teams-side control documented on Microsoft Learn is the **communities in Teams** setting. It turns off the whole communities experience in Teams, not membership management alone. The Teams page offers this setting under the global settings and under custom policies for users and groups. The PowerShell reference describes it as tenant-wide.
 
-Community membership and community admins follow the connected Microsoft 365 group. The Graph overview says that adding a user as a group owner makes them an admin of the community. It also says the Viva Engage API in Graph is supported only for networks in native mode. In the Microsoft 365 admin center, only an Exchange administrator, Groups administrator or user administrator can change group membership. Community admins can also assign other community admins from the community page in Viva Engage (Settings > Manage Members and Admins).
+Community membership and community admins follow the connected Microsoft 365 group. The Graph overview says that adding a user as a group owner makes them an admin of the community. It also says the Viva Engage API in Graph is supported only for networks in native mode. In the Microsoft 365 admin center, only an Exchange administrator, Groups administrator or user administrator can change group membership. Community admins can also assign other community admins from the community page in Viva Engage (community page > Settings > Manage Members and Admins > user > Make Admin).
 
 ## Open questions
 
@@ -205,14 +212,10 @@ cost: None. Microsoft Learn lists a Microsoft 365 licence, a Teams licence and a
 impact: Low. Only community admins see the new options. Members notice only when an admin adds or removes them.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Community admins previously needed a desktop or browser to change community membership. | Found: Searched: 'Viva Engage Teams iOS Android membership community admin previously web desktop only'; opened setup, teams-viva-experiences and eac-key-admin-roles-permissions. None states the prior desktop-or-browser-only restriction. | Fix: Replace 'Community admins no longer need a desktop or browser to change who belongs to a community' with 'Community admins can manage membership from Teams on iOS and Android.'
-- [contradicted, blocker] Risk assessment: Autonomy & actions / behaviour: Every membership change is made by a person who holds the community admin role. | Found: When a user's Microsoft Entra attributes update in your organization, dynamic groups automatically update. Existing Engage groups that are connected to Microsoft 365 can be set up as dynamic groups. | Fix: Replace 'Every membership change is made by a person who holds the community admin role' with 'This change adds a manual membership-management surface for community admins.' This narrows the statement to the roadmap feature without denying existing automatic or central-admin changes. | Source: https://learn.microsoft.com/viva/engage/manage-viva-engage-groups/create-a-dynamic-group
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/groups/{groupId}/members/$ref adds a connected community member. | Found: Add members to a community | POST /groups/{groupId}/members/$ref | When new members are added to a group, the associated membership of the community is automatically updated. | Fix: Keep the call. Add to controls[1].note: 'The POST request body uses @odata.id to identify the user to add.' This property is documented at https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0
-- [supported, minor] controls[2].api; Governance controls table / command: POST /v1.0/groups/{groupId}/owners/$ref adds a community admin through connected group ownership. | Found: Add a community admin | POST /groups/{groupId}/owners/$ref | When a user is added as a group owner, they automatically become an admin of the associated community. | Fix: Keep the call. Add to controls[2].note: 'The POST request body uses @odata.id to identify the user to add as owner.' This property is documented at https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0
-- [supported, minor] Scope: Who / role: Each community can have up to 100 community admins. | Found: Number of admins per community | 100 per community. | Fix: Keep the limit and add https://learn.microsoft.com/office365/servicedescriptions/limits-viva-engage to sources; the roles page instead says community admins can assign up to 100 other community admins. | Source: https://learn.microsoft.com/office365/servicedescriptions/limits-viva-engage#viva-engage-community-limits
-- [supported, minor] Governance controls / admin-path: Community admins can assign other community admins from the Viva Engage community page using Settings > Manage Members and Admins. | Found: On the community page, select Settings icon > Manage Members and Admins. Choose a user and select either Make Admin or Revoke Admin. | Fix: Replace the parenthetical path with 'community page > Settings > Manage Members and Admins > user > Make Admin'. The existing path reaches the right page but stops before the assigning control. | Source: https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions
+- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/groups/{groupId}/members/$ref adds a member to the connected group and its community. | Found: POST https://graph.microsoft.com/v1.0/groups/{group-id}/members/$ref; When using the POST /groups/{group-id}/members/$ref syntax, supply a JSON object that contains an @odata.id property with a reference by ID to a supported group member object type. | Fix: Keep the call unchanged. Add 'The request body sets @odata.id to the user reference.' to controls[1].note and its rendered note, and cite https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0 in sources. | Source: https://learn.microsoft.com/graph/api/group-post-members?view=graph-rest-1.0
+- [supported, minor] controls[2].api; Governance controls table / command: POST /v1.0/groups/{groupId}/owners/$ref adds a user as group owner and community admin. | Found: POST https://graph.microsoft.com/v1.0/groups/{id}/owners/$ref; In the request body, supply a JSON representation with the @odata.id of a user or servicePrincipal object to be added | Fix: Keep the call unchanged. Add 'The request body sets @odata.id to the user reference.' to controls[2].note and its rendered note, and cite https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0 in sources. | Source: https://learn.microsoft.com/graph/api/group-post-owners?view=graph-rest-1.0
+- [unsupported, minor] rationale: impact / behaviour: Members notice the change only when an admin adds or removes them. | Found: Searched: Viva Engage Teams community admins add remove members notifications members notice membership management; read teams-viva-experiences, administrator roles, Graph overview and connected-groups documentation; none establishes this exclusive effect on members. | Fix: Remove 'Members notice only when an admin adds or removes them.' from the impact rationale; keep the low rating and the supported sentence 'Only community admins see the new options.'
 -->

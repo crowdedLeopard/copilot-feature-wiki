@@ -5,10 +5,10 @@
   "title": "Auto-labeling: which files and emails get a sensitivity label without a user choosing it?",
   "status": "held",
   "date": "2026-12-07",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 2,
+  "attempts": 3,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -17,355 +17,25 @@
     "reason": "failed",
     "since": "2026-12-06",
     "reasons": [
-      "4 blocking findings (claims 1, 7, 9, 63)"
+      "1 blocking finding (claim 91)"
     ]
   },
   "counts": {
-    "claims": 112,
-    "confirmed": 108,
+    "claims": 125,
+    "confirmed": 124,
     "unconfirmed": 0,
-    "contradicted": 4,
-    "blocker": 4,
+    "contradicted": 1,
+    "blocker": 1,
     "major": 0,
-    "minor": 0
+    "minor": 2
   },
-  "summary": "Hold: three policy-creation paths omit the required template choice, so administrators cannot follow them as written. The licensing list also omits Microsoft's requirement to assign the standard/Plan 1 license alongside premium/P2 sensitivity-labeling licenses. The documented commands, simulation requirements and principal limits are supported.",
+  "summary": "The licensing, PowerShell commands and product behavior are supported by Microsoft documentation. The route to scheduling automatic activation skips the common-versus-advanced rules choice in the creation wizard; it needs that choice before administrators can follow the route reliably.",
   "claims": [
     {
       "n": 1,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "The printed creation path reaches the label and location choices for a service-side apply-label policy.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "For the page Choose info you want this label applied to: Select one of the categories, such as Financial, and then select a corresponding regulation, such as Canadian Financial Data.",
-      "severity": "blocker",
-      "fix": "Replace the path in front matter and the rendered table with 'Solutions > Information Protection > Policies > Auto-labeling policies > + Create auto-labeling policy > Automatically apply label only > Choose info you want this label applied to > Custom > Custom policy > Choose a label to auto-apply > Assign admin units > Choose locations where you want to apply the label'. The template choice is mandatory; names and Next buttons may be omitted. Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically."
-    },
-    {
-      "n": 2,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "New-AutoSensitivityLabelPolicy -Name <AutoLabelingPolicyName> -SharePointLocation <SharePointSiteLocation> -ApplySensitivityLabel <Label> -Mode TestWithoutNotifications creates a SharePoint policy with the selected label in test mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "New-AutoSensitivityLabelPolicy -Name <AutoLabelingPolicyName> -SharePointLocation \"<SharePointSiteLocation>\" -ApplySensitivityLabel <Label> -Mode TestWithoutNotifications",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Solutions > Information Protection > Policies > Auto-labeling policies > policy > Turn on policy is the portal route to enforce a simulated policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "When you're ready to run the policy without simulation, select the Turn on policy option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "Set-AutoSensitivityLabelPolicy -Identity <policy> -Mode Enable enables policy actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
-      "quote": "The Mode parameter specifies the action and notification level of the auto-labeling policy. Valid values are: ... Enable: The policy is enabled for actions and notifications.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "Solutions > Information Protection > Policies > Auto-labeling policies > policy > Edit policy > Choose locations where you want to apply the label reaches an apply-label policy's SharePoint location settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "For policy in the Simulation section, select the Edit policy option at the top of the page, from either tab.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "Set-AutoSensitivityLabelPolicy -Identity <policy> -AddSharePointLocation <site URL> adds a SharePoint site to a policy's included locations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
-      "quote": "The AddSharePointLocation parameter specifies the SharePoint sites to add to the list of included sites when you aren't using the value All for the SharePointLocation parameter. You identify the site by its URL value.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "controls[3].ui",
-      "type": "admin-path",
-      "claim": "The printed creation path reaches Additional label settings > Emails only to override lower-priority manually applied email labels.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "Or, select Custom > Custom policy if the templates don't meet your requirements. Select Next.",
-      "severity": "blocker",
-      "fix": "Replace the path in front matter and the rendered table with 'Solutions > Information Protection > Policies > Auto-labeling policies > + Create auto-labeling policy > Automatically apply label only > Choose info you want this label applied to > Custom > Custom policy > Choose a label to auto-apply > Assign admin units > Choose locations where you want to apply the label > Set up common or advanced rules > Common rules > Additional label settings > Emails only'. Configure the rule fields during the wizard; these fields and Next buttons are not path steps. Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically."
-    },
-    {
-      "n": 8,
-      "where": "controls[3].api",
-      "type": "command",
-      "claim": "Set-AutoSensitivityLabelPolicy -Identity <policy> -OverwriteLabel $true enables replacement of manually applied labels on Exchange email.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
-      "quote": "The OverwriteLabel parameter specifies whether to overwrite a manual label. Valid values are: ... $true: Overwrite the manual label. ... This parameter works only on Exchange locations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "controls[4].ui",
-      "type": "admin-path",
-      "claim": "The printed creation path reaches the simulation page where an administrator can schedule automatic activation.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "Or, select Custom > Custom policy if the templates don't meet your requirements. Select Next.",
-      "severity": "blocker",
-      "fix": "Replace the path in front matter and the rendered table with 'Solutions > Information Protection > Policies > Auto-labeling policies > + Create auto-labeling policy > Automatically apply label only > Choose info you want this label applied to > Custom > Custom policy > Choose a label to auto-apply > Assign admin units > Choose locations where you want to apply the label > Set up common or advanced rules > Common rules > Additional label settings > Decide if you want to test out the policy now or later > Run policy in simulation mode'. Retain the note that the page offers automatic activation after 7 days without edits. Source: https://learn.microsoft.com/purview/apply-sensitivity-label-automatically."
-    },
-    {
-      "n": 10,
-      "where": "controls[4].api",
-      "type": "command",
-      "claim": "Set-AutoSensitivityLabelPolicy -Identity <policy> -AutoEnableAfter <dd.hh:mm:ss> -StartSimulation $true schedules automatic activation after an unmodified simulation period.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
-      "quote": "To specify a value, enter it as a time span: dd.hh:mm:ss where dd = days, hh = hours, mm = minutes, and ss = seconds. ... You must use this parameter with the -StartSimulation parameter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "controls[5].ui",
-      "type": "admin-path",
-      "claim": "Solutions > Information Protection > Sensitivity labels > label > Edit label > Auto-labeling for files and emails reaches client-side labeling conditions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
-      "quote": "To edit an existing label, select it, and then select the Edit label icon. ... This action starts the Edit sensitivity label configuration, which lets you change all the label settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "controls[5].api",
-      "type": "command",
-      "claim": "Set-Label -Identity <label> -Conditions <MultiValuedProperty> configures client-side automatic labeling conditions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label?view=exchange-ps",
-      "quote": "The Conditions parameter is used for automatic labeling of files and email for data in use. ... Type: MultiValuedProperty",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[0].note",
-      "type": "command",
-      "claim": "The auto-labeling policy cmdlets run in Security & Compliance PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
-      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "controls[0].note",
-      "type": "command",
-      "claim": "New-AutoSensitivityLabelRule adds rules to auto-labeling policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "For an existing auto-labeling policy, this command creates a new policy rule to detect the sensitive information type of U.S. social security number (SSN)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[0].note",
-      "type": "command",
-      "claim": "OneDriveLocation substitutes for SharePointLocation when creating a OneDrive policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "For a OneDrive location, use the OneDriveLocation parameter, instead.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[1].note",
-      "type": "role",
-      "claim": "Turning a policy from Ready to turn on to On requires Compliance Administrator or Compliance Data Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "Turning a policy from Ready to turn on to On requires Compliance Administrator or Compliance Data Administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "A policy must complete at least one simulation before applying or removing labels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "You can't automatically label documents and emails, or remove labels, until your policy has run at least one simulation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[2].note",
-      "type": "behaviour",
-      "claim": "The portal supports up to 1,000 explicitly selected SharePoint sites per policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "For the SharePoint location, you can explicitly select up to 1,000 individual sites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[2].note",
-      "type": "command",
-      "claim": "PowerShell can attach a SharePoint adaptive scope to target more than 1,000 sites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "To target more than 1,000 SharePoint sites, associate an existing SharePoint adaptive scope with the policy by using the -SharePointAdaptiveScopes parameter",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[3].note",
-      "type": "default",
-      "claim": "Manual-label overwriting is off by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
-      "quote": "$false: Don't overwrite the manual label. This value is the default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[3].note",
-      "type": "applicability",
-      "claim": "OverwriteLabel works only on Exchange locations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
-      "quote": "This parameter works only on Exchange locations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[4].note",
-      "type": "behaviour",
-      "claim": "The portal offers automatic policy activation after 7 days without edits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "Then decide whether to automatically turn on the policy if it's not edited for 7 days",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[4].note",
-      "type": "behaviour",
-      "claim": "The minimum AutoEnableAfter interval is 1 hour.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
-      "quote": "A valid value is between 1 hour and 25 days.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[4].note",
-      "type": "behaviour",
-      "claim": "The maximum AutoEnableAfter interval is 25 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
-      "quote": "A valid value is between 1 hour and 25 days.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[4].note",
-      "type": "command",
-      "claim": "Setting AutoEnableAfter to $null clears the automatic activation schedule.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
-      "quote": "To clear an existing AutoEnableAfter schedule that's associated with a policy, use the value $null.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[4].note",
-      "type": "behaviour",
-      "claim": "The automatic activation schedule must be explicitly set again after each policy edit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
-      "quote": "You need to explicitly set this parameter after each policy edit to keep or reset the automatic turn on timeline.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[5].note",
-      "type": "behaviour",
-      "claim": "Users can accept or reject client-side automatic or recommended labels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "But in both cases, the user decides whether to accept or reject the label, to help ensure the correct labeling of content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[5].note",
-      "type": "applicability",
-      "claim": "Conditions configures automatic labeling for files and email for data in use, rather than a service-side policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label?view=exchange-ps",
-      "quote": "The Conditions parameter is used for automatic labeling of files and email for data in use.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[5].note; Open questions",
-      "type": "absence",
-      "claim": "The Set-Label reference does not explain the value structure for Conditions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Set-Label\" \"Conditions\" value structure; read Conditions and searched the full Set-Label reference for Conditions, recommend, autoapply and autolabel. It gives the purpose and MultiValuedProperty type, not a value structure.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[5].note; Open questions",
-      "type": "absence",
-      "claim": "The Set-Label reference does not explain an apply-versus-recommend parameter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Set-Label\" \"Conditions\" \"recommend\"; read the Set-Label syntax and searched the full reference for recommend, autoapply, autolabel and Conditions. No documented apply-versus-recommend selector was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
       "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Microsoft Purview can automatically apply sensitivity labels to files and emails matching administrator-defined conditions.",
+      "claim": "Auto-labeling automatically assigns sensitivity labels to files and emails when data matches administrator-specified conditions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "When you create a sensitivity label, you can automatically assign that label to Microsoft 365 items such as files and emails when the data matches conditions that you specify.",
@@ -373,32 +43,32 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What it is: definition",
+      "n": 2,
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "Sensitive information types can supply automatic labeling conditions.",
+      "claim": "Auto-labeling conditions can use sensitive information types.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "As you move through the configuration, you see the Auto-labeling for files and emails page where you can choose from a list of sensitive info types or trainable classifiers",
+      "quote": "The rules use conditions that include sensitive information types, trainable classifiers, sharing options, and other conditions:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "What it is: definition",
+      "n": 3,
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "Trainable classifiers can supply automatic labeling conditions.",
+      "claim": "Auto-labeling conditions can use trainable classifiers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "The rules use conditions that include sensitive information types, trainable classifiers, sharing options, and other conditions",
+      "quote": "The rules use conditions that include sensitive information types, trainable classifiers, sharing options, and other conditions:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What it is: definition",
+      "n": 4,
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "Automatic labeling removes the need to rely on users to classify all content correctly.",
+      "claim": "Auto-labeling removes the need to rely on users to classify all content correctly.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "You don't need to rely on users to classify all content correctly.",
@@ -406,43 +76,32 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What it is: methods",
+      "n": 5,
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "Microsoft documents complementary client-side and service-side labeling methods.",
+      "claim": "Microsoft documents two complementary automatic labeling methods for Microsoft 365.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "Use the following table to help you identify the differences in behavior for the two complementary automatic labeling methods",
+      "quote": "Use the following table to help you identify the differences in behavior for the two complementary automatic labeling methods:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "What it is: comparison table, client-side location",
+      "n": 6,
+      "where": "What it is: comparison table",
       "type": "admin-path",
-      "claim": "Client-side labeling is configured on the label's Auto-labeling for files and emails page.",
+      "claim": "Client-side labeling is configured in the sensitivity label on Auto-labeling for files and emails.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "The auto-labeling settings for Office apps are available when you create or edit a sensitivity label. ... you see the Auto-labeling for files and emails page",
+      "quote": "The auto-labeling settings for Office apps are available when you create or edit a sensitivity label. ... As you move through the configuration, you see the Auto-labeling for files and emails page",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "What it is: comparison table, service-side location",
-      "type": "admin-path",
-      "claim": "Service-side policies are configured under Auto-labeling policies in the Microsoft Purview portal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "Sign in to the Microsoft Purview portal > Solutions > Information Protection > Policies > Auto-labeling policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What it is: comparison table, client-side content",
+      "n": 7,
+      "where": "What it is: comparison table",
       "type": "applicability",
-      "claim": "Client-side labeling covers documents being edited and emails being composed in Word, Excel, PowerPoint and Outlook.",
+      "claim": "Client-side labeling acts on documents being edited and emails being composed in Word, Excel, PowerPoint and Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Client-side labeling when users edit documents or compose (also reply or forward) emails: Use a label that's configured for auto-labeling for files and emails (includes Word, Excel, PowerPoint, and Outlook).",
@@ -450,10 +109,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "summary; What it is: comparison table, service-side content",
+      "n": 8,
+      "where": "summary; What it is: comparison table",
       "type": "applicability",
-      "claim": "Service-side labeling covers files saved in SharePoint and OneDrive.",
+      "claim": "Service-side labeling acts on saved SharePoint files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Service-side labeling when content is already saved (in SharePoint or OneDrive) or emailed (processed by Exchange Online): Use an auto-labeling policy.",
@@ -461,10 +120,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "summary; What it is: comparison table, service-side content",
+      "n": 9,
+      "where": "summary; What it is: comparison table",
       "type": "applicability",
-      "claim": "Service-side labeling covers email processed by Exchange Online.",
+      "claim": "Service-side labeling acts on saved OneDrive files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Service-side labeling when content is already saved (in SharePoint or OneDrive) or emailed (processed by Exchange Online): Use an auto-labeling policy.",
@@ -472,10 +131,21 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "What it is: comparison table, client-side involvement",
+      "n": 10,
+      "where": "summary; What it is: comparison table",
+      "type": "applicability",
+      "claim": "Service-side labeling acts on email processed by Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "Service-side labeling when content is already saved (in SharePoint or OneDrive) or emailed (processed by Exchange Online): Use an auto-labeling policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What it is: comparison table",
       "type": "behaviour",
-      "claim": "Client-side labeling can apply or recommend a label.",
+      "claim": "Client-side labeling supports automatically applying a label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "This method supports recommending a label to users, as well as automatically applying a label.",
@@ -483,10 +153,32 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "What it is: comparison table, service-side involvement",
+      "n": 12,
+      "where": "What it is: comparison table; What to check",
       "type": "behaviour",
-      "claim": "Users do not interact with the service-side labeling process.",
+      "claim": "Client-side labeling supports recommending a label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "This method supports recommending a label to users, as well as automatically applying a label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is: comparison table; controls[5].note",
+      "type": "behaviour",
+      "claim": "With client-side labeling, the user can accept or reject the label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "But in both cases, the user decides whether to accept or reject the label, to help ensure the correct labeling of content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is: comparison table",
+      "type": "behaviour",
+      "claim": "The user does not interact with the service-side labeling process.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Because the user doesn't interact with the labeling process, auto-labeling policies don't support recommended labeling",
@@ -494,10 +186,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "What it is: comparison table, service-side involvement",
+      "n": 15,
+      "where": "What it is: comparison table",
       "type": "behaviour",
-      "claim": "Service-side policies do not support recommended labeling.",
+      "claim": "Service-side auto-labeling policies do not support recommended labeling.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "auto-labeling policies don't support recommended labeling",
@@ -505,8 +197,8 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "What it is: comparison table, testing",
+      "n": 16,
+      "where": "What it is: comparison table",
       "type": "behaviour",
       "claim": "Client-side labeling has no simulation mode.",
       "status": "supported",
@@ -516,10 +208,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "What it is: comparison table, testing",
+      "n": 17,
+      "where": "What it is: comparison table",
       "type": "behaviour",
-      "claim": "Microsoft 365 service-side policies support simulation mode.",
+      "claim": "Microsoft 365 service-side auto-labeling policies support simulation mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Simulation mode is supported for auto-labeling policies and woven into the workflow.",
@@ -527,10 +219,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "What it is: policy structure",
+      "n": 18,
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "A policy selects the sensitivity label it will apply.",
+      "claim": "An auto-labeling policy specifies the label to apply.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "For the Choose a label to auto-apply page: Select + Choose a label, select and add a label from the Choose a sensitivity label pane",
@@ -538,10 +230,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "What it is: policy structure",
+      "n": 19,
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "A policy selects the locations it covers.",
+      "claim": "An auto-labeling policy specifies the locations it covers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "For the page Choose locations where you want to apply the label: Select and specify locations for Exchange, SharePoint, and OneDrive.",
@@ -549,10 +241,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "What it is: policy structure",
+      "n": 20,
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "Policy rules contain conditions.",
+      "claim": "Auto-labeling policy rules use conditions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Depending on your previous choices, you'll now have an opportunity to create new rules by using conditions and exceptions.",
@@ -560,10 +252,10 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "What it is: policy structure",
+      "n": 21,
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "Policy rules support exceptions.",
+      "claim": "Auto-labeling policy rules use exceptions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Depending on your previous choices, you'll now have an opportunity to create new rules by using conditions and exceptions.",
@@ -571,10 +263,21 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "What it is: simulation definition",
+      "n": 22,
+      "where": "What it is; controls[1].note",
       "type": "behaviour",
-      "claim": "Simulation reports policy matches without applying or removing labels.",
+      "claim": "The Microsoft 365 policy must complete at least one simulation before automatically applying or removing labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "You can't automatically label documents and emails, or remove labels, until your policy has run at least one simulation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Simulation evaluates and logs matches without applying or removing labels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Simulation is designed to evaluate and log matches without applying (or removing) labels.",
@@ -582,10 +285,10 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "What it is: policy operation",
+      "n": 24,
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "Activated policies run continuously until deleted.",
+      "claim": "Turned-on auto-labeling policies run continuously until deleted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Auto-labeling policies run continuously until they're deleted.",
@@ -593,10 +296,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "What it is: policy operation",
+      "n": 25,
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "New and modified files are included under current policy settings.",
+      "claim": "New files are included under current policy settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "For example, new and modified files will be included with the current policy settings.",
@@ -604,21 +307,32 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "What it is: removal policy",
-      "type": "applicability",
-      "claim": "The Microsoft 365 removal-policy workflow supports SharePoint and OneDrive, not Exchange.",
+      "n": 26,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Modified files are included under current policy settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "For the page Choose locations where you want to remove the label: Select and specify locations for SharePoint and OneDrive.",
+      "quote": "For example, new and modified files will be included with the current policy settings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "What it is: library defaults",
+      "n": 27,
+      "where": "What it is",
+      "type": "applicability",
+      "claim": "Among the Microsoft 365 workloads described, automatic label removal is available for SharePoint and OneDrive, not Exchange.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "For the Choose locations where you want to remove the label page: Select and specify locations for SharePoint and OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What it is",
       "type": "behaviour",
-      "claim": "A separate policy type applies SharePoint document library default labels to existing files.",
+      "claim": "A separate auto-labeling policy type applies SharePoint library default labels to eligible existing files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "create an auto-labeling policy that applies the default sensitivity label from each selected SharePoint document library to eligible existing files at rest.",
@@ -626,8 +340,8 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "What it is: library defaults",
+      "n": 29,
+      "where": "What it is",
       "type": "behaviour",
       "claim": "The library-default policy type does not inspect file content to choose a label.",
       "status": "supported",
@@ -637,21 +351,21 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "What it is: default replacement",
+      "n": 30,
+      "where": "What it is",
       "type": "default",
       "claim": "By default, automatic labeling does not replace a manually applied label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "When content has been manually labeled, that label won't be replaced by automatic labeling.",
+      "quote": "Default behavior whether automatic labeling will override an existing label: ... When content has been manually labeled, that label won't be replaced by automatic labeling.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "What it is: default replacement",
-      "type": "default",
-      "claim": "Replacing an automatically applied label requires a higher-priority label.",
+      "n": 31,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Replacing an automatically applied label requires the replacing label to have higher priority.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Automatic labeling will replace a lower priority sensitivity label that was automatically applied, but not a higher priority label.",
@@ -659,32 +373,32 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Why it matters",
+      "n": 32,
+      "where": "summary; Why it matters",
       "type": "behaviour",
-      "claim": "Service-side automatic labeling can change labels at scale without users opening the files.",
+      "claim": "Service-side policies label at scale without users opening the files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "They're available across your organization from the moment you turn a policy on, which makes them suitable for labeling at scale.",
+      "quote": "They're available across your organization from the moment you turn a policy on, which makes them suitable for labeling at scale. Because the user doesn't interact with the labeling process",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 33,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Sensitivity labels can apply encryption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "If the labels apply encryption: ... When the auto-labeling policy includes locations for SharePoint or OneDrive, the label must be configured for the Assign permissions now setting",
+      "quote": "If the labels apply encryption:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 34,
       "where": "Why it matters; Risks and limits: Encryption",
       "type": "behaviour",
-      "claim": "Removing a label that applies encryption also removes that encryption.",
+      "claim": "Automatically removing an encrypting label also removes its encryption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "If you choose to remove a label that applies encryption, encryption is automatically removed with the label.",
@@ -692,21 +406,21 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 35,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft warns that enforced policy results can differ from simulation.",
+      "claim": "Microsoft warns that enforced results can differ from simulation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "Simulation results can differ from what happens when the policy is turned on",
+      "quote": "Simulation results can differ from what happens when the policy is turned on:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 36,
       "where": "Why it matters; What to check",
       "type": "default",
-      "claim": "Some new customers are offered automatically configured default client-side and service-side auto-labeling settings.",
+      "claim": "Microsoft offers some new customers automatic configuration of default client-side and service-side auto-labeling settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "For some new customers, we're offering the automatic configuration of default auto-labeling settings for both client-side labeling and service-side labeling.",
@@ -714,18 +428,84 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Cost and licensing: Client and service-side",
-      "type": "licensing",
-      "claim": "The listed Microsoft 365 E5/A5/G5, Microsoft Purview Suite/GOV/FLW, Microsoft Defender + Purview Suite FLW, Microsoft 365 E5 Information Protection and Governance, and Office 365 E5/A5/G5 plans include client and service-side automatic sensitivity labeling.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "A standard/Plan 1 license must be assigned in addition to the premium/P2 license for users to have access to sensitivity labeling for Information Protection for Office 365 and AIP, even if the premium licenses/Plan 2 are assigned.",
-      "severity": "blocker",
-      "fix": "Add this qualification to the licensing paragraph: 'A standard/Plan 1 license must be assigned in addition to the premium/P2 license for sensitivity labeling for Information Protection for Office 365 and AIP, even when the premium/Plan 2 license is assigned.' This is the qualification directly below the cited feature matrix."
+      "n": 37,
+      "where": "Why it matters; What to check",
+      "type": "behaviour",
+      "claim": "A simulated policy can be scheduled to turn itself on without further review.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
+      "quote": "The AutoEnableAfter parameter allows you to automatically turn on the policy after a set time period in simulation with no modifications to the policy.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 64,
+      "n": 38,
+      "where": "Cost and licensing: Client and service-side automatic sensitivity labeling",
+      "type": "licensing",
+      "claim": "Microsoft 365 E5/A5/G5 includes client-side and service-side automatic sensitivity labeling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5/A5/G5 ... | Client and service-side automatic sensitivity labeling | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Client and service-side automatic sensitivity labeling",
+      "type": "licensing",
+      "claim": "Microsoft Purview Suite/GOV/FLW includes client-side and service-side automatic sensitivity labeling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft Purview Suite/GOV/FLW ... | Client and service-side automatic sensitivity labeling | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Client and service-side automatic sensitivity labeling",
+      "type": "licensing",
+      "claim": "Microsoft Defender + Purview Suite FLW includes client-side and service-side automatic sensitivity labeling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft Defender + Purview Suite FLW ... | Client and service-side automatic sensitivity labeling | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Client and service-side automatic sensitivity labeling",
+      "type": "licensing",
+      "claim": "Microsoft 365 E5 Information Protection and Governance includes client-side and service-side automatic sensitivity labeling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Microsoft 365 E5 Information Protection and Governance | Office 365 E5/A5/G5 | ... | Client and service-side automatic sensitivity labeling | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Client and service-side automatic sensitivity labeling",
+      "type": "licensing",
+      "claim": "Office 365 E5/A5/G5 includes client-side and service-side automatic sensitivity labeling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Office 365 E5/A5/G5 | ... | Client and service-side automatic sensitivity labeling | Included | Included |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Standard licence as well as premium",
+      "type": "licensing",
+      "claim": "Sensitivity labeling for Information Protection for Office 365 and AIP needs an assigned standard/Plan 1 licence as well as premium/P2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "A standard/Plan 1 license must be assigned in addition to the premium/P2 license for users to have access to sensitivity labeling for Information Protection for Office 365 and AIP, even if the premium licenses/Plan 2 are assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
       "where": "Cost and licensing: Client-side only",
       "type": "licensing",
       "claim": "Enterprise Mobility + Security E5/A5/G5 includes client-side automatic labeling only.",
@@ -736,10 +516,10 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 45,
       "where": "Cost and licensing: Client-side only",
       "type": "licensing",
-      "claim": "Client-only entitlements do not establish service-side entitlement.",
+      "claim": "A client-only entitlement does not establish service-side entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Client-only entitlements don't establish service-side entitlement.",
@@ -747,10 +527,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 46,
       "where": "Cost and licensing: E3 and Business Premium",
       "type": "licensing",
-      "claim": "E3 and Business Premium manual labeling entitlement does not include automatic labeling.",
+      "claim": "E3 or Business Premium manual labeling entitlement does not include automatic labeling.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "You have E3 or Business Premium. Manual labeling entitlement doesn't include automatic labeling.",
@@ -758,10 +538,10 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 47,
       "where": "Cost and licensing: Who needs a licence",
       "type": "licensing",
-      "claim": "Owners of shared locations need the required license when the feature is used there.",
+      "claim": "Owners of shared locations need the required licence when the feature is used there.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Users with owner or member roles need the required licenses when the feature is used there.",
@@ -769,10 +549,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 48,
       "where": "Cost and licensing: Who needs a licence",
       "type": "licensing",
-      "claim": "Members of shared locations need the required license when the feature is used there.",
+      "claim": "Members of shared locations need the required licence when the feature is used there.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Users with owner or member roles need the required licenses when the feature is used there.",
@@ -780,10 +560,10 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 49,
       "where": "Cost and licensing: Who needs a licence",
       "type": "licensing",
-      "claim": "Visitors and view-only users do not need a license for this shared-location benefit.",
+      "claim": "Visitors do not need a licence for the shared-location benefit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Users with visitor or view-only roles don't need a license for that benefit.",
@@ -791,7 +571,18 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 50,
+      "where": "Cost and licensing: Who needs a licence",
+      "type": "licensing",
+      "claim": "View-only users do not need a licence for the shared-location benefit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "Users with visitor or view-only roles don't need a license for that benefit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "Cost and licensing: Outside Microsoft 365",
       "type": "cost",
       "claim": "Purview uses per-user licensing for Microsoft 365 sources.",
@@ -802,10 +593,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 52,
       "where": "Cost and licensing: Outside Microsoft 365",
       "type": "cost",
-      "claim": "Purview uses pay-as-you-go billing for non-Microsoft 365 data sources.",
+      "claim": "Purview uses pay-as-you-go billing for non-Microsoft 365 sources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "Pay-as-you-go model for non-Microsoft 365 data sources and certain other capabilities",
@@ -813,10 +604,10 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 53,
       "where": "Cost and licensing: Outside Microsoft 365",
       "type": "applicability",
-      "claim": "Azure SQL assets can be covered by Information Protection auto-labeling policies.",
+      "claim": "Azure SQL DB tables can be protected by Information Protection auto-labeling policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "| Azure | SQL DB | Table | Protection policy and auto-labeling policy from Microsoft Purview Information Protection |",
@@ -824,10 +615,10 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 54,
       "where": "Cost and licensing: Outside Microsoft 365",
       "type": "applicability",
-      "claim": "Azure Blob assets can be covered by Information Protection auto-labeling policies.",
+      "claim": "Azure Blob files or resource sets can be protected by Information Protection auto-labeling policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "| Azure | Blob | File or resource set | Protection policy and auto-labeling policy from Microsoft Purview Information Protection |",
@@ -835,10 +626,10 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 55,
       "where": "Cost and licensing: Outside Microsoft 365",
       "type": "applicability",
-      "claim": "Azure Data Lake assets can be covered by Information Protection auto-labeling policies.",
+      "claim": "Azure Data Lake files or resource sets can be protected by Information Protection auto-labeling policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "| Azure | ADLS | File or resource set | Protection policy and auto-labeling policy from Microsoft Purview Information Protection |",
@@ -846,10 +637,10 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 56,
       "where": "Cost and licensing: Outside Microsoft 365",
       "type": "cost",
-      "claim": "The non-Microsoft 365 Information Protection asset meter charges for each day a policy covers an asset.",
+      "claim": "The asset meter charges for each day a policy covers an asset.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "You're charged for each day that a policy covers an asset.",
@@ -857,10 +648,10 @@
       "fix": null
     },
     {
-      "n": 76,
+      "n": 57,
       "where": "Cost and licensing: Outside Microsoft 365",
       "type": "cost",
-      "claim": "Pay-as-you-go billing requires an active Azure subscription associated with the Microsoft 365 tenant.",
+      "claim": "Pay-as-you-go billing requires associating the Microsoft 365 tenant with an active Azure subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "The billing mechanisms are Azure based, so you must associate your Microsoft 365 tenant with an active Azure subscription.",
@@ -868,8 +659,8 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "Risks and limits: Missing prerequisites",
+      "n": 58,
+      "where": "Risks and limits: Missing prerequisites fail silently",
       "type": "behaviour",
       "claim": "Missing a pre-flight prerequisite typically leaves a policy running without labeling files and without a portal error.",
       "status": "supported",
@@ -879,8 +670,8 @@
       "fix": null
     },
     {
-      "n": 78,
-      "where": "Risks and limits: Missing prerequisites",
+      "n": 59,
+      "where": "Risks and limits: Missing prerequisites fail silently",
       "type": "applicability",
       "claim": "Microsoft 365 auditing must be turned on for simulation.",
       "status": "supported",
@@ -890,10 +681,10 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "Risks and limits: Missing prerequisites",
+      "n": 60,
+      "where": "Risks and limits: Missing prerequisites fail silently",
       "type": "applicability",
-      "claim": "Sensitivity labels must be enabled for Office files in SharePoint and OneDrive before policies label files there.",
+      "claim": "Sensitivity labels must be enabled for Office files in SharePoint and OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Sensitivity labels are enabled for Office files in SharePoint and OneDrive. Required before any label can be applied to files in those locations.",
@@ -901,10 +692,10 @@
       "fix": null
     },
     {
-      "n": 80,
-      "where": "Risks and limits: Missing prerequisites",
+      "n": 61,
+      "where": "Risks and limits: Missing prerequisites fail silently",
       "type": "behaviour",
-      "claim": "A parent label must not be selected for automatic application.",
+      "claim": "A parent label cannot be applied to content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Parent labels (labels that have sublabels) can't be applied to content. If you select one, the policy will run but nothing will be labeled.",
@@ -912,10 +703,10 @@
       "fix": null
     },
     {
-      "n": 81,
-      "where": "Risks and limits: Simulation",
+      "n": 62,
+      "where": "Risks and limits: Simulation isn't silent and isn't final",
       "type": "behaviour",
-      "claim": "Alert policies on auto-labeling or sensitive-information-type activity still fire during simulation.",
+      "claim": "Auto-labeling or sensitive-information-type activity alert policies can fire during simulation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "If a Microsoft Purview alert policy is configured on auto-labeling or sensitive-information-type activity, matches surfaced during simulation trigger those alerts.",
@@ -923,10 +714,10 @@
       "fix": null
     },
     {
-      "n": 82,
-      "where": "Risks and limits: Simulation",
+      "n": 63,
+      "where": "Risks and limits: Simulation isn't silent and isn't final",
       "type": "behaviour",
-      "claim": "A simulation can take 12 hours to complete.",
+      "claim": "Simulation can take 12 hours to complete.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Run the policy in simulation mode, which can take 12 hours to complete.",
@@ -934,10 +725,10 @@
       "fix": null
     },
     {
-      "n": 83,
-      "where": "Risks and limits: Simulation",
+      "n": 64,
+      "where": "Risks and limits: Simulation isn't silent and isn't final",
       "type": "behaviour",
-      "claim": "Simulation shows one policy's result rather than resolving all active policies together.",
+      "claim": "Simulation shows one policy's result at a time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Simulation shows the result of a single policy.",
@@ -945,10 +736,10 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "Risks and limits: Simulation",
+      "n": 65,
+      "where": "Risks and limits: Simulation isn't silent and isn't final",
       "type": "behaviour",
-      "claim": "A matching active apply-label policy wins over a conflicting remove-label policy.",
+      "claim": "When matching apply-label and remove-label policies conflict, applying a label wins.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "If another auto-labeling policy has conditions that match the same files and applies a label, the label-apply wins over the label-remove even when the policy applies a different label than the label selected for removal.",
@@ -956,10 +747,10 @@
       "fix": null
     },
     {
-      "n": 85,
+      "n": 66,
       "where": "Risks and limits: Throughput and size limits",
       "type": "behaviour",
-      "claim": "The aggregate tenant-wide ceiling is 500,000 automatically labeled SharePoint and OneDrive files per day.",
+      "claim": "The aggregate maximum is 500,000 automatically labeled SharePoint and OneDrive files per tenant per day.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "The absolute maximum throughput is 500,000 automatically labeled SharePoint and OneDrive files per tenant per day, in aggregate across all auto-labeling policies.",
@@ -967,10 +758,10 @@
       "fix": null
     },
     {
-      "n": 86,
+      "n": 67,
       "where": "Risks and limits: Throughput and size limits",
       "type": "behaviour",
-      "claim": "The throughput ceiling is not a guaranteed processing rate.",
+      "claim": "The throughput ceiling is not a guaranteed daily rate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "This ceiling isn't a guaranteed or consistently expected daily processing rate; actual throughput can be lower.",
@@ -978,10 +769,10 @@
       "fix": null
     },
     {
-      "n": 87,
+      "n": 68,
       "where": "Risks and limits: Throughput and size limits",
       "type": "behaviour",
-      "claim": "A tenant supports at most 100 auto-labeling policies.",
+      "claim": "The tenant limit is 100 auto-labeling policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Maximum of 100 auto-labeling policies per tenant.",
@@ -989,21 +780,32 @@
       "fix": null
     },
     {
-      "n": 88,
-      "where": "Risks and limits: Throughput and size limits",
+      "n": 69,
+      "where": "Risks and limits: Throughput and size limits; controls[2].note",
       "type": "behaviour",
-      "claim": "The portal supports up to 100 explicitly selected OneDrive users or groups per policy.",
+      "claim": "The portal limit is 1,000 explicitly selected SharePoint sites per policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "In the portal, each policy can target ... up to 100 explicitly included or excluded OneDrive individual users or groups.",
+      "quote": "In the portal, each policy can target up to 1,000 explicitly included or excluded SharePoint sites",
       "severity": null,
       "fix": null
     },
     {
-      "n": 89,
+      "n": 70,
       "where": "Risks and limits: Throughput and size limits",
       "type": "behaviour",
-      "claim": "A simulation matching more than 20,000,000 files cannot be activated until its scope or rules are narrowed and simulation rerun.",
+      "claim": "The portal limit is 100 explicitly selected OneDrive users or groups per policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "up to 100 explicitly included or excluded OneDrive individual users or groups. If you keep the default configuration of All, this configuration is exempt from these maximums.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risks and limits: Throughput and size limits",
+      "type": "behaviour",
+      "claim": "A simulation matching more than 20,000,000 files cannot be activated until the policy matches fewer files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Simulation mode supports up to 20,000,000 matched files. If more than this number of files are matched from an auto-labeling policy, you can't turn on the policy to apply the labels.",
@@ -1011,10 +813,21 @@
       "fix": null
     },
     {
-      "n": 90,
+      "n": 72,
+      "where": "Risks and limits: Throughput and size limits; controls[2].note",
+      "type": "command",
+      "claim": "PowerShell can attach a SharePoint adaptive scope to target more than 1,000 SharePoint sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "To target more than 1,000 SharePoint sites, associate an existing SharePoint adaptive scope with the policy by using the -SharePointAdaptiveScopes parameter",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
       "where": "Risks and limits: Encryption",
-      "type": "behaviour",
-      "claim": "An encrypting label used for SharePoint or OneDrive must use Assign permissions now.",
+      "type": "applicability",
+      "claim": "An encrypting label for a SharePoint or OneDrive policy must use Assign permissions now.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "When the auto-labeling policy includes locations for SharePoint or OneDrive, the label must be configured for the Assign permissions now setting",
@@ -1022,10 +835,10 @@
       "fix": null
     },
     {
-      "n": 91,
+      "n": 74,
       "where": "Risks and limits: Encryption",
-      "type": "behaviour",
-      "claim": "User access to content expires must be Never for an encrypting label used by a SharePoint or OneDrive policy.",
+      "type": "applicability",
+      "claim": "User access to content expires must be Never for an encrypting SharePoint or OneDrive policy label.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "User access to content expires must be set to Never.",
@@ -1033,10 +846,10 @@
       "fix": null
     },
     {
-      "n": 92,
+      "n": 75,
       "where": "Risks and limits: Encryption",
       "type": "behaviour",
-      "claim": "The account that last modified an auto-labeled SharePoint or OneDrive file becomes its Rights Management issuer and owner when encryption is applied.",
+      "claim": "The account that last modified an encrypted file is the Rights Management issuer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "When the label applies encryption, the Rights Management issuer and Rights Management owner is the account that last modified the file.",
@@ -1044,10 +857,21 @@
       "fix": null
     },
     {
-      "n": 93,
+      "n": 76,
+      "where": "Risks and limits: Encryption",
+      "type": "behaviour",
+      "claim": "The account that last modified an encrypted file is the Rights Management owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "When the label applies encryption, the Rights Management issuer and Rights Management owner is the account that last modified the file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
       "where": "Risks and limits: Visual markings",
       "type": "behaviour",
-      "claim": "Service-side auto-labeling policies do not apply label-configured headers, footers or watermarks to documents.",
+      "claim": "Service-side auto-labeling policies do not apply configured headers, footers or watermarks to documents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "If the labels you select are configured to use visual markings (headers, footers, watermarks), these markings aren't applied to documents when you use auto-labeling.",
@@ -1055,10 +879,10 @@
       "fix": null
     },
     {
-      "n": 94,
+      "n": 78,
       "where": "Risks and limits: Exchange reach",
       "type": "applicability",
-      "claim": "Exchange policies do not label email at rest in mailboxes.",
+      "claim": "Exchange auto-labeling policies do not label email at rest in mailboxes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "For Exchange, it doesn't include emails at rest (mailboxes).",
@@ -1066,10 +890,10 @@
       "fix": null
     },
     {
-      "n": 95,
+      "n": 79,
       "where": "Risks and limits: Exchange reach",
       "type": "behaviour",
-      "claim": "Replacing All included with specific Exchange users or groups exempts email sent from outside the organization.",
+      "claim": "Changing Exchange scope from All included to specific users or groups exempts externally sent email.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "If you change the default of All included and instead, choose specific users or groups, email sent from outside your organization will be exempt from the policy.",
@@ -1077,10 +901,10 @@
       "fix": null
     },
     {
-      "n": 96,
+      "n": 80,
       "where": "Risks and limits: Edits reset the timeline",
       "type": "command",
-      "claim": "PowerShell policy edits require restarting simulation.",
+      "claim": "Policy edits require restarting simulation with StartSimulation $true in PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
       "quote": "$true: Restart the simulation for updated results. Any edits to an auto-labeling policy require restarting the simulation by using this value.",
@@ -1088,10 +912,21 @@
       "fix": null
     },
     {
-      "n": 97,
+      "n": 81,
+      "where": "Risks and limits: Edits reset the timeline; controls[4].note",
+      "type": "command",
+      "claim": "AutoEnableAfter must be explicitly set again after each edit to retain or reset automatic activation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
+      "quote": "You need to explicitly set this parameter after each policy edit to keep or reset the automatic turn on timeline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
       "where": "Risks and limits: Region",
       "type": "availability",
-      "claim": "The Auto-labeling page is not visible where the backend Azure dependency is unsupported.",
+      "claim": "The Auto-labeling page is not visible where the tenant cannot support its backend Azure dependency.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Auto-labeling isn't currently available in all regions because of a backend Azure dependency. If your tenant can't support this functionality, the Auto-labeling page isn't visible in the Microsoft Purview portal.",
@@ -1099,10 +934,285 @@
       "fix": null
     },
     {
+      "n": 83,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The printed Purview creation route reaches the label and location settings for a custom apply-label policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "select Custom > Custom policy ... For the Choose a label to auto-apply page ... For the page Assign admin units ... For the page Choose locations where you want to apply the label",
+      "severity": "minor",
+      "fix": "Use 'Solutions > Information Protection > Policies > Auto-labeling policies > + Create auto-labeling policy > Automatically apply label only > Choose info you want this label applied to > Custom > Custom policy > Choose a label to auto-apply > Assign admin units > Choose locations where you want to apply the label'. The omitted navigation heading, wizard heading and scope-selection page are minor omissions under the verification standard."
+    },
+    {
+      "n": 84,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "New-AutoSensitivityLabelPolicy with Name, SharePointLocation, ApplySensitivityLabel and Mode TestWithoutNotifications creates the specified SharePoint labeling policy in test mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "New-AutoSensitivityLabelPolicy -Name <AutoLabelingPolicyName> -SharePointLocation \"<SharePointSiteLocation>\" -ApplySensitivityLabel <Label> -Mode TestWithoutNotifications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Solutions > Information Protection > Policies > Auto-labeling policies > policy > Turn on policy enables enforcement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "Sign in to the Microsoft Purview portal > Solutions > Information Protection > Policies > Auto-labeling policies. ... When you're ready to run the policy without simulation, select the Turn on policy option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-AutoSensitivityLabelPolicy -Identity <policy> -Mode Enable enables policy actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
+      "quote": "The Identity parameter specifies the auto-labeling policy that you want to modify. ... Enable: The policy is enabled for actions and notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Solutions > Information Protection > Policies > Auto-labeling policies > policy > Edit policy > Choose locations where you want to apply the label reaches SharePoint scope configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "For policy in the Simulation section, select the Edit policy option at the top of the page, from either tab. ... For the page Choose locations where you want to apply the label: Select and specify locations for Exchange, SharePoint, and OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-AutoSensitivityLabelPolicy -Identity <policy> -AddSharePointLocation <site URL> adds a SharePoint site to a policy's explicitly included sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
+      "quote": "The AddSharePointLocation parameter specifies the SharePoint sites to add to the list of included sites when you aren't using the value All for the SharePointLocation parameter. You identify the site by its URL value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The printed custom-policy route through Common rules and Additional label settings reaches Emails only for replacing lower-priority manually applied email labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "For the Set up common or advanced rules page: Keep the default of Common rules ... Specify optional configurations on the Additional label settings page: ... Emails only ... Use this setting to override manually labeled emails with a higher priority label",
+      "severity": "minor",
+      "fix": "Use 'Solutions > Information Protection > Policies > Auto-labeling policies > + Create auto-labeling policy > Automatically apply label only > Choose info you want this label applied to > Custom > Custom policy > Choose a label to auto-apply > Assign admin units > Choose locations where you want to apply the label > Set up common or advanced rules > Common rules > Additional label settings > Emails only'. The note correctly describes the omitted label and scope pages, but the route should print them."
+    },
+    {
+      "n": 90,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Set-AutoSensitivityLabelPolicy -Identity <policy> -OverwriteLabel $true enables replacement of manually applied Exchange labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
+      "quote": "The OverwriteLabel parameter specifies whether to overwrite a manual label. ... $true: Overwrite the manual label. ... This parameter works only on Exchange locations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "The printed creation route goes from Custom > Custom policy directly to Decide if you want to test out the policy now or later > Run policy in simulation mode.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "For the Set up common or advanced rules page: Keep the default of Common rules ... If you need different rules per location ... select Advanced rules. Then select Next.",
+      "severity": "blocker",
+      "fix": "Replace the route with 'Solutions > Information Protection > Policies > Auto-labeling policies > + Create auto-labeling policy > Automatically apply label only > Choose info you want this label applied to > Custom > Custom policy > Choose a label to auto-apply > Assign admin units > Choose locations where you want to apply the label > Set up common or advanced rules > Common rules > Additional label settings > Decide if you want to test out the policy now or later > Run policy in simulation mode'. The common-versus-advanced rules choice determines the subsequent wizard workflow and cannot be skipped."
+    },
+    {
+      "n": 92,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "Set-AutoSensitivityLabelPolicy -Identity <policy> -AutoEnableAfter <dd.hh:mm:ss> -StartSimulation $true schedules automatic activation after unmodified simulation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
+      "quote": "The AutoEnableAfter parameter allows you to automatically turn on the policy after a set time period in simulation with no modifications to the policy. ... You must use this parameter with the -StartSimulation parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "controls[5].ui",
+      "type": "admin-path",
+      "claim": "Solutions > Information Protection > Sensitivity labels > label > Edit label > Auto-labeling for files and emails reaches client-side auto-labeling conditions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-sensitivity-labels",
+      "quote": "Sign in to the Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels ... To edit an existing label, select it, and then select the Edit label icon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "controls[5].api",
+      "type": "command",
+      "claim": "Set-Label -Identity <label> -Conditions <MultiValuedProperty> configures automatic labeling for files and email in use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-label?view=exchange-ps",
+      "quote": "The Conditions parameter is used for automatic labeling of files and email for data in use. ... | Type: | MultiValuedProperty |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "controls[0].note",
+      "type": "admin-path",
+      "claim": "Custom policy is selected on Choose info you want this label applied to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "For the page Choose info you want this label applied to: ... Or, select Custom > Custom policy if the templates don't meet your requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
+      "where": "controls[0].note; controls[3].note",
+      "type": "admin-path",
+      "claim": "The apply-label wizard places the label and Assign admin units pages before locations, and locations before rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "3. For the Choose a label to auto-apply page ... 4. For the page Assign admin units ... 5. For the page Choose locations where you want to apply the label ... 6. For the Set up common or advanced rules page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 97,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "New-AutoSensitivityLabelRule creates rules for an existing auto-labeling policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "New-AutoSensitivityLabelRule -Policy <AutoLabelingPolicyName> -Name <AutoLabelingRuleName> ... For an existing auto-labeling policy, this command creates a new policy rule",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 98,
-      "where": "Governance controls: simulation permissions",
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "OneDriveLocation is used instead of SharePointLocation to create a OneDrive policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "This command creates an auto-labeling policy for a SharePoint site that you specify. For a OneDrive location, use the OneDriveLocation parameter, instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 99,
+      "where": "controls[1].note; Governance controls",
       "type": "role",
-      "claim": "Viewing file or email contents during simulation requires Data Classification Content Viewer.",
+      "claim": "Turning a policy from Ready to turn on to On requires Compliance Administrator or Compliance Data Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "Turning a policy from Ready to turn on to On requires Compliance Administrator or Compliance Data Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 100,
+      "where": "controls[3].note",
+      "type": "default",
+      "claim": "OverwriteLabel is off by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
+      "quote": "$false: Don't overwrite the manual label. This value is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 101,
+      "where": "controls[3].note",
+      "type": "applicability",
+      "claim": "OverwriteLabel works only on Exchange locations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
+      "quote": "This parameter works only on Exchange locations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 102,
+      "where": "controls[4].note",
+      "type": "admin-path",
+      "claim": "The test-now-or-later page is the last wizard page before Summary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "9. For the Decide if you want to test out the policy now or later page ... 10. For the Summary page: Review the configuration of your auto-labeling policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 103,
+      "where": "controls[4].note",
+      "type": "behaviour",
+      "claim": "The portal offers automatic activation after seven days without edits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "Then decide whether to automatically turn on the policy if it's not edited for 7 days:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 104,
+      "where": "controls[4].note",
+      "type": "command",
+      "claim": "AutoEnableAfter accepts a time span from one hour to 25 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
+      "quote": "To specify a value, enter it as a time span: dd.hh:mm:ss where dd = days, hh = hours, mm = minutes, and ss = seconds. ... A valid value is between 1 hour and 25 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 105,
+      "where": "controls[4].note; What to check",
+      "type": "command",
+      "claim": "Setting AutoEnableAfter to $null clears the automatic activation schedule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
+      "quote": "To clear an existing AutoEnableAfter schedule that's associated with a policy, use the value $null.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 106,
+      "where": "controls[5].note; Open questions",
+      "type": "absence",
+      "claim": "The Set-Label reference does not explain the Conditions value structure.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Set-Label Conditions automatic labeling condition value structure apply recommend parameter'; opened Set-Label, searched Conditions, LabelActions, Settings and its syntax. Conditions gives its purpose and MultiValuedProperty type, but no condition-value structure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 107,
+      "where": "controls[5].note; Open questions",
+      "type": "absence",
+      "claim": "The Set-Label reference does not explain which parameter selects applying versus recommending a label.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Set-Label Conditions automatic labeling condition value structure apply recommend parameter'; opened and searched Set-Label for recommend, automatic, Conditions, LabelActions and Settings. No apply-versus-recommend parameter is explained there.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 108,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Viewing file or email contents in simulation's source view requires Data Classification Content Viewer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "To view file or email contents in the source view, you must have the Data Classification Content Viewer role",
@@ -1110,8 +1220,8 @@
       "fix": null
     },
     {
-      "n": 99,
-      "where": "Governance controls: simulation permissions",
+      "n": 109,
+      "where": "Governance controls",
       "type": "role",
       "claim": "Global administrators do not have Data Classification Content Viewer by default.",
       "status": "supported",
@@ -1121,21 +1231,32 @@
       "fix": null
     },
     {
-      "n": 100,
-      "where": "Governance controls: PowerShell connection",
+      "n": 110,
+      "where": "controls[0].note; Governance controls",
       "type": "command",
-      "claim": "Starting or rerunning a simulation in PowerShell requires connecting with Connect-IPPSSession -EnableSearchOnlySession.",
+      "claim": "The policy and label cmdlets run in Security & Compliance PowerShell.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "To use PowerShell to start or rerun an auto-labeling policy simulation, connect by using Connect-IPPSSession with the EnableSearchOnlySession switch",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy?view=exchange-ps",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 101,
-      "where": "Governance controls: label prerequisites",
+      "n": 111,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Starting or rerunning a simulation through PowerShell requires connecting with Connect-IPPSSession -EnableSearchOnlySession.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "To use PowerShell to start or rerun an auto-labeling policy simulation, connect by using Connect-IPPSSession with the EnableSearchOnlySession switch:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 112,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "A policy can select a label independently of whether the label's Office auto-labeling setting is on.",
+      "claim": "A policy can use a label independently of whether the label's client-side auto-labeling setting is on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "It doesn't matter if the auto-labeling in Office apps label setting is turned on or off, because that label setting supplements auto-labeling policies",
@@ -1143,10 +1264,10 @@
       "fix": null
     },
     {
-      "n": 102,
-      "where": "Governance controls: label prerequisites",
+      "n": 113,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "A label must be created and published to at least one user before it can be selected for an auto-labeling policy.",
+      "claim": "A label must be created before it can be selected for an auto-labeling policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "One or more sensitivity labels created and published (to at least one user) that you can select for your auto-labeling policies.",
@@ -1154,18 +1275,29 @@
       "fix": null
     },
     {
-      "n": 103,
-      "where": "Governance controls: Monitoring",
-      "type": "admin-path",
-      "claim": "Selecting a SharePoint or OneDrive policy and View details opens the newer review pages.",
+      "n": 114,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A label must be published to at least one user before it can be selected for an auto-labeling policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "Select a policy, then select View details in the policy details panel. Earlier portal experiences might open Activity explorer instead.",
+      "quote": "One or more sensitivity labels created and published (to at least one user) that you can select for your auto-labeling policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 104,
+      "n": 115,
+      "where": "Governance controls: Monitoring",
+      "type": "admin-path",
+      "claim": "Selecting a SharePoint or OneDrive policy and View details opens the newer policy review pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "To open the newer review pages, go to Solutions > Information Protection > Policies > Auto-labeling policies. Select a policy, then select View details in the policy details panel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 116,
       "where": "Governance controls: Monitoring",
       "type": "role",
       "claim": "Review pages require Compliance Administrator, Compliance Data Administrator, Information Protection Admin or Information Protection Analyst.",
@@ -1176,10 +1308,10 @@
       "fix": null
     },
     {
-      "n": 105,
+      "n": 117,
       "where": "Governance controls: Monitoring",
       "type": "behaviour",
-      "claim": "Labeling progress updates every 48 hours.",
+      "claim": "Labeling progress information updates every 48 hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "This progress information updates every 48 hours, so you can expect to see the most current data about every other day.",
@@ -1187,10 +1319,10 @@
       "fix": null
     },
     {
-      "n": 106,
+      "n": 118,
       "where": "Governance controls: Monitoring",
       "type": "applicability",
-      "claim": "Exchange email is not included in policy-level labeling progress or the file review views.",
+      "claim": "Exchange email is excluded from policy-level labeling progress and the file review metrics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Exchange email isn't included in policy-level labeling progress, Insights enforcement metrics, or the Labeled items view. These views report on files in SharePoint and OneDrive.",
@@ -1198,10 +1330,10 @@
       "fix": null
     },
     {
-      "n": 107,
+      "n": 119,
       "where": "Governance controls: Monitoring",
       "type": "admin-path",
-      "claim": "Exchange email labeling is checked in Activity explorer with the Sensitivity label applied activity filter.",
+      "claim": "Exchange labeling can be verified in Activity explorer by filtering for Sensitivity label applied.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "To verify labeling for an Exchange email, use Activity explorer and filter for the Sensitivity label applied activity.",
@@ -1209,10 +1341,10 @@
       "fix": null
     },
     {
-      "n": 108,
+      "n": 120,
       "where": "Governance controls: Monitoring",
       "type": "behaviour",
-      "claim": "Exchange labeling activity can take 60 to 90 minutes to appear in Activity explorer.",
+      "claim": "Administrators should allow 60 to 90 minutes for the Exchange labeling activity to appear.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Allow 60 to 90 minutes for the activity to appear.",
@@ -1220,21 +1352,32 @@
       "fix": null
     },
     {
-      "n": 109,
+      "n": 121,
       "where": "Governance controls: Monitoring",
-      "type": "behaviour",
-      "claim": "Coverage by simulation context is a preview report based on the latest simulation run.",
+      "type": "availability",
+      "claim": "Coverage by simulation context is a preview report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
-      "quote": "Coverage by simulation context (preview) reports on SharePoint and OneDrive files. ... The coverage report helps you see which files were labeled, pending, or not labeled, and whether those files were found in the latest simulation run.",
+      "quote": "In supported portal experiences, Coverage by simulation context (preview) reports on SharePoint and OneDrive files.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 110,
+      "n": 122,
       "where": "Governance controls: Monitoring",
       "type": "behaviour",
-      "claim": "The coverage report is available for 30 days after the latest simulation.",
+      "claim": "Coverage reports relate labeling activity to the latest simulation run.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
+      "quote": "The coverage report helps you see which files were labeled, pending, or not labeled, and whether those files were found in the latest simulation run.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 123,
+      "where": "Governance controls: Monitoring",
+      "type": "availability",
+      "claim": "Coverage is available for 30 days for the simulation run.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
       "quote": "Coverage is based on labeling activity after the latest simulation run and is available for 30 days. After 30 days, View coverage is unavailable for that simulation run.",
@@ -1242,30 +1385,30 @@
       "fix": null
     },
     {
-      "n": 111,
-      "where": "Open questions: non-Microsoft connected apps",
-      "type": "applicability",
-      "claim": "Box is supported by the preview for auto-labeling non-Microsoft connected apps.",
+      "n": 124,
+      "where": "Open questions",
+      "type": "availability",
+      "claim": "Auto-labeling for Box is documented as a non-Microsoft connected app preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps",
-      "quote": "This feature is currently in preview. ... Microsoft Purview supports auto-labeling policies for the following non-Microsoft apps: ... Box ... Google Workspace",
+      "quote": "This feature is currently in preview. ... Microsoft Purview supports auto-labeling policies for the following non-Microsoft apps: ... Box",
       "severity": null,
       "fix": null
     },
     {
-      "n": 112,
-      "where": "Open questions: non-Microsoft connected apps",
-      "type": "applicability",
-      "claim": "Google Workspace is supported by the preview for auto-labeling non-Microsoft connected apps.",
+      "n": 125,
+      "where": "Open questions",
+      "type": "availability",
+      "claim": "Auto-labeling for Google Workspace is documented as a non-Microsoft connected app preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps",
-      "quote": "This feature is currently in preview. ... Microsoft Purview supports auto-labeling policies for the following non-Microsoft apps: ... Box ... Google Workspace",
+      "quote": "This feature is currently in preview. ... Microsoft Purview supports auto-labeling policies for the following non-Microsoft apps: ... Google Workspace",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T02:13:27.737Z",
+    "at": "2026-12-07T03:55:31.969Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -1320,12 +1463,13 @@
         "docs": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
         "reachable": true,
         "segments": [
-          "Solutions",
           "Information Protection",
           "Policies",
           "Auto-labeling policies",
           "+ Create auto-labeling policy",
           "Automatically apply label only",
+          "Custom",
+          "Custom policy",
           "Choose a label to auto-apply",
           "Choose locations where you want to apply the label"
         ],
@@ -1396,13 +1540,15 @@
         "docs": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
         "reachable": true,
         "segments": [
-          "Solutions",
           "Information Protection",
           "Policies",
           "Auto-labeling policies",
           "+ Create auto-labeling policy",
           "Automatically apply label only",
-          "Choose a label to auto-apply",
+          "Custom",
+          "Custom policy",
+          "Set up common or advanced rules",
+          "Common rules",
           "Additional label settings",
           "Emails only"
         ],
@@ -1424,12 +1570,13 @@
         "docs": "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically",
         "reachable": true,
         "segments": [
-          "Solutions",
           "Information Protection",
           "Policies",
           "Auto-labeling policies",
           "+ Create auto-labeling policy",
           "Automatically apply label only",
+          "Custom",
+          "Custom policy",
           "Decide if you want to test out the policy now or later",
           "Run policy in simulation mode"
         ],
@@ -1479,6 +1626,12 @@
       "date": "2026-12-06",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
+      "status": "held",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

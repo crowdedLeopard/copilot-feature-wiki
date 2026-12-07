@@ -1,0 +1,653 @@
+{
+  "slug": "microsoft-teams-improvements-in-call-transfer-experience-on-teams-phone-devices",
+  "roadmapId": 502521,
+  "title": "Microsoft Teams: redesigned call transfer flow on Teams Phone devices",
+  "status": "held",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "4 blocking findings (claims 19, 28, 31, 38)"
+    ]
+  },
+  "counts": {
+    "claims": 48,
+    "confirmed": 43,
+    "unconfirmed": 1,
+    "contradicted": 4,
+    "blocker": 4,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: Microsoft does not state that the redesigned transfer flow has no meter. The update-pause guidance also omits mandatory Admin Agent updates that cannot be paused, and the PSTN licensing explanation omits the required PSTN connection and phone number. The roadmap facts and the main transfer-flow release details are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap describes new call controls and streamlined transitions for Teams Phone users on Android devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "New call controls and streamlined transitions enable simple and seamless transfers for Teams Phone users on Android devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is October CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record specifies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Android is the platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Scope; Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "The release introducing the transfer flow applies to Teams app version 1449/1.0.94.2025325103 on Yealink, Poly and AudioCodes phones.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
+      "quote": "Applies to: Teams app version: 1449/1.0.94.2025325103 (Yealink, Poly, Audiocodes)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; changes[0].note",
+      "type": "date",
+      "claim": "The release notes date that app release November 4, 2025, a month after the roadmap target.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
+      "quote": "November 4, 2025\n\nApplies to: Teams app version: 1449/1.0.94.2025325103 (Yealink, Poly, Audiocodes)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Scope; rationale: risk",
+      "type": "behaviour",
+      "claim": "The new transfer flow streamlines actions on both touch and non-touch Teams phones.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
+      "quote": "The new call transfer flow introduces intuitive improvements and streamlined actions for both touch and non-touch devices, making transfers faster and more reliable for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: impact",
+      "type": "availability",
+      "claim": "The release makes the new transfer flow available to all users of the applicable phones.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
+      "quote": "The new call transfer flow introduces intuitive improvements and streamlined actions for both touch and non-touch devices, making transfers faster and more reliable for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The same release fixed the incoming call screen reappearing during a consult transfer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
+      "quote": "Fixed issue where incoming call screen reappeared during consult transfer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "date",
+      "claim": "The March 24, 2026 Teams phones app release added Safe Transfer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
+      "quote": "March 24, 2026\n\nApplies to: Teams app version: 1449/1.0.94.2026044404 (Poly, Yealink, Audiocodes)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Safe Transfer rings the transferring user back when the recipient does not answer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
+      "quote": "When you transfer a call and the recipient doesn’t answer, Teams now rings you back so you can continue helping the caller—no more unexpected voicemail.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Safe Transfer can be turned on or off for each call using a toggle in the transfer flow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
+      "quote": "You can turn Safe Transfer on or off for each call using a toggle in the transfer flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; Why it matters; Risk assessment",
+      "type": "default",
+      "claim": "The transfer-flow change arrives through the Teams app update without an admin opt-in, with app updates automatic by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/remote-update-teams-phones",
+      "quote": "Updates for Teams app and device firmware happen automatically by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0]; summary; Why it matters; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant or user admin UI or API switch to disable the redesigned transfer flow or restore the earlier flow.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Phone Android new call transfer flow disable revert admin setting Safe Transfer policy Set-CsTeamsCallingPolicy; \"Teams phones\" \"call transfer\" \"disable\" \"flow\". Read devices-release-notes and Set-CsTeamsCallingPolicy; no switch for this flow found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].ui; Governance guidance: At rollout; rendered controls table",
+      "type": "admin-path",
+      "claim": "The tenant pause is at Teams Rooms Pro Management portal > Updates > Update management > Android updates > Pause updates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp",
+      "quote": "In order to do so, go to Updates > Update management > Android updates and click on Pause updates action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "The tenant pause holds all Android automatic update rollouts for two weeks, after which updates resume automatically.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp",
+      "quote": "These Admin Agent updates to minimum required Admin Agent for successfully managing their devices PMP are NOT PAUSABLE and are mandatory to manage your devices in PMP successfully.",
+      "severity": "blocker",
+      "fix": "Add to controls[1].note and the pause advice: 'Mandatory updates to the minimum Admin Agent version are not pausable.' Retain the two-week duration and automatic resumption for pausable rollouts, as documented at https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp."
+    },
+    {
+      "n": 20,
+      "where": "controls[1].note; Scope: Roles",
+      "type": "role",
+      "claim": "Pausing or resuming updates in PMP requires a role with Global - Grant all permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp",
+      "quote": "Any admin having role with 'Global - Grant all' permission should be able to set/resume this pause.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Global administrator and Teams administrator have that permission by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp",
+      "quote": "Global administrator and Teams administrator role have these permissions by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Tenant-wide pause and resume actions are logged in the Pro Management portal audit logs as TenantUpdatesPaused.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp",
+      "quote": "The entire tenant pause or resume actions are logged in the Teams Pro Management Portal audit logs as TenantUpdatesPaused.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].api; Open questions",
+      "type": "absence",
+      "claim": "No API or PowerShell operation for the PMP tenant-wide Android update pause is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Pro Management Android Pause updates API PowerShell Microsoft Graph tenant pause; \"Teams Rooms Pro Management\" \"pause\" \"API\" Android. Read androidupdatemanagementinpmp and Graph teamworkDevice updateSoftware; found portal actions, not a tenant-pause API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].ui; rendered controls table",
+      "type": "admin-path",
+      "claim": "A manual phone update is reached at Teams admin center > Teams devices > Phones > device > Update > Manual updates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/remote-update-teams-phones",
+      "quote": "Navigate to Teams Devices and then select Phones. Select one or more devices and then select Update. Under Manual updates, select Schedule if you want to schedule the update",
+      "severity": "minor",
+      "fix": "Complete controls[2].ui.path as 'Teams devices > Phones > device > Update > Manual updates > update type > Update'. The cited page says to select the available update type(s) and then Update for a single device."
+    },
+    {
+      "n": 25,
+      "where": "controls[2].api; rendered controls table",
+      "type": "command",
+      "claim": "POST /beta/teamwork/devices/{teamworkDeviceId}/updateSoftware updates software on a Teams device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/teamworkdevice-updatesoftware?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/teamwork/devices/0f3ce432-e432-0f3c-32e4-3c0f32e43c0f/updateSoftware\n\n\"softwareType\": \"teamsClient\",\n\"softwareVersion\": \"1.0.96.22\"",
+      "severity": "minor",
+      "fix": "Keep the method and path, and add to controls[2].note: 'The request body sets softwareType to teamsClient and softwareVersion to the available Teams app version.' Keep the existing beta deprecation warning."
+    },
+    {
+      "n": 26,
+      "where": "controls[2].note; Governance controls; Open questions",
+      "type": "date",
+      "claim": "Microsoft states that teamworkDevice device-management beta APIs were to be deprecated by November 2025 and unsupported after that date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/teamworkdevice-updatesoftware?view=graph-rest-beta",
+      "quote": "The Microsoft Graph beta APIs related to device management under the teamworkDevice resource type will be deprecated by November 2025 and will no longer be supported after that date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Call transfer is included with Microsoft Teams Enterprise.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "Transfer a call, including consultative transfer to another user | With Microsoft Teams Enterprise license: Image of a checkmark for yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing; Risk assessment; rationale: cost",
+      "type": "licensing",
+      "claim": "A Teams Phone licence is the stated prerequisite for transferring to PSTN numbers.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "For features where a Teams Phone license is required, a connection with the Public Switched Telephone Network (PSTN) and phone number is also required.",
+      "severity": "blocker",
+      "fix": "Qualify the PSTN requirement in licensing.notes and Cost and licensing with: 'Transfers to PSTN numbers require a Teams Phone licence, a PSTN connection and a phone number; the PSTN solution is separate from the Teams Phone licence.' Source: https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system."
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Users do not need a Teams Phone licence to receive transferred calls from another user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "Users do not need a Teams Phone license to receive any transferred calls from another user",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence or charge specific to the redesigned transfer flow.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Phone new call transfer flow licensing price meter November 2025; \"Teams phones\" \"call transfer flow\" \"licensing\" \"charge\". Read Teams Calling features and devices-release-notes; no separate entitlement or price for the redesigned flow found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "There is no meter.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams Phone new call transfer flow licensing price meter November 2025; \"Teams\" \"transfer\" \"meter\" \"license\"; \"Teams phones\" \"call transfer flow\" \"licensing\" \"charge\". Read Teams Calling features and devices-release-notes; neither states that this flow has no meter.",
+      "severity": "blocker",
+      "fix": "Replace 'There is no meter.' with 'Microsoft documents no separate meter for the redesigned transfer flow at the time of writing (December 2026).'"
+    },
+    {
+      "n": 32,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The November 4, 2025 app version is also available for GCC High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
+      "quote": "This app is also available for government clouds (GCCH and DoD).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The Teams Calling features page lists transfer to voicemail mid call as not yet available in GCC High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "The following capabilities aren't yet available in GCC High and DoD Clouds.\n\nTransfer to voicemail mid call",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Rollout; Governance guidance: At rollout",
+      "type": "availability",
+      "claim": "Automatic updates through Teams admin center are not available in GCC High and DoD, where manual updates through that admin center are documented.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/remote-update-teams-phones",
+      "quote": "automatic updates of Teams devices using the Teams admin center isn't available in GCC High and DoD. Organizations in GCC High and DoD can, however, manually update using the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].note; Scope: Roles",
+      "type": "role",
+      "claim": "Managing devices in Teams admin center requires Global admin, Teams Service admin or Teams Device admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/remote-update-teams-phones",
+      "quote": "To manage devices, you need to be a Global admin, Teams Service admin, or Teams Device admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams devices > Phones > device > Update exposes a single phone's current version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/remote-update-teams-phones",
+      "quote": "Select one or more devices and then select Update.\n\nWhen you select a single device, updates that are available for the device are shown.\n\nYou can view the Current version applied on the device",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Teams Android device update management is moving from Teams admin center to the Teams Rooms Pro Management portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp",
+      "quote": "Management of Teams Android devices is moving from the Teams admin center (TAC) to the Teams Rooms Pro Management Portal (PMP).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Automatic updates through Teams admin center have stopped.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp",
+      "quote": "However, Auto-updates are disabled via TAC (except for minimum required Admin Agent which is essential for PMP connectivity). Auto-updates are happening only via PMP.",
+      "severity": "blocker",
+      "fix": "Replace 'auto-updates through the Teams admin center have stopped' with 'automatic app and firmware updates have moved to PMP, except that updates to the minimum required Admin Agent can still be delivered through Teams admin center'. Source: https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp."
+    },
+    {
+      "n": 39,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Manual updates in Teams admin center remain available until its device-management experience is retired.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp",
+      "quote": "Yes, until the TAC device management experience is deprecated completely, admins can still apply manual updates via TAC.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Explicit confirmation of the move to PMP update rings is irreversible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp",
+      "quote": "This confirmation is irreversible. Once you confirm the transition to use PMP rings, any changes to auto-update phases in TAC will not have any effect on updates managed via PMP rings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft describes no new data access attributable to the redesigned transfer flow.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams phones\" \"new call transfer flow\" data privacy. Read the November 4, 2025 transfer-flow entry in devices-release-notes; it describes streamlined actions, not new data access. Separately documented Copilot summaries are a different feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The November 19, 2026 release lets admins assign a call transfer line key from PMP.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
+      "quote": "November 19, 2026\n\nAdmins can now assign a Call transfer line key in the Pro Management Portal (PMP), either in a phone's individual settings or through a settings template.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist asks readers to review the PMP audit log, but the controls table has no audit-log access row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review the Pro Management portal audit log for TenantUpdatesPaused entries\n\nThe controls table contains transfer-flow availability, tenant update pause and manual phone update rows only.",
+      "severity": "minor",
+      "fix": "Remove the checklist bullet 'Review the Pro Management portal audit log for TenantUpdatesPaused entries so a forgotten pause does not hold other fixes back.' The controls[1] note can retain the verified event name; do not add a control row."
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Transfers on the phone are still started by the person on the call.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
+      "quote": "May 26, 2025: users can assign the transfer action to the line key, enabling them to transfer active calls to specific contacts by simply pressing that line key.\n\nNovember 19, 2026: during a call, press the key to start a transfer right away",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "New tenant-wide Android update pause and resume actions must be configured in PMP.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp",
+      "quote": "Any new tenant-level pause actions must be configured in PMP.\n\nAny requests to resume updates must also be performed in PMP.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The Set-CsTeamsCallingPolicy reference has no transfer parameter at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Phone Android new call transfer flow disable revert admin setting Safe Transfer policy Set-CsTeamsCallingPolicy. Searched the fetched Set-CsTeamsCallingPolicy text for transfer and redirect; no transfer parameter appears. AllowCallRedirect applies to SIP gateway devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "applicability",
+      "claim": "Calling entitlements continue to govern the user's available call actions rather than the redesigned flow granting new entitlements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
+      "quote": "The actions you can use haven't changed and still depend on your policies and licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "Update phases or PMP rings control when a phone receives updates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp",
+      "quote": "During the TAC to PMP transition (defined as per above timelines), auto-updates in PMP follow the cadence defined by TAC auto-update phases until you explicitly confirm to use PMP rings.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T03:55:34.624Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=502521",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/devices/devices-release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/phones/remote-update-teams-phones",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/teamworkdevice-updatesoftware?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether automatic Android updates, which carry the new flow, roll out across the tenant for now",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp",
+        "reachable": true,
+        "segments": [
+          "Updates",
+          "Update management",
+          "Android updates",
+          "Pause updates"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "When a specific phone receives the Teams app version with the new flow (manual update)",
+        "docs": "https://learn.microsoft.com/microsoftteams/phones/remote-update-teams-phones",
+        "reachable": true,
+        "segments": [
+          "Teams devices",
+          "Phones",
+          "device",
+          "Update",
+          "Manual updates"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "When a specific phone receives the Teams app version with the new flow (manual update)",
+        "docs": "https://learn.microsoft.com/graph/api/teamworkdevice-updatesoftware?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/teamwork/devices",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

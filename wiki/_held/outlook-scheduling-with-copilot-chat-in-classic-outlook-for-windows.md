@@ -106,7 +106,21 @@ roadmapModified: "2026-04-15T23:00:31"
 changes:
   - date: "2026-12-07"
     note: "New briefing: Copilot chat scheduling in classic Outlook for Windows, with licence, connected-experiences and audit controls."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
+verification:
+  status: "held"
+  date: "2026-12-07"
+  version: 1
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 42
+  confirmed: 40
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 1
+  hash: "d15ac103d3b6a1ea79537d48311cd158"
 ---
 
 ## What's changing
@@ -197,4 +211,14 @@ Microsoft Learn documents no setting that turns Copilot scheduling on or off sep
 risk: Medium. Copilot acts on the user's calendar, booking rooms and sending invites, and Microsoft documents no setting that governs scheduling on its own; only licence assignment and the broad Copilot and connected-experience controls apply.
 cost: Low. Microsoft names the Microsoft 365 Copilot licence as the requirement and no meter; for tenants that already hold that licence the cost is admin time and user communication.
 impact: Medium. Users with a Microsoft 365 Copilot licence who work in classic Outlook for Windows notice it, along with meeting attendees and whoever looks after meeting rooms.
+-->
+
+<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] front matter: defaultState; Why it matters; Risk assessment: Change & support / default: Scheduling is on by default and reaches licensed users without administrator action. | Found: Searched: classic Outlook scheduling Copilot enabled by default automatically no admin action; "542185" "default". Read roadmap record, release notes, Copilot requirements, configure-copilot-admin-center and privacy controls; none states this feature's default or no-admin-action rollout. | Fix: Set defaultState to "unknown". Replace the no-admin-action assertions in Why it matters and Change & support with "Microsoft has not stated whether scheduling is enabled by default; the release notes describe phased availability for users with a Microsoft 365 Copilot licence."
+- [contradicted, blocker] Risk assessment: Autonomy & actions; Governance guidance: At rollout / behaviour: A declined room booked through this feature is not replaced automatically and needs manual replacement. | Found: Rebook declined rooms is enabled by default. If the original room was added from a supported client or through Copilot scheduling, Copilot will automatically try to book another room if that room declines the invitation. | Fix: Remove "so a declined room is not replaced automatically from this client" and "so declined rooms need a manual replacement". Retain the documented classic-client support limitation, and add: "The same page also says rooms added through Copilot scheduling trigger automatic rebooking; it does not resolve how that statement interacts with the classic-client limitation." | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: The scheduling capability is included with the Microsoft 365 Copilot licence rather than requiring a separate scheduling licence. | Found: Everyday AI experiences, such as chat and Copilot in Microsoft 365 apps, are included with your Microsoft 365 Copilot license. | Fix: Add https://learn.microsoft.com/microsoft-365/commerce/usage-based-billing-faq-microsoft-365-copilot-business?view=o365-worldwide to sources and cite its inclusion statement in Cost and licensing; the cited release notes establish the licence requirement, not explicitly inclusion. | Source: https://learn.microsoft.com/microsoft-365/commerce/usage-based-billing-faq-microsoft-365-copilot-business?view=o365-worldwide
+- [supported, minor] controls[3].ui; Governance controls table; Governance guidance: After rollout / admin-path: Copilot interactions can be searched in Microsoft Purview portal at Audit > Activities – operation names. | Found: Access Copilot audit logs by using the Microsoft Purview portal and selecting Audit. To search for specific Copilot or AI application scenarios, use the Activities – operation names field | Fix: The cited page supports the printed route, but https://learn.microsoft.com/copilot/manage/copilot-admin-reports#microsoft-purview-audit-logs gives Solutions > Audit and the Search section. Cite that page as well and expand the route to "Solutions > Audit > Search > Activities – operation names". | Source: https://learn.microsoft.com/purview/audit-copilot
 -->

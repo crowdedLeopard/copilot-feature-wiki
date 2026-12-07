@@ -82,18 +82,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-25"
+  status: "held"
+  date: "2026-12-07"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 63
-  confirmed: 62
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 5
+  attempts: 1
   hash: "22a81553a47fc4db6586e6166372c945"
 ---
 
@@ -183,8 +185,14 @@ cost: Variable. Users need a Microsoft 365 Copilot licence or tenant pay-as-you-
 impact: High. Microsoft's notice MC1193415 says all Teams users on Desktop and Mac are affected, and the feature is enabled by default.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Change & support; Governance controls / applicability: Blocking a SharePoint agent in the Microsoft 365 admin center currently affects only Copilot Chat, not Teams. | Found: Currently, blocking a .agent file agent only affects its availability in Copilot Chat. It doesn't apply to OneDrive, SharePoint, or Teams. Upgrade this agent to take advantage of the all the governance and lifecycle management capabilities | Fix: Replace both broad blocking statements with: 'For legacy .agent file agents, blocking in the Microsoft 365 admin center affects Copilot Chat only, not Teams. This limitation does not describe upgraded agents.' Cite https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint and https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents. | Source: https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint
+- [contradicted, blocker] Cost and licensing; rationale: cost / cost: SharePoint-agent pay-as-you-go interactions use 12 messages per complex prompt, including 10 for tenant graph grounding and 2 for generative answers. | Found: SharePoint Agents pay-as-you-go only applies to .agent files. The upgraded agents follow the capabilities and licensing model for agents in Microsoft Copilot app. | Fix: Start the billing paragraph with 'For legacy .agent files, SharePoint-agent pay-as-you-go billing uses 12 messages (10 for tenant graph grounding and 2 for generative answers) to respond to a single complex prompt.' In the final paragraph, likewise qualify the 12-message statement with 'For legacy .agent files'. Change the cost rationale to 'Variable. Access uses a Microsoft 365 Copilot licence or pay-as-you-go billing. Legacy .agent file billing uses 12 messages per complex prompt on the Copilot Studio meter; upgraded agents follow the Microsoft Copilot app licensing and billing model.' Cite https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents alongside the existing billing page. | Source: https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents
+- [contradicted, blocker] Cost and licensing / applicability: The SharePoint-agent billing resource is used whenever a user without a Microsoft Copilot licence uses a SharePoint agent. | Found: SharePoint Agents pay-as-you-go only applies to .agent files. The upgraded agents follow the capabilities and licensing model for agents in Microsoft Copilot app. | Fix: Replace the sentence with: 'The SharePoint-agent billing resource covers use of legacy .agent file agents by users without a Microsoft Copilot licence. Upgraded agents follow the Microsoft Copilot app licensing and billing model, so the legacy SharePoint-agent billing policy must be updated.' Cite https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents and https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint. | Source: https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents
+- [contradicted, blocker] Cost and licensing / cost: The SharePoint-agent pay-as-you-go price is USD $0.01 per message without distinguishing legacy and upgraded agents. | Found: SharePoint Agents pay-as-you-go only applies to .agent files. The upgraded agents follow the capabilities and licensing model for agents in Microsoft Copilot app. | Fix: Replace the price sentence with: 'For legacy .agent file agents, Microsoft publishes a SharePoint-agent pay-as-you-go price of USD $0.01 per message.' Keep https://learn.microsoft.com/sharepoint/microsoft-365-pay-as-you-go-pricing and add https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents. | Source: https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout and After rollout; controls / consistency: The checklist's licensing checks and consumption monitoring have corresponding rows in the controls table. | Found: Confirm that intended users have E3 or E5 (with Teams) licensing ... Review pay-as-you-go consumption ... The only control row is 'Whether a Teams agent or app is allowed or blocked for the organisation'. | Fix: Remove the Before rollout bullet beginning 'Confirm that intended users have E3 or E5' and the After rollout bullet beginning 'Review pay-as-you-go consumption': these checklist controls have no table rows. Retain the verified licensing and monitoring information in the body; do not add control rows as part of this correction.
+- [supported, minor] controls[0].note; Governance controls; Governance guidance: At rollout / applicability: The correctly documented general Teams allow/block control is described as not confirmed for SharePoint agents in the in-context store. | Found: The Manage apps page displays all the available agents and apps and the current org-level app status. You can allow or block specific agents and apps on either the Manage apps page or in the app details page. | Fix: Replace the row's first note sentence with 'General control: Manage apps controls the availability of agents and apps listed there.' Replace the prose sentence beginning 'The row above is a general Teams control' with 'The row above controls the availability of agents and apps listed on Manage apps.' Remove 'once Microsoft confirms it applies' from the At rollout bullet, retaining its instruction to check whether the SharePoint agents appear in the list. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
+- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist's licence checks and consumption monitoring lack corresponding controls-table rows. | Found: Confirm that intended users have E3 or E5 (with Teams) licensing ... Review pay-as-you-go consumption ... The sole table row governs whether a Teams agent or app is allowed or blocked. | Fix: Remove the Before rollout bullet beginning 'Confirm that intended users have E3 or E5' and the After rollout bullet beginning 'Review pay-as-you-go consumption'. Retain the licensing and monitoring information in the body; do not add control rows.
 -->

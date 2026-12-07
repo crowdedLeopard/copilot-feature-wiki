@@ -68,7 +68,7 @@ controls:
       kind: "powershell"
       call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
       docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    note: "Needs at least License Administrator or User Administrator. Removing the licence removes all Microsoft 365 Copilot features, not only this one."
+    note: "Needs at least License Administrator or User Administrator. Meeting preparation requires a Microsoft 365 Copilot licence."
   - governs: "Whether Copilot features, including those in Outlook, are available on Windows devices"
     scope: "user"
     ui:
@@ -105,19 +105,23 @@ changes:
     note: "New briefing: Copilot meeting preparation in classic Outlook for Windows, with licence, connected-experiences policy and audit controls."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 42 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected the licence row's note to say meeting preparation requires a Microsoft 365 Copilot licence, and removed the after-rollout sharing review step that had no control row."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 40
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "b8ebaa52a80ad20e2546183a67710c2e"
+  contradicted: 0
+  attempts: 0
+  hash: "5eab17a9f1d7dcd83aea2a3f5ead9a97"
 ---
 
 ## What's changing
@@ -176,7 +180,6 @@ The practical consequence is support load and expectation management. Unlicensed
 
 ### After rollout
 - Search the audit log for *CopilotInteraction* records to see Copilot use in Outlook (Microsoft Purview portal > Audit).
-- Review sharing on sites and files that commonly appear in meeting summaries, using the oversharing guidance at /concepts/oversharing/.
 
 ## Governance controls
 
@@ -185,7 +188,7 @@ The practical consequence is support load and expectation management. Unlicensed
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot licence that meeting preparation requires</strong><br><small>User</small><br><small class="controls__note">Needs at least License Administrator or User Administrator. Removing the licence removes all Microsoft 365 Copilot features, not only this one.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot licence that meeting preparation requires</strong><br><small>User</small><br><small class="controls__note">Needs at least License Administrator or User Administrator. Meeting preparation requires a Microsoft 365 Copilot licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Copilot features, including those in Outlook, are available on Windows devices</strong><br><small>User</small><br><small class="controls__note">Turns off Copilot in Excel, OneNote, Outlook, PowerPoint and Word together, plus other content-analysing experiences. Registry value 2 = Disabled.</small></td><td data-label="Admin UI"><strong>Group Policy Management</strong><br>User Configuration › Policies › Administrative Templates › Microsoft Office 2016 › Privacy › Trust Center › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>HKEY_CURRENT_USER\Software\Policies\Microsoft\office\16.0\common\privacy usercontentdisabled=dword:00000002</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant or user switch for meeting preparation alone in classic Outlook</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no feature-specific switch at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Audit search for Copilot interactions, Outlook included</strong><br><small>Tenant</small><br><small class="controls__note">Copilot interactions are logged as part of Audit (Standard) when auditing is enabled.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Activities – operation names <a href="https://learn.microsoft.com/purview/audit-copilot" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;ExDateTime&gt; -EndDate &lt;ExDateTime&gt; -Operations CopilotInteraction</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -207,12 +210,4 @@ The practical consequence is support load and expectation management. Unlicensed
 risk: Low. It brings an existing Copilot capability to another Outlook client, and Microsoft states Copilot only surfaces organisational data the user can already view.
 cost: Medium. It needs the Microsoft 365 Copilot licence, an add-on for eligible plans or part of Microsoft 365 E7; no price specific to meeting preparation is published.
 impact: Medium. Only users who hold a Microsoft 365 Copilot licence and work in classic Outlook for Windows notice it.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; rendered licence row / applicability: Removing the licence removes all Microsoft 365 Copilot features, not only meeting preparation. | Found: Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel). | Fix: In controls[0].note and the rendered licence row, replace 'Removing the licence removes all Microsoft 365 Copilot features, not only this one.' with 'Meeting preparation requires a Microsoft 365 Copilot licence.' The existing release-notes source supports this narrower statement. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview#copilot-features-in-microsoft-365-apps
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist asks administrators to review site and file sharing, but that control has no corresponding controls-table row. | Found: Review sharing on sites and files that commonly appear in meeting summaries ... Table rows cover licence assignment, connected experiences, the feature-specific switch gap and audit search, not sharing. | Fix: Remove the After rollout checklist bullet 'Review sharing on sites and files that commonly appear in meeting summaries, using the oversharing guidance at /concepts/oversharing/.' Keep the existing oversharing discussion in Risk assessment; do not add an unverified control row.
 -->

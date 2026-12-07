@@ -182,17 +182,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 130 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 121 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 121 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-07"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 121
-  confirmed: 121
+  confirmed: 120
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "f4de22ae06730e4ed38b4b858823e77b"
 ---
 
@@ -287,9 +289,12 @@ Microsoft publishes a Work IQ Tool API rate of 0.1 Copilot Credits per API call;
 - Under which Microsoft Purview audit event names do Work IQ tool invocations appear?
 - Will Work IQ MCP policy gain per-user, per-app or per-agent scope? Microsoft says more granular controls might be added later.
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[4].note; Governance controls: Roles / role: Creating a spending policy through the Cost Management API requires Billing Administrator or Global Administrator. | Found: With delegated access, only Billing Administrators and Global Administrators can create spending policies. Application permissions also cover creating and updating spending policies and their service settings | Fix: Replace the role sentence in controls[4].note and Governance controls: Roles with: 'With delegated access, creating a spending policy through the Cost Management API requires Billing Administrator or Global Administrator.' The reference also supports application permissions; do not state the delegated directory-role requirement as universal. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is; Why it matters; Risks and limits; controls[5].note; controls[6].note / availability: Business Applications in Work IQ is described as preview. | Found: Some workloads, such as Business apps (preview), are available in preview and require you to turn on preview workloads in the agent's settings. | Fix: Qualify the blanket preview wording: 'The Copilot Studio page labels Business apps as preview; the Power Apps user guide says access through Work IQ MCP and Copilot Studio is generally available, while Cowork access is public preview.' Add https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq to sources; it states: 'Access to Business Applications through Work IQ Model Context Protocol (MCP) and Microsoft Copilot Studio is generally available. Access through Cowork is available in public preview.' | Source: https://learn.microsoft.com/microsoft-copilot-studio/use-work-iq
-- [supported, minor] Governance controls: Roles / role: The participation page documents Power Platform Administrator for managing Work IQ environment settings. | Found: Power Platform Administrator role to manage settings and assign other roles. | Fix: Append: 'The general Features reference also requires the System Administrator security role or equivalent permissions to update feature settings; confirm the account has those environment permissions.' The already-cited https://learn.microsoft.com/power-platform/admin/settings-features states: 'Ensure you have the System Administrator security role or equivalent permissions to update the settings.' | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation
+- [supported, minor] What it is; Why it matters; Risks and limits; controls[5].note; controls[6].note / availability: Business Applications in Work IQ and its controls are described generally as preview. | Found: Some workloads, such as **Business apps (preview)**, are available in preview and require you to turn on preview workloads in the agent's settings. | Fix: Replace the blanket preview description with: 'The Copilot Studio page labels Business apps as preview; the Power Apps user guide says Business Applications access through Work IQ MCP and Microsoft Copilot Studio is generally available, while Cowork access is public preview.' Add https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq to sources. Retain preview qualifications for the specific features the general Features reference marks as preview. | Source: https://learn.microsoft.com/microsoft-copilot-studio/use-work-iq
+- [supported, minor] controls[3].note / availability: The Foundry page is described as preview. | Found: # Connect agents to Microsoft 365 with Work IQ (preview) Items marked preview in this article are currently in preview. The standard MCP integration is generally available | Fix: Replace 'The Foundry page is preview' with: 'The Foundry page marks the built-in A2A tool and retrieve as preview; the standard Work IQ MCP integration is generally available.' | Source: https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq
+- [supported, minor] Governance controls: Roles / role: The participation page documents Power Platform Administrator for managing environment settings. | Found: Power Platform Administrator role to manage settings and assign other roles. | Fix: Append: 'The general Features reference also requires the System Administrator security role or equivalent permissions to update feature settings; confirm the account has those environment permissions.' The already-cited https://learn.microsoft.com/power-platform/admin/settings-features states this requirement. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation
 -->

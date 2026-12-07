@@ -3,7 +3,7 @@
   "roadmapId": 566859,
   "title": "Copilot Studio: SharePoint lists as an agent knowledge source",
   "status": "verified-with-gaps",
-  "date": "2026-11-25",
+  "date": "2026-12-07",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,54 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 85,
-    "confirmed": 85,
+    "claims": 83,
+    "confirmed": 83,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 5
+    "minor": 6
   },
-  "summary": "The briefing passes: its roadmap facts, maker-selected use and documented controls are supported. Minor corrections should clarify differing Microsoft descriptions of freshness and prerequisites, channel restrictions on licence coverage, and the agent limit's exclusion of agent flows.",
+  "summary": "The briefing passes: the roadmap facts, maker-selected default, licensing model and both admin paths are supported. Minor corrections should acknowledge Microsoft's differing freshness and licensing descriptions, extend the agent-limit path, and qualify the reach of spending controls.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: roadmapId",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Roadmap item 566859 concerns using SharePoint lists as a Copilot Studio knowledge source.",
+      "claim": "Roadmap item 566859 plans SharePoint lists as a knowledge source for Microsoft Copilot Studio agents.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 566859, \"title\": \"Microsoft Copilot Studio: Use SharePoint lists as a knowledge source\"",
+      "quote": "Unlock the full value of your structured data by bringing SharePoint lists directly into your Microsoft Copilot Studio agents.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes grounding responses in structured data such as tasks, inventory, customers or operations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "customers can ground AI responses in up-to-date, business-critical data—such as tasks, inventory, customers, or operations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes native list support without manual data movement or complex integrations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "without manual data movement or complex integrations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The record names Microsoft Copilot (Microsoft 365) and Microsoft Copilot Studio as products.",
+      "claim": "The record lists Microsoft Copilot (Microsoft 365) and Microsoft Copilot Studio as products.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Microsoft Copilot Studio\"]",
@@ -47,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 5,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap status remains In development.",
@@ -58,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The record lists General Availability and Preview release phases.",
+      "claim": "General Availability is a release phase listed in the record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -69,10 +91,21 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "Preview is a release phase listed in the record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed, with no US Government cloud listed.",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), and no US Government cloud.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -80,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists the Web platform.",
+      "claim": "Web is the platform listed in the record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -91,21 +124,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: targetDate; What's changing",
+      "n": 10,
+      "where": "front matter: previewDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The General Availability target is September CY2026, not a committed launch date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"September CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The preview target is July CY2026.",
+      "claim": "The roadmap preview target is July CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"July CY2026\"",
@@ -113,54 +135,21 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on July 7, 2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-07-07T23:01:01\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The record supplies no more-info link.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"moreInfoLink\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 11,
-      "where": "What's changing",
+      "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap plans grounding in structured list data such as tasks, inventory, customers and operations.",
+      "claim": "The roadmap General Availability target is September CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "customers can ground AI responses in up-to-date, business-critical data—such as tasks, inventory, customers, or operations",
+      "quote": "\"targetDate\": \"September CY2026\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes native support without manual data movement or complex integrations.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "With native support, customers can ground AI responses in up-to-date, business-critical data—such as tasks, inventory, customers, or operations—without manual data movement or complex integrations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "Both target months have passed as of the November 25, 2026 run while the record remains In development.",
+      "claim": "Both target months have passed as of the December 7, 2026 run while the supplied record remains In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"targetDate\": \"September CY2026\", \"previewDate\": \"July CY2026\"",
@@ -168,43 +157,65 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "summary; What's changing; Scope",
-      "type": "behaviour",
-      "claim": "Learn already documents list knowledge for both standard-harness and Microsoft Copilot harness agents.",
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap record has no more-info link.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists",
-      "quote": "After you connect SharePoint lists to your Copilot Studio agent, it can answer questions grounded in structured SharePoint data.",
+      "source": "roadmap record",
+      "quote": "\"moreInfoLink\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Learn already documents SharePoint list knowledge for standard-harness agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-sharepoint",
+      "quote": "This article describes features used in agents or agent flows powered by the standard harness. ... Your agent can use these lists as a knowledge source.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing",
-      "type": "admin-path",
-      "claim": "A maker opens the agent, selects Add knowledge, then SharePoint under Upload file, and browses for a list or enters its URL.",
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "Learn also documents SharePoint list knowledge for the Microsoft Copilot harness.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-sharepoint",
-      "quote": "1. Open the agent. 2. Select Add knowledge from either the Overview or Knowledge pages, or the Properties of a generative answers node. 3. In the Upload file section, select SharePoint. 4. Select Browse items to find your desired list, or enter the URL of a specific SharePoint list.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists",
+      "quote": "Add SharePoint lists (Microsoft Copilot)\nAfter you connect SharePoint lists to your Copilot Studio agent, it can answer questions grounded in structured SharePoint data.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Selected SharePoint lists are ingested into Dataverse.",
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "A maker opens the agent, selects Add knowledge, and selects SharePoint in the Upload file section.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-sharepoint",
-      "quote": "The selected SharePoint lists are ingested into Dataverse and indexed to improve search results.",
+      "quote": "1. Open the agent.\n2. Select Add knowledge from either the Overview or Knowledge pages, or the Properties of a generative answers node.\n3. In the Upload file section, select SharePoint.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The maker can browse to a list or enter its URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-sharepoint",
+      "quote": "Select Browse items to find your desired list, or enter the URL of a specific SharePoint list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "The ingested lists are indexed.",
+      "claim": "Learn says selected SharePoint lists are ingested into Dataverse.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-sharepoint",
       "quote": "The selected SharePoint lists are ingested into Dataverse and indexed to improve search results.",
@@ -212,24 +223,13 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Learn describes the list connection as real-time.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-sharepoint",
-      "quote": "When you add a SharePoint list as a knowledge source, you create a real-time connection to the source, so the most current data is used for queries and reasoning.",
-      "severity": "minor",
-      "fix": "After the real-time statement add: 'However, the Unstructured data as a knowledge source FAQ also supports lists through the file-upload route and describes that route as synchronizing content every four to six hours; Microsoft's descriptions of freshness differ.' Cite https://learn.microsoft.com/microsoft-copilot-studio/knowledge-unstructured-data#faq, whose Runtime differences table gives both list support and that interval."
-    },
-    {
       "n": 19,
-      "where": "What's changing; Risk assessment: Security & identity",
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Users authenticate with their SharePoint credentials.",
+      "claim": "Learn says selected SharePoint lists are indexed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-sharepoint",
-      "quote": "Users authenticate by using their SharePoint credentials, which ensures they have permission to access the data before your agent provides a response.",
+      "quote": "The selected SharePoint lists are ingested into Dataverse and indexed to improve search results.",
       "severity": null,
       "fix": null
     },
@@ -237,7 +237,29 @@
       "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Microsoft Copilot harness list page documents analytical queries over list data.",
+      "claim": "Learn describes adding a list as creating a real-time connection to the source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-sharepoint",
+      "quote": "When you add a SharePoint list as a knowledge source, you create a real-time connection to the source, so the most current data is used for queries and reasoning.",
+      "severity": "minor",
+      "fix": "After the real-time statement add: 'However, the Unstructured data as a knowledge source FAQ also supports lists through the file-upload route and describes that route as synchronizing content every four to six hours; Microsoft's descriptions of freshness differ.' Cite https://learn.microsoft.com/microsoft-copilot-studio/knowledge-unstructured-data#faq, whose Runtime differences table states both list support and that interval."
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Users authenticate using their SharePoint credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-sharepoint",
+      "quote": "Users authenticate by using their SharePoint credentials, which ensures they have permission to access the data before your agent provides a response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Microsoft Copilot harness list page describes analytical queries over list data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists",
       "quote": "Agents can perform analytical reasoning over SharePoint list data.",
@@ -245,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Microsoft Copilot harness list page documents aggregation queries.",
+      "claim": "The Microsoft Copilot harness list page describes aggregation queries over list data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists",
       "quote": "Analytical and aggregation queries over structured list data",
@@ -256,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "availability",
-      "claim": "The Microsoft Copilot harness page describes enterprise-scale list support as preview.",
+      "claim": "The Microsoft Copilot harness page describes large-list support as a preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists",
       "quote": "This preview supports large-scale lists.",
@@ -267,7 +289,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 25,
       "where": "What's changing; Open questions",
       "type": "behaviour",
       "claim": "The Microsoft Copilot harness page lists up to 10 lists per agent.",
@@ -278,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "The Microsoft Copilot harness page describes supported list size as up to 120,000 rows.",
+      "claim": "The Microsoft Copilot harness page lists a maximum supported list size of up to 120,000 rows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists",
       "quote": "Maximum supported list size | Up to 120,000 rows.",
@@ -289,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing",
+      "n": 27,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "That page warns quality and latency might degrade beyond 120,000 rows.",
+      "claim": "The Microsoft Copilot harness page says quality and latency might degrade beyond 120,000 rows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists",
       "quote": "You can connect larger lists, but quality and latency might degrade after 120,000 rows.",
@@ -300,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Open questions",
+      "n": 28,
+      "where": "What's changing; Governance guidance: Before rollout; Open questions",
       "type": "behaviour",
-      "claim": "The standard-harness quotas page states up to 15 total lists.",
+      "claim": "The standard-harness quotas page says SharePoint lists support up to 15 total lists.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-quotas",
       "quote": "SharePoint lists support up to 15 total lists",
@@ -311,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Open questions",
+      "n": 29,
+      "where": "What's changing; Governance guidance: Before rollout; Open questions",
       "type": "behaviour",
-      "claim": "The quotas page states up to 35,000 rows across all 15 lists.",
+      "claim": "The standard-harness quotas page says up to 35,000 rows across all 15 lists.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-quotas",
       "quote": "SharePoint lists support up to 15 total lists, and up to 35,000 rows across all 15 lists, as long as the total rows don't exceed 120,000 rows.",
@@ -322,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 30,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "The same quotas statement says the total must not exceed 120,000 rows.",
+      "claim": "The standard-harness quotas page also qualifies its row limit with a total not exceeding 120,000 rows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-quotas",
       "quote": "as long as the total rows don't exceed 120,000 rows. For example, you could have 3 lists of 35,000 rows each, or 12 lists with 10,000 rows each.",
@@ -333,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 31,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The quotas page says list queries return data only from the first 2,048 rows.",
+      "claim": "The standard-harness quotas page says list queries return data only from the first 2,048 rows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-quotas",
       "quote": "SharePoint list queries only return data from the first 2,048 rows of data.",
@@ -344,8 +366,8 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing",
+      "n": 32,
+      "where": "What's changing; Governance guidance: Before rollout; Open questions",
       "type": "behaviour",
       "claim": "The standard-harness SharePoint page recommends using up to 10 lists per agent, differing from the quotas page.",
       "status": "supported",
@@ -355,7 +377,18 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 33,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "SharePoint lists hold operational records such as tickets and procurement requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists",
+      "quote": "such as help desk tickets, course catalogs, backlogs, and more. ... \"How many procurement requests were submitted for MacBooks?\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
       "where": "Why it matters; Risk assessment: Data exposure; Scope",
       "type": "role",
       "claim": "The cited SharePoint page requires at least Read permission on the site or list.",
@@ -366,21 +399,10 @@
       "fix": "After the prerequisite sentence in Scope add: 'The Unstructured data as a knowledge source page also says that, to access OneDrive and SharePoint content stored in Dataverse, users must have at least a Basic User license for Power Apps or Dynamics 365.' Cite https://learn.microsoft.com/microsoft-copilot-studio/knowledge-unstructured-data#limits-and-limitations. Retain the supported SharePoint Read-permission statement."
     },
     {
-      "n": 32,
-      "where": "Why it matters; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "The cited SharePoint page says the agent responds with no response when the user lacks access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-sharepoint",
-      "quote": "If the user doesn't have permission to access the content, the agent responds with \"no response.\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
+      "n": 35,
       "where": "Why it matters; Risk assessment: Data exposure; Security & identity; rationale: risk",
-      "type": "applicability",
-      "claim": "SharePoint permissions constrain the content surfaced through a connected agent.",
+      "type": "behaviour",
+      "claim": "The agent surfaces only SharePoint content the user has permission to access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-sharepoint",
       "quote": "By using this option, the agent surfaces only content that the user has permission to access.",
@@ -388,7 +410,29 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 36,
+      "where": "Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Learn says an agent responds with no response when a user lacks permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-sharepoint",
+      "quote": "If the user doesn't have permission to access the content, the agent responds with \"no response.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The feature is user-opt-in: a maker must add a list before an existing agent gains that list knowledge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-sharepoint",
+      "quote": "Select Add to agent to finish adding the knowledge source. Searched: SharePoint lists enable admin Copilot Studio knowledge; read add-list, quotas, knowledge-rule and unstructured-data pages. No separate list-feature switch found; general restrictions and prerequisites exist.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
       "type": "availability",
       "claim": "Generative answers from SharePoint sources are unavailable to guest users in SSO-enabled apps.",
@@ -399,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 39,
       "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "Learn says Restricted SharePoint Search blocks use of SharePoint.",
+      "type": "behaviour",
+      "claim": "The cited SharePoint page says Restricted SharePoint Search blocks use of SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-sharepoint",
       "quote": "If Restricted SharePoint Search is enabled, use of SharePoint is blocked.",
@@ -410,21 +454,21 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 40,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "The list knowledge pages document answering questions, not new autonomy or actions on lists.",
+      "claim": "No new list-writing autonomy is documented for adding lists as knowledge sources.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio SharePoint lists knowledge source write update lists actions autonomy. Opened knowledge-add-sharepoint and agents-experience/knowledge-sharepoint-lists; actions found in mcp-sharepoint-tools describe separate tools, not list knowledge.",
+      "quote": "Searched: SharePoint lists knowledge write actions Copilot Studio. Read standard-harness add-SharePoint, Microsoft Copilot add-list and unstructured-data pages; results describe lookup, analysis, aggregation and grounding, not new list-writing actions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 41,
       "where": "Risk assessment: Change & support; Scope; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "List views cannot be selected as knowledge sources.",
+      "claim": "List views cannot be selected as a knowledge source.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-quotas",
       "quote": "You can't select list views as a knowledge source.",
@@ -432,7 +476,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 42,
       "where": "Risk assessment: Change & support; Scope; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Document libraries are not supported as lists.",
@@ -443,54 +487,32 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "A list with attachments is indexed without an attachment-related error.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-quotas",
-      "quote": "The Attachments column doesn't support indexing or reasoning over attachments. However, no error occurs and the list is indexed",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Responses do not use attachment contents.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-quotas",
-      "quote": "no responses are provided based on the attachment contents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "List knowledge is maker-selected, so existing agents gain no list knowledge until a maker adds a list.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-sharepoint",
-      "quote": "Select Add to agent to finish adding the knowledge source. Searched: Copilot Studio SharePoint lists knowledge source default enable administrator switch automatically existing agents; found maker addition and restrictions, not a feature-specific enablement prerequisite.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "Mixed licensing reflects consumption billing for Microsoft Copilot harness agents and conditional licence inclusion for standard-harness usage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness",
-      "quote": "Standard harness agents | Yes, in Microsoft 365 channels | Billed when the user has no Microsoft 365 Copilot license, or when the agent is used in a channel outside Microsoft 365. Microsoft Copilot harness agents | No | Billed for all usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A list with an Attachments column is indexed without an error.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-quotas",
+      "quote": "However, no error occurs and the list is indexed, but no responses are provided based on the attachment contents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Responses do not use list attachment contents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-quotas",
+      "quote": "The Attachments column doesn't support indexing or reasoning over attachments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; summary; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Microsoft Copilot harness agents use consumption-based billing.",
+      "claim": "Agents on the Microsoft Copilot harness use consumption-based billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness",
       "quote": "Agents powered by the Microsoft Copilot harness use consumption-based billing.",
@@ -498,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 46,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Microsoft Copilot harness usage is not included with a user's Microsoft 365 Copilot licence.",
+      "claim": "Microsoft Copilot harness usage is not included with a user's Microsoft 365 Copilot license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness",
       "quote": "This usage isn't included with a user's Microsoft 365 Copilot license.",
@@ -509,32 +531,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Standard-harness employee-facing usage is included when the user is Copilot-licensed and the agent uses that authenticated user's identity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "are included in the Microsoft 365 Copilot user subscription license (USL) when the user of the agent is licensed with Microsoft 365 Copilot, and the agent operates using the authenticated Microsoft 365 Copilot USL user's identity.",
-      "severity": "minor",
-      "fix": "Use 'Microsoft 365 Copilot user subscription license (USL)' rather than 'Microsoft Copilot USL' or 'Microsoft Copilot user licence' in the licensing notes and Licence paragraph. After the inclusion sentence add: 'The Manage costs for agents powered by the Microsoft Copilot harness page qualifies standard-harness coverage as applying in Microsoft 365 channels and says usage outside Microsoft 365 channels is billed.' That qualification appears in the already-cited https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness."
-    },
-    {
-      "n": 46,
-      "where": "front matter: licensing.notes",
-      "type": "licensing",
-      "claim": "Included employee-facing usage is subject to fair usage limits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
-      "quote": "Usage is limited to fair usage limits. Microsoft reserves the right to update the limits as the product evolves, and new usage patterns emerge.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 47,
       "where": "Why it matters; rationale: cost",
       "type": "cost",
-      "claim": "Microsoft Copilot harness agents are billed for all usage.",
+      "claim": "The cited harness cost-management page says Microsoft Copilot harness agents are billed for all usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness",
       "quote": "Microsoft Copilot harness agents | No | Billed for all usage. Creation and runtime activities consume Copilot Credits regardless of the user's license.",
@@ -545,10 +545,10 @@
       "n": 48,
       "where": "Why it matters; Risk assessment: Change & support; Cost and licensing: Meter",
       "type": "cost",
-      "claim": "Microsoft Copilot harness billing starts when a maker begins building, before sharing or publishing.",
+      "claim": "Building Microsoft Copilot harness agents consumes credits before publishing or sharing them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Unlike the standard harness, which starts billing after publish, the Microsoft Copilot harness charges credits from the moment you start building.",
+      "quote": "Billing starts after publishing, unlike the Microsoft Copilot harness, which charges credits from the moment you start building.",
       "severity": null,
       "fix": null
     },
@@ -556,59 +556,92 @@
       "n": 49,
       "where": "Why it matters; Risk assessment: Change & support",
       "type": "cost",
-      "claim": "Testing Microsoft Copilot harness agents consumes credits.",
+      "claim": "Previewing and testing Microsoft Copilot harness agents consume credits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Experiences such as creating an automated solution with natural language, previewing and testing an agent, and generating and creating agent evaluations all consume credits.",
+      "quote": "For the Microsoft Copilot harness, creating an automated solution with natural language, previewing and testing an agent, and generating and creating agent evaluations all consume credits.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "summary; front matter: cost; Cost and licensing: Meter; rationale: cost",
-      "type": "cost",
-      "claim": "Usage is measured in Copilot Credits, supporting the variable cost rating.",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Standard-harness employee-facing usage is included when the user is Copilot-licensed and the agent uses that authenticated user's identity.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Usage is billed based on consumption and measured in Copilot Credits.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "are included in the Microsoft 365 Copilot user subscription license (USL) when the user of the agent is licensed with Microsoft 365 Copilot, and the agent operates using the authenticated Microsoft 365 Copilot USL user's identity.",
+      "severity": "minor",
+      "fix": "Use 'Microsoft 365 Copilot user subscription license (USL)' instead of 'Microsoft Copilot USL' or 'Microsoft Copilot user licence' in the notes and Licence paragraph. Add after the inclusion sentence: 'The Manage costs for agents powered by the Microsoft Copilot harness page qualifies standard-harness coverage as applying in Microsoft 365 channels and says usage outside Microsoft 365 channels is billed.' The table at the already-cited https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness states both channel conditions."
     },
     {
       "n": 51,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Microsoft Copilot harness credits are charged for model tokens.",
+      "where": "front matter: licensing.notes",
+      "type": "licensing",
+      "claim": "The standard-harness license inclusion is subject to fair usage limits.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Copilot Credits are charged for large language model (LLM) tokens, tools (including knowledge and MCPs), and the harness itself.",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "Usage is limited to fair usage limits. Microsoft reserves the right to update the limits as the product evolves, and new usage patterns emerge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "Microsoft Copilot harness billing includes tools, including knowledge.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects standard-harness license inclusion and consumption-based Microsoft Copilot harness usage.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Copilot Credits are charged for large language model (LLM) tokens, tools (including knowledge and MCPs), and the harness itself.",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness",
+      "quote": "Standard harness agents | Yes, in Microsoft 365 channels ... Microsoft Copilot harness agents | No | Billed for all usage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "Cost and licensing: Meter",
+      "where": "summary; Cost and licensing: Meter; rationale: cost",
       "type": "cost",
-      "claim": "Microsoft Copilot harness billing includes the harness itself.",
+      "claim": "Copilot Credits are the usage meter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
-      "quote": "Copilot Credits are charged for large language model (LLM) tokens, tools (including knowledge and MCPs), and the harness itself.",
+      "quote": "Usage-based billing measures consumption in Copilot Credits.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Microsoft Copilot harness charges cover model tokens.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "Charges cover large language model (LLM) tokens, tools such as knowledge and Model Context Protocol (MCP) tools, and the harness itself.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Microsoft Copilot harness charges cover tools, including knowledge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "Charges cover large language model (LLM) tokens, tools such as knowledge and Model Context Protocol (MCP) tools, and the harness itself.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Microsoft Copilot harness charges cover the harness itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "Charges cover large language model (LLM) tokens, tools such as knowledge and Model Context Protocol (MCP) tools, and the harness itself.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
       "where": "Cost and licensing: Meter",
       "type": "cost",
       "claim": "The standard-harness billing page publishes a generative-answer feature rate of 2 Copilot Credits.",
@@ -619,43 +652,43 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 58,
       "where": "front matter: licensing.notes; Cost and licensing: Meter; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "A credit rate specific to SharePoint list knowledge is not published.",
+      "claim": "A credit rate specific to SharePoint list knowledge is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Studio SharePoint list knowledge billing rate Copilot Credits list knowledge tools; SharePoint lists Copilot billing rate knowledge. Opened requirements-messages-management, billing-credit-overview and both list pages; found general knowledge billing, not a list-specific rate.",
+      "quote": "Searched: SharePoint lists Copilot Credits rate. Read billing-credit-overview, requirements-messages-management, knowledge-unstructured-data and both add-list pages. General generative-answer and harness charges are documented, but no list-specific rate was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 59,
       "where": "controls[1].governs; Cost and licensing: Caps; Governance guidance: Before rollout",
       "type": "cost",
-      "claim": "An agent's monthly Copilot Credit limit can turn off that agent at the defined limit.",
+      "claim": "An agent's monthly Copilot Credit limit can turn the agent off at its defined limit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity",
       "quote": "Hard stop: The agent is automatically turned off once it hits the defined limit.",
       "severity": "minor",
-      "fix": "After the hard-stop sentence in Caps add: 'An agent's monthly limit does not stop the agent flows it calls; those flows are billed and checked for capacity separately.' The cited https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity explicitly states this qualification. Retain the claim that the limit turns off the agent."
+      "fix": "After the hard-stop sentence in Caps add: 'An agent's monthly limit does not stop the agent flows it calls; those flows are billed and checked for capacity separately.' The already-cited https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity explicitly states this qualification. Retain the supported agent hard-stop claim."
     },
     {
-      "n": 57,
+      "n": 60,
       "where": "Cost and licensing: Caps",
-      "type": "behaviour",
-      "claim": "Agent limits are not applied instantly.",
+      "type": "cost",
+      "claim": "Agent monthly limits are not applied instantly.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity",
-      "quote": "Limits aren't applied instantly. An agent can continue to respond for some time after it reaches its limit",
+      "quote": "Limits aren't applied instantly. An agent can continue to respond for some time after it reaches its limit, so set limits and notification thresholds with some margin.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 61,
       "where": "Cost and licensing: Caps",
       "type": "cost",
-      "claim": "An environment allocation does not bound consumption when the environment can draw on tenant capacity or pay-as-you-go.",
+      "claim": "An environment allocation is not a spending boundary if the environment can draw on tenant capacity or pay-as-you-go billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness",
       "quote": "An allocation isn't a boundary if the environment can continue drawing from tenant capacity or pay-as-you-go billing.",
@@ -663,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 62,
       "where": "Cost and licensing: Caps",
       "type": "cost",
-      "claim": "Azure budgets provide alerts but do not stop Copilot Studio consumption.",
+      "claim": "Azure budgets and alerts notify but do not stop Copilot Studio consumption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness",
       "quote": "Azure budgets and alerts send notifications but don't stop Copilot Studio consumption.",
@@ -674,65 +707,21 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[1].note; Scope",
-      "type": "role",
-      "claim": "Power Platform Administrator is a role that can manage licensing and capacity controls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness",
-      "quote": "To manage Copilot Studio capacity, you need the Power Platform Administrator or Global Administrator role, or an equivalent role that can manage licensing and capacity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[1].note; Scope",
-      "type": "role",
-      "claim": "Global Administrator is another role that can manage these controls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness",
-      "quote": "To manage Copilot Studio capacity, you need the Power Platform Administrator or Global Administrator role, or an equivalent role that can manage licensing and capacity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[1].note; Scope",
-      "type": "role",
-      "claim": "An equivalent role that can manage licensing and capacity also qualifies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness",
-      "quote": "or an equivalent role that can manage licensing and capacity.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 63,
       "where": "controls[0].ui; Governance controls: row 1",
       "type": "admin-path",
-      "claim": "The PPAC path is Security > Data and privacy > Knowledge sources for agents > Environment groups > environment group > Manage knowledge sources > SharePoint + OneDrive.",
+      "claim": "The PPAC path Security > Data and privacy > Knowledge sources for agents > Environment groups > environment group > Manage knowledge sources > SharePoint + OneDrive reaches the setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
-      "quote": "select Security. Select the Data and privacy setting. Select the Knowledge sources for agents setting. ... choose whether to sort by Environment groups or by Environments. ... select Manage knowledge sources. ... SharePoint + OneDrive",
+      "quote": "select Security. ... select the Data and privacy setting. ... Knowledge sources for agents ... Environment groups ... Select the environment group ... select Manage knowledge sources. ... SharePoint + OneDrive",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "controls[0].governs; controls[0].note; summary; Governance controls",
+      "where": "controls[0].scope; controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "The SharePoint + OneDrive rule governs the Upload files > SharePoint route used to add lists.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/choose-knowledge-sources",
-      "quote": "Upload files > SharePoint | SharePoint + OneDrive | Configures whether agents can use SharePoint and OneDrive sites as knowledge sources.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[0].scope; Governance controls: row 1",
-      "type": "applicability",
-      "claim": "The rule can be configured at environment-group scope.",
+      "claim": "Knowledge-source access is configurable at environment-group or environment scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
       "quote": "This setting is available at both the environment and environment group level.",
@@ -740,41 +729,19 @@
       "fix": null
     },
     {
+      "n": 65,
+      "where": "controls[0].note; Governance controls: row 1",
+      "type": "behaviour",
+      "claim": "SharePoint + OneDrive knowledge-source access has None, All and Custom options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
+      "quote": "None: Don't use any SharePoint and OneDrive sites as knowledge sources.\nAll: Use all SharePoint and OneDrive sites as knowledge sources.\nCustom: Select which SharePoint and OneDrive sites agents can use.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 66,
-      "where": "controls[0].note; Governance controls: row 1",
-      "type": "admin-path",
-      "claim": "The same setting can be configured for an environment by choosing Environments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
-      "quote": "In the side pane, choose whether to sort by Environment groups or by Environments. Select the environment group or environment that you want to configure.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[0].note; Governance controls: row 1",
-      "type": "behaviour",
-      "claim": "The None option disallows SharePoint and OneDrive sites as knowledge sources.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
-      "quote": "None: Don't use any SharePoint and OneDrive sites as knowledge sources.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[0].note; Governance controls: row 1",
-      "type": "behaviour",
-      "claim": "The All option permits SharePoint and OneDrive sites as knowledge sources.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
-      "quote": "All: Use all SharePoint and OneDrive sites as knowledge sources.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[0].note; Governance controls",
+      "where": "Governance controls",
       "type": "behaviour",
       "claim": "Custom allows or denies SharePoint and OneDrive sites by URL.",
       "status": "supported",
@@ -784,21 +751,21 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[0].note; Governance controls",
-      "type": "availability",
-      "claim": "The Knowledge sources for agents documentation is marked preview.",
+      "n": 67,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The knowledge-source rule page does not explain how Custom handles individual list URLs.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
-      "quote": "Configure knowledge sources for agents in the Power Platform admin center (preview). [This article is prerelease documentation and is subject to change.]",
+      "source": null,
+      "quote": "Searched: Knowledge sources for agents SharePoint list URLs Custom. Read knowledge-sources-for-agents-rule and choose-knowledge-sources in full. They describe site URLs and upload-route mapping, not individual list-URL matching semantics.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
+      "n": 68,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "A group-level configuration cannot be changed at the environment level.",
+      "claim": "When the knowledge-source control is set at group level, the distributed environment setting cannot be modified there.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
       "quote": "if an admin sets the control at the environment group level, then it's distributed to the environment level and can't be modified there.",
@@ -806,10 +773,32 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 69,
+      "where": "controls[0].note; Governance controls",
+      "type": "availability",
+      "claim": "The Knowledge sources for agents documentation is marked preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/knowledge-sources-for-agents-rule",
+      "quote": "Configure knowledge sources for agents in the Power Platform admin center (preview)\n[This article is prerelease documentation and is subject to change.]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[0].governs; controls[0].note; summary; Governance controls",
+      "type": "applicability",
+      "claim": "The SharePoint + OneDrive rule maps to the Upload files > SharePoint route used by the documented add-list steps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/choose-knowledge-sources",
+      "quote": "Upload files > SharePoint | SharePoint + OneDrive | Configures whether agents can use SharePoint and OneDrive sites as knowledge sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
       "where": "Governance guidance: Before rollout",
       "type": "role",
-      "claim": "Power Platform administrators configure environment-group rules.",
+      "claim": "Power Platform tenant administrators configure environment-group rules.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
       "quote": "After you create the environment group, Power Platform tenant administrators can immediately add managed environments or configure the group's rules.",
@@ -817,29 +806,29 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 72,
       "where": "controls[0].api; Governance controls",
       "type": "absence",
-      "claim": "No documented API operation specifies how to set the Knowledge sources for agents rule.",
+      "claim": "No documented automation operation was found for this Knowledge sources for agents setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Platform Knowledge sources for agents SharePoint OneDrive rule API rule set parameters pac governance; knowledge sources for agents API. Opened knowledge-sources-for-agents-rule, pac governance and Rule Sets - Update Rule Set; no knowledge-rule ID or value mapping is documented.",
+      "quote": "Searched: Knowledge sources for agents API SharePoint rule PowerShell; knowledge sources Set-TenantSettings; knowledge rule parameters API. Read rule page, pac governance and Rule Sets Update Rule Set; generic rule IDs are exposed, but no mapping to this setting was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The pac governance reference lists environment-group rule-set commands but does not name this knowledge-source rule.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Knowledge sources for agents rule parameters API. Read pac governance in full: create-rule-set and update-rule-set accept parameters JSON arrays, but no Knowledge sources for agents rule name or setting-specific parameter is documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The pac governance reference documents environment-group rule-set commands but does not name this knowledge rule.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Platform Knowledge sources for agents SharePoint OneDrive rule API rule set parameters pac governance. Read the complete pac governance reference; create-rule-set and update-rule-set take parameters arrays but do not name Knowledge sources for agents.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
       "where": "controls[1].ui; Governance controls: row 2",
       "type": "admin-path",
       "claim": "The PPAC path Licensing > Products > Copilot Studio > Summary > Manage Agents reaches the page containing monthly agent limits.",
@@ -850,51 +839,40 @@
       "fix": "Extend controls[1].ui.path and the rendered row to 'Licensing > Products > Copilot Studio > Summary > Manage Agents > agent > Set limit > Stop usage'. The remaining steps are already in the row note and documented at the already-cited https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness#set-a-monthly-limit-for-an-agent."
     },
     {
-      "n": 76,
-      "where": "controls[1].note; Governance controls: row 2",
+      "n": 75,
+      "where": "controls[1].note; Governance controls: row 2; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "On Manage Agents, select the agent and then Set limit to enter a monthly credit limit.",
+      "claim": "On Manage Agents, selecting an agent and Set limit lets the administrator turn on Stop usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness",
-      "quote": "Select the agent, and then select Set limit. Enter the monthly Copilot Credit limit.",
+      "quote": "Select the agent, and then select Set limit. ... Turn on Stop usage if the agent should be turned off when it reaches the limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[1].note; Scope",
+      "type": "role",
+      "claim": "Managing capacity requires Power Platform Administrator, Global Administrator or an equivalent role able to manage licensing and capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness",
+      "quote": "To manage Copilot Studio capacity, you need the Power Platform Administrator or Global Administrator role, or an equivalent role that can manage licensing and capacity.",
       "severity": null,
       "fix": null
     },
     {
       "n": 77,
-      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls: row 2",
-      "type": "admin-path",
-      "claim": "Turn on Stop usage to turn off the agent when its limit is reached.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-usage-github-copilot-harness",
-      "quote": "Turn on Stop usage if the agent should be turned off when it reaches the limit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
       "where": "controls[1].scope; controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "Monthly limits apply per Copilot Studio agent generally, not only to list knowledge or one harness.",
+      "claim": "The monthly limit is an agent-scoped Copilot Studio control, not exclusive to SharePoint list knowledge or the Microsoft Copilot harness.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity",
       "quote": "Admins can set monthly consumption limits for each Copilot Studio agent, regardless of whether the environment uses prepaid capacity or pay-as-you-go billing.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "After the general applicability sentence in Governance controls add: 'For usage covered by a Microsoft 365 admin center resource-based spending policy, that policy takes precedence over Power Platform admin center spending controls; the Manage agent experience indicates when an agent is covered.' Cite https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-studio-costs, whose Understand policy hierarchy and Check where an environment's spending is managed sections state this qualification. Retain the PPAC control for usage governed there; do not add a control row."
     },
     {
-      "n": 79,
-      "where": "controls[1].api; Governance controls",
-      "type": "absence",
-      "claim": "No documented API sets the monthly agent limit or its Stop usage setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Studio agent monthly consumption limit Stop usage API PowerShell Dataverse bot limit; Copilot agent monthly limit API Set. Opened capacity and harness cost pages; read govern-credit-consumption excerpts. Found reporting APIs, not a limit-setting operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
+      "n": 78,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Manage Agents shows month-to-date billed credits.",
@@ -905,7 +883,7 @@
       "fix": null
     },
     {
-      "n": 81,
+      "n": 79,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Manage Agents shows agent status.",
@@ -916,21 +894,10 @@
       "fix": null
     },
     {
-      "n": 82,
+      "n": 80,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Administrators can download detailed consumption reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity",
-      "quote": "Use the detailed report to identify the agent, product, feature, channel, model, knowledge source, or tool associated with an environment's credit consumption.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The detailed report includes a Knowledge sources / Tool used column.",
+      "claim": "The downloadable detailed consumption report includes a Knowledge sources / Tool used column.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity",
       "quote": "The detailed report adds the Product / AI feature, Channel, LLM model, and Knowledge sources / Tool used columns.",
@@ -938,30 +905,41 @@
       "fix": null
     },
     {
-      "n": 84,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The knowledge-rule page does not explain how Custom treats individual list URLs.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: knowledge sources SharePoint Custom list URLs. Opened knowledge-sources-for-agents-rule and choose-knowledge-sources; read returned list-URL excerpts. Rule text covers sites and URL Allow/Deny, but does not specify individual list URL matching.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
+      "n": 81,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Learn best practices advise running evaluations before production rollout.",
+      "claim": "Learn's list best practices advise evaluations before production rollout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists",
       "quote": "Run evaluations and validate your queries before production rollout.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No documented automation operation was found for the PPAC per-agent monthly limit and Stop usage setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Studio agent monthly limit Stop usage API Dataverse table PowerShell pac; monthly limit api.powerplatform.com; monthly limit pac admin. Read capacity/harness guides, allocation tutorial and governance guidance; APIs found cover environment allocations or reports, not agent limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The variable cost rating matches the documented Copilot Credits meter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/billing-credit-overview",
+      "quote": "Usage-based billing measures consumption in Copilot Credits. The number of credits you consume depends on the work you perform and the rate of consumption.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-25T07:21:14.708Z",
+    "at": "2026-12-07T03:55:42.690Z",
     "summary": {
       "links": 12,
       "unreachable": 0,
@@ -1083,6 +1061,12 @@
     },
     {
       "date": "2026-11-19",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-25",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

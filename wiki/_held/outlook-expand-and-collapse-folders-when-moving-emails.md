@@ -4,7 +4,7 @@ slug: "outlook-expand-and-collapse-folders-when-moving-emails"
 roadmapId: 497418
 topic: "modern-work"
 products: ["Outlook"]
-summary: "The move/copy email dialog in new Outlook for Windows and Outlook on the web now shows folder trees that users can expand and collapse. Launched in November CY2025; no administrator action is needed beyond telling users."
+summary: "The move/copy email dialog in new Outlook for Windows and Outlook on the web now shows folder trees that users can expand and collapse. Marked Launched on the roadmap, with a target of November CY2025; no feature-specific control is documented."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "medium"
-defaultState: "on"
+defaultState: "unknown"
 action: "none"
 licensing:
   model: "included"
@@ -62,19 +62,23 @@ changes:
     note: "New briefing: folder trees that expand and collapse in the move/copy email dialog, launched November CY2025."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 34 statements contradicted, 6 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected: the item is marked Launched, with a roadmap target of November CY2025; default state is now Not stated; removed unsupported statements on dialog behaviour, prerequisites and the cost rationale."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 32 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
+  claims: 32
   confirmed: 28
-  unconfirmed: 6
-  contradicted: 0
-  attempts: 1
-  hash: "a0851d67c035ca0a2fce6c4361ca9f7c"
+  unconfirmed: 1
+  contradicted: 3
+  attempts: 2
+  hash: "f2a734f90139a000b2cb0ecf3ca2956a"
 ---
 
 ## What's changing
@@ -87,7 +91,7 @@ The roadmap item is marked **Launched**, in General Availability, with a target 
 
 ## Why it matters
 
-This is a usability change in a dialog that users who file mail by hand open many times a day. The roadmap describes a change to how folders are shown, not to what can be moved or where. On arrival users see the new folder tree without any administrator action, so the only work for a service owner is to make sure helpdesk staff and any training material show the dialog as it now looks.
+This is a usability change in a dialog that users who file mail by hand open many times a day. The roadmap describes a change to how folders are shown, not to what can be moved or where. Microsoft has not stated the arrival default for this dialog change. The work this creates for a service owner is to make sure helpdesk staff and any training material show the dialog as it now looks.
 
 Users with deep folder hierarchies are the ones most likely to notice. The roadmap item is tagged for new Outlook for Windows and does not mention classic Outlook for Windows.
 
@@ -100,10 +104,10 @@ Users with deep folder hierarchies are the ones most likely to notice. The roadm
 - No change: the roadmap describes no new sign-in, permission or sharing behaviour.
 
 **Autonomy & actions**
-- No change: moving or copying still happens only when the user chooses a destination folder.
+- The roadmap describes users expanding and collapsing folder trees in the move/copy dialog; it describes no new automated action.
 
 **Change & support**
-- Users moving mail in new Outlook or Outlook on the web see collapsed or expandable folder trees where the dialog used to look different, which may prompt a few helpdesk questions. Microsoft Learn documents no setting to turn this dialog behaviour off at the time of writing (December 2026); see the controls table.
+- Users can now expand and collapse folder trees in the move/copy email dialog, which may prompt a few helpdesk questions. Microsoft Learn documents no setting to turn this dialog behaviour off at the time of writing (December 2026); see the controls table.
 
 ## Cost and licensing
 
@@ -119,7 +123,7 @@ Users with deep folder hierarchies are the ones most likely to notice. The roadm
 - **Platforms:** Desktop and Web, as the roadmap item lists them; the item is tagged for new Outlook for Windows.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, per the roadmap record.
 - **Rollout:** Launched, General Availability, target November CY2025.
-- **Prerequisites:** none beyond access to new Outlook for Windows or Outlook on the web. By default, users in Microsoft 365 can open their work or school mailboxes in Outlook for Windows.
+- **Prerequisites:** Microsoft has not published prerequisites specific to this dialog change. By default, users in Microsoft 365 can open their work or school mailboxes in Outlook for Windows.
 
 ## Governance guidance
 
@@ -155,17 +159,15 @@ Microsoft Learn documents no setting for this dialog behaviour in new Outlook fo
 
 <!-- rationale
 risk: Low. The change is to how folders are shown in an existing dialog; the roadmap describes no new data access, sharing or automated action.
-cost: Low. It comes with new Outlook for Windows and Outlook on the web under the licences those apps already need; the only cost is telling users and answering helpdesk questions.
+cost: Low. Plan for updating training material and briefing the helpdesk. The feature takes Outlook app entitlement; no meter specific to this dialog change is published.
 impact: Medium. Users who file mail through the move/copy dialog in new Outlook or Outlook on the web see a different folder list; the roadmap item is tagged for new Outlook for Windows and does not mention classic Outlook.
 -->
 
 <!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary; front matter: changes / date: The feature launched in November CY2025. | Found: Searched: 'Outlook expand collapse folder trees move copy dialog 497418 default setting prerequisites licensing meter'; read roadmap record and cited Outlook policy and licensing pages. The record gives November CY2025 as targetDate, not an actual launch date. | Fix: Replace 'Launched in November CY2025' in the summary with 'Marked Launched on the roadmap, with a target of November CY2025'. Replace 'launched November CY2025' in the change note with 'marked Launched, with a roadmap target of November CY2025'.
-- [unsupported, blocker] front matter: defaultState; summary; Why it matters / default: The folder-tree change is on by default and users see it without administrator action. | Found: Searched: '"expand and collapse" "move/copy" Outlook default prerequisites'; read roadmap record, Policy Management in new Outlook and the mailbox-access page. 'Users can now' states capability availability; none states this dialog change's automatic default. | Fix: Set defaultState to 'unknown'. Replace 'On arrival users see the new folder tree without any administrator action' with 'Microsoft has not stated the arrival default for this dialog change'. Replace the summary's 'no administrator action is needed beyond telling users' with 'no feature-specific control is documented'.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Moving or copying still happens only when the user chooses a destination folder. | Found: Searched: 'Outlook move copy dialog destination folder user select moving copying email new Outlook' and '"new Outlook" "move" "copy" "dialog" user folder select'; read roadmap and returned MAPI and Graph excerpts. None states this dialog's exclusive execution behaviour. | Fix: Replace the bullet with 'The roadmap describes users expanding and collapsing folder trees in the move/copy dialog; it describes no new automated action.'
-- [unsupported, major] Risk assessment: Change & support / behaviour: The move/copy dialog previously looked different from its current collapsed or expandable folder-tree presentation. | Found: Searched: '"expand and collapse" "move/copy" Outlook default prerequisites' and '"new Outlook" "move" "copy" "dialog" user folder select'; read roadmap and policy-management. No passage describes the previous dialog or its initial collapsed state. | Fix: Replace the first sentence with 'Users can now expand and collapse folder trees in the move/copy email dialog, which may prompt a few helpdesk questions.'
-- [unsupported, blocker] Scope: Prerequisites / availability: There are no prerequisites beyond access to new Outlook for Windows or Outlook on the web. | Found: Searched: 'Outlook expand collapse folder trees move copy dialog 497418 default setting prerequisites licensing meter' and '"expand and collapse" "move/copy" Outlook default prerequisites'; read roadmap, licensing-options and mailbox-access documentation. No feature prerequisites passage states this | Fix: Replace 'Prerequisites: none beyond access to new Outlook for Windows or Outlook on the web' with 'Prerequisites: Microsoft has not published prerequisites specific to this dialog change'.
-- [unsupported, blocker] rationale: cost / cost: The only cost of the feature is telling users and answering helpdesk questions. | Found: Searched: 'Outlook folder expand collapse move copy dialog feature license billing price meter'; read licensing-options and roadmap. Product-level licensing is documented and no feature meter was found, but no passage states that communications and helpdesk time are the only costs. | Fix: Replace the cost rationale with 'Low. Plan for updating training material and briefing the helpdesk. The feature takes Outlook app entitlement; no meter specific to this dialog change is published.'
+- [contradicted, blocker] What's changing / absence: Microsoft Learn does not describe this feature yet. | Found: ## January 23, 2026 - **Rules:** Improvements to user experience of the progress bar while rules are running. - When you share a folder, there's now a check to verify if the recipient has or needs access to the parent folder. - Expand and collapse folders when moving emails. | Fix: Replace the documentation-absence sentence with: "Microsoft Learn's new Outlook Targeted Release notes list 'Expand and collapse folders when moving emails' under 23 January 2026; the roadmap separately marks the item Launched with a target of November CY2025." Add https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted to sources. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted
+- [contradicted, blocker] front matter: defaultState; Why it matters / default: The arrival default is unknown because Microsoft has not stated it. | Found: Features in these notes roll out to all versions automatically. Release notes for Targeted Release ring will only be updated when a feature rolls out to Targeted Release and not Standard Release | Fix: Set defaultState to "on". Replace "Microsoft has not stated the arrival default for this dialog change" with "Microsoft's new Outlook Targeted Release notes state that features in those notes roll out to all versions automatically; this feature is listed under 23 January 2026." Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted. Do not extrapolate that Targeted Release date to all clouds or to Outlook on the web. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; Scope: Users / licensing: Using new Outlook for Windows with a Microsoft 365 work email address requires a plan including desktop Microsoft 365 apps, without a multiple-account qualification. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Qualify the desktop-app requirement in licensing.notes and Cost and licensing as "For single-account use with a Microsoft 365 organisational email address, new Outlook for Windows requires a plan that includes the desktop Microsoft 365 apps." Add: "For multiple-account use, once an account with a qualifying desktop-app licence is added, secondary accounts with Business Basic or E1 licences can also be added." Retain the separate Frontline restriction. Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
+- [unsupported, blocker] front matter: changes[0].note / date: The feature launched in November CY2025. | Found: Searched: 'Outlook 497418 expand collapse move copy dialog launched November 2025 release date'; read roadmap record, release-notes-outlook-new-targeted and searched release-notes-outlook-new. November CY2025 is a roadmap target, not a stated actual launch date. | Fix: Replace changes[0].note with "New briefing: folder trees that expand and collapse in the move/copy email dialog; marked Launched on the roadmap, with a target of November CY2025."
 -->

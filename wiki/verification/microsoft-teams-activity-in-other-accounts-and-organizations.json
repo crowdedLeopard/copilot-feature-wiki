@@ -4,10 +4,10 @@
   "title": "Microsoft Teams: see and open activity from other accounts and organisations without switching",
   "status": "held",
   "date": "2026-12-07",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,44 +16,55 @@
     "reason": "failed",
     "since": "2026-12-07",
     "reasons": [
-      "1 blocking finding (claim 27)"
+      "2 blocking findings (claims 31, 50)"
     ]
   },
   "counts": {
-    "claims": 48,
-    "confirmed": 46,
+    "claims": 52,
+    "confirmed": 50,
     "unconfirmed": 1,
     "contradicted": 1,
-    "blocker": 1,
-    "major": 1,
+    "blocker": 2,
+    "major": 0,
     "minor": 1
   },
-  "summary": "Hold: the default is described as unknown even though Microsoft documents the entry point appearing when users are signed into multiple accounts or organisations. The documented controls and licensing are supported, but the assertion that there is no automated action goes beyond the documentation.",
+  "summary": "Hold: the briefing treats the panel as automatically available, but its documentation describes Public Preview, whose availability depends on Teams Update policies. The general-availability default is not established, and the statement that Microsoft has not described rollout mechanics overlooks the documented preview controls.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters; Risk assessment",
-      "type": "behaviour",
-      "claim": "The Teams panel gathers activity notifications from other accounts and organisations in one place.",
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This is the Microsoft Teams activity in other accounts and organizations feature.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
-      "quote": "It consolidates detailed activity notifications from multiple tenants into a single place, reducing the friction of switching between accounts",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams: Activity in other accounts and organizations",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap says users can triage notifications across tenants without switching accounts.",
+      "where": "summary; What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "The panel consolidates activity notifications from other accounts and organisations.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can view and respond to activity across multiple tenants without switching accounts. You can triage notifications, reply to chats, and pin tenants to the left rail for quick access.",
+      "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
+      "quote": "It consolidates detailed activity notifications from multiple tenants into a single place",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says users can triage notifications across tenants without switching accounts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can view and respond to activity across multiple tenants without switching accounts. You can triage notifications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap mentions replying to chats.",
@@ -64,18 +75,18 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap mentions pinning tenants to the left rail.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "You can triage notifications, reply to chats, and pin tenants to the left rail for quick access.",
+      "quote": "pin tenants to the left rail for quick access.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -86,7 +97,18 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is March CY2026.",
@@ -97,43 +119,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: releasePhase; What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 9,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Desktop.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Desktop\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap publishes no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -141,21 +130,54 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Governance guidance; Open questions",
-      "type": "availability",
-      "claim": "Learn documents Activity in other accounts and orgs as Public Preview, unlike the roadmap's General Availability phase.",
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
-      "quote": "# Activity in other accounts and orgs (Preview)\nThis feature is currently in Public Preview.",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "summary; What's changing; Scope; Governance guidance",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-03-17T23:00:24.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-17T23:00:24\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters; Governance guidance; Open questions",
       "type": "availability",
-      "claim": "The panel is available on Teams desktop for Windows and macOS only.",
+      "claim": "Learn calls the feature Activity in other accounts and orgs and marks it Public Preview, unlike the roadmap's phase.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
+      "quote": "# Activity in other accounts and orgs (Preview)\n\nNote\n\nThis feature is currently in Public Preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Scope; Cost and licensing; Governance guidance",
+      "type": "availability",
+      "claim": "The documented panel is available only in Teams desktop on Windows and macOS.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
       "quote": "This panel is available on Microsoft Teams for desktop (Windows and MacOS) only.",
@@ -163,46 +185,24 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Scope; Risk assessment; rationale: impact",
-      "type": "behaviour",
-      "claim": "The entry point appears for users signed into multiple accounts or organisations; users without access to others do not see it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
-      "quote": "Appears in the Teams sidebar when you’re signed into multiple accounts or organizations. You will not see the activity panel if you don’t have access to other organizations or accounts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The entry point badge counts new activity notifications from other accounts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
-      "quote": "Shows the count of total new activity notifications from all other accounts and accounts.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
-      "where": "What's changing",
+      "where": "What's changing; Why it matters; Scope; rationale: impact",
       "type": "behaviour",
-      "claim": "The panel groups notifications by tenant.",
+      "claim": "Learn documents the preview entry-point icon appearing for users signed in to multiple accounts or organisations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
-      "quote": "Click on the entry point icon to see activity notifications across different accounts and organizations grouped by each tenant.",
+      "quote": "Panel entry point icon: Appears in the Teams sidebar when you’re signed into multiple accounts or organizations.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "title; What's changing; Why it matters; Risk assessment; Governance guidance",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Clicking a notification opens the chat or channel in a separate child window without switching the main app window's tenant.",
+      "claim": "The entry-point badge counts new activity notifications from the other accounts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
-      "quote": "Clicking a notification opens that chat or channel in a separate child window without switching tenants in the main app window.",
+      "quote": "Notification Badge: Shows the count of total new activity notifications from all other accounts and accounts.",
       "severity": null,
       "fix": null
     },
@@ -210,29 +210,51 @@
       "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Each tenant has a switch button.",
+      "claim": "Notifications are grouped by tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
-      "quote": "The tenant’s name also has the account, switch button, and a pin icon next to it.",
+      "quote": "Click on the entry point icon to see activity notifications across different accounts and organizations grouped by each tenant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing",
+      "where": "title; What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "Each tenant has a pin icon.",
+      "claim": "Clicking a notification opens its chat or channel in a separate child window without switching the main window's tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
-      "quote": "The tenant’s name also has the account, switch button, and a pin icon next to it.",
+      "quote": "Activity in new window: Clicking a notification opens that chat or channel in a separate child window without switching tenants in the main app window.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing; Governance guidance",
+      "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Viewing notifications in the panel does not mark them as read.",
+      "claim": "Each tenant has a switch button that switches the main app window to that tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
+      "quote": "The tenant’s name also has the account, switch button, and a pin icon next to it.\nSwitch Tenant Button: Switches the main app window to that tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Each tenant has a pin icon that pins it to the Teams left sidebar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
+      "quote": "The tenant’s name also has the account, switch button, and a pin icon next to it.\nPin icon: Pins the tenant to the left sidebar on Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Viewing notifications in the panel does not mark items as read.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
       "quote": "Viewing activity notifications in the panel doesn’t mark items as read",
@@ -240,21 +262,32 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Notifications clear when clicked in the panel or viewed in that tenant's Activity app.",
+      "claim": "Notification counts clear when an item is clicked in the panel or viewed in that tenant's main Activity app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
-      "quote": "they clear when clicked in the panel or viewed in that tenant’s main Activity app.",
+      "quote": "Counts Stay Until Interacted With: Viewing activity notifications in the panel doesn’t mark items as read; they clear when clicked in the panel or viewed in that tenant’s main Activity app.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Governance guidance",
+      "n": 23,
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Only 10 notifications are shown per tenant, with an option to see all.",
+      "claim": "The panel initially shows only 10 notifications per tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
+      "quote": "Notifications per tenant: Only 10 notifications are shown per tenant in the panel with an option to see all.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "There is an option to see all notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
       "quote": "Only 10 notifications are shown per tenant in the panel with an option to see all.",
@@ -262,7 +295,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 25,
       "where": "summary; What's changing",
       "type": "behaviour",
       "claim": "Users can pin up to three tenants to the left sidebar.",
@@ -273,7 +306,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 26,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Pinned tenants have their own unread badge.",
@@ -284,8 +317,8 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment; Governance guidance",
+      "n": 27,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
       "claim": "Notifications from pinned tenants no longer appear in the panel.",
       "status": "supported",
@@ -295,10 +328,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Risk assessment; Governance guidance",
+      "n": 28,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
       "type": "availability",
-      "claim": "Guest accounts can be pinned only when their home organisation and guest organisation are in the same cloud.",
+      "claim": "Guest accounts can be pinned only when their home and guest organisations are in the same cloud.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
       "quote": "Guest accounts can be pinned only when the guest organization and the account’s home organization are in the same cloud. Cross-cloud guest accounts can’t be pinned, regardless of the cloud combination.",
@@ -306,10 +339,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 29,
       "where": "What's changing",
       "type": "availability",
-      "claim": "The same-cloud limitation affects pinning, not panel availability.",
+      "claim": "The cross-cloud restriction applies to pinning, not panel availability.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
       "quote": "This limitation applies to pinning, not to the availability of the activity panel.",
@@ -317,54 +350,65 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "front matter: defaultState; Why it matters; Scope; Open questions",
-      "type": "default",
-      "claim": "The default state is unknown and Microsoft has not stated whether the panel appears without administrator action.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
-      "quote": "Panel entry point icon: Appears in the Teams sidebar when you’re signed into multiple accounts or organizations.",
-      "severity": "blocker",
-      "fix": "Set defaultState to on. Replace the default-unknown statements with 'Learn documents the preview entry point appearing when a user is signed in to multiple accounts or organisations.' Remove the default-state part of the first Open question, retaining the question about a future admin policy."
-    },
-    {
-      "n": 28,
-      "where": "controls[0]; summary; Why it matters; Risk assessment; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "No admin UI, Teams PowerShell or Graph setting for turning the panel on or off is documented as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams activity in other accounts panel disable admin policy PowerShell Graph default rollout; activity in other accounts and orgs policy disable. Opened activity-in-other-accounts-orgs and Set-CsTeamsNotificationAndFeedsPolicy; neither documents a panel switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[1].ui",
-      "type": "absence",
-      "claim": "An admin-centre UI path for the Teams desktop tenant-list sign-in device policy is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: RestrictTeamsSignInToAccountsFromTenantList desktop admin center configure. Opened sign-in-teams: desktop configuration uses ADMX, Windows registry or macOS plist; Intune portal instructions in that page concern mobile accounts, not this desktop policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 30,
-      "where": "controls[1].api; Governance guidance",
-      "type": "command",
-      "claim": "RestrictTeamsSignInToAccountsFromTenantList is the Windows registry value and macOS com.microsoft.teams key for restricting desktop sign-in tenants.",
+      "where": "Risk assessment: Security & identity; Scope; rationale: risk",
+      "type": "behaviour",
+      "claim": "The panel uses accounts the user is signed in to, and users without other accounts or organisations do not see it.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
-      "quote": "Value Name: RestrictTeamsSignInToAccountsFromTenantList\nValue Data: Tenant ID, or comma-separated list of Tenant IDs\nDomain: com.microsoft.teams\nKey: RestrictTeamsSignInToAccountsFromTenantList",
+      "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
+      "quote": "Appears in the Teams sidebar when you’re signed into multiple accounts or organizations. You will not see the activity panel if you don’t have access to other organizations or accounts.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "controls[1].note; Governance guidance; Governance controls",
+      "where": "front matter: defaultState; summary",
+      "type": "default",
+      "claim": "The rolling-out change is on by default for desktop users signed in to several tenants.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams activity other accounts orgs panel on by default general availability rollout 534490. Opened activity-in-other-accounts-orgs and public-preview-doc-updates: the former describes preview; the latter makes preview availability depend on Update policies. No GA default was stated.",
+      "severity": "blocker",
+      "fix": "Set defaultState to unknown. Replace the summary's first sentence with 'In Teams Public Preview, desktop users signed in to several tenants get a panel of missed activity and can pin up to three tenants.' Add 'Microsoft has not stated the general-availability default; Teams Public Preview availability is controlled by Teams Update policies' and cite https://learn.microsoft.com/microsoftteams/public-preview-doc-updates. Keep the documented preview entry-point behaviour, without treating it as proof of a general-availability default."
+    },
+    {
+      "n": 32,
+      "where": "controls[0]; summary; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No panel-specific admin UI, Teams PowerShell parameter or Graph setting is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams activity in other accounts orgs panel disable admin policy PowerShell Graph setting rollout; Teams activity other accounts disable panel Teams admin center Microsoft Graph. Opened activity-in-other-accounts-orgs and Set-CsTeamsNotificationAndFeedsPolicy; no panel-specific switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].ui; controls[1].note",
+      "type": "absence",
+      "claim": "No admin-centre UI path for the desktop tenant sign-in device policy is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: RestrictTeamsSignInToAccountsFromTenantList admin center UI GPO MDM desktop. Opened sign-in-teams: desktop configuration uses device management, Windows administrative templates or registry keys, and macOS plist; no admin-centre path is given for this desktop policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].api; Governance guidance: Before rollout; Governance controls table",
+      "type": "command",
+      "claim": "RestrictTeamsSignInToAccountsFromTenantList is the documented Windows registry value and macOS key in com.microsoft.teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
+      "quote": "Value Name: RestrictTeamsSignInToAccountsFromTenantList\nValue Type: String\nValue Data: Tenant ID, or comma-separated list of Tenant IDs\nDomain: com.microsoft.teams\nKey: RestrictTeamsSignInToAccountsFromTenantList\nData Type: String",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
       "type": "behaviour",
-      "claim": "The desktop sign-in policy is deployed using MDM or GPO.",
+      "claim": "The desktop sign-in restriction is deployed through MDM or GPO.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
       "quote": "The policies can be set via usual Device Management solutions such as MDM (Mobile Device Management) or GPO (Group Policy Object).",
@@ -372,21 +416,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Governance controls",
+      "n": 36,
+      "where": "controls[1].governs; Why it matters; Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "The desktop sign-in policy applies to first and additional account sign-ins.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
-      "quote": "The policy applies to all sign-ins, including first and additional accounts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[1].governs; Why it matters; Risk assessment; Governance guidance",
-      "type": "applicability",
-      "claim": "The device policy permits sign-in only for accounts homed in listed Microsoft Entra tenants.",
+      "claim": "The desktop device policy restricts sign-in to accounts homed in listed Microsoft Entra tenants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
       "quote": "When this policy is configured on a device, users can only sign in with accounts homed in a Microsoft Entra tenant that's included in the \"Tenant Allow List\" defined in the policy.",
@@ -394,76 +427,98 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[1].note; Risk assessment; Governance controls",
+      "n": 37,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "The sign-in policy does not prevent guest invitations or switching to tenants where the user is a guest.",
+      "claim": "The desktop device policy applies to all sign-ins, including additional accounts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
-      "quote": "It does not restrict the ability for users to be invited as a guest in other Microsoft Entra tenants, or switch to those other tenants (where users have been invited as a guest).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "The Entra outbound default control is reached through Entra ID > External Identities > Cross-tenant access settings > Default settings > Outbound access settings > Edit outbound defaults > B2B collaboration > Users and groups > Access status.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration",
-      "quote": "Select the B2B collaboration tab.\nSelect Users and groups.\nUnder Access status, select one of the following:\nAllow access\nBlock access",
-      "severity": "minor",
-      "fix": "End the Microsoft Entra admin center path with the selectable control: 'Entra ID > External Identities > Cross-tenant access settings > Default settings > Outbound access settings > Edit outbound defaults > B2B collaboration > Users and groups > Access status > Allow access or Block access'."
-    },
-    {
-      "n": 36,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "PATCH /v1.0/policies/crossTenantAccessPolicy/default updates outbound B2B collaboration defaults.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update",
-      "quote": "Example 1: Block outbound B2B collaboration for a group of users\nPATCH https://graph.microsoft.com/v1.0/policies/crossTenantAccessPolicy/default",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[2].note; Risk assessment; Why it matters; Governance guidance",
-      "type": "applicability",
-      "claim": "The b2bCollaborationOutbound request property controls outbound B2B collaboration access and invitations, rather than panel availability.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update",
-      "quote": "b2bCollaborationOutbound: Defines your default configuration for users in your organization going outbound to access resources in another organization via Microsoft Entra B2B collaboration.",
+      "quote": "The policy applies to all sign-ins, including first and additional accounts.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[2].note; Governance controls",
-      "type": "role",
-      "claim": "The documented Entra UI procedure requires at least Security Administrator.",
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "The sign-in policy does not prevent guest invitations or switching to tenants where users are guests.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration",
-      "quote": "Sign in to the Microsoft Entra admin center as at least a Security Administrator.",
+      "source": "https://learn.microsoft.com/microsoftteams/sign-in-teams",
+      "quote": "The policy only restricts sign-ins. It does not restrict the ability for users to be invited as a guest in other Microsoft Entra tenants, or switch to those other tenants (where users have been invited as a guest).",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Organisation-specific outbound access settings on Organizational settings can override defaults.",
+      "where": "controls[2].governs; controls[2].note; Why it matters; Risk assessment; Governance guidance",
+      "type": "applicability",
+      "claim": "Outbound B2B collaboration controls whether specified users can be invited to external organisations, rather than configuring the panel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration",
-      "quote": "Customize settings: You can customize the settings to enforce for this organization instead of the default settings.",
+      "quote": "Allow access: Allows your users and groups specified under Applies to to be invited to external organizations for B2B collaboration.\nBlock access: Blocks your users and groups specified under Applies to from being invited to B2B collaboration.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Entra outbound-default UI path reaches B2B collaboration > Users and groups > Access status > Allow access or Block access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration",
+      "quote": "Browse to Entra ID > External Identities > Cross-tenant access settings. To modify default outbound settings, select the Default settings tab, and then under Outbound access settings, select Edit outbound defaults. Select the B2B collaboration tab. Select Users and groups. Under Access status",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /v1.0/policies/crossTenantAccessPolicy/default updates the default cross-tenant access configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update",
+      "quote": "Update the default configuration of a cross-tenant access policy.\nExample 1: Block outbound B2B collaboration for a group of users\nPATCH https://graph.microsoft.com/v1.0/policies/crossTenantAccessPolicy/default",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "The Graph request body uses b2bCollaborationOutbound to configure outbound B2B collaboration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update",
+      "quote": "b2bCollaborationOutbound | crossTenantAccessPolicyB2BSetting | Defines your default configuration for users in your organization going outbound to access resources in another organization via Microsoft Entra B2B collaboration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "The Entra outbound setting requires at least Security Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a Security Administrator.",
+      "severity": "minor",
+      "fix": "Replace the row's role note and the matching prose with 'The admin-centre procedure requires at least Security Administrator; the documented delegated Graph operation also supports Teams Administrator.' The cited Graph reference https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update lists both roles, so distinguish the two surfaces."
+    },
+    {
+      "n": 44,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Organisation-specific outbound settings on Organizational settings can override the defaults.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration",
+      "quote": "Customize settings: You can customize the settings to enforce for this organization instead of the default settings. Continue with the rest of the steps in this procedure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
       "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "Except for anonymous meeting joining, each user in the organisation needs a Teams licence before using Teams.",
+      "claim": "Except for joining Teams meetings anonymously, organisational users need a Teams licence before using Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-access",
       "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
@@ -471,10 +526,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "front matter: licensing.model; Cost and licensing",
+      "n": 46,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The panel is an included option inside the Teams desktop app under the product's general Teams licence requirement.",
+      "claim": "The licensing model is included under the Teams licence the product already requires.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-access",
       "quote": "You manage access to Teams at the user level by assigning or removing a Microsoft Teams product license. Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
@@ -482,40 +537,29 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 47,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no panel-specific licence.",
+      "claim": "Microsoft publishes no panel-specific licence, and the panel's Learn page names none.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams activity in other accounts license pricing meter. Opened activity-in-other-accounts-orgs and user-access: the panel page names no licence; user-access supplies the general Teams requirement. Results gave no panel-specific entitlement.",
+      "quote": "Searched: Teams activity in other accounts organizations panel licensing price meter; Teams activity-in-other-accounts-orgs licensing meter. Opened the panel page and Manage Teams licenses; read add-on licensing search excerpts. No licence specific to this panel was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 48,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft publishes no panel-specific meter.",
+      "claim": "Microsoft publishes no panel-specific meter, and the panel's Learn page names none.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams activity in other accounts license pricing meter. Opened activity-in-other-accounts-orgs and user-access; neither names a panel meter. Search excerpts on Power Platform meters and Teams interoperability pricing did not document a meter for this panel.",
+      "quote": "Searched: Teams activity in other accounts organizations panel licensing price meter; Teams activity-in-other-accounts-orgs licensing meter. Opened the panel page and Manage Teams licenses; read Teams interoperability pricing search text. No panel-specific meter was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Scope: Rollout",
-      "type": "absence",
-      "claim": "Microsoft has not described panel rollout mechanics beyond the roadmap status and target.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams activity in other accounts panel disable admin policy PowerShell Graph default rollout; activity in other accounts and orgs default. Opened the panel page and roadmap record; neither gives rollout mechanics or an administrator rollout procedure.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
+      "n": 49,
       "where": "Cost and licensing",
       "type": "record",
       "claim": "The roadmap record gives no pricing.",
@@ -526,46 +570,46 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 50,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "Microsoft has not described rollout mechanics.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/public-preview-doc-updates",
+      "quote": "Public preview is enabled on a per-user basis, and the option to turn on Public preview is controlled in an admin policy. Update policies are used to manage Teams and Office Preview users who see pre-release or preview features in the Teams app.",
+      "severity": "blocker",
+      "fix": "Replace 'Microsoft has not described rollout mechanics' with 'Microsoft has not published a panel-specific rollout schedule; the documented Public Preview is available according to Teams Update policies.' Cite https://learn.microsoft.com/microsoftteams/public-preview-doc-updates. Do not imply that these preview mechanics establish the roadmap's general-availability default."
+    },
+    {
+      "n": 51,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "The Teams notifications and feeds policy has no parameter for the panel.",
+      "claim": "The Teams notifications and feeds policy has no parameter for this panel.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams activity in other accounts panel PowerShell Graph setting. Opened Set-CsTeamsNotificationAndFeedsPolicy and read its syntax and all parameters: Description, Identity, SuggestedFeedsEnabledType, TrendingFeedsEnabledType and internal processing; no panel parameter.",
+      "quote": "Searched: Teams PowerShell activity other accounts orgs panel disable notification feeds policy. Read the entire Set-CsTeamsNotificationAndFeedsPolicy reference: its settings are SuggestedFeedsEnabledType and TrendingFeedsEnabledType; no parameter for this panel is listed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 52,
+      "where": "rationale: risk; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Learn describes the panel acting only on a user's click, with no automated action.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: activity in other accounts and orgs automated actions. Opened activity-in-other-accounts-orgs: it documents clicking to open, switch and pin, but does not state that all panel activity requires a click or that automated action is impossible.",
-      "severity": "major",
-      "fix": "Replace the bullet with 'Learn documents user-initiated actions: clicking a notification opens a child window, the switch button changes the main window's tenant, and the pin icon pins a tenant.'"
-    },
-    {
-      "n": 48,
-      "where": "rationale: risk",
-      "type": "absence",
-      "claim": "The roadmap and Learn describe no new data source or automated action mechanism beyond activity from signed-in tenants.",
+      "claim": "The sources describe activity from signed-in tenants and user-initiated actions, not a new data source or automated action.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: activity in other accounts and orgs automated actions. Read the entire panel page and roadmap description: they document activity from other signed-in accounts, notification display and click interactions, not a new data source or an automated action mechanism.",
+      "source": "https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs",
+      "quote": "Appears in the Teams sidebar when you’re signed into multiple accounts or organizations.\nSwitch Tenant Button: Switches the main app window to that tenant.\nPin icon: Pins the tenant to the left sidebar on Teams.\nOpen Details: Clicking a notification opens it in a separate window",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T02:13:33.214Z",
+    "at": "2026-12-07T03:55:32.948Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
       "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
@@ -632,9 +676,12 @@
           "Edit outbound defaults",
           "B2B collaboration",
           "Users and groups",
-          "Access status"
+          "Access status",
+          "Allow access or Block access"
         ],
-        "missing": []
+        "missing": [
+          "Allow access or Block access"
+        ]
       },
       {
         "index": 2,
@@ -648,5 +695,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-07",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

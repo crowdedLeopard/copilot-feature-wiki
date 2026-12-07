@@ -12,7 +12,7 @@ platforms: ["Desktop"]
 targetDate: "January CY2027"
 previewDate: "November CY2026"
 risk: "high"
-cost: "low"
+cost: "medium"
 impact: "medium"
 defaultState: "on"
 action: "act-now"
@@ -98,19 +98,23 @@ changes:
     note: "Corrected after the independent check: the service description now lists Edit with Copilot in OneNote as needing a Microsoft 365 Copilot licence; corrected the Copilot licence requirement and Copilot Chat attribution; extended the Frontier paths to Specific users and groups."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-07"
+    note: "Corrected after the independent check: cost rating raised to medium, as the Microsoft 365 Copilot licence that Edit with Copilot in OneNote requires is an add-on plan."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-07"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "8676e8e88911e6e50f94a388ae41f340"
+  contradicted: 0
+  attempts: 0
+  hash: "8cb67b13b1db2e5108fc61cc2a50bbcb"
 ---
 
 ## What's changing
@@ -215,12 +219,6 @@ Microsoft Learn documents no setting specific to OneNote edit mode at the time o
 
 <!-- rationale
 risk: High. The roadmap describes edit mode as able to delete pages, sections and notebooks and to draw on Work IQ. Microsoft's notice says it reaches eligible users without admin action, and Learn documents no OneNote-specific switch at the time of writing (November 2026).
-cost: Low. The only cost the sources show is admin and communication time. Microsoft's service description lists Edit with Copilot in Word, Excel, PowerPoint, and OneNote as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot licence; any credit rate for edit mode is not yet published, so this rating may move.
+cost: Medium. Edit with Copilot in OneNote requires the Microsoft 365 Copilot licence, which Microsoft's service description describes as an add-on plan; a credit rate specific to this edit mode is not yet published.
 impact: Medium. Eligible OneNote users on Windows and iPad get broader Copilot behaviour that can change their notebooks. Mac, iPhone, Android and web are not in this rollout, per Microsoft's notice.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: Cost is low because the only published cost is admin and communication time. | Found: Page: "The only cost the sources show is admin and communication time." Source: "Microsoft 365 Copilot is an add-on plan"; "A Microsoft 365 Copilot license is required to access this feature." | Fix: Set cost to medium. Replace the cost rationale with: "Medium. Edit with Copilot in OneNote requires the Microsoft 365 Copilot licence, which Microsoft's service description describes as an add-on plan; a credit rate specific to this edit mode is not yet published." Retain the existing service-description citation. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

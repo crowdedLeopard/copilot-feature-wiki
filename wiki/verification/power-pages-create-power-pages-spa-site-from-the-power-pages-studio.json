@@ -3,7 +3,7 @@
   "roadmapId": 573277,
   "title": "Power Pages: create a single-page application (SPA) site from Power Pages studio",
   "status": "verified",
-  "date": "2026-11-25",
+  "date": "2026-12-07",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,24 +22,13 @@
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing matches the roadmap and the Microsoft documentation checked. It distinguishes the planned studio entry point from the documented CLI workflow, and accurately reports the controls, licensing conditions and remaining documentation gaps.",
+  "summary": "The briefing's roadmap facts, governance controls and licensing statements are supported. The updated plugin documentation still supports curated SPA template creation and its warning to review generated code; the studio flow and its default remain undocumented.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: title, products; What's changing",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "This roadmap item concerns Power Pages SPA site creation from Power Pages studio.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Power Pages: Create Power Pages SPA site from the Power Pages studio",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "Microsoft plans to let makers create an SPA site directly from Power Pages studio.",
+      "claim": "The roadmap plans creation of an SPA site directly from Power Pages studio.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Quickly get started with modern single-page application (SPA) development by creating a site directly from Power Pages Studio.",
@@ -47,10 +36,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes continuing development and customization with preferred tools and frameworks.",
+      "claim": "The roadmap says makers can continue building and customising with their preferred development tools and frameworks.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Continue building and customizing your experience using your preferred development tools and frameworks.",
@@ -58,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -69,13 +58,24 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: targetDate; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap targets November CY2026 rather than committing to a release date.",
+      "claim": "The roadmap target is November CY2026, not a committed availability date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"targetDate\": \"November CY2026\"",
+      "quote": "\"targetDate\": \"November CY2026\", \"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
@@ -83,7 +83,7 @@
       "n": 6,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists the General Availability release phase.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -108,7 +108,7 @@
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "quote": "\"Worldwide (Standard Multi-Tenant)\"",
       "severity": null,
       "fix": null
     },
@@ -119,7 +119,7 @@
       "claim": "The roadmap lists GCC.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "quote": "\"GCC\"",
       "severity": null,
       "fix": null
     },
@@ -130,7 +130,7 @@
       "claim": "The roadmap lists GCC High.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "quote": "\"GCC High\"",
       "severity": null,
       "fix": null
     },
@@ -141,210 +141,45 @@
       "claim": "The roadmap lists DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "quote": "\"DoD\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "where": "summary; What's changing; Governance guidance: At rollout",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the studio SPA creation flow.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "source": null,
+      "quote": "Searched: Power Pages studio create single page application SPA site default enable disable setting prerequisites licensing; opened create-code-sites, create-manage and create-code-site-using-claude-code. Results describe CLI and plugin creation, not the studio SPA flow.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: defaultState; summary; Why it matters; Governance guidance; Open questions; rationale: risk",
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "The studio option's default state and rollout behavior are not stated.",
+      "claim": "The studio option's default state is unknown and no source says existing behaviour changes on arrival.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages studio create single page application SPA site default enable disable setting prerequisites; studio SPA create prerequisites availability default. Read roadmap, create-code-sites and create-manage; none states the studio option's default or an automatic change to existing sites.",
+      "quote": "Searched: Power Pages studio SPA creation enable disable admin switch default availability prerequisites; read the roadmap and opened create-code-sites and create-manage. None states the studio option's default or an automatic change to existing sites.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "summary; What's changing",
-      "type": "absence",
-      "claim": "Learn does not yet document the studio SPA creation flow.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn documents creating SPA projects with the Power Platform CLI.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages studio create single page application SPA site default enable disable setting prerequisites; studio SPA create prerequisites availability default. Opened create-code-sites and create-manage; results describe CLI deployment and traditional studio templates, not this studio flow.",
+      "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
+      "quote": "Create and set up an SPA project for Power Pages by using the Power Platform CLI (PAC CLI).",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "Scope; Open questions",
-      "type": "absence",
-      "claim": "Requirements specific to the studio flow, including whether the CLI prerequisites carry over, are not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages studio SPA create prerequisites availability default. Read create-code-sites prerequisites and create-manage roles; no result describes requirements specific to studio SPA creation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "How the roadmap's studio entry point fits the CLI-only management description is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages studio create single page application SPA site; studio SPA create prerequisites availability default. Read roadmap and create-code-sites, which describes management through source code and CLI; no studio reconciliation was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No setting specifically switching the studio SPA option on or off is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages SPA studio enable disable; Power Pages studio create single page application SPA site default enable disable setting prerequisites. Read create-code-sites and control-site-creation; found the general site-creation restriction, not a studio SPA-specific switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[0].ui; Governance controls",
-      "type": "absence",
-      "claim": "No admin-center UI path is documented for disablePortalsCreationByNonAdminUsers.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: disablePortalsCreationByNonAdminUsers admin center user interface site creation tenant. Opened control-site-creation; it documents PowerShell only. Other results concerned environment creation or SharePoint rather than this Power Pages tenant setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-TenantSettings -RequestBody @{ \"disablePortalsCreationByNonAdminUsers\" = $true } disables site creation by non-administrators.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/admin/control-site-creation",
-      "quote": "Set-TenantSettings -RequestBody @{ \"disablePortalsCreationByNonAdminUsers\" = $true }",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "Changing disablePortalsCreationByNonAdminUsers to $false allows site creation again.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/admin/control-site-creation",
-      "quote": "To enable site creation in a tenant, change the settings value from `$true` to `$false`.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "The control's definition of administrator includes the Dynamics 365 administrator Azure role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/admin/control-site-creation",
-      "quote": "Administrators are the users having one of the following Azure roles:\n- Dynamics 365 administrator\n- Power Platform administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "The control's definition of administrator includes the Power Platform administrator Azure role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/admin/control-site-creation",
-      "quote": "Administrators are the users having one of the following Azure roles:\n- Dynamics 365 administrator\n- Power Platform administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[0].governs, scope; Governance guidance; Governance controls",
-      "type": "applicability",
-      "claim": "This tenant-level setting restricts Power Pages site creation by non-administrators.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/admin/control-site-creation",
-      "quote": "As a service administrator, if you want to disable site creation in a tenant by non-administrators, you can do it by enabling the `disablePortalsCreationByNonAdminUsers` tenant level setting through PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Power Platform admin center path is Manage > Environments > environment > Settings > Product > Privacy + Security > Blocked Attachments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
-      "quote": "In the navigation pane, select Manage. ... select Environments. ... Select an environment. ... select Settings. ... Expand Product, and then select Privacy + Security. ... In the Blocked Attachments section, remove `js` from the list of file extensions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "PATCH /organizations(organizationid) is the Dataverse operation for updating the organization record holding the blocked-attachment setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-      "quote": "| `Update`Event: True | `PATCH` /organizations(*organizationid*)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The update request sets the blockedattachments property.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-      "quote": "### BlockedAttachments\nDescription: Prevent upload or download of certain attachment types that are considered dangerous.\nLogicalName: `blockedattachments`",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[1].scope, note; Risk assessment; Governance controls",
-      "type": "applicability",
-      "claim": "Blocked file extensions are an environment-wide Dataverse control, not a control confined to Power Pages SPA uploads.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/files-images-overview",
-      "quote": "You can specify which types of files can't be saved in file columns, attachments and notes. ... It's stored in the Organization.BlockedAttachments column. There's only one row in the organization table.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].governs; Risk assessment; Scope; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "The documented SPA setup requires JavaScript file uploads to be allowed in the Dataverse environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
-      "quote": "Before you begin, make sure you have: ... Allow JavaScript file uploads in Dataverse environments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Dataverse describes the blocked attachment extensions setting as preventing upload or download of types considered dangerous.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/settings-privacy-security",
-      "quote": "Block these file extensions | Prevent upload or download of certain attachment types that are considered dangerous.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
       "where": "What's changing; Cost and licensing",
       "type": "behaviour",
       "claim": "An SPA site is a Power Pages site that runs entirely in the user's browser using client-side rendering.",
@@ -355,21 +190,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The SPA documentation says these sites are managed only through source code and CLI tools.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
-      "quote": "Unlike traditional Power Pages sites, you manage SPA sites only through source code and command-line interface (CLI) tools.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What's changing",
+      "n": 16,
+      "where": "What's changing: pac pages upload-code-site",
       "type": "command",
-      "claim": "pac pages upload-code-site uploads an SPA site.",
+      "claim": "pac pages upload-code-site uploads an SPA site's local source and compiled assets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
       "quote": "Use the pac pages upload-code-site command to upload your local source and compiled assets to your Power Pages environment.",
@@ -377,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "An uploaded SPA site initially appears in Power Pages' Inactive sites list.",
+      "claim": "After an SPA site is uploaded, it appears in the Inactive sites list in Power Pages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
       "quote": "After you upload a site, it appears in Power Pages in the Inactive sites list.",
@@ -388,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The uploaded site must be activated to make it available to users.",
+      "claim": "An uploaded inactive SPA site must be activated to make it available to users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
       "quote": "Activate the site to make it available to users.",
@@ -399,43 +223,32 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 19,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The pages workspace is not supported for the documented SPA sites.",
+      "claim": "The pages workspace is not supported for SPA sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
-      "quote": "Page workspace | The pages workspace isn't supported. Use client routing and client site pages.",
+      "quote": "The pages workspace isn't supported. Use client routing and client site pages.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
+      "n": 20,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Liquid code and templates are not supported for the documented SPA sites.",
+      "claim": "Liquid code and templates are not supported for SPA sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
-      "quote": "Liquid templating | Liquid code and Liquid templates aren't supported.",
+      "quote": "Liquid code and Liquid templates aren't supported.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 21,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Adding out-of-the-box lists is not currently supported for SPA sites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
-      "quote": "Adding out-of-the-box components like lists and forms isn't currently supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Adding out-of-the-box forms is not currently supported for SPA sites.",
+      "claim": "Adding out-of-the-box lists to SPA sites is not currently supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
       "quote": "Adding out-of-the-box components like lists and forms isn't currently supported.",
@@ -443,9 +256,53 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 22,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Adding out-of-the-box forms to SPA sites is not currently supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
+      "quote": "Adding out-of-the-box components like lists and forms isn't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn describes SPA sites as managed only through source code and CLI tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
+      "quote": "Unlike traditional Power Pages sites, you manage SPA sites only through source code and command-line interface (CLI) tools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not documented how the planned studio entry point fits with Learn's code-and-CLI management description.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages studio SPA creation enable disable admin switch default availability prerequisites; opened create-code-sites and create-manage and read the roadmap. No result explains the planned studio entry point alongside CLI-only SPA management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Power Pages plugin for GitHub Copilot CLI and Claude Code supports creating SPA sites from curated templates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/create-code-site-using-claude-code",
+      "quote": "Create a site from a curated SPA template or scaffold it from scratch ... Template creation is available in both GitHub Copilot CLI and Claude Code through /create-site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "Why it matters; rationale: risk",
-      "type": "behaviour",
+      "type": "applicability",
       "claim": "SPA sites use the same security model as traditional Power Pages sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
@@ -454,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 27,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "SPA code can read Dataverse data through Power Pages Web APIs.",
+      "claim": "SPA sites can read Dataverse data through Power Pages Web APIs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
       "quote": "Developers can use Power Pages Web APIs to load content into the UI or to create, update, and delete records.",
@@ -465,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "n": 28,
+      "where": "Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "SPA code can write Dataverse data through Power Pages Web APIs.",
+      "claim": "SPA sites can write Dataverse records through Power Pages Web APIs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
       "quote": "Developers can use Power Pages Web APIs to load content into the UI or to create, update, and delete records.",
@@ -476,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 29,
       "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Learn says to enable the required Web APIs before using them.",
+      "type": "applicability",
+      "claim": "Learn says the required Web APIs must be enabled before the SPA site uses them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
       "quote": "Before using these APIs, make sure that the required Web APIs are enabled and that appropriate table permissions and web roles are properly configured.",
@@ -487,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 30,
       "where": "Risk assessment: Data exposure; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Table permissions must be configured and govern the SPA site's Web API data access.",
+      "claim": "Table permissions govern data access through SPA Web API calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
       "quote": "Power Pages enforces table permissions and security web roles on Web API calls, ensuring that data access aligns with user roles.",
@@ -498,21 +355,21 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 31,
       "where": "Risk assessment: Data exposure; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Web roles must be configured and govern the SPA site's Web API data access.",
+      "claim": "Web roles govern data access through SPA Web API calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
-      "quote": "Before using these APIs, make sure that the required Web APIs are enabled and that appropriate table permissions and web roles are properly configured.",
+      "quote": "Power Pages enforces table permissions and security web roles on Web API calls, ensuring that data access aligns with user roles.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 32,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The default environment is shared across tenant users.",
+      "claim": "The default environment is shared across all users in the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/getting-started/create-manage",
       "quote": "This environment is shared across all the users in the tenant",
@@ -520,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 33,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Creating a site in the default environment risks unintentionally sharing data with other users.",
+      "claim": "Learn warns that creating a site in the default environment risks unintentional data sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/getting-started/create-manage",
       "quote": "creating your site here risks sharing data with other users unintentionally.",
@@ -531,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 34,
       "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Microsoft does not recommend creating a site in the default environment.",
+      "claim": "Microsoft does not recommend creating sites in the default environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/getting-started/create-manage",
       "quote": "It isn't recommended to create a site in the default environment.",
@@ -542,7 +399,40 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 35,
+      "where": "Risk assessment: Security & identity; Scope; controls[1].governs; rationale: risk",
+      "type": "applicability",
+      "claim": "Learn's SPA setup requires JavaScript file uploads to be allowed in Dataverse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
+      "quote": "Allow JavaScript file uploads in Dataverse environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Dataverse's blocked file extensions setting prevents upload or download of attachment types considered dangerous.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/settings-privacy-security",
+      "quote": "Block these file extensions | Prevent upload or download of certain attachment types that are considered dangerous.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Governance controls; Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "The blocked file extensions setting is an environment-wide Dataverse control, not a Power Pages-only or SPA-only control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/files-images-overview",
+      "quote": "You can specify which types of files can't be saved in file columns, attachments and notes. ... It's stored in the Organization.BlockedAttachments column. There's only one row in the organization table.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Risk assessment: Security & identity",
       "type": "default",
       "claim": "Each new site automatically has a default Microsoft Entra ID provider.",
@@ -553,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 39,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The SPA local-development instructions enable bearer authentication site settings.",
+      "claim": "Learn's local-development setup enables bearer authentication through site settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
       "quote": "Authentication/BearerAuthentication/Enabled = true\nAuthentication/BearerAuthentication/Protocol = OpenIdConnect\nAuthentication/BearerAuthentication/Provider = AzureAD",
@@ -564,21 +454,21 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 40,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "The SPA local-development instructions set site visibility to Public.",
+      "claim": "Learn's local-development setup sets site visibility to Public.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
-      "quote": "Set site visibility to Public\nThis setting lets localhost access the site for development and testing purposes.",
+      "quote": "Set site visibility to Public ... This setting lets localhost access the site for development and testing purposes.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 41,
       "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Microsoft restricts those local-development settings to development environments.",
+      "type": "applicability",
+      "claim": "Microsoft says to apply the local-development authentication settings only in development environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
       "quote": "Apply these settings only in development environments.",
@@ -586,21 +476,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Power Pages plugin for GitHub Copilot CLI and Claude Code supports creating SPA sites from curated templates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/configure/create-code-site-using-claude-code",
-      "quote": "Create a site from a curated SPA template or scaffold it from scratch ... Template creation is available in both GitHub Copilot CLI and Claude Code through `/create-site`.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
+      "n": 42,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Microsoft warns that AI coding agents can generate inaccurate code and configuration.",
+      "claim": "The Power Pages plugin documentation warns that AI-generated code and configuration can be inaccurate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-site-using-claude-code",
       "quote": "Code and configuration generated by the AI coding agent can be inaccurate.",
@@ -608,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 43,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Microsoft advises reviewing generated content before deployment.",
+      "claim": "Microsoft advises reviewing generated content before deploying it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-site-using-claude-code",
       "quote": "Review, test, and validate all generated content before you approve or deploy it. Always review agent proposals before approving them.",
@@ -619,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 44,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The SPA documentation describes SEO support as limited.",
+      "claim": "SPA sites have limited SEO support.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
       "quote": "Because SPA sites are built with the React framework and use client-side rendering, SEO support is limited.",
@@ -630,43 +509,54 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "front matter: licensing.model, licensing.notes; Cost and licensing",
+      "n": 45,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The mixed licensing model reflects Power Pages capacity subscriptions, pay-as-you-go meters and qualifying Power Apps or Dynamics 365 use rights.",
+      "claim": "Power Pages has a mixed licensing model combining capacity subscriptions, pay-as-you-go meters and qualifying existing licence use rights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "Power Pages ... licensing is capacity based ... Authenticated user pay-as-you-go meter ... Anonymous user pay-as-you-go meter ... Authenticated users licensed with Power Apps or Dynamics 365 enterprise licenses are granted use rights for Power Pages",
+      "quote": "Power Pages ... licensing is capacity based ... The Authenticated user pay-as-you-go meter ... The Anonymous user pay-as-you-go meter ... Authenticated users licensed with Power Apps or Dynamics 365 enterprise licenses are granted use rights for Power Pages",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Power Pages licensing is capacity based.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "Power Pages (formerly Power Apps portals) licensing is capacity based",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "One Power Pages capacity type is Authenticated users per website/month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "Power Pages ... licensing is capacity based and offers two types of capacities based on user type: Authenticated users per website/month and Anonymous users per website/month.",
+      "quote": "Authenticated users per website/month",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 48,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "The other Power Pages capacity type is Anonymous users per website/month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "Power Pages ... licensing is capacity based and offers two types of capacities based on user type: Authenticated users per website/month and Anonymous users per website/month.",
+      "quote": "Anonymous users per website/month",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
+      "n": 49,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Authenticated user capacity is available as a subscription license.",
+      "claim": "Authenticated user capacity has a subscription licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
       "quote": "The Authenticated user capacity subscription license can be purchased for the anticipated number of unique, authenticated users.",
@@ -674,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 50,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Anonymous user capacity is available as a subscription license.",
+      "claim": "Anonymous user capacity has a subscription licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
       "quote": "The Anonymous user monthly capacity subscription license can be purchased for the anticipated number of unique, anonymous users accessing a website in a month.",
@@ -685,7 +575,7 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 51,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "Power Pages has an authenticated user pay-as-you-go meter.",
@@ -696,7 +586,7 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 52,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
       "claim": "Power Pages has an anonymous user pay-as-you-go meter.",
@@ -707,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 53,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The authenticated meter measures unique authenticated users per website per month.",
+      "claim": "The authenticated pay-as-you-go meter measures unique authenticated users per website per month.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
       "quote": "Meter Definition: Power Pages Authenticated user pay-as-you-go meter: A measure of the number of unique authenticated users per website per month.",
@@ -718,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 54,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "An administrator must allocate Power Pages user capacity to a Power Platform environment.",
+      "claim": "An administrator must allocate Power Pages capacity to a Power Platform environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/website-consumption-reports",
       "quote": "This capacity must be allocated to a Microsoft Power Platform environment by an administrator.",
@@ -729,98 +619,131 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 55,
       "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Administrators can download Power Pages authenticated reports from the Power Platform admin center capacity page.",
+      "type": "admin-path",
+      "claim": "Administrators can download Power Pages authenticated and anonymous reports from the Power Platform admin center capacity page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/website-consumption-reports",
-      "quote": "Select Capacity. ... In the Add-ons section, select Download reports. ... Select the Power Pages authenticated or Power Pages anonymous report.",
+      "quote": "On the left pane, expand Resources. ... Select Capacity. ... In the Add-ons section, select Download reports. ... Select the Power Pages authenticated or Power Pages anonymous report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Authenticated users with qualifying Power Apps licences have Power Pages use rights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "Authenticated users licensed with Power Apps or Dynamics 365 enterprise licenses are granted use rights for Power Pages as described below.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Authenticated users with qualifying Dynamics 365 enterprise licences have Power Pages use rights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "Authenticated users licensed with Power Apps or Dynamics 365 enterprise licenses are granted use rights for Power Pages as described below.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "A Power Apps per app licence gives access to one Power Pages website.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "Power Apps per app licensed users: One Power Pages website.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The website accessed through Power Apps per app rights must be in the environment assigned the per app capacity licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "Users can access one Power Pages website that should be part of the environment to which Power Apps per app capacity licenses are assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Power Apps per user licences give access to unlimited Power Pages websites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "Users who have been assigned Power Apps per user licenses can use unlimited Power Pages websites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Dynamics 365 enterprise licences give access to unlimited Power Pages websites subject to the stated application and environment conditions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "Users who have been assigned Dynamics 365 enterprise licenses can use unlimited Power Pages websites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Websites accessed through Dynamics 365 enterprise rights must map to the licensed Dynamics 365 application context.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "These websites must map to the licensed Dynamics 365 application context",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Websites accessed through Dynamics 365 enterprise rights must map to the same environment as the licensed Dynamics 365 application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "map to the same environment as the licensed Dynamics 365 application.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Recognition of Power Apps per-user/premium and Dynamics 365 enterprise licences requires access using the user's Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "In order for Power Apps per users/premium and Dynamics 365 enterprise licenses to be recognized: ... Users should access the Power Pages site using their Entra ID",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Recognition of those licences requires use of the out-of-the-box Azure AD provider.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
+      "quote": "Users should access the Power Pages site using their Entra ID and utilizing the out of the box Azure AD provider.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
       "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "Administrators can download Power Pages anonymous reports from the Power Platform admin center capacity page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/admin/website-consumption-reports",
-      "quote": "Select Capacity. ... In the Add-ons section, select Download reports. ... Select the Power Pages authenticated or Power Pages anonymous report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Authenticated users with qualifying Power Apps licenses have Power Pages use rights.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "Authenticated users licensed with Power Apps or Dynamics 365 enterprise licenses are granted use rights for Power Pages as described below.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Authenticated users with qualifying Dynamics 365 enterprise licenses have Power Pages use rights.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "Authenticated users licensed with Power Apps or Dynamics 365 enterprise licenses are granted use rights for Power Pages as described below.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Power Apps per app users can access one Power Pages website in the environment assigned the per app capacity licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "Power Apps per app: Users can access one Power Pages website that should be part of the environment to which Power Apps per app capacity licenses are assigned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Power Apps per user licenses give access to unlimited Power Pages websites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "Power Apps per user licensed users: Users who have been assigned Power Apps per user licenses can use unlimited Power Pages websites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Dynamics 365 enterprise licenses give unlimited websites that map to the licensed application's context and environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "Dynamics 365 enterprise licensed users: Unlimited Power Pages websites. These websites must map to the licensed Dynamics 365 application context and map to the same environment as the licensed Dynamics 365 application.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Recognition of Power Apps per-user/premium and Dynamics 365 enterprise licenses requires Entra ID access through the out-of-the-box Azure AD provider.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "In order for Power Apps per users/premium and Dynamics 365 enterprise licenses to be recognized: Users should access the Power Pages site using their Entra ID and utilizing the out of the box Azure AD provider.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Those licenses must be assigned in the same tenant as the Power Pages site to be recognized.",
+      "claim": "Recognition of those licences requires assignment in the same tenant as the Power Pages site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
       "quote": "Users need a license assigned in the same tenant as the Power Pages site. If the user's license is assigned in a different tenant, it's not recognized.",
@@ -828,43 +751,87 @@
       "fix": null
     },
     {
-      "n": 74,
+      "n": 67,
       "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The SPA page's prerequisites do not name a license.",
+      "type": "licensing",
+      "claim": "The SPA page's own prerequisite list names no licence.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages SPA single page application licensing pricing meter license. Opened create-code-sites prerequisites: admin privileges, PAC CLI, site version, JavaScript uploads and a local Git repository; no license is named in that list.",
+      "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
+      "quote": "A Power Pages environment with admin privileges. ... Power Platform CLI (PAC CLI) version 1.44.x or later ... A Power Pages site on version 9.7.4.x or later. ... Allow JavaScript file uploads ... A local Git repository with your custom front-end project",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "n": 68,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
       "type": "absence",
-      "claim": "No license specific to SPA sites is published, distinct from the documented general Power Pages licensing.",
+      "claim": "No licence specific to SPA sites is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages SPA single page application licensing pricing meter license. Read create-code-sites, Power Platform licensing FAQs Power Pages section and licensing search results; found general Power Pages entitlements, not an SPA-specific license.",
+      "quote": "Searched: Power Pages single-page application SPA licensing pricing meter; opened create-code-sites and Power Platform licensing FAQs, and read licensing search results. General Power Pages licences and optional development-tool licences are documented, not a separate SPA site licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "n": 69,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
       "type": "absence",
-      "claim": "No meter specific to SPA sites is published, distinct from the documented general Power Pages meters.",
+      "claim": "No meter specific to SPA sites is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages SPA single page application licensing pricing meter license. Read create-code-sites, Power Platform licensing FAQs and Pay-as-you-go meters search excerpts; found authenticated and anonymous website user meters, not an SPA-specific meter.",
+      "quote": "Searched: Power Pages single-page application SPA licensing pricing meter; opened create-code-sites and licensing FAQs and read pay-as-you-go meters excerpts. They describe authenticated and anonymous Power Pages users, not an SPA-specific meter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
+      "n": 70,
+      "where": "Scope",
+      "type": "role",
+      "claim": "The general site-creation requirements include a user account with Read-Write Access Mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/getting-started/create-manage",
+      "quote": "You need: ... A user account with Read-Write Access Mode",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Scope",
+      "type": "role",
+      "claim": "The general site-creation requirements include the System administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/getting-started/create-manage",
+      "quote": "You need: ... System administrator role",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Scope",
+      "type": "role",
+      "claim": "When website creation is disabled in the tenant, creation additionally requires the Dynamics 365 administrator or Power Platform administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/getting-started/create-manage",
+      "quote": "If website creation is disabled in the tenant, users need at least one of the following roles to create a website: ... Dynamics 365 administrator ... Power Platform administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "The studio SPA flow's own prerequisites, including whether they match the CLI route, are not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Pages studio SPA creation enable disable admin switch default availability prerequisites; opened create-code-sites and create-manage. CLI prerequisites and general site-creation roles are given, not studio SPA prerequisites or an assertion that the two routes match.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "The documented CLI workflow requires Power Platform CLI version 1.44.x or later.",
+      "claim": "The documented CLI route requires Power Platform CLI version 1.44.x or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
       "quote": "Power Platform CLI (PAC CLI) version 1.44.x or later installed and authenticated.",
@@ -872,10 +839,10 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 75,
       "where": "Scope",
       "type": "behaviour",
-      "claim": "The documented CLI workflow requires a Power Pages site on version 9.7.4.x or later.",
+      "claim": "The documented CLI route requires a Power Pages site on version 9.7.4.x or later.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
       "quote": "A Power Pages site on version 9.7.4.x or later.",
@@ -883,59 +850,92 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "Scope",
-      "type": "role",
-      "claim": "The site-creation documentation requires a user account with Read-Write Access Mode.",
+      "n": 76,
+      "where": "controls[0].ui; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft has not documented an admin-centre UI path for disablePortalsCreationByNonAdminUsers.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/getting-started/create-manage",
-      "quote": "There are some required roles and permissions in Microsoft Power Platform. You need: A user account with Read-Write Access Mode",
+      "source": null,
+      "quote": "Searched: disablePortalsCreationByNonAdminUsers admin center UI tenant site creation setting; opened control-site-creation and read the search results. The relevant page documents PowerShell, while other results concern environment or SharePoint creation, not this UI setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[0].api; Governance controls; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Set-TenantSettings -RequestBody @{ \"disablePortalsCreationByNonAdminUsers\" = $true } disables tenant site creation by non-administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/admin/control-site-creation",
+      "quote": "disable site creation in a tenant by non-administrators ... Set-TenantSettings -RequestBody @{ \"disablePortalsCreationByNonAdminUsers\" = $true }",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Setting disablePortalsCreationByNonAdminUsers to $false enables tenant site creation again.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/admin/control-site-creation",
+      "quote": "To enable site creation in a tenant, change the settings value from $true to $false.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "For this tenant setting, administrators are users with the Dynamics 365 administrator or Power Platform administrator Azure role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/admin/control-site-creation",
+      "quote": "Administrators are the users having one of the following Azure roles: ... Dynamics 365 administrator ... Power Platform administrator ... Users without these Azure roles are considered non-administrators.",
       "severity": null,
       "fix": null
     },
     {
       "n": 80,
-      "where": "Scope",
-      "type": "role",
-      "claim": "The site-creation documentation requires the System administrator role.",
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The JavaScript upload control is reached in Power Platform admin center through Manage > Environments > environment > Settings > Product > Privacy + Security > Blocked Attachments.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/getting-started/create-manage",
-      "quote": "There are some required roles and permissions in Microsoft Power Platform. You need: ... System administrator role",
+      "source": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
+      "quote": "select Manage ... select Environments ... Select an environment ... select Settings ... Expand Product, and then select Privacy + Security ... In the Blocked Attachments section, remove js from the list of file extensions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 81,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Where website creation is disabled in the tenant, site creation requires the Dynamics 365 administrator or Power Platform administrator role.",
+      "where": "controls[1].api; controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "PATCH /organizations(organizationid) can change blocked file extensions through the writable blockedattachments request-body property.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-pages/getting-started/create-manage",
-      "quote": "If website creation is disabled in the tenant, users need at least one of the following roles to create a website: Dynamics 365 administrator; Power Platform administrator",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
+      "quote": "Update ... PATCH /organizations(organizationid) ... Writable columns/attributes ... BlockedAttachments ... Prevent upload or download of certain attachment types that are considered dangerous. ... LogicalName | blockedattachments",
       "severity": null,
       "fix": null
     },
     {
       "n": 82,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The variable cost rating reflects the documented Power Pages authenticated and anonymous pay-as-you-go meters.",
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented a setting specifically switching the studio SPA creation option on or off.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
-      "quote": "The Authenticated user pay-as-you-go meter enables customers to pay-as-you-go ... The Anonymous user pay-as-you-go meter enables customers to pay-as-you-go",
+      "source": null,
+      "quote": "Searched: Power Pages studio SPA creation enable disable admin switch default availability prerequisites; opened create-code-sites, create-manage and control-site-creation and read admin API search results. No setting specific to enabling or disabling the studio SPA option is documented.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-25T14:00:40.941Z",
+    "at": "2026-12-07T03:55:44.501Z",
     "summary": {
       "links": 10,
-      "unreachable": 8,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -946,18 +946,18 @@
       },
       {
         "url": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/getting-started/create-manage",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/admin/control-site-creation",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq",
@@ -966,28 +966,28 @@
       },
       {
         "url": "https://learn.microsoft.com/power-pages/admin/website-consumption-reports",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/settings-privacy-security",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/files-images-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/configure/create-code-site-using-claude-code",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -996,16 +996,16 @@
         "side": "api",
         "governs": "Whether non-administrators can create Power Pages sites in the tenant",
         "docs": "https://learn.microsoft.com/power-pages/admin/control-site-creation",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-TenantSettings",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which file extensions an environment blocks from upload, including .js files that SPA code needs",
         "docs": "https://learn.microsoft.com/power-pages/configure/create-code-sites",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
@@ -1014,23 +1014,16 @@
           "Privacy + Security",
           "Blocked Attachments"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "Settings",
-          "Product",
-          "Privacy + Security",
-          "Blocked Attachments"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which file extensions an environment blocks from upload, including .js files that SPA code needs",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/organization",
-        "reachable": false,
+        "reachable": true,
         "token": "PATCH /organizations(organizationid)",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1044,6 +1037,12 @@
     },
     {
       "date": "2026-11-18",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-25",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

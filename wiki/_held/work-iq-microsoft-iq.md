@@ -4,7 +4,7 @@ slug: "work-iq-microsoft-iq"
 roadmapId: 570870
 topic: "copilot-studio"
 products: ["Work IQ","Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft plans a unified intelligence layer for agents, with preview in November 2026 and general availability in January 2027. Microsoft has not published its behaviour, default or licence; Work IQ usage is billed in Copilot Credits."
+summary: "Microsoft plans a unified intelligence layer for agents, with preview in November 2026 and general availability in January 2027. Microsoft has not published its behaviour, default or licence; Work IQ API usage consumes Copilot Credits."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -53,7 +53,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update"
     kind: "learn"
 videos: []
-related: ["work-iq-agent-policy-governance","agent-identity","spending-policies","knowledge-grounding"]
+related: ["agent-identity","spending-policies","knowledge-grounding"]
 controls:
   - governs: "Work IQ MCP tenant policy, including whether mutation operations are allowed"
     scope: "tenant"
@@ -62,7 +62,7 @@ controls:
       path: "Agents > Tools > Work IQ MCP > Policy"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp"
     api: null
-    note: "General control: Microsoft has not confirmed it applies to this roadmap item. The Policy tab appears when it is available. Changes can take up to 24 hours to apply."
+    note: "General control: Microsoft has not confirmed it applies to this roadmap item. On the Policy tab, review the current policy state and turn policy on or off for the tenant as needed. Changes can take up to 24 hours to apply."
   - governs: "Spending policies and consumption for Work IQ API usage"
     scope: "tenant"
     ui:
@@ -76,7 +76,7 @@ controls:
     note: "General control for Work IQ API: Microsoft has not confirmed it applies to this roadmap item. Beta API, subject to change. Set periodLimit in the request body to change the policy spending limit."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-19"
+updated: "2026-12-07"
 roadmapModified: "2026-10-13T23:01:05"
 changes:
   - date: "2026-11-17"
@@ -101,19 +101,9 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
-verification:
-  status: "held"
-  date: "2026-12-07"
-  version: 3
-  model: "gpt-6.1-sol"
-  engine: "copilot"
-  claims: 88
-  confirmed: 86
-  unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "5fc0448f696b17680dc968f8ab38b5d2"
+  - date: "2026-12-07"
+    note: "Corrected after the independent check: the spending-policy role now applies to delegated access, the Work IQ MCP policy note says what the Policy tab does, the summary says Work IQ API usage consumes Copilot Credits, and an unbacked checklist step was removed."
+version: 4
 ---
 
 ## What's changing
@@ -173,7 +163,6 @@ For Work IQ, Learn names a one-time setup by a user with the Global Administrato
 - Inventory where Work IQ is already in use.
 - Review spending policies under Copilot > Cost management, including whether Auto-apply new services should stay on, so that a new service does not inherit coverage unreviewed.
 - Check the Work IQ MCP policy state in the Microsoft 365 admin center and whether mutation operations have been enabled.
-- Review SharePoint and mailbox oversharing, since Work IQ requests run with the user's permissions.
 
 ### At rollout
 
@@ -193,12 +182,12 @@ For Work IQ, Learn names a one-time setup by a user with the Global Administrato
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Work IQ MCP tenant policy, including whether mutation operations are allowed</strong><br><small>Tenant</small><br><small class="controls__note">General control: Microsoft has not confirmed it applies to this roadmap item. The Policy tab appears when it is available. Changes can take up to 24 hours to apply.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Work IQ MCP tenant policy, including whether mutation operations are allowed</strong><br><small>Tenant</small><br><small class="controls__note">General control: Microsoft has not confirmed it applies to this roadmap item. On the Policy tab, review the current policy state and turn policy on or off for the tenant as needed. Changes can take up to 24 hours to apply.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Spending policies and consumption for Work IQ API usage</strong><br><small>Tenant</small><br><small class="controls__note">General control for Work IQ API: Microsoft has not confirmed it applies to this roadmap item. Beta API, subject to change. Set periodLimit in the request body to change the policy spending limit.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management <a href="https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Both rows are controls for Work IQ and Copilot Credits that Learn documents today; Microsoft has not confirmed that either applies to the capability in this roadmap item. The MCP policy page describes tenant-level control only: per-user, per-app, per-agent or scenario-specific policy templates are not part of the initial policy control surface, and the page says more granular controls might be added later. Microsoft Learn documents no API for the Work IQ MCP policy toggle at the time of writing (November 2026). The Cost Management API is under /beta, which Learn says is subject to change and not supported in production; creating a spending policy also requires the Billing Administrator or Global Administrator role.
+Both rows are controls for Work IQ and Copilot Credits that Learn documents today; Microsoft has not confirmed that either applies to the capability in this roadmap item. The MCP policy page describes tenant-level control only: per-user, per-app, per-agent or scenario-specific policy templates are not part of the initial policy control surface, and the page says more granular controls might be added later. Microsoft Learn documents no API for the Work IQ MCP policy toggle at the time of writing (November 2026). The Cost Management API is under /beta, which Learn says is subject to change and not supported in production; with delegated access, creating a spending policy requires the signed-in user to have the Billing Administrator or Global Administrator role.
 
 ## Open questions
 
@@ -211,14 +200,4 @@ Both rows are controls for Work IQ and Copilot Credits that Learn documents toda
 risk: Medium. The roadmap describes agents discovering and using organisational knowledge, and the default state is not stated; the Work IQ controls Learn documents cover part of this, but none is confirmed for the new item.
 cost: Low. The known cost for this roadmap change is admin review time; licensing and metering for the release are not yet published. Existing Work IQ API usage separately consumes Copilot Credits.
 impact: Medium. Makers, developers and agent owners who build on Work IQ are most likely to notice; Microsoft has not said whether ordinary Microsoft 365 Copilot users see any change.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: final sentence / role: Creating a spending policy through the Cost Management API requires the Billing Administrator or Global Administrator role without qualification by access type. | Found: With delegated access, only Billing Administrators and Global Administrators can create spending policies. ... Application permissions also cover creating and updating spending policies and their service settings | Fix: Replace 'creating a spending policy also requires the Billing Administrator or Global Administrator role' with 'with delegated access, creating a spending policy requires the signed-in user to have the Billing Administrator or Global Administrator role'. Keep the cited overview URL, which states this qualification; application calls instead pass application-authorization checks. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: table / admin-path: Microsoft 365 admin center > Agents > Tools > Work IQ MCP > Policy reaches the tenant-policy page. | Found: select Agents > Tools. ... select Work IQ MCP. ... select the Policy tab when it's available. ... Review the current policy state, then turn policy on or off for the tenant as needed. | Fix: Keep the route. Add to controls[0].note and the rendered table note: 'On the Policy tab, review the current policy state and turn policy on or off for the tenant as needed.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
-- [supported, minor] summary / cost: The summary describes Work IQ usage as billed in Copilot Credits without distinguishing the billed API and custom-agent use from licensed Copilot experiences. | Found: For Microsoft 365 Copilot licensed users, Work IQ is available in all Microsoft 365 Copilot experiences and agents. It is subject to usage-based billing for custom and third-party agents. ... Work IQ API usage consumes Copilot Credits | Fix: Replace 'Work IQ usage is billed in Copilot Credits' in the summary with 'Work IQ API usage consumes Copilot Credits'. Keep the qualified licensing explanation in the body. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist asks readers to review SharePoint and mailbox oversharing, but the controls table has no corresponding control. | Found: Review SharePoint and mailbox oversharing, since Work IQ requests run with the user's permissions. ... Controls table: Work IQ MCP tenant policy; Spending policies and consumption for Work IQ API usage. | Fix: Remove the Before rollout bullet 'Review SharePoint and mailbox oversharing, since Work IQ requests run with the user's permissions.' Keep the permissions and oversharing analysis in Risk assessment; do not add a control row.
 -->

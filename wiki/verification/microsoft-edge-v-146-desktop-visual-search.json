@@ -1,0 +1,890 @@
+{
+  "slug": "microsoft-edge-v-146-desktop-visual-search",
+  "roadmapId": 508519,
+  "title": "Microsoft Edge: send images to Bing Visual Search from the desktop search bar on Windows",
+  "status": "verified-with-gaps",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 68,
+    "confirmed": 67,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 0
+  },
+  "summary": "The briefing passes: the roadmap facts, default availability and all three policy controls are supported. One descriptive detail needs narrowing: Microsoft documents disabling the search bar's launch options, not removing the menu entries.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "This is a Microsoft Edge feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Edge\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Scope: Version",
+      "type": "record",
+      "claim": "The roadmap item is for Edge version 146.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Edge: v.146 - Desktop Visual Search\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; What's changing; Scope: Users; rationale: impact",
+      "type": "record",
+      "claim": "Desktop Visual Search is available on Windows devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Available on Windows devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "Users can send images to Bing Visual Search from the Edge Desktop Search Bar.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Quickly send images to Bing Visual Search from the Edge Desktop Search Bar",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says Bing Visual Search identifies images.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "to identify images, people, animals, and shows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says Bing Visual Search identifies people.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "to identify images, people, animals, and shows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says Bing Visual Search identifies animals.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "to identify images, people, animals, and shows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says Bing Visual Search identifies shows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "to identify images, people, animals, and shows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap says Bing Visual Search extracts text.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "extract, copy, and translate text while keeping its format",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says Bing Visual Search copies text.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "extract, copy, and translate text while keeping its format",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap says Bing Visual Search translates text while preserving its formatting.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "extract, copy, and translate text while keeping its format",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes help answering questions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Solve questions quickly in various subjects and get trusted information to boost your knowledge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes discovering products.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Discover products, fashion, recipes, identify a location and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes discovering fashion.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Discover products, fashion, recipes, identify a location and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes discovering recipes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Discover products, fashion, recipes, identify a location and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes identifying locations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Discover products, fashion, recipes, identify a location and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Governance controls; controls[0].governs",
+      "type": "record",
+      "claim": "The roadmap names VisualSearchEnabled as the administrator control for this feature's availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Admins can control availability to this feature using the VisualSearchEnabled policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment; controls[0].governs",
+      "type": "applicability",
+      "claim": "The Stable release notes explicitly connect Desktop Visual Search to VisualSearchEnabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "This feature is available on Windows devices. Admins can control availability using the [VisualSearchEnabled](/en-us/deployedge/microsoft-edge-browser-policies/visualsearchenabled) policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Why it matters",
+      "type": "date",
+      "claim": "Desktop Visual Search appears in the Stable release notes for version 146.0.3856.59 dated March 13, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "## Version 146.0.3856.59: March 13, 2026 (Stable)\n- **Desktop Visual Search**. Users can quickly send images to Bing Visual Search from the Edge Desktop Search Bar",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Scope: Version",
+      "type": "date",
+      "claim": "Desktop Visual Search also appears in the Stable release notes for version 144.0.3719.82 dated January 16, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "## Version 144.0.3719.82: January 16, 2026 (Stable)\n- **Desktop Visual Search**. Quickly send images to Bing Visual Search from the Edge Desktop Search Bar",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Risk assessment: Change & support; Scope: Version",
+      "type": "behaviour",
+      "claim": "The version 144 release notes mark Desktop Visual Search as a controlled feature rollout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "**Note:** This is a controlled feature rollout. If you don't see this feature, check back as we continue our rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Edge search bar supplies a search box for web searches from the desktop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarallowed",
+      "quote": "When enabled, users can use the search bar to search the web from their desktop or from an application. The search bar provides a search box",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The search bar opens web searches in Microsoft Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarallowed",
+      "quote": "opens all web searches in Microsoft Edge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can launch the search bar from Edge's More tools menu or jump list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarallowed",
+      "quote": "The search bar can be launched from the \"More tools\" menu or jump list in Microsoft Edge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; controls[0].note; rationale: risk",
+      "type": "default",
+      "claim": "Visual search is on when VisualSearchEnabled is enabled or not configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/visualsearchenabled",
+      "quote": "If you enable or don't configure this policy, visual search is enabled via image hover, context menu, and search in sidebar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The VisualSearchEnabled policy page describes visual search through image hover.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/visualsearchenabled",
+      "quote": "visual search is enabled via image hover, context menu, and search in sidebar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The VisualSearchEnabled policy page describes visual search through the context menu.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/visualsearchenabled",
+      "quote": "visual search is enabled via image hover, context menu, and search in sidebar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The VisualSearchEnabled policy page describes visual search through search in the sidebar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/visualsearchenabled",
+      "quote": "visual search is enabled via image hover, context menu, and search in sidebar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "The VisualSearchEnabled policy page does not mention the desktop search bar.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge search bar VisualSearchEnabled work personal profile setting Bing images screenshots'; read the complete VisualSearchEnabled reference. It names hover, context menu, sidebar and Web Capture, but not the desktop search bar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The mandatory Group Policy path is Administrative Templates > Microsoft Edge > Visual search enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/visualsearchenabled",
+      "quote": "GP name: Visual search enabled\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "VisualSearchEnabled is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/visualsearchenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: VisualSearchEnabled\nValue type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance guidance: At rollout; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "VisualSearchEnabled can be mandatory, and disabling it disables visual search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/visualsearchenabled",
+      "quote": "If you disable this policy, visual search is disabled and you can't get more info about images via hover, context menu, and search in sidebar.\nCan be mandatory: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "VisualSearchEnabled can be recommended, allowing users to override the choice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/visualsearchenabled",
+      "quote": "Can be recommended: Yes\nGP path (Recommended): Administrative Templates/Microsoft Edge - Default Settings (users can override)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "The recommended VisualSearchEnabled setting sits under Microsoft Edge - Default Settings (users can override).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/visualsearchenabled",
+      "quote": "GP path (Recommended): Administrative Templates/Microsoft Edge - Default Settings (users can override)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].note; Scope: Policy reach; Open questions",
+      "type": "applicability",
+      "claim": "VisualSearchEnabled applies per profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/visualsearchenabled",
+      "quote": "Per Profile: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "VisualSearchEnabled does not apply to a profile signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/visualsearchenabled",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Policy reach",
+      "type": "availability",
+      "claim": "VisualSearchEnabled is supported on Windows from version 95.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/visualsearchenabled",
+      "quote": "Windows: ≥ 95",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Policy reach",
+      "type": "behaviour",
+      "claim": "VisualSearchEnabled supports dynamic policy refresh without a browser restart.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/visualsearchenabled",
+      "quote": "Dynamic Policy Refresh: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Visual Search in Web Capture is managed separately by WebCaptureEnabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/visualsearchenabled",
+      "quote": "Note: Visual Search in Web Capture is still managed by [WebCaptureEnabled](webcaptureenabled) policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The Group Policy path is Administrative Templates > Microsoft Edge > Enable the Search bar.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarallowed",
+      "quote": "GP name: Enable the Search bar\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "SearchbarAllowed is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarallowed",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: SearchbarAllowed\nValue type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].governs; controls[1].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling SearchbarAllowed disables the search bar for all profiles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarallowed",
+      "quote": "If you disable this policy: The search bar will be disabled for all profiles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].note; Scope: Policy reach",
+      "type": "availability",
+      "claim": "SearchbarAllowed is supported on Windows from version 117.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarallowed",
+      "quote": "Windows: ≥ 117",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].note; Scope: Policy reach",
+      "type": "availability",
+      "claim": "SearchbarAllowed is Windows-only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarallowed",
+      "quote": "Windows: ≥ 117\nmacOS: Not supported\nAndroid: Not supported\niOS: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Policy reach; Open questions",
+      "type": "applicability",
+      "claim": "SearchbarAllowed is not per profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarallowed",
+      "quote": "Per Profile: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].note; Scope: Policy reach; Governance controls",
+      "type": "behaviour",
+      "claim": "SearchbarAllowed requires a browser restart.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarallowed",
+      "quote": "Dynamic Policy Refresh: No - Requires browser restart",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Security & identity; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "SearchbarAllowed applies to Microsoft account profiles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarallowed",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls: SearchbarAllowed paragraph",
+      "type": "behaviour",
+      "claim": "Disabling SearchbarAllowed removes the search bar from the More tools menu and jump list.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge SearchbarAllowed disabled menu item removed hidden'; opened SearchbarAllowed. It says both launch options 'will be disabled', not that their menu entries are removed. Search results provide no statement of removal.",
+      "severity": "major",
+      "fix": "Replace 'removes it from the **More tools** menu and the jump list' with 'disables the options to launch it from the **More tools** menu and the jump list', as documented at https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarallowed."
+    },
+    {
+      "n": 55,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The Group Policy path is Administrative Templates > Microsoft Edge > Allow the Search bar at Windows startup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarisenabledonstartup",
+      "quote": "GP name: Allow the Search bar at Windows startup\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "SearchbarIsEnabledOnStartup is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarisenabledonstartup",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: SearchbarIsEnabledOnStartup\nValue type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[2].governs; Governance controls",
+      "type": "applicability",
+      "claim": "SearchbarIsEnabledOnStartup governs whether the search bar starts running at Windows startup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarisenabledonstartup",
+      "quote": "Allows the Search bar to start running at Windows startup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].note; rationale: impact",
+      "type": "default",
+      "claim": "When SearchbarIsEnabledOnStartup is not configured, the search bar does not start at Windows startup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarisenabledonstartup",
+      "quote": "If you don't configure the policy: The Search bar doesn't start at Windows startup for all profiles. The option to start the search bar at Windows startup is toggled off in search bar settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "SearchbarIsEnabledOnStartup does not start the search bar when SearchbarAllowed disables it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarisenabledonstartup",
+      "quote": "If the Search bar is disabled via [SearchbarAllowed](searchbarallowed) policy, this policy doesn't start the Search bar on Windows startup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope: Policy reach",
+      "type": "availability",
+      "claim": "SearchbarIsEnabledOnStartup is supported on Windows from version 117.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarisenabledonstartup",
+      "quote": "Windows: ≥ 117",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope: Policy reach",
+      "type": "availability",
+      "claim": "SearchbarIsEnabledOnStartup is Windows-only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarisenabledonstartup",
+      "quote": "Windows: ≥ 117\nmacOS: Not supported\nAndroid: Not supported\niOS: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Scope: Policy reach",
+      "type": "applicability",
+      "claim": "SearchbarIsEnabledOnStartup is not per profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarisenabledonstartup",
+      "quote": "Per Profile: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Scope: Policy reach; Governance controls",
+      "type": "behaviour",
+      "claim": "SearchbarIsEnabledOnStartup requires a browser restart.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarisenabledonstartup",
+      "quote": "Dynamic Policy Refresh: No - Requires browser restart",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The Stable release notes and VisualSearchEnabled reference name no licence, plan or charge for Desktop Visual Search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge Desktop Visual Search license pricing'; opened the Stable archive's Desktop Visual Search entries and the complete VisualSearchEnabled reference. Neither names a licence, plan or charge for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "front matter: licensing.model; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published which licence covers Desktop Visual Search, so its licensing model is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge Desktop Visual Search license pricing'; 'Microsoft Edge for Business license cost prerequisites'. Opened Stable release notes, VisualSearchEnabled and Microsoft Edge for Business; no entitlement covering Desktop Visual Search was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for Desktop Visual Search at the time of writing in December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge Desktop Visual Search licensing price meter Bing images privacy'; 'Desktop Visual Search Edge licensing meter price cost'. Read results and opened Stable release notes and VisualSearchEnabled; no meter for this Edge feature was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft's Edge privacy article does not describe handling of images sent to Bing Visual Search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Bing Visual Search images privacy retention search bar'. Opened User data and privacy in Microsoft Edge and searched its full text for 'visual search', 'search bar' and 'Bing Visual': no matches. Image Descriptions and address-bar sections describe other features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes users sending images and does not describe autonomous actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Quickly send images to Bing Visual Search from the Edge Desktop Search Bar to identify images, people, animals, and shows; extract, copy, and translate text while keeping its format.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T03:55:31.354Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=508519",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/visualsearchenabled",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarallowed",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarisenabledonstartup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/legal/microsoft-edge/privacy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can use Edge visual search, which the release notes name as the control for Desktop Visual Search",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/visualsearchenabled",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Visual search enabled"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can use Edge visual search, which the release notes name as the control for Desktop Visual Search",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/visualsearchenabled",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users can open the Edge search bar on the Windows desktop",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarallowed",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Enable the Search bar"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users can open the Edge search bar on the Windows desktop",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarallowed",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether the Edge search bar starts running at Windows startup",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarisenabledonstartup",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Allow the Search bar at Windows startup"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether the Edge search bar starts running at Windows startup",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/searchbarisenabledonstartup",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

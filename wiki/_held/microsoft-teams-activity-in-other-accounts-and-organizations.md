@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "unknown"
+defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
@@ -44,7 +44,7 @@ sources:
     url: "https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update"
     kind: "learn"
 videos: []
-related: ["microsoft-teams-activity-in-other-accounts-and-orgs-improvements","microsoft-teams-account-switching-for-native-mac-controls-via-dock-and-menu-bar","guest-access"]
+related: ["microsoft-teams-account-switching-for-native-mac-controls-via-dock-and-menu-bar","guest-access"]
 controls:
   - governs: "Whether the activity in other accounts and orgs panel is available to users"
     scope: "tenant"
@@ -63,7 +63,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Entra admin center"
-      path: "Entra ID > External Identities > Cross-tenant access settings > Default settings > Outbound access settings > Edit outbound defaults > B2B collaboration > Users and groups > Access status"
+      path: "Entra ID > External Identities > Cross-tenant access settings > Default settings > Outbound access settings > Edit outbound defaults > B2B collaboration > Users and groups > Access status > Allow access or Block access"
       docs: "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration"
     api:
       kind: "graph"
@@ -79,19 +79,23 @@ changes:
     note: "First briefing for this roadmap item: documents the panel from Learn, the preview-versus-roadmap difference, the Teams licence and today's nearest sign-in and B2B controls."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected the default state to on (Learn shows the entry point for users signed in to several organisations), reworded the autonomy bullet to the user actions Learn documents, and completed the Entra outbound path."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 46
+  claims: 52
+  confirmed: 50
   unconfirmed: 1
   contradicted: 1
-  attempts: 1
-  hash: "39ea5552c1fc65c7b30c56d822c6f68f"
+  attempts: 2
+  hash: "57c3b8aabaee2817d9d3c0dac466c1f7"
 ---
 
 ## What's changing
@@ -108,7 +112,7 @@ The roadmap record lists the item as Rolling out, release phase General Availabi
 
 For a service owner, the panel brings another organisation's chats and channel activity into the main Teams window, beside your own tenant's work. That suits consultants, secondees and staff who are guests in partner tenants, and it changes what can appear on their screen at once: a child window from a partner tenant next to your own chats.
 
-Microsoft has not stated whether the panel is on by default or whether an administrator must act, and Learn documents no admin setting for it at the time of writing (December 2026). The controls that exist today work one level up: which tenants Teams desktop can sign in to, and whether your users can be invited as B2B guests elsewhere. Plan communication for multi-tenant users rather than a configuration change.
+Learn documents the preview entry point appearing when a user is signed in to multiple accounts or organisations, and Learn documents no admin setting for it at the time of writing (December 2026). The controls that exist today work one level up: which tenants Teams desktop can sign in to, and whether your users can be invited as B2B guests elsewhere. Plan communication for multi-tenant users rather than a configuration change.
 
 ## Risk assessment
 
@@ -123,7 +127,7 @@ Microsoft has not stated whether the panel is on by default or whether an admini
 
 **Autonomy & actions**
 
-- No change: Learn describes the panel acting only on a user's click, with no automated action.
+- Learn documents user-initiated actions: clicking a notification opens a child window, the switch button changes the main window's tenant, and the pin icon pins a tenant.
 
 **Change & support**
 
@@ -142,7 +146,7 @@ The cost the sources show is indirect: admin time to brief multi-tenant users an
 - **Platforms:** the roadmap record lists Desktop; Learn says the panel is available on Teams for desktop (Windows and MacOS) only.
 - **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant).
 - **Licence:** a Teams licence, as for any use of Teams.
-- **Rollout:** status Rolling out, target March CY2026. Microsoft has not described rollout mechanics or a default.
+- **Rollout:** status Rolling out, target March CY2026. Microsoft has not described rollout mechanics. Learn documents the preview entry point appearing when a user is signed in to multiple accounts or organisations.
 
 ## Governance guidance
 
@@ -171,7 +175,7 @@ The cost the sources show is indirect: admin time to brief multi-tenant users an
 <tbody>
 <tr><td data-label="Control"><strong>Whether the activity in other accounts and orgs panel is available to users</strong><br><small>Tenant</small><br><small class="controls__note">No admin setting for the panel is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which Microsoft Entra tenants Teams desktop accounts can sign in from</strong><br><small class="controls__note">Device policy set by GPO or MDM, not in an admin centre. Does not stop users switching to tenants where they are guests.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>API</strong><br><code>RestrictTeamsSignInToAccountsFromTenantList (Windows registry value; macOS key in com.microsoft.teams)</code> <a href="https://learn.microsoft.com/microsoftteams/sign-in-teams" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether your users can be invited to external organisations for B2B collaboration (outbound default)</strong><br><small>Tenant</small><br><small class="controls__note">At least Security Administrator. The request body sets b2bCollaborationOutbound. Limits guest invitations elsewhere; it is not a setting for the panel.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › External Identities › Cross-tenant access settings › Default settings › Outbound access settings › Edit outbound defaults › B2B collaboration › Users and groups › Access status <a href="https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/policies/crossTenantAccessPolicy/default</code> <a href="https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether your users can be invited to external organisations for B2B collaboration (outbound default)</strong><br><small>Tenant</small><br><small class="controls__note">At least Security Administrator. The request body sets b2bCollaborationOutbound. Limits guest invitations elsewhere; it is not a setting for the panel.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › External Identities › Cross-tenant access settings › Default settings › Outbound access settings › Edit outbound defaults › B2B collaboration › Users and groups › Access status › Allow access or Block access <a href="https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/policies/crossTenantAccessPolicy/default</code> <a href="https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -179,7 +183,7 @@ Microsoft Learn documents no Teams admin center setting, Teams PowerShell parame
 
 ## Open questions
 
-- Is the panel on by default for every multi-tenant user, and will Teams admins get a policy to turn it off? Watch Message center and the Learn page for the panel.
+- Will Teams admins get a policy to turn the panel off? Watch Message center and the Learn page for the panel.
 - When the Learn page drops its Public Preview label, will it match the roadmap's General Availability status?
 - Whose policies apply to a partner tenant's chat opened in the child window, for example for data loss prevention or retention? Watch the Learn page for the panel.
 - Does replying to a chat, which the roadmap item mentions, happen in the child window or require switching tenants?
@@ -193,8 +197,8 @@ impact: Low. Learn says the panel appears only for users signed in to multiple a
 <!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState; Why it matters; Scope; Open questions / default: The default state is unknown and Microsoft has not stated whether the panel appears without administrator action. | Found: Panel entry point icon: Appears in the Teams sidebar when you’re signed into multiple accounts or organizations. | Fix: Set defaultState to on. Replace the default-unknown statements with 'Learn documents the preview entry point appearing when a user is signed in to multiple accounts or organisations.' Remove the default-state part of the first Open question, retaining the question about a future admin policy. | Source: https://learn.microsoft.com/microsoftteams/activity-in-other-accounts-orgs
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Learn describes the panel acting only on a user's click, with no automated action. | Found: Searched: activity in other accounts and orgs automated actions. Opened activity-in-other-accounts-orgs: it documents clicking to open, switch and pin, but does not state that all panel activity requires a click or that automated action is impossible. | Fix: Replace the bullet with 'Learn documents user-initiated actions: clicking a notification opens a child window, the switch button changes the main window's tenant, and the pin icon pins a tenant.'
+- [unsupported, blocker] front matter: defaultState; summary / default: The rolling-out change is on by default for desktop users signed in to several tenants. | Found: Searched: Teams activity other accounts orgs panel on by default general availability rollout 534490. Opened activity-in-other-accounts-orgs and public-preview-doc-updates: the former describes preview; the latter makes preview availability depend on Update policies. No GA default was stated. | Fix: Set defaultState to unknown. Replace the summary's first sentence with 'In Teams Public Preview, desktop users signed in to several tenants get a panel of missed activity and can pin up to three tenants.' Add 'Microsoft has not stated the general-availability default; Teams Public Preview availability is controlled by Teams Update policies' and cite https://learn.microsoft.com/microsoftteams/public-preview-doc-updates. Keep the documented preview entry-point behaviour, without treating it as proof of a general-availability default.
+- [contradicted, blocker] Scope: Rollout / absence: Microsoft has not described rollout mechanics. | Found: Public preview is enabled on a per-user basis, and the option to turn on Public preview is controlled in an admin policy. Update policies are used to manage Teams and Office Preview users who see pre-release or preview features in the Teams app. | Fix: Replace 'Microsoft has not described rollout mechanics' with 'Microsoft has not published a panel-specific rollout schedule; the documented Public Preview is available according to Teams Update policies.' Cite https://learn.microsoft.com/microsoftteams/public-preview-doc-updates. Do not imply that these preview mechanics establish the roadmap's general-availability default. | Source: https://learn.microsoft.com/microsoftteams/public-preview-doc-updates
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: The Entra outbound default control is reached through Entra ID > External Identities > Cross-tenant access settings > Default settings > Outbound access settings > Edit outbound defaults > B2B collaboration > Users and groups > Access status. | Found: Select the B2B collaboration tab. Select Users and groups. Under Access status, select one of the following: Allow access Block access | Fix: End the Microsoft Entra admin center path with the selectable control: 'Entra ID > External Identities > Cross-tenant access settings > Default settings > Outbound access settings > Edit outbound defaults > B2B collaboration > Users and groups > Access status > Allow access or Block access'. | Source: https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration
+- [supported, minor] controls[2].note; Governance controls / role: The Entra outbound setting requires at least Security Administrator. | Found: Sign in to the Microsoft Entra admin center as at least a Security Administrator. | Fix: Replace the row's role note and the matching prose with 'The admin-centre procedure requires at least Security Administrator; the documented delegated Graph operation also supports Teams Administrator.' The cited Graph reference https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update lists both roles, so distinguish the two surfaces. | Source: https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration
 -->

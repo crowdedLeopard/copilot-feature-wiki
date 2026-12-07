@@ -1,0 +1,484 @@
+{
+  "slug": "microsoft-teams-short-meeting-url",
+  "roadmapId": 381953,
+  "title": "Microsoft Teams: shorter meeting join links",
+  "status": "held",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "1 blocking finding (claim 27)"
+    ]
+  },
+  "counts": {
+    "claims": 34,
+    "confirmed": 31,
+    "unconfirmed": 3,
+    "contradicted": 0,
+    "blocker": 1,
+    "major": 2,
+    "minor": 1
+  },
+  "summary": "Hold: the statement that no admin role is involved goes beyond the evidence that no link-format setting is documented. The roadmap facts, invitation controls and SDK update guidance are supported, but two additional descriptive assertions need narrowing or removal.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes shorter Teams meeting URLs with unnecessary symbols and information removed for easier sharing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are making meeting URL shorter and removing unnecessary symbols/info from there to make it more convenient for sharing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Why it matters; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is February CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Android, Desktop, iOS, Mac, Teams and Surface Devices, and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "Scope: Users",
+      "type": "record",
+      "claim": "The roadmap describes meeting-link sharing without narrowing the audience of meeting organisers and recipients.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are making meeting URL shorter and removing unnecessary symbols/info from there to make it more convenient for sharing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe the Teams-side short meeting URL change as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Teams shorter meeting join links short URL format; Teams short meeting URL format default rollout existing links recurring meetings admin setting PowerShell. Opened ACS release notes, Graph Get onlineMeeting, chat quickstart and Teams settings reference; no Teams-side account found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Open questions: existing links and recurring meetings",
+      "type": "absence",
+      "claim": "Microsoft has not stated what this format change does to links already issued, including existing recurring meetings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams short meeting URL format default rollout existing links recurring meetings admin setting PowerShell; short Teams meeting URLs existing links accepted rollout automatically. Opened ACS release notes, Graph Get onlineMeeting and chat quickstart; no migration rule found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Open questions: long links",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether both meeting URL formats remain accepted or when the old format might be retired.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: short Teams meeting URLs existing links accepted rollout automatically; Microsoft Teams shorter meeting join links short URL format. Opened ACS release notes, Graph Get onlineMeeting and chat quickstart; no coexistence or retirement statement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "absence",
+      "claim": "The default state is unknown because sources do not state what happens on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams short meeting URL format default rollout existing links recurring meetings admin setting PowerShell; short Teams meeting URLs existing links accepted rollout automatically. Read roadmap, ACS release notes, Graph reference and Teams settings reference; none states a short-link default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0]; summary; Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "No tenant UI or automation control choosing the short or long meeting URL format is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams meeting short URL format switch disable Set-CsTeamsMeetingPolicy; \"Teams\" \"short\" \"URL\" \"PowerShell\". Read invitation page and Set-CsTeamsMeetingConfiguration; searched full Set-CsTeamsMeetingPolicy and Teams settings reference for short, URL and link format; no control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: Azure Communication Services explanation",
+      "type": "behaviour",
+      "claim": "Azure Communication Services enables custom calling applications to join Teams meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/communication-services/concepts/join-teams-meeting",
+      "quote": "Azure Communication Services can be used to build applications that enable users to join and participate in Teams meetings.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/azure/communication-services/concepts/join-teams-meeting to sources for the explanation of Azure Communication Services."
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Azure Communication Services supports the new Teams short URL format.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/communication-services/whats-new",
+      "quote": "Sharing meeting links just got easier with the new short URL format for Microsoft Teams, now supported by Azure Communication Services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing; Risk assessment; Cost and licensing; Scope; rationale: cost",
+      "type": "behaviour",
+      "claim": "Developers need to update Azure Communication Services SDKs to take advantage of the short URL format.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/communication-services/whats-new",
+      "quote": "We updated our SDKs to accommodate this new format, so developers need to update their SDKs to take advantage of it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: Graph reference",
+      "type": "behaviour",
+      "claim": "The Graph reference says joinWebUrl format may differ depending on how URLs were obtained.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/onlinemeeting-get",
+      "quote": "The format of `joinWebUrl` might differ from the following examples, depending on how the URLs were obtained. These variations don't affect how `joinWebUrl` is used in the API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The Azure Communication Services chat quickstart shows a Teams link using the teams.microsoft.com/l/meetup-join/ pattern.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/communication-services/quickstarts/chat/meeting-interop",
+      "quote": "A Teams meeting link looks like the following URL:\nhttps://teams.microsoft.com/l/meetup-join/meeting_chat_thread_id/1606337455313?context=some_context_here`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "For a differently formatted link, the chat quickstart directs developers to retrieve the thread ID through Graph rather than parse the old URL pattern.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/communication-services/quickstarts/chat/meeting-interop",
+      "quote": "If your Teams link has a different format, you need to retrieve the thread ID using the Graph API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "No change to meeting data sharing or admission is documented for the short URL change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Teams shorter meeting join links short URL format; Teams shorter meeting URL format admin role autonomous actions sign-in identity context Tid Oid. Read roadmap, ACS short URL passage, Graph Get onlineMeeting and Teams settings reference; no data-sharing or admission change found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No sign-in or identity change is documented for the short URL feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams short meeting URL licensing charge identity sign in meeting link format; Teams shorter meeting URL format admin role autonomous actions sign-in identity context Tid Oid. Read ACS release notes, Graph reference and Teams settings reference; no short-link identity change found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature takes no actions on its own.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams shorter meeting URL format admin role autonomous actions sign-in identity context Tid Oid. Read roadmap and ACS short URL release note; they describe shortening and SDK support, not an explicit absence of autonomous actions.",
+      "severity": "major",
+      "fix": "Replace 'No change: the feature takes no actions on its own.' with 'No autonomous action is described in the roadmap item.'"
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.model; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included because meetings are part of the licensed Teams product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.\n| Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Teams can be licensed through qualifying Microsoft 365 offerings or a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The service description lists Meetings as available across Teams Business plans, Enterprise plans, GCC, GCC High, DoD and Education.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The Teams service description publishes no separate licence or charge specific to the meeting URL format.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams short meeting URL licensing charge identity sign in meeting link format; \"Teams\" \"short\" \"URL\" \"license\". Read the full Teams service description and ACS short URL passage; the service description lists Meetings but no short-link-specific licence or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "No admin role is involved because no setting for the link format is documented.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams shorter meeting URL format admin role autonomous actions sign-in identity context Tid Oid. Read invitation settings, Set-CsTeamsMeetingConfiguration and Graph Get onlineMeeting. No source states that no admin role is involved; absence of a format setting does not establish that.",
+      "severity": "blocker",
+      "fix": "Replace the Roles bullet with '**Roles:** Microsoft has not documented an admin role for configuring the meeting link format at the time of writing (December 2026).' Do not conclude that no admin role is involved from the absence of a documented setting."
+    },
+    {
+      "n": 28,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The invitation footer is set in Teams admin center > Meetings > Meeting settings > Email invitation > Footer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/customize-meeting-invitations",
+      "quote": "Navigate to the Teams admin center\nIn the left navigation, expand Meetings > Meeting settings.\nUnder Email invitation, do the following:\nFooter Enter text that you want to include as a footer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell Set-CsTeamsMeetingConfiguration -CustomFooterText <String> sets invitation footer text for the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
+      "quote": "Use this cmdlet to set the configuration for your organization.\n[-CustomFooterText <String>]\n-CustomFooterText\nText to be used on custom meeting invitations\nType: String",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The existing invitation customization settings cover the logo, privacy and security URL, help URL and footer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/customize-meeting-invitations",
+      "quote": "Logo URL Enter the URL where your logo is stored.\nPrivacy and security URL If your organization has a legal website that you want people to go to for any legal concerns, enter the URL here.\nHelp URL\nFooter Enter text that you want to include as a footer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "The documented invitation customization UI and meeting-configuration parameters do not provide a join-link-format setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams meeting short URL format switch disable Set-CsTeamsMeetingPolicy; \"Teams\" \"short\" \"URL\" \"PowerShell\". Read every setting on Customize meeting invitations and the full Set-CsTeamsMeetingConfiguration reference; no parameter or setting selects the join-link format.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The invitation customization page advises waiting an hour or so for changes to propagate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/customize-meeting-invitations",
+      "quote": "Wait an hour or so for the changes to propagate and schedule a Teams meeting to see what the meeting invitation looks like.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Existing invitation content is configured under Teams admin center > Meetings > Meeting settings > Email invitation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/customize-meeting-invitations",
+      "quote": "Navigate to the Teams admin center\nIn the left navigation, expand Meetings > Meeting settings.\nUnder Email invitation, do the following:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Open questions: context parameter",
+      "type": "behaviour",
+      "claim": "The long link's context parameter held tenant and organiser details.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams meeting join URL context Tid tenant Oid organizer; Teams meeting URL context parameter Tid Oid organizer tenant identifiers short format. Read Graph Get onlineMeeting examples and chat quickstart; examples show context keys, but no passage defines them as tenant and organiser details.",
+      "severity": "major",
+      "fix": "Remove the final Open questions bullet about tenant and organiser details in the long link's context parameter; the cited pages do not state that premise."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T03:55:35.350Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=381953",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/communication-services/whats-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/onlinemeeting-get",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/communication-services/quickstarts/chat/meeting-interop",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/customize-meeting-invitations",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Footer text added to Teams meeting invitations",
+        "docs": "https://learn.microsoft.com/microsoftteams/customize-meeting-invitations",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting settings",
+          "Email invitation",
+          "Footer"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Footer text added to Teams meeting invitations",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingConfiguration",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}
