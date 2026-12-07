@@ -2,72 +2,46 @@
   "slug": "outlook-contact-improvements-on-outlook-mobile",
   "roadmapId": 493753,
   "title": "Outlook mobile: contacts enriched with directory profile information and identical duplicates hidden",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-07",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
-  "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-07",
-    "reasons": [
-      "2 blocking findings (claims 37, 45)"
-    ]
-  },
+  "verifierVerdict": "pass",
+  "notes": [
+    "claim 46: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": null,
   "counts": {
-    "claims": 45,
-    "confirmed": 42,
+    "claims": 48,
+    "confirmed": 45,
     "unconfirmed": 1,
     "contradicted": 2,
-    "blocker": 2,
-    "major": 1,
-    "minor": 0
+    "blocker": 0,
+    "major": 0,
+    "minor": 4
   },
-  "summary": "Hold: the directory control presents Update user as automation for manager changes, but Microsoft documents a separate operation for assigning a manager. The summary also says notifying users is the only action, although Microsoft's notice asks administrators to ensure users update Outlook after rollout.",
+  "summary": "The briefing passes: the rollout, default state, licensing and directory controls are supported. The assurance that the change gives no new data access or actions is broader than Microsoft documents; the app-update wording, impact rating and checklist also need small corrections.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: risk",
+      "where": "title; summary; What's changing; Risk assessment; Scope; rationale: risk",
       "type": "record",
-      "claim": "Outlook mobile adds profile information to contacts.",
+      "claim": "Outlook mobile unifies contacts into an enriched view with information from the organisation's directory where available.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "On Outlook mobile we are improving the \"Contacts\" experience by showing additional profile information for your contacts, where applicable.",
+      "source": "Message Center post MC1093912",
+      "quote": "Contacts will be unified into a single enriched view, displaying additional profile information from your organization’s directory (where available).",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Governance guidance: Before rollout",
+      "where": "title; summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
       "type": "record",
-      "claim": "Contacts are unified into a single enriched view.",
-      "status": "supported",
-      "source": "Message Center post MC1093912",
-      "quote": "Contacts will be unified into a single enriched view, displaying additional profile information from your organization’s directory (where available).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What's changing; Scope: Prerequisites",
-      "type": "record",
-      "claim": "The additional profile information comes from the organisation's directory where available.",
-      "status": "supported",
-      "source": "Message Center post MC1093912",
-      "quote": "Contacts will be unified into a single enriched view, displaying additional profile information from your organization’s directory (where available).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "title; summary; What's changing; Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "Identical duplicate contacts are hidden automatically without a user initiating the hiding.",
+      "claim": "Identical duplicate contacts are hidden automatically without a separate user decision.",
       "status": "supported",
       "source": "Message Center post MC1093912",
       "quote": "Identical duplicate contacts will be automatically hidden.",
@@ -75,10 +49,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: defaultState; summary; controls[0].note; What's changing; Scope; rationale: impact",
+      "n": 3,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope; controls[0].note",
       "type": "default",
-      "claim": "The enhancements are on by default for both iOS and Android and arrive automatically.",
+      "claim": "The enhancements are on by default on both iOS and Android and roll out without admin action.",
       "status": "supported",
       "source": "Message Center post MC1093912",
       "quote": "These enhancements will be on by default and apply to both iOS and Android versions of Outlook Mobile. No admin controls exist.",
@@ -86,10 +60,21 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "controls[0]; summary; What's changing; Scope: Roles; Governance controls; Open questions",
+      "n": 4,
+      "where": "controls[0].ui; controls[0].api; Governance controls",
       "type": "absence",
-      "claim": "No admin UI or API control exists to switch profile enrichment and duplicate hiding on or off.",
+      "claim": "No admin UI or automation control is documented for switching profile enrichment or duplicate hiding.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS Android profile enrichment identical duplicate contacts configuration Intune Exchange PowerShell disable; Outlook identical duplicate contacts PowerShell Set-OwaMailboxPolicy. Read MC1093912 and Outlook app configuration reference; no switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; Risk assessment; Scope; controls[0].note; Governance controls",
+      "type": "record",
+      "claim": "MC1093912 explicitly says no admin controls exist for this change, so no admin role configures or disables it separately.",
       "status": "supported",
       "source": "Message Center post MC1093912",
       "quote": "No admin controls exist.",
@@ -97,10 +82,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "What's changing; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Users open the contact list through Apps > Contacts in Outlook mobile.",
+      "type": "record",
+      "claim": "Users open the contact list by selecting Contacts in the Apps section of Outlook mobile.",
       "status": "supported",
       "source": "Message Center post MC1093912",
       "quote": "Users can access their contact list by selecting Contacts from the Apps section in the Outlook Mobile app.",
@@ -108,51 +93,51 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "What's changing; Scope: Platforms",
       "type": "record",
       "claim": "The feature was previously released to the People Hub in new Outlook for Windows, as described in MC927963.",
       "status": "supported",
       "source": "Message Center post MC1093912",
-      "quote": "This feature has previously been released to the People Hub in new Outlook for Windows. More details in MC927963",
+      "quote": "This feature has previously been released to the People Hub in new Outlook for Windows. More details in MC927963 (Updated) New Microsoft Outlook for Windows: People Hub improvements",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this specific contact enrichment and identical-duplicate-hiding feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile profile enriched contacts identical duplicates admin control configuration licensing meter directory fields; Outlook profile enriched contacts. Opened Outlook mobile FAQ and app configuration reference; results concern native contact sync or other products.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing",
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this specific enriched-contact and duplicate-hiding feature.",
+      "claim": "The roadmap, supplied notice and documentation do not list which directory fields this enriched view adds.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Outlook mobile profile enriched contacts identical duplicates hidden admin controls app configuration licensing charge directory fields'; read Outlook mobile FAQ and app configuration reference. Results cover native sync and general profile cards, not this feature.",
+      "quote": "Searched: Outlook mobile contact improvements profile enrichment licensing price meter 493753 directory fields identical; Outlook profile enriched contacts. Read roadmap, MC1093912, Outlook mobile FAQ and app configuration reference; no feature-specific field list found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not specified which directory fields this enriched contact view adds.",
+      "claim": "Neither the roadmap nor MC1093912 explains how the app decides that contacts are identical.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Outlook iOS Android enriched contacts duplicate management pricing license meter profile fields'; read roadmap, MC1093912 and Outlook mobile FAQ. General profile-card results do not identify the fields added by this mobile Contacts change.",
+      "quote": "Searched: Outlook mobile profile enriched contacts identical duplicates admin control configuration licensing meter directory fields. Read roadmap and MC1093912: both say identical duplicates are hidden, without specifying a matching algorithm.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not specified how this feature determines that two contacts are identical.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Outlook mobile profile enriched contacts identical duplicates hidden admin controls app configuration licensing charge directory fields'; read roadmap, MC1093912 and Outlook mobile FAQ. No duplicate-matching criteria for this view were stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -163,10 +148,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -174,10 +159,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and no US Government cloud.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and does not list a US Government cloud.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -185,10 +170,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "front matter: platforms; Scope: Platforms; rationale: impact",
       "type": "record",
-      "claim": "Android and iOS are the only platforms listed in this roadmap record.",
+      "claim": "The roadmap lists Android and iOS as its platforms.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"iOS\"]",
@@ -196,7 +181,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is July CY2025.",
@@ -207,10 +192,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 16,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -218,10 +203,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 17,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified on 29 July 2025 at 23:15:56.",
+      "claim": "The roadmap modification timestamp is 2025-07-29T23:15:56.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2025-07-29T23:15:56\"",
@@ -229,7 +214,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 18,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1093912 was updated on 23 November 2026.",
@@ -240,10 +225,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 19,
       "where": "What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "MC1093912 gives mid-July 2025 as the rollout start.",
+      "claim": "The rollout window in MC1093912 starts in mid-July 2025.",
       "status": "supported",
       "source": "Message Center post MC1093912",
       "quote": "General Availability (Worldwide): We will begin rolling out mid-July 2025 (previously late June)",
@@ -251,10 +236,21 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Scope: Rollout; Governance guidance: After rollout; front matter: changes",
+      "n": 20,
+      "where": "What's changing; Scope: Rollout; Governance guidance: After rollout; changes",
       "type": "record",
-      "claim": "Expected completion is end of March 2027, previously mid-November 2026.",
+      "claim": "MC1093912 gives an expected completion by end of March 2027, later than the roadmap target.",
+      "status": "supported",
+      "source": "Message Center post MC1093912",
+      "quote": "expect to complete by end of March 2027 (previously mid-November 2026).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The previous completion expectation in MC1093912 was mid-November 2026.",
       "status": "supported",
       "source": "Message Center post MC1093912",
       "quote": "expect to complete by end of March 2027 (previously mid-November 2026).",
@@ -265,10 +261,10 @@
       "n": 22,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1093912 sets no act-by date and requires no admin action before rollout.",
+      "claim": "The supplied post sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1093912",
-      "quote": "This rollout will happen automatically by the specified dates with no admin action required before the rollout.",
+      "quote": "Act by: none",
       "severity": null,
       "fix": null
     },
@@ -276,7 +272,7 @@
       "n": 23,
       "where": "Why it matters; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "MC1093912 describes duplicates as hidden and does not state that they are deleted from the mailbox.",
+      "claim": "MC1093912 describes duplicates as hidden, not as deleted from the mailbox.",
       "status": "supported",
       "source": "Message Center post MC1093912",
       "quote": "Identical duplicate contacts will be automatically hidden.",
@@ -287,7 +283,7 @@
       "n": 24,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap and MC1093912 describe no changes to sign-in, permissions or app protection.",
+      "claim": "The roadmap and MC1093912 describe no change to sign-in, permissions or app protection.",
       "status": "supported",
       "source": "Message Center post MC1093912",
       "quote": "We’re enhancing the contact experience in Microsoft Outlook Mobile (iOS and Android) by introducing profile-enriched contacts and automatic duplicate contact management.",
@@ -296,119 +292,20 @@
     },
     {
       "n": 25,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The Outlook mobile FAQ already describes organisation information as accessible via the Global Address List in Exchange Online.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "You need to update Microsoft Entra ID with the organization chart information, either directly in the directory or via your Human Resources system. This data is accessible via the Global Address List in Exchange Online.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Identity information displayed across Microsoft's tools, including Outlook, is sourced from the user profile.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
-      "quote": "The user profile appears in several places across the Microsoft suite, including Outlook, Teams, Windows, and others. Identity information that appears across these tools is sourced from the user profile.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The FAQ describes separate native iOS Contacts duplicate problems associated with Save Contacts export.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "Reasons for missing/duplicate contacts might include:\n\n- Outlook for iOS being suspended during sync.\n- Enabling \"Save Contacts\" simultaneously on multiple devices (such as an iPad and an iPhone).\n- Accrued sync errors over time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Change & support; Scope: Prerequisites; Governance guidance: At rollout",
+      "where": "summary; Risk assessment; Scope: Prerequisites; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Microsoft asks administrators to ensure users update Outlook for iOS or Android to the latest version after rollout.",
+      "claim": "MC1093912 asks users to update to the latest Outlook app after rollout, presented in Scope as a prerequisite.",
       "status": "supported",
       "source": "Message Center post MC1093912",
       "quote": "After the feature is rolled out, please ensure that users have updated to the latest version of Outlook for iOS or Outlook for Android.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "Replace the first sentence of Scope's Prerequisites bullet with 'App update: MC1093912 asks administrators to ensure users have updated to the latest version after the feature rolls out.' The post requests an update; it does not specify a minimum supported build."
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Devices on old app versions will behave differently from the rest because of this feature.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Outlook mobile contact enrichment duplicate hiding latest version old versions permissions access data'; read MC1093912 and Outlook mobile FAQ; reviewed release-note search excerpts. No source specifies this feature's behaviour on older app versions.",
-      "severity": "major",
-      "fix": "Remove ', so devices on old app versions will behave differently from the rest'. Keep the sourced request to update the app."
-    },
-    {
-      "n": 30,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "This is an option within Outlook mobile, covered by the app's general licensing requirements rather than a separately documented feature entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The FAQ's commercial-use desktop-app subscriptions include Apps for Business, Business Standard, Apps for enterprise, Enterprise E3 and E5, and their Government or Education counterparts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5, or the corresponding versions of those plans for Government or Education.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "E1, F1, A1, Business Basic and Exchange Online-only users may use Outlook mobile on integrated screens of 10.1 inches diagonally or less.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Cost and licensing: Licence; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has published no licence requirement specific to this contact enrichment and hiding feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Outlook iOS Android enriched contacts duplicate management pricing license meter profile fields'; read Outlook mobile FAQ licensing section, roadmap and MC1093912. Only the app's general subscription requirements were stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter or separate charge for this change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Outlook iOS Android enriched contacts duplicate management pricing license meter profile fields'; read Outlook mobile FAQ licensing section, roadmap and MC1093912. No feature-specific price or meter was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Cost and licensing: Indirect costs; Governance guidance",
+      "n": 26,
+      "where": "Cost and licensing: Indirect costs; Governance guidance: Before rollout and At rollout",
       "type": "record",
-      "claim": "MC1093912 suggests notifying users and updating internal documentation.",
+      "claim": "Microsoft suggests notifying users and updating internal documentation.",
       "status": "supported",
       "source": "Message Center post MC1093912",
       "quote": "You may want to notify your users about this change and update internal documentation.",
@@ -416,43 +313,109 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Microsoft Entra admin center > Entra ID > Users > user > Edit properties > Job information edits job title, department and manager.",
+      "n": 27,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft's Entra documentation says identity information displayed across tools including Outlook comes from the user profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
-      "quote": "Browse to **Entra ID** > **Users**.\nSelect a user.\nEither select **Edit properties** from the top of the page or select **Properties**.\n**Job information:** Add any job-related information, such as the user's job title, department, or manager.",
+      "quote": "The user profile appears in several places across the Microsoft suite, including Outlook, Teams, Windows, and others. Identity information that appears across these tools is sourced from the user profile.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[1].api; controls[1].governs; Governance controls table",
-      "type": "command",
-      "claim": "PATCH /v1.0/users/{id | userPrincipalName} is the automation for the row's job title, department and manager edits.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/graph/api/user-post-manager?view=graph-rest-1.0",
-      "quote": "Assign a user's manager.\n\nPUT /users/{id}/manager/$ref",
-      "severity": "blocker",
-      "fix": "Keep the PATCH call, but narrow controls[1].governs to 'Job title and department held for each user in the directory' and its note to 'At least User Administrator for the admin UI. Request body properties jobTitle and department set these values. Edits the source data only; it does not switch the feature.' Make the rendered row match. The cited Update user reference documents jobTitle and department, not manager; manager assignment uses the separate operation at https://learn.microsoft.com/graph/api/user-post-manager?view=graph-rest-1.0."
-    },
-    {
-      "n": 38,
-      "where": "controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "jobTitle is a request-body property of the v1.0 Update user operation.",
+      "n": 28,
+      "where": "Why it matters; Governance guidance: Before rollout; controls[1]",
+      "type": "behaviour",
+      "claim": "User profile job information includes job title, department and manager.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/user-update?view=graph-rest-1.0",
-      "quote": "PATCH /users/{id | userPrincipalName}\n\n| jobTitle | String | The user's job title. |",
+      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
+      "quote": "Job information: Add any job-related information, such as the user's job title, department, or manager.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Outlook mobile FAQ describes organisation information as accessible via the Global Address List in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "You need to update Microsoft Entra ID with the organization chart information, either directly in the directory or via your Human Resources system. This data is accessible via the Global Address List in Exchange Online.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The FAQ describes a separate native iOS Contacts duplication problem associated with Save Contacts exports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Reasons for missing/duplicate contacts might include:\n- Outlook for iOS being suspended during sync.\n- Enabling \"Save Contacts\" simultaneously on multiple devices (such as an iPad and an iPhone).\n- Accrued sync errors over time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included under the existing Outlook mobile app entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The FAQ lists Apps for Business, Business Standard, Apps for enterprise, Enterprise E3 and E5, and corresponding Government or Education plans as qualifying desktop-app subscriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5, or the corresponding versions of those plans for Government or Education.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "E1, Office 365 F1, A1, Business Basic and Exchange Online-only users may use Outlook mobile on integrated screens no larger than 10.1 inches diagonally.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "No licensing requirement specific to this contact enrichment and duplicate hiding change is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile contact enrichment licensing pricing; Outlook mobile contact improvements profile enrichment licensing price meter 493753 directory fields identical. Read Outlook mobile FAQ licensing section and MC1093912; only general app licensing found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge or meter for this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile contact improvements profile enrichment licensing price meter 493753 directory fields identical; Outlook mobile contact enrichment licensing pricing. Read Outlook mobile FAQ and MC1093912; no feature-specific charge or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "controls[1].note; Scope: Roles; Governance controls",
       "type": "role",
-      "claim": "The cited Entra profile-editing procedure requires at least User Administrator.",
+      "claim": "The Entra profile-editing procedure requires at least User Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
       "quote": "Sign in to the Microsoft Entra admin center as at least a User Administrator.",
@@ -460,10 +423,65 @@
       "fix": null
     },
     {
+      "n": 37,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Job title and department are edited in Microsoft Entra admin center through Entra ID > Users > user > Edit properties > Job information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
+      "quote": "Browse to Entra ID > Users.\nSelect a user.\nThere are two ways to edit user profile details. Either select Edit properties from the top of the page or select Properties.\nTo edit properties based on the category, select a category from the top of the page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "PATCH /v1.0/users/{id | userPrincipalName} updates user properties in Microsoft Graph.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-update?view=graph-rest-1.0",
+      "quote": "Update another user's properties.\nPATCH /users/{id | userPrincipalName}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The Update user request body's jobTitle property sets the user's job title.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-update?view=graph-rest-1.0",
+      "quote": "The following table specifies the properties that can be updated.\n| jobTitle | String | The user's job title. |",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 40,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The Update user request body's department property sets the user's department.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-update?view=graph-rest-1.0",
+      "quote": "| department | String | The name for the department in which the user works. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The directory row edits user profile source data rather than switching the Outlook feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/user-update?view=graph-rest-1.0",
+      "quote": "Update the properties of a user object.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Governance guidance: Before rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Identity, contact and job information must be updated in Windows Server Active Directory for users whose source of authority is there.",
+      "claim": "Identity, contact and job information for users whose source of authority is Windows Server Active Directory must be updated there.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
       "quote": "For users whose source of authority is Windows Server Active Directory, you must use Windows Server Active Directory to update their identity, contact info, or job info.",
@@ -471,7 +489,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 43,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Those on-premises profile updates take effect after the next synchronisation cycle completes.",
@@ -482,10 +500,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 44,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Save Contacts app protection and configuration controls govern synchronisation with the native Contacts app, not the new in-Outlook view.",
+      "claim": "The documented Save Contacts app configuration and protection settings govern synchronisation with native Contacts apps, not this in-Outlook enriched view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
       "quote": "The settings allow organizations to control the contact fields that synchronize between Outlook on iOS and Android and the native Contacts apps.",
@@ -493,41 +511,52 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[0]; Governance controls",
+      "n": 45,
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "The Outlook mobile app configuration reference documents no key for profile enrichment or duplicate hiding as of December 2026.",
+      "claim": "The Outlook mobile app configuration reference contains no key for profile enrichment or identical-duplicate hiding at the time of writing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Outlook mobile contact profile enrichment duplicate hiding admin disable Exchange PowerShell app configuration key'; searched fetched app configuration reference for contact, enrich, duplicat and profile. Contact keys govern native sync; none switches this feature.",
+      "quote": "Searched: Outlook iOS Android profile enrichment identical duplicate contacts configuration Intune Exchange PowerShell disable. Opened app configuration reference; searched its full text for enrich and duplicat, with no matches; Contacts.LocalSyncEnabled concerns native Contacts sync.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The second row edits directory source data rather than enabling or disabling the Outlook feature.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/user-update?view=graph-rest-1.0",
-      "quote": "Update the properties of a user object.",
-      "severity": null,
-      "fix": null
+      "n": 46,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The change gives no new access to data or actions.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook mobile contact enrichment duplicate hiding permissions new data access security sign-in. Read roadmap, MC1093912, Outlook mobile FAQ and configuration reference; directory enrichment and automatic hiding are described, but no explicit no-new-access assurance is given.",
+      "severity": "minor",
+      "fix": "Replace the risk rationale with 'Low. The change shows directory profile information inside Outlook mobile and hides identical duplicate contacts; inaccurate directory data may become more visible.'"
     },
     {
-      "n": 45,
-      "where": "summary",
-      "type": "record",
-      "claim": "The only action is to tell users.",
+      "n": 47,
+      "where": "front matter: impact; rationale: impact",
+      "type": "consistency",
+      "claim": "An impact rating of medium fits a changed Contacts list that is on by default for its users.",
       "status": "contradicted",
-      "source": "Message Center post MC1093912",
-      "quote": "After the feature is rolled out, please ensure that users have updated to the latest version of Outlook for iOS or Outlook for Android.",
-      "severity": "blocker",
-      "fix": "Replace the summary with: 'Outlook for iOS and Android enriches contacts with directory details and hides identical duplicates. It is on by default with no admin control. Notify users and ensure they update Outlook after rollout.'"
+      "source": "page",
+      "quote": "impact: \"medium\"; rationale: \"Every user who opens Contacts in Outlook for iOS or Android sees a changed list, because the change is on by default\". The assessment scale defines high as \"most users, or a change to default behaviour\".",
+      "severity": "minor",
+      "fix": "Set impact to 'high' and start the existing impact rationale with 'High.' instead of 'Medium.'; retain its explanation of the default Contacts-list change."
+    },
+    {
+      "n": 48,
+      "where": "Governance guidance: Before rollout; controls[1]",
+      "type": "consistency",
+      "claim": "The controls table covers every profile field the governance checklist asks administrators to check.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: \"Check that job title, department and manager are filled in and correct\". Directory control row: \"Job title and department held for each user in the directory\".",
+      "severity": "minor",
+      "fix": "Remove 'and manager' from the checklist instruction, leaving 'Check that job title and department are filled in and correct in Microsoft Entra ID for staff, and correct synchronised users in Windows Server Active Directory instead.'"
     }
   ],
   "precheck": {
-    "at": "2026-12-07T10:29:49.990Z",
+    "at": "2026-12-07T14:13:33.580Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -573,7 +602,7 @@
       {
         "index": 1,
         "side": "ui",
-        "governs": "Job title, department, manager and other profile data held for each user in the directory",
+        "governs": "Job title and department held for each user in the directory",
         "docs": "https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info",
         "reachable": true,
         "segments": [
@@ -587,7 +616,7 @@
       {
         "index": 1,
         "side": "api",
-        "governs": "Job title, department, manager and other profile data held for each user in the directory",
+        "governs": "Job title and department held for each user in the directory",
         "docs": "https://learn.microsoft.com/graph/api/user-update?view=graph-rest-1.0",
         "reachable": true,
         "token": "/v1.0/users/{id",
@@ -596,5 +625,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-07",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

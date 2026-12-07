@@ -1,0 +1,647 @@
+{
+  "slug": "planner-conditional-coloring",
+  "roadmapId": 569476,
+  "title": "Planner: conditional coloring highlights tasks that match selected criteria",
+  "status": "held",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "1 blocking finding (claim 14)"
+    ]
+  },
+  "counts": {
+    "claims": 43,
+    "confirmed": 42,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The roadmap facts and documented control paths and commands check out. The summary and cost rationale incorrectly make Planner Plan 1 and Planner and Project Plan 3 the exclusive routes to full use, although the cited service description also grants existing Plan 5 subscribers all Plan 3 capabilities.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "Conditional coloring highlights Planner tasks based on selected criteria.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Conditional Coloring highlight tasks based on selected criteria, making priorities, status, and important task details easier to spot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The highlighting makes priorities, status and important task details easier to spot.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "making priorities, status, and important task details easier to spot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is September CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Teams and Surface Devices and Web as its platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as its cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-10-26T23:15:50.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-26T23:15:50\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.notes; summary; body licensing statements; controls[1].note",
+      "type": "licensing",
+      "claim": "The service description grants Planner Plan 1 full conditional coloring use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\nConditional coloring | View only | Yes | Yes | View only",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.notes; summary; body licensing statements; controls[1].note",
+      "type": "licensing",
+      "claim": "The service description grants Planner and Project Plan 3 full conditional coloring use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\nConditional coloring | View only | Yes | Yes | View only",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; body licensing statements; controls[1].note; rationale: cost",
+      "type": "licensing",
+      "claim": "Planner included in Microsoft 365 has view-only conditional coloring entitlements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\nConditional coloring | View only | Yes | Yes | View only",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; body licensing statements; controls[1].note; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot has view-only conditional coloring entitlements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\nConditional coloring | View only | Yes | Yes | View only",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; controls[1].note; rationale: cost",
+      "type": "licensing",
+      "claim": "Only Planner Plan 1 and Planner and Project Plan 3 holders get full use; everyone else is view only.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Existing customers may continue to use their subscriptions in line with applicable renewal and lifecycle policies. ... Plan 5 includes all Planner and Project Plan 3 capabilities, plus the following:",
+      "severity": "blocker",
+      "fix": "In the summary replace 'others are view only' with 'Planner included in Microsoft 365 and Microsoft 365 Copilot are view only'. In controls[1].note, including its rendered table copy, replace 'Full use needs Planner Plan 1 or Planner and Project Plan 3' with 'The service description lists full use for Planner Plan 1 and Planner and Project Plan 3'. In the cost rationale remove 'only'. These narrow claims to the published table without excluding existing Plan 5 subscriptions; the Plan 5 qualification is already correctly stated in Cost and licensing."
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "licensing",
+      "claim": "Colored buckets has the same entitlements as conditional coloring in the service description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Conditional coloring | View only | Yes | Yes | View only |\n| Colored buckets | View only | Yes | Yes | View only |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft says the service description feature table may change without notice.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "This table may change without notice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing",
+      "type": "date",
+      "claim": "Planner and Project Plan 5 reached end of sale on May 1, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Planner and Project Plan 5 reached end of sale on May 1, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Plan 5 includes all Planner and Project Plan 3 capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Plan 5 includes all Planner and Project Plan 3 capabilities, plus the following:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Planner Plan 1 and Planner and Project Plan 3 can be purchased as separate subscription plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "consider purchasing a separate Planner Plan 1 or Planner and Project Plan 3 subscription plan, depending on your users' needs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Conditional coloring entitlement is per user through assigned Planner licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "A unified plan doesn't require every member of the plan to have the same license. Users can collaborate in the same plan, while the capabilities available to each user depend on their assigned license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing",
+      "type": "licensing",
+      "claim": "Users can start a 30-day Planner and Project Plan 3 trial from prompts in Planner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
+      "quote": "When users follow the prompts in planner to enable a 30-day trial, they gain access to all the features and functionality available with a subscription license for Planner and Project Plan 3.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing: Trials",
+      "type": "cost",
+      "claim": "The 30-day Planner and Project Plan 3 trial is at no cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
+      "quote": "By signing up for a Planner and Project Plan 3 trial, they can experience the advanced features in Planner for 30 days at no cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Change & support; Cost and licensing",
+      "type": "licensing",
+      "claim": "At the end of the trial users can request a Planner and Project Plan 3 licence from their Microsoft 365 administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
+      "quote": "At the end of the 30-day trial, they can request a Planner and Project Plan 3 license from their Microsoft 365 administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing: Trials",
+      "type": "licensing",
+      "claim": "Trial licences are also available for Planner Plan 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
+      "quote": "Trial licenses are also available for Planner Plan 1.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Licence requests can be processed at Microsoft 365 admin center > Billing > Licenses > Requests > request > Select a product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
+      "quote": "Licenses tab located under Billing. Within the Requests tab, you can see all the submitted requests ... Select a request and then choose from an available license via the drop-down menu under Select a product.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId, and an empty RemoveLicenses assigns a licence to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Per-product self-service trials and purchases can be blocked at Settings > Org settings > Services > Self-service trials and purchases > product > Do not allow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+      "quote": "Settings > Org settings ... On the Services tab ... select Self-service trials and purchases. ... select the product name. ... select Allow, Allow for trials only, or Do not allow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False disables independent purchases and trials for that product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups",
+      "quote": "Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False\nWhen you disable self-service purchase for a product, users can't sign up for trials or purchase licenses independently for that product.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].note; Scope: Roles; Governance controls table",
+      "type": "role",
+      "claim": "The Microsoft 365 admin center self-service trials and purchases setting requires a Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+      "quote": "Use the Microsoft 365 admin center to allow or block self-service purchases and trials ... You must be a Global Administrator to do the following steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].note; Governance controls table; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling the self-service policy can take up to 72 hours to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+      "quote": "It can take up to 72 hours for the policy to be disabled and changes to occur.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].note; Risk assessment: Change & support; Governance guidance",
+      "type": "applicability",
+      "claim": "Microsoft's Project trials guidance directs administrators to the self-service purchase policy to control product trials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/project-for-the-web/manage-self-service-purchases-org-trials-for-msproject",
+      "quote": "You can enable or disable purchases or trials for users in your organization. For instructions on how to use this control, see Enable or disable purchases and trials via PowerShell module.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Manage apps > Planner > Block turns off the Planner app for the organization in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "In the left pane of the Teams admin center, go to Teams apps > Manage apps. ... To turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration -IsPlannerAllowed $false turns off Planner within the cited page's stated scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "If you're a global admin and you want to turn off Microsoft Planner for your organization, you can use Windows PowerShell. ... Set-PlannerConfiguration -IsPlannerAllowed $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[3].note; Governance controls table; Governance controls",
+      "type": "applicability",
+      "claim": "The cited Planner disablement command applies to basic plans in Teams and web rather than being a conditional-coloring-specific switch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "This article applies to: Basic plans in the Planner app in Teams and Web",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The Planner disablement page directs readers to a separate Project for the web page for premium plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "premium plans, see Disable Project for the web or Roadmap from Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0]; What's changing; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No tenant-wide or plan-level admin UI or API setting specifically for conditional coloring is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner \"conditional coloring\" admin tenant plan settings disable PowerShell Set-PlannerConfiguration; Microsoft Graph Planner conditional coloring rules API plannerPlanDetails configuration. Read Planner for admins, disable-planner and plannerPlanDetails; no such setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Conditional coloring is user-opt-in: users choose the criteria, with no documented feature-specific administrator enablement required.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Conditional Coloring highlight tasks based on selected criteria. Searched: Planner \"conditional coloring\" admin tenant plan settings disable PowerShell Set-PlannerConfiguration; read Planner for admins and disable-planner; no feature-specific admin switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no page describing how Planner conditional coloring works beyond the published feature entitlement row.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner \"conditional coloring\" criteria rules how use default; \"conditional coloring\" \"Microsoft Planner\". Read service description and Planner for admins; results otherwise concerned Fabric planning formatting or Q&A, not Planner feature instructions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft documents no new data source or destination for conditional coloring.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner \"conditional coloring\" data permissions roles security sign-in automated actions. Read Planner service description, Planner for admins and search excerpt from planner-security-privacy-compliance; none identifies a new data source or destination for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft describes no new role, permission or sign-in requirement specifically for conditional coloring.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner \"conditional coloring\" data permissions roles security sign-in automated actions; \"conditional coloring\" \"Planner\" \"permissions\". Read Planner admin and service-description pages and planner-security-privacy-compliance excerpt; no feature-specific new requirement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft documents highlighting rather than a new automated action on tasks for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner \"conditional coloring\" data permissions roles security sign-in automated actions; \"conditional coloring\" \"Microsoft Planner\". Read service description and Planner for admins; the supplied roadmap describes highlighting, with no task-changing action documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Plan types; Open questions",
+      "type": "behaviour",
+      "claim": "The service description's conditional coloring row has no footnote specifying unified or premium plan applicability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Conditional coloring | View only | Yes | Yes | View only |\n^3^Currently available only in unified plans. ... ^4^Currently available only in premium plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters; Risk assessment: Change & support; rationale: impact",
+      "type": "behaviour",
+      "claim": "Members with different licences can collaborate in the same plan with capabilities determined by each member's licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "A unified plan doesn't require every member of the plan to have the same license. Users can collaborate in the same plan, while the capabilities available to each user depend on their assigned license.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T14:13:35.334Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/planner-for-admins",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/project-for-the-web/manage-self-service-purchases-org-trials-for-msproject",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=569476",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/disable-planner",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users hold a licence that allows full use of conditional coloring",
+        "docs": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "Requests",
+          "request",
+          "Select a product"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users hold a licence that allows full use of conditional coloring",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can start trials or buy a product themselves, per product",
+        "docs": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Org settings",
+          "Services",
+          "Self-service trials and purchases",
+          "product",
+          "Do not allow"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can start trials or buy a product themselves, per product",
+        "docs": "https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups",
+        "reachable": true,
+        "token": "Update-MSCommerceProductPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether Planner is available at all (coarse alternative, not specific to conditional coloring)",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Planner",
+          "Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether Planner is available at all (coarse alternative, not specific to conditional coloring)",
+        "docs": "https://learn.microsoft.com/planner/disable-planner",
+        "reachable": true,
+        "token": "Set-PlannerConfiguration",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

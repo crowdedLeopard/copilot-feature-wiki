@@ -2,50 +2,44 @@
   "slug": "microsoft-purview-compliance-portal-data-lifecycle-management-bulk-replaceme-us-government",
   "roadmapId": 392457,
   "title": "Microsoft Purview: bulk replacement or removal of retention labels (GCC, GCC High, DoD)",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-07",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-07",
-    "reasons": [
-      "1 blocking finding (claim 41)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 53,
-    "confirmed": 52,
-    "unconfirmed": 1,
-    "contradicted": 0,
-    "blocker": 1,
+    "claims": 57,
+    "confirmed": 56,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "The briefing labels bulk replacement or removal as included licensing, but the cited licensing passage covers label creation, not this new operation. The roadmap facts and existing role-management controls are supported, and the cited Learn pages were accessible during this check.",
+  "summary": "The briefing accurately reports the government-cloud roadmap plans and distinguishes them from documented retention-label behaviour. The role-management path and PowerShell call are supported; the checklist has one label-inventory step without a corresponding control row.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope; rationale: risk",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "Microsoft plans to let administrators replace a retention label in bulk.",
+      "claim": "This feature belongs to Microsoft Purview.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Admins can perform a bulk replacement or removal of a retention label using the Purview compliance portal.",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Scope",
+      "where": "summary; What's changing; Scope; rationale: risk and impact",
       "type": "record",
-      "claim": "Microsoft plans to let administrators remove a retention label in bulk.",
+      "claim": "Microsoft plans an administrator action to replace retention labels in bulk.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admins can perform a bulk replacement or removal of a retention label using the Purview compliance portal.",
@@ -54,9 +48,9 @@
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Autonomy & actions; rationale: impact",
+      "where": "summary; What's changing; Scope",
       "type": "record",
-      "claim": "The planned bulk action is performed by administrators using the Purview portal.",
+      "claim": "Microsoft plans an administrator action to remove retention labels in bulk.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admins can perform a bulk replacement or removal of a retention label using the Purview compliance portal.",
@@ -65,20 +59,20 @@
     },
     {
       "n": 4,
-      "where": "summary; What's changing; Scope; controls[0]; rationale: risk",
+      "where": "summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "The roadmap describes an action across the entire tenant.",
+      "claim": "The planned bulk action uses the Purview portal.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "They can perform the action across the entire tenant or targeted to specific content using KQL and static or adaptive scopes.",
+      "quote": "Admins can perform a bulk replacement or removal of a retention label using the Purview compliance portal.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "summary; What's changing; Scope",
+      "where": "summary; What's changing; Scope; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes targeting specific content using KQL.",
+      "claim": "The planned action can operate across the entire tenant.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "They can perform the action across the entire tenant or targeted to specific content using KQL and static or adaptive scopes.",
@@ -87,9 +81,9 @@
     },
     {
       "n": 6,
-      "where": "What's changing; Scope",
+      "where": "summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap names static scopes for targeting the action.",
+      "claim": "The planned action can target specific content using KQL.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "They can perform the action across the entire tenant or targeted to specific content using KQL and static or adaptive scopes.",
@@ -100,18 +94,40 @@
       "n": 7,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap names adaptive scopes for targeting the action.",
+      "claim": "The roadmap describes static scopes for targeted bulk actions.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "They can perform the action across the entire tenant or targeted to specific content using KQL and static or adaptive scopes.",
+      "quote": "targeted to specific content using KQL and static or adaptive scopes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap describes adaptive scopes for targeted bulk actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "targeted to specific content using KQL and static or adaptive scopes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "KQL means Keyword Query Language.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/apply-retention-labels-automatically",
+      "quote": "For more information about the query syntax that uses Keyword Query Language (KeyQL), see Keyword Query Language (KeyQL) syntax reference.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: status; What's changing; Governance guidance",
       "type": "record",
-      "claim": "Item 392457 is In development.",
+      "claim": "The government-cloud roadmap item is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -119,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "summary; front matter: targetDate; What's changing",
+      "n": 11,
+      "where": "front matter: targetDate; summary; What's changing",
       "type": "record",
-      "claim": "The target for item 392457 is December CY2026.",
+      "claim": "The roadmap target is December CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"December CY2026\"",
@@ -130,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "title; summary; front matter: clouds; What's changing; Scope",
+      "n": 12,
+      "where": "front matter: clouds; title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "Item 392457 lists GCC, GCC High and DoD.",
+      "claim": "GCC is listed for this item.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
@@ -141,10 +157,32 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 13,
+      "where": "front matter: clouds; title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "GCC High is listed for this item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: clouds; title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "DoD is listed for this item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Item 392457 lists the Web platform.",
+      "claim": "The platform listed for this item is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -152,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 16,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "Item 392457 lists General Availability as its release phase.",
+      "claim": "The release phase listed for this item is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -163,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 17,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "Item 392457 has no preview date.",
+      "claim": "The government-cloud roadmap record gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -174,68 +212,24 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "title; front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Purview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Purview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record's modification timestamp is 2026-03-04T00:15:19.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-03-04T00:15:19\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Microsoft lists the same planned bulk replacement or removal feature under item 392456.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "392456: \"title\": \"Microsoft Purview compliance portal: Data Lifecycle Management - Bulk replacement or removal of a retention label\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is listed under item 392456, not item 392457.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "392456: \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]; 392457: \"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 18,
       "where": "What's changing",
       "type": "record",
-      "claim": "The separate Worldwide item 392456 is In development.",
+      "claim": "Roadmap item 392456 describes the same bulk replacement or removal feature.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "392456: \"status\": \"In development\"",
+      "quote": "392456: Admins can perform a bulk replacement or removal of a retention label using the Purview compliance portal.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing",
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The separate Worldwide item 392456 targets December CY2026.",
+      "claim": "Worldwide (Standard Multi-Tenant) is listed under item 392456, not under item 392457.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "392456: \"targetDate\": \"December CY2026\"",
+      "quote": "392456: \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]. 392457: \"clouds\": [\"GCC\", \"GCC High\", \"DoD\"].",
       "severity": null,
       "fix": null
     },
@@ -243,7 +237,29 @@
       "n": 20,
       "where": "What's changing",
       "type": "record",
-      "claim": "The separate Worldwide item 392456 lists General Availability and Preview as release phases.",
+      "claim": "The Worldwide roadmap item is also In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "392456: \"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The Worldwide roadmap item also targets December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "392456: \"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The Worldwide roadmap item lists General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "392456: \"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -251,52 +267,162 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "summary; What's changing; Governance guidance",
-      "type": "absence",
-      "claim": "Learn has no documentation describing this planned portal bulk replacement or removal feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"retention label\" \"bulk\" \"replacement\"; \"bulk\" \"retention label\" \"portal\" \"replace\". Opened retention, apply-retention-labels-automatically, get-started-with-data-lifecycle-management and SharePoint CSOM documentation; no page described the roadmap portal action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0]; Governance controls",
-      "type": "absence",
-      "claim": "Neither an admin setting nor an API for the tenant-wide portal bulk action is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: bulk retention label portal replace; Security Compliance PowerShell bulk replace remove retention label KQL cmdlet tenant. Opened retention-cmdlets, Remove-ComplianceTag and SharePoint CSOM methods; label-definition deletion and list-item setting do not document this tenant-wide portal action.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 23,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions; rationale: risk",
-      "type": "default",
-      "claim": "The feature's default state is unknown because Microsoft has not stated what happens on arrival.",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The Worldwide roadmap item also lists Preview.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview bulk removal retention label default enabled role permissions preview undo scheduling approval. Read the roadmap description, retention, get-started-with-data-lifecycle-management and purview-permissions; none states a default for this planned action.",
+      "source": "roadmap record",
+      "quote": "392456: \"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Why it matters",
+      "where": "summary; What's changing",
       "type": "absence",
-      "claim": "No source says existing behaviour changes automatically when this capability arrives.",
+      "claim": "Microsoft Learn does not yet describe this roadmap feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview bulk removal retention label default enabled role permissions preview undo scheduling approval. Read the roadmap description and the retention and data lifecycle management guidance; none describes an automatic change to existing labels on arrival.",
+      "quote": "Searched: \"Purview\" \"bulk replacement\"; \"Purview\" \"bulk removal\" retention labels licensing; \"bulk replacement\" \"retention\" regulatory records adaptive scope preview. Opened purview/retention, apply-retention-labels-automatically, get-started-with-data-lifecycle-management and declare-records.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "What's changing; Change & support",
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Microsoft has not stated the feature's default state, so unknown is appropriate.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview \"bulk replacement\" \"retention labels\" default tenant switch permissions prerequisites approval scheduling undo. Read both roadmap descriptions; opened purview/retention and get-started-with-data-lifecycle-management. No feature default stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that existing behaviour changes automatically when this feature arrives.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview \"bulk replacement\" \"retention labels\" default tenant switch permissions prerequisites approval scheduling undo. Read roadmap descriptions and purview/retention; no automatic change to existing behaviour stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0]; Governance controls",
+      "type": "absence",
+      "claim": "No tenant-wide UI setting or API for this bulk replacement or removal feature is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview \"bulk replacement\" \"retention\" API Security Compliance PowerShell KQL; Purview \"bulk replacement\" \"retention labels\" default tenant switch. Opened purview/retention-cmdlets and retention. Results describe existing policy, label-definition or individual-item operations, not this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "absence",
+      "claim": "A role requirement specific to running the new bulk action is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview \"bulk replacement\" \"retention labels\" default tenant switch permissions prerequisites approval scheduling undo. Opened get-started-with-data-lifecycle-management and purview-permissions; these document general label-management roles, not a bulk-action-specific requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Licensing for the new bulk operation remains unknown; no requirement specific to it is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview \"bulk replacement\" \"retention\" \"licensing\" price meter; \"Purview\" \"bulk removal\" retention labels licensing. Opened Microsoft Purview service description and get-started-with-data-lifecycle-management. Entitlements name particular existing operations, not this new bulk operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No price or meter specific to the new bulk operation is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview \"bulk replacement\" \"retention\" \"licensing\" price meter; \"bulk replacement\" \"retention\" licensing price prerequisites GCC GCC High DoD. Opened Microsoft Purview service description and get-started-with-data-lifecycle-management; neither prices or meters this bulk action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Prerequisites specific to this feature are not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview \"bulk replacement\" \"retention labels\" default tenant switch permissions prerequisites approval scheduling undo. Opened get-started-with-data-lifecycle-management, purview-permissions and Microsoft Purview service description; no bulk-action-specific prerequisites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Risk assessment: Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether the bulk action follows existing record and regulatory-record relabelling rules.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"bulk replacement\" \"retention\" regulatory records adaptive scope preview. Opened purview/retention, declare-records and apply-retention-labels-automatically. Their existing-method restrictions do not describe this bulk action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Scheduling for this bulk action is not described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview bulk replacement removal retention label auto-apply reapply after removal scheduling approval preview undo default tenant switch. Opened purview/retention and apply-retention-labels-automatically; no scheduling for the roadmap bulk action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Approval steps for this bulk action are not described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview bulk replacement removal retention label auto-apply reapply after removal scheduling approval preview undo default tenant switch. Opened purview/retention and apply-retention-labels-automatically; no approval workflow for the roadmap bulk action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "A run-preview mechanism for this bulk action is not described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview bulk replacement removal retention label auto-apply reapply after removal scheduling approval preview undo default tenant switch. Opened apply-retention-labels-automatically; simulation there concerns auto-labeling policies, not this bulk action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "An undo mechanism for this bulk action is not described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview bulk replacement removal retention label auto-apply reapply after removal scheduling approval preview undo default tenant switch. Opened purview/retention and apply-retention-labels-automatically; no undo for the roadmap bulk action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "An auto-apply retention label policy never replaces an existing retention label.",
       "status": "supported",
@@ -306,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 38,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The documented end-of-retention relabelling methods cannot change a label that marks items as regulatory records.",
+      "claim": "The documented end-of-retention relabelling methods cannot change a label marking an item as a regulatory record.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention",
       "quote": "You can't use these relabeling methods if the existing label is configured to mark items as a regulatory record.",
@@ -317,63 +443,41 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Security & identity; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "How the planned bulk action treats record and regulatory record labels, including existing replacement rules, is undocumented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview bulk removal retention label default enabled role permissions preview undo scheduling approval; \"retention label\" \"bulk\" \"replacement\". Opened retention and declare-records; existing record restrictions are stated, but the new portal bulk operation is not described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
+      "n": 39,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Retention labels set retention and deletion behaviour for content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Both Data Lifecycle Management and Records Management use retention policies, retention labels, and retention label policies to enforce retention and deletion settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Data exposure; Why it matters; rationale: risk",
-      "type": "behaviour",
-      "claim": "Replacing or removing a label can change retention or deletion outcomes depending on that label and other retention settings.",
+      "claim": "Retention labels set item-level retention or deletion behaviour.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "The outcome isn't which single retention policy or single retention label wins, but how long an item is retained (if applicable) and when an item is deleted (if applicable). These two actions are calculated independently from each other, from all the retention settings applied to an item.",
+      "quote": "In all these cases, retention labels let you apply retention settings for governance control at the item level (document or email).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Data exposure",
+      "n": 40,
+      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Replacing or removing a label can change retention or deletion outcomes, depending on its actions and other retention settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/retention",
+      "quote": "By default, retention always takes precedence over permanent deletion, and the longest retention period wins. These two simple rules always decide how long an item is retained unless it's subject to priority cleanup",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The roadmap does not name individual workloads reached by the bulk action.",
+      "claim": "The roadmap does not specify SharePoint, OneDrive or Exchange as the locations reached by the bulk action.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Admins can perform a bulk replacement or removal of a retention label using the Purview compliance portal. They can perform the action across the entire tenant or targeted to specific content using KQL and static or adaptive scopes.",
+      "quote": "They can perform the action across the entire tenant or targeted to specific content using KQL and static or adaptive scopes.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Security & identity; Scope; controls[1].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The role required for the new bulk action, including whether Retention Management covers it, is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview bulk removal retention label default enabled role permissions preview undo scheduling approval. Opened get-started-with-data-lifecycle-management and purview-permissions; they cover existing label administration but do not describe permissions for the planned bulk portal action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Security & identity; Governance guidance; controls[1].note; Governance controls",
+      "n": 42,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
       "type": "role",
       "claim": "Learn recommends the Compliance Administrator role group for creating and managing retention policies and labels.",
       "status": "supported",
@@ -383,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Security & identity; Governance guidance; controls[1].note; Governance controls",
+      "n": 43,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
       "type": "role",
-      "claim": "A custom role group containing Retention Management is the documented alternative for general retention administration.",
+      "claim": "A custom role group containing Retention Management is a documented alternative for general retention administration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/get-started-with-data-lifecycle-management",
       "quote": "Alternatively to using this default role, you can create a new role group and add the Retention Management role to this group.",
@@ -394,65 +498,21 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Security & identity; Governance guidance",
+      "n": 44,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Learn's replacement and removal tables distinguish standard labels, record labels and regulatory record labels.",
+      "claim": "Learn's manual and automated label-change tables distinguish standard, record and regulatory-record labels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention",
-      "quote": "| New label application method | Standard retention label | Marks items as records | Marks items as regulatory records |\n| Manually applied | Yes | Yes ^1^ if admin for the container | No |\n| Applied with auto-apply retention label policy | No | No | Not applicable |",
+      "quote": "| Manually applied | Yes | Yes ^1^ if admin for the container | No |\n| Applied with the **Change label** label setting | Yes | Yes | Not applicable |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Autonomy & actions",
-      "type": "absence",
-      "claim": "No source describes scheduling for the planned bulk action.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview bulk removal retention label default enabled role permissions preview undo scheduling approval. Opened retention, apply-retention-labels-automatically and get-started-with-data-lifecycle-management; no scheduling for this portal action was described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Autonomy & actions",
-      "type": "absence",
-      "claim": "No source describes approval steps for the planned bulk action.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview bulk removal retention label default enabled role permissions preview undo scheduling approval. Read retention guidance and the priority-cleanup-exchange search excerpt; approval steps for priority cleanup do not describe this planned bulk label action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "No source describes previewing a run of the planned bulk action.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview bulk removal retention label default enabled role permissions preview undo scheduling approval. Opened apply-retention-labels-automatically; simulation is documented for auto-apply policies, not for the planned portal bulk replacement or removal action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Autonomy & actions; Open questions",
-      "type": "absence",
-      "claim": "No source describes undoing the planned bulk action.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview bulk removal retention label default enabled role permissions preview undo scheduling approval. Opened retention and apply-retention-labels-automatically; neither describes an undo operation for this planned portal action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Change & support; rationale: impact",
+      "n": 45,
+      "where": "Risk assessment: Change & support; rationale: impact",
       "type": "behaviour",
-      "claim": "Retention labels have a visible UI presence in Microsoft 365 apps.",
+      "claim": "Retention labels have a visible presence in Microsoft 365 apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/get-started-with-data-lifecycle-management",
       "quote": "However, if you supplement retention policies with retention labels, these labels do have a UI presence in Microsoft 365 apps.",
@@ -460,32 +520,21 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Change & support",
+      "n": 46,
+      "where": "Risk assessment: Change & support",
       "type": "absence",
-      "claim": "Learn does not describe reapplication by an auto-apply policy after removal by this planned bulk action.",
+      "claim": "Microsoft has not documented reapplication of a removed label by auto-apply policies after this new bulk action.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"retention label\" \"bulk\" \"reapply\" \"removal\". Opened apply-retention-labels-automatically and retention; they describe labeling unlabeled content and never replacing existing labels, but not reapplication after this planned bulk operation.",
+      "quote": "Searched: Purview bulk replacement removal retention label auto-apply reapply after removal scheduling approval preview undo default tenant switch. Opened apply-retention-labels-automatically and retention. Manual removal to allow relabeling is documented; reapplication after this bulk action is not.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Bulk replacement or removal is included in licences already required for retention-label functionality.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Purview bulk replacement retention labels licensing price prerequisites GCC GCC High DoD; \"bulk replacement\" \"retention\" \"licensing\". Read the Purview service description's licensing sections; they give operation-specific entitlements, not an umbrella licence covering this new operation.",
-      "severity": "blocker",
-      "fix": "Set licensing.model to \"unknown\". Keep the notes and body describing published retention-label creation licences as background and stating that a requirement specific to bulk replacement is not yet published."
-    },
-    {
-      "n": 42,
+      "n": 47,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft 365 E5/A5/G5/E3/A3/G3/F3/F1/Business Premium provides rights for retention label creation.",
+      "claim": "Microsoft 365 E5/A5/G5/E3/A3/G3/F3/F1/Business Premium provide user rights for retention label creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "For retention label creation, the following licenses provide user rights:\n- Microsoft 365 E5/A5/G5/E3/A3/G3/F3/F1/Business Premium",
@@ -493,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 48,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Purview Suite/EDU/GOV/FLW is among the licences providing retention label creation rights.",
+      "claim": "Microsoft Purview Suite/EDU/GOV/FLW provide user rights for retention label creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "For retention label creation, the following licenses provide user rights:\n- Microsoft 365 E5/A5/G5/E3/A3/G3/F3/F1/Business Premium\n- Microsoft Purview Suite/EDU/GOV/FLW",
@@ -504,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 49,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Office 365 E5/A5/G5/E3/A3/G3/F3/E1/A1/G1 provides retention label creation rights.",
+      "claim": "Office 365 E5/A5/G5/E3/A3/G3/F3/E1/A1/G1 provide user rights for retention label creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "For retention label creation, the following licenses provide user rights:\n- Office 365 E5/A5/G5/E3/A3/G3/F3/E1/A1/G1",
@@ -515,114 +564,103 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 50,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Automatically changing a label after the retention period requires specific licences, including Microsoft 365 E5/A5/G5.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "The following retention label creation settings:\n- After the retention period, automatically change the retention label,\nRequire these specific licenses to provide users rights:\n- Microsoft 365 E5/A5/G5",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A licence requirement specific to bulk replacement or removal has not been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview bulk replacement retention labels licensing price prerequisites GCC GCC High DoD; \"bulk replacement\" \"retention\" \"licensing\". Opened the Microsoft Purview service description's Data Lifecycle & Records Management licensing sections; no bulk replacement entitlement was specified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No price specific to this feature is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview bulk replacement retention labels licensing price prerequisites GCC GCC High DoD; \"bulk replacement\" \"retention\" \"licensing\". Opened the Purview service description and get-started-with-data-lifecycle-management; no price for this bulk action was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No meter specific to this feature is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview bulk replacement retention labels licensing price prerequisites GCC GCC High DoD. Opened the Purview service description and get-started-with-data-lifecycle-management licensing and billing sections; no meter for this bulk action was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Prerequisites specific to this feature are not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview bulk replacement retention labels licensing price prerequisites GCC GCC High DoD. Opened get-started-with-data-lifecycle-management, purview-permissions and the service description; no prerequisites for this planned portal bulk operation were specified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Scope; controls[1].note; Governance controls",
-      "type": "role",
-      "claim": "Adding users to Purview role groups through the documented portal procedure requires an account assigned Role management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role. Go to Settings > Roles and scopes to view and manage compliance and governance roles in your organization.",
+      "quote": "After the retention period, automatically change the retention label,\nRequire these specific licenses to provide users rights:\n- Microsoft 365 E5/A5/G5",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Scope; Governance controls",
-      "type": "availability",
-      "claim": "Security groups in Purview role groups are supported only in Microsoft 365 commercial cloud organizations, so the government-cloud guidance uses individual users.",
+      "where": "controls[1].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "The documented Purview portal procedure for adding role-group members requires an account assigned Role management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "On Edit members of the role group, select Choose users or Choose groups.\nImportant\nSecurity groups are supported only in Microsoft 365 commercial cloud organizations.",
+      "quote": "Sign in to the Microsoft Purview portal by using credentials for an admin account assigned the Role management role.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The Purview portal path is Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
+      "where": "Scope; Governance controls",
+      "type": "availability",
+      "claim": "Security groups as Purview role-group members are supported only in Microsoft 365 commercial cloud organisations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Select Role groups.\nOn Role groups for Microsoft Purview solutions, select a Microsoft Purview role group you want to add users to. Select Edit on the control bar.\nOn Edit members of the role group, select Choose users or Choose groups.",
+      "quote": "Security groups are supported only in Microsoft 365 commercial cloud organizations.",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds an individual user to the specified role group.",
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The printed Purview portal path reaches Choose users for a built-in role group.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group.\nThe Identity parameter specifies the role group to add a member to.\nThe Member parameter specifies who you want to add to the role group.\nUser ID or user principal name (UPN)",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Go to **Settings** > **Roles and scopes** ... Select **Role groups**. ... On **Role groups for Microsoft Purview solutions**, select a Microsoft Purview role group ... Select **Edit** ... On **Edit members of the role group**, select **Choose users**",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds a user to a management role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. ... The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Retention labels can mark items as records or regulatory records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/declare-records",
+      "quote": "To declare documents and emails as records, you use retention labels that mark the content as a record or a regulatory record.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls; controls[1].note",
+      "type": "applicability",
+      "claim": "The second row manages existing retention-administration role membership without establishing a specific permission for the new bulk action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/get-started-with-data-lifecycle-management",
+      "quote": "These permissions are required only to create, configure, and apply retention policies and retention labels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance guidance: Before rollout",
+      "type": "consistency",
+      "claim": "The checklist's instruction to inventory labels marking records or regulatory records has no corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Inventory which labels mark items as records or regulatory records ... Controls: Tenant-wide bulk replacement or removal of retention labels; Who holds the roles that manage retention labels.",
+      "severity": "minor",
+      "fix": "The Before rollout step 'Inventory which labels mark items as records or regulatory records' has no corresponding row. Remove that checklist bullet; retain the existing advice in Risk assessment to confirm how bulk runs treat these label types."
     }
   ],
   "precheck": {
-    "at": "2026-12-07T10:29:51.496Z",
+    "at": "2026-12-07T14:13:21.544Z",
     "summary": {
       "links": 8,
-      "unreachable": 7,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -633,38 +671,38 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/retention",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/apply-retention-labels-automatically",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/get-started-with-data-lifecycle-management",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/purview-permissions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/declare-records",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -673,7 +711,7 @@
         "side": "ui",
         "governs": "Who holds the roles that manage retention labels",
         "docs": "https://learn.microsoft.com/purview/purview-permissions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Roles and scopes",
@@ -684,25 +722,16 @@
           "Edit members of the role group",
           "Choose users"
         ],
-        "missing": [
-          "Settings",
-          "Roles and scopes",
-          "Role groups",
-          "Role groups for Microsoft Purview solutions",
-          "role group",
-          "Edit",
-          "Edit members of the role group",
-          "Choose users"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Who holds the roles that manage retention labels",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": false,
+        "reachable": true,
         "token": "Add-RoleGroupMember",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -717,6 +746,12 @@
     {
       "date": "2026-11-24",
       "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

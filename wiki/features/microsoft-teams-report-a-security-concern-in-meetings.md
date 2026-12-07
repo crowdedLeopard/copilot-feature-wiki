@@ -136,15 +136,17 @@ changes:
     note: "Corrected after verification: the Why it matters paragraph now says existing tenants must enable Defender monitoring for reports to show on the User reported tab."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 98 statements confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 108 statements not yet confirmed"
 version: 6
 verification:
-  status: "verified"
-  date: "2026-11-24"
+  status: "verified-with-gaps"
+  date: "2026-12-07"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 98
+  claims: 108
+  confirmed: 108
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -264,4 +266,10 @@ No supported command for changing the built-in alert policies that reported meet
 risk: Medium. The option is on by default and, when reports go to Microsoft, copies meeting and participant metadata for review; Microsoft documents a Teams setting, a Defender destination setting and a PowerShell parameter that cover it.
 cost: Low. Microsoft's pages tie meeting reporting to Defender for Office 365 Plan 1 or Plan 2, or Defender XDR, and publish no separate price or meter for it; the known cost is triage time.
 impact: High. Microsoft's notice says the capability is enabled by default, so eligible users on supported clients see Report a concern in meetings without any admin action; reporting needs an online Teams mailbox.
+-->
+
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].scope / applicability: The reported-item destination configuration is tenant-scoped. | Found: The Identity parameter specifies the report submission policy that you want to modify. The only available policy is named DefaultReportSubmissionPolicy. | Fix: Add https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy to sources; its Identity parameter documents the single DefaultReportSubmissionPolicy for the organization. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-reportsubmissionpolicy
 -->

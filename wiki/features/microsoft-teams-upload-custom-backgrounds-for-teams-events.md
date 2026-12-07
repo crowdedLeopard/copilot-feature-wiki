@@ -71,15 +71,17 @@ changes:
     note: "New briefing: town hall presenters can upload custom backgrounds; on by default per Microsoft's notice, with the licence described as both Teams Premium and Teams Enterprise."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 56
+  claims: 64
+  confirmed: 62
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -187,12 +189,12 @@ cost: Medium. The roadmap item says a Teams Premium licence is required, an add-
 impact: Low. Only town hall organisers and presenters with access to production tools on Teams for Windows desktop and Mac desktop see the new option; attendees see the result.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Nobody reviews an uploaded image before attendees see it. | Found: Searched: Manage what attendees see approval background; town hall Manage what attendees see upload custom backgrounds admin approval policy. Read MC1307982, plan-events and custom-meetings-overview excerpts; none establishes that nobody reviews images. | Fix: Remove ", and nobody reviews that image before attendees see it". The absence of a documented admin review step does not establish that no person reviews the image.
+- [unsupported, major] Why it matters / behaviour: Nobody reviews an uploaded image before attendees see it. | Found: Searched: town hall custom background approval; town hall background approval production; Teams town hall upload custom backgrounds admin approval policy. Read MC1307982, plan-events, custom-meeting-backgrounds and Support Manage what attendees see; none establishes that nobody reviews images. | Fix: Remove ", and nobody reviews that image before attendees see it". No documented mandatory admin review does not establish that no person reviews an image.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / record: The notice gives Targeted Release rollout completing in early June 2026. | Found: is expected to complete by early June 2026 (previously late May). | Fix: Replace the Targeted Release sentence with: "The notice gives Targeted Release rollout beginning in early June 2026 and expected to complete by early June 2026."
-- [supported, minor] Risk assessment: Change & support; Governance guidance: At rollout / absence: For this background upload, the briefing identifies no documented admin switch other than the town hall creation fallback. | Found: Searched: Teams town hall Manage what attendees see upload custom backgrounds admin approval policy PowerShell Graph background parameter. Read plan-events and set-up-events; no dedicated upload switch found, but these pages document other event policies. | Fix: Replace "The only admin control documented that touches it is the tenant events policy toggle for town halls, which stops town hall creation altogether" with "No dedicated admin switch for this upload is documented; the events policy toggle stops town hall creation altogether for users with the policy." Remove "; it is the only documented admin switch in the area" from Governance guidance.
-- [contradicted, minor] front matter: action / consistency: The prepare action rating is not reconcilable with the stated medium cost, automatic rollout and immediate licensing decision. | Found: cost: "medium"; defaultState: "on"; action: "prepare"; "The licence is the part to settle first." | Fix: Set action to "act-now": the feature is rolling out automatically, the briefing rates cost medium, and it identifies a licensing decision to take before the expected rollout completion in late November 2026.
+- [supported, minor] What's changing / record: The notice gives Targeted Release rollout completing in early June 2026. | Found: is expected to complete by early June 2026 (previously late May) | Fix: Replace the Targeted Release sentence with: "The notice gives Targeted Release rollout beginning in early June 2026 and expected to complete by early June 2026."
+- [supported, minor] Risk assessment: Change & support; Governance guidance: At rollout / absence: The briefing identifies the town hall creation toggle as the only documented admin switch for this upload. | Found: Searched: Manage what attendees see background Graph PowerShell policy upload. Read plan-events, set-up-events, Set-CsTeamsEventsPolicy and custom-meeting-backgrounds. No dedicated stage-background upload switch found; other event controls and video-feed background policies are documented. | Fix: Replace "The only admin control documented that touches it is the tenant events policy toggle for town halls, which stops town hall creation altogether" with "No dedicated admin switch for this upload is documented; the events policy toggle stops town hall creation altogether for users with the policy." Remove "; it is the only documented admin switch in the area" from Governance guidance.
+- [contradicted, minor] front matter: action / consistency: The prepare rating fits an automatic, rolling-out change rated medium cost that the briefing says requires an immediate licensing decision. | Found: action: "prepare"; status: "rolling-out"; cost: "medium"; defaultState: "on"; "The licence is the part to settle first." | Fix: Set action to "act-now": the page reports automatic rollout, medium cost and an immediate licensing decision, meeting the standard's act-now definition on the 7 December 2026 run date.
 -->

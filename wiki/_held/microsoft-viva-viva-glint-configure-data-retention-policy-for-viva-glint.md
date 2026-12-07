@@ -72,18 +72,20 @@ changes:
     note: "Correction: removed an unsupported no-charge statement and a 'first documented' claim, and reworded the audit-log question to reflect the documented Details changes saved event."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-24"
+  status: "held"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
+  claims: 47
   confirmed: 45
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "2946fb6feb56aa991f3097a345454d6d"
 ---
 
@@ -178,9 +180,10 @@ cost: Low. The only cost the sources show is admin time to agree and set a perio
 impact: Low. Glint service administrators configure it and employees see no change, but leaders who report on older survey cycles notice once data past the period is deleted.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].note; Risk assessment: Security & identity; Governance controls / role: Only Global Administrators or Glint Tenant Administrators can add or remove Service Admins, always through the Microsoft 365 admin center. | Found: Don't assign support users to the Viva Glint Service Admin role through the Microsoft 365 admin center. Support users assigned in this way can't sign in to Viva Glint. The **Service Admin User Role** is selected by default. | Fix: Qualify the role-assignment row, its note and every repeated exclusivity statement as applying to employee Service Admins: 'Employee Service Admin assignments are managed by a Microsoft 365 Global Administrator or Viva Glint Tenant Administrator in the Microsoft 365 admin center.' Replace the inference that only those roles decide all access with: 'Support users follow a separate procedure in the Viva Glint application, where the Service Admin User Role is selected by default; do not assign support users through the Microsoft 365 admin center.' Cite https://learn.microsoft.com/viva/glint/setup/add-external-user. | Source: https://learn.microsoft.com/viva/glint/setup/add-external-user
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Risk assessment: Security & identity; Governance controls / role: Only Microsoft 365 Global Administrators or Viva Glint Tenant Administrators can add or remove Service Admins, through the Microsoft 365 admin center. | Found: Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center. | Fix: Qualify this statement wherever repeated as applying to employee Service Admin assignments. Add: 'Support users follow a separate Viva Glint application procedure, where the Service Admin User Role is selected by default; Microsoft says not to assign them through the Microsoft 365 admin center.' Cite https://learn.microsoft.com/viva/glint/setup/add-external-user, which states 'The Service Admin User Role is selected by default' and 'Don't assign support users to the Viva Glint Service Admin role through the Microsoft 365 admin center.' | Source: https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps
-- [unsupported, minor] rationale: impact / behaviour: Employees see no change from the retention control. | Found: Searched: Viva Glint retention policy employees survey experience notification. Read General Settings and search excerpts from survey-taker FAQs, survey communications and survey access methods; none states that employees see no change from this control. | Fix: Remove 'and employees see no change' from the impact rationale; keep the supported statements that Service Admins configure the setting and older reporting data is deleted.
+- [unsupported, minor] rationale: impact / behaviour: Employees see no change from the retention control. | Found: Searched: "Viva Glint" "retention" "employees" notification. Read General Settings, Communications setup and Data residency excerpts; none states that employees see no change. | Fix: Remove 'and employees see no change' from the impact rationale; retain the statements that Service Admins configure retention and leaders can notice the loss of older reporting data.
 -->

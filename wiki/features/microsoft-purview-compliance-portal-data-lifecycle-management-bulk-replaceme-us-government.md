@@ -17,7 +17,7 @@ impact: "low"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "included"
+  model: "unknown"
   notes: "The Microsoft Purview service description lists licences that provide user rights for retention label creation, including Microsoft 365 E5/A5/G5/E3/A3/G3/F3/F1/Business Premium. A licence or price specific to bulk replacement is not yet published."
 audiences: ["compliance","m365-admin"]
 tags: ["purview","data-lifecycle-management","retention","records-management","adaptive-scopes","gcc","gcc-high","dod"]
@@ -67,7 +67,7 @@ controls:
     note: "Needs the Role management role. Learn names Compliance Administrator or a Retention Management role group for retention labels; the role for this feature is not yet published."
 confidence: "medium"
 created: "2026-11-24"
-updated: "2026-11-24"
+updated: "2026-12-07"
 roadmapModified: "2026-03-04T00:15:19"
 changes:
   - date: "2026-11-24"
@@ -80,19 +80,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 53 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-07"
+    note: "Corrected the licensing model to unknown: Microsoft has not published a licence requirement specific to bulk replacement or removal; the retention label licences remain as background."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
-  unconfirmed: 1
-  contradicted: 0
-  attempts: 1
-  hash: "c6cee3523674a9c36df8cb16ade1b466"
+  claims: 57
+  confirmed: 56
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "a8f21baeab95a9e4f5581ee5004915f1"
 ---
 
 ## What's changing
@@ -185,8 +189,8 @@ cost: Low. The only cost the sources show is admin time plus the Purview licence
 impact: Low. The roadmap describes an action that admins run from the Purview portal, so compliance admins notice first; end users are not asked to do anything, though labels visible in their apps may change.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: licensing.model; licensing.notes; Cost and licensing / licensing: Bulk replacement or removal is included in licences already required for retention-label functionality. | Found: Searched: Purview bulk replacement retention labels licensing price prerequisites GCC GCC High DoD; "bulk replacement" "retention" "licensing". Read the Purview service description's licensing sections; they give operation-specific entitlements, not an umbrella licence covering this new operation. | Fix: Set licensing.model to "unknown". Keep the notes and body describing published retention-label creation licences as background and stating that a requirement specific to bulk replacement is not yet published.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist's instruction to inventory labels marking records or regulatory records has no corresponding controls-table row. | Found: Inventory which labels mark items as records or regulatory records ... Controls: Tenant-wide bulk replacement or removal of retention labels; Who holds the roles that manage retention labels. | Fix: The Before rollout step 'Inventory which labels mark items as records or regulatory records' has no corresponding row. Remove that checklist bullet; retain the existing advice in Risk assessment to confirm how bulk runs treat these label types.
 -->

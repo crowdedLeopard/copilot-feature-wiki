@@ -15,7 +15,7 @@ risk: "medium"
 cost: "low"
 impact: "medium"
 defaultState: "user-opt-in"
-action: "act-now"
+action: "review"
 licensing:
   model: "included"
   notes: "Sending a Pulse request with the full premium experience needs Viva Suite, Viva Workplace Analytics and Employee Feedback, Viva Glint or the Viva Pulse Admin-led Trial; Microsoft Copilot licence holders also get full Viva Pulse functionality. No separate price for these options is published."
@@ -126,19 +126,23 @@ changes:
     note: "New briefing: link-shared, open-ended and named-response Viva Pulse surveys, with the named-responses access policy and the Pulse privacy thresholds."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 67 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected policy precedence, eDiscovery wording and the meter statement; narrowed the Copilot Dashboard exception to its Public Preview; dropped an unsupported autonomy claim; action set to review."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 61
-  unconfirmed: 3
-  contradicted: 3
-  attempts: 1
-  hash: "84641d0aa110d0c64fdb1eefecb0f609"
+  claims: 71
+  confirmed: 71
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "e06658926925cdf7f1387dfadaa764f0"
 ---
 
 ## What's changing
@@ -151,7 +155,7 @@ The roadmap lists the item as Rolling out, General Availability, with a target o
 
 ## Why it matters
 
-Viva Pulse has been built around confidential, thresholded team feedback, and its privacy page still tells readers that authors won't see employee names unless employees put them in a write-in answer. Named responses change that for any survey where the author turns them on, so employees, HR and works councils need to know the option exists and that the name is shown to the author. Link sharing changes who the audience is: the minimum-recipients rule is applied to the people an author adds, and Microsoft has not said how it applies when there is no predefined list. Surveys with no end date keep collecting answers, and Pulse requests and responses are held in the author's Exchange mailbox for eDiscovery.
+Viva Pulse has been built around confidential, thresholded team feedback, and its privacy page still tells readers that authors won't see employee names unless employees put them in a write-in answer. Named responses change that for any survey where the author turns them on, so employees, HR and works councils need to know the option exists and that the name is shown to the author. Link sharing changes who the audience is: the minimum-recipients rule is applied to the people an author adds, and Microsoft has not said how it applies when there is no predefined list. Surveys with no end date keep collecting answers, and Pulse requests and responses are [discoverable through the author's Exchange mailbox locations in Microsoft Purview](https://learn.microsoft.com/viva/pulse/setup-admin-access/ediscovery-pulse).
 
 If nobody acts, the options are there for authors to use as they choose, and named responses remain available under the tenant default. The one switch an administrator has today is the named-responses policy.
 
@@ -165,7 +169,7 @@ If nobody acts, the options are there for authors to use as they choose, and nam
 - Whether link respondents must sign in, and so whether named responses can be collected from a link survey, is not documented. No admin control for link sharing is documented (row 2).
 
 **Autonomy & actions**
-- No change: the options do nothing until an author chooses them, and nothing acts without a person.
+- No change: the options do nothing until an author chooses them.
 
 **Change & support**
 - Employees used to non-identified Pulse surveys may answer differently, or complain, when a survey names them. The customised organisational message (row 6) can state the organisation's rules to both authors and responders.
@@ -175,7 +179,7 @@ If nobody acts, the options are there for authors to use as they choose, and nam
 
 The new options are part of Viva Pulse survey authoring. The [Viva Pulse licensing page](https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements) says that to send a Pulse request with the full premium experience a user needs a licence to Viva Suite, Viva Workplace Analytics and Employee Feedback, Viva Glint or the Viva Pulse Admin-led Trial. The [granular access controls page](https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls) adds that users with a Microsoft Copilot licence have access to the full functionality of Viva Pulse.
 
-No meter applies to these options, and Microsoft publishes no separate price for them. The indirect cost is admin time: deciding the named-responses policy, setting the organisational message and briefing authors.
+Microsoft documents no separate meter for these options at the time of writing (December 2026), and publishes no separate price for them. The indirect cost is admin time: deciding the named-responses policy, setting the organisational message and briefing authors.
 
 ## Scope
 
@@ -184,7 +188,7 @@ No meter applies to these options, and Microsoft publishes no separate price for
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap lists it.
 - **Platforms:** Teams and Surface Devices, and the Web.
 - **Rollout:** Rolling out, target August CY2025.
-- **Exception:** surveys sent to a pre-built audience from the Copilot Dashboard cannot record named responses, and turning on a shareable link removes the pre-built audience.
+- **Exception:** for pre-built audience groups from the Copilot Dashboard, which Microsoft documents as Public Preview, named responses cannot be enabled. Turning on a shareable link removes the pre-built audience.
 
 ## Governance guidance
 
@@ -195,7 +199,7 @@ No meter applies to these options, and Microsoft publishes no separate price for
 
 ### At rollout
 - Set the Customized organizational message on the Manage > Privacy tab to tell authors and responders when named responses and link sharing are acceptable.
-- Confirm the named-responses policy has reached users with Get-VivaModuleFeatureEnablement, allowing up to 24 hours for policy changes.
+- Allow up to 24 hours for a named-responses policy change to take effect for users.
 - Tell authors that a survey with named responses shows each responder's name on the report.
 
 ### After rollout
@@ -220,7 +224,7 @@ No meter applies to these options, and Microsoft publishes no separate price for
 </table>
 
 - The granular access controls page describes the named-responses setting but gives no FeatureID for it at the time of writing (December 2026), and the Viva feature access management feature table does not list it. List the Viva Pulse features with Get-VivaModuleFeature -ModuleId VivaPulse to find its ID before scripting the policy.
-- Viva feature access policies resolve to the most restrictive policy for each user, and changes take effect within 24 hours.
+- User and group policies take precedence over tenant policies; within the user/group scope, the most restrictive policy applies. If no user or group policy is assigned, the tenant policy applies, or the feature default if none is set. Changes take effect within 24 hours.
 - The Manage tab settings (rows 4 to 7) are set in the Viva Pulse app by a Viva Pulse admin; Microsoft Learn documents no PowerShell or Graph equivalent for them at the time of writing.
 - The Viva Pulse audit events include User created a Pulse survey, User submitted response to a pulse survey and User extended their pulse survey deadline; searching them needs the Audit Logs role in Exchange Online.
 
@@ -238,16 +242,10 @@ cost: Low. The options sit inside Viva Pulse, which already needs Viva Suite, Vi
 impact: Medium. Survey authors such as managers and team leads get the new options, and the people they survey notice when answers are named or a survey stays open.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing / cost: No meter applies to these options. | Found: Searched: Viva Pulse survey customization named responses pricing meter pay as you go separate charge; "Viva Pulse" "meter" "pricing". Read licensing-requirements, granular-access-controls and Microsoft Viva pricing; none states that no meter applies. | Fix: Replace 'No meter applies to these options' with 'Microsoft documents no separate meter for these options at the time of writing (December 2026)'. Keep the separately supported statement that no separate price is published.
-- [unsupported, major] Why it matters / behaviour: Pulse requests and responses are held in the author's Exchange mailbox for eDiscovery. | Found: Searched: "Viva Pulse" "stored" "Exchange". Read ediscovery-pulse and data-residency-for-viva-pulse excerpts. The eDiscovery page states discoverability using mailbox locations, not that all requests and responses are stored in that mailbox. | Fix: Replace the clause with 'Pulse requests and responses are discoverable through the author's Exchange mailbox locations in Microsoft Purview', citing https://learn.microsoft.com/viva/pulse/setup-admin-access/ediscovery-pulse.
-- [contradicted, blocker] Governance controls notes / behaviour: Viva feature access policies resolve to the most restrictive policy for each user, without distinguishing policy scope. | Found: The most restrictive Policy Scope Level takes precedence first. Then within a single Policy Scope Level, the most restrictive Enablement Policy takes precedence. | Fix: Replace the sentence with 'User and group policies take precedence over tenant policies; within the user/group scope, the most restrictive policy applies. If no user or group policy is assigned, the tenant policy applies, or the feature default if none is set.' | Source: https://learn.microsoft.com/viva/feature-access-management
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts without a person. | Found: Searched: "Viva Pulse" "survey" "automatic" "named responses". Read granular controls, Copilot impact and the authoring support page. They document author choices and scheduled surveys, not the blanket assertion that nothing acts without a person. | Fix: Remove 'and nothing acts without a person'. Keep the narrower, supported statement that authors choose the new survey options.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope: Who gets it; rationale: cost / licensing: Full-premium Pulse authoring requires Viva Suite, Viva Workplace Analytics and Employee Feedback, Viva Glint or the Viva Pulse Admin-led Trial. | Found: To send a Pulse request with full premium experience, you must have a license to one of the following: ... Viva Suite ... Viva Workplace Analytics and Employee Feedback ... Viva Glint ... Viva Pulse Admin-led Trial | Fix: Keep the Learn licensing list. Add: 'Microsoft's authoring support page additionally requires a Microsoft Forms licence; the Viva pricing FAQ names a Viva suite licence for creating or editing surveys, unlike Learn's wider list.' Cite https://support.microsoft.com/topic/create-a-pulse-to-get-feedback-from-your-team-817d3eba-3ce7-4079-80cc-ae8ae96fa61e and https://www.microsoft.com/microsoft-viva/pricing. | Source: https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements
-- [supported, minor] Scope: Exception / behaviour: Surveys using pre-built audiences from the Copilot Dashboard cannot record named responses. | Found: Pre-built audience groups are available in Public Preview. ... Record named responses is turned off and can't be enabled | Fix: Change the exception to 'For pre-built audience groups from the Copilot Dashboard, which Microsoft documents as Public Preview, named responses cannot be enabled.' Keep the link-removes-audience statement separate. | Source: https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization
-- [contradicted, minor] front matter: action / consistency: The act-now rating fits an optional author-chosen capability whose default is user-opt-in. | Found: action: "act-now"; defaultState: "user-opt-in"; 'the options do nothing until an author chooses them'. The standard assigns review to an optional capability that changes nothing until an admin or maker chooses it. | Fix: Set action to 'review': the documented named-response option and the roadmap's author choices do not automatically change existing surveys, and no supplied Message Center deadline requires act-now.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: Every control the governance checklist tells readers to check has a corresponding controls-table row. | Found: 'Confirm the named-responses policy has reached users with Get-VivaModuleFeatureEnablement'; the table has seven configuration rows, but none for effective feature-enablement inspection. | Fix: Remove the checklist instruction to check enablement with Get-VivaModuleFeatureEnablement; retain the separately supported warning to allow up to 24 hours for policy changes. Do not add a new control row as part of this correction.
+- [supported, minor] title; summary; What's changing; Why it matters; Risk assessment / record: The roadmap describes sending a survey without a specified end date for longer-term collection. | Found: sending a survey without a specified end date, allowing for longer-term data collection | Fix: After the roadmap description, add: 'Microsoft's Create a Pulse guide still says authors must add recipients and that a Pulse must stay open for between 1 and 27 days; it does not describe the roadmap's audience-free or open-ended options.' Cite https://support.microsoft.com/topic/create-a-pulse-to-get-feedback-from-your-team-817d3eba-3ce7-4079-80cc-ae8ae96fa61e.
+- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: The new authoring options are included within Viva Pulse's licensed survey-authoring functionality. | Found: Survey authoring | All customization capabilities, including create your own questions, requests, and series. | Fix: Keep licensing.model as included. Add to Cost and licensing: 'Microsoft's Create a Pulse guide additionally says a Microsoft Forms licence is needed to create and send a Pulse; the Viva Pulse licensing page does not list that prerequisite.' Cite https://support.microsoft.com/topic/create-a-pulse-to-get-feedback-from-your-team-817d3eba-3ce7-4079-80cc-ae8ae96fa61e. | Source: https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements
+- [supported, minor] controls[3].ui; Governance guidance: Before rollout / admin-path: The minimum recipient control is in Viva Pulse app > Manage > Privacy > Minimum number of recipients and responses > Minimum recipients. | Found: In the Manage tab, go to the Privacy tab. ... Under the Minimum number of recipients and responses heading go to the Minimum recipients section | Fix: Keep the cited in-app setup path. Add to Governance controls: 'The Copilot impact page instead describes the minimum-recipient setting under Admin settings > Confidentiality; Microsoft pages currently use different navigation labels for this threshold.' Cite https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization. | Source: https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience
 -->

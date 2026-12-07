@@ -1,0 +1,694 @@
+{
+  "slug": "microsoft-teams-add-multiple-steps-when-building-a-workflow-from-scratch",
+  "roadmapId": 569209,
+  "title": "Microsoft Teams: add multiple steps when building a workflow from scratch in the Workflows app",
+  "status": "verified-with-gaps",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [
+    "claim 46: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": null,
+  "counts": {
+    "claims": 47,
+    "confirmed": 45,
+    "unconfirmed": 2,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 3
+  },
+  "summary": "The briefing passes: the roadmap facts, licensing context, and control paths and commands are supported. Remove the unsupported assurances that the change adds no connectors or data access, and include Microsoft's qualification about availability changes taking longer to appear in the client.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "People building a workflow from scratch in Teams can add multiple steps.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You will now be able to add multiple steps to your workflow when building one from scratch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The roadmap item concerns Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is September CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-10-13T23:01:05.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-13T23:01:05\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The capability is user-opt-in: a maker chooses to build from scratch, with no documented separate admin switch.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Workflows multi-step from scratch builder setting disable admin PowerShell multiple steps. Read teams-app-create, manage-apps and Update-M365TeamsApp: creation is chosen by the user; no switch specific to multi-step building was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The multi-step building option uses an included licensing model rather than a separately licensed builder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/overview",
+      "quote": "There are no additional licensing requirements when you use Power Automate with Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Learn states there are no additional licensing requirements for using Power Automate with Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/overview",
+      "quote": "There are no additional licensing requirements when you use Power Automate with Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Users on the free plan or Microsoft 365 license plans can only access standard connectors for these default-environment flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs",
+      "quote": "Users with the free plan or one of the Microsoft 365 license plans can only access standard connectors, but most of the other license plans and trials provide access to premium connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing; Governance guidance",
+      "type": "licensing",
+      "claim": "A premium connector in these flows needs Power Automate licensing beyond the Microsoft 365 standard-connector entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs",
+      "quote": "If an instant flow has premium connectors, every user who runs the flow needs a Power Automate Premium license. In such cases, instead of licensing every user, you can license the flow with a Process license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft publishes no licensing requirement, meter or charge specific to multi-step building as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Workflows multiple steps from scratch licensing pricing charge meter. Read teams/overview, teams-app-create, Power Automate licensing FAQ and pay-as-you-go-meters; no builder-specific licensing or charge was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0]; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No separate UI or API switch for multi-step building from scratch is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Workflows multi-step from scratch builder setting disable admin PowerShell multiple steps. Read teams-app-create, manage-apps and Update-M365TeamsApp; only app-level management was found, not a separate multi-step UI or API switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block controls the app's organisation-level state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. Select the app on the Manage apps page and select Allow or Block option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "MicrosoftTeams Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> changes the app's tenant state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "This cmdlet updates app state and app available values for the Microsoft Teams app. -Id: Application ID of Microsoft Teams app. -IsBlocked: The state of the app in the tenant. Type: Boolean.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Teams Administrator is the documented role for managing apps in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].note; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Allowing or blocking the Workflows app governs the whole app rather than just multi-step building.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "You can allow or block specific agents and apps on either the Manage apps page or in the app details page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Teams admin center path through Manage apps, the app's Users and groups tab, Availability, Edit availability and Available to reaches the user assignment control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Select the Users and groups tab. Under Select to manage who this app is installed for or available to in your organization, select Availability. Select Edit availability. Select the required option from Available to menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "MicrosoftTeams Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone sets app availability to Everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone. Updates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Availability changes can take up to 24 hours to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "It takes up to 24 hours for the availability changes to take effect. In rare cases, it might take up to six days for the changes to reflect in the client.",
+      "severity": "minor",
+      "fix": "Replace the note in front matter and the rendered table with: 'Availability changes take up to 24 hours to take effect; in rare cases, they can take up to six days to reflect in the client.' Source: https://learn.microsoft.com/microsoftteams/app-centric-management."
+    },
+    {
+      "n": 24,
+      "where": "controls[2].governs; Governance guidance; Governance controls table",
+      "type": "applicability",
+      "claim": "App-centric management offers Everyone, Specific users or groups, and No one to control who can use an app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Everyone: Available to all org users, new users, and guests. Specific users or groups: Only the users and groups that you select can use the app. No one: Not available to any user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Power Platform admin center path Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > Move to Business reaches connector classification.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "Select Security in the navigation pane. In the Security pane, under Settings, select Data and privacy. Select the Data policy section. Select + New Policy. In the Pre-built connectors page ... select Move to Business from the top menu bar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[3].api; Governance guidance; Governance controls table",
+      "type": "command",
+      "claim": "Add-ConnectorToBusinessDataGroup -PolicyName <policy name> -ConnectorName <connector name> assigns a connector to a policy's Business data group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectortobusinessdatagroup",
+      "quote": "Sets a connector to the business data group of a data loss policy. Add-ConnectorToBusinessDataGroup [-PolicyName] <String> [-ConnectorName] <String> [[-EnvironmentName] <String>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[3].note; summary; Why it matters; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Data policies govern Power Automate connector use in their scoped environments, including the default environment where Workflows app flows are created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "Exclude test environments from the scope of this policy and apply the policy to the remaining environments, such as the default environment and production environments in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Workflows was formerly the Power Automate app in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/install-teams-app",
+      "quote": "The Power Automate app in Teams is now called Workflows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Workflows app lets users create flows from templates or from scratch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "Workflows app: You can use the Workflows app to create flows from a template or from scratch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "Learn describes selecting Create a flow as opening the full Power Automate designer inside Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "If you want full control over the flow that you create, select Create a flow from the top right side of the screen, instead of using a template. This opens the full Power Automate designer experience within Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; summary; Scope; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Every flow created from the Workflows app is created in the organisation's default environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "When you create flows from within the Workflows app in Microsoft Teams, they're always created in your organization's default environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The documented Workflows app prerequisite is an account with access to Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "To use the Workflows app, you need an account with access to Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Who; Governance controls",
+      "type": "applicability",
+      "claim": "The Workflows app must be enabled in the Teams admin center for its functionality to work.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "The Workflows app must be enabled in the Microsoft Teams admin center in order for this functionality to work.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The Workflows app is not available in Microsoft 365 Government tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/install-teams-app",
+      "quote": "The Workflows app isn't available in Microsoft 365 Government tenants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not yet describe the particular multi-step building experience announced by this roadmap item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Workflows create flows from scratch multiple steps admin disable licensing; Teams Workflows new from scratch builder multiple steps triggers actions connectors permissions. Read teams-app-create: its from-scratch section describes the full designer, not this roadmap change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "How this new builder relates to the full designer already described by Learn is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Workflows new from scratch builder multiple steps triggers actions connectors permissions. Read teams-app-create and its from-scratch section; no comparison of the new multi-step experience with the existing full designer was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "A flow can combine multiple connectors, subject to Business, Non-business and Blocked data policy classifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "By moving the Salesforce and SharePoint connectors to the Business data group, you're preventing users from creating flows and apps that combine these two connectors with any of the connectors in the Non-business or Blocked groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft calls a default-environment data policy especially critical because all employees have access to that environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/guidance/adoption/secure-default-environment",
+      "quote": "Having a data policy in place is especially critical for the default environment because all employees in your organization have access to it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Power Automate flows can read data from one service and write to another.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/add-manage-connections",
+      "quote": "You can use connections to perform these tasks: Update a SharePoint list. Get data from an Excel workbook in your OneDrive for Business or Dropbox account. Send email in Microsoft 365. Send a tweet.",
+      "severity": "minor",
+      "fix": "Cite 'Manage connections in Power Automate' at https://learn.microsoft.com/power-automate/add-manage-connections for the read/write capability."
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The builder supplies authenticated connections for the services used by the workflow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "Name the flow, and then sign into the apps and services the flow uses (if you aren't already signed into them). You must log in to all connectors so that your flow can run successfully.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Teams exchanges a token with Power Automate when users access flows within Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "When users access Power Automate flows from within Microsoft Teams, Teams performs a token exchange with the Power Automate service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Conditional Access requirements must be consistent between Teams and Power Automate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "If your organization uses Conditional Access policies (MFA, Terms of Use, or device compliance), the requirements must be consistent between Teams and Power Automate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Different Conditional Access requirements for individually targeted apps cause authentication errors when viewing or running flows in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+      "quote": "If you target individual applications in your CA policy and the requirements differ, users see an authentication error when they try to view or run flows from Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether the new builder changes the offered triggers, actions or connector selection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Workflows new from scratch builder multiple steps triggers actions connectors permissions. Read teams-app-create and returned cloud-flow trigger/action excerpts; none identifies the offered set for this particular new builder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The item adds steps but no new connectors.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams Workflows new from scratch builder multiple steps triggers actions connectors permissions. Read the roadmap description and teams-app-create; neither states that the change adds no connectors.",
+      "severity": "major",
+      "fix": "Replace 'the item itself adds steps, not new connectors' with 'the roadmap description mentions adding multiple steps but does not say whether connectors change'."
+    },
+    {
+      "n": 46,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The item adds no new data access of its own.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams Workflows new from scratch builder multiple steps triggers actions connectors permissions; Teams Workflows multiple steps data access. Read teams-app-create, the roadmap description and data policy guidance; none states that this change adds no data access.",
+      "severity": "minor",
+      "fix": "Remove the clause '; the item adds no new data access of its own' from the risk rationale. Retain the verified default-environment and existing-control explanation."
+    },
+    {
+      "n": 47,
+      "where": "front matter: cost; Cost and licensing: Indirect costs; rationale: cost",
+      "type": "cost",
+      "claim": "The building option has a low cost rating based on admin time rather than a separate builder licence or meter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/overview",
+      "quote": "There are no additional licensing requirements when you use Power Automate with Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T14:13:28.057Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=569209",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/teams/teams-app-create",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/teams/overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/teams/install-teams-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/guidance/adoption/secure-default-environment",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectortobusinessdatagroup",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether the Workflows app is allowed or blocked for the organisation",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Allow or Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether the Workflows app is allowed or blocked for the organisation",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one)",
+        "docs": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Users and groups",
+          "Select to manage who this app is installed for or available to in your organization",
+          "Availability",
+          "Edit availability",
+          "Available to"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which connectors workflows in the default environment may use and combine (data policy groups)",
+        "docs": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+        "reachable": true,
+        "segments": [
+          "Security",
+          "Settings",
+          "Data and privacy",
+          "Data policy",
+          "+ New Policy",
+          "Pre-built connectors",
+          "Move to Business"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which connectors workflows in the default environment may use and combine (data policy groups)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectortobusinessdatagroup",
+        "reachable": true,
+        "token": "Add-ConnectorToBusinessDataGroup",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

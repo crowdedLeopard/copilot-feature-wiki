@@ -12,7 +12,7 @@ platforms: ["Desktop","Mac","Web"]
 targetDate: "January CY2026"
 previewDate: null
 risk: "medium"
-cost: "low"
+cost: "medium"
 impact: "medium"
 defaultState: "on"
 action: "act-now"
@@ -42,6 +42,9 @@ sources:
     kind: "learn"
   - title: "Office application and feature availability in Government plans"
     url: "https://learn.microsoft.com/office365/servicedescriptions/office-applications-service-description/office-application-and-feature-availability-in-government-plans"
+    kind: "learn"
+  - title: "Office 365 GCC High and DoD"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/gcc-high-and-dod"
     kind: "learn"
   - title: "Data security and Python in Excel"
     url: "https://support.microsoft.com/en-us/office/data-security-and-python-in-excel-33cc88a4-4a87-485e-9ff9-f35958278327"
@@ -114,19 +117,9 @@ changes:
     note: "Corrected licensing (standard compute with qualifying subscriptions, add-on for premium), container network access, Protected View, Cloud Policy timing, Mac Cloud Policy path, and added the PythonFunctionWarnings registry control."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
-verification:
-  status: "held"
-  date: "2026-12-07"
-  version: 2
-  model: "gpt-6.1-sol"
-  engine: "copilot"
-  claims: 66
-  confirmed: 65
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "65e07c8b9f34d75fc39514f4a7d789d4"
+  - date: "2026-12-07"
+    note: "Corrected the cost rating from low to medium, since full premium compute and manual or partial recalculation need the paid Python in Excel add-on; added the GCC High and DoD service description as a source."
+version: 3
 ---
 
 ## What's changing
@@ -214,14 +207,6 @@ Microsoft also documents a Windows user registry setting, PythonFunctionWarnings
 
 <!-- rationale
 risk: Medium. Workbook data is sent to the Microsoft Cloud for Python to run on it, and the documented controls are the connected-experience privacy settings and a label setting, which also switch off other Office features.
-cost: Low. Microsoft documents standard compute and automatic recalculation with qualifying Microsoft 365 subscriptions, and a Python in Excel add-on for full premium compute; the availability page does not identify GCC High-specific qualifying SKUs or add-on availability.
+cost: Medium. Standard compute and automatic recalculation are included with qualifying Microsoft 365 subscriptions; full premium compute and manual or partial recalculation require the Python in Excel add-on. GCC High-specific qualifying SKUs and add-on availability are not stated on the availability page.
 impact: Medium. Analysts and other users who write Python formulas notice it; Excel users who never type a Python formula see no change to their work.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: A low cost rating, meaning indirect costs only, is consistent with the briefing's documented paid add-on. | Found: cost: "low"; licensing: model: "mixed"; "a Python in Excel add-on for full premium compute and manual or partial recalculation" | Fix: Set cost to "medium". Replace the cost rationale with: "Medium. Standard compute and automatic recalculation are included with qualifying Microsoft 365 subscriptions; full premium compute and manual or partial recalculation require the Python in Excel add-on. GCC High-specific qualifying SKUs and add-on availability are not stated on the availability page." The assessment scale assigns add-on licenses for a subset of users to medium, not low.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: GCC High tenants may hold controlled unclassified or export-controlled data. | Found: contractors holding or processing DoD controlled unclassified information (CUI) or subject to International Traffic in Arms Regulations (ITAR), Microsoft offers GCC High and DoD environments. | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/gcc-high-and-dod to sources for the CUI and export-controlled-data context. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/gcc-high-and-dod
 -->

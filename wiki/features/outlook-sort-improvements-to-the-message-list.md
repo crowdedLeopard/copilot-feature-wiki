@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "unknown"
+defaultState: "on"
 action: "none"
 licensing:
   model: "included"
@@ -60,26 +60,30 @@ changes:
     note: "New briefing: Outlook shows the Sort By field as an extra message list column and adds a Flag Due Date sort; no admin setting documented."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 31 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected the default state to on: the new Outlook release notes say their features roll out to all versions automatically."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 32 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 31
-  confirmed: 30
+  claims: 32
+  confirmed: 32
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "f5921ed4d5489fff27705126462cc135"
+  contradicted: 0
+  attempts: 0
+  hash: "a27bd77806f396bbdb2337bc43553a22"
 ---
 
 ## What's changing
 
 Outlook changes how the message list looks when a user sorts a folder. According to the roadmap item, in Outlook on the web and Outlook for Windows, when the Sort By field is not From, Subject or Date Received, Outlook shows an additional column holding the value being sorted on, for example Size. The item also adds Flag Due Date as a field the message list can be sorted by.
 
-The release notes for new Outlook for Windows list, under August 14, 2026: "The message list now shows a fourth content column when you apply sorting." Microsoft does not tie that entry to this roadmap item, but it matches the column change described here. The same release notes do not list sorting by flag due date at the time of writing (December 2026); the separate briefing on [sorting by flag status, flag due date or flag start date](/features/outlook-sort-by-flag/) covers a related roadmap item. The roadmap item does not say whether classic Outlook for Windows, new Outlook for Windows or both receive the change.
+The release notes for new Outlook for Windows list, under August 14, 2026: "The message list now shows a fourth content column when you apply sorting." Microsoft does not tie that entry to this roadmap item, but it matches the column change described here. The new Outlook release notes say their features roll out to all versions automatically; the extra column appears when the applicable sorting is used. The same release notes do not list sorting by flag due date at the time of writing (December 2026); the separate briefing on [sorting by flag status, flag due date or flag start date](/features/outlook-sort-by-flag/) covers a related roadmap item. The roadmap item does not say whether classic Outlook for Windows, new Outlook for Windows or both receive the change.
 
 The roadmap item is **Launched**, in General Availability, with a target of **June CY2026**, for the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds, on the Desktop platform. No Message center post was supplied for this item.
 
@@ -154,10 +158,4 @@ Message list sorting is a choice each user makes in their own client. Microsoft 
 risk: Low. The change alters how the message list displays mail a user can already open; the roadmap item describes no new data access, sharing or automatic action.
 cost: Low. The change comes with the Outlook licence users already hold; the only cost is a line in user communications and a service desk note.
 impact: Low. Only users who sort a folder by a field other than From, Subject or Date Received, or who choose the new Flag Due Date sort, see a difference.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState / default: The arrival state is unknown. | Found: Version numbers will no longer be included in release notes. Features in these notes roll out to all versions automatically. | Fix: Set defaultState to "on". The cited release notes state that their features roll out to all versions automatically and list the fourth-column change. Add: "The new Outlook release notes say their features roll out to all versions automatically; the extra column appears when the applicable sorting is used." Keep the narrower uncertainty about folders already sorted before arrival. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
 -->

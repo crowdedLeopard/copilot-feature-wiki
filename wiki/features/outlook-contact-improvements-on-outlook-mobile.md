@@ -4,7 +4,7 @@ slug: "outlook-contact-improvements-on-outlook-mobile"
 roadmapId: 493753
 topic: "modern-work"
 products: ["Outlook"]
-summary: "Outlook for iOS and Android shows each contact as one view with extra directory profile details and hides identical duplicates. It is on by default with no admin control; the only action is to tell users."
+summary: "Outlook for iOS and Android enriches contacts with directory details and hides identical duplicates. It is on by default with no admin control. Notify users and ensure they update Outlook after rollout."
 status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -22,7 +22,7 @@ licensing:
 audiences: ["m365-admin","change-adoption"]
 tags: ["outlook","mobile","ios","android","user-profiles","entra-id"]
 sources:
-  - title: "Microsoft 365 Roadmap: Outlook: Contact Improvements on Outlook Mobile"
+  - title: "Microsoft 365 Roadmap 493753"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=493753"
     kind: "roadmap"
   - title: "MC1093912: (Updated) Microsoft Outlook for iOS/Android: Improved Contacts with profile enrichment and duplicate management"
@@ -41,14 +41,14 @@ sources:
     url: "https://learn.microsoft.com/graph/api/user-update?view=graph-rest-1.0"
     kind: "learn"
 videos: []
-related: ["user-profiles","outlook-enriching-profile-cards-with-custom-organization-specific-properties","outlook-external-tag-in-contact-suggestions"]
+related: ["user-profiles","outlook-external-tag-in-contact-suggestions"]
 controls:
   - governs: "Whether profile enrichment and duplicate hiding apply in Outlook mobile"
     scope: "tenant"
     ui: null
     api: null
     note: "MC1093912 states that no admin controls exist; the enhancements are on by default on iOS and Android."
-  - governs: "Job title, department, manager and other profile data held for each user in the directory"
+  - governs: "Job title and department held for each user in the directory"
     scope: "user"
     ui:
       surface: "Microsoft Entra admin center"
@@ -58,7 +58,7 @@ controls:
       kind: "graph"
       call: "PATCH /v1.0/users/{id | userPrincipalName}"
       docs: "https://learn.microsoft.com/graph/api/user-update?view=graph-rest-1.0"
-    note: "At least User Administrator. Request body properties such as jobTitle set the values. Edits the source data only; it does not switch the feature."
+    note: "At least User Administrator for the admin UI. Request body properties jobTitle and department set these values. Edits the source data only; it does not switch the feature."
 confidence: "medium"
 created: "2026-12-07"
 updated: "2026-12-07"
@@ -68,19 +68,23 @@ changes:
     note: "New briefing: contact enrichment and duplicate hiding in Outlook mobile, on by default with no admin control, rolling out to end of March 2027 per MC1093912."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 45 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected the summary to include the request to update Outlook after rollout, narrowed the directory data row to job title and department, and removed an unsupported claim about older app versions."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 42
+  claims: 48
+  confirmed: 45
   unconfirmed: 1
   contradicted: 2
-  attempts: 1
-  hash: "a80d98b0acf2144d2c7917adc740dd1f"
+  attempts: 0
+  hash: "c8b0ff4ff2cc11adcace2bb557a3c6a3"
 ---
 
 ## What's changing
@@ -110,7 +114,7 @@ The enriched view puts directory data in front of mobile users more often. Micro
 
 **Change & support**
 - Users who relied on seeing two entries for one person (for example a personal contact and a directory entry) may report missing contacts. The post covers the Contacts view in Outlook mobile; it does not mention the native iOS or Android Contacts app, where Microsoft's FAQ describes separate duplicate problems caused by the **Save Contacts** export.
-- MC1093912 asks that users update to the latest version of Outlook for iOS or Outlook for Android after rollout, so devices on old app versions will behave differently from the rest.
+- MC1093912 asks that users update to the latest version of Outlook for iOS or Outlook for Android after rollout.
 
 ## Cost and licensing
 
@@ -152,7 +156,7 @@ The enriched view puts directory data in front of mobile users more often. Micro
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether profile enrichment and duplicate hiding apply in Outlook mobile</strong><br><small>Tenant</small><br><small class="controls__note">MC1093912 states that no admin controls exist; the enhancements are on by default on iOS and Android.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Job title, department, manager and other profile data held for each user in the directory</strong><br><small>User</small><br><small class="controls__note">At least User Administrator. Request body properties such as jobTitle set the values. Edits the source data only; it does not switch the feature.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Users › user › Edit properties › Job information <a href="https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/users/{id | userPrincipalName}</code> <a href="https://learn.microsoft.com/graph/api/user-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Job title and department held for each user in the directory</strong><br><small>User</small><br><small class="controls__note">At least User Administrator for the admin UI. Request body properties jobTitle and department set these values. Edits the source data only; it does not switch the feature.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Users › user › Edit properties › Job information <a href="https://learn.microsoft.com/entra/fundamentals/how-to-manage-user-profile-info" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/users/{id | userPrincipalName}</code> <a href="https://learn.microsoft.com/graph/api/user-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -173,10 +177,11 @@ cost: Low. No separate licence or meter is published for this change; it comes w
 impact: Medium. Every user who opens Contacts in Outlook for iOS or Android sees a changed list, because the change is on by default and no admin control exists; the roadmap item lists only Android and iOS.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support / behaviour: Devices on old app versions will behave differently from the rest because of this feature. | Found: Searched: 'Outlook mobile contact enrichment duplicate hiding latest version old versions permissions access data'; read MC1093912 and Outlook mobile FAQ; reviewed release-note search excerpts. No source specifies this feature's behaviour on older app versions. | Fix: Remove ', so devices on old app versions will behave differently from the rest'. Keep the sourced request to update the app.
-- [contradicted, blocker] controls[1].api; controls[1].governs; Governance controls table / command: PATCH /v1.0/users/{id | userPrincipalName} is the automation for the row's job title, department and manager edits. | Found: Assign a user's manager. PUT /users/{id}/manager/$ref | Fix: Keep the PATCH call, but narrow controls[1].governs to 'Job title and department held for each user in the directory' and its note to 'At least User Administrator for the admin UI. Request body properties jobTitle and department set these values. Edits the source data only; it does not switch the feature.' Make the rendered row match. The cited Update user reference documents jobTitle and department, not manager; manager assignment uses the separate operation at https://learn.microsoft.com/graph/api/user-post-manager?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/user-post-manager?view=graph-rest-1.0
-- [contradicted, blocker] summary / record: The only action is to tell users. | Found: After the feature is rolled out, please ensure that users have updated to the latest version of Outlook for iOS or Outlook for Android. | Fix: Replace the summary with: 'Outlook for iOS and Android enriches contacts with directory details and hides identical duplicates. It is on by default with no admin control. Notify users and ensure they update Outlook after rollout.'
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] summary; Risk assessment; Scope: Prerequisites; Governance guidance: At rollout / record: MC1093912 asks users to update to the latest Outlook app after rollout, presented in Scope as a prerequisite. | Found: After the feature is rolled out, please ensure that users have updated to the latest version of Outlook for iOS or Outlook for Android. | Fix: Replace the first sentence of Scope's Prerequisites bullet with 'App update: MC1093912 asks administrators to ensure users have updated to the latest version after the feature rolls out.' The post requests an update; it does not specify a minimum supported build.
+- [unsupported, minor] rationale: risk / behaviour: The change gives no new access to data or actions. | Found: Searched: Outlook mobile contact enrichment duplicate hiding permissions new data access security sign-in. Read roadmap, MC1093912, Outlook mobile FAQ and configuration reference; directory enrichment and automatic hiding are described, but no explicit no-new-access assurance is given. | Fix: Replace the risk rationale with 'Low. The change shows directory profile information inside Outlook mobile and hides identical duplicate contacts; inaccurate directory data may become more visible.'
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: An impact rating of medium fits a changed Contacts list that is on by default for its users. | Found: impact: "medium"; rationale: "Every user who opens Contacts in Outlook for iOS or Android sees a changed list, because the change is on by default". The assessment scale defines high as "most users, or a change to default behaviour". | Fix: Set impact to 'high' and start the existing impact rationale with 'High.' instead of 'Medium.'; retain its explanation of the default Contacts-list change.
+- [contradicted, minor] Governance guidance: Before rollout; controls[1] / consistency: The controls table covers every profile field the governance checklist asks administrators to check. | Found: Checklist: "Check that job title, department and manager are filled in and correct". Directory control row: "Job title and department held for each user in the directory". | Fix: Remove 'and manager' from the checklist instruction, leaving 'Check that job title and department are filled in and correct in Microsoft Entra ID for staff, and correct synchronised users in Windows Server Active Directory instead.'
 -->

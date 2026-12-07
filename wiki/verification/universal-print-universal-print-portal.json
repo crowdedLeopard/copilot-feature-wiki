@@ -1,0 +1,1172 @@
+{
+  "slug": "universal-print-universal-print-portal",
+  "roadmapId": 561922,
+  "title": "Universal Print: browser-based portal for releasing secure print jobs by QR code",
+  "status": "held",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "4 blocking findings (claims 38, 57, 62, 90)"
+    ]
+  },
+  "counts": {
+    "claims": 93,
+    "confirmed": 88,
+    "unconfirmed": 2,
+    "contradicted": 3,
+    "blocker": 4,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the print-volume guidance overlooks the student-licence exception and the requirement to purchase capacity for ongoing overages. The controls and automatic browser transition are documented, but the categorical claim that no portal switch exists must be narrowed to what Microsoft has documented.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap general availability target is August CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is July CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"July CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The listed release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap also mentions accessing print workflows from a browser.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can release your secure print jobs by scanning a QR code at any printer and access your print workflows from a browser on any device, all signed in with your Microsoft 365 account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; changes",
+      "type": "behaviour",
+      "claim": "QR code secure release now uses a browser-based Universal Print portal instead of the Microsoft 365 Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-qrcode",
+      "quote": "Users scan the QR code attached to a printer and release their print jobs in the browser-based Universal Print portal. The portal replaces the QR code release experience previously hosted in the Microsoft 365 Copilot app; that app is no longer required for QR code secure release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "Secure release holds print jobs in the cloud until the user releases them at the printer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-configure-job-release-settings",
+      "quote": "Print jobs are held securely in the cloud.\nUsers must release their jobs at the printer using QR code, badge, or other release methods available for that printer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The QR code release flow starts by scanning the printer's Universal Print QR code.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-release-print-job",
+      "quote": "Use your device's camera to scan the QR code on the printer. Tap the link that appears in the camera preview to open the Universal Print portal in your browser.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Users release jobs with the same work account that submitted them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-qrcode",
+      "quote": "Sign in to the portal with the same work account you used to submit the print job.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users confirm the printer name and location displayed in the portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-qrcode",
+      "quote": "Confirm that the printer name and location shown in the portal match the printer you want to use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users select their jobs and select Send to print.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-release-print-job",
+      "quote": "Select one or more jobs and select Send to print. The printer starts printing immediately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The portal is a Progressive Web App running in the browser.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-faq",
+      "quote": "The portal is a Progressive Web App (PWA) that runs in the browser.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can add the portal to their home screen.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-faq",
+      "quote": "Users can optionally add it to their home screen (\"Add to Home Screen\") for faster access, but this isn't required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope: Devices",
+      "type": "availability",
+      "claim": "Supported phones, tablets and desktops with a camera and an allowed browser can use the portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-faq",
+      "quote": "Users can release jobs from supported phones, tablets, and desktop machines with a camera and browser that satisfy your organization's access policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Microsoft 365 Copilot app is not required.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-faq",
+      "quote": "Users don't need the Microsoft 365 Copilot app or a separate Universal Print app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A separate Universal Print app is not required.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-faq",
+      "quote": "Users don't need the Microsoft 365 Copilot app or a separate Universal Print app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Existing printer QR codes automatically redirect users to the new portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-faq",
+      "quote": "Your existing printer QR codes continue to work. When scanned, they automatically redirect to the new Universal Print portal, so you don't need to reprint or redeploy any QR codes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Existing QR codes do not need reprinting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release",
+      "quote": "Your existing Universal Print QR codes continue to work with the new portal. No reprinting is needed, and existing printers don't need to be reconfigured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Existing printers do not need reconfiguration for the portal transition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release",
+      "quote": "No reprinting is needed, and existing printers don't need to be reconfigured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users whose native camera opens a disallowed browser can open an allowed browser, select Secure release and use the portal's scanner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-release-print-job",
+      "quote": "If the native camera opens a browser or profile that doesn't satisfy your organization's access policies, open the portal in an allowed browser profile, select Secure release, and use the in-portal QR code scanner instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft calls the portal the new home for end-user print experiences in Universal Print.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release",
+      "quote": "It's the new home for end-user print experiences in Universal Print, delivering new capabilities, broader device support, and future innovations without requiring the Microsoft 365 Copilot app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "As of December 2026, Microsoft documents no additional portal print workflows beyond QR code secure release.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Universal Print portal print workflows browser features other than secure release QR code'; read the portal overview, administrator setup, FAQ, release walkthrough and QR code pages. No additional workflow was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Copilot app's QR code secure release experience was retired and replaced starting August 18, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release",
+      "quote": "Starting August 18, 2026, the QR code-based secure release experience in the Microsoft 365 Copilot app is retired and replaced by the new Universal Print portal experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The replacement portal reaches existing QR code users without administrator action, supporting defaultState on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-faq",
+      "quote": "Your existing printer QR codes continue to work. When scanned, they automatically redirect to the new Universal Print portal, so you don't need to reprint or redeploy any QR codes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "Conditional Access policies requiring compliant or managed devices can block portal sign-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+      "quote": "Conditional Access policies can unintentionally block the portal, particularly policies that require a compliant or managed device, because users often release print jobs from a personal phone at the printer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Users often release print jobs from personal phones at printers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+      "quote": "users often release print jobs from a personal phone at the printer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2]; Why it matters; Risk assessment; rationale: risk",
+      "type": "absence",
+      "claim": "The portal cannot be targeted or excluded as its own application in Conditional Access, on either control surface.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+      "quote": "The portal itself can't be targeted or excluded as a separate application in a Conditional Access policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].note; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Conditional Access applies through resources the portal calls, including Microsoft Graph.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-faq",
+      "quote": "Conditional Access applies through the resources the portal calls, such as Microsoft Graph, rather than through a separate portal application.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Conditional Access policies applying to all cloud apps can block portal sign-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-faq",
+      "quote": "Policies that apply to all cloud apps or require a compliant or managed device can block portal sign-in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft advises resolving blocked sign-ins by adjusting the applied policy or using a device and browser satisfying it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+      "quote": "Adjust the policy that applied, or direct users to a device and browser that satisfies it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The commercial portal is served from cloud.microsoft, whose domain and subdomains should be allowed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+      "quote": "It's served from Microsoft's consolidated cloud.microsoft domain, so any network filtering, proxy, or allowlist rules should permit cloud.microsoft and its subdomains (*.cloud.microsoft).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "GCC High and DoD use usgovcloud.microsoft and its subdomains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+      "quote": "GCC High | https://print.usgovcloud.microsoft | usgovcloud.microsoft, *.usgovcloud.microsoft\nDoD | https://dod.print.usgovcloud.microsoft | usgovcloud.microsoft, *.usgovcloud.microsoft",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "After sign-in and printer confirmation, users see their pending print jobs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-release-print-job",
+      "quote": "After you confirm the printer, you see a list of your held print jobs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A personal Microsoft account cannot release a work account's jobs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-qrcode",
+      "quote": "A personal Microsoft account can't be used to release that work account's jobs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Personal phones can be used to release jobs when the device and browser satisfy the organisation's access policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-qrcode",
+      "quote": "Can I use my personal phone?\nOnly if the device and browser satisfy your organization's access policies. Policies that require a compliant or managed device can block a personal phone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Whether personal phones may be used is decided by Conditional Access policies, not by a Universal Print setting.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Universal Print setting block personal unmanaged devices portal device access'; read portal setup, FAQ, QR code prerequisites, tenant-wide settings and Graph printSettings v1.0/beta. They document access-policy requirements but do not rule out every Universal Print setting.",
+      "severity": "blocker",
+      "fix": "Remove ', not by a Universal Print setting' from the Data exposure bullet. Microsoft documents that device and browser access policies apply, but the search does not establish that no Universal Print setting can affect access."
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Portal sign-in uses Microsoft Entra single sign-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-faq",
+      "quote": "The portal uses Microsoft Entra single sign-on (SSO).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Portal sessions time out according to organisational policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-faq",
+      "quote": "Sessions time out according to the policy you configure for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "In the described portal flow, the signed-in user confirms the printer and selects jobs to send to print.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-qrcode",
+      "quote": "Confirm that the printer name and location shown in the portal match the printer you want to use.\nSelect the print jobs and select Send to print.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Android work-profile users should scan with the work-profile camera.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+      "quote": "Android: Have users scan the printer QR code with the camera app in the work profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "A browser should be deployed in the Android work profile so the link opens there.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+      "quote": "Make sure a browser is deployed to the work profile so the link can open there.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "iOS users may need the in-portal scanner in an allowed browser.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-qrcode",
+      "quote": "On iOS, if the native camera opens a browser that doesn't satisfy your organization's policies, open an allowed browser, go to the portal, select Secure release, and use the in-portal QR code scanner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Network rules blocking the portal's cloud.microsoft or government usgovcloud.microsoft domains prevent access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+      "quote": "Allowlist the portal URL and domains for your cloud:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users",
+      "type": "licensing",
+      "claim": "QR code secure release requires a Universal Print licence assigned to the user's work account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-qrcode",
+      "quote": "A Universal Print license assigned to the user's work account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "The portal is included within the Universal Print entitlement, supporting licensing model included.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "All Universal Print features are included with every eligible license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Enterprise E3, E5 and F3 include Universal Print.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "Commercial Subscriptions\nMicrosoft 365 Enterprise E3, E5, F3",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Windows 10/11 Enterprise E3 and E5 include Universal Print.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "Windows 10/11 Enterprise E3, E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Business Premium includes Universal Print.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "Microsoft 365 Business Premium",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 A3 and A5 include Universal Print.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "Educational Subscriptions\nMicrosoft 365 A3, A5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The eligible government subscriptions include Microsoft 365 Government G3 and G5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "Microsoft 365 Government G3, G5 – GCC",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Universal Print can be purchased as a standalone subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "Universal Print is included with Commercial, Education, and Government Microsoft 365 and Windows 10/11 Enterprise subscriptions, but it can also be purchased as a standalone subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "All Universal Print features are included with every eligible licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "All Universal Print features are included with every eligible license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Print volume",
+      "type": "cost",
+      "claim": "Universal Print measures usage by print jobs rather than pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "Universal Print measures usage by print jobs, instead of by pages/users/printers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Print volume",
+      "type": "cost",
+      "claim": "The tenant has a shared print-job pool that refreshes monthly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "Each Universal Print tenant has a shared pool of print jobs that are available to all users who have a license.\nThe volume of available print jobs refreshes at the beginning of each month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: Print volume",
+      "type": "cost",
+      "claim": "Each eligible licence adds jobs to the monthly tenant pool.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "Only paid student licenses contribute print jobs to the pool. Licenses provided through the Student Use Benefit program do not contribute additional print jobs to the pool.",
+      "severity": "blocker",
+      "fix": "Replace 'Each eligible licence adds jobs to a monthly pool shared across the tenant' with 'Eligible licences contribute to a monthly pool shared across the tenant, except that licences provided through the Student Use Benefit programme do not contribute additional print jobs.' Keep the existing commercial examples. The exception is documented at https://learn.microsoft.com/universal-print/get-access-to-universal-print."
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: Print volume",
+      "type": "cost",
+      "claim": "Microsoft 365 E3, E5 and Business Premium each contribute 100 jobs per month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "Commercial Licenses | Jobs Per Month\nMicrosoft 365 E3, E5, Business Premium | 100",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: Print volume",
+      "type": "cost",
+      "claim": "Microsoft 365 F3 and Universal Print standalone each contribute five jobs per month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "Microsoft 365 F3 | 5\nWindows 10 Enterprise E3, E5, | 5\nUniversal Print (standalone) | 5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing: Print volume",
+      "type": "cost",
+      "claim": "A job successfully delivered to a printer counts against print volume.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "A print job is only counted when it is completed. A job is considered completed when it is successfully delivered to a printer or acquired by a 3rd party service being used with Universal Print.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing: Print volume",
+      "type": "cost",
+      "claim": "Unreleased QR code secure-release jobs that expire are not counted or charged.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-qrcode",
+      "quote": "No, any jobs that are not released will not be counted against the print job count and you will not be charged for that print job.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing: Print volume",
+      "type": "licensing",
+      "claim": "Users can continue printing beyond the tenant pool, without the sentence retaining Microsoft's compliance requirement.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "To remain in compliance, the appropriate number of additional licenses or add-ons must be purchased to cover your organization’s ongoing print usage.",
+      "severity": "blocker",
+      "fix": "Keep the continued-printing and alert statements, then add: 'To remain in compliance, the appropriate number of additional licences or add-ons must be purchased to cover the organisation's ongoing print usage.' This qualification is required by https://learn.microsoft.com/universal-print/get-access-to-universal-print."
+    },
+    {
+      "n": 63,
+      "where": "Cost and licensing: Print volume",
+      "type": "behaviour",
+      "claim": "The IT administrator of record receives an overage alert.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "The IT Administrator of record will receive an alert regarding the overage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing: Print volume",
+      "type": "cost",
+      "claim": "Microsoft publishes a 500-job add-on price of $25 per month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "500 jobs | $25/mo",
+      "severity": "minor",
+      "fix": "Narrow the price sentence to 'Commercial and government add-ons are published at $25/mo for 500 jobs and $300/mo for 10,000 jobs, with an annual commitment.' The cited licensing page publishes separate education prices, so these should not appear to be universal prices."
+    },
+    {
+      "n": 65,
+      "where": "Cost and licensing: Print volume",
+      "type": "cost",
+      "claim": "Microsoft publishes a 10,000-job add-on price of $300 per month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "10,000 jobs | $300/mo",
+      "severity": "minor",
+      "fix": "Use the same narrowed sentence: 'Commercial and government add-ons are published at $25/mo for 500 jobs and $300/mo for 10,000 jobs, with an annual commitment.' This limits the published prices to the segments shown at https://learn.microsoft.com/universal-print/get-access-to-universal-print."
+    },
+    {
+      "n": 66,
+      "where": "Cost and licensing: Print volume",
+      "type": "cost",
+      "claim": "Volume add-ons are charged monthly with an annual commitment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "All add-ons are charged monthly with an annual commitment, and standard discounts are applied for EDU customers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "front matter: licensing.notes; Cost and licensing: Portal-specific charges",
+      "type": "absence",
+      "claim": "Microsoft publishes no portal-specific price or meter as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Universal Print portal pricing license separate price meter'; read Get access to Universal Print and the portal overview, setup and FAQ. Published charges concern general print volume, not a separate portal price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Scope: Users; Governance controls",
+      "type": "default",
+      "claim": "The QR code release method is always enabled for every printer registered in Universal Print.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-configure-job-release-settings",
+      "quote": "QR code release method is always enabled for all printers registered in Universal Print.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Scope: Users",
+      "type": "availability",
+      "claim": "QR code secure release works for connector-attached printers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-qrcode",
+      "quote": "Does secure release with QR code work for connector-attached printers?\nYes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Scope: Users",
+      "type": "availability",
+      "claim": "QR code secure release works for Universal Print ready printers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-qrcode",
+      "quote": "Does secure release with QR code work for Universal Print ready printers?\nYes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Scope: Roles; controls[0].note",
+      "type": "role",
+      "claim": "The QR code page gives the Printer Administrator role access to enable secure release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-qrcode",
+      "quote": "Users with Printer Administrator role access rights can enable secure release with QR code on a per printer basis through the Universal Print management portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Scope: Roles",
+      "type": "behaviour",
+      "claim": "The portal is a Microsoft-managed, multi-tenant first-party application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+      "quote": "The Universal Print portal is a Microsoft-managed, multi-tenant first-party application.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Scope: Roles",
+      "type": "behaviour",
+      "claim": "Administrators do not need to deploy the portal before users sign in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+      "quote": "You don't need to deploy or register it before users sign in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Scope: Roles",
+      "type": "behaviour",
+      "claim": "Administrators do not need to register the portal before users sign in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+      "quote": "You don't need to deploy or register it before users sign in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The GCC portal URL is https://print.cloud.microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+      "quote": "GCC | https://print.cloud.microsoft | cloud.microsoft, *.cloud.microsoft",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The GCC High portal URL is https://print.usgovcloud.microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+      "quote": "GCC High | https://print.usgovcloud.microsoft | usgovcloud.microsoft, *.usgovcloud.microsoft",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The DoD portal URL is https://dod.print.usgovcloud.microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+      "quote": "DoD | https://dod.print.usgovcloud.microsoft | usgovcloud.microsoft, *.usgovcloud.microsoft",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The commercial portal scanner shortcut is https://aka.ms/upcamera.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+      "quote": "As an optional shortcut, users can open the scanner directly:\nCommercial: https://aka.ms/upcamera",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Microsoft documents Microsoft Entra ID > Monitoring & health > Sign-in logs > failed sign-in > Conditional Access for diagnosing portal blocks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+      "quote": "If users are blocked, open Microsoft Entra ID > Monitoring & health > Sign-in logs, find the failed sign-in, and check the Conditional Access tab to see which policy applied and which control failed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends keeping printer name and location properties current so users can confirm the intended printer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-qrcode",
+      "quote": "Keep the printer name and location properties up to date so users can confirm the intended printer in the Universal Print portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Administrators can disable holding jobs on a share and should remove the QR code and notify users when doing so.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-qrcode",
+      "quote": "Yes, you can turn off the \"enable holding jobs until secure release\" setting in printer share properties. Please make sure to remove the QR code at the printer and that end-users know of the change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "The management Universal Print portal path is Printer shares > printer share > Job release settings > Enable holding jobs until secure release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-qrcode",
+      "quote": "Go to the Printer Shares page\nClick on a printer share for which you would like to enable secure release\nIn the printer share's properties, open Job release settings.\nTurn on the toggle for \"Enable holding jobs until secure release\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "controls[0].api; Governance controls: first row",
+      "type": "command",
+      "claim": "PATCH /v1.0/print/shares/{printerShareId} sets secure holding through holdJobsForSecureRelease.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/printershare-update?view=graph-rest-1.0",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/print/shares/b1c2d3e4-5555-6666-7777-888899990000\nContent-Type: application/json\n\n{\n  \"holdJobsForSecureRelease\": true\n}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "Azure portal > Universal Print > Printer Shares > printer share > Access control > Allow access to everyone in my organization controls organisation-wide share access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/portal/share-printers",
+      "quote": "navigate to the printer share in Azure Portal and click Access control.\nTo share the printer with all users in your organization, enable \"Allow access to everyone in my organization\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "controls[1].api; Governance controls: second row",
+      "type": "command",
+      "claim": "PATCH /v1.0/print/shares/{printerShareId} changes organisation-wide share access through allowAllUsers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/printershare-update?view=graph-rest-1.0",
+      "quote": "PATCH /print/shares/{printerShareId}\nallowAllUsers | Boolean | If true, all users and groups are granted access to this printer share. This supersedes the allowlists defined by the allowedUsers and allowedGroups navigation properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "controls[0].note; Governance controls: first row",
+      "type": "default",
+      "claim": "Holding jobs for secure release on a printer share is disabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/portal/share-printers",
+      "quote": "Disabled (default): Print jobs are released immediately to the destination printer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "controls[1].note; Governance controls: second row",
+      "type": "behaviour",
+      "claim": "allowAllUsers supersedes a share's allowedUsers and allowedGroups lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/printershare-update?view=graph-rest-1.0",
+      "quote": "If true, all users and groups are granted access to this printer share. This supersedes the allowlists defined by the allowedUsers and allowedGroups navigation properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "controls[1].note; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "Specific users and groups can be added or removed on the share's Access control page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/portal/share-printers",
+      "quote": "navigate to the printer share in Azure Portal and click Access control.\nTo share the printer with specific people, add or remove groups/users from the permission list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "controls[3]; Governance controls: fourth row",
+      "type": "absence",
+      "claim": "Microsoft has not documented a tenant-wide portal on/off switch in the admin UI or API as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Universal Print portal tenant disable turn off enable portal setting Microsoft Graph'; 'site:learn.microsoft.com/graph Universal Print portal disable tenant printSettings beta'. Read portal setup, tenant-wide settings, printerShare update and printSettings v1.0/beta; no portal switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "Governance controls: opening sentence after table",
+      "type": "behaviour",
+      "claim": "There is no separate on/off switch for the portal.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Universal Print portal tenant disable turn off enable portal setting Microsoft Graph'; read portal setup, tenant-wide settings, Graph printSettings v1.0/beta and printerShare update. None states that a separate portal on/off switch does not exist.",
+      "severity": "blocker",
+      "fix": "Replace 'There is no separate on/off switch for the portal.' with 'Microsoft has not documented a separate on/off switch for the portal at the time of writing (December 2026).' The search supports an absence of documentation, not a categorical absence of a control."
+    },
+    {
+      "n": 91,
+      "where": "Governance controls: portal naming paragraph",
+      "type": "behaviour",
+      "claim": "The documentation calls both the end-user release experience at aka.ms/upuserportal and the Azure management experience the Universal Print portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-configure-job-release-settings",
+      "quote": "Navigate to Printer shares in the Universal Print portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "Governance controls: portal naming paragraph; Open questions",
+      "type": "behaviour",
+      "claim": "The Share printers using Azure Portal page still describes Microsoft 365 mobile-app QR release, unlike the new portal documentation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/portal/share-printers",
+      "quote": "QR code: Users scan a QR code at the printer using the Microsoft 365 mobile app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Governance guidance; Governance controls",
+      "type": "consistency",
+      "claim": "Some controls or monitoring surfaces named in the governance checklist have no corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check that proxy and allowlist rules permit ...; Update printer name and location properties ...; Investigate blocked users in Microsoft Entra ID > Monitoring & health > Sign-in logs ... . The table covers job holding, share access, portal-specific CA targeting and a portal switch.",
+      "severity": "minor",
+      "fix": "The Before rollout proxy/allowlist check, At rollout printer-name/location update and After rollout sign-in-log investigation have no corresponding controls-table row. This is a checklist/table coverage mismatch; do not add control rows as part of this correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T14:13:36.854Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-secure-release-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-portal-release-print-job",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-qrcode",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-configure-job-release-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/reference/portal/share-printers",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/printershare-update?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=561922",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether print jobs sent to a printer share are held until the user releases them at the printer",
+        "docs": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-configure-job-release-settings",
+        "reachable": true,
+        "segments": [
+          "Printer shares",
+          "printer share",
+          "Job release settings",
+          "Enable holding jobs until secure release"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether print jobs sent to a printer share are held until the user releases them at the printer",
+        "docs": "https://learn.microsoft.com/graph/api/printershare-update?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/print/shares",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether everyone in the organisation can print to a printer share",
+        "docs": "https://learn.microsoft.com/universal-print/reference/portal/share-printers",
+        "reachable": true,
+        "segments": [
+          "Universal Print",
+          "Printer Shares",
+          "printer share",
+          "Access control",
+          "Allow access to everyone in my organization"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether everyone in the organisation can print to a printer share",
+        "docs": "https://learn.microsoft.com/graph/api/printershare-update?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/print/shares",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -15,10 +15,10 @@ risk: "low"
 cost: "medium"
 impact: "low"
 defaultState: "user-opt-in"
-action: "prepare"
+action: "review"
 licensing:
   model: "mixed"
-  notes: "The roadmap item says the feature is for organisers with a Teams Premium licence. Since April 2026, Microsoft's Teams events licensing page lists Manage what attendees see among advanced event features in licences such as Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7, without listing the screen customisations separately."
+  notes: "The roadmap item says the feature is for organisers with a Teams Premium licence. Microsoft's Teams events licensing page lists Manage what attendees see among advanced event features (Office 365 E1, E3, E5; Microsoft 365 E3, E5, E7). Teams Premium bought before April 1, 2026 keeps its former features until it expires; Teams Premium bought after April 2026 doesn't directly provide them."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["teams","teams-events","teams-premium","licensing"]
 sources:
@@ -120,19 +120,23 @@ changes:
     note: "Corrected the licensing text: Microsoft's events licensing page puts customization and production controls in Advanced event features; On with preview now described as checking presenter and shared-content arrangements."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-07"
+    note: "Corrected the licensing: Teams Premium bought before April 1, 2026 keeps its event features until it expires, and newer Teams Premium does not provide them; action set to review; removed the On with preview checklist step."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 66
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 3
-  attempts: 2
-  hash: "88be4a72afbbcb944deda7300d2713c3"
+  contradicted: 0
+  attempts: 0
+  hash: "0b058953f8db54a071797077a4b6a16a"
 ---
 
 ## What's changing
@@ -176,7 +180,7 @@ If nobody acts, producers in town halls whose organiser holds the required licen
 
 **Licence.** The roadmap item says the feature is available to organisers with a Teams Premium licence. The [Microsoft Teams Premium licensing](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams) page says Teams Premium is licensed on a per-user subscription basis, that users need both a Teams licence and a Teams Premium licence, and that from April 1, 2026 Teams Premium continues to offer branding and personalisation.
 
-The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) lists **Manage what attendees see** among advanced event features, which come with licences including Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7, and says event features previously in Teams Premium moved to Teams Enterprise in April 2026. The roadmap names Teams Premium, while the current events licensing overview says Advanced event features licences provide the full Teams events feature set, including customization and production controls, and lists Manage what attendees see in that category.
+The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) lists **Manage what attendees see** among advanced event features, which come with licences including Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7, and says event features previously in Teams Premium moved to Teams Enterprise in April 2026. The roadmap names Teams Premium, while the current events licensing overview says Advanced event features licences provide the full Teams events feature set, including customization and production controls, and lists Manage what attendees see in that category. Teams Premium licences purchased before April 1, 2026 keep the previously included Teams Premium features until they expire; Teams Premium licences purchased after April 2026 don't directly provide these event capabilities.
 
 **Organisation backgrounds.** The [custom meeting backgrounds](https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds) page says only Teams Premium licensed users assigned the policy can use the backgrounds an admin uploads.
 
@@ -194,14 +198,13 @@ The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams
 ## Governance guidance
 
 ### Before rollout
-- List the organisers who run town halls and check which hold Teams Premium or an advanced event features licence in the Microsoft 365 admin center (Billing > Licenses).
+- List town hall organisers and check their advanced event features licences, including any unexpired legacy Teams Premium subscriptions purchased before April 1, 2026, in Microsoft 365 admin center (Billing > Licenses).
 - Decide with the communications team whether to upload organisation backgrounds in a customization policy (Teams admin center > Meetings > Customization policies) and assign it to town hall producers.
 - Check the events policy settings for who can create town halls and who can attend them (Teams admin center > Meetings > Events policies).
 
 ### At rollout
 - Brief town hall producers on Customize screen, the layout options, name tags and **Last updated by**.
 - Agree who approves an uploaded background for town halls open to people outside the organisation.
-- Recommend **On with preview** for high-profile events so producers can check presenter and shared-content arrangements before sending them live.
 
 ### After rollout
 - Ask producers whether they see the Customize screen option, and compare the answers with their licences.
@@ -241,11 +244,8 @@ cost: Medium. The roadmap ties the feature to a Teams Premium licence for organi
 impact: Low. Town hall organisers, co-organisers and presenters with production tools see new options; attendees see a different stage only when a producer chooses a customisation.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.model and notes; Governance guidance: Before rollout; Cost and licensing / licensing: The mixed entitlement guidance treats holding Teams Premium or an advanced event features licence as sufficient, without qualifying Teams Premium by purchase date and expiry. | Found: Teams Premium licenses purchased after April 2026 don't directly provide access to these capabilities. ... Customers who purchased Teams Premium licenses before April 1, 2026 will continue to have access ... until they expire. | Fix: Keep the roadmap's attributed Teams Premium statement and the mixed model, but add to licensing.notes and Cost and licensing: 'Teams Premium licences purchased before April 1, 2026 retain their previously included features only until they expire; newly purchased Teams Premium licences do not directly provide these event capabilities.' Replace the first Before rollout bullet with 'List town hall organisers and check their advanced event features licences, including any unexpired legacy Teams Premium subscriptions purchased before April 1, 2026, in Microsoft 365 admin center (Billing > Licenses).' Cite https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The prepare action rating conflicts with the standard's review rating for an optional capability chosen by a producer. | Found: action: prepare; defaultState: user-opt-in; 'The customisations are applied only when a producer selects them.' The standard defines review for an optional capability that changes nothing until chosen. | Fix: Set action to 'review': the documented screen customisations are optional, and no supplied notice sets an administrator deadline.
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist recommends setting On with preview, but the controls table has no row for this event-level setting. | Found: 'Recommend On with preview for high-profile events'; controls cover the admin-switch absence, event creation, attendance, video backgrounds and licence assignment, but not the preview setting. | Fix: Remove the At rollout bullet recommending On with preview, which has no corresponding control row. Its supported description in What's changing can remain.
+- [supported, minor] What's changing: On with preview parenthesis / behaviour: On with preview lets producers queue changes before attendees see them. | Found: Use Preview to arrange presenter videos and shared content without showing attendees each change as you make it. | Fix: Replace the parenthesis with '(which lets producers queue presenter videos and shared content before sending the arrangement live)'. The cited support article describes preview for those arrangements; screen customisations apply automatically when selected. | Source: https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16
 -->

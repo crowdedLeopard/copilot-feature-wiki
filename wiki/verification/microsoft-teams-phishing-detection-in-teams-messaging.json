@@ -2,68 +2,63 @@
   "slug": "microsoft-teams-phishing-detection-in-teams-messaging",
   "roadmapId": 575288,
   "title": "Microsoft Teams: AI phishing detection in chat messages",
-  "status": "verified-with-gaps",
-  "date": "2026-11-24",
+  "status": "held",
+  "date": "2026-12-07",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [
-    "claim 56: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+    "claim 61: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
   ],
-  "hold": null,
-  "counts": {
-    "claims": 58,
-    "confirmed": 57,
-    "unconfirmed": 1,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
-    "minor": 3
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "1 blocking finding (claim 43)"
+    ]
   },
-  "summary": "The rollout details, automatic enablement and documented controls are supported. The risk rationale overstates the evidence by saying detection only warns users; the sources describe possible warnings without establishing that exclusive limit. Licensing should acknowledge the general Teams licence requirement, and the read-only PowerShell command needs its reference cited.",
+  "counts": {
+    "claims": 62,
+    "confirmed": 59,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 0,
+    "minor": 7
+  },
+  "summary": "The briefing incorrectly says Microsoft Learn does not describe this feature: the December 2 Teams admin release notes now describe it. Its statement that detection only warns users is also unproven; the sources describe possible warnings without ruling out other behaviour.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: roadmapId; sources",
+      "where": "front matter: title, products; What's changing",
       "type": "record",
-      "claim": "This briefing concerns roadmap item 575288, Microsoft Teams: Phishing Detection in Teams Messaging.",
+      "claim": "This roadmap item concerns phishing detection in Microsoft Teams messaging.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 575288, \"title\": \"Microsoft Teams: Phishing Detection in Teams Messaging\"",
+      "quote": "Microsoft Teams: Phishing Detection in Teams Messaging",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: products; title; summary",
+      "where": "front matter: status; summary; What's changing",
       "type": "record",
-      "claim": "The feature belongs to Microsoft Teams.",
+      "claim": "The roadmap status is Rolling out.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "quote": "\"status\": \"Rolling out\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: status; What's changing; summary",
+      "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap item is Rolling out.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: targetDate; What's changing; Scope; changes",
-      "type": "record",
-      "claim": "The roadmap target is November CY2026, described as a target rather than a committed availability date.",
+      "claim": "The roadmap target is November CY2026, not a committed availability date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"November CY2026\"",
@@ -71,10 +66,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record provides no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -82,43 +77,43 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap cloud list contains only Worldwide (Standard Multi-Tenant).",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Android\",\n    \"Desktop\",\n    \"iOS\",\n    \"Mac\",\n    \"Web\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform list is Android, Desktop, iOS, Mac and Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-11-11T00:51:09.",
+      "claim": "The roadmap record was modified on November 11, 2026 at 00:51:09.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-11-11T00:51:09\"",
@@ -126,10 +121,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "title; summary; What's changing; Scope",
+      "n": 9,
+      "where": "title; summary; What's changing; Risk assessment",
       "type": "record",
-      "claim": "Teams is introducing AI-powered phishing detection in messaging.",
+      "claim": "The planned Teams phishing detection is AI-powered.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Teams is introducing AI-powered phishing detection",
@@ -137,10 +132,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Detection analyzes conversation context.",
+      "claim": "Detection analyses conversation context.",
       "status": "supported",
       "source": "Message Center post MC1519866",
       "quote": "The capability analyzes conversation context to identify suspicious behavior",
@@ -148,35 +143,46 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 11,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "record",
-      "claim": "Detection identifies potential phishing.",
+      "claim": "The detection identifies potential phishing.",
       "status": "supported",
       "source": "Message Center post MC1519866",
-      "quote": "Teams will use AI-powered, context-aware detection to identify potential phishing and related suspicious behavior.",
+      "quote": "Microsoft Teams is introducing AI-powered, context-aware phishing detection to help identify phishing, social engineering, impersonation attempts, and deceptive intent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The detection identifies social engineering.",
+      "status": "supported",
+      "source": "Message Center post MC1519866",
+      "quote": "to help identify phishing, social engineering, impersonation attempts, and deceptive intent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "summary; What's changing; Risk assessment: Security & identity",
+      "where": "What's changing; Risk assessment: Security & identity",
       "type": "record",
-      "claim": "Detection targets social engineering.",
+      "claim": "The detection identifies impersonation attempts.",
       "status": "supported",
       "source": "Message Center post MC1519866",
-      "quote": "to help identify phishing, social engineering, impersonation attempts, and deceptive intent",
+      "quote": "to help identify phishing, social engineering, impersonation attempts, and deceptive intent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing; Risk assessment: Security & identity",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Detection targets impersonation attempts.",
+      "claim": "The detection identifies deceptive intent.",
       "status": "supported",
       "source": "Message Center post MC1519866",
-      "quote": "to help identify phishing, social engineering, impersonation attempts, and deceptive intent",
+      "quote": "to help identify phishing, social engineering, impersonation attempts, and deceptive intent.",
       "severity": null,
       "fix": null
     },
@@ -184,26 +190,15 @@
       "n": 15,
       "where": "What's changing",
       "type": "record",
-      "claim": "Detection targets deceptive intent.",
+      "claim": "The roadmap describes detection as aimed at higher-risk messaging scenarios.",
       "status": "supported",
-      "source": "Message Center post MC1519866",
-      "quote": "to help identify phishing, social engineering, impersonation attempts, and deceptive intent",
+      "source": "roadmap record",
+      "quote": "in higher-risk messaging scenarios, primarily external first-contact chats.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes higher-risk messaging scenarios as the feature's focus.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "in higher-risk messaging scenarios, primarily external first-contact chats",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
       "where": "summary; What's changing; Why it matters; Scope; rationale: impact",
       "type": "record",
       "claim": "For most users, detection focuses on external first-contact chats.",
@@ -214,30 +209,19 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: impact",
+      "n": 17,
+      "where": "summary; What's changing; Risk assessment: Security & identity, Autonomy & actions",
       "type": "record",
       "claim": "Users may see warnings when suspicious activity is detected.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "users may see warnings when suspicious activity is detected",
+      "quote": "users may see warnings when suspicious activity is detected.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Change & support; Scope",
-      "type": "record",
-      "claim": "Teams mobile users in China may receive additional protection for in-tenant conversations.",
-      "status": "supported",
-      "source": "Message Center post MC1519866",
-      "quote": "Teams mobile users in China may also receive additional phishing and fraud protection for in-tenant conversations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
+      "n": 18,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "record",
       "claim": "The capability is used only for security protection.",
       "status": "supported",
@@ -247,32 +231,32 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure; Governance guidance",
-      "type": "record",
-      "claim": "Customer message content is not retained by the detection system for model training or other secondary uses.",
-      "status": "supported",
-      "source": "Message Center post MC1519866",
-      "quote": "Customer message content is not retained by the detection system for model training or other secondary uses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
+      "n": 19,
       "where": "What's changing; Risk assessment: Security & identity",
       "type": "record",
-      "claim": "Suspicious behavior may lack malicious links or files.",
+      "claim": "Suspicious behaviour detected by this capability may lack a malicious link or file.",
       "status": "supported",
       "source": "Message Center post MC1519866",
-      "quote": "suspicious behavior that may not include traditional indicators such as malicious links or files",
+      "quote": "suspicious behavior that may not include traditional indicators such as malicious links or files.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
+      "n": 20,
+      "where": "What's changing; Risk assessment: Change & support; Scope",
+      "type": "record",
+      "claim": "Teams mobile users in China may also receive additional protection for in-tenant conversations.",
+      "status": "supported",
+      "source": "Message Center post MC1519866",
+      "quote": "Teams mobile users in China may also receive additional phishing and fraud protection for in-tenant conversations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "During initial quality validation, detection may run in the background without showing warnings.",
+      "claim": "During initial quality validation, detection may run in the background without user warnings.",
       "status": "supported",
       "source": "Message Center post MC1519866",
       "quote": "During initial quality validation, detection may run in the background without showing warnings to users.",
@@ -280,10 +264,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment: Change & support",
+      "n": 22,
+      "where": "What's changing",
       "type": "record",
-      "claim": "After validation, users may see a warning when potential phishing is detected.",
+      "claim": "Users may see phishing warnings after validation.",
       "status": "supported",
       "source": "Message Center post MC1519866",
       "quote": "After validation, users may see a warning when potential phishing is detected:",
@@ -291,19 +275,30 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The default state is on: the protection reaches its intended users without admin enablement.",
+      "n": 23,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "The detection system does not retain customer message content for model training.",
       "status": "supported",
       "source": "Message Center post MC1519866",
-      "quote": "No admin action is required to enable this protection.",
+      "quote": "Customer message content is not retained by the detection system for model training or other secondary uses.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Scope; controls[0].note; Governance controls; Cost and licensing",
+      "n": 24,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "The detection system does not retain customer message content for other secondary uses.",
+      "status": "supported",
+      "source": "Message Center post MC1519866",
+      "quote": "Customer message content is not retained by the detection system for model training or other secondary uses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Cost and licensing; Scope; controls[0].note; Governance controls",
       "type": "record",
       "claim": "Microsoft's notice says no new admin configuration is required.",
       "status": "supported",
@@ -313,32 +308,65 @@
       "fix": null
     },
     {
+      "n": 26,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The protection reaches its intended users without admin action, supporting defaultState on.",
+      "status": "supported",
+      "source": "Message Center post MC1519866",
+      "quote": "No admin action is required to enable this protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 27,
       "where": "What's changing; Scope; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Targeted Release begins in early November 2026 and is expected to complete by mid-November 2026.",
+      "claim": "Microsoft's notice schedules Targeted Release to begin in early November 2026.",
       "status": "supported",
       "source": "Message Center post MC1519866",
-      "quote": "Targeted Release: Beginning in early November 2026 and expected to complete by mid-November 2026",
+      "quote": "Targeted Release: Beginning in early November 2026",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "What's changing; Scope; Governance guidance: At rollout",
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "General Availability (Worldwide) begins in early December 2026 and is expected to complete by mid-December 2026.",
+      "claim": "Microsoft expects Targeted Release to complete by mid-November 2026.",
       "status": "supported",
       "source": "Message Center post MC1519866",
-      "quote": "General Availability (Worldwide): Beginning in early December 2026 and expected to complete by mid-December 2026",
+      "quote": "expected to complete by mid-November 2026",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
+      "where": "What's changing; Scope; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Microsoft's notice schedules General Availability (Worldwide) to begin in early December 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1519866",
+      "quote": "General Availability (Worldwide): Beginning in early December 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Microsoft expects General Availability (Worldwide) to complete by mid-December 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1519866",
+      "quote": "expected to complete by mid-December 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice supplies no act-by date.",
+      "claim": "The supplied notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1519866",
       "quote": "Act by: none",
@@ -346,10 +374,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 32,
       "where": "Why it matters; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Microsoft recommends reviewing guidance for interacting with unfamiliar external contacts.",
+      "claim": "Microsoft recommends reviewing organisational guidance for interacting with unfamiliar external contacts.",
       "status": "supported",
       "source": "Message Center post MC1519866",
       "quote": "We recommend that admins review organizational guidance for interacting with unfamiliar external contacts",
@@ -357,21 +385,32 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
+      "n": 33,
+      "where": "Why it matters; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Microsoft recommends reminding users to report suspicious activity or incorrect detections through available Teams reporting experiences.",
+      "claim": "Microsoft recommends reminding users to report suspicious activity through available Teams reporting experiences.",
       "status": "supported",
       "source": "Message Center post MC1519866",
-      "quote": "remind users to report suspicious activity or incorrect detections through available Teams reporting experiences",
+      "quote": "remind users to report suspicious activity or incorrect detections through available Teams reporting experiences.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 34,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Microsoft recommends reminding users to report incorrect detections through available Teams reporting experiences.",
+      "status": "supported",
+      "source": "Message Center post MC1519866",
+      "quote": "remind users to report suspicious activity or incorrect detections through available Teams reporting experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The notice answers Yes to whether this changes how existing customer data is processed, stored or accessed.",
+      "claim": "The notice identifies this as a change to the processing of existing customer data.",
       "status": "supported",
       "source": "Message Center post MC1519866",
       "quote": "Does the change alter how existing customer data is processed, stored, or accessed?Yes. Teams analyzes conversation context to detect suspicious behavior.",
@@ -379,10 +418,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 36,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The notice answers Yes to whether the change introduces or significantly modifies AI/ML capabilities interacting with customer data.",
+      "claim": "The notice identifies new AI/ML capabilities that interact with customer data.",
       "status": "supported",
       "source": "Message Center post MC1519866",
       "quote": "Does the change introduce or significantly modify AI/ML capabilities that interact with customer data?Yes.",
@@ -390,142 +429,142 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this specific AI context-aware phishing detection feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Phishing content detection in Microsoft Teams\"; \"ContentBasedPhishingCheck\" \"Teams\"; Teams AI phishing content detection warnings block retention licensing government clouds. Read Teams security guide, security best practices and Set-CsTeamsMessagingConfiguration; no feature description found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 37,
+      "where": "Scope: Prerequisites",
       "type": "record",
-      "claim": "The roadmap record names no licence or meter for this detection.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The capability is used only for security protection, and users may see warnings when suspicious activity is detected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "record",
-      "claim": "Microsoft's notice names no licence or meter for this detection.",
+      "claim": "The supplied notice names no prerequisites.",
       "status": "supported",
       "source": "Message Center post MC1519866",
-      "quote": "No new admin configuration is required.",
+      "quote": "Searched: Read the complete supplied MC1519866, including platforms, impact, action and compliance sections; it names no prerequisite and says no new admin configuration is required.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 37,
-      "where": "front matter: licensing.model; Cost and licensing; Open questions",
-      "type": "licensing",
-      "claim": "The licensing model is unknown because no licence specific to this detection is published.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": "minor",
-      "fix": "Set licensing.model to 'included'. Replace the licensing notes with 'Each user in the organization must have a Teams license to use Teams, except for joining meetings anonymously. No licence specific to this detection is published.' Add https://learn.microsoft.com/microsoftteams/user-access to sources and use those same sentences at the start of Cost and licensing."
     },
     {
       "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft has not published a licence requirement specific to this detection.",
+      "claim": "Neither the roadmap record nor the supplied notice names a licence or meter for this detection.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams AI context aware phishing detection license pricing meter; Microsoft Teams each user license required use Teams. Read Manage Teams licenses, Teams security guide, Set-CsTeamsMessagingConfiguration and AI overview search excerpts; no licence specific to this detection found.",
+      "quote": "Searched: Read roadmap record 575288 and the full supplied MC1519866 for licence, licensing, price and meter statements; neither names a licence or meter.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
-      "type": "absence",
-      "claim": "No meter or price specific to this detection is published.",
+      "where": "front matter: licensing.model, licensing.notes; Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "The licensing model is unknown because no feature-specific licence is published.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams AI context aware phishing detection license pricing meter; Teams context-aware phishing detection ContentBasedPhishingCheck admin center licensing price China. Read Manage Teams licenses, Teams security guide and Set-CsTeamsMessagingConfiguration; no feature price or meter found.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included'. Replace licensing.notes and the licensing explanation in Cost and licensing with: 'Each user in the organization must have a Teams license to use Teams, except for joining meetings anonymously. No licence specific to this detection is published.' Cite https://learn.microsoft.com/microsoftteams/user-access. Keep the open question limited to any feature-specific licensing requirement."
     },
     {
       "n": 40,
-      "where": "Scope: Prerequisites",
-      "type": "record",
-      "claim": "The notice names no prerequisites.",
+      "where": "Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to this detection is published.",
       "status": "supported",
-      "source": "Message Center post MC1519866",
-      "quote": "No new admin configuration is required.",
+      "source": null,
+      "quote": "Searched: Teams phishing detection license price meter; read user-access, security-compliance-overview, mdo-support-teams-about and searched Teams Premium licensing/overview text; no licence specific to context-aware detection found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "controls[0].ui; Governance controls",
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft Learn documents no admin centre setting for this content-based phishing detection.",
+      "claim": "No meter is published for this detection.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams content-based phishing detection admin UI Messaging safety; \"ContentBasedPhishingCheck\" \"Teams\". Read Set-CsTeamsMessagingConfiguration, Teams security guide and security best practices; results describe malicious URL protection, not a UI switch for this detection.",
+      "quote": "Searched: Teams phishing detection price meter license; read user-access, security-compliance-overview, mdo-support-teams-about and Teams admin release notes; searched Premium licensing/overview text; no meter for this detection found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "MicrosoftTeams PowerShell documents Set-CsTeamsMessagingConfiguration -ContentBasedPhishingCheck Disabled for tenant content-based phishing detection.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No price is published for this detection.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-      "quote": "This setting enables content-based phishing detection for Teams messages in the tenant.\n\nPossible Values:\n\n- Enabled\n- Disabled",
+      "source": null,
+      "quote": "Searched: Teams phishing detection price meter license; read user-access, security-compliance-overview, mdo-support-teams-about and Teams admin release notes; searched Premium licensing/overview text; no detection-specific price found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[0].note; Governance controls; Open questions",
-      "type": "behaviour",
-      "claim": "The ContentBasedPhishingCheck reference says its feature has not been released.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-      "quote": "### -ContentBasedPhishingCheck\n\nNote\n\nThis feature has not been released.",
-      "severity": null,
-      "fix": null
+      "where": "What's changing: second paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this feature.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "Phishing Detection in Teams messaging: Microsoft Teams now uses AI and conversation context to detect potential phishing and social engineering, primarily in first-time chats with external users.",
+      "severity": "blocker",
+      "fix": "Replace the final sentence of the second paragraph with: 'Microsoft Learn's December 2, 2026 Teams admin release notes also describe AI and conversation-context detection, primarily in first-time chats with external users, with possible warnings.' Add https://learn.microsoft.com/officeupdates/teams-admin to sources."
     },
     {
       "n": 44,
-      "where": "controls[0].note; Governance controls; Governance guidance; Open questions",
+      "where": "controls[0].ui; Governance controls",
       "type": "absence",
-      "claim": "Microsoft has not confirmed that ContentBasedPhishingCheck governs this particular AI rollout.",
+      "claim": "Microsoft Learn documents no admin-centre setting specifically for this context-aware detection.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"ContentBasedPhishingCheck\" \"Teams\"; Teams context-aware phishing detection ContentBasedPhishingCheck admin center licensing price China. Read Set reference and PowerShell release-note excerpt; generic content-based setting is marked unreleased, without identifying this AI rollout.",
+      "quote": "Searched: ContentBasedPhishingCheck admin; Teams content based phishing detection Messaging safety admin center. Read Set reference, end-user-reporting-security, Teams security guide and admin release notes; no UI switch for this detection found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "controls[1].ui; Governance controls table; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Teams admin center > Messaging settings > Messaging safety > Report incorrect security detections is the documented reporting-setting path.",
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell documents Set-CsTeamsMessagingConfiguration -ContentBasedPhishingCheck Disabled for tenant content-based phishing detection.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-      "quote": "In the left navigation, select **Messaging settings**.\n3. Scroll down to **Messaging safety** settings.\n4. Turn on the setting: **Report incorrect security detections**.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "-ContentBasedPhishingCheck\n\nNote\n\nThis feature has not been released.\n\nThis setting enables content-based phishing detection for Teams messages in the tenant.\n\nPossible Values:\n\n- Enabled\n- Disabled",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "controls[1].api; Governance controls table",
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "The ContentBasedPhishingCheck reference still says the feature has not been released.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "-ContentBasedPhishingCheck\n\nNote\n\nThis feature has not been released.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].note; Governance guidance: Before rollout; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The connection between the unreleased ContentBasedPhishingCheck switch and this rolling-out AI capability is not explicitly confirmed.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: ContentBasedPhishingCheck; Teams context aware phishing detection admin setting. Read Set reference, MC1519866 and December 2 admin release notes; the reference retains its unreleased warning and the notice/release notes do not identify the parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Teams admin center > Messaging settings > Messaging safety > Report incorrect security detections reaches the reporting setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+      "quote": "In the left navigation, select Messaging settings.\n3. Scroll down to Messaging safety settings.\n4. Turn on the setting: Report incorrect security detections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].api; Governance controls",
       "type": "command",
-      "claim": "Set-CsTeamsMessagingConfiguration -ReportIncorrectSecurityDetections Enabled enables end-user reporting of incorrect Teams-message security detections tenant-wide.",
+      "claim": "MicrosoftTeams PowerShell documents Set-CsTeamsMessagingConfiguration -ReportIncorrectSecurityDetections Enabled for tenant incorrect-detection reporting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
       "quote": "This setting enables the end users to Report incorrect security detections in Teams messages in the tenant.\n\nPossible Values:\n\n- Enabled\n- Disabled",
@@ -533,10 +572,10 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 50,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "The reporting page describes messages incorrectly flagged by Link Protection as containing malicious URLs.",
+      "claim": "The reporting page describes users reporting messages incorrectly flagged by Link Protection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
       "quote": "Users can report messages in Teams chats or channels that are incorrectly flagged by Link Protection as containing malicious URLs.",
@@ -544,43 +583,32 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[1].note; Governance controls; Risk assessment; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not explicitly confirmed that the incorrect-detection reporting experience covers this AI detection.",
+      "n": 51,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "The correctly documented general reporting control is presented as not confirmed for this detection.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams content-based phishing detection admin UI Messaging safety; \"Phishing content detection in Microsoft Teams\". Read End user reporting for Security and Set-CsTeamsMessagingConfiguration; the documented incorrect-detection experience identifies Link Protection, not this AI detection.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
+      "quote": "The setting controls whether users are able to report incorrect detections on messages flagged as security risks from Teams.",
+      "severity": "minor",
+      "fix": "Replace controls[1].note and the equivalent caveats in the table and prose with: 'The setting controls whether users can report incorrect detections on messages flagged as security risks in Teams. The documented user experience describes messages flagged by Link Protection.' Remove 'once Microsoft confirms it applies to this detection' from the checklist instruction."
     },
     {
-      "n": 49,
-      "where": "controls[2].ui; Governance controls table; Governance guidance: After rollout",
+      "n": 52,
+      "where": "controls[2].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Teams admin center > Analytics & reports > Protection reports > View reports > Security detections is the documented report-selection path.",
+      "claim": "Teams admin center > Analytics & reports > Protection reports > View reports > Security detections reaches the report selection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "In the left navigation of the Teams admin center, go to **Analytics & reports** > **Protection reports**.\n2. On the **View reports** tab, under **Report**, select **Security detections**.",
-      "severity": null,
-      "fix": null
+      "quote": "On the View reports tab, under Report, select Security detections.\n3. Under Date range, select a predefined time range. For example, Last 7 days or Last 30 days.\n4. Select Run report.",
+      "severity": "minor",
+      "fix": "Complete the path in controls[2].ui.path and the rendered table as 'Analytics & reports > Protection reports > View reports > Report > Security detections > Date range > time range > Run report', using 'time range' as the administrator's choice. The existing path reaches the correct report selection but stops before running it."
     },
     {
-      "n": 50,
-      "where": "controls[2].api; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no API for the Teams Security detections report.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Security detections report API Microsoft Graph PowerShell; \"Security detections\" \"report\" \"Teams\" API. Read Security detections report and Graph security API search excerpts; results concern other reports, Defender or identity risk, not an API for this report.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[2].governs; Governance controls; Governance guidance: After rollout",
+      "n": 53,
+      "where": "controls[2].governs; Governance controls",
       "type": "behaviour",
-      "claim": "The Security detections report reviews detections for organizational Teams communications, including impersonation, malicious URL and weaponizable file detections.",
+      "claim": "The Security detections report covers Teams communications and lists impersonation, malicious URL and weaponizable file detections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
       "quote": "The report includes detections generated by Teams security protections, such as impersonation, malicious URL, and weaponizable file detections.",
@@ -588,92 +616,114 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[2].note; Governance controls; Governance guidance: After rollout; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not explicitly confirmed that this AI detection appears in the Security detections report.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Security detections\" \"report\" \"Teams\" API; Teams AI phishing content detection warnings block retention licensing government clouds. Read Security detections report and Teams security guide; report lists general categories without identifying this context-aware AI rollout.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Governance guidance: Before rollout / command",
-      "type": "command",
-      "claim": "Get-CsTeamsMessagingConfiguration reads the current tenant messaging configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsmessagingconfiguration",
-      "quote": "The command shown in Example 1 returns teams messaging configuration information for the current tenant.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsmessagingconfiguration to sources for the read-only command in Governance guidance."
-    },
-    {
       "n": 54,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Neither the roadmap record nor the supplied notice describes blocking or removing messages.",
+      "where": "controls[2].note; Governance guidance: After rollout; Governance controls; Open questions",
+      "type": "applicability",
+      "claim": "The correctly documented general Security detections report is presented as unconfirmed for this AI detection.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams AI phishing content detection warnings block retention licensing government clouds. Read the full roadmap record and MC1519866; both describe possible warnings and neither describes blocking or removing messages.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
+      "quote": "The Security detections report in the Microsoft Teams admin center helps you investigate security detections generated for Teams communications in your organization.",
+      "severity": "minor",
+      "fix": "Replace controls[2].note and the corresponding general-control caveat with: 'The report covers security detections generated for Teams communications; its examples are impersonation, malicious URL and weaponizable file detections.' In the after-rollout checklist, replace 'once Microsoft confirms that' with 'during rollout'. Keep any open question limited to how this detection is labelled in the report."
     },
     {
       "n": 55,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "controls[2].api; Governance controls",
       "type": "absence",
-      "claim": "The feature sources do not describe automated actions on messages, accounts or senders.",
+      "claim": "Microsoft Learn documents no API specifically for the Teams Security detections report.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams AI phishing content detection warnings block retention licensing government clouds; \"Phishing content detection in Microsoft Teams\". Read roadmap record, MC1519866, Teams security guide and Set reference; no automated action attributed to this specific AI feature found.",
+      "quote": "Searched: Security detections report API Teams; Microsoft Graph Teams security detections report API export. Read security-detections-report, teams-reporting-reference and Graph resources/report; found UI/CSV export but no API for this report.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "rationale: risk",
-      "type": "behaviour",
-      "claim": "Detection only warns users.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Teams AI phishing content detection warnings block retention licensing government clouds; \"Phishing content detection in Microsoft Teams\". Read roadmap record, MC1519866, Teams security guide and Set reference; possible warnings are described, but no exclusive limit on behavior is stated.",
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-CsTeamsMessagingConfiguration reads the tenant's current messaging configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsmessagingconfiguration",
+      "quote": "The command shown in Example 1 returns teams messaging configuration information for the current tenant.",
       "severity": "minor",
-      "fix": "Replace 'Detection stays inside Teams messaging and only warns users' with 'The roadmap and notice describe detection in Teams messaging and possible warnings to users'."
+      "fix": "Add https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsmessagingconfiguration to sources for the read-only command."
     },
     {
       "n": 57,
-      "where": "Open questions: warning",
-      "type": "record",
-      "claim": "The supplied notice does not describe the warning's wording or actions such as blocking or reporting the sender.",
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The supplied roadmap record and notice do not describe this detection blocking or removing messages.",
       "status": "supported",
-      "source": "Message Center post MC1519866",
-      "quote": "After validation, users may see a warning when potential phishing is detected:",
+      "source": null,
+      "quote": "Searched: Read the complete roadmap record and MC1519866 for blocking or removing messages. Both describe possible warnings; neither describes message blocking or removal by this capability.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Open questions: US Government clouds",
+      "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "Microsoft has not published further availability information for this AI detection in US Government clouds.",
+      "claim": "The supplied sources do not describe automated actions on messages, accounts or senders by this detection.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams AI phishing content detection warnings block retention licensing government clouds; \"ContentBasedPhishingCheck\" \"Teams\". Read roadmap record, MC1519866, Teams security guide and Set reference; no US Government availability statement for this AI rollout found.",
+      "quote": "Searched: Read roadmap record, MC1519866, Set reference, reporting pages and December 2 admin release notes for this detection's actions on messages, accounts or senders; none describes such automation for this capability.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Open questions: warning text and user actions",
+      "type": "absence",
+      "claim": "The supplied notice does not specify warning text or describe actions available on the warning.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Read full MC1519866 for warning wording and block/report-sender actions. It says users may see a warning after validation but supplies no warning text or warning-specific actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Open questions: US Government clouds",
+      "type": "absence",
+      "claim": "No further US Government cloud availability statement was found for this context-aware detection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams phishing content detection GCC government warnings blocking message retention. Read roadmap, MC1519866, Teams security guide, Set reference and admin release notes; no government-cloud availability statement for this detection found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "Detection only warns users.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams phishing context block warning; Teams phishing content detection GCC government warnings blocking message retention. Read roadmap, MC1519866, Set reference, security guide and December 2 release notes; possible warnings do not establish exclusivity.",
+      "severity": "minor",
+      "fix": "Replace 'Detection stays inside Teams messaging and only warns users' with 'The roadmap and notice describe detection in Teams messaging and possible warnings to users'."
+    },
+    {
+      "n": 62,
+      "where": "front matter: impact; rationale: impact",
+      "type": "consistency",
+      "claim": "Impact is medium even though the feature changes default behaviour without admin action.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "impact: \"medium\"; rationale: 'It is on for the tenant without admin action'; the assessment scale defines high impact as 'most users, or a change to default behaviour'.",
+      "severity": "minor",
+      "fix": "Set impact to 'high'. Replace the impact rationale with: 'High. Detection arrives without admin action and changes default Teams messaging behaviour for its intended scenarios; for most users its focus is external first-contact chats.'"
     }
   ],
   "precheck": {
-    "at": "2026-11-24T07:39:41.651Z",
+    "at": "2026-12-07T14:13:43.409Z",
     "summary": {
       "links": 5,
-      "unreachable": 3,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -689,18 +739,18 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -709,54 +759,45 @@
         "side": "api",
         "governs": "Tenant switch for content-based phishing detection in Teams messages",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMessagingConfiguration",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Whether users can report incorrect security detections in Teams messages",
         "docs": "https://learn.microsoft.com/microsoftteams/end-user-reporting-security",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Messaging settings",
           "Messaging safety",
           "Report incorrect security detections"
         ],
-        "missing": [
-          "Messaging settings",
-          "Messaging safety",
-          "Report incorrect security detections"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether users can report incorrect security detections in Teams messages",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMessagingConfiguration",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Review of security detections generated for Teams communications",
         "docs": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Analytics & reports",
           "Protection reports",
           "View reports",
           "Security detections"
         ],
-        "missing": [
-          "Analytics & reports",
-          "Protection reports",
-          "View reports",
-          "Security detections"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -764,6 +805,12 @@
   "history": [
     {
       "date": "2026-11-17",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

@@ -43,7 +43,7 @@ sources:
   - title: "Assign Teams add-on licenses to users"
     url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses"
     kind: "learn"
-  - title: "Whether an individual app or agent is allowed or blocked for the organisation (PowerShell)"
+  - title: "Update-M365TeamsApp"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
     kind: "learn"
 videos: []
@@ -59,7 +59,7 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Teams Administrator role. Decides whether users can add an app whose link they see."
+    note: "Teams Administrator role. Until migration to unified app management, apps and Copilot agents must also be allowed under Integrated apps in the Microsoft 365 admin center."
   - governs: "Which users and groups can use each app or agent (Everyone, Specific users or groups, No one)"
     scope: "app"
     ui:
@@ -78,7 +78,7 @@ controls:
       path: "Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow the use of additional optional connected experiences in Office"
       docs: "https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview"
     api: null
-    note: "Same setting governs optional connected experiences in Word, Excel and PowerPoint. Its effect on ratings in link previews is not yet documented."
+    note: "Governs availability of optional connected experiences in Teams, including app ratings and app link previews. The same setting governs optional connected experiences in Word, Excel and PowerPoint."
 confidence: "medium"
 created: "2026-12-07"
 updated: "2026-12-07"
@@ -88,19 +88,23 @@ changes:
     note: "New briefing: app and agent ratings on shared link previews in Teams, with the app availability and Cloud Policy controls that govern what users can add."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected: app access now notes that, until migration to unified app management, apps and agents must also be allowed under Integrated apps in the Microsoft 365 admin center; clarified org-wide app settings and the Cloud Policy setting's reach; removed the usage-report step."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 45
+  claims: 55
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "036699f5aa65f6289a77cbfeb2046ca3"
+  contradicted: 1
+  attempts: 0
+  hash: "c469405d798cfc56938b34e561788e3d"
 ---
 
 ## What's changing
@@ -113,7 +117,7 @@ The roadmap item lists the change as **Rolling out**, with a target of May CY202
 
 ## Why it matters
 
-The rating puts a public score beside an app link in ordinary conversation, so a colleague's share and a high star count can carry more weight with users than your own review of the app. The score comes from Teams users' ratings powered by Microsoft AppSource, not from your organisation's assessment, and users may read it as an endorsement. Because the privacy page says tenant admin settings for apps are honoured by the link previews service, what a user can actually add is still decided by the Allow or Block status and availability you already set: where a third-party app is available to everyone, a well-rated shared link becomes a short route to installing it.
+The rating puts a public score beside an app link in ordinary conversation, so a colleague's share and a high star count can carry more weight with users than your own review of the app. The score comes from Teams users' ratings powered by Microsoft AppSource, not from your organisation's assessment, and users may read it as an endorsement. Because the privacy page says tenant admin settings for apps are honoured by the link previews service, what a user can actually add is still decided by the allow or block status and availability you already set. Until your organisation migrates to unified app management, allow apps and Copilot agents in both the Teams admin center and Integrated apps in the Microsoft 365 admin center; after migration, either admin center can be used. Where a third-party app is available to everyone, a well-rated shared link becomes a short route to installing it.
 
 Microsoft has not stated what happens on arrival. No source says existing app settings change, so the work is to check third-party app availability before ratings make those apps more persuasive, and to tell users what a rating does and does not mean.
 
@@ -121,7 +125,7 @@ Microsoft has not stated what happens on arrival. No source says existing app se
 
 **Data exposure**
 - The rating is store information that all Teams users can already view on an app's details page, not your organisation's data.
-- If the URLP setting is turned on, the Teams app link previews service makes a request to the service URL as the user is typing to unfurl a card preview. Cloud Policy's **Allow the use of additional optional connected experiences in Office** setting gives or restricts optional connected experiences in Teams, which the privacy page lists as including app ratings and app link previews; its effect on ratings shown in link previews is not yet documented.
+- If the URLP setting is turned on, the Teams app link previews service makes a request to the service URL as the user is typing to unfurl a card preview. Cloud Policy's **Allow the use of additional optional connected experiences in Office** setting gives or restricts optional connected experiences in Teams, which the privacy page lists as including app ratings and app link previews.
 
 **Security & identity**
 - A rating is a user score, not a security signal. Each app's details page in the Teams admin center has a **Security and Compliance** tab that displays its certification status and publisher attestation, which is the place to judge an app before widening its availability.
@@ -155,7 +159,7 @@ Microsoft has not stated what happens on arrival. No source says existing app se
 ### Before rollout
 - Export the agent and app catalogue as CSV from the Manage apps page in the Teams admin center and list the third-party apps available to everyone, since these are the ones a well-rated shared link can lead users to install.
 - Narrow availability for any app that should not be open to everyone, using **Edit availability** or `Update-M365TeamsApp -AppAssignmentType` (see the controls table).
-- Decide whether to restrict optional connected experiences with Cloud Policy, bearing in mind the same setting governs optional connected experiences in Word, Excel and PowerPoint, and its effect on ratings in link previews is not yet documented.
+- Decide whether to restrict optional connected experiences with Cloud Policy, bearing in mind the same setting governs optional connected experiences in Word, Excel and PowerPoint.
 
 ### At rollout
 - Tell users that a star rating reflects other Teams users' ratings through AppSource, not approval by your organisation, and that in-house custom apps carry no rating.
@@ -163,7 +167,6 @@ Microsoft has not stated what happens on arrival. No source says existing app se
 
 ### After rollout
 - Review user requests for apps that aren't available and decide them against each app's **Security and Compliance** tab, not its rating.
-- Check the Teams app usage report for third-party apps whose use grows, and confirm their availability is intended.
 - Allow up to 24 hours, and in rare cases up to six days, for availability changes to reach clients before judging whether they took effect.
 
 ## Governance controls
@@ -173,33 +176,29 @@ Microsoft has not stated what happens on arrival. No source says existing app se
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether an individual app or agent is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Teams Administrator role. Decides whether users can add an app whose link they see.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether an individual app or agent is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Teams Administrator role. Until migration to unified app management, apps and Copilot agents must also be allowed under Integrated apps in the Microsoft 365 admin center.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups can use each app or agent (Everyone, Specific users or groups, No one)</strong><br><small>App</small><br><small class="controls__note">Changes take up to 24 hours to apply, and in rare cases up to six days to reach the client.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether users may use optional connected experiences, which in Teams include app ratings and app link previews</strong><br><small>Group</small><br><small class="controls__note">Same setting governs optional connected experiences in Word, Excel and PowerPoint. Its effect on ratings in link previews is not yet documented.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Choose the scope › Configure Settings › Allow the use of additional optional connected experiences in Office <a href="https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users may use optional connected experiences, which in Teams include app ratings and app link previews</strong><br><small>Group</small><br><small class="controls__note">Governs availability of optional connected experiences in Teams, including app ratings and app link previews. The same setting governs optional connected experiences in Word, Excel and PowerPoint.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Choose the scope › Configure Settings › Allow the use of additional optional connected experiences in Office <a href="https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Allow or Block and availability decide whether a user can add an app a rating draws them to; the privacy page says tenant admin and user settings for apps would be honored by the Teams app link previews service. To block all third-party agents and apps at once, the manage-apps page says to open **Org-wide app settings** on the Manage apps page and disallow the use of third-party apps. Managing apps in the Teams admin center needs the Teams Administrator role. The Cloud Policy setting lives in the Microsoft 365 Apps admin center, not the Teams admin center. Microsoft Learn documents no Teams admin center setting specifically for ratings on link previews at the time of writing (December 2026).
+Allow or Block and availability decide whether a user can add an app a rating draws them to; the privacy page says tenant admin and user settings for apps would be honored by the Teams app link previews service. Until your organisation migrates to unified app management, allow apps and Copilot agents in both the Teams admin center and Integrated apps in the Microsoft 365 admin center; after migration, either admin center can be used. On Manage apps, select **Actions** > **Org-wide app settings** to manage default third-party app availability. The [app centric management page](https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability) says org-wide settings apply to new apps and existing apps whose availability has not been actively managed; app-level settings stay intact. Managing apps in the Teams admin center needs the Teams Administrator role. The Cloud Policy setting lives in the Microsoft 365 Apps admin center, not the Teams admin center. Microsoft Learn documents no Teams admin center setting specifically for ratings on link previews at the time of writing (December 2026).
 
 ## Open questions
 
 - Do ratings appear on app and agent link previews without admin action? Watch Message center and the Teams app management pages on Microsoft Learn.
-- Does the Cloud Policy optional connected experiences setting hide ratings on link previews, as it governs app ratings and app link previews elsewhere in Teams? Watch the Teams privacy page.
 - Where do ratings for agents come from, given that the privacy page describes AppSource-powered ratings for Teams apps?
 - Does a link preview show the rating to a user for whom the app is blocked or not available?
 
 <!-- rationale
-risk: Low. The preview adds a public store rating to a shared link; whether a user can add the app is still decided by the Allow or Block status and availability set in the Teams admin center.
+risk: Low. The preview adds a public store rating to a shared link; whether a user can add the app is still decided by the app's allow or block status and availability, set in the Teams admin center and, until migration to unified app management, also under Integrated apps in the Microsoft 365 admin center.
 cost: Low. Microsoft publishes no separate licence or meter for ratings on link previews; the cost is admin time to review third-party app availability and brief users.
 impact: Medium. Seen by users who share or receive links to apps and agents in Teams on Desktop, Mac and Web, which is a recurring but not everyday moment for most people.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; controls[0].note; Governance controls; rationale: risk / applicability: What users can add is decided by the Allow or Block status and availability set in the Teams admin center, without a migration qualification. | Found: If your organization isn't migrated to unified app management, allow apps and Copilot agents in Teams admin center and under the Integrated apps page in Microsoft 365 admin center. | Fix: Qualify the app-access guidance and control notes: 'Until your organisation migrates to unified app management, allow apps and Copilot agents in both the Teams admin center and Integrated apps in the Microsoft 365 admin center; after migration, either admin center can be used.' This requirement is documented at https://learn.microsoft.com/microsoftteams/app-centric-management#add-or-modify-app-availability-for-users. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Risk assessment: Data exposure; Governance guidance; Open questions / absence: Microsoft has not documented the specific effect of the optional connected experiences policy on ratings displayed inside link previews. | Found: Searched: "Teams" "ratings" "link previews" "policy". Opened https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview; it puts both services under optional connected experiences but does not describe this combined display. | Fix: Replace the repeated caveat and the corresponding Cloud Policy open question with the documented reach: 'The setting governs availability of optional connected experiences in Teams, including app ratings and app link previews.' Keep the note that the same setting affects Word, Excel and PowerPoint. Source: https://learn.microsoft.com/microsoftteams/privacy/teams-privacy-oce-overview.
-- [supported, minor] Governance controls / applicability: The manage-apps page says disallowing third-party apps in Org-wide app settings blocks all third-party agents and apps at once. | Found: To block all third-party agents and apps, open the Org-wide app settings on the Manage apps page and disallow the use of third-party apps. | Fix: Replace the blanket block-all sentence with: 'On Manage apps, select Actions > Org-wide app settings to manage default third-party app availability. The app centric management page says org-wide settings apply to new apps and existing apps whose availability has not been actively managed; app-level settings stay intact.' Cite https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability, which qualifies the broader wording on manage-apps. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks the reader to check the Teams app usage report, but the controls table has no reporting row. | Found: Check the Teams app usage report for third-party apps whose use grows, and confirm their availability is intended. ... The controls table lists app status, app availability and optional connected experiences, not usage reporting. | Fix: Remove the After rollout bullet 'Check the Teams app usage report for third-party apps whose use grows, and confirm their availability is intended.' It names a monitoring control that has no row in the controls table.
+- [supported, minor] Governance guidance: At rollout / behaviour: The in-client app request reaches the Teams admin center. | Found: When a user requests an app, the request is sent to the Teams admin center. You can view user requests and approve and deny requests. | Fix: Add https://learn.microsoft.com/microsoftteams/user-requests-approve-apps to sources, titled 'View and manage user requests', and cite it for the sentence about requests reaching the Teams admin center. | Source: https://learn.microsoft.com/microsoftteams/user-requests-approve-apps
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks administrators to review and decide user requests using Security and Compliance, but those review controls have no table rows. | Found: Review user requests for apps that aren't available and decide them against each app's Security and Compliance tab, not its rating. The table contains only app allow/block, app availability and optional connected experiences. | Fix: Remove the After rollout checklist bullet beginning 'Review user requests for apps that aren't available': user-request review and Security and Compliance inspection have no controls rows. Retain the existing discussion in Risk assessment; do not add control rows.
 -->

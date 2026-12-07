@@ -2,33 +2,39 @@
   "slug": "microsoft-teams-granular-conditional-access-for-teams-meetings",
   "roadmapId": 571879,
   "title": "Microsoft Teams: Conditional Access policies for selected meetings",
-  "status": "verified-with-gaps",
-  "date": "2026-11-24",
+  "status": "held",
+  "date": "2026-12-07",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 59,
-    "confirmed": 59,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
-    "minor": 5
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "9 blocking findings (claims 26, 27, 40, 42, 45, 61, 62, 70, 73)"
+    ]
   },
-  "summary": "The meeting controls and the differing roadmap and Message Center schedules are supported. Minor corrections should complete the authentication-context path, simplify the Graph calls and distinguish the known Conditional Access licence requirement from unpublished Teams-specific licensing.",
+  "counts": {
+    "claims": 73,
+    "confirmed": 64,
+    "unconfirmed": 0,
+    "contradicted": 9,
+    "blocker": 9,
+    "major": 0,
+    "minor": 10
+  },
+  "summary": "Hold: Microsoft now documents both Teams admin center controls and the organizer experience, which the briefing reports as undocumented. It also documents supported participants and lobby restrictions that affect whether organizers can select a requirement; the older PowerShell references still carry their unreleased-setting warnings.",
   "claims": [
     {
       "n": 1,
-      "where": "title; What's changing",
+      "where": "title; What's changing; summary",
       "type": "record",
-      "claim": "The feature permits Conditional Access policies for selected Teams meetings.",
+      "claim": "The feature applies Conditional Access policies to selected Teams meetings.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Administrators can apply Conditional Access policies to selected meetings, helping ensure participants meet organizational security requirements before joining.",
@@ -37,12 +43,12 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing",
-      "type": "behaviour",
-      "claim": "Organisers can select an authentication context for a specific meeting.",
+      "where": "summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Administrators make approved authentication requirements available and organizers choose requirements for specific meetings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "$true: Conditional Access Authentication contexts are available for the organizer to select from those published in the Teams Meeting Configuration, defaulting to None in the meeting options dropdown.",
+      "source": "Message Center post MC1532256",
+      "quote": "Administrators can make approved authentication requirements available for specific meetings, allowing organizers to require additional verification",
       "severity": null,
       "fix": null
     },
@@ -50,15 +56,48 @@
       "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1532256 identifies multifactor authentication, device compliance and location-based controls as possible additional requirements.",
+      "claim": "Participants must satisfy the applicable Conditional Access policy before joining a protected meeting.",
       "status": "supported",
       "source": "Message Center post MC1532256",
-      "quote": "allowing organizers to require additional verification such as multifactor authentication, device compliance, or location-based controls.",
+      "quote": "Participants must satisfy the applicable Conditional Access policy before joining the protected meeting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Approved meeting requirements can include multifactor authentication.",
+      "status": "supported",
+      "source": "Message Center post MC1532256",
+      "quote": "additional verification such as multifactor authentication, device compliance, or location-based controls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Approved meeting requirements can include device compliance.",
+      "status": "supported",
+      "source": "Message Center post MC1532256",
+      "quote": "additional verification such as multifactor authentication, device compliance, or location-based controls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Approved meeting requirements can include location-based controls.",
+      "status": "supported",
+      "source": "Message Center post MC1532256",
+      "quote": "additional verification such as multifactor authentication, device compliance, or location-based controls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -69,8 +108,8 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: targetDate; What's changing",
+      "n": 8,
+      "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap target is November CY2026.",
       "status": "supported",
@@ -80,10 +119,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 9,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -91,10 +130,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 10,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
+      "claim": "The roadmap platforms are Android, Desktop, iOS, Mac and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
@@ -102,10 +141,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only listed roadmap cloud; GCC, GCC High and DoD are not listed.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -113,10 +152,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 12,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -124,10 +163,21 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 13,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on November 11, 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-11-11T00:52:46\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1532256 was published on 2026-10-30.",
+      "claim": "MC1532256 was published on October 30, 2026.",
       "status": "supported",
       "source": "Message Center post MC1532256",
       "quote": "Published 2026-10-30; last updated 2026-10-30",
@@ -135,10 +185,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 15,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "MC1532256 places the Worldwide Public Preview rollout in late November 2026.",
+      "claim": "MC1532256 schedules Worldwide Public Preview from late November 2026.",
       "status": "supported",
       "source": "Message Center post MC1532256",
       "quote": "Public Preview (Worldwide): We will begin rolling out in late November 2026 and expect to complete by late November 2026.",
@@ -146,10 +196,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 16,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "MC1532256 says Worldwide General Availability rollout begins in early January 2027.",
+      "claim": "MC1532256 schedules Worldwide General Availability to begin in early January 2027.",
       "status": "supported",
       "source": "Message Center post MC1532256",
       "quote": "General Availability (Worldwide): We will begin rolling out in early January 2027 and expect to complete by late January 2027.",
@@ -157,18 +207,18 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 17,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1532256 expects General Availability rollout to complete by late January 2027.",
       "status": "supported",
       "source": "Message Center post MC1532256",
-      "quote": "General Availability (Worldwide): We will begin rolling out in early January 2027 and expect to complete by late January 2027.",
+      "quote": "expect to complete by late January 2027.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 18,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1532256 sets no act-by date.",
@@ -179,458 +229,7 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "summary; Scope; Governance controls",
-      "type": "record",
-      "claim": "Microsoft recommends configuring Entra contexts and policies, publishing contexts to Teams and enabling authentication requirements through Teams meeting policies.",
-      "status": "supported",
-      "source": "Message Center post MC1532256",
-      "quote": "administrators should configure required authentication contexts and associated Conditional Access policies in Microsoft Entra, publish authentication contexts to Microsoft Teams, and enable meeting authentication requirements through Teams meeting policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Authentication contexts are managed at Microsoft Entra admin center > Entra ID > Conditional Access > Authentication context.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps",
-      "quote": "Manage authentication contexts by going to Entra ID > Conditional Access > Authentication context. Select New authentication context to create an authentication context definition.",
-      "severity": "minor",
-      "fix": "Complete controls[0].ui.path and its table rendering as 'Entra ID > Conditional Access > Authentication context > New authentication context > Publish to apps'. The current route stops on the correct management page; the cited page documents the remaining creation and publication steps."
-    },
-    {
-      "n": 17,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /beta/identity/conditionalAccess/authenticationContextClassReferences creates a context with id, displayName, description and isAvailable set to true.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-authenticationcontextclassreferences",
-      "quote": "POST https://graph.microsoft.com/beta/identity/conditionalAccess/authenticationContextClassReferences\n{\"id\": \"c1\", \"displayName\": \"Contoso medium\", \"description\": \"Medium protection level defined for Contoso policy\", \"isAvailable\": true}",
-      "severity": "minor",
-      "fix": "Set controls[0].api.call and its table rendering to 'POST /beta/identity/conditionalAccess/authenticationContextClassReferences'. Add to the row note: 'The request body supplies id, displayName and description, and sets isAvailable to true to publish the context to apps.'"
-    },
-    {
-      "n": 18,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Publish to apps makes an authentication context available to downstream apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps",
-      "quote": "Publish to apps checkbox, when selected, advertises the authentication context to apps and makes it available to be assigned. If not selected, the authentication context is unavailable to downstream resources.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 19,
-      "where": "controls[0].note",
-      "type": "behaviour",
-      "claim": "The cited Graph context-creation reference documents the beta API.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-authenticationcontextclassreferences",
-      "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[0].note; Scope",
-      "type": "role",
-      "claim": "The Graph context-creation reference lists Security Administrator and Conditional Access Administrator as supported roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-authenticationcontextclassreferences",
-      "quote": "For delegated access using work or school accounts ... This operation supports the following built-in roles ... Security Administrator; Conditional Access Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "A policy targets a context through Entra ID > Conditional Access > Policies > policy > Assignments > Target resources > Select what this policy applies to > Authentication context.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps",
-      "quote": "Browse to Entra ID > Conditional Access > Policies. ... Admins can select published authentication contexts ... by going to Assignments > Target resources and selecting Authentication context from the Select what this policy applies to menu.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /beta/identity/conditionalAccess/policies can create a policy targeting conditions.applications.includeAuthenticationContextClassReferences with user assignments and grant controls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/conditionalaccessapplications?view=graph-rest-beta",
-      "quote": "includeAuthenticationContextClassReferences | String collection | Authentication context class references include. Supported values are c1 through c25.",
-      "severity": "minor",
-      "fix": "Set controls[1].api.call and its table rendering to 'POST /beta/identity/conditionalAccess/policies'. Add to its note: 'The request body targets the context through conditions.applications.includeAuthenticationContextClassReferences and supplies user assignments and grant controls.' The cited create-policy reference confirms the POST operation and body structure."
-    },
-    {
-      "n": 23,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The beta Graph policy API is subject to change and is not supported for production applications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-beta",
-      "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[1].note; Risk assessment; Governance guidance",
-      "type": "applicability",
-      "claim": "Conditional Access policies can target published authentication contexts to define their requirements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps",
-      "quote": "Admins can select published authentication contexts in Conditional Access policies by going to Assignments > Target resources and selecting Authentication context from the Select what this policy applies to menu.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[2].ui; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "A Teams admin center path for publishing meeting authentication contexts is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams PublishedEntraAuthenticationContexts ConditionalAccessAttendeeVerification Teams admin center; \"PublishedEntraAuthenticationContexts\" \"admin center\". Read Set-CsTeamsMeetingConfiguration and search excerpts; no Teams UI publication route returned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[2].api; Governance controls table; Governance guidance",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingConfiguration -Identity Global -PublishedEntraAuthenticationContexts <contexts> configures the published contexts, subject to the documented no-effect caveat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
-      "quote": "[-PublishedEntraAuthenticationContexts <PSObject>] ... -Identity: The only valid input is Global ... A list of authentication contexts from Microsoft Entra ID that can be applied to Teams meetings for conditional access scenarios.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[2].note",
-      "type": "behaviour",
-      "claim": "Each published context entry requires an Id.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
-      "quote": "Each entry has a required Id (c1-c99), and optional PublishedName (max 50 characters) and PublishedDescription (max 150 characters).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[2].note; Governance guidance",
-      "type": "behaviour",
-      "claim": "PublishedName is an optional field for each published context.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
-      "quote": "Each entry has a required Id (c1-c99), and optional PublishedName (max 50 characters) and PublishedDescription (max 150 characters).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[2].note; Governance guidance",
-      "type": "behaviour",
-      "claim": "PublishedDescription is an optional field for each published context.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
-      "quote": "Each entry has a required Id (c1-c99), and optional PublishedName (max 50 characters) and PublishedDescription (max 150 characters).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[2].note; What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "The published-context parameter reference says the feature is not fully released and the setting has no effect.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
-      "quote": "This feature has not been fully released yet, so the setting will have no effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[2].scope; Scope",
-      "type": "applicability",
-      "claim": "The Teams meeting configuration is tenant-wide.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
-      "quote": "The CsTeamsMeetingConfiguration cmdlets enable administrators to control the meetings configurations in their tenants. Use this cmdlet to set the configuration for your organization. ... The only valid input is Global",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[3].ui; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "A Teams admin center path for ConditionalAccessAttendeeVerification is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams PublishedEntraAuthenticationContexts ConditionalAccessAttendeeVerification Teams admin center; \"ConditionalAccessAttendeeVerification\" \"admin center\". Read Set-CsTeamsMeetingPolicy and search excerpts; no Teams UI enforcement setting returned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[3].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -ConditionalAccessAttendeeVerification $true enables the described meeting authentication capability, subject to the no-effect caveat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "[-ConditionalAccessAttendeeVerification <Boolean>] ... $true: Conditional Access Authentication contexts are available for the organizer to select from those published in the Teams Meeting Configuration",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[3].note; Risk assessment; Governance guidance",
-      "type": "default",
-      "claim": "ConditionalAccessAttendeeVerification has a reference default of True.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "-ConditionalAccessAttendeeVerification ... Type: Boolean ... Default value: True",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[3].note; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "False disables authentication-context enforcement for meetings organised by the user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "$false: Disables conditional access authentication context enforcement for meetings organized by this user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[3].scope; Scope; Governance guidance",
-      "type": "applicability",
-      "claim": "Meeting policies can be assigned to particular users, allowing different policy settings for different organisers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "The Set-CsTeamsMeetingPolicy cmdlet allows administrators to update existing meeting policies that can be assigned to particular users to control Teams features related to meetings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[3].note; What's changing; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "The enforcement parameter reference says the feature is not fully released and the setting has no effect.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "This feature has not been fully released yet, so the setting will have no effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What's changing; Why it matters; Risk assessment",
-      "type": "default",
-      "claim": "The organiser's meeting-options authentication-context dropdown defaults to None.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Conditional Access Authentication contexts are available for the organizer to select from those published in the Teams Meeting Configuration, defaulting to None in the meeting options dropdown.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Participants with the required claims can join the meeting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "If the user has the required claims, they will be able to join the meeting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; Open questions",
-      "type": "behaviour",
-      "claim": "Participants lacking the required claims are prompted to retry obtaining the token or join the lobby if it is enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Otherwise, they will be prompted to choose between retrying to get the token or joining the lobby if enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "front matter: defaultState; rationale: risk",
-      "type": "default",
-      "claim": "The new control is admin-opt-in: the meeting context must be published before an organiser can choose it, and the selection defaults to None.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "$true: Conditional Access Authentication contexts are available for the organizer to select from those published in the Teams Meeting Configuration, defaulting to None in the meeting options dropdown.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Why it matters; Risk assessment; rationale: risk",
-      "type": "default",
-      "claim": "A meeting left at None has no additional authentication-context requirement; publication and organiser selection are needed to apply one.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Uses the AuthenticationContexts published in the TeamsMeetingConfiguration. ... contexts are available for the organizer to select from those published in the Teams Meeting Configuration, defaulting to None in the meeting options dropdown.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "An authentication context with no assigned Conditional Access policy supplies no policy requirement to enforce.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity-platform/developer-guide-conditional-access-authentication-context",
-      "quote": "If no Conditional Access policy is assigned to an ACRS value the claim might still be issued, because all policy requirements are satisfied.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "A context with no assigned policy may still be issued in token claims.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity-platform/developer-guide-conditional-access-authentication-context",
-      "quote": "If no Conditional Access policy is assigned to an ACRS value the claim might still be issued, because all policy requirements are satisfied.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Entra authentication-context page documents up to 99 contexts, c1-c99.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps",
-      "quote": "Organizations can create up to 99 authentication context definitions (c1-c99).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Teams configuration cmdlet documents context Id values c1-c99.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
-      "quote": "Each entry has a required Id (c1-c99)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Graph beta context-creation reference lists allowed Id values c1 through c25, differing from Entra and Teams documentation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-authenticationcontextclassreferences",
-      "quote": "The allowed values are c1 through c25. Required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Using Conditional Access requires Microsoft Entra ID P1 licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/conditional-access/overview",
-      "quote": "Using this feature requires Microsoft Entra ID P1 licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Customers with Microsoft 365 Business Premium licenses can also use Conditional Access features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/conditional-access/overview",
-      "quote": "Customers with Microsoft 365 Business Premium licenses can also use Conditional Access features.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The feature's licensing model is unknown, with a known Conditional Access prerequisite but no published additional Teams-specific entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/conditional-access/overview",
-      "quote": "Using this feature requires Microsoft Entra ID P1 licenses. ... Customers with Microsoft 365 Business Premium licenses can also use Conditional Access features.",
-      "severity": "minor",
-      "fix": "Set licensing.model to 'included' under the standard for a new option within a licensed product. Set licensing.notes to 'Conditional Access requires Microsoft Entra ID P1 licenses; customers with Microsoft 365 Business Premium licenses can also use Conditional Access features. An additional Teams licence specific to this feature is not yet published.'"
-    },
-    {
-      "n": 51,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a separate licence specific to granular Conditional Access for Teams meetings.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"authentication context\" \"licensing\"; \"Teams\" \"granular Conditional Access\". Read Teams Premium licensing, Teams Premium overview, Conditional Access overview and both Teams cmdlet references; no additional feature-specific licence stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter, credit rate or storage charge specific to this feature is documented as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"Conditional Access\" \"meeting\" \"meter\" pricing; Teams meetings granular conditional access authentication context Teams Premium licensing meter. Read Teams Premium licensing, Conditional Access overview and Teams cmdlet references; no feature-specific meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "Microsoft Learn does not state whether this granular meeting feature will reach GCC, GCC High or DoD.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"authentication contexts\" \"GCC\" \"anonymous\"; \"Teams\" \"granular Conditional Access\". Read both Teams cmdlet references and search excerpts. General cross-cloud and Graph availability do not state this meeting feature's government rollout.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "What's changing; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn has no dedicated meeting-experience instructions giving the organiser-side steps for this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"granular Conditional Access\"; Teams PublishedEntraAuthenticationContexts ConditionalAccessAttendeeVerification Teams admin center meeting options authentication context. Read both Teams cmdlet references and returned excerpts; only the dropdown behaviour is described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Scope; Open questions",
-      "type": "absence",
-      "claim": "Learn does not specify granular meeting authentication-context support by meeting type, participant type or Teams Rooms device.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams meetings granular conditional access authentication context Teams Premium licensing meter guest anonymous Teams Rooms GCC; \"Teams\" \"authentication contexts\" \"GCC\" \"anonymous\". Read Teams cmdlet references and Teams Premium overview; no feature support matrix.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap item has no more-info link.",
@@ -641,48 +240,609 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 20,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Organizers select from the authentication contexts published in the Teams meeting configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Conditional Access Authentication contexts are available for the organizer to select from those published in the Teams Meeting Configuration",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "The organizer's meeting-options dropdown defaults to None.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "defaulting to None in the meeting options dropdown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Why it matters; Risk assessment; Open questions",
+      "type": "behaviour",
+      "claim": "Participants without the required claims are prompted to retry obtaining a token.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "If the user has the required claims, they will be able to join the meeting. Otherwise, they will be prompted to choose between retrying to get the token or joining the lobby if enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Participants without the required claims can choose the lobby if enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "they will be prompted to choose between retrying to get the token or joining the lobby if enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].note; What's changing; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The meeting-configuration reference warns that the feature is not fully released and the setting has no effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
+      "quote": "This feature has not been fully released yet, so the setting will have no effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[3].note; What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "The meeting-policy reference warns that the feature is not fully released and the setting has no effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "This feature has not been fully released yet, so the setting will have no effect.",
+      "severity": "minor",
+      "fix": "After the sentence about both cmdlet warnings, add: 'Microsoft now also documents the feature as public preview, including Teams admin center configuration and organizer steps, at https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings; that guide and the PowerShell warnings currently disagree.' Keep the attributed warnings rather than presenting either source as settling availability."
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no page for the meeting experience itself.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings",
+      "quote": "This article explains how the feature works, what you need before you start, how to configure it in the Microsoft Entra admin center and the Teams admin center, and what organizers and participants experience.",
+      "severity": "blocker",
+      "fix": "Replace 'Microsoft Learn has no page for the meeting experience itself' with 'Microsoft Learn now documents the meeting experience in Use Conditional Access to protect Microsoft Teams meetings (Preview)' and cite https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings."
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Organizer-side steps are not yet documented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings",
+      "quote": "Create a Teams meeting. ... Open Meeting options. ... Locate Additional verification required. ... Select a published authentication requirement.",
+      "severity": "blocker",
+      "fix": "Remove the assertion that organizer steps are undocumented. Replace it with 'The preview guide documents organizers selecting a published requirement under Meeting options > Additional verification required, after choosing a supported lobby setting.' Cite https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings#protect-a-meeting-organizers."
+    },
+    {
+      "n": 28,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Authentication contexts are managed at Microsoft Entra admin center > Entra ID > Conditional Access > Authentication context.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps",
+      "quote": "Manage authentication contexts by going to Entra ID > Conditional Access > Authentication context. ... Select New authentication context",
+      "severity": "minor",
+      "fix": "Complete controls[0].ui.path and its table rendering as 'Entra ID > Conditional Access > Authentication context > New authentication context > Publish to apps'. Keep the cited Entra route; the new Teams preview guide instead labels its entry route 'Protection > Conditional Access > Authentication contexts', so note that documentation label difference rather than silently replacing the cited route."
+    },
+    {
+      "n": 29,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/identity/conditionalAccess/authenticationContextClassReferences creates a context using id, displayName, description and isAvailable true.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-authenticationcontextclassreferences",
+      "quote": "POST https://graph.microsoft.com/beta/identity/conditionalAccess/authenticationContextClassReferences\nContent-type: application/json\n{\n\"id\": \"c1\",\n\"displayName\": \"Contoso medium\",\n\"description\": \"Medium protection level defined for Contoso policy\",\n\"isAvailable\": true\n}",
+      "severity": "minor",
+      "fix": "Set controls[0].api.call and its table rendering to 'POST /beta/identity/conditionalAccess/authenticationContextClassReferences'. Add to its note: 'The request body supplies id, displayName and description, and sets isAvailable to true to publish the context to apps.'"
+    },
+    {
+      "n": 30,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Entra policy route is Entra ID > Conditional Access > Policies > policy > Assignments > Target resources > Select what this policy applies to > Authentication context.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps",
+      "quote": "Browse to Entra ID > Conditional Access > Policies. ... Create or modify an existing policy. ... going to Assignments > Target resources and selecting Authentication context from the Select what this policy applies to menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/identity/conditionalAccess/policies creates a policy targeting conditions.applications.includeAuthenticationContextClassReferences with user assignments and grant controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/conditionalaccessapplications?view=graph-rest-beta",
+      "quote": "includeAuthenticationContextClassReferences | String collection | Authentication context class references include. Supported values are c1 through c25.",
+      "severity": "minor",
+      "fix": "Set controls[1].api.call and its table rendering to 'POST /beta/identity/conditionalAccess/policies'. Add to its note: 'The request body targets the context through conditions.applications.includeAuthenticationContextClassReferences and supplies user assignments and grant controls.' The cited create-policy reference confirms the beta POST operation and conditions.applications structure."
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; Scope",
+      "type": "role",
+      "claim": "The Graph create-context reference lists Security Administrator as a supported role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-authenticationcontextclassreferences",
+      "quote": "This operation supports the following built-in roles, which provide only the least privilege necessary:\n- Security Administrator\n- Conditional Access Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; Scope",
+      "type": "role",
+      "claim": "The Graph create-context reference lists Conditional Access Administrator as a supported role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-authenticationcontextclassreferences",
+      "quote": "- Security Administrator\n- Conditional Access Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Publish to apps makes an authentication context available to applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps",
+      "quote": "Publish to apps checkbox, when selected, advertises the authentication context to apps and makes it available to be assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Each published Teams authentication-context entry requires an Id.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
+      "quote": "Each entry has a required Id (c1-c99)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "PublishedName is optional.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
+      "quote": "optional PublishedName (max 50 characters) and PublishedDescription (max 150 characters).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "PublishedDescription is optional.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
+      "quote": "optional PublishedName (max 50 characters) and PublishedDescription (max 150 characters).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].scope; Scope",
+      "type": "applicability",
+      "claim": "The Teams meeting configuration is tenant-wide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
+      "quote": "Use this cmdlet to set the configuration for your organization. ... The only valid input is Global",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].api; Governance guidance; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingConfiguration -Identity Global -PublishedEntraAuthenticationContexts <contexts> publishes the meeting contexts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
+      "quote": "Set-CsTeamsMeetingConfiguration ... [[-Identity] <XdsIdentity>] ... [-PublishedEntraAuthenticationContexts <PSObject>] ... A list of authentication contexts from Microsoft Entra ID that can be applied to Teams meetings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].ui; What's changing; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "A Teams admin center control for publishing authentication contexts is not yet documented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings",
+      "quote": "In the Teams admin center, go to Meetings > Authentication contexts. ... Select one or more contexts. ... Select Publish to Teams.",
+      "severity": "blocker",
+      "fix": "Set controls[2].ui to surface 'Teams admin center', path 'Meetings > Authentication contexts > context > Publish to Teams', docs 'https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings#plan-your-deployment'. Update its existing table cell and remove matching UI-absence statements and the publishing part of the first Open question."
+    },
+    {
+      "n": 41,
+      "where": "controls[3].api; Governance guidance; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -ConditionalAccessAttendeeVerification $true enables authentication-context enforcement under that meeting policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Set-CsTeamsMeetingPolicy ... [[-Identity] <XdsIdentity>] ... [-ConditionalAccessAttendeeVerification <Boolean>] ... Enables Conditional Access Authentication for users joining meetings organized by this user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[3].ui; What's changing; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "A Teams admin center control for meeting-policy authentication requirements is not yet documented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings",
+      "quote": "In the Teams admin center, go to Meetings > Meeting policies. ... Select a policy. ... Turn on Authentication required.",
+      "severity": "blocker",
+      "fix": "Set controls[3].ui to surface 'Teams admin center', path 'Meetings > Meeting policies > policy > Authentication required', docs 'https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings#plan-your-deployment'. Update its existing table cell and remove matching UI-absence statements and the meeting-policy part of the first Open question."
+    },
+    {
+      "n": 43,
+      "where": "controls[3].note; Risk assessment: Security & identity; Governance guidance",
+      "type": "default",
+      "claim": "ConditionalAccessAttendeeVerification defaults to True.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "### -ConditionalAccessAttendeeVerification ... Default value: | True",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[3].note; Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "False disables authentication-context enforcement for meetings organized by users under that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "$false: Disables conditional access authentication context enforcement for meetings organized by this user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Once contexts are published, organizers with the enabled policy can select them, without another stated meeting-options prerequisite.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings",
+      "quote": "If an unsupported lobby option is selected, the authentication requirement option isn't available in meeting options.",
+      "severity": "blocker",
+      "fix": "Qualify statements that enabling the policy and publishing contexts offers the choice: 'Organizers can select a published context only when Who can bypass the lobby is set to People in my organization or People in my organization and guests; other lobby settings hide the authentication requirement option.' Cite https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings#supported-lobby-settings."
+    },
+    {
+      "n": 46,
+      "where": "front matter: defaultState; rationale: risk",
+      "type": "default",
+      "claim": "The control is admin-opt-in because contexts must first be published to Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings",
+      "quote": "After authentication contexts are created in Microsoft Entra, they must be published to Teams before meeting organizers can use them.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings to sources for the explicit prerequisite supporting admin-opt-in."
+    },
+    {
+      "n": 47,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "default",
+      "claim": "A meeting left at None has no extra authentication-context requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings",
+      "quote": "None | Standard meetings that need no additional verification",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings#protect-a-meeting-organizers for the meaning of None."
+    },
+    {
+      "n": 48,
+      "where": "Why it matters; Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Enforcement comes from Microsoft Entra Conditional Access policies targeting authentication contexts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps",
+      "quote": "Admins can select published authentication contexts in Conditional Access policies by going to Assignments > Target resources and selecting Authentication context",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "behaviour",
+      "claim": "A context with no assigned Conditional Access policy can still be issued in token claims and imposes no policy requirement of its own.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity-platform/developer-guide-conditional-access-authentication-context",
+      "quote": "If no Conditional Access policy is assigned to an ACRS value the claim might still be issued, because all policy requirements are satisfied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "The supplied description and feature parameter documentation describe no autonomous or agent behaviour for this feature.",
+      "claim": "No autonomous or agent behavior is described for this feature.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams granular Conditional Access meetings autonomous agent actions authentication contexts. Read both Teams parameter references, the roadmap description and search excerpts; general Conditional Access for agents does not describe autonomous actions by this meeting feature.",
+      "quote": "Searched: Teams granular Conditional Access autonomous agent. Read the meeting preview guide, both Teams cmdlet parameters and MC1532256; they describe administrator, organizer and participant actions, not autonomous agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.model and notes",
+      "type": "licensing",
+      "claim": "The licensing model is unknown although the Conditional Access P1 prerequisite is known.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/overview",
+      "quote": "Using this feature requires Microsoft Entra ID P1 licenses. ... Customers with Microsoft 365 Business Premium licenses can also use Conditional Access features.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included' under the standard for a new option inside a licensed product. Set licensing.notes to 'Conditional Access requires Microsoft Entra ID P1 licenses; customers with Microsoft 365 Business Premium licenses can also use Conditional Access features. An additional Teams licence specific to this feature is not yet published.'"
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "An additional Teams license specific to granular meeting Conditional Access is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams meetings granular Conditional Access licensing Teams Premium; granular Conditional Access pricing P1. Read the meeting preview guide, CA overview and Teams Premium licensing table; no additional entitlement for this feature is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Conditional Access requires Microsoft Entra ID P1 licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/overview",
+      "quote": "Using this feature requires Microsoft Entra ID P1 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Customers with Microsoft 365 Business Premium licenses can also use Conditional Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/overview",
+      "quote": "Customers with Microsoft 365 Business Premium licenses can also use Conditional Access features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No feature-specific meter is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams granular conditional access meetings licensing pricing meter credits storage charge P1 Teams Premium. Read meeting preview guide, CA overview and Teams Premium licensing; none names a meeting-context meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No feature-specific credit rate is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams granular conditional access meetings licensing pricing meter credits storage charge P1 Teams Premium. Read meeting preview guide, CA overview and Teams Premium licensing; no feature-specific credit rate found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No feature-specific storage charge is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams granular conditional access meetings licensing pricing meter credits storage charge P1 Teams Premium. Read meeting preview guide, CA overview and Teams Premium licensing; no feature-specific storage charge found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Risk assessment: Change & support",
-      "type": "applicability",
-      "claim": "Guests using unmanaged devices are an example of participants who may fail a device-compliance requirement.",
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The known incremental work is configuration and communications, supporting a low cost rating while feature-specific licensing is unpublished.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/external-id/authentication-conditional-access#conditional-access-for-external-users",
-      "quote": "Such policies can block external user access, because an external user can't register their unmanaged device with the resource organization. Devices can only be managed by a user's home tenant.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/entra/external-id/authentication-conditional-access to sources for the unmanaged-guest-device example. Keep the existing Open questions caveat about participant-type support for this new meeting feature."
+      "source": "Message Center post MC1532256",
+      "quote": "administrators should configure required authentication contexts and associated Conditional Access policies in Microsoft Entra, publish authentication contexts to Microsoft Teams, and enable meeting authentication requirements through Teams meeting policies.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 59,
-      "where": "What's changing",
+      "where": "Scope",
       "type": "record",
-      "claim": "MC1532256 says participants must satisfy the applicable Conditional Access policy before joining a protected meeting.",
+      "claim": "The roadmap does not list GCC, GCC High or DoD.",
       "status": "supported",
-      "source": "Message Center post MC1532256",
-      "quote": "Participants must satisfy the applicable Conditional Access policy before joining the protected meeting.",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Microsoft Learn does not state this feature's GCC, GCC High or DoD availability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams granular Conditional Access meetings GCC High DoD Teams Rooms; Teams granular Conditional Access GCC Rooms. Read meeting preview guide and relevant results; no government-cloud availability for this meeting feature found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Microsoft Learn has not described which meeting types the requirement applies to.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings",
+      "quote": "APPLIES TO: [Image of a checkmark for yes] Meetings [Image of an x for No] Events [Image of an x for No] Calls",
+      "severity": "blocker",
+      "fix": "Replace the meeting-types absence with 'The preview guide marks the feature as applying to Meetings, not Events or Calls.' Cite https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings. Do not infer support for individual meeting subtypes beyond that applicability banner."
+    },
+    {
+      "n": 62,
+      "where": "Scope; Open questions: participant types",
+      "type": "absence",
+      "claim": "Microsoft Learn has not described supported participant types.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings",
+      "quote": "Supported participant types ... Internal users | Yes ... B2B guest users | Yes ... Microsoft Entra authenticated users | Yes",
+      "severity": "blocker",
+      "fix": "Replace the participant-types absence with 'The preview guide supports internal users, B2B guest users and Microsoft Entra authenticated users.' In Open questions, remove the question about whether guests are supported; retain only narrower participant cases the guide does not settle. Cite https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings#participant-experience."
+    },
+    {
+      "n": 63,
+      "where": "Scope; Open questions: client behavior",
+      "type": "absence",
+      "claim": "Teams Rooms support for this requirement is not described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams granular Conditional Access meetings supported guests anonymous Teams Rooms GCC meeting types; Teams granular Conditional Access GCC Rooms. Read meeting preview guide and cmdlet parameters; no Teams Rooms-specific support statement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Guests on unmanaged devices can fail a device-compliance requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/authentication-conditional-access",
+      "quote": "Such policies can block external user access, because an external user can't register their unmanaged device with the resource organization. Devices can only be managed by a user's home tenant.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/entra/external-id/authentication-conditional-access to sources for the unmanaged-guest-device example; keep the conditional wording rather than claiming that all external users are blocked."
+    },
+    {
+      "n": 65,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Entra page permits up to 99 authentication contexts, c1 through c99.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps",
+      "quote": "Organizations can create up to 99 authentication context definitions (c1-c99).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Teams configuration reference gives published-context Id values c1 through c99.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
+      "quote": "Each entry has a required Id (c1-c99)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Graph beta create-context reference instead lists c1 through c25.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-authenticationcontextclassreferences",
+      "quote": "The allowed values are c1 through c25. Required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[0].note; controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The cited Graph operations are beta, subject to change and unsupported for production applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-beta",
+      "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[3].scope; Scope",
+      "type": "applicability",
+      "claim": "The meeting-policy requirement can differ between organizers through policy assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings",
+      "quote": "The policy can be applied globally or to specific users.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings#plan-your-deployment for the explicitly documented global or per-user policy scope."
+    },
+    {
+      "n": 70,
+      "where": "Open questions: participant types and lobby settings",
+      "type": "absence",
+      "claim": "How the requirement interacts with lobby settings remains undocumented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings",
+      "quote": "People in my organization | Yes ... People in my organization and guests | Yes ... Everyone | No ... People who were invited | No ... Only organizers and co-organizers | No",
+      "severity": "blocker",
+      "fix": "Remove the open question about how the requirement interacts with lobby settings; the supported lobby values and the fact that other settings hide the option are documented at https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings#supported-lobby-settings. Preserve only genuinely unanswered participant cases."
+    },
+    {
+      "n": 71,
+      "where": "Scope; Governance guidance",
+      "type": "record",
+      "claim": "MC1532256 asks administrators to configure Entra contexts and policies, publish contexts to Teams, and enable requirements through meeting policies.",
+      "status": "supported",
+      "source": "Message Center post MC1532256",
+      "quote": "administrators should configure required authentication contexts and associated Conditional Access policies in Microsoft Entra, publish authentication contexts to Microsoft Teams, and enable meeting authentication requirements through Teams meeting policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Selected meetings can have stricter requirements without imposing the same requirement at every Teams sign-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings",
+      "quote": "Granular Conditional Access applies Microsoft Entra Conditional Access policies to individual meetings rather than only at Teams sign-in.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings#how-it-works for the comparison with Teams sign-in controls."
+    },
+    {
+      "n": 73,
+      "where": "Open questions: client behavior",
+      "type": "absence",
+      "claim": "Microsoft Learn describes only a retry or lobby prompt for the participant experience.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/granular-conditional-access-meetings",
+      "quote": "Teams displays a message indicating that additional verification is required. ... The participant sees the standard Conditional Access error experience.",
+      "severity": "blocker",
+      "fix": "Remove 'Microsoft Learn describes only the retry or lobby prompt.' Keep the narrower question about per-client behavior; the new preview guide describes verification messaging and the standard Conditional Access error experience but does not give a per-client breakdown."
     }
   ],
   "precheck": {
-    "at": "2026-11-24T05:09:14.119Z",
+    "at": "2026-12-07T14:13:40.848Z",
     "summary": {
       "links": 11,
-      "unreachable": 9,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 4,
-      "apiCallsNotOnPage": 4,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -698,48 +858,48 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/conditional-access/policy-all-users-device-compliance",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-authenticationcontextclassreferences",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-beta",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/conditionalaccessapplications?view=graph-rest-beta",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/identity-platform/developer-guide-conditional-access-authentication-context",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/conditional-access/overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -748,33 +908,29 @@
         "side": "ui",
         "governs": "Authentication contexts that can be offered for Teams meetings",
         "docs": "https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Entra ID",
           "Conditional Access",
           "Authentication context"
         ],
-        "missing": [
-          "Entra ID",
-          "Conditional Access",
-          "Authentication context"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Authentication contexts that can be offered for Teams meetings",
         "docs": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-authenticationcontextclassreferences",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/identity/conditionalAccess",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Conditional Access policy that applies to a published authentication context",
         "docs": "https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-cloud-apps",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Entra ID",
           "Conditional Access",
@@ -784,42 +940,34 @@
           "Select what this policy applies to",
           "Authentication context"
         ],
-        "missing": [
-          "Entra ID",
-          "Conditional Access",
-          "Policies",
-          "Assignments",
-          "Target resources",
-          "Select what this policy applies to",
-          "Authentication context"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Conditional Access policy that applies to a published authentication context",
         "docs": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-beta",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/identity/conditionalAccess",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which authentication contexts are published to Teams meetings",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMeetingConfiguration",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Whether authentication contexts are enforced for meetings organised by users under a meeting policy",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -834,6 +982,12 @@
     {
       "date": "2026-11-17",
       "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
+      "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

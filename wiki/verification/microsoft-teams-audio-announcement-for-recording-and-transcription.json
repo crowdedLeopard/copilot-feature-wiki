@@ -3,7 +3,7 @@
   "roadmapId": 559609,
   "title": "Microsoft Teams: audio announcement when recording or transcription starts",
   "status": "verified-with-gaps",
-  "date": "2026-11-24",
+  "date": "2026-12-07",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -12,91 +12,69 @@
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "pass",
   "notes": [
-    "claim 50: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+    "claim 49: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
   ],
   "hold": null,
   "counts": {
-    "claims": 51,
-    "confirmed": 49,
+    "claims": 50,
+    "confirmed": 48,
     "unconfirmed": 1,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 6
   },
-  "summary": "The briefing passes: the policy commands, group-assignment path, default and rollout windows are supported. Its assurance that the feature adds no new data access is not documented and should be removed. Minor corrections should acknowledge the general Teams licensing requirement and the newer configuration guidance alongside the cmdlet references' unreleased-feature warning.",
+  "summary": "The commands, default state, group-assignment path and attributed rollout windows are supported. The assertion that the feature adds no new data access is unconfirmed and should be removed. Minor corrections should acknowledge conflicting configuration guidance and the published Teams licensing requirement.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; Governance guidance",
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "Admins can enable an audio announcement when recording or transcription starts in Microsoft Teams.",
+      "claim": "Administrators can enable a policy that plays an audio announcement when recording starts.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Admins can enable a policy that\n\nplays an audio announcement when recording or transcription starts.",
+      "quote": "Admins can enable a policy that plays an audio announcement when recording or transcription starts.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing; controls[0].scope; controls[1].scope; Governance controls",
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "The announcement policy can be applied tenant-wide.",
+      "claim": "Administrators can enable a policy that plays an audio announcement when transcription starts.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This can be\n\napplied tenant-wide or to specific groups.",
+      "quote": "Admins can enable a policy that plays an audio announcement when recording or transcription starts.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing; controls[2].scope; Governance guidance",
+      "where": "What's changing; controls[0].scope; controls[1].scope",
       "type": "record",
-      "claim": "The announcement policy can be applied to specific groups.",
+      "claim": "The roadmap says the policy can be applied tenant-wide.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This can be\n\napplied tenant-wide or to specific groups.",
+      "quote": "This can be applied tenant-wide or to specific groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing; Open questions",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says the announcement helps ensure all participants are informed.",
+      "claim": "The roadmap says the policy can be applied to specific groups.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "The announcement helps ensure all\n\nparticipants are informed and improves accessibility awareness.",
+      "quote": "This can be applied tenant-wide or to specific groups.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap attributes improved accessibility awareness to the announcement.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The announcement helps ensure all\n\nparticipants are informed and improves accessibility awareness.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "summary; What's changing; Why it matters; Scope: Policies; Governance controls",
-      "type": "record",
-      "claim": "MC1556096 says the setting is available in both meeting policy and calling policy.",
-      "status": "supported",
-      "source": "Message Center post MC1556096",
-      "quote": "This setting is available in both Meeting Policy and Calling Policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "MC1556096 describes the announcement audience as allowed participants who are permitted by policy.",
+      "claim": "The roadmap describes informing all participants, whereas the notice qualifies the audience as allowed participants permitted by policy.",
       "status": "supported",
       "source": "Message Center post MC1556096",
       "quote": "The announcement helps ensure allowed participants who are permitted by policy are informed and improves accessibility awareness.",
@@ -104,13 +82,35 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "summary; What's changing; Why it matters; rationales: risk and impact",
+      "n": 6,
+      "where": "What's changing",
       "type": "record",
-      "claim": "Microsoft's notice says the audio announcement policy is off by default and can be turned on as needed.",
+      "claim": "The roadmap says the announcement improves accessibility awareness.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The announcement helps ensure all participants are informed and improves accessibility awareness.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "summary; What's changing; Why it matters; Scope; Governance guidance; Governance controls",
+      "type": "record",
+      "claim": "The notice says the setting is available in both Meeting Policy and Calling Policy.",
       "status": "supported",
       "source": "Message Center post MC1556096",
-      "quote": "The default audio announcement policy is OFF; it can be turned on as needed.",
+      "quote": "This setting is available in both Meeting Policy and Calling Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationales: risk and impact",
+      "type": "default",
+      "claim": "The new announcement policy is off by default and requires administrator opt-in, so leaving it unchanged adds no new announcement.",
+      "status": "supported",
+      "source": "Message Center post MC1556096",
+      "quote": "With this new functionality, admins can enable a policy that plays an audio announcement when recording or transcription starts. The default audio announcement policy is OFF; it can be turned on as needed.",
       "severity": null,
       "fix": null
     },
@@ -118,7 +118,7 @@
       "n": 9,
       "where": "summary; Why it matters",
       "type": "record",
-      "claim": "MC1556096 requires no admin action.",
+      "claim": "Microsoft's notice requires no administrator action.",
       "status": "supported",
       "source": "Message Center post MC1556096",
       "quote": "No admin action is required.",
@@ -127,20 +127,97 @@
     },
     {
       "n": 10,
-      "where": "front matter: defaultState; Why it matters; rationales: risk and impact",
+      "where": "controls[0].note; What's changing; Governance guidance; Governance controls",
       "type": "default",
-      "claim": "The new announcement is admin-opt-in, so leaving the control unconfigured introduces no new announcement.",
+      "claim": "The meeting-policy parameter reference gives Disabled as its default.",
       "status": "supported",
-      "source": "Message Center post MC1556096",
-      "quote": "admins can enable a policy that plays an audio announcement when recording or transcription starts. ... The default audio announcement policy is OFF; it can be turned on as needed.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "### -RecordingAndTranscriptionAudioNotification\nDefault value: | Disabled",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
+      "where": "controls[1].note; What's changing; Governance guidance; Governance controls",
+      "type": "default",
+      "claim": "The calling-policy parameter reference gives Disabled as its default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
+      "quote": "### -RecordingAndTranscriptionAudioNotification\nDefault value: | Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The RecordingAndTranscriptionAudioNotification parameter accepts Enabled and Disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "Possible values are:\n- Enabled: Audio notifications play when recording or transcription starts/stops.\n- Disabled: Audio notifications do not play when recording or transcription starts/stops.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].note; What's changing; Risk assessment; Scope",
+      "type": "applicability",
+      "claim": "The parameter applies only to Teams client users in VoIP calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "This policy applies only to Teams client users in VoIP calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[1].note; What's changing; Risk assessment; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "The policy does not control announcements for PSTN users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
+      "quote": "This policy does not control audio announcements for PSTN users or for Teams client users in one-to-one calls between Teams and PSTN",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[1].note; What's changing; Risk assessment; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "The policy does not control announcements for Teams users in one-to-one Teams-to-PSTN calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
+      "quote": "This policy does not control audio announcements for PSTN users or for Teams client users in one-to-one calls between Teams and PSTN",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment; Scope",
+      "type": "default",
+      "claim": "Audio announcements for PSTN users are already enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "This policy does not control audio announcements for PSTN users or for Teams client users in one-to-one calls between Teams and PSTN, where audio announcements are enabled by default in both scenarios.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment; Scope",
+      "type": "default",
+      "claim": "Audio announcements for one-to-one Teams-to-PSTN calls are already enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
+      "quote": "This policy does not control audio announcements for PSTN users or for Teams client users in one-to-one calls between Teams and PSTN, where audio announcements are enabled by default in both scenarios.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap record lists the feature as In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -148,7 +225,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 19,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap target is December CY2026.",
@@ -159,10 +236,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 20,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap record has no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -170,8 +247,8 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "n": 21,
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
@@ -181,8 +258,8 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "n": 22,
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
       "status": "supported",
@@ -192,8 +269,8 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: releasePhase; Scope: Release phase",
+      "n": 23,
+      "where": "front matter: releasePhase; Scope",
       "type": "record",
       "claim": "The roadmap release phases are General Availability and Targeted Release.",
       "status": "supported",
@@ -203,21 +280,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-21T23:02:10.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-21T23:02:10\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
+      "n": 24,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1556096 was published on 2026-11-16.",
+      "claim": "MC1556096 was published on November 16, 2026.",
       "status": "supported",
       "source": "Message Center post MC1556096",
       "quote": "Published 2026-11-16; last updated 2026-11-16",
@@ -225,21 +291,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Scope: Release phase; Open questions",
+      "n": 25,
+      "where": "What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "MC1556096 says Worldwide public preview rollout began in early May 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1556096",
-      "quote": "Public Preview (Worldwide): We began rolling out on early May 2026",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Worldwide public preview rollout is expected to complete by mid-December 2026.",
+      "claim": "The notice says Worldwide public preview began in early May 2026 and is expected to complete by mid-December 2026.",
       "status": "supported",
       "source": "Message Center post MC1556096",
       "quote": "Public Preview (Worldwide): We began rolling out on early May 2026 and expect to complete by mid-December 2026.",
@@ -247,21 +302,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Scope: Clouds",
+      "n": 26,
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "MC1556096 says Worldwide general availability rollout begins in mid-December 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1556096",
-      "quote": "General Availability (Worldwide): We will begin rolling out on mid-December 2026",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "Worldwide general availability rollout is expected to complete by early January 2027.",
+      "claim": "The notice gives Worldwide general availability rollout from mid-December 2026 to expected completion by early January 2027.",
       "status": "supported",
       "source": "Message Center post MC1556096",
       "quote": "General Availability (Worldwide): We will begin rolling out on mid-December 2026 and expect to complete by early January 2027.",
@@ -269,32 +313,43 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Scope: Clouds",
+      "n": 27,
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "MC1556096 says GCC, GCC High and DoD general availability rollout begins in mid-December 2026.",
+      "claim": "The notice gives GCC general availability rollout from mid-December 2026 to expected completion by late January 2027.",
       "status": "supported",
       "source": "Message Center post MC1556096",
-      "quote": "General Availability (GCC): We will begin rolling out on mid-December 2026 ... General Availability (GCC High, DoD): We will begin rolling out on mid-December 2026",
+      "quote": "General Availability (GCC): We will begin rolling out on mid-December 2026 and expect to complete by late January 2027.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Scope: Clouds",
+      "n": 28,
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "GCC, GCC High and DoD general availability rollout is expected to complete by late January 2027.",
+      "claim": "The notice gives GCC High general availability rollout from mid-December 2026 to expected completion by late January 2027.",
       "status": "supported",
       "source": "Message Center post MC1556096",
-      "quote": "General Availability (GCC): ... expect to complete by late January 2027. General Availability (GCC High, DoD): ... expect to complete by late January 2027.",
+      "quote": "General Availability (GCC High, DoD): We will begin rolling out on mid-December 2026 and expect to complete by late January 2027.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 29,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The notice gives DoD general availability rollout from mid-December 2026 to expected completion by late January 2027.",
+      "status": "supported",
+      "source": "Message Center post MC1556096",
+      "quote": "General Availability (GCC High, DoD): We will begin rolling out on mid-December 2026 and expect to complete by late January 2027.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1556096 sets no act-by date.",
+      "claim": "The supplied notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1556096",
       "quote": "Act by: none",
@@ -302,10 +357,21 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Why it matters; Risk assessment; Scope: Not supported; Governance guidance",
+      "n": 31,
+      "where": "controls[0].note; controls[1].note; What's changing; Risk assessment; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "Both cmdlet reference pages warn that the feature is not fully released and the setting has no effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "This feature has not been fully released yet, so the setting will have no effect.",
+      "severity": "minor",
+      "fix": "Keep the attributed reference warning, but add: 'Microsoft's configuration guidance describes enabling the announcements with RecordingAndTranscriptionAudioNotification; it does not repeat the no-effect warning.' Cite https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options#audio-announcements-for-recording-and-transcription. Replace the At rollout bullet about waiting for general availability with: 'Check rollout status and test the pilot: the cmdlet references warn that the setting has no effect while the feature is not fully released, whereas Microsoft's configuration guidance describes enabling it.'"
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment; Scope; Governance guidance",
       "type": "record",
-      "claim": "MC1556096 says compliance recording is not supported with this feature.",
+      "claim": "The notice says compliance recording is not supported with this feature.",
       "status": "supported",
       "source": "Message Center post MC1556096",
       "quote": "Confirmed that compliance recording is not supported with this feature.",
@@ -313,142 +379,32 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "controls[0].api; Governance controls; Governance guidance: At rollout",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity Global -RecordingAndTranscriptionAudioNotification Enabled configures announcements in the Global meeting policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
-      "quote": "### -RecordingAndTranscriptionAudioNotification\nPolicy to control whether audio notifications will be played when recording or transcription starts/stops for applied users/groups. ... **Enabled**: Audio notifications play when recording or transcription starts/stops.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].api; Governance controls; Governance guidance: At rollout",
-      "type": "command",
-      "claim": "Set-CsTeamsCallingPolicy -Identity Global -RecordingAndTranscriptionAudioNotification Enabled configures announcements in the Global calling policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-      "quote": "### -RecordingAndTranscriptionAudioNotification\nPolicy to control whether audio notifications will be played when recording or transcription starts/stops for applied users/groups. ... **Enabled**: Audio notifications play when recording or transcription starts/stops.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[0].ui; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no Teams admin center path for the meeting-policy audio announcement setting at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams \"audio announcements\" \"Teams admin center\" recording transcription. Opened meeting-recording and manage-meeting-recording-options; read recording-transcription-overview and teams-recording-policy search excerpts. Found PowerShell configuration, no UI path for this setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[1].ui; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no Teams admin center path for the calling-policy audio announcement setting at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"audio announcements\" \"recording\" \"Calling policies\" \"notification\" admin center. Opened call-recording-transcription-captions and manage-meeting-recording-options; read settings-policies-reference Voice excerpt. None gives this setting's UI label or path.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[2].ui; Governance controls; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Teams admin center > Meetings > Meeting policies > Group policy assignment > Add is the route to group assignment of a meeting policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-      "quote": "In the left navigation of the Teams admin center, go to **Meetings** > **Meeting policies**. ... **To groups**: Go to the **Group policy assignment** tab, select **Add**, enter the group name, select the policy name, and then select **Apply**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[2].api; Governance controls; Governance guidance: After rollout",
-      "type": "command",
-      "claim": "Grant-CsTeamsMeetingPolicy -Group \"<group ID>\" -PolicyName \"<policy name>\" assigns a meeting policy to a group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-      "quote": "To allow specific groups in your organization to record, run the following commands: ... Assign specific groups the policy.\nGrant-CsTeamsMeetingPolicy -Group \"Group ID\" -PolicyName \"Your Policy Name\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 33,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "RecordingAndTranscriptionAudioNotification accepts Enabled and Disabled to turn announcements on and off.",
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Neither the roadmap description nor the notice says the announcement changes what is recorded or transcribed.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
-      "quote": "**Enabled**: Audio notifications play when recording or transcription starts/stops.\n**Disabled**: Audio notifications do not play when recording or transcription starts/stops.",
+      "source": null,
+      "quote": "Searched: read the supplied roadmap description and MC1556096 for changes to recorded or transcribed content; both describe an announcement, not a change to captured content.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[0].note; controls[1].note; What's changing; Governance guidance; Governance controls",
-      "type": "default",
-      "claim": "Both cmdlet references give Disabled as the parameter's default.",
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Neither the roadmap description nor the notice says the announcement changes recording storage.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-      "quote": "### -RecordingAndTranscriptionAudioNotification ... | Default value: | Disabled |",
+      "source": null,
+      "quote": "Searched: read the supplied roadmap description and MC1556096 for recording-storage changes; neither mentions storage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "controls[0].note; What's changing; Risk assessment; Scope: Calls covered",
-      "type": "applicability",
-      "claim": "The announcement setting applies only to Teams client users in VoIP calls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
-      "quote": "This policy applies only to Teams client users in VoIP calls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[1].note; What's changing; Risk assessment; Scope; Governance controls",
-      "type": "applicability",
-      "claim": "The setting does not control audio announcements for PSTN users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-      "quote": "This policy does not control audio announcements for PSTN users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[1].note; What's changing; Risk assessment; Scope; Governance controls",
-      "type": "applicability",
-      "claim": "The setting does not control announcements for Teams client users in one-to-one Teams-to-PSTN calls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-      "quote": "This policy does not control audio announcements for PSTN users or for Teams client users in one-to-one calls between Teams and PSTN",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "What's changing; Risk assessment; Scope: Calls covered",
-      "type": "default",
-      "claim": "Audio announcements are already enabled by default for PSTN users and one-to-one Teams-to-PSTN calls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-      "quote": "for PSTN users or for Teams client users in one-to-one calls between Teams and PSTN, where audio announcements are enabled by default in both scenarios.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Change & support; Scope: Platforms",
+      "where": "Risk assessment: Change & support; Scope",
       "type": "availability",
-      "claim": "The references list Windows and macOS desktop, web, Microsoft Teams Rooms, Android, iOS and VDI 2.0 as supported clients.",
+      "claim": "The parameter references list Windows and macOS desktop, web, Teams Rooms, Android, iOS and VDI 2.0 as supported clients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
       "quote": "Supported clients include Windows and macOS desktop, web, Microsoft Teams Rooms (MTR), Android, iOS, and VDI 2.0.",
@@ -456,147 +412,180 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Change & support; Scope: Platforms; Governance guidance: Before rollout",
+      "n": 36,
+      "where": "Risk assessment: Change & support; Scope; Governance guidance",
       "type": "availability",
-      "claim": "VDI 1.0 is not supported for hearing these announcements.",
+      "claim": "VDI 1.0 does not support this announcement feature.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
       "quote": "VDI 1.0 is not supported.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[0].note; controls[1].note; What's changing; Risk assessment; Governance guidance; Open questions",
-      "type": "behaviour",
-      "claim": "The cmdlet reference pages warn that the feature is not fully released and the setting has no effect.",
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The notice and cmdlet references state no licence, add-on or meter specific to this announcement setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
-      "quote": "This feature has not been fully released yet, so the setting will have no effect.",
-      "severity": "minor",
-      "fix": "Keep the attributed reference warning, but add: 'Microsoft's configuration guidance also says to set RecordingAndTranscriptionAudioNotification to Enabled to turn on announcements; it does not repeat the no-effect warning.' Cite https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options#audio-announcements-for-recording-and-transcription. Replace the At rollout bullet about waiting for general availability with: 'Check rollout status and test the pilot: the cmdlet references warn that the setting has no effect while the feature is not fully released, whereas Microsoft's configuration guidance describes enabling it.'"
-    },
-    {
-      "n": 42,
-      "where": "Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "The Global meeting policy covers users who have no other policy assignment, while a custom meeting policy can target specific users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-      "quote": "To apply changes to all users in your organization who don't have an existing policy assignment, use the Global policy. To exclude certain users from the global policy, create and assign a custom meeting policy.",
+      "source": null,
+      "quote": "Searched: Teams audio announcements recording transcription license Teams license required user access. Read MC1556096, both cmdlet parameter sections, manage-meeting-recording-options and user-access; no setting-specific licence, add-on or meter found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[2].governs; Governance controls; Governance guidance",
+      "n": 38,
+      "where": "front matter: licensing.model; Cost and licensing; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is unknown because licensing for the announcement setting is not yet published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": "minor",
+      "fix": "Set licensing.model to included and add https://learn.microsoft.com/microsoftteams/user-access to sources. Replace the broad licensing-unknown statements with: 'Except when joining meetings anonymously, users need a Microsoft Teams license to use Teams. Microsoft has not published a licence, add-on or meter specific to this announcement setting.' Narrow licensing.notes and the cost rationale to that setting-specific absence; keep cost low."
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has published no price or consumption rate specific to this announcement setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"audio announcements\" \"recording\" \"transcription\" \"price\" \"meter\". Read results, MC1556096, both parameter sections and manage-meeting-recording-options; no setting-specific price or consumption rate found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance guidance: Before rollout",
       "type": "applicability",
-      "claim": "General meeting-policy group assignment can select which groups receive a policy with audio announcements enabled.",
+      "claim": "The Global meeting policy covers users who do not have another meeting-policy assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+      "quote": "To apply changes to all users in your organization who don't have an existing policy assignment, use the Global policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].governs; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Assigning a custom meeting policy to groups can select which groups receive the enabled announcement setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
       "quote": "To enable announcements for specific users or groups instead, configure custom meeting and calling policies and assign those policies to the users or groups.",
       "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options to sources for the documented connection between audio announcements and custom policy assignment. Keep controls[2]'s existing UI and API documentation links."
+      "fix": "Add https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options to sources and cite its Audio announcements for recording and transcription section for the connection between this setting and custom policy assignment. Keep controls[2]'s existing UI and API documentation links."
+    },
+    {
+      "n": 42,
+      "where": "Why it matters; Governance guidance: Before rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "The meeting-policy and calling-policy announcement settings are configured separately.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity Global -RecordingAndTranscriptionAudioNotification Enabled\nSet-CsTeamsCallingPolicy -Identity Global -RecordingAndTranscriptionAudioNotification Enabled",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options for the separate configuration. Replace 'The meeting policy and calling policy are separate objects, so enabling one does not enable the other' with: 'Configure announcements separately in the meeting policy for meetings and group calls, and in the calling policy for 1:1 VoIP calls.'"
+    },
+    {
+      "n": 43,
+      "where": "controls[0].ui; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented a Teams admin center path for the meeting-policy announcement setting itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams audio announcements recording transcription enable Teams admin center setting meeting calling policy. Read meeting-recording, manage-meeting-recording-options and search results; the feature's configuration uses PowerShell, with no UI path.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 44,
-      "where": "Why it matters; Governance guidance: Before rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "Meeting-policy and calling-policy announcements are configured separately rather than enabling one policy automatically enabling the other.",
+      "where": "controls[0].api; Governance controls; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity Global -RecordingAndTranscriptionAudioNotification Enabled is the documented call to enable the global meeting-policy announcement setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options",
-      "quote": "For example, to enable announcements in the global meeting and calling policies, run:\nSet-CsTeamsMeetingPolicy -Identity Global -RecordingAndTranscriptionAudioNotification Enabled\nSet-CsTeamsCallingPolicy -Identity Global -RecordingAndTranscriptionAudioNotification Enabled",
-      "severity": "minor",
-      "fix": "Cite https://learn.microsoft.com/microsoftteams/manage-meeting-recording-options for the separate meeting-policy and calling-policy configuration. Its guidance assigns meetings and group calls to meeting policy, and 1:1 VoIP calls to calling policy."
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "Set-CsTeamsMeetingPolicy\n[[-Identity] <XdsIdentity>]\n[-RecordingAndTranscriptionAudioNotification <String>]\nEnabled: Audio notifications play when recording or transcription starts/stops.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 45,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "controls[1].ui; Governance controls; Open questions",
       "type": "absence",
-      "claim": "MC1556096 and the two cited cmdlet references state no licence, add-on or meter specifically for this setting.",
+      "claim": "Microsoft has not documented a Teams admin center path for the calling-policy announcement setting itself.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"RecordingAndTranscriptionAudioNotification\" license pricing; \"audio announcements for recording and transcription\" \"license\" \"price\". Read MC1556096, both parameter sections and licence/price matches in both references; none names a licence or meter for this setting.",
+      "quote": "Searched: Teams audio announcements recording transcription enable Teams admin center setting meeting calling policy. Read call-recording-transcription-captions, manage-meeting-recording-options and results; no UI route to the announcement setting found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "front matter: licensing.model; Cost and licensing; Open questions; rationale: cost",
-      "type": "licensing",
-      "claim": "Licensing is unknown because Microsoft has not published licensing for the setting.",
+      "where": "controls[1].api; Governance controls; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Set-CsTeamsCallingPolicy -Identity Global -RecordingAndTranscriptionAudioNotification Enabled is the documented call to enable the global calling-policy announcement setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": "minor",
-      "fix": "Set licensing.model to included and add https://learn.microsoft.com/microsoftteams/user-access to sources. Replace the broad licensing-unknown statements with: 'Teams users need a Microsoft Teams license, except when joining meetings anonymously. Microsoft has not published a licence, add-on or meter specific to this announcement setting.' Keep cost low; narrow the cost rationale's licensing caveat to licensing specific to this setting."
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
+      "quote": "Set-CsTeamsCallingPolicy\n[-Identity] <string>\n[-RecordingAndTranscriptionAudioNotification <String>]\nEnabled: Audio notifications play when recording or transcription starts/stops.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 47,
-      "where": "Cost and licensing; front matter: cost; rationale: cost",
-      "type": "absence",
-      "claim": "No setting-specific price or consumption rate is published at the time of writing, so the known cost assessment concerns administration and communications.",
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Teams admin center > Meetings > Meeting policies > Group policy assignment > Add is the documented route to meeting-policy group assignment.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"RecordingAndTranscriptionAudioNotification\" license pricing; \"audio announcements for recording and transcription\" \"license\" \"price\". Opened both Set-CsTeams references, manage-meeting-recording-options and user-access; read overview excerpts. No setting-specific price or rate found.",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. To groups: Go to the Group policy assignment tab, select Add, enter the group name, select the policy name, and then select Apply.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Neither the roadmap description nor MC1556096 says this setting changes recorded content or recording storage.",
+      "where": "controls[2].api; Governance controls; Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Grant-CsTeamsMeetingPolicy -Group \"<group ID>\" -PolicyName \"<policy name>\" assigns a meeting policy to a group.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"RecordingAndTranscriptionAudioNotification\" \"storage\" \"recorded\" \"actions\". Read the complete roadmap description and MC1556096; both describe announcement policy and neither specifies a change to captured content or storage.",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-recording",
+      "quote": "Assign specific groups the policy.\nGrant-CsTeamsMeetingPolicy -Group \"Group ID\" -PolicyName \"Your Policy Name\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The sources describe no action taken on anyone's behalf beyond the announcement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"RecordingAndTranscriptionAudioNotification\" \"storage\" \"recorded\" \"actions\". Read roadmap, MC1556096, both parameter sections and manage-meeting-recording-options. They describe policy-controlled notifications, not delegated or autonomous actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
       "where": "rationale: risk",
       "type": "behaviour",
       "claim": "The feature adds no new data access.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: \"RecordingAndTranscriptionAudioNotification\" \"data access\" permissions. Read roadmap, MC1556096, both parameter sections and manage-meeting-recording-options; search returned general transcript permissions, not a statement that this feature adds no data access.",
+      "quote": "Searched: \"RecordingAndTranscriptionAudioNotification\" \"data access\" permissions. Read results, roadmap, MC1556096, both parameter sections and manage-meeting-recording-options; none states that this feature adds no new data access.",
       "severity": "minor",
       "fix": "Remove 'and the feature adds no new data access' from the risk rationale. Retain the documented off-by-default basis for the low risk rating."
     },
     {
-      "n": 51,
+      "n": 50,
       "where": "Governance guidance: At rollout; Governance controls",
       "type": "consistency",
-      "claim": "The controls table includes every policy-assignment control recommended in the checklist.",
+      "claim": "Every policy-assignment control recommended by the checklist appears in the controls table.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Checklist: 'Set ... on a pilot meeting policy and calling policy and assign them to a test group.' Table: 'Which groups receive a meeting policy that has the setting enabled'. No calling-policy group-assignment row appears.",
+      "quote": "Checklist: 'Set ... on a pilot meeting policy and calling policy and assign them to a test group.' Table: 'Which groups receive a meeting policy that has the setting enabled'; no calling-policy assignment row.",
       "severity": "minor",
-      "fix": "The checklist's calling-policy group-assignment step has no corresponding table row. Replace the At rollout bullet with: 'Set -RecordingAndTranscriptionAudioNotification Enabled on a pilot meeting policy and calling policy. Assign the pilot meeting policy to a test group.' Do not add a control row."
+      "fix": "The checklist's calling-policy group-assignment step has no corresponding table row. Replace the first At rollout bullet with: 'Set -RecordingAndTranscriptionAudioNotification Enabled on a pilot meeting policy and calling policy. Assign the pilot meeting policy to a test group.' Do not add a control row."
     }
   ],
   "precheck": {
-    "at": "2026-11-24T05:09:13.437Z",
+    "at": "2026-12-07T14:13:39.190Z",
     "summary": {
       "links": 5,
-      "unreachable": 3,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -612,18 +601,18 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -632,46 +621,41 @@
         "side": "api",
         "governs": "Whether an audio announcement plays when recording or transcription starts in meetings",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether an audio announcement plays when recording or transcription starts in calls",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsCallingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which groups receive a meeting policy that has the setting enabled",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Group policy assignment",
           "Add"
         ],
-        "missing": [
-          "Meetings",
-          "Meeting policies",
-          "Group policy assignment",
-          "Add"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which groups receive a meeting policy that has the setting enabled",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-recording",
-        "reachable": false,
+        "reachable": true,
         "token": "Grant-CsTeamsMeetingPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -679,6 +663,12 @@
   "history": [
     {
       "date": "2026-11-17",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

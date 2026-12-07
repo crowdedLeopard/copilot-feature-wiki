@@ -3,7 +3,7 @@
   "roadmapId": 567306,
   "title": "Microsoft Teams: delegators can lock calls and enable a delegate join tone",
   "status": "verified-with-gaps",
-  "date": "2026-11-24",
+  "date": "2026-12-07",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 67,
-    "confirmed": 67,
+    "claims": 65,
+    "confirmed": 65,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 5
   },
-  "summary": "The lock and warning tone descriptions match Microsoft's notice, and the existing delegation controls are documented. Minor corrections should clarify the licensing model, acknowledge conflicting Microsoft guidance, and extend the user configuration path.",
+  "summary": "The briefing's call-lock behaviour, warning tone and rollout details are supported. Minor corrections should identify Teams Phone as the product-level entitlement, complete the delegate configuration route, and acknowledge differences between Microsoft's delegation and calling-policy guides.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "Teams call delegation gains a delegator-controlled active-call lock.",
+      "claim": "Delegators can lock an active call to prevent delegates from joining or resuming it.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Delegators can lock an ongoing call to prevent delegates from joining or resuming the call",
@@ -37,9 +37,20 @@
     },
     {
       "n": 2,
+      "where": "title; summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "Delegators can optionally enable a warning tone heard by every participant when a delegate joins or resumes a call.",
+      "status": "supported",
+      "source": "Message Center post MC1429012",
+      "quote": "When enabled, all call participants will hear an audible notification when a delegate:\n\n- Joins an active call.\n- Resumes a held call.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "A delegator authorizes a delegate to make or receive calls on their behalf.",
+      "claim": "A delegator authorises a delegate to make or receive calls on their behalf.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
       "quote": "In the context of call delegation, a delegator is the user authorizing a delegate to make or receive calls on their behalf.",
@@ -47,150 +58,18 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
-      "type": "record",
-      "claim": "Locking an active call prevents delegates from joining it.",
-      "status": "supported",
-      "source": "Message Center post MC1429012",
-      "quote": "Delegators can lock an active call to prevent delegates from: ... Joining an ongoing active call.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 4,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
-      "type": "record",
-      "claim": "Locking a call prevents delegates from resuming it from hold.",
-      "status": "supported",
-      "source": "Message Center post MC1429012",
-      "quote": "Resuming a call that has been placed on hold.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "title; summary; What's changing; Why it matters",
-      "type": "record",
-      "claim": "Delegators can optionally enable a delegate participation warning tone.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "can optionally enable warning tones that notify participants when a delegate joins or resumes a call.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance; rationale: impact",
-      "type": "record",
-      "claim": "When enabled, the warning tone is heard by all call participants when a delegate joins an active call.",
-      "status": "supported",
-      "source": "Message Center post MC1429012",
-      "quote": "When enabled, all call participants will hear an audible notification when a delegate: ... Joins an active call.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "When enabled, the warning tone is heard by all call participants when a delegate resumes a held call.",
-      "status": "supported",
-      "source": "Message Center post MC1429012",
-      "quote": "When enabled, all call participants will hear an audible notification when a delegate: ... Resumes a held call.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The Lock call control is available from the toolbar during an active call.",
-      "status": "supported",
-      "source": "Message Center post MC1429012",
-      "quote": "During an active call, delegators can use the new Lock call control from the meeting toolbar",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Delegators can lock an active call from the Calls experience.",
-      "status": "supported",
-      "source": "Message Center post MC1429012",
-      "quote": "Delegators can lock an active Teams call directly from the Calls experience",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Delegates continue to see locked calls in their call history.",
-      "status": "supported",
-      "source": "Message Center post MC1429012",
-      "quote": "Delegates will continue to see locked calls in their call history.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Governance guidance",
-      "type": "record",
-      "claim": "Delegates cannot participate in a locked call until the delegator unlocks it.",
-      "status": "supported",
-      "source": "Message Center post MC1429012",
-      "quote": "Delegates will be unable to participate in locked calls until the delegator unlocks the call.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Warning Tone for Delegate Participation is a separate setting in call delegation settings.",
-      "status": "supported",
-      "source": "Message Center post MC1429012",
-      "quote": "A new optional Warning Tone for Delegate Participation setting will be available.Screenshot 3: New call delegation settings allow users to enable an audible notification",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The change is available by default to users with call delegation configured.",
-      "status": "supported",
-      "source": "Message Center post MC1429012",
-      "quote": "This change will be available by default to users with call delegation configured.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Why it matters",
-      "type": "record",
-      "claim": "Existing call delegation workflows are not removed.",
-      "status": "supported",
-      "source": "Message Center post MC1429012",
-      "quote": "No existing call delegation workflows are removed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is August CY2026.",
@@ -201,40 +80,40 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Targeted Release phases.",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 18,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\",\n    \"GCC High\",\n    \"DoD\"\n  ]",
       "severity": "minor",
-      "fix": "Keep the roadmap cloud list. Add to Scope: 'The Teams Calling features page separately lists \"Call settings for secondary ringer, voicemail, and enhanced delegation\" as not yet available in GCC High and DoD, whereas this roadmap item and MC1429012 list those clouds (https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system#availability-in-gcc-high-and-dod-clouds).' Add that URL to sources."
+      "fix": "Keep the roadmap cloud list. Add to Scope: 'The Teams Calling features page separately lists \"Call settings for secondary ringer, voicemail, and enhanced delegation\" as not yet available in GCC High and DoD, whereas this roadmap item and MC1429012 list those clouds.' Cite and add to sources https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system#availability-in-gcc-high-and-dod-clouds."
     },
     {
-      "n": 19,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop and Mac platforms.",
+      "claim": "The roadmap lists Desktop and Mac.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Desktop\", \"Mac\" ]",
+      "quote": "\"platforms\": [\n    \"Desktop\",\n    \"Mac\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 9,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -245,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 10,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-11-04T00:02:09.",
@@ -256,10 +135,87 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 11,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1429012 was last updated on 22 September 2026.",
+      "claim": "The notice describes a Lock call control in the toolbar during an active call.",
+      "status": "supported",
+      "source": "Message Center post MC1429012",
+      "quote": "During an active call, delegators can use the new Lock call control from the meeting toolbar to restrict delegate participation in sensitive conversations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice also describes locking an active call from the Calls experience.",
+      "status": "supported",
+      "source": "Message Center post MC1429012",
+      "quote": "Delegators can lock an active Teams call directly from the Calls experience, preventing delegates from joining or resuming the call until it is unlocked",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Delegates continue to see locked calls in their call history.",
+      "status": "supported",
+      "source": "Message Center post MC1429012",
+      "quote": "Delegates will continue to see locked calls in their call history.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "Delegates cannot participate in locked calls until the delegator unlocks them.",
+      "status": "supported",
+      "source": "Message Center post MC1429012",
+      "quote": "Delegates will be unable to participate in locked calls until the delegator unlocks the call.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice names a separate Warning Tone for Delegate Participation setting in call delegation settings.",
+      "status": "supported",
+      "source": "Message Center post MC1429012",
+      "quote": "A new optional Warning Tone for Delegate Participation setting will be available.Screenshot 3: New call delegation settings allow users to enable an audible notification",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The change is available by default to users with call delegation configured.",
+      "status": "supported",
+      "source": "Message Center post MC1429012",
+      "quote": "This change will be available by default to users with call delegation configured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "Existing call delegation workflows are not removed, so delegation continues when users take no action.",
+      "status": "supported",
+      "source": "Message Center post MC1429012",
+      "quote": "No existing call delegation workflows are removed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied notice was last updated on 22 September 2026.",
       "status": "supported",
       "source": "Message Center post MC1429012",
       "quote": "Updated September 22, 2026: We have updated the timeline.",
@@ -267,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 19,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice gives Worldwide Targeted Release rollout from early to mid-August 2026.",
+      "claim": "The notice gives Worldwide Targeted Release from early August to mid-August 2026.",
       "status": "supported",
       "source": "Message Center post MC1429012",
       "quote": "Targeted Release (Worldwide): We will begin rolling out in early August 2026 and expect to complete by mid-August 2026.",
@@ -278,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 20,
       "where": "What's changing",
       "type": "record",
       "claim": "The notice gives Worldwide General Availability rollout in mid-August 2026.",
@@ -289,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 21,
       "where": "What's changing",
       "type": "record",
       "claim": "The notice gives GCC and GCC High rollout from mid-August to late August 2026.",
@@ -300,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 22,
       "where": "What's changing; Scope",
       "type": "record",
       "claim": "The notice gives DoD rollout from mid-August to the end of October 2026.",
@@ -311,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 23,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice previously targeted mid-September for DoD completion.",
+      "claim": "The previous DoD completion target was mid-September.",
       "status": "supported",
       "source": "Message Center post MC1429012",
       "quote": "expect to complete by end of October 2026 (previously mid-September).",
@@ -322,18 +278,18 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 24,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice lists Teams desktop and Teams web.",
+      "claim": "The notice lists Teams desktop and Teams web as platforms.",
       "status": "supported",
       "source": "Message Center post MC1429012",
-      "quote": "Platforms/Services: ... Teams desktop ... Teams web",
+      "quote": "Platforms/Services:\n\n- Microsoft Teams\n- Teams Calling\n- Teams desktop\n- Teams web",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 25,
       "where": "What's changing",
       "type": "record",
       "claim": "The supplied notice sets no act-by date.",
@@ -344,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 26,
       "where": "summary; What's changing",
       "type": "record",
       "claim": "No immediate administrative action is required.",
@@ -355,21 +311,32 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 27,
       "where": "What's changing; Cost and licensing; Scope",
       "type": "absence",
-      "claim": "The cited Learn delegation guide does not describe the new lock or warning tone.",
+      "claim": "Learn's delegation guide covers the surrounding configuration but does not describe the new lock or warning tone.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams delegated calling Lock call warning admin policy license tone; Warning Tone for Delegate Participation. Opened learn.microsoft.com/microsoftteams/user-call-settings and teams-calling-policy; neither describes these controls.",
+      "quote": "Searched: '567306 Teams delegate lock call warning tone default license' and 'Teams call delegation lock call warning tone delegate participation admin policy'; opened user-call-settings, teams-calling-policy and the delegate PowerShell references; no feature instructions found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; Governance controls; rationale: risk",
-      "type": "record",
-      "claim": "Delegators choose to lock and unlock calls and enable or disable the warning tone.",
+      "n": 28,
+      "where": "controls[2].ui; controls[2].api; summary; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI, policy parameter or API is documented to disable the lock or require the delegate warning tone.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams delegation lock warning tone policy; Teams delegate warning Set-Cs; Graph callDelegationSettings warning tone lock call delegate. Opened user-call-settings, teams-calling-policy, Set-CsTeamsCallingPolicy, Set-CsUserCallingSettings and Graph delegation overview; none found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: defaultState; Why it matters; Governance controls; rationale: risk",
+      "type": "default",
+      "claim": "The lock and warning tone are user-chosen controls, represented as user-opt-in.",
       "status": "supported",
       "source": "Message Center post MC1429012",
       "quote": "Delegators can lock and unlock ongoing calls and can enable or disable the warning tone notification setting for delegate participation.",
@@ -377,26 +344,59 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The controls are user-opt-in rather than automatically restricting existing delegation.",
+      "n": 30,
+      "where": "Risk assessment; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The notice and Learn do not explain how the per-call lock interacts with JoinActiveCalls and PickUpHeldCalls permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams delegation lock warning tone policy; Teams delegate warning Set-Cs. Read MC1429012, user-call-settings and Set-CsUserCallingDelegate; the notice describes locking and the reference describes permissions, without explaining their interaction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Locking calls and changing the warning tone setting are deliberate delegator actions rather than autonomous actions.",
       "status": "supported",
       "source": "Message Center post MC1429012",
-      "quote": "Delegators can lock and unlock ongoing calls and can enable or disable the warning tone notification setting for delegate participation. ... No existing call delegation workflows are removed.",
+      "quote": "Delegators can lock and unlock ongoing calls and can enable or disable the warning tone notification setting for delegate participation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support",
+      "type": "record",
+      "claim": "The notice says the Microsoft Support article about sharing a phone line will be updated for General Availability.",
+      "status": "supported",
+      "source": "Message Center post MC1429012",
+      "quote": "Learn more: Share a phone line with a delegate in Microsoft Teams | Microsoft Support (will be updated for GA rollout)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Learn requires an assigned Teams Phone licence to configure a user's call settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+      "quote": "To set call settings for a user, the user must have an assigned Microsoft Teams Phone license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "controls[2].ui and controls[2].api; summary; Risk assessment; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "No admin UI, calling policy parameter or API is documented to require the lock or tone or prevent their use.",
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The delegation guide says both the delegator and delegate require Teams Phone licences.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams delegation lock warning tone admin Microsoft Teams; Teams delegate call lock warning tone licensing pricing API policy. Opened user-call-settings, teams-calling-policy, Set-CsTeamsCallingPolicy, Set-CsUserCallingDelegate and Graph delegationSettings; no lock/tone control.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+      "quote": "In the example where a manager is delegating calls to an administrative assistant, the manager and administrative assistant must each have a Teams Phone license.",
+      "severity": "minor",
+      "fix": "Add after the licence paragraph: 'The Teams Calling features comparison separately lists \"Member of call group or call delegation\" as available with a Microsoft Teams Enterprise licence alone, whereas the delegation guide says both parties need Teams Phone.' Cite and add to sources https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system#teams-calling-features."
     },
     {
       "n": 35,
@@ -411,78 +411,78 @@
     },
     {
       "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The delegation guide says the delegator and delegate each need a Teams Phone licence.",
+      "claim": "The licensing model is unknown because no licensing specific to the new controls is published.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
-      "quote": "In the example where a manager is delegating calls to an administrative assistant, the manager and administrative assistant must each have a Teams Phone license.",
+      "quote": "Call delegation and is included with Teams Phone.",
       "severity": "minor",
-      "fix": "Add after the licence paragraph: 'The Teams Calling features comparison separately lists \"Member of call group or call delegation\" as available with a Microsoft Teams Enterprise licence alone, whereas the delegation guide says both parties need Teams Phone (https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system#teams-calling-features).' Add the comparison URL to sources."
+      "fix": "Set licensing.model to 'included'. Keep the notes naming Teams Phone and the narrower statement that licensing specific to the lock and warning tone controls has not been published; the standard uses the product-level entitlement for new options within a licensed product."
     },
     {
       "n": 37,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The user must have an assigned Microsoft Teams Phone licence for an administrator to set their call settings.",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published an additional or separate licence requirement specifically for the lock and warning tone.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
-      "quote": "To set call settings for a user, the user must have an assigned Microsoft Teams Phone license.",
+      "source": null,
+      "quote": "Searched: 'Teams Phone delegated calling lock warning tone pricing meter license' and '567306 Teams delegate lock call warning tone default license'. Opened user-call-settings, Teams Calling features and Teams Phone licensing; no lock- or tone-specific licence requirement found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "where": "Cost and licensing: Meter",
       "type": "absence",
-      "claim": "Microsoft has published no licence requirement specific to the lock and warning tone controls.",
+      "claim": "No meter is documented specifically for these two controls.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams delegate call lock warning tone licensing pricing API policy; Teams Phone licensing call delegation Member of call group. Opened user-call-settings, teams-phone-licensing and here-s-what-you-get-with-phone-system; no licence specific to lock/tone.",
+      "quote": "Searched: 'Teams Phone delegated calling lock warning tone pricing meter license'. Opened Teams Phone licensing, Teams Calling features and user-call-settings; none names a meter for locking delegated calls or enabling the participation tone.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is unknown because licensing specific to the new controls is unpublished.",
+      "where": "Cost and licensing: Indirect cost; Governance guidance",
+      "type": "record",
+      "claim": "The notice recommends informing delegation users and updating calling documentation and training materials.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
-      "quote": "Call delegation and is included with Teams Phone.",
-      "severity": "minor",
-      "fix": "Set licensing.model to 'included'. Keep the notes naming Teams Phone and the narrower statement that licensing specific to the lock and warning tone controls has not been published; the standard uses the product-level licence for new options within the licensed product."
+      "source": "Message Center post MC1429012",
+      "quote": "Inform users who utilize delegated calling about the new lock and notification capabilities.\n- Update internal Teams calling documentation and training materials.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 40,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No meter is documented for the lock and warning tone controls.",
+      "where": "Scope: Who is affected; rationale: impact",
+      "type": "record",
+      "claim": "Affected users have call delegation configured, including executives, assistants, managers and support personnel.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams delegate call lock warning tone licensing pricing API policy. Opened user-call-settings, teams-phone-licensing and here-s-what-you-get-with-phone-system. Results about Copilot Credits concern Intelligent call delegation, not these human delegate controls.",
+      "source": "Message Center post MC1429012",
+      "quote": "Users with Microsoft Teams call delegation configured.\n- Executives, administrative assistants, managers, and support personnel who use delegated calling.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Cost and licensing: Indirect cost; Governance guidance",
-      "type": "record",
-      "claim": "The notice recommends briefing users who use delegated calling.",
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "Learn's existing delegation table supports joining active calls on Teams Desktop.",
       "status": "supported",
-      "source": "Message Center post MC1429012",
-      "quote": "Inform users who utilize delegated calling about the new lock and notification capabilities.",
+      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+      "quote": "| Capability | Teams Desktop | Teams Mac App | Teams Web App (Edge) | Teams mobile iOS/Android App | Teams IP phone |\n| Join active calls | Yes | No | Yes | No | Yes |",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Scope: Who is affected",
-      "type": "record",
-      "claim": "The affected users include executives, administrative assistants, managers and support personnel using delegated calling.",
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "Learn's existing delegation table supports joining active calls on the Teams Web App in Edge.",
       "status": "supported",
-      "source": "Message Center post MC1429012",
-      "quote": "Executives, administrative assistants, managers, and support personnel who use delegated calling.",
+      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+      "quote": "| Capability | Teams Desktop | Teams Mac App | Teams Web App (Edge) | Teams mobile iOS/Android App | Teams IP phone |\n| Join active calls | Yes | No | Yes | No | Yes |",
       "severity": null,
       "fix": null
     },
@@ -490,10 +490,10 @@
       "n": 43,
       "where": "Scope: Platforms",
       "type": "availability",
-      "claim": "The Learn delegation table supports joining active calls on Teams Desktop, Teams Web App (Edge) and Teams IP phones.",
+      "claim": "Learn's existing delegation table supports joining active calls on Teams IP phones.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
-      "quote": "| Capability | Teams Desktop | Teams Mac App | Teams Web App (Edge) | Teams mobile iOS/Android App | Teams IP phone | ... | Join active calls | Yes | No | Yes | No | Yes |",
+      "quote": "| Capability | Teams Desktop | Teams Mac App | Teams Web App (Edge) | Teams mobile iOS/Android App | Teams IP phone |\n| Join active calls | Yes | No | Yes | No | Yes |",
       "severity": null,
       "fix": null
     },
@@ -501,10 +501,10 @@
       "n": 44,
       "where": "Scope: Platforms; Open questions",
       "type": "availability",
-      "claim": "The Learn delegation table does not support joining active calls on the Teams Mac App.",
+      "claim": "Learn's existing delegation table does not support joining active calls on the Teams Mac App.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
-      "quote": "| Capability | Teams Desktop | Teams Mac App | Teams Web App (Edge) | Teams mobile iOS/Android App | Teams IP phone | ... | Join active calls | Yes | No | Yes | No | Yes |",
+      "quote": "| Capability | Teams Desktop | Teams Mac App | Teams Web App (Edge) | Teams mobile iOS/Android App | Teams IP phone |\n| Join active calls | Yes | No | Yes | No | Yes |",
       "severity": null,
       "fix": null
     },
@@ -512,10 +512,10 @@
       "n": 45,
       "where": "Scope: Platforms",
       "type": "availability",
-      "claim": "The Learn delegation table does not support joining active calls on the Teams mobile app.",
+      "claim": "Learn's existing delegation table does not support joining active calls on the Teams mobile app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
-      "quote": "| Capability | Teams Desktop | Teams Mac App | Teams Web App (Edge) | Teams mobile iOS/Android App | Teams IP phone | ... | Join active calls | Yes | No | Yes | No | Yes |",
+      "quote": "| Capability | Teams Desktop | Teams Mac App | Teams Web App (Edge) | Teams mobile iOS/Android App | Teams IP phone |\n| Join active calls | Yes | No | Yes | No | Yes |",
       "severity": null,
       "fix": null
     },
@@ -523,10 +523,10 @@
       "n": 46,
       "where": "Scope: Platforms; Open questions",
       "type": "absence",
-      "claim": "Client-specific differences in the lock and warning tone behaviour are not stated.",
+      "claim": "Client-specific differences in the new lock and tone behaviour are not stated in the supplied notice or Learn guidance.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams delegation warning tone default lock JoinActiveCalls PickUpHeldCalls; Teams delegated calling Lock call warning admin policy license tone. Read MC1429012 and user-call-settings: platform lists and general delegation capabilities, but no client-specific lock/tone differences.",
+      "quote": "Searched: '567306 Teams delegate lock call warning tone default license'. Read MC1429012 and user-call-settings: they list platforms or existing delegation capabilities but do not describe client-specific lock or tone behaviour.",
       "severity": null,
       "fix": null
     },
@@ -534,10 +534,10 @@
       "n": 47,
       "where": "Scope: Prerequisites; controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "AllowDelegation enables call delegation generally, rather than individually configuring the lock or tone.",
+      "claim": "AllowDelegation in the calling policy enables call delegation generally rather than individually configuring the new lock or tone.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "Enables the user to configure delegation in the Microsoft Teams client and that inbound calls to be routed to delegates; allows delegates to make outbound calls on behalf of the users for whom they have delegated permissions.",
+      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+      "quote": "You enable delegation by using the TeamsCallingPolicy AllowDelegation setting. You can use Teams admin center or Teams PowerShell.",
       "severity": null,
       "fix": null
     },
@@ -545,7 +545,7 @@
       "n": 48,
       "where": "Scope: Prerequisites; controls[0].note; Governance controls",
       "type": "default",
-      "claim": "The general AllowDelegation setting is on by default.",
+      "claim": "The general delegation policy setting is on by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
       "quote": "You enable delegation by using the TeamsCallingPolicy AllowDelegation setting. You can use Teams admin center or Teams PowerShell. This setting is turned on by default.",
@@ -556,21 +556,21 @@
       "n": 49,
       "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Teams admin center > Voice > Calling policies > policy > Delegation for inbound and outbound calls reaches the delegation setting.",
+      "claim": "Teams admin center > Voice > Calling policies > policy > Delegation for inbound and outbound calls reaches the general delegation setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
-      "quote": "select Voice > Calling policies. ... Choose the policy you would like to update ... Toggle Delegation for inbound and outbound calls on.",
+      "quote": "select Voice > Calling policies.\n2. Choose the policy you would like to update or select Add to create a new policy.\n3. Toggle Delegation for inbound and outbound calls on.",
       "severity": "minor",
-      "fix": "Keep this cited route, but add: 'The Calling policies guide gives an explicit Edit step after selecting an existing policy: Voice > Calling policies > policy > Edit > Delegation for inbound and outbound calls (https://learn.microsoft.com/microsoftteams/teams-calling-policy#edit-a-calling-policy).' Add that URL to sources."
+      "fix": "Keep this cited route, but add: 'The Calling policies guide gives an explicit Edit step after selecting an existing policy: Voice > Calling policies > policy > Edit > Delegation for inbound and outbound calls.' Cite and add to sources https://learn.microsoft.com/microsoftteams/teams-calling-policy#edit-a-calling-policy."
     },
     {
       "n": 50,
       "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "Set-CsTeamsCallingPolicy -Identity <policy> -AllowDelegation $true|$false configures delegation in an existing calling policy.",
+      "claim": "Set-CsTeamsCallingPolicy -Identity <policy> -AllowDelegation $true|$false changes delegation availability in the selected policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "Use this cmdlet to update values in existing Teams Calling Policies. ... [-Identity] <string> ... [-AllowDelegation <boolean>]",
+      "quote": "Set-CsTeamsCallingPolicy\n    [-Identity] <string>\n    [-AllowDelegation <boolean>]\n\nEnables the user to configure delegation in the Microsoft Teams client",
       "severity": null,
       "fix": null
     },
@@ -578,29 +578,29 @@
       "n": 51,
       "where": "controls[1].ui; Governance controls; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Teams admin center > Users > Manage users > user > Voice reaches the user's delegation configuration page.",
+      "claim": "Teams admin center > Users > Manage users > user > Voice reaches the page containing that user's delegation configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
-      "quote": "go to Users > Manage users and select a licensed user. ... go to the Voice tab. ... select Call delegation under Also allow. Then add the appropriate delegates by selecting Add people",
+      "quote": "go to Users > Manage users and select a licensed user.\n6. On the user details page, go to the Voice tab.",
       "severity": "minor",
-      "fix": "Extend controls[1].ui.path and its rendered table path to 'Users > Manage users > user > Voice > Call answering rules > Ring the user's devices > Also allow > Call delegation > Add people', as documented at https://learn.microsoft.com/microsoftteams/user-call-settings#use-the-teams-admin-center. The shorter inventory route in Before rollout can remain."
+      "fix": "Extend controls[1].ui.path and the corresponding rendered table path to 'Users > Manage users > user > Voice > Call answering rules > Ring the user's devices > Also allow > Call delegation > Add people', as documented at https://learn.microsoft.com/microsoftteams/user-call-settings#use-the-teams-admin-center. The shorter inventory route in Before rollout can remain."
     },
     {
       "n": 52,
       "where": "controls[1].api; Governance controls",
       "type": "command",
-      "claim": "Set-CsUserCallingDelegate with Identity, Delegate and the five Boolean permission parameters changes an existing delegate's permissions.",
+      "claim": "Set-CsUserCallingDelegate accepts Identity, Delegate, MakeCalls, ReceiveCalls, ManageSettings, PickUpHeldCalls and JoinActiveCalls with the Boolean permission values printed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingdelegate",
-      "quote": "Set-CsUserCallingDelegate -Identity <String> -Delegate <String> [-MakeCalls <Boolean>] [-ManageSettings <Boolean>] [-ReceiveCalls <Boolean>] [-PickUpHeldCalls <Boolean>] [-JoinActiveCalls <Boolean>]",
+      "quote": "Set-CsUserCallingDelegate\n    -Identity <String>\n    -Delegate <String>\n    [-MakeCalls <Boolean>]\n    [-ManageSettings <Boolean>]\n    [-ReceiveCalls <Boolean>]\n    [-PickUpHeldCalls <Boolean>]\n    [-JoinActiveCalls <Boolean>]",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
+      "where": "controls[1].note; Risk assessment; Governance controls",
       "type": "applicability",
-      "claim": "JoinActiveCalls is a per-delegate permission to join active calls on behalf of the specified user.",
+      "claim": "JoinActiveCalls is a permission for a particular delegate to join active calls for the specified user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingdelegate",
       "quote": "Specifies whether delegate is allowed to join active calls on behalf of the specified user.",
@@ -609,53 +609,75 @@
     },
     {
       "n": 54,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
+      "where": "controls[1].note; Risk assessment; Governance controls",
       "type": "applicability",
-      "claim": "PickUpHeldCalls is a per-delegate permission to pick up calls on behalf of the specified user.",
+      "claim": "PickUpHeldCalls is a per-delegate permission to pick up held calls, rather than a per-call lock or warning-tone setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingdelegate",
-      "quote": "Specifies whether delegate is allowed to pick up calls on behalf of the specified user.",
+      "quote": "### -PickUpHeldCalls\n\nSpecifies whether delegate is allowed to pick up calls on behalf of the specified user.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Risk assessment: Security & identity; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Neither the notice nor Learn explains the interaction between the per-call lock and JoinActiveCalls or PickUpHeldCalls.",
+      "where": "controls[1].api; Governance controls",
+      "type": "behaviour",
+      "claim": "MakeCalls controls whether the delegate can make calls on the specified user's behalf.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams delegation warning tone default lock JoinActiveCalls PickUpHeldCalls. Read MC1429012, user-call-settings, Set-CsUserCallingDelegate and Set-CsTeamsCallingPolicy; no explanation of the lock's interaction with these permissions.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingdelegate",
+      "quote": "Specifies whether delegate is allowed to make calls on behalf of the specified user.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Get-CsUserCallingSettings -Identity <user> displays the user's delegation settings.",
+      "where": "controls[1].api; Governance controls",
+      "type": "behaviour",
+      "claim": "ReceiveCalls controls whether the delegate can receive calls on the specified user's behalf.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
-      "quote": "To display the current call forward and delegation settings for a user, use the Get-CsUserCallingSettings cmdlet ... Get-CsUserCallingSettings -Identity user1@contoso.com",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingdelegate",
+      "quote": "Specifies whether delegate is allowed to receive calls on behalf of the specified user.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Governance guidance: After rollout",
-      "type": "command",
-      "claim": "Remove-CsUserCallingDelegate removes a delegate relationship.",
+      "where": "controls[1].api; Governance controls",
+      "type": "behaviour",
+      "claim": "ManageSettings controls whether the delegate can change the specified user's delegate and calling settings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
-      "quote": "Remove-CsUserCallingDelegate - removes a delegate from a user.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingdelegate",
+      "quote": "Specifies whether delegate is allowed to change the delegate and calling settings for the specified user.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-CsUserCallingSettings -Identity <user> displays that user's delegates and calling settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+      "quote": "Get-CsUserCallingSettings -Identity user1@contoso.com\n\n(Get-CsUserCallingSettings -Identity user1@contoso.com).Delegates",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Remove-CsUserCallingDelegate removes a user's delegate relationship.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+      "quote": "To remove user2 as a delegate for user1, use the Remove-CsUserCallingDelegate cmdlet, as shown in the following example:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
       "where": "Governance guidance: After rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft requires cleanup of a user's delegation relationships in Teams admin center when delegation is turned off to avoid incorrect call routing.",
+      "claim": "When disabling delegation, Microsoft requires cleaning up the user's relationships in Teams admin center to avoid incorrect call routing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
       "quote": "When you turn off delegation for a user, you also need to clean up delegation relationships for that user in the Teams admin center to avoid incorrect call routing.",
@@ -663,57 +685,35 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 61,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft recommends assigning the same calling policy to delegates and delegators.",
+      "claim": "Learn recommends assigning the same calling policy to delegates and delegators.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
-      "quote": "the delegate is bound to the settings configured in their calling policy ... Therefore, it's recommended that delegates and delegators are assigned the same calling policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Risk assessment: Change & support; Governance guidance",
-      "type": "record",
-      "claim": "The notice says the Share a phone line with a delegate support article will be updated for the GA rollout.",
-      "status": "supported",
-      "source": "Message Center post MC1429012",
-      "quote": "Learn more: Share a phone line with a delegate in Microsoft Teams | Microsoft Support (will be updated for GA rollout)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Governance guidance: After rollout; Governance controls",
-      "type": "record",
-      "claim": "The notice recommends reviewing how call delegation is used within the organization.",
-      "status": "supported",
-      "source": "Message Center post MC1429012",
-      "quote": "Review how call delegation is used within your organization.",
+      "quote": "Therefore, it's recommended that delegates and delegators are assigned the same calling policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
-      "where": "Cost and licensing: Indirect cost; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "The notice recommends updating internal Teams calling documentation and training materials.",
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "A delegate is bound to their own calling policy rather than inheriting the delegator's policy permissions.",
       "status": "supported",
-      "source": "Message Center post MC1429012",
-      "quote": "Update internal Teams calling documentation and training materials.",
+      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+      "quote": "the delegate is bound to the settings configured in their calling policy and the permissions of the delegator's calling policy are not transferred to the delegate.",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
-      "where": "Governance guidance: At rollout",
-      "type": "record",
-      "claim": "The notice recommends notifying help desk and support teams about the new experience.",
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "The notice and Learn do not state whether the optional warning tone defaults to off for every user or can be configured per delegate.",
       "status": "supported",
-      "source": "Message Center post MC1429012",
-      "quote": "Notify help desk and support teams of the new user experience to prepare for potential questions.",
+      "source": null,
+      "quote": "Searched: '567306 Teams delegate lock call warning tone default license' and 'Teams delegate warning Set-Cs'. Read MC1429012, user-call-settings, Set-CsUserCallingSettings and Set-CsUserCallingDelegate; optional tone is described, but no tone default or per-delegate tone setting.",
       "severity": null,
       "fix": null
     },
@@ -721,7 +721,7 @@
       "n": 64,
       "where": "Governance guidance: Before rollout",
       "type": "record",
-      "claim": "The notice recommends evaluating whether to recommend the warning tone for confidential or sensitive conversations.",
+      "claim": "Microsoft recommends evaluating whether to recommend the warning tone for confidential or sensitive conversations.",
       "status": "supported",
       "source": "Message Center post MC1429012",
       "quote": "Evaluate whether the delegate participation warning tone should be recommended for users handling confidential or sensitive conversations.",
@@ -730,47 +730,25 @@
     },
     {
       "n": 65,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "The notice calls the warning tone optional but does not state its initial on/off default.",
+      "where": "Cost and licensing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Microsoft recommends notifying help desk and support teams about the new user experience.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Warning Tone for Delegate Participation; lock call delegation default. Read MC1429012: optional setting, no initial tone default. Opened user-call-settings and teams-calling-policy: neither names the tone or its default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the warning tone can be set per delegate.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams delegation warning tone default lock JoinActiveCalls PickUpHeldCalls; Warning Tone for Delegate Participation. Read MC1429012, user-call-settings, Set-CsUserCallingDelegate and Graph delegationSettings: no per-delegate tone setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "A delegate with a different calling policy is bound to their own policy, not the delegator's permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
-      "quote": "the delegate is bound to the settings configured in their calling policy and the permissions of the delegator's calling policy are not transferred to the delegate.",
+      "source": "Message Center post MC1429012",
+      "quote": "Notify help desk and support teams of the new user experience to prepare for potential questions.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-24T05:09:13.883Z",
+    "at": "2026-12-07T14:13:40.319Z",
     "summary": {
       "links": 5,
-      "unreachable": 3,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -786,18 +764,18 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/user-call-settings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingdelegate",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -806,52 +784,44 @@
         "side": "ui",
         "governs": "Whether a user can use call delegation at all",
         "docs": "https://learn.microsoft.com/microsoftteams/user-call-settings",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Voice",
           "Calling policies",
           "Delegation for inbound and outbound calls"
         ],
-        "missing": [
-          "Voice",
-          "Calling policies",
-          "Delegation for inbound and outbound calls"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether a user can use call delegation at all",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsCallingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which delegates a user has, and what each delegate may do (PowerShell)",
         "docs": "https://learn.microsoft.com/microsoftteams/user-call-settings",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Users",
           "Manage users",
           "Voice"
         ],
-        "missing": [
-          "Users",
-          "Manage users",
-          "Voice"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which delegates a user has, and what each delegate may do (PowerShell)",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingdelegate",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsUserCallingDelegate",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -877,6 +847,12 @@
     },
     {
       "date": "2026-11-17",
+      "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
       "status": "verified-with-gaps",
       "version": 3,
       "model": "gpt-6.1-sol"

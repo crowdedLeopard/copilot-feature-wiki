@@ -3,358 +3,99 @@
   "kind": "concept",
   "roadmapId": null,
   "title": "App consent in Microsoft Entra ID: who can let an application reach organisational data?",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-07",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-07",
-    "reasons": [
-      "7 blocking findings (claims 22, 45, 53, 54, 56, 59, 81)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 81,
-    "confirmed": 73,
-    "unconfirmed": 2,
-    "contradicted": 6,
-    "blocker": 7,
+    "claims": 80,
+    "confirmed": 80,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 7
+    "minor": 1
   },
-  "summary": "Hold: the page incorrectly describes licensing as unpublished for user consent settings and the admin consent workflow, and makes unsupported assurances about consent having no meter or charges. It also overstates the role required for application permissions and incorrectly presents consent as necessary for every application's Microsoft Graph access.",
+  "summary": "The consent mechanisms, licensing statements, roles and all twelve control surfaces are supported by Microsoft documentation. The permission-classification tab is a documented choice, not an invented navigation step. Add the Microsoft sources supporting the linked Work IQ and working-hours examples.",
   "claims": [
     {
       "n": 1,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "User consent is configured in Microsoft Entra admin center at Identity > Applications > Enterprise apps > Consent and permissions > User consent settings > User consent for applications.",
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Consent grants an application permission to access a protected resource, such as a mailbox or API data.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
-      "quote": "Browse to Identity > Applications > Enterprise apps > Consent and permissions > User consent settings. Under User consent for applications, select which consent setting you want to configure for all users.",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/user-admin-consent-overview",
+      "quote": "Consent is a process where users can grant permission for an application to access a protected resource.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "PATCH https://graph.microsoft.com/v1.0/policies/authorizationPolicy sets user consent through defaultUserRolePermissions.permissionGrantPoliciesAssigned, including managePermissionGrantsForSelf.microsoft-user-default-low.",
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "An application cannot use its requested permissions until they have been granted.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent?pivots=ms-graph",
-      "quote": "PATCH https://graph.microsoft.com/v1.0/policies/authorizationPolicy\n\n{\n    \"defaultUserRolePermissions\": {\n        \"permissionGrantPoliciesAssigned\": [\n            \"managePermissionGrantsForSelf.microsoft-user-default-low\",",
+      "source": "https://learn.microsoft.com/graph/permissions-overview",
+      "quote": "Similarly, before the Microsoft identity platform can authorize your app to access data through Microsoft Graph, you must grant the app the privileges it needs.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Permission classifications are configured at Entra ID > Enterprise apps > Consent and permissions > Permission classifications in Microsoft Entra admin center.",
+      "where": "What it is: permission table",
+      "type": "behaviour",
+      "claim": "Delegated permissions let the app act as the signed-in user.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-permission-classifications",
-      "quote": "Browse to Entra ID > Enterprise apps > Consent and permissions > Permission classifications.\n3. Choose the tab for the permission classification you'd like to update.\n4. Choose Add permissions to classify another permission.",
-      "severity": "minor",
-      "fix": "The path stops on the correct page. Complete it as 'Entra ID > Enterprise apps > Consent and permissions > Permission classifications > classification tab > Add permissions' in the front matter and rendered table."
+      "source": "https://learn.microsoft.com/graph/permissions-overview",
+      "quote": "These permissions let the application act on behalf of a signed-in user.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 4,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "Add-EntraServicePrincipalDelegatedPermissionClassification -ServicePrincipalId <id> -PermissionId <id> -PermissionName <name> -Classification <ClassificationEnum> creates the delegated permission classification.",
+      "where": "What it is: permission table",
+      "type": "behaviour",
+      "claim": "Application permissions are app roles used by an app acting as itself without a signed-in user.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.entra.applications/add-entraserviceprincipaldelegatedpermissionclassification?view=entra-powershell",
-      "quote": "Add-EntraServicePrincipalDelegatedPermissionClassification\n\n    -ServicePrincipalId <String>\n    -PermissionId <String>\n    -Classification <ClassificationEnum>\n    -PermissionName <String>",
+      "source": "https://learn.microsoft.com/graph/permissions-overview",
+      "quote": "Application permissions, also called app roles, work in the app-only access scenario, without a signed-in user present.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "The admin consent request switch is at Entra ID > Enterprise apps > Consent and permissions > Admin consent settings > Users can request admin consent to apps they are unable to consent to.",
+      "where": "What it is: permission table",
+      "type": "behaviour",
+      "claim": "Users can consent to delegated permissions when the tenant's consent policies allow the application and permissions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow",
-      "quote": "Browse to Entra ID > Enterprise apps > Consent and permissions > Admin consent settings.\n3. Under Admin consent requests, select Yes for Users can request admin consent to apps they are unable to consent to",
-      "severity": "minor",
-      "fix": "Include the omitted section heading: 'Entra ID > Enterprise apps > Consent and permissions > Admin consent settings > Admin consent requests > Users can request admin consent to apps they are unable to consent to'. Update both copies."
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/user-admin-consent-overview",
+      "quote": "User consent by nonadministrators is possible only in organizations where user consent is allowed for the application and for the set of permissions the application requires.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 6,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "Update-MgPolicyAdminConsentRequestPolicy -IsEnabled enables the admin consent request feature.",
+      "where": "What it is: permission table",
+      "type": "behaviour",
+      "claim": "An administrator can consent to delegated permissions for all users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.identity.signins/update-mgpolicyadminconsentrequestpolicy?view=graph-powershell-1.0",
-      "quote": "### -IsEnabled\n\nSpecifies whether the admin consent request feature is enabled or disabled. Required.",
+      "source": "https://learn.microsoft.com/graph/permissions-overview",
+      "quote": "Admins can consent for all users",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "controls[3].ui",
-      "type": "admin-path",
-      "claim": "Reviewers are selected at Entra ID > Enterprise apps > Consent and permissions > Admin consent settings > Who can review admin consent requests.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow",
-      "quote": "Under Admin consent requests, select Yes for Users can request admin consent to apps they are unable to consent to .\n4. Configure the following settings:\n\n    - Who can review admin consent requests",
-      "severity": "minor",
-      "fix": "Include the section heading: 'Entra ID > Enterprise apps > Consent and permissions > Admin consent settings > Admin consent requests > Who can review admin consent requests'. Keep the existing expiry-setting note. Update both copies."
-    },
-    {
-      "n": 8,
-      "where": "controls[3].api",
-      "type": "command",
-      "claim": "Update-MgPolicyAdminConsentRequestPolicy -Reviewers <reviewers> -RequestDurationInDays <days> sets the reviewers and request duration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.identity.signins/update-mgpolicyadminconsentrequestpolicy?view=graph-powershell-1.0",
-      "quote": "[-RequestDurationInDays <int>]\n    [-Reviewers <IMicrosoftGraphAccessReviewReviewerScope[]>]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "controls[4].ui",
-      "type": "admin-path",
-      "claim": "Tenant-wide admin consent is granted at Entra ID > Enterprise apps > All applications > application > Security > Permissions > Grant admin consent.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
-      "quote": "Browse to Entra ID > Enterprise apps > All applications. ... Select Permissions under Security. ... If you agree with the permissions the application requires, select Grant admin consent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "controls[4].api",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants grants tenant-wide delegated permissions with consentType AllPrincipals.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent?pivots=ms-graph",
-      "quote": "POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants\n    \n    Request body\n    {\n       \"clientId\": \"00001111-aaaa-2222-bbbb-3333cccc4444\",\n       \"consentType\": \"AllPrincipals\",",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "controls[5].ui",
-      "type": "admin-path",
-      "claim": "Admin-consented permissions can be revoked at Entra ID > Enterprise apps > All applications > application > Permissions > Admin consent > Revoke permission.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions",
-      "quote": "To revoke permissions in the Admin consent tab:\n\n1. View the list of permissions in the Admin consent tab.\n2. Choose the permission you would like to revoke, then select the ... control for that permission.\n3. Select Revoke permission.",
-      "severity": "minor",
-      "fix": "Complete the route with the target permission and menu: 'Entra ID > Enterprise apps > All applications > application > Permissions > Admin consent > permission > ... > Revoke permission'. Update both copies."
-    },
-    {
-      "n": 12,
-      "where": "controls[5].api",
-      "type": "command",
-      "claim": "DELETE /oAuth2PermissionGrants/{id} deletes a delegated permission grant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/oauth2permissiongrant-delete?view=graph-rest-1.0",
-      "quote": "Delete a delegated permission grant, represented by an oAuth2PermissionGrant object.\n\n## HTTP request\n\n```http\nDELETE /oAuth2PermissionGrants/{id}\n```",
-      "severity": "minor",
-      "fix": "The operation matches the v1.0 reference, but make its version explicit as required by the controls standard: 'DELETE https://graph.microsoft.com/v1.0/oAuth2PermissionGrants/{id}'. Update the front matter and rendered table; the existing docs link remains correct."
-    },
-    {
-      "n": 13,
-      "where": "controls[0].note; Governance controls: Roles",
+      "where": "What it is: permission table",
       "type": "role",
-      "claim": "Programmatic configuration of user consent requires Privileged Role Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent?pivots=ms-graph",
-      "quote": "Use the Graph Explorer to choose which app consent policy governs user consent for applications. You need to sign in as a Privileged Role Administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "Global Administrator is required when configuring user consent in the admin centre.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
-      "quote": "A Global Administrator role is only required when using the Microsoft Entra admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[1].note; Governance controls: Roles",
-      "type": "role",
-      "claim": "Configuring permission classifications requires Application Administrator or Cloud Application Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-permission-classifications",
-      "quote": "One of the following roles: Application Administrator, or Cloud Application Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[1].note; Risks and limits: Classifications are narrow; Open questions",
-      "type": "availability",
-      "claim": "Medium and High permission classifications are in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-permission-classifications",
-      "quote": "Three permission classifications are supported: \"Low,\" \"Medium\" (preview), and \"High\" (preview).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[2].note; Governance controls: Roles",
-      "type": "role",
-      "claim": "Turning on the admin consent workflow requires Global Administrator.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow",
-      "quote": "You must be a Global Administrator to turn on the admin consent workflow.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[2].note; Risks and limits: Reviewer lists lag",
-      "type": "behaviour",
-      "claim": "The workflow can take up to an hour to become enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow",
-      "quote": "Select Save. It can take up to an hour for the workflow to become enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[3].note",
-      "type": "admin-path",
-      "claim": "The request validity setting is labelled Consent request expires after (days).",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow",
-      "quote": "Consent request expires after (days) - Specify how long requests stay valid.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[3].note; Governance controls: Roles; What to check",
-      "type": "role",
-      "claim": "Designating someone a reviewer does not grant the permissions needed to approve the application.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow",
-      "quote": "To approve requests, a reviewer must have the permissions required to grant admin consent for the application requested. Simply designating them as a reviewer doesn't elevate their privileges.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[4].note",
-      "type": "command",
-      "claim": "Application permissions can be granted through appRoleAssignedTo.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent?pivots=ms-graph",
-      "quote": "Grant the application permission (app role) to the principal application by running the following request.\n\n    ```http\n    POST https://graph.microsoft.com/v1.0/servicePrincipals/11112222-bbbb-3333-cccc-4444dddd5555/appRoleAssignedTo",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[4].note",
-      "type": "role",
-      "claim": "Application permissions, without qualification by resource API, need Privileged Role Administrator.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
-      "quote": "Cloud Application Administrator, AI Administrator, or Application Administrator, for granting consent for apps requesting any permission for any API, except Microsoft Graph app roles (application permissions).",
-      "severity": "blocker",
-      "fix": "Replace the note's second sentence with 'Application permissions are granted through appRoleAssignedTo; Microsoft Graph application permissions need Privileged Role Administrator.' Apply it in the front matter and rendered table. The existing Roles paragraph already distinguishes other APIs correctly."
-    },
-    {
-      "n": 23,
-      "where": "controls[5].note; Risks and limits: User grants cannot be revoked in the portal",
-      "type": "behaviour",
-      "claim": "The portal revokes admin-consented grants, but user grants require Microsoft Graph or PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions",
-      "quote": "You can't revoke permissions in the User consent tab using the portal. You can revoke these permissions using Microsoft Graph API calls or PowerShell cmdlets.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[5].note; Risks and limits: Revocation is not instant",
-      "type": "behaviour",
-      "claim": "Deleting a delegated grant leaves existing access tokens valid for their lifetime but prevents new tokens for the deleted grant's delegated permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/oauth2permissiongrant-delete?view=graph-rest-1.0",
-      "quote": "Existing access tokens will continue to be valid for their lifetime, but new access tokens will not be granted for the delegated permissions identified in the deleted oAuth2PermissionGrant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "summary; What it is",
-      "type": "behaviour",
-      "claim": "Consent grants an application permission to access a protected resource, such as mailbox data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/user-admin-consent-overview",
-      "quote": "Consent is a process where users can grant permission for an application to access a protected resource. To indicate the level of access required, an application requests the API permissions it requires.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What it is: opening paragraph",
-      "type": "behaviour",
-      "claim": "The application cannot use its requested permissions before they are granted.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
-      "quote": "Before an application can access your organization's data, a user must grant the application permissions to do so.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What it is: permission comparison",
-      "type": "behaviour",
-      "claim": "Delegated permissions let the application act as the signed-in user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/user-admin-consent-overview",
-      "quote": "A user can authorize an application to access some data at the protected resource, while acting as that user. The permissions that allow this type of access are called \"delegated permissions.\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What it is: permission comparison",
-      "type": "behaviour",
-      "claim": "Users can consent to delegated permissions when tenant policy permits, and administrators can consent for everyone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/permissions-overview",
-      "quote": "Users can consent for their data\nAdmins can consent for all users\n\nUser consent availability also depends on your tenant's app consent policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What it is: permission comparison",
-      "type": "behaviour",
-      "claim": "Application permissions, also called app roles, allow an application to act without a signed-in user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent?pivots=ms-graph",
-      "quote": "After you grant your application access to the resource API, it runs as a background service or daemon without a signed-in user. Application permissions are also known as app roles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What it is: permission comparison",
-      "type": "role",
-      "claim": "Only an administrator can consent to application permissions.",
+      "claim": "Application permissions require administrator consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/permissions-overview",
       "quote": "For apps that access resources and APIs without a signed-in user, an administrator consents to the application permissions when the app is installed in the tenant or through the Microsoft Entra admin center.",
@@ -362,18 +103,18 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 8,
       "where": "What it is: User consent",
       "type": "behaviour",
-      "claim": "User consent is initiated at sign-in and recorded when the user accepts the requested permissions.",
+      "claim": "User consent occurs when a user signs in and accepts the consent prompt.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/user-admin-consent-overview",
-      "quote": "User consent is initiated when a user signs in to an application.\n\nIf users are allowed to consent and they accept the requested permissions, the consent is recorded.",
+      "quote": "User consent is initiated when a user signs in to an application.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 9,
       "where": "What it is: User consent",
       "type": "behaviour",
       "claim": "A user's own consent grant covers that user.",
@@ -384,10 +125,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 10,
       "where": "What it is: Tenant-wide admin consent",
       "type": "behaviour",
-      "claim": "Tenant-wide admin consent grants requested permissions on behalf of the whole organisation.",
+      "claim": "Tenant-wide admin consent grants the requested permissions on behalf of the whole organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
       "quote": "When you grant tenant-wide admin consent to an application, you give the application access to the permissions requested on behalf of the whole organization.",
@@ -395,10 +136,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 11,
       "where": "What it is: Tenant-wide admin consent",
       "type": "behaviour",
-      "claim": "Users are not prompted again for the permissions already covered by tenant-wide admin consent.",
+      "claim": "Users are not prompted again for permissions already granted through tenant-wide admin consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/user-admin-consent-overview",
       "quote": "After an administrator grants admin consent on behalf of the organization, users aren't prompted for consent for that application.",
@@ -406,10 +147,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 12,
       "where": "What it is: Tenant-wide admin consent",
       "type": "behaviour",
-      "claim": "An administrator can use Microsoft Graph to grant delegated consent on behalf of one user.",
+      "claim": "An administrator can grant delegated permissions for a single user through Microsoft Graph.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/user-admin-consent-overview",
       "quote": "Instead of granting consent for an entire organization, an admin can also use the Microsoft Graph API to grant consent to delegated permissions on behalf of a single user.",
@@ -417,21 +158,21 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "summary; What it is: User consent settings; What to check",
+      "n": 13,
+      "where": "summary; What it is: User consent settings",
       "type": "behaviour",
-      "claim": "User consent policies govern whether nonadministrators can consent and the conditions for that consent across the organisation.",
+      "claim": "Administrators use tenant-wide user consent policies to decide whether and under what conditions nonadministrators may consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/user-admin-consent-overview",
-      "quote": "By choosing which application consent policies apply for all users, you can set limits on when users are allowed to grant consent to applications. The consent policies also inform when users are required to request administrator review and approval.",
+      "quote": "By choosing which application consent policies apply for all users, you can set limits on when users are allowed to grant consent to applications.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 14,
       "where": "What it is: User consent settings",
       "type": "behaviour",
-      "claim": "One built-in option disables user consent.",
+      "claim": "One of the three built-in user consent choices disables user consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/user-admin-consent-overview",
       "quote": "You can disable user consent. Users can't grant permissions to applications.",
@@ -439,21 +180,21 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "What it is: User consent settings and Permission classifications; What to check",
+      "n": 15,
+      "where": "What it is: User consent settings",
       "type": "behaviour",
-      "claim": "The restricted built-in option permits consent only for verified-publisher or tenant-registered apps and permissions classified as low impact.",
+      "claim": "The restricted built-in choice allows verified-publisher or tenant-registered apps only for permissions classified as low impact.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent?pivots=ms-graph",
-      "quote": "Allow limited user consent only for apps from verified publishers and apps that are registered in your tenant, and only for permissions that you classify as low impact.",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/user-admin-consent-overview",
+      "quote": "All users can consent only to applications published by a verified publisher and applications that are registered in your tenant. Users can consent only to the permissions classified as low impact.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 16,
       "where": "What it is: User consent settings",
       "type": "behaviour",
-      "claim": "The permissive built-in option allows consent to any app for any permission that does not require admin consent.",
+      "claim": "The third built-in choice allows consent to any app for permissions that do not require admin consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/user-admin-consent-overview",
       "quote": "Users can consent to all applications. This option allows all users to consent to any permissions that don't require admin consent, for any application.",
@@ -461,10 +202,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "What it is: User consent settings; What to check",
+      "n": 17,
+      "where": "What it is: User consent settings",
       "type": "behaviour",
-      "claim": "Custom app consent policies can be created and applied to user consent.",
+      "claim": "Custom app consent policies can govern user consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/user-admin-consent-overview",
       "quote": "These customers can create custom app consent policy and configure those policies to apply to user consent.",
@@ -472,10 +213,21 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "What it is: The admin consent workflow; Governance controls: Interaction",
+      "n": 18,
+      "where": "What it is: Permission classifications",
       "type": "behaviour",
-      "claim": "The workflow lets users request approval when they cannot consent themselves.",
+      "claim": "Permission classifications identify low-impact delegated permissions for the restricted consent option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
+      "quote": "only for permissions that you classify as low impact. (Remember to classify permissions to select which permissions users are allowed to consent to.)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "summary; What it is: The admin consent workflow",
+      "type": "behaviour",
+      "claim": "The admin consent workflow lets users request approval when they cannot consent themselves.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow",
       "quote": "When a user tries to access an application but is unable to provide consent, they can send a request for admin approval.",
@@ -483,10 +235,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 20,
       "where": "What it is: The admin consent workflow",
       "type": "behaviour",
-      "claim": "Workflow requests are sent by email to designated reviewers.",
+      "claim": "Admin consent requests are sent by email to designated reviewers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow",
       "quote": "The request is sent via email to admins who are designated as reviewers.",
@@ -494,7 +246,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 21,
       "where": "What it is: The admin consent workflow",
       "type": "behaviour",
       "claim": "Users see an Approval required window when the workflow is enabled.",
@@ -505,30 +257,30 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "What it is: closing paragraph",
+      "n": 22,
+      "where": "What it is: Teams resource-specific consent",
       "type": "behaviour",
-      "claim": "Teams resource-specific consent is a separate authorisation system from the tenant-wide consent described here.",
+      "claim": "Teams resource-specific consent is a separate authorization system rather than tenant-wide consent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions",
-      "quote": "Examples of various authorization systems at Microsoft include Microsoft Entra built-in roles, Exchange RBAC, and Teams resource-specific consent.",
+      "source": "https://learn.microsoft.com/graph/permissions-overview",
+      "quote": "Through RSC, an authorized user can give an app access to the data of a specific instance of a resource type. They don't need to give app access to every instance of the resource type in the entire tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Why it matters: opening sentence",
-      "type": "applicability",
-      "claim": "Every agent, connector and third-party app calling Microsoft Graph reaches data through a consent grant.",
-      "status": "contradicted",
+      "n": 23,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "App consent is one way, not the only way, to authorize access through Microsoft Graph.",
+      "status": "supported",
       "source": "https://learn.microsoft.com/graph/permissions-overview",
-      "quote": "One way to grant an app the privileges it needs to access and work with your data through Microsoft Graph is by assigning it Microsoft Graph permissions. Another way is through role-based access control (RBAC) systems, like Microsoft Entra RBAC.",
-      "severity": "blocker",
-      "fix": "Replace the opening sentence with 'App consent is one way to authorise an application to reach organisational data through Microsoft Graph.' Cite https://learn.microsoft.com/graph/permissions-overview. The current universal statement also conflicts with the page's later warning about other authorisation routes."
+      "quote": "One way to grant an app the privileges it needs to access and work with your data through Microsoft Graph is by assigning it Microsoft Graph permissions. Another way is through role-based access control (RBAC) systems",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 46,
-      "where": "Why it matters: first paragraph",
+      "n": 24,
+      "where": "Why it matters",
       "type": "default",
       "claim": "Microsoft's default allows all users to consent to permissions that do not require administrator consent.",
       "status": "supported",
@@ -538,21 +290,21 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Why it matters: first paragraph",
+      "n": 25,
+      "where": "Why it matters",
       "type": "behaviour",
       "claim": "A user can, by default, consent to an app accessing their own mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
-      "quote": "For example, by default, a user can consent to allow an app to access their mailbox but can't consent to allow an app unfettered access to read and write to all files in your organization.",
+      "quote": "For example, by default, a user can consent to allow an app to access their mailbox",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Why it matters: first paragraph",
+      "n": 26,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft recommends allowing user consent only for applications from verified publishers.",
+      "claim": "Microsoft recommends allowing user consent only for verified-publisher applications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
       "quote": "we recommend that you allow user consent only for applications that have been published by a verified publisher.",
@@ -560,21 +312,21 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Why it matters: Admin consent",
+      "n": 27,
+      "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft calls admin consent sensitive because it can give the publisher access to significant portions of organisational data.",
+      "claim": "Microsoft calls admin consent sensitive because it can give the publisher access to significant organisational data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
-      "quote": "Granting admin consent on behalf of an organization is a sensitive operation, potentially allowing the application's publisher access to significant portions of your organization's data, or the permission to do highly privileged operations.",
+      "quote": "Granting admin consent on behalf of an organization is a sensitive operation, potentially allowing the application's publisher access to significant portions of your organization's data",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Why it matters: Admin consent",
+      "n": 28,
+      "where": "Why it matters",
       "type": "default",
-      "claim": "Tenant-wide consent allows all users to access the application by default, with user assignment available to restrict sign-in.",
+      "claim": "Tenant-wide admin consent allows all users access by default; requiring user assignment restricts that access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
       "quote": "By default, granting tenant-wide admin consent to an application allows all users to access the application unless otherwise restricted. To restrict which users can sign-in to an application, configure the app to require user assignment",
@@ -582,21 +334,21 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Why it matters: linked SharePoint Tools example",
+      "n": 29,
+      "where": "Why it matters: Work IQ SharePoint Tools example",
       "type": "applicability",
-      "claim": "SharePoint Tools for Work IQ depend on consent grants for requested API scopes.",
+      "claim": "Work IQ SharePoint Tools depend on consented application permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq",
       "quote": "To use the new tools during the preview period, you can either grant consent for the new scopes for your tenant's existing Work IQ CLI application or use a new application registration with the new scopes.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "Add these Microsoft pages to sources for the existing examples: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq ; https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/permissions ; https://learn.microsoft.com/graph/api/workhoursandlocationssetting-get?view=graph-rest-1.0 ."
     },
     {
-      "n": 52,
-      "where": "Why it matters: linked working hours and location example",
+      "n": 30,
+      "where": "Why it matters: working hours and location example",
       "type": "applicability",
-      "claim": "Working hours and location access through Microsoft Graph depends on granted API permissions.",
+      "claim": "Working-hours and location access through Graph depends on permission grants.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/workhoursandlocationssetting-get?view=graph-rest-1.0",
       "quote": "Delegated (work or school account) | MailboxSettings.Read | Calendars.Read, Calendars.ReadWrite, MailboxSettings.ReadWrite",
@@ -604,65 +356,54 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Cost and licensing: opening sentence",
-      "type": "cost",
-      "claim": "Consent has no meter.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Microsoft Entra application consent pricing meter charge consent permissions; Microsoft Entra consent \"no charge\" \"consent\". Opened consent configuration, workflow, grant and https://learn.microsoft.com/entra/fundamentals/licensing; no passage states this blanket no-meter claim.",
-      "severity": "blocker",
-      "fix": "Remove 'Consent has no meter.' The sources checked do not establish this categorical statement."
-    },
-    {
-      "n": 54,
-      "where": "Cost and licensing; Open questions: Entra edition",
-      "type": "absence",
-      "claim": "Licensing for user consent settings is not yet documented.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/entra/fundamentals/configure-security",
-      "quote": "| Check | Minimum required license |\n| User consent settings are restricted | None (included with Microsoft Entra ID) |",
-      "severity": "blocker",
-      "fix": "Remove user consent settings from the undocumented-licensing sentence and the edition question. State 'Microsoft lists restricted user consent settings as requiring no additional licence (included with Microsoft Entra ID).' Cite https://learn.microsoft.com/entra/fundamentals/configure-security#protect-identities-and-secrets."
-    },
-    {
-      "n": 55,
-      "where": "Cost and licensing; Open questions: Entra edition",
-      "type": "absence",
-      "claim": "The consent documentation does not specify an Entra ID edition for permission classifications.",
+      "n": 31,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Restricted user consent settings require no additional licence and are included with Microsoft Entra ID.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Entra permission classifications licensing Free P1 requirement. Opened https://learn.microsoft.com/entra/identity/enterprise-apps/configure-permission-classifications and https://learn.microsoft.com/entra/fundamentals/licensing; neither specifies an edition for classifications.",
+      "source": "https://learn.microsoft.com/entra/fundamentals/configure-security",
+      "quote": "User consent settings are restricted | None (included with Microsoft Entra ID)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Cost and licensing; Open questions: Entra edition",
-      "type": "absence",
-      "claim": "Licensing for the admin consent workflow is not yet documented.",
-      "status": "contradicted",
+      "n": 32,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The admin consent workflow requires no additional licence and is included with Microsoft Entra ID.",
+      "status": "supported",
       "source": "https://learn.microsoft.com/entra/fundamentals/configure-security",
-      "quote": "| Check | Minimum required license |\n| Admin consent workflow is enabled | None (included with Microsoft Entra ID) |",
-      "severity": "blocker",
-      "fix": "Remove the admin consent workflow from the undocumented-licensing sentence and edition question. State 'Microsoft lists the admin consent workflow as requiring no additional licence (included with Microsoft Entra ID).' Cite https://learn.microsoft.com/entra/fundamentals/configure-security#protect-identities-and-secrets. Leave the edition question only about permission classifications."
+      "quote": "Admin consent workflow is enabled | None (included with Microsoft Entra ID)",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 57,
-      "where": "Cost and licensing: audit logs",
+      "n": 33,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "The consent documentation does not state which Microsoft Entra ID edition permission classifications require.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Entra permission classifications licensing edition Free P1 P2'; 'Entra configure-permission-classifications prerequisites licensing'. Opened Configure permission classifications and Microsoft Entra licensing; neither names an edition for permission classifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft Entra audit logs are available with Microsoft Entra ID Free.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/fundamentals/licensing",
-      "quote": "| Capability | Microsoft Entra ID Free | Microsoft Entra ID P1 or P2 / Microsoft Entra Suite |\n| --- | --- | --- |\n| Audit logs | Yes | Yes |",
+      "quote": "Capability | Microsoft Entra ID Free | Microsoft Entra ID P1 or P2 / Microsoft Entra Suite\nAudit logs | Yes | Yes",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Cost and licensing: custom directory roles",
+      "n": 35,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "A Microsoft Entra ID P1 licence is required for every user with a custom role assignment.",
+      "claim": "A custom directory role used to delegate consent requires Entra ID P1 for every user assigned that custom role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/fundamentals/licensing",
       "quote": "Using custom roles require a Microsoft Entra ID P1 license for every user with a custom role assignment.",
@@ -670,54 +411,76 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Cost and licensing: closing sentence",
-      "type": "cost",
-      "claim": "Any charge belongs to the product the app uses, not to consent.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Microsoft Entra application consent pricing meter charge consent permissions; Microsoft Entra consent \"no charge\" \"consent\". Opened https://learn.microsoft.com/entra/fundamentals/licensing and cited consent articles; none states this exclusive allocation of charges.",
-      "severity": "blocker",
-      "fix": "Remove 'Any charge belongs to the product the app uses, not to consent.' Retain the specific documented licensing statements rather than replacing them with a blanket cost assurance."
-    },
-    {
-      "n": 60,
-      "where": "Risks and limits: Changing user consent settings is not retroactive",
+      "n": 36,
+      "where": "Risks and limits: Changing user consent settings",
       "type": "behaviour",
-      "claim": "User consent setting changes affect future consent only and leave existing grants and access unchanged.",
+      "claim": "Changing user consent settings affects only future consent operations.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent?pivots=ms-graph",
-      "quote": "Any updates to user consent settings only affect future consent operations for applications. Existing consent grants remain unchanged, and users continue to have access based on the permissions previously granted.",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
+      "quote": "Any updates to user consent settings only affect future consent operations for applications.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
+      "n": 37,
+      "where": "Risks and limits: Changing user consent settings",
+      "type": "behaviour",
+      "claim": "Existing consent grants and the access based on them remain after user consent settings change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
+      "quote": "Existing consent grants remain unchanged, and users continue to have access based on the permissions previously granted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
       "where": "Risks and limits: Revoking does not block re-consent",
       "type": "behaviour",
-      "claim": "Revocation does not prevent re-consent when the requested permissions and user consent policy still allow it.",
+      "claim": "Revocation does not prevent users from consenting again if consent settings and the application's requests still allow it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions",
-      "quote": "Revoking the current granted permission doesn't stop users from re-consenting to the application's requested permissions.",
+      "quote": "Revoking the current granted permission doesn't stop users from re-consenting to the application's requested permissions. You need to stop the application from requesting the permissions through dynamic consent.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Risks and limits: Programmatic grants skip review",
+      "n": 39,
+      "where": "Risks and limits: User grants; controls[5].note",
       "type": "behaviour",
-      "claim": "Programmatically granted permissions are not subject to review or confirmation.",
+      "claim": "The portal cannot revoke user consent grants; Microsoft Graph or PowerShell can revoke them.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent?pivots=ms-graph",
-      "quote": "Permissions granted programmatically are not subject to review or confirmation.",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions",
+      "quote": "You can't revoke permissions in the User consent tab using the portal. You can revoke these permissions using Microsoft Graph API calls or PowerShell cmdlets.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 40,
+      "where": "Risks and limits: Revocation is not instant; controls[5].note",
+      "type": "behaviour",
+      "claim": "Existing access tokens remain valid for their lifetime after a delegated permission grant is deleted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/oauth2permissiongrant-delete?view=graph-rest-1.0",
+      "quote": "Existing access tokens will continue to be valid for their lifetime",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risks and limits: Revocation is not instant",
+      "type": "behaviour",
+      "claim": "New access tokens are not issued for delegated permissions identified in the deleted grant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/oauth2permissiongrant-delete?view=graph-rest-1.0",
+      "quote": "new access tokens will not be granted for the delegated permissions identified in the deleted oAuth2PermissionGrant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Risks and limits: Programmatic grants skip review",
       "type": "behaviour",
-      "claim": "Programmatic permission grants take effect immediately.",
+      "claim": "Permissions granted programmatically through Graph or PowerShell take effect immediately without review or confirmation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent?pivots=ms-graph",
       "quote": "Permissions granted programmatically are not subject to review or confirmation. They take effect immediately.",
@@ -725,10 +488,10 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 43,
       "where": "Risks and limits: Granting tenant-wide consent",
       "type": "behaviour",
-      "claim": "Granting tenant-wide admin consent may replace or revoke permissions previously granted tenant-wide to that app.",
+      "claim": "Granting tenant-wide consent may replace earlier tenant-wide grants for the same application.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
       "quote": "Granting tenant-wide admin consent may revoke permissions that have already been granted tenant-wide for that application.",
@@ -736,10 +499,10 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 44,
       "where": "Risks and limits: Granting tenant-wide consent",
       "type": "behaviour",
-      "claim": "Granting tenant-wide consent does not affect permissions users granted on their own behalf.",
+      "claim": "Granting tenant-wide consent does not affect grants users made on their own behalf.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
       "quote": "Permissions that users have already granted on their own behalf aren't affected.",
@@ -747,32 +510,43 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 45,
       "where": "Risks and limits: Reviewer lists lag",
       "type": "behaviour",
-      "claim": "A removed reviewer retains the ability to review requests created while they were a reviewer.",
+      "claim": "Removed reviewers retain the ability to review requests made while they were designated reviewers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow",
-      "quote": "a reviewer retains the ability to review requests that were made while they were designated as a reviewer and will receive expiration reminder emails for those requests after they're removed from the reviewers list.",
+      "quote": "a reviewer retains the ability to review requests that were made while they were designated as a reviewer",
       "severity": null,
       "fix": null
     },
     {
-      "n": 67,
+      "n": 46,
       "where": "Risks and limits: Reviewer lists lag",
       "type": "behaviour",
-      "claim": "New reviewers do not receive older requests to act on.",
+      "claim": "New reviewers are not assigned requests created before they became reviewers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow",
-      "quote": "Additionally, new reviewers won't be assigned to requests that were created before they were set as a reviewer.",
+      "quote": "new reviewers won't be assigned to requests that were created before they were set as a reviewer.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 47,
+      "where": "controls[2].note; Risks and limits: Reviewer lists lag",
+      "type": "behaviour",
+      "claim": "Enabling the admin consent workflow can take up to an hour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow",
+      "quote": "It can take up to an hour for the workflow to become enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
       "where": "Risks and limits: Classifications are narrow",
       "type": "behaviour",
-      "claim": "Only delegated permissions that do not require admin consent can be classified.",
+      "claim": "Only delegated permissions that do not require admin consent can currently be classified.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-permission-classifications",
       "quote": "Currently, only delegated permissions that don't require admin consent can be classified.",
@@ -780,21 +554,87 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Risks and limits: Consent is not the only route to data",
-      "type": "behaviour",
-      "claim": "Entra built-in roles, Exchange RBAC and Teams resource-specific consent are other authorisation systems that can grant access.",
+      "n": 49,
+      "where": "controls[1].note; Risks and limits; Open questions",
+      "type": "availability",
+      "claim": "Medium permission classifications are in preview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions",
-      "quote": "Delegated and application permissions aren't the only ways to grant applications and users access to protected resources.\n\nExamples of various authorization systems at Microsoft include Microsoft Entra built-in roles, Exchange RBAC, and Teams resource-specific consent.",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-permission-classifications",
+      "quote": "Three permission classifications are supported: \"Low,\" \"Medium\" (preview), and \"High\" (preview).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
+      "n": 50,
+      "where": "controls[1].note; Risks and limits; Open questions",
+      "type": "availability",
+      "claim": "High permission classifications are in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-permission-classifications",
+      "quote": "Three permission classifications are supported: \"Low,\" \"Medium\" (preview), and \"High\" (preview).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risks and limits: Consent is not the only route",
+      "type": "behaviour",
+      "claim": "Microsoft identifies Entra built-in roles, Exchange RBAC and Teams resource-specific consent as other authorization systems that can grant access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions",
+      "quote": "Examples of various authorization systems at Microsoft include Microsoft Entra built-in roles, Exchange RBAC, and Teams resource-specific consent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Privileged Role Administrator is the documented role for configuring user consent programmatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent?pivots=ms-graph",
+      "quote": "You need to sign in as a Privileged Role Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Privileged Role Administrator can grant tenant-wide consent for any permission on any API.",
+      "claim": "Configuring user consent through the admin centre requires Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
+      "quote": "A Global Administrator role is only required when using the Microsoft Entra admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Permission classifications require Application Administrator or Cloud Application Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-permission-classifications",
+      "quote": "One of the following roles: Application Administrator, or Cloud Application Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Turning on the admin consent workflow requires Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow",
+      "quote": "You must be a Global Administrator to turn on the admin consent workflow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "Privileged Role Administrator can grant tenant-wide consent for any permission for any API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
       "quote": "Privileged Role Administrator, for granting consent for apps requesting any permission, for any API.",
@@ -802,10 +642,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 57,
       "where": "Governance controls: Roles",
       "type": "role",
-      "claim": "Cloud Application Administrator, AI Administrator and Application Administrator can grant consent except for Microsoft Graph application permissions.",
+      "claim": "Cloud Application Administrator, AI Administrator and Application Administrator can grant consent except for Microsoft Graph app roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
       "quote": "Cloud Application Administrator, AI Administrator, or Application Administrator, for granting consent for apps requesting any permission for any API, except Microsoft Graph app roles (application permissions).",
@@ -813,7 +653,18 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 58,
+      "where": "controls[3].note; Governance controls: Roles",
+      "type": "role",
+      "claim": "Reviewer designation does not grant approval privileges; reviewers need permission to grant consent for the requested application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow",
+      "quote": "To approve requests, a reviewer must have the permissions required to grant admin consent for the application requested. Simply designating them as a reviewer doesn't elevate their privileges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
       "where": "Governance controls: Roles",
       "type": "role",
       "claim": "Only Global Administrators can approve workflow requests for Microsoft Graph app roles.",
@@ -824,32 +675,54 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "Governance controls: Interaction",
-      "type": "behaviour",
-      "claim": "Applications requiring user assignment need administrator consent even if the user consent policy would otherwise permit user consent.",
+      "n": 60,
+      "where": "controls[3].note",
+      "type": "admin-path",
+      "claim": "Request expiry is configured through Consent request expires after (days) on the admin consent settings page.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
-      "quote": "Applications that require users to be assigned to the application must have their permissions consented by an administrator, even if the user consent policies for your directory would otherwise allow a user to consent on behalf of themselves.",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow",
+      "quote": "Consent request expires after (days) - Specify how long requests stay valid.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 74,
+      "n": 61,
+      "where": "controls[4].note",
+      "type": "command",
+      "claim": "Application permissions are granted through the appRoleAssignedTo relationship.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent?pivots=ms-graph",
+      "quote": "POST https://graph.microsoft.com/v1.0/servicePrincipals/11112222-bbbb-3333-cccc-4444dddd5555/appRoleAssignedTo",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[4].note",
+      "type": "role",
+      "claim": "The documented API procedure for granting Microsoft Graph application permissions requires at least Privileged Role Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent?pivots=ms-graph",
+      "quote": "You need to sign as at least a Privileged Role Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
       "where": "Governance controls: Watching it",
       "type": "admin-path",
-      "claim": "Resource-application permission audit logs are viewed under Entra ID > Enterprise apps > resource application > Activity > Audit logs.",
+      "claim": "Resource-application permission audit logs are reached through Entra ID > Enterprise apps > resource application > Activity > Audit logs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/app-perms-audit-logs",
-      "quote": "Browse to Entra ID > Enterprise apps.\n3. Search for the resource application that owns the permission.\n\nIn the left-hand navigation underneath Activity, browse to Audit logs.",
+      "quote": "Browse to Entra ID > Enterprise apps.\nSearch for the resource application that owns the permission.\nIn the left-hand navigation underneath Activity, browse to Audit logs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
+      "n": 64,
       "where": "Governance controls: Watching it",
       "type": "role",
-      "claim": "Reports Reader is sufficient to view application permission audit logs.",
+      "claim": "Reports Reader is sufficient to view permission activity logs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/app-perms-audit-logs",
       "quote": "Sign in to the Microsoft Entra admin center with at least a Reports reader role",
@@ -857,79 +730,189 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "Governance controls: Watching it; What to check",
+      "n": 65,
+      "where": "Governance controls: Watching it",
       "type": "behaviour",
-      "claim": "The application permission audit activities include Consent to application for user consent.",
+      "claim": "Consent to application is an audit activity for user consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/app-perms-audit-logs",
-      "quote": "| User grants consent to an application | Core Directory | ApplicationManagement | Consent to application | User context |",
+      "quote": "User grants consent to an application | Core Directory | ApplicationManagement | Consent to application | User context",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: Watching it",
+      "type": "behaviour",
+      "claim": "Add delegated permission grant is an audit activity for granting delegated access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/app-perms-audit-logs",
+      "quote": "Granting delegated access to an app | Core Directory | ApplicationManagement | Add delegated permission grant | User context",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls: Watching it",
+      "type": "behaviour",
+      "claim": "Add app role assignment to the service principal is an audit activity for granting app-only access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/app-perms-audit-logs",
+      "quote": "Granting app-only access to an app | Core Directory | ApplicationManagement | Add app role assignment to the service principal | User context",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls: Interaction",
+      "type": "behaviour",
+      "claim": "Applications requiring user assignment require administrator consent even when the user consent policy would otherwise allow consent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
+      "quote": "Applications that require users to be assigned to the application must have their permissions consented by an administrator, even if the user consent policies for your directory would otherwise allow a user to consent on behalf of themselves.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Tenant-wide user consent settings are at Microsoft Entra admin center > Identity > Applications > Enterprise apps > Consent and permissions > User consent settings > User consent for applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent",
+      "quote": "Browse to Identity > Applications > Enterprise apps > Consent and permissions > User consent settings.\nUnder User consent for applications, select which consent setting you want to configure for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "PATCH https://graph.microsoft.com/v1.0/policies/authorizationPolicy sets user consent through defaultUserRolePermissions.permissionGrantPoliciesAssigned, including managePermissionGrantsForSelf.microsoft-user-default-low.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent?pivots=ms-graph",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/policies/authorizationPolicy\n\"defaultUserRolePermissions\": {\n\"permissionGrantPoliciesAssigned\": [\n\"managePermissionGrantsForSelf.microsoft-user-default-low\",",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Permission classifications are configured at Microsoft Entra admin center > Entra ID > Enterprise apps > Consent and permissions > Permission classifications > classification tab > Add permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-permission-classifications",
+      "quote": "Browse to Entra ID > Enterprise apps > Consent and permissions > Permission classifications.\nChoose the tab for the permission classification you'd like to update.\nChoose Add permissions to classify another permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Add-EntraServicePrincipalDelegatedPermissionClassification accepts ServicePrincipalId, PermissionId, PermissionName and Classification to classify a delegated permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.entra.applications/add-entraserviceprincipaldelegatedpermissionclassification?view=entra-powershell",
+      "quote": "Add-EntraServicePrincipalDelegatedPermissionClassification\n-ServicePrincipalId <String>\n-PermissionId <String>\n-Classification <ClassificationEnum>\n-PermissionName <String>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The workflow request switch is at Microsoft Entra admin center > Entra ID > Enterprise apps > Consent and permissions > Admin consent settings > Admin consent requests > Users can request admin consent to apps they are unable to consent to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow",
+      "quote": "Browse to Entra ID > Enterprise apps > Consent and permissions > Admin consent settings.\nUnder Admin consent requests, select Yes for Users can request admin consent to apps they are unable to consent to",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Update-MgPolicyAdminConsentRequestPolicy -IsEnabled configures whether the tenant's admin consent request workflow is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.identity.signins/update-mgpolicyadminconsentrequestpolicy?view=graph-powershell-1.0",
+      "quote": "Update the properties of an adminConsentRequestPolicy object.\n-IsEnabled\nSpecifies whether the admin consent request feature is enabled or disabled. Required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Workflow reviewers are selected at Microsoft Entra admin center > Entra ID > Enterprise apps > Consent and permissions > Admin consent settings > Admin consent requests > Who can review admin consent requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-admin-consent-workflow",
+      "quote": "Browse to Entra ID > Enterprise apps > Consent and permissions > Admin consent settings.\nUnder Admin consent requests\nWho can review admin consent requests - Select users, groups, or roles that are designated as reviewers for admin consent requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Update-MgPolicyAdminConsentRequestPolicy -Reviewers <reviewers> -RequestDurationInDays <days> configures reviewers and request expiry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.graph.identity.signins/update-mgpolicyadminconsentrequestpolicy?view=graph-powershell-1.0",
+      "quote": "-RequestDurationInDays\nSpecifies the duration the request is active before it automatically expires if no decision is applied.\n-Reviewers\nThe list of reviewers for the admin consent. Required.",
       "severity": null,
       "fix": null
     },
     {
       "n": 77,
-      "where": "Governance controls: Watching it",
-      "type": "behaviour",
-      "claim": "The application permission audit activities include Add delegated permission grant.",
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Tenant-wide admin consent is granted at Microsoft Entra admin center > Entra ID > Enterprise apps > All applications > application > Security > Permissions > Grant admin consent.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/app-perms-audit-logs",
-      "quote": "| Granting delegated access to an app | Core Directory | ApplicationManagement | Add delegated permission grant | User context |",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
+      "quote": "Browse to Entra ID > Enterprise apps > All applications.\nselect the application from the search results.\nSelect Permissions under Security.\nselect Grant admin consent.",
       "severity": null,
       "fix": null
     },
     {
       "n": 78,
-      "where": "Governance controls: Watching it; What to check",
-      "type": "behaviour",
-      "claim": "The application permission audit activities include Add app role assignment to the service principal.",
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants grants tenant-wide delegated permissions when consentType is AllPrincipals.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/app-perms-audit-logs",
-      "quote": "| Granting app-only access to an app | Core Directory | ApplicationManagement | Add app role assignment to the service principal | User context |",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent?pivots=ms-graph",
+      "quote": "POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants\n\"consentType\": \"AllPrincipals\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 79,
-      "where": "What to check: audit-log step",
-      "type": "consistency",
-      "claim": "Every control that What to check asks the reader to review has a controls-table row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "What to check: 'Search the audit log for ... events since the last review.' The controls table has user consent, classifications, workflow, reviewers, granting and revoking, but no audit-log row.",
-      "severity": "minor",
-      "fix": "Remove the final audit-log bullet from What to check; it has no corresponding control row. Keep the documented audit guidance under Governance controls: Watching it. Do not add a control row as part of this correction."
+      "where": "controls[5].ui",
+      "type": "admin-path",
+      "claim": "Admin-consented delegated grants are revoked at Microsoft Entra admin center > Entra ID > Enterprise apps > All applications > application > Permissions > Admin consent > permission > ... > Revoke permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/manage-application-permissions",
+      "quote": "Browse to Entra ID > Enterprise apps > All applications.\nSelect Permissions.\nView the list of permissions in the Admin consent tab.\nChoose the permission you would like to revoke, then select the ... control for that permission.\nSelect Revoke permission.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 80,
-      "where": "What it is: permission comparison; Why it matters: linked examples; sources",
-      "type": "behaviour",
-      "claim": "Microsoft documentation supports the permission-type comparison and the two linked feature examples, but the supporting pages are missing from sources.",
+      "where": "controls[5].api",
+      "type": "command",
+      "claim": "DELETE https://graph.microsoft.com/v1.0/oAuth2PermissionGrants/{id} deletes a delegated permission grant.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/permissions-overview",
-      "quote": "Application permissions, also called app roles, work in the app-only access scenario, without a signed-in user present.",
-      "severity": "minor",
-      "fix": "Add these supporting Microsoft pages to sources: https://learn.microsoft.com/graph/permissions-overview ; https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/sharepoint-iq ; https://learn.microsoft.com/graph/api/workhoursandlocationssetting-get?view=graph-rest-1.0 ."
-    },
-    {
-      "n": 81,
-      "where": "Governance controls: Roles",
-      "type": "role",
-      "claim": "A workflow reviewer must already hold one of the listed built-in administrator roles to approve a request.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent",
-      "quote": "A custom directory role that includes the permission to grant permissions to applications, for the permissions required by the application.",
-      "severity": "blocker",
-      "fix": "Replace 'the reviewer must already hold one of these roles' with 'the reviewer must already have permission to grant admin consent for the requested application'. The workflow documentation requires the applicable consent permissions, and the linked grant-admin-consent prerequisites also allow a suitable custom directory role."
+      "source": "https://learn.microsoft.com/graph/api/oauth2permissiongrant-delete?view=graph-rest-1.0",
+      "quote": "Delete a delegated permission grant, represented by an oAuth2PermissionGrant object.\nDELETE /oAuth2PermissionGrants/{id}",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T10:29:44.192Z",
+    "at": "2026-12-07T14:13:25.770Z",
     "summary": {
-      "links": 14,
+      "links": 16,
       "unreachable": 0,
       "uiPaths": 6,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 6,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -946,17 +929,7 @@
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent?pivots=ms-graph",
-        "ok": true,
-        "status": 200
-      },
-      {
         "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-permission-classifications",
-        "ok": true,
-        "status": 200
-      },
-      {
-        "url": "https://learn.microsoft.com/powershell/module/microsoft.entra.applications/add-entraserviceprincipaldelegatedpermissionclassification?view=entra-powershell",
         "ok": true,
         "status": 200
       },
@@ -976,11 +949,6 @@
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/powershell/module/microsoft.graph.identity.signins/update-mgpolicyadminconsentrequestpolicy?view=graph-powershell-1.0",
-        "ok": true,
-        "status": 200
-      },
-      {
         "url": "https://learn.microsoft.com/graph/api/resources/adminconsentrequestpolicy?view=graph-rest-1.0",
         "ok": true,
         "status": 200
@@ -991,17 +959,42 @@
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/graph/api/oauth2permissiongrant-delete?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
-      },
-      {
         "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/app-perms-audit-logs",
         "ok": true,
         "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/fundamentals/licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/permissions-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/fundamentals/configure-security",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent?pivots=ms-graph",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.entra.applications/add-entraserviceprincipaldelegatedpermissionclassification?view=entra-powershell",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.graph.identity.signins/update-mgpolicyadminconsentrequestpolicy?view=graph-powershell-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/oauth2permissiongrant-delete?view=graph-rest-1.0",
         "ok": true,
         "status": 200
       }
@@ -1042,9 +1035,13 @@
           "Entra ID",
           "Enterprise apps",
           "Consent and permissions",
-          "Permission classifications"
+          "Permission classifications",
+          "classification tab",
+          "Add permissions"
         ],
-        "missing": []
+        "missing": [
+          "classification tab"
+        ]
       },
       {
         "index": 1,
@@ -1066,6 +1063,7 @@
           "Enterprise apps",
           "Consent and permissions",
           "Admin consent settings",
+          "Admin consent requests",
           "Users can request admin consent to apps they are unable to consent to"
         ],
         "missing": []
@@ -1090,6 +1088,7 @@
           "Enterprise apps",
           "Consent and permissions",
           "Admin consent settings",
+          "Admin consent requests",
           "Who can review admin consent requests"
         ],
         "missing": []
@@ -1142,6 +1141,7 @@
           "application",
           "Permissions",
           "Admin consent",
+          "permission",
           "Revoke permission"
         ],
         "missing": []
@@ -1152,11 +1152,18 @@
         "governs": "Revoking delegated permissions already granted to an application",
         "docs": "https://learn.microsoft.com/graph/api/oauth2permissiongrant-delete?view=graph-rest-1.0",
         "reachable": true,
-        "token": "DELETE /oAuth2PermissionGrants/{id}",
+        "token": "/v1.0/oAuth2PermissionGrants",
         "found": true
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-07",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

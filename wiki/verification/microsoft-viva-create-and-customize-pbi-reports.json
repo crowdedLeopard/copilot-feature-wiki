@@ -1,0 +1,868 @@
+{
+  "slug": "microsoft-viva-create-and-customize-pbi-reports",
+  "roadmapId": 566317,
+  "title": "Viva Insights: leaders and analysts customise and save Power BI reports in the web app",
+  "status": "held",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "1 blocking finding (claim 52)"
+    ]
+  },
+  "counts": {
+    "claims": 65,
+    "confirmed": 64,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the briefing says Microsoft has not published an administrator role for managing customisation, but Microsoft's general access-policy documentation explicitly permits Global Administrators. The default, roadmap facts and control routes are supported; a separate Microsoft overview disagrees about which reports can be customised and should be acknowledged.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is September CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-10-26T23:15:50.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-26T23:15:50\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; Scope: Who can customise; rationale: impact",
+      "type": "role",
+      "claim": "Chief Officers can customise supported reports within the tenant-level scope authorised for their role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "| Chief Officer | Tenant-level scope authorized for the role | View supported reports and create, customize, save, and manage owned reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; Scope: Who can customise; rationale: impact",
+      "type": "role",
+      "claim": "Group Managers can customise supported reports within their permitted team or reporting hierarchy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "| Group Manager | Permitted team or reporting hierarchy scope | View and customize supported reports within the permitted scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; Why it matters; Security & identity; Scope; rationale: impact",
+      "type": "role",
+      "claim": "Delegates can create and manage customised reports on behalf of their Chief Officer or Group Manager within that leader's scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "| Delegate | Scope of the Chief Officer or Group Manager who granted delegation | Create, access, and manage customized reports on behalf of the supported leader, without gaining a broader data scope. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Scope: Who can customise; rationale: impact",
+      "type": "role",
+      "claim": "Viva Insights Analysts can use report customisation within their assigned analyst partitions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "| Viva Insights Analyst | Assigned analyst partitions | Use existing Analyst Workbench capabilities. Save reports privately or share them within assigned partitions, consistent with partition permissions. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "Supported report-authoring controls change the reporting period, filters, organisational attributes, visuals and layout inside Viva Insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "| Customize | Opens supported report-authoring controls so you can change the period, filters, organizational attributes, visuals, or layout. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "title; summary; What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "Eligible users can save their own customised report versions in the Viva Insights web app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "For supported reports, eligible users can create, customize, and save report versions directly in Viva Insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: first paragraph; Scope: Which reports; Open questions",
+      "type": "behaviour",
+      "claim": "Supported reports include the Copilot adoption and Copilot Studio agents reports, but not every report supports customisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "Use the steps below to create customized versions of supported reports, such as the Copilot adoption and Copilot Studio agents reports. Not every report supports customization.",
+      "severity": "minor",
+      "fix": "After the examples, add: \"The Reports page lists these as supported, while Microsoft's Copilot Analytics reports overview still says its out-of-the-box reports cannot be customised with unique filters or attributes.\" Cite https://learn.microsoft.com/viva/insights/org-team-insights/copilot-analytics-reports, which states: \"Unlike custom Power BI queries, these reports can't be customized with unique filters or attributes.\""
+    },
+    {
+      "n": 15,
+      "where": "What's changing: first paragraph",
+      "type": "admin-path",
+      "claim": "On the Reports page, the user finds a supported report, selects Create, Customize, Copy or Add, edits it and saves it with a unique name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "1. On the Reports page, find a supported report.\n2. Select **Create**, **Customize**, **Copy**, or **Add**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "Some supported reports allow a reporting period of up to 13 months.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "Some supported reports let you select a reporting period of up to 13 months.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: second paragraph; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The embedded Power BI editor is not the full Power BI Desktop authoring environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "Use the options in the embedded editor to customize the visuals and rearrange the report. The embedded experience is **not** the full Power BI Desktop authoring environment",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "The editor limits users to the fields, metrics, visual types and formatting available in that report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "you can only use fields, metrics, dimensions, visual types, and formatting options available by the report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: second paragraph; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Saving a customised version does not modify its source report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "Creating a customized version does not modify the Microsoft-provided report or a report shared by another user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: second paragraph; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Customised reports owned by Chief Officers and Group Managers are private to the owner and authorised delegates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "Customized reports created by Chief Officers and Group Managers are private by default. They are visible only to the report owner and the owner's authorized delegates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Analysts can save reports privately.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "Analysts retain existing Analyst Workbench capabilities. They can save reports privately or share them within assigned partitions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; controls[1].governs; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Analysts can share customised reports within their assigned partitions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "Viva Insights Analysts can publish or share reports within their assigned partitions, consistent with existing partition permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Report Customization is on by default for eligible users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "No administrative action is required for rollout. The \"Report Customization\" control is enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing: final paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft says rollout requires no administrative action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "No administrative action is required for rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "summary; Why it matters; controls[0].note; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Administrators can enable or disable report customisation at tenant, group or user level through Viva Feature Access Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "Administrators can enable or disable the capability at the tenant, group, or user level through Viva Feature Access Management (VFAM).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; rationale: risk",
+      "type": "applicability",
+      "claim": "Creating or customising a report does not expand access to its data and preserves existing governance boundaries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "Creating or customizing a report does not expand access to its data. Existing governance, security, privacy, role, delegation, partition, and permission controls still apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Filters narrow the population without granting access outside the user's role, delegation or analyst partition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "Filters narrow data; they don't grant access to people or groups outside your role, delegation, or analyst partition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A filtered group below the applicable privacy threshold can produce blank or suppressed results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "Results can be blank or suppressed when a filter produces a group below the applicable privacy threshold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Reports page lists Download Power BI and Download CSV actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "| Download Power BI | Downloads the report as a Power BI file, when supported. |\n| Download CSV | Downloads supported report data as a .csv file. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Available report actions depend on report type, ownership, role, feature policy and data permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "Available actions depend on the report type, ownership, role, feature policy, and data permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Delegation does not create an independent entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "Delegation doesn't create an independent entitlement and can't exceed the delegating user's permitted data scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The report-editing and saving workflow is initiated by the user rather than performed autonomously.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "2. Select **Create**, **Customize**, **Copy**, or **Add**.\n3. Choose the reporting period, if available.\n4. Apply filters and organizational attributes.\n5. Customize supported report visuals, pages, and layout.\n6. Review the customized report and save it with a unique name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft's instructions ask users to confirm that their filter selections do not make a report misleading.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "Confirm that filter selections don't make the report misleading",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.model and notes; rationale: cost",
+      "type": "licensing",
+      "claim": "Customisation is an included option within the already licensed Viva Insights web app, with no published customisation-specific licensing condition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "With the applicable Viva Insights licensing, your company can get manager and leader insights in the Viva Insights web app, and advanced analysis features as an add-on to the licensing agreement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Licence; front matter: licensing.notes",
+      "type": "licensing",
+      "claim": "Applicable Viva Insights licensing provides manager and leader insights in the web app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "With the applicable Viva Insights licensing, your company can get manager and leader insights in the Viva Insights web app",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The environment requirements page describes advanced analysis features as an add-on to the Viva Insights licensing agreement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "and advanced analysis features as an add-on to the licensing agreement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Licence; front matter: licensing.notes",
+      "type": "licensing",
+      "claim": "Microsoft Copilot plans include manager, leader and advanced analysis for employees with an assigned Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "Microsoft Copilot plans also include manager, leader, and advanced analysis for all employees who have an assigned Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Access to advanced analysis and the Microsoft Copilot Dashboard requires at least 50 assigned Viva Insights licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The 50-licence threshold can be met through a combination of Copilot and Viva Insights licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "For example, 30 assigned Microsoft Copilot licenses (which include the Viva Insights service plan) + 20 assigned Viva Insights licenses = 50 assigned Viva Insights licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Licence and Not yet published; front matter: licensing.notes",
+      "type": "absence",
+      "claim": "Microsoft has not published a licensing condition specific to report customisation, and the Reports page names none.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Insights report customization licensing price meter charge; \"report customization\" \"licens\" Viva Insights. Read Reports page and Environment requirements, plus Assign licenses and Power BI report templates search excerpts; no customization-specific licensing condition found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "As of December 2026 Microsoft documents no separate meter or charge for report customisation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Insights report customization licensing price meter charge. Read Reports page, Environment requirements and licensing search results; none publishes a customization-specific meter or separate charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The Viva Insights requirements page directs customers to their Microsoft account team for pricing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "Contact your Microsoft account team for pricing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Roles behind it; controls[1].note",
+      "type": "role",
+      "claim": "The documented Microsoft 365 admin center steps for assigning Insights Analyst are performed by a Microsoft 365 Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "### Assign roles in the Microsoft 365 admin center\n\nThese steps must be performed by the Microsoft 365 Global Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Roles behind it",
+      "type": "role",
+      "claim": "Manager is not technically a role that can be assigned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "Manager isn't technically a role that can be assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Roles behind it",
+      "type": "role",
+      "claim": "An Insights Administrator enables managers' group-insights access through Manager settings in the Viva Insights web app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "The Insights admin can enable them access to their group insights through Manager settings within the Viva Insights web app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Roles behind it",
+      "type": "behaviour",
+      "claim": "Viva Insights represents Chief Officer, Group Manager and delegate assignments through service-managed Entra security groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/entra-groups-roles",
+      "quote": "With this update, Viva Insights now uses Entra security groups to represent those existing role assignments.\n\nGroups are created automatically and only when required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Roles behind it",
+      "type": "behaviour",
+      "claim": "Those service-managed security groups have names beginning with VivaInsights_.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/entra-groups-roles",
+      "quote": "Group names begin with **VivaInsights\\_.**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].ui; Governance controls: first table row",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center route is Settings > Viva > Settings > Manage feature access > Create a policy > app > feature > Access setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "Select the **Settings** tab and select **Manage feature access**.\n3. Select **Create a policy**.\n4. Name the policy and select the app and feature for which you'd like to set the policy.\n5. Select the **Access setting** option",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].api; Governance controls: first table row",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId <featureID> -Name <policy name> -IsFeatureEnabled $false -Everyone creates a tenant-wide policy disabling the selected feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "The policy disables the feature for the specified users and group members. If you want to disable the feature for all users, use the *-Everyone* parameter instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].note; Governance guidance: Before rollout; Open questions",
+      "type": "command",
+      "claim": "Get-VivaModuleFeature -ModuleId VivaInsights lists Viva Insights features and their feature IDs for policy creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "For example, to see which features are supported in Viva Insights, run the following cmdlet:\n\n    ```PowerShell\n    Get-VivaModuleFeature -ModuleId VivaInsights\n    ```\n4. Find the feature that you'd like to create an access policy for and make note of its **featureID**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].note; Governance guidance: Before rollout; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The VFAM feature table does not list Report Customization and Microsoft has not published its feature ID as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Insights Report Customization feature ID admin role Global admin; \"Report Customization\" \"FeatureId\" Viva Insights. Read VFAM feature table, Reports page and Manage access policies; found no Report Customization table entry or published feature ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls: final bullet; Governance guidance: After rollout; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published an administrator role that can manage Report Customization policies.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "The Global admin controls all Viva Goals and Viva Insights. Individual app admins can control Copilot features to which they have access.",
+      "severity": "blocker",
+      "fix": "Replace the claim that no managing admin role is published with: \"Microsoft's general Viva Feature Access Management guidance says the Global admin controls all Viva Insights features; the feature table does not list Report Customization or a feature-specific delegated admin role.\" In Governance guidance and Open questions, narrow the unknown role to \"a feature-specific delegated admin role\". The command reference independently confirms Global Administrators can run Add-VivaModuleFeaturePolicy: https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy."
+    },
+    {
+      "n": 53,
+      "where": "controls[1].ui; Governance controls: second table row",
+      "type": "admin-path",
+      "claim": "Insights Analyst is assigned through Microsoft 365 admin center > Settings > Viva > Viva Insights > Add-on Plan > Insights Analyst > Add users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "Go to the Settings tab and select **Viva**, then **Viva Insights**.\nUnder **Add-on Plan**, select the role you want to assign: **Insights Admin** or **Insights Analyst**.\nSelect **Add users** or **Add groups**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].api and note; Governance controls: second table row",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns an Entra role, with roleDefinitionId identifying the Insights Analyst role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments\n...\n\"roleDefinitionId\": \"<ID of role definition>\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls: first bullet",
+      "type": "applicability",
+      "claim": "The Report Customization policy does not replace roles, delegation, analyst partitions, report permissions or privacy settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "The feature access policy controls whether an otherwise eligible user receives report customization capabilities. It doesn't replace Viva Insights role assignment, delegation, analyst partitions, report permissions, or privacy settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls: first bullet",
+      "type": "applicability",
+      "claim": "Disabling customisation changes the authoring capability rather than removing the user's underlying report-access permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "The feature access policy controls whether an otherwise eligible user receives report customization capabilities. It doesn't replace Viva Insights role assignment, delegation, analyst partitions, report permissions, or privacy settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls: second bullet",
+      "type": "behaviour",
+      "claim": "VFAM applies user or group policies before tenant policies, and tenant policies before defaults.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Policy Scope Levels (Most to Least Restrictive):\n\n    - User or Group Policies\n    - Tenant Policy\n    - Defaults",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls: second bullet",
+      "type": "behaviour",
+      "claim": "Within a VFAM policy scope level, the most restrictive enablement policy wins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "The most restrictive **Policy Scope Level** takes precedence first. Then within a single **Policy Scope Level**, the most restrictive **Enablement Policy** takes precedence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls: second bullet",
+      "type": "behaviour",
+      "claim": "A feature supports a maximum of 10 policies assigned to users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "You can assign a maximum of 10 policies per feature to users and groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: second bullet",
+      "type": "behaviour",
+      "claim": "Each user or group policy can target at most 20 users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "Each policy can be assigned to a maximum of 20 users or groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: second bullet",
+      "type": "behaviour",
+      "claim": "Each feature can also have one additional tenant-wide policy for everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "You can assign one additional policy per feature to the entire tenant by using the *-Everyone* parameter",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft gives a general VFAM policy propagation time of up to 24 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Changes to access policies take effect for the user within 24 hours, unless noted for a specific feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls: final bullet",
+      "type": "behaviour",
+      "claim": "The Reports article asks readers to confirm the exact policy name, precedence, propagation time and required admin role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+      "quote": "Before publishing administration instructions, confirm the exact policy name, policy precedence, propagation time, required admin role, and what happens to previously saved reports when customization is disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: After rollout; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published what happens to previously saved customised reports when Report Customization is disabled.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Insights report customization disabled previously saved reports. Read Reports page and returned customization passages; no saved-report switch-off behavior stated. Behavioral insights disablement results concern a different control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Open questions: unified audit log",
+      "type": "absence",
+      "claim": "The cited Microsoft Purview Viva Insights activities table contains no activity named for customising or saving a report.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Insights audit activities customize save report customization. Read the complete Viva Insights activities table in Audit log activities and searched its text; no customization or saved-report event listed. PublishReport and RemovedPublishedReport concern publishing.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T14:13:31.515Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=566317",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/feature-access-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/manage-access-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/control-access-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/entra-groups-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-log-activities",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether eligible users can customise and save Viva Insights reports (Report Customization policy)",
+        "docs": "https://learn.microsoft.com/viva/control-access-admin-center",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Manage feature access",
+          "Create a policy",
+          "feature",
+          "Access setting"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether eligible users can customise and save Viva Insights reports (Report Customization policy)",
+        "docs": "https://learn.microsoft.com/viva/manage-access-policies",
+        "reachable": true,
+        "token": "Add-VivaModuleFeaturePolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who holds the Insights Analyst role, which customises and shares reports within assigned partitions",
+        "docs": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Viva Insights",
+          "Add-on Plan",
+          "Insights Analyst",
+          "Add users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Who holds the Insights Analyst role, which customises and shares reports within assigned partitions",
+        "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "reachable": true,
+        "token": "/v1.0/roleManagement/directory",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

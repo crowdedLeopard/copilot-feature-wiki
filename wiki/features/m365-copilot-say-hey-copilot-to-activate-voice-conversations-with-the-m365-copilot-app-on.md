@@ -61,15 +61,17 @@ changes:
     note: "Corrected: default state is user opt-in via Listen for \"Hey Copilot\"; Frontier date shown as Microsoft's plan; narrowed the voice-control absence; reported Microsoft's differing statements on unlicensed voice access and 48-hour feedback audio."
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -159,8 +161,8 @@ cost: Low. No meter is documented for voice; web-grounded Copilot Chat is at no 
 impact: Low. Microsoft describes Hey Copilot as an opt-in feature, so only people who turn it on, and colleagues sitting near them, notice it.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / applicability: The Windows page says turning off optional connected experiences disables web grounding for voice and other Copilot experiences, including text, rather than switching off voice chat or the wake word. | Found: web grounding can be disabled if optional connected experiences are turned off ... turning off optional connected experiences will disable web grounding for not only voice, but other Copilot experiences (including text Copilot) as well. | Fix: After the optional-connected-experiences explanation, add: 'Microsoft's optional connected experiences overview says instead that privacy settings do not control whether Copilot references web content and points to a separate web content toggle; the two pages disagree.' Cite https://learn.microsoft.com/microsoft-365-apps/privacy/optional-connected-experiences, which states: 'Your privacy settings don’t control whether Microsoft Copilot can reference web content when responding to your prompts.' | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
+- [supported, minor] Governance controls: optional connected experiences / applicability: The Windows management page says turning off optional connected experiences disables web grounding for voice. | Found: web grounding can be disabled if optional connected experiences are turned off | Fix: After the optional-connected-experiences explanation, add: 'Microsoft's optional connected experiences overview says instead that privacy settings do not control whether Copilot references web content and points to a separate web content toggle; the two pages disagree.' Cite https://learn.microsoft.com/microsoft-365-apps/privacy/optional-connected-experiences, which states: 'Your privacy settings don’t control whether Microsoft Copilot can reference web content when responding to your prompts.' | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
 -->

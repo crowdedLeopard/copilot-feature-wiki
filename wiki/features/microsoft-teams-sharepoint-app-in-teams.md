@@ -40,14 +40,14 @@ sources:
   - title: "Set-CsTeamsMobilityPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmobilitypolicy"
     kind: "learn"
+  - title: "Use app centric management to manage access to apps"
+    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
+    kind: "learn"
   - title: "Whether the SharePoint app in Teams is allowed or blocked for the organisation (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
     kind: "learn"
   - title: "Whether the SharePoint app in Teams is allowed or blocked for the organisation (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    kind: "learn"
-  - title: "Which users and groups can use the SharePoint app in Teams (Everyone, Specific users or groups, No one) (Teams admin center)"
-    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
     kind: "learn"
 videos: []
 related: ["app-management","microsoft-teams-scoped-search-for-sharepoint-app-in-teams-viva-connections","sharepoint-updates-to-sharepoint-home-sites","sharepoint-new-mobile-experience-on-ios-and-android"]
@@ -62,7 +62,7 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Removes the whole app, not only the link behaviour. The roadmap limits the change to users with access to the app."
+    note: "Removes the whole app, not only the link behaviour. Before unified app management migration, allow it here and in Integrated apps (Microsoft 365 admin center); after, either admin centre can manage availability."
   - governs: "Which users and groups can use the SharePoint app in Teams (Everyone, Specific users or groups, No one)"
     scope: "app"
     ui:
@@ -73,7 +73,7 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Changes can take up to 24 hours. -AppAssignmentType also accepts UsersandGroups and Noone."
+    note: "Changes take up to 24 hours; rarely up to six days to reach the client. Before migration to unified app management, also allow in Integrated apps. -AppAssignmentType also accepts UsersandGroups and Noone."
   - governs: "Whether SharePoint page and news links in Teams mobile open in the SharePoint app or the browser"
     scope: "tenant"
     ui: null
@@ -88,19 +88,23 @@ changes:
     note: "New briefing: SharePoint page and news links in Teams mobile open in the SharePoint app in Teams; rolling out, target November CY2026."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 39 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected: app access now notes that, before migration to unified app management, the app must also be allowed under Integrated apps in the Microsoft 365 admin center; availability timing adds the rare six-day delay."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 38
+  claims: 46
+  confirmed: 45
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "0d68e7e5914121c55eeb9553819762e1"
+  attempts: 0
+  hash: "1d60fa29b53c4a71c65f271004a0de9e"
 ---
 
 ## What's changing
@@ -115,7 +119,7 @@ The roadmap item is **Rolling out**, with a target of November CY2026, for Gener
 
 Users who are used to SharePoint news and pages opening in Safari, Chrome or Edge on their phone will now stay inside Teams. That is mostly a convenience, but it moves where people read intranet content and where they look when something does not load, so expect questions to the helpdesk about where the browser went.
 
-If nobody acts, the roadmap's behaviour applies to everyone who has access to the SharePoint app in Teams. Because the roadmap ties the change to that access, the app's availability in the Teams admin center decides who sees it.
+If nobody acts, the roadmap's behaviour applies to everyone who has access to the SharePoint app in Teams. Because the roadmap ties the change to that access, the app's availability decides who sees it. To allow access before migration to unified app management, allow the app in both Teams admin center and Integrated apps in Microsoft 365 admin center. After migration, either admin centre can manage availability.
 
 ## Risk assessment
 
@@ -150,8 +154,8 @@ The roadmap item names no separate licence or charge for this link change, and M
 ## Governance guidance
 
 ### Before rollout
-- Check who has access to the SharePoint app in Teams on its Users and groups tab in the Teams admin center, since the roadmap limits the change to those users.
-- Decide whether the app should be allowed for the whole organisation or only for specific users and groups, and set it with Edit availability.
+- Check who has access to the SharePoint app in Teams on its Users and groups tab in the Teams admin center, since the roadmap limits the change to those users. If your organisation is not migrated to unified app management, check the Integrated apps page in the Microsoft 365 admin center as well.
+- Decide whether the app should be allowed for the whole organisation or only for specific users and groups, and set it with Edit availability. Before migration to unified app management, allow the app in both Teams admin center and Integrated apps in Microsoft 365 admin center.
 - Brief the helpdesk that SharePoint news and page links tapped in Teams on iOS and Android now open inside Teams.
 
 ### At rollout
@@ -169,13 +173,13 @@ The roadmap item names no separate licence or charge for this link change, and M
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the SharePoint app in Teams is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Removes the whole app, not only the link behaviour. The roadmap limits the change to users with access to the app.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users and groups can use the SharePoint app in Teams (Everyone, Specific users or groups, No one)</strong><br><small>App</small><br><small class="controls__note">Changes can take up to 24 hours. -AppAssignmentType also accepts UsersandGroups and Noone.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the SharePoint app in Teams is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Removes the whole app, not only the link behaviour. Before unified app management migration, allow it here and in Integrated apps (Microsoft 365 admin center); after, either admin centre can manage availability.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users and groups can use the SharePoint app in Teams (Everyone, Specific users or groups, No one)</strong><br><small>App</small><br><small class="controls__note">Changes take up to 24 hours; rarely up to six days to reach the client. Before migration to unified app management, also allow in Integrated apps. -AppAssignmentType also accepts UsersandGroups and Noone.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether SharePoint page and news links in Teams mobile open in the SharePoint app or the browser</strong><br><small>Tenant</small><br><small class="controls__note">No setting specific to this change is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Changes to an app's availability can take up to 24 hours to take effect, Microsoft says. Blocking or narrowing the SharePoint app in Teams removes the whole app for those users, not just the link behaviour, so it is a blunt instrument for this change.
+Availability changes take up to 24 hours to take effect; in rare cases, changes can take up to six days to appear in the client. Blocking or narrowing the SharePoint app in Teams removes the whole app for those users, not just the link behaviour, so it is a blunt instrument for this change.
 
 The Teams mobility policy has a LinksInTeams parameter (Set-CsTeamsMobilityPolicy) that controls the availability of browser choice options in Teams Mobile; its reference does not mention the SharePoint app in Teams, so it is not a documented control over this change.
 
@@ -194,10 +198,9 @@ cost: Low. The SharePoint app in Teams comes with Enterprise, Frontline or Acade
 impact: Medium. Teams mobile users who tap SharePoint page or news links in chats and channels see them open inside Teams rather than in their browser.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Governance guidance: Before rollout; controls[0].note; controls[1].note / applicability: Configuring app availability in the Teams admin center is sufficient to decide which users can access the app and receive the change. | Found: If your organization isn't migrated to unified app management, allow apps and Copilot agents in Teams admin center and under the Integrated apps page in Microsoft 365 admin center. | Fix: Qualify the access statement and the Before rollout instruction, and add to the existing control notes: 'To allow access before migration to unified app management, allow the app in both Teams admin center and Integrated apps in Microsoft 365 admin center. After migration, either admin centre can manage availability.' The cited app-centric-management page states both conditions; retain the verified Teams paths and calls. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls / behaviour: Changes to app availability can take up to 24 hours to take effect. | Found: It takes up to 24 hours for the availability changes to take effect. In rare cases, it might take up to six days for the changes to reflect in the client. | Fix: In controls[1].note and the Governance controls timing sentence, use: 'Availability changes take up to 24 hours to take effect; in rare cases, changes can take up to six days to appear in the client.' | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
+- [supported, minor] Open questions: Intune app protection policies / applicability: Intune app protection policies can steer web links from managed apps to a protected browser. | Found: The IT administrator can require all web links in Intune-managed apps to be opened using Microsoft Edge. | Fix: Add https://learn.microsoft.com/intune/app-management/protection/overview to sources for the Intune browser-protection premise; keep the effect on this new in-Teams routing as an open question. | Source: https://learn.microsoft.com/intune/app-management/protection/overview#app-protection-features
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits a change to the default opening behaviour for Teams mobile SharePoint links. | Found: impact: "medium"; rationale: "see them open inside Teams rather than in their browser." The standard defines high impact as "most users, or a change to default behaviour" and medium as "specific roles such as makers, analysts or one business unit". | Fix: Set impact to "high" and replace the impact rationale with "High. The default opening behaviour for SharePoint page and news links changes for Teams mobile users who have access to the SharePoint app in Teams."
 -->

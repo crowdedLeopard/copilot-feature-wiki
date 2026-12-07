@@ -2,83 +2,33 @@
   "slug": "outlook-sort-improvements-to-the-message-list",
   "roadmapId": 564803,
   "title": "Outlook: extra message list column for the Sort By field, and sorting by Flag Due Date",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-07",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-07",
-    "reasons": [
-      "1 blocking finding (claim 16)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 31,
-    "confirmed": 30,
+    "claims": 32,
+    "confirmed": 32,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The roadmap details, licensing statements and absence of an administrator control are supported. The default must be corrected: the cited Outlook release notes say their features roll out automatically, rather than leaving the arrival state unstated.",
+  "summary": "The briefing passes: its scope and dates match the roadmap, and Microsoft documents the additional column and automatic rollout in new Outlook. The licensing statements are supported, and targeted searches found no documented admin control for this change.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
+      "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
-      "claim": "This roadmap change is an Outlook feature.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Outlook\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "title; summary; What's changing; Why it matters; Governance guidance; rationale: impact",
-      "type": "record",
-      "claim": "Sorting by a field other than From, Subject or Date Received adds a column showing that field's value, such as Size.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When sorting on Outlook for Web or Outlook for Windows, if the Sort By field is not one of From, Subject, or Date Received, we will now show an additional column for the Sort By value (e.g., Size).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "title; summary; What's changing; Why it matters; Scope; Governance guidance; rationale: impact",
-      "type": "record",
-      "claim": "The change adds sorting by Flag Due Date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "We will also support sorting by Flag Due Date.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing; Risk assessment: Change & support; Scope: Clients",
-      "type": "record",
-      "claim": "The roadmap description names Outlook on the web and Outlook for Windows.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When sorting on Outlook for Web or Outlook for Windows",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: status; summary; What's changing; Scope: Rollout",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -86,10 +36,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -97,8 +47,8 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is June CY2026.",
       "status": "supported",
@@ -108,29 +58,7 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: platforms; What's changing; Scope: Clients",
-      "type": "record",
-      "claim": "The roadmap platform field lists Desktop.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -141,21 +69,43 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: roadmapModified",
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-10-29T23:01:00.",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-29T23:01:00\"",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Risk assessment: Change & support; Scope: Clients; Open questions",
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap does not distinguish classic Outlook for Windows from new Outlook for Windows.",
+      "claim": "The record lists the Desktop platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This is an Outlook message-list sorting improvement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Outlook: Sort improvements to the message list\", \"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Scope: Clients",
+      "type": "record",
+      "claim": "The roadmap description names Outlook on the web and Outlook for Windows.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When sorting on Outlook for Web or Outlook for Windows",
@@ -163,13 +113,57 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 9,
+      "where": "title; summary; What's changing; Why it matters; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Sorting by a field other than From, Subject or Date Received shows an additional column containing that field's value, such as Size.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "if the Sort By field is not one of From, Subject, or Date Received, we will now show an additional column for the Sort By value (e.g., Size).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Why it matters; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The item adds sorting by Flag Due Date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We will also support sorting by Flag Due Date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Change & support; Scope: Clients; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not specify whether classic Outlook, new Outlook or both Windows clients receive the change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When sorting on Outlook for Web or Outlook for Windows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "What's changing; Open questions",
       "type": "date",
-      "claim": "The new Outlook release notes list a fourth message-list content column when sorting is applied under August 14, 2026.",
+      "claim": "The fourth-content-column release-note entry is dated August 14, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "## August 14, 2026\n\n- You can now open the Go to Folder dialog with Ctrl+Y or from the mailbox context menu.\n- The message list now shows a fourth content column when you apply sorting.",
+      "quote": "## August 14, 2026\n- You can now open the Go to Folder dialog with Ctrl+Y or from the mailbox context menu.\n- The message list now shows a fourth content column when you apply sorting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The new Outlook release notes document a fourth content column when sorting is applied.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "The message list now shows a fourth content column when you apply sorting.",
       "severity": null,
       "fix": null
     },
@@ -177,40 +171,73 @@
       "n": 14,
       "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft does not explicitly identify the August 14 fourth-column entry as roadmap item 564803.",
+      "claim": "The release-note entry is not explicitly tied to this roadmap item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook fourth content column; Outlook sort improvements 564803. Opened Outlook new release notes and Microsoft 365 Copilot release notes; the August entry has no roadmap ID, and the November entry names 564803 without linking it to August 14.",
+      "quote": "Searched: Outlook fourth content column sorting Flag Due Date existing folder sort automatically default; Outlook Sort improvements message list 564803 licensing price meter additional license. Opened release-notes-outlook-new; searched its text for 564803 and fourth.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "The cited new Outlook for Windows release notes do not list sorting by flag due date.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Features in the new Outlook release notes roll out to all versions automatically.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: opened release-notes-outlook-new and searched its full text for sort, flag and due date. Found the fourth column, sorting by message type, folder ordering and rules managing flags, but no flag-due-date sorting entry.",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Version numbers will no longer be included in release notes. Features in these notes roll out to all versions automatically.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "front matter: defaultState",
+      "where": "front matter: defaultState; What's changing",
       "type": "default",
-      "claim": "The arrival state is unknown.",
-      "status": "contradicted",
+      "claim": "The change is on: it reaches its intended users without admin action, with the extra column appearing when applicable sorting is used.",
+      "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "Version numbers will no longer be included in release notes. Features in these notes roll out to all versions automatically.",
-      "severity": "blocker",
-      "fix": "Set defaultState to \"on\". The cited release notes state that their features roll out to all versions automatically and list the fourth-column change. Add: \"The new Outlook release notes say their features roll out to all versions automatically; the extra column appears when the applicable sorting is used.\" Keep the narrower uncertainty about folders already sorted before arrival."
+      "quote": "Features in these notes roll out to all versions automatically.\nThe message list now shows a fourth content column when you apply sorting.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "The cited new Outlook release notes do not list sorting by flag due date as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook fourth content column sorting Flag Due Date existing folder sort automatically default. Opened release-notes-outlook-new and searched the full returned text for flag and sort; no flag-due-date sorting entry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated what happens to folders already sorted by an applicable field before this change arrives.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook fourth content column sorting Flag Due Date existing folder sort automatically default; \"Outlook\" \"fourth content column\" existing sorting folder. Read roadmap and release-notes-outlook-new; results on MAPI folder sorting do not describe this change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].ui and .api; summary; Why it matters; Scope: Roles; Governance controls",
+      "type": "absence",
+      "claim": "No admin-centre setting, mailbox-policy parameter or mailbox-configuration parameter for this message-list sorting and column change is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook message list sorting column admin center policy disable sorting columns; \"Outlook\" \"Flag Due Date\" \"policy\"; \"Set-OwaMailboxPolicy\" \"sort\". Read policy-management, configure-outlook-web-app-mailbox-policy-properties and both cited cmdlet references; searched sort/column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The feature takes Outlook's existing product licensing, represented by the included licensing model.",
+      "claim": "The licensing model is included: this new Outlook display and sort option takes the licensing of its parent product.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "For example, a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps.",
@@ -218,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 21,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Using classic or new Outlook for Windows with a Microsoft 365 organisational email address requires a plan including desktop Microsoft 365 apps.",
+      "claim": "Using classic or new Outlook for Windows with a Microsoft 365 organisational address requires a plan including desktop Microsoft 365 apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -229,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 22,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Business Basic provides the web and mobile versions of Outlook.",
@@ -240,98 +267,43 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 23,
       "where": "Scope: Users",
       "type": "licensing",
-      "claim": "Microsoft 365 Frontline licensees are required to use the web and mobile versions of Outlook.",
+      "claim": "Microsoft's licensing page requires users with Microsoft 365 Frontline licences to use Outlook's web and mobile versions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No licence specific to these sorting improvements is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook Flag Due Date license; Outlook sort improvements message list fourth content column licensing. Opened licensing-options, Outlook new release notes and Copilot release notes; found product-level licensing, not a feature-specific licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The cited Outlook licensing page publishes no meter or separate charge for this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook Flag Due Date license; Outlook sort improvements message list fourth content column licensing. Read licensing-options in full: it specifies product plans and account licensing, with no meter or separate charge for this sorting feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[0] (ui and api); summary; Why it matters; Scope: Roles; Governance controls",
-      "type": "absence",
-      "claim": "No tenant admin UI, mailbox policy parameter or mailbox configuration parameter for message-list sorting fields or columns is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook message list sort admin policy columns; Outlook message list sorting policy Set-OwaMailboxPolicy. Read EAC policy properties and policy-management; searched both cmdlet references and policy mapping for sort, column and message list: no such control.",
+      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook?\nNo.\nUsers with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Why it matters",
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "Microsoft has not stated what happens to a folder already sorted by an affected field before the change arrived.",
+      "claim": "No licence specific to this sorting and column feature is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook Flag Due Date column default sorting existing folder; Outlook Sort By column default 2026. Read roadmap, Outlook new release notes and the Copilot sorting entry; none states how an already-sorted folder transitions at arrival.",
+      "quote": "Searched: Outlook Sort improvements message list 564803 licensing price meter additional license; \"Outlook\" \"Sort By\" \"column\" licensing. Read licensing-options and release-notes-outlook-new; neither names a feature-specific licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes a display and sorting change, not a change to mailbox or folder access or sharing.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The cited Outlook licensing page publishes no meter or separate charge for this feature.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "When sorting on Outlook for Web or Outlook for Windows, if the Sort By field is not one of From, Subject, or Date Received, we will now show an additional column for the Sort By value (e.g., Size). We will also support sorting by Flag Due Date.",
+      "source": null,
+      "quote": "Searched: Outlook Sort improvements message list 564803 licensing price meter additional license. Read licensing-options in full: it describes desktop-app entitlement, multiple accounts and licensing FAQs, not a sorting-feature meter or separate charge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap describes no change to sign-in, permissions or delegation.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When sorting on Outlook for Web or Outlook for Windows, if the Sort By field is not one of From, Subject, or Date Received, we will now show an additional column for the Sort By value (e.g., Size). We will also support sorting by Flag Due Date.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes no action that sets flags, changes flags or moves mail.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When sorting on Outlook for Web or Outlook for Windows, if the Sort By field is not one of From, Subject, or Date Received, we will now show an additional column for the Sort By value (e.g., Size). We will also support sorting by Flag Due Date.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
       "where": "Scope: Clouds; Open questions",
       "type": "availability",
-      "claim": "The new Outlook release notes state that new Outlook for Windows is not currently available in Azure Government.",
+      "claim": "The cited release notes say new Outlook for Windows is currently not available in Azure Government.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
       "quote": "Outlook for Windows (new) is currently not available in Azure Government. Please check the roadmap for any future announcements.",
@@ -339,10 +311,21 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 27,
+      "where": "Governance controls; Scope: Users",
+      "type": "behaviour",
+      "claim": "The displayed sort field depends on the sorting the user chooses in their client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "The message list now shows a fourth content column when you apply sorting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "ConversationSortOrder controls sorting in the reading pane in Conversation view rather than the message-list sort field.",
+      "claim": "ConversationSortOrder controls message sorting in the reading pane in Conversation view, rather than the message-list Sort By field.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps",
       "quote": "The ConversationSortOrder parameter specifies the sorting of messages in the reading pane in Conversation view for the user in Outlook on the web.",
@@ -350,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 29,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "ShowConversationAsTree applies to sorting messages within an expanded conversation.",
+      "claim": "ShowConversationAsTree applies to messages in an expanded conversation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps",
       "quote": "The ShowConversationAsTree parameter specifies how to sort messages in the list view in an expanded conversation for the user in Outlook on the web.",
@@ -361,19 +344,41 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No Message Center post was supplied with this verification task.",
+      "n": 30,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes display and sorting changes, not changes to mailbox or folder access.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: supplied task, roadmap record, writer output and complete pre-check file for a supplied Message Center post; none contains a post or message_center_post evidence block.",
+      "source": "roadmap record",
+      "quote": "When sorting on Outlook for Web or Outlook for Windows, if the Sort By field is not one of From, Subject, or Date Received, we will now show an additional column for the Sort By value (e.g., Size). We will also support sorting by Flag Due Date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no sign-in, permissions or delegation changes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When sorting on Outlook for Web or Outlook for Windows, if the Sort By field is not one of From, Subject, or Date Received, we will now show an additional column for the Sort By value (e.g., Size). We will also support sorting by Flag Due Date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no action that changes flags or moves mail.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When sorting on Outlook for Web or Outlook for Windows, if the Sort By field is not one of From, Subject, or Date Received, we will now show an additional column for the Sort By value (e.g., Size). We will also support sorting by Flag Due Date.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T10:29:50.566Z",
+    "at": "2026-12-07T14:13:34.592Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -423,5 +428,12 @@
     "controlChecks": [],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-07",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }
