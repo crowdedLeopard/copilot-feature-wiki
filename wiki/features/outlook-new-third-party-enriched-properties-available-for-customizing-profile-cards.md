@@ -55,7 +55,7 @@ sources:
   - title: "profileCardProperty resource type"
     url: "https://learn.microsoft.com/graph/api/resources/profilecardproperty"
     kind: "learn"
-  - title: "Which Microsoft Entra ID custom extension attributes show on profile cards (Microsoft Graph)"
+  - title: "Add or remove custom attributes on a profile card using the profile card API"
     url: "https://learn.microsoft.com/graph/add-properties-profilecard"
     kind: "learn"
   - title: "Which source wins when several supply the same profile property (Microsoft Graph)"
@@ -93,7 +93,7 @@ controls:
       kind: "graph"
       call: "PATCH /v1.0/admin/people/profilePropertySettings/{profilePropertySettingId}"
       docs: "https://learn.microsoft.com/graph/api/profilepropertysetting-update"
-    note: "The request body sets prioritizedSourceUrls. By default Microsoft Entra data takes precedence over Organizational Data Service."
+    note: "The request body sets prioritizedSourceUrls. By default Microsoft Entra data takes precedence over Organizational Data Service. In the opened table, use the arrows to reorder sources."
   - governs: "Which people data connectors feed HR data into Microsoft 365 profiles"
     scope: "tenant"
     ui:
@@ -114,24 +114,28 @@ changes:
     note: "New briefing: the five HR properties, their admin centre switch, the data sources behind them and the precedence and connector controls."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 69 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected after the independent check: replaced an unsupported claim about past practice, narrowed the attribute open question to Employee number, reworded the note on source precedence and removed a checklist step with no matching control."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 64
-  unconfirmed: 2
-  contradicted: 3
-  attempts: 1
-  hash: "bd8d082245b02e8645d35fdb6b6063c7"
+  claims: 73
+  confirmed: 73
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "b9534990dde317d8872bf16437f424cb"
 ---
 
 ## What's changing
 
-Administrators can add five more HR properties to Microsoft 365 profile cards: **Division**, **Role**, **Employee number**, **Employee type** and **Cost center**. Microsoft's page on [customising profile cards](https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards) lists them as optional properties alongside User principal name, Alias, Fax and the address fields. They are hidden by default, and an administrator shows or hides each one in the Microsoft 365 admin center under **Settings > Org settings > People settings > Profile card > Contact info**. A change can take up to 24 hours to reach the cards.
+Administrators can add five more HR properties to Microsoft 365 profile cards: **Division**, **Role**, **Employee number**, **Employee type** and **Cost center**. Microsoft's page on [customising profile cards](https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards) lists them as optional properties alongside User principal name, Alias, Fax and the address fields. They are hidden by default, and an administrator shows or hides each one in the Microsoft 365 admin center under **Settings > Org settings > Services > People settings > Profile card > Contact info**. A change can take up to 24 hours to reach the cards.
 
 The values come from the Microsoft 365 profile, which Microsoft says can be populated from Microsoft Entra ID, Organizational data in Microsoft 365, Microsoft 365 Copilot connectors for people data and user-provided details. The roadmap item describes this as ingesting the properties "from external sources like HR systems". The Microsoft 365 Organizational Data Service attribute reference maps its reserved attributes `Microsoft_CostCenter`, `Microsoft_Division`, `Microsoft_EmploymentType` and `Microsoft_EmployeeID` to fields of the Microsoft 365 user profile.
 
@@ -141,7 +145,7 @@ The roadmap item is marked Launched, with a target of January CY2026, for genera
 
 ## Why it matters
 
-Many organisations have shown cost centre or employee type on profile cards by copying HR data into a Microsoft Entra ID extension attribute and exposing it through the profile card API. These built-in properties give the same result from a switch in the admin centre, fed by the organisation's HR data path, so the decision moves from "how do we get this onto the card" to "should everyone see it". Microsoft's own page on custom attributes warns that profile card attributes are added for all users and asks for precautions against exposing sensitive data; employee type and cost centre are the kind of data some HR and works council agreements restrict.
+Microsoft documents exposing an Entra extension attribute on profile cards with the display name Cost center through the [profile card API](https://learn.microsoft.com/graph/add-properties-profilecard). These built-in properties give the same result from a switch in the admin centre, fed by the organisation's HR data path, so the decision moves from "how do we get this onto the card" to "should everyone see it". Microsoft's own page on custom attributes warns that profile card attributes are added for all users and asks for precautions against exposing sensitive data; employee type and cost centre are the kind of data some HR and works council agreements restrict.
 
 If nobody acts, the five properties stay hidden on profile cards. That does not mean the data is unused: Microsoft states that hiding a property does not delete the underlying data from Microsoft 365 profiles or stop it appearing in other Microsoft 365 experiences, and that people data brought in through a Copilot connector is visible to all users in the tenant by default. The decision about what HR data enters the profile matters more than the profile card switch.
 
@@ -157,7 +161,7 @@ If nobody acts, the five properties stay hidden on profile cards. That does not 
 - Microsoft states that Copilot connectors for people data comply with Microsoft Purview Information Barriers.
 
 **Autonomy & actions**
-- No change: the feature displays profile data and takes no actions.
+- The documented change is the display of additional profile properties.
 
 **Change & support**
 - Where several sources supply the same property, profile source precedence decides which value shows. By default Microsoft Entra data takes precedence over Organizational Data Service, so an HR import can appear to have no effect until precedence is changed.
@@ -184,7 +188,6 @@ If nobody acts, the five properties stay hidden on profile cards. That does not 
 ### Before rollout
 - Agree with HR, privacy and any works council which of Division, Role, Employee number, Employee type and Cost center every colleague may see on profile cards.
 - Confirm where each value will come from: an Organizational Data Service import or a people data connector, and which source wins under data prioritisation in Organizational Data Service.
-- List the tenant's existing profile card properties with the profile card API and note any extension attribute already labelled as cost centre or division, so you can decide whether to keep it beside the new property.
 
 ### At rollout
 - Turn on only the agreed properties at Settings > Org settings > Services > People settings > Profile card > Contact info, signed in as a People Administrator.
@@ -204,18 +207,18 @@ If nobody acts, the five properties stay hidden on profile cards. That does not 
 <tbody>
 <tr><td data-label="Control"><strong>Whether Division, Role, Employee number, Employee type and Cost center show on profile cards</strong><br><small>Tenant</small><br><small class="controls__note">Hidden by default. Global Administrator or People Administrator. Hiding removes a property from cards only, not from the profile.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Services › People settings › Profile card › Contact info <a href="https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which Microsoft Entra ID custom extension attributes show on profile cards</strong><br><small>Tenant</small><br><small class="controls__note">Existing control for CustomAttribute1 to CustomAttribute15 and some Entra attributes; does not cover the five new properties. The request body sets directoryPropertyName and isVisible.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/admin/people/profileCardProperties</code> <a href="https://learn.microsoft.com/graph/add-properties-profilecard" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which source wins when several supply the same profile property</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets prioritizedSourceUrls. By default Microsoft Entra data takes precedence over Organizational Data Service.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Data management › Microsoft 365 Organizational Data Service › Settings › Data prioritization › Edit data prioritization <a href="https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/admin/people/profilePropertySettings/{profilePropertySettingId}</code> <a href="https://learn.microsoft.com/graph/api/profilepropertysetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which source wins when several supply the same profile property</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets prioritizedSourceUrls. By default Microsoft Entra data takes precedence over Organizational Data Service. In the opened table, use the arrows to reorder sources.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Data management › Microsoft 365 Organizational Data Service › Settings › Data prioritization › Edit data prioritization <a href="https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/admin/people/profilePropertySettings/{profilePropertySettingId}</code> <a href="https://learn.microsoft.com/graph/api/profilepropertysetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which people data connectors feed HR data into Microsoft 365 profiles</strong><br><small>Tenant</small><br><small class="controls__note">Removes the connector; Microsoft says deletion can take time to apply everywhere.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connector › Delete <a href="https://learn.microsoft.com/graph/peopleconnectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>DELETE /v1.0/external/connections/{connectionsId}</code> <a href="https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-The profile card switch decides display only. Microsoft states that hiding a property does not delete the data from Microsoft 365 profiles or stop it appearing in other Microsoft 365 experiences, so the import and connector rows are the controls over what data is held at all.
+The profile card switch decides display only. Hiding a property does not delete the data from Microsoft 365 profiles or stop it appearing in other Microsoft 365 experiences. Source precedence changes which value is returned when sources disagree; it does not remove the underlying profile data.
 
 The profile card settings need Global Administrator or People Administrator; the Learn page for data precedence in Organizational Data Service says it applies to Microsoft 365 Global Administrator, while the Graph reference names People Administrator as the least privileged role for updating precedence. Microsoft Learn documents no Microsoft Graph or PowerShell operation for showing the five new properties at the time of writing (December 2026): the profile card API accepts only the listed Entra ID attributes and CustomAttribute1 to CustomAttribute15. See [User profiles](/concepts/user-profiles/), [Microsoft 365 Organizational Data Service](/concepts/organizational-data-service/) and [Copilot connectors](/concepts/copilot-connectors/).
 
 ## Open questions
 
-- Which source attributes populate **Role** and **Employee number** on the card? The Organizational Data Service attribute reference maps cost centre, division, employment type and employee ID, but does not name Role or Employee number. Watch the [attribute reference](https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/orgdata-attributes).
+- Which source attribute populates **Employee number** on the card? The Organizational Data Service reference maps `Microsoft_EmployeeID` to positions->positionDetail->employeeid, but does not explicitly identify the card label Employee number. Watch the [attribute reference](https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/orgdata-attributes).
 - Do the properties appear in the Contact Information section, as the roadmap item says, or the Profile tab, as the Learn page says?
 - Does "Outlook for Windows" on the Learn page include classic Outlook, given that the Graph profile card customisation page says its customisations do not apply to Win32 apps?
 - Will the Microsoft Graph profileCardProperty API gain these five properties so the setting can be scripted? Watch the profileCardProperty reference.
@@ -227,15 +230,8 @@ cost: Low. The profile card settings page names admin roles and no licence; the 
 impact: Low. Nothing changes on profile cards until an administrator shows a property; after that, users who open profile cards in Outlook, Teams and the other listed apps see the extra fields.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: opening sentence / behaviour: Many organizations have previously displayed cost centre or employee type by copying HR data to Entra extension attributes. | Found: Searched: organizations used profile cards cost center employee type extension attributes history; profile card customization organizations previously extension attributes employee type cost centre. Read add-properties-profilecard: a Cost center example, not evidence of widespread past use. | Fix: Replace the opening sentence with: 'Microsoft documents exposing an Entra extension attribute on profile cards with the display name Cost center through the profile card API.' Cite https://learn.microsoft.com/graph/add-properties-profilecard.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no actions. | Found: Searched: profile card optional properties displays data actions automation. Read customize-profile-cards and the roadmap description; they document display changes but do not state the blanket no-actions assertion. | Fix: Replace 'No change: the feature displays profile data and takes no actions' with 'The documented change is the display of additional profile properties.'
-- [contradicted, blocker] Open questions: attribute mapping / absence: The Organizational Data Service attribute reference does not name Role. | Found: Microsoft_JobDiscipline | positions -> positionDetail -> role | FunctionType | Fix: Remove Role from this absence: replace the first Open questions bullet with 'Which source attribute populates Employee number on the card? The Organizational Data Service reference maps Microsoft_EmployeeID to positions->positionDetail->employeeid, but does not explicitly identify the card label Employee number.' Keep its existing attribute-reference link. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/orgdata-attributes
-- [contradicted, blocker] Governance controls: paragraph after table / applicability: The import and connector rows are controls over what profile data is held at all. | Found: The data precedence you assign only impacts the returned value in Microsoft 365 services and non-Microsoft services when there are different values for the same attribute from different sources. | Fix: Replace the paragraph after the table with: 'The profile card switch decides display only. Hiding a property does not delete the data from Microsoft 365 profiles or stop it appearing in other Microsoft 365 experiences. Source precedence changes which value is returned when sources disagree; it does not remove the underlying profile data.' The table has a precedence row, not an import-removal row. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: visibility path / admin-path: The prose gives Settings > Org settings > People settings > Profile card > Contact info. | Found: On the Org settings page, find the Services tab (the list of service-specific settings). Select People settings from the list of services. | Fix: Use the same full path as the table: Settings > Org settings > Services > People settings > Profile card > Contact info. The cited people-settings page supplies Services; the profile-card page supplies the last steps. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/people-settings-in-microsoft-365-admin-center
-- [supported, minor] controls[2].ui; Governance controls: row 3 / admin-path: Precedence is configured at Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Data prioritization > Edit data prioritization. | Found: On the left, select Settings. Under Data prioritization, select Edit data prioritization. ... Use the arrows in the table to re-order the list of connectors | Fix: Keep the path, whose first steps are documented in the already cited get-started page. Add to the row note: 'In the opened table, use the arrows to reorder sources.' This completes the route to the deciding control documented at https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence. | Source: https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's instruction to list current profile-card properties is represented in the controls table. | Found: Checklist: 'List the tenant's existing profile card properties with the profile card API'. The table's extension-attribute API is POST /v1.0/admin/people/profileCardProperties, which adds rather than lists properties. | Fix: The Before rollout step for listing existing profile-card properties has no corresponding table row. Remove that checklist step rather than adding an unrequested control row.
+- [supported, minor] controls[3].ui / admin-path: A people connector can be deleted at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connector > Delete. | Found: Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector to sources for the Copilot > Connectors > Your Connections navigation. Retain the existing peopleconnectors docs link, which supplies the connector selection and Delete steps. | Source: https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector
 -->

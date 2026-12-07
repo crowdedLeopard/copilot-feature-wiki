@@ -124,7 +124,21 @@ roadmapModified: "2025-08-19T23:15:40"
 changes:
   - date: "2026-12-07"
     note: "New briefing: link-shared, open-ended and named-response Viva Pulse surveys, with the named-responses access policy and the Pulse privacy thresholds."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 67 statements contradicted, 3 unconfirmed; taken offline until corrected"
 version: 1
+verification:
+  status: "held"
+  date: "2026-12-07"
+  version: 1
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 67
+  confirmed: 61
+  unconfirmed: 3
+  contradicted: 3
+  attempts: 1
+  hash: "84641d0aa110d0c64fdb1eefecb0f609"
 ---
 
 ## What's changing
@@ -222,4 +236,18 @@ No meter applies to these options, and Microsoft publishes no separate price for
 risk: Medium. Named responses attach people's names to their survey answers and are available to authors by default; a Viva feature access policy can withdraw the option, but Microsoft documents no admin control for link sharing or open-ended surveys.
 cost: Low. The options sit inside Viva Pulse, which already needs Viva Suite, Viva Workplace Analytics and Employee Feedback, Viva Glint or a Microsoft Copilot licence; the cost is admin time on policy and guidance.
 impact: Medium. Survey authors such as managers and team leads get the new options, and the people they survey notice when answers are named or a survey stays open.
+-->
+
+<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Cost and licensing / cost: No meter applies to these options. | Found: Searched: Viva Pulse survey customization named responses pricing meter pay as you go separate charge; "Viva Pulse" "meter" "pricing". Read licensing-requirements, granular-access-controls and Microsoft Viva pricing; none states that no meter applies. | Fix: Replace 'No meter applies to these options' with 'Microsoft documents no separate meter for these options at the time of writing (December 2026)'. Keep the separately supported statement that no separate price is published.
+- [unsupported, major] Why it matters / behaviour: Pulse requests and responses are held in the author's Exchange mailbox for eDiscovery. | Found: Searched: "Viva Pulse" "stored" "Exchange". Read ediscovery-pulse and data-residency-for-viva-pulse excerpts. The eDiscovery page states discoverability using mailbox locations, not that all requests and responses are stored in that mailbox. | Fix: Replace the clause with 'Pulse requests and responses are discoverable through the author's Exchange mailbox locations in Microsoft Purview', citing https://learn.microsoft.com/viva/pulse/setup-admin-access/ediscovery-pulse.
+- [contradicted, blocker] Governance controls notes / behaviour: Viva feature access policies resolve to the most restrictive policy for each user, without distinguishing policy scope. | Found: The most restrictive Policy Scope Level takes precedence first. Then within a single Policy Scope Level, the most restrictive Enablement Policy takes precedence. | Fix: Replace the sentence with 'User and group policies take precedence over tenant policies; within the user/group scope, the most restrictive policy applies. If no user or group policy is assigned, the tenant policy applies, or the feature default if none is set.' | Source: https://learn.microsoft.com/viva/feature-access-management
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts without a person. | Found: Searched: "Viva Pulse" "survey" "automatic" "named responses". Read granular controls, Copilot impact and the authoring support page. They document author choices and scheduled surveys, not the blanket assertion that nothing acts without a person. | Fix: Remove 'and nothing acts without a person'. Keep the narrower, supported statement that authors choose the new survey options.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope: Who gets it; rationale: cost / licensing: Full-premium Pulse authoring requires Viva Suite, Viva Workplace Analytics and Employee Feedback, Viva Glint or the Viva Pulse Admin-led Trial. | Found: To send a Pulse request with full premium experience, you must have a license to one of the following: ... Viva Suite ... Viva Workplace Analytics and Employee Feedback ... Viva Glint ... Viva Pulse Admin-led Trial | Fix: Keep the Learn licensing list. Add: 'Microsoft's authoring support page additionally requires a Microsoft Forms licence; the Viva pricing FAQ names a Viva suite licence for creating or editing surveys, unlike Learn's wider list.' Cite https://support.microsoft.com/topic/create-a-pulse-to-get-feedback-from-your-team-817d3eba-3ce7-4079-80cc-ae8ae96fa61e and https://www.microsoft.com/microsoft-viva/pricing. | Source: https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements
+- [supported, minor] Scope: Exception / behaviour: Surveys using pre-built audiences from the Copilot Dashboard cannot record named responses. | Found: Pre-built audience groups are available in Public Preview. ... Record named responses is turned off and can't be enabled | Fix: Change the exception to 'For pre-built audience groups from the Copilot Dashboard, which Microsoft documents as Public Preview, named responses cannot be enabled.' Keep the link-removes-audience statement separate. | Source: https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization
+- [contradicted, minor] front matter: action / consistency: The act-now rating fits an optional author-chosen capability whose default is user-opt-in. | Found: action: "act-now"; defaultState: "user-opt-in"; 'the options do nothing until an author chooses them'. The standard assigns review to an optional capability that changes nothing until an admin or maker chooses it. | Fix: Set action to 'review': the documented named-response option and the roadmap's author choices do not automatically change existing surveys, and no supplied Message Center deadline requires act-now.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: Every control the governance checklist tells readers to check has a corresponding controls-table row. | Found: 'Confirm the named-responses policy has reached users with Get-VivaModuleFeatureEnablement'; the table has seven configuration rows, but none for effective feature-enablement inspection. | Fix: Remove the checklist instruction to check enablement with Get-VivaModuleFeatureEnablement; retain the separately supported warning to allow up to 24 hours for policy changes. Do not add a new control row as part of this correction.
 -->

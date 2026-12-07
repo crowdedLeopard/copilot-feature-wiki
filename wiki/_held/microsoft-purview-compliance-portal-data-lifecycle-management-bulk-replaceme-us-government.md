@@ -78,18 +78,20 @@ changes:
     note: "Corrected the data exposure statement: replacing or removing a label can change the retention or deletion outcome, depending on the label's actions and other retention settings."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 53 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-24"
+  status: "held"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 53
-  confirmed: 53
-  unconfirmed: 0
+  confirmed: 52
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "c6cee3523674a9c36df8cb16ade1b466"
 ---
 
@@ -181,4 +183,10 @@ Adding members to a Purview role group needs the Role management role. Learn rec
 risk: Medium. The roadmap describes admins replacing or removing retention labels across a whole tenant, which changes what retention applies to content; how record labels are treated is not yet documented. Default state is not stated.
 cost: Low. The only cost the sources show is admin time plus the Purview licences already listed for retention labels; a licence or price specific to bulk replacement is not yet published.
 impact: Low. The roadmap describes an action that admins run from the Purview portal, so compliance admins notice first; end users are not asked to do anything, though labels visible in their apps may change.
+-->
+
+<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] front matter: licensing.model; licensing.notes; Cost and licensing / licensing: Bulk replacement or removal is included in licences already required for retention-label functionality. | Found: Searched: Purview bulk replacement retention labels licensing price prerequisites GCC GCC High DoD; "bulk replacement" "retention" "licensing". Read the Purview service description's licensing sections; they give operation-specific entitlements, not an umbrella licence covering this new operation. | Fix: Set licensing.model to "unknown". Keep the notes and body describing published retention-label creation licences as background and stating that a requirement specific to bulk replacement is not yet published.
 -->

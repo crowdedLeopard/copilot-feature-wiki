@@ -79,26 +79,30 @@ changes:
     note: "New briefing: Outlook for Mac support for auto-expanding archives, with the PowerShell controls, licence and the 3 TB capacity change."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected: added the Records Management requirement for E5 licences to the 3 TB capacity, removed the licence-check step, and reworded when archive storage is added."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 54
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "ef4947d416bfae0e7d7a3084389fc963"
+  contradicted: 0
+  attempts: 0
+  hash: "3f65840778546bcc8ce9d9567587ca7c"
 ---
 
 ## What's changing
 
 Outlook for Mac is getting support for auto-expanding archives. The roadmap item describes auto-expanding archives as a component that lets customers grow mailbox archives over the normal 100 GB quota limit, and lists Mac as the platform.
 
-Auto-expanding archiving is an Exchange Online feature that Microsoft Learn documents in detail. It provides up to 1.5 TB of additional storage in archive mailboxes, added automatically once the archive reaches its quota. An administrator turns it on in Exchange Online PowerShell, for the whole organisation or for specific mailboxes. As storage is added, Microsoft Purview may move folders into auxiliary archives and split them into dated subfolders, which Outlook shows under the original folder.
+Auto-expanding archiving is an Exchange Online feature that Microsoft Learn documents in detail. It provides up to 1.5 TB of additional storage in archive mailboxes, added automatically as the archive approaches capacity. An administrator turns it on in Exchange Online PowerShell, for the whole organisation or for specific mailboxes. As storage is added, Microsoft Purview may move folders into auxiliary archives and split them into dated subfolders, which Outlook shows under the original folder.
 
 The roadmap record gives the status as Launched, with General Availability targeted for March CY2026 after a preview in February CY2026, in the Worldwide (Standard Multi-Tenant) and GCC High clouds. Learn has not caught up: at the time of writing (December 2026), the auto-expanding archiving page states that the feature is supported by new Outlook for Windows, classic Outlook for Windows and Outlook on the web, and does not list Outlook for Mac. The minimum Outlook for Mac version and how the support reaches users are not yet published.
 
@@ -129,7 +133,7 @@ Microsoft has not stated what Mac users see on arrival. No source says existing 
 
 **Licence.** The Exchange Online limits page states that with auto-expanding archiving enabled, the archive quota (Recoverable Items included) is 1.5 TB for users with an Exchange Online Plan 2 licence, or with both Exchange Online Plan 1 and an Exchange Online Archiving licence. No licence specific to the Outlook for Mac support is published.
 
-**Larger archives for some licences.** Learn states that Microsoft is increasing the maximum auto-expanding archive capacity for eligible mailboxes from 1.5 TB to 3 TB, with rollout beginning in mid-October 2026 and expected to complete by late October. Eligible licences include Office 365 E5, A5 or G5 and Microsoft 365 E5, A5 or G5, with further Purview suites listed on the page; for all other licences the 1.5 TB limit remains unchanged. Where auto-expanding archiving is already enabled, the page says no additional configuration or per-GB charge applies.
+**Larger archives for some licences.** Learn states that Microsoft is increasing the maximum auto-expanding archive capacity for eligible mailboxes from 1.5 TB to 3 TB, with rollout beginning in mid-October 2026 and expected to complete by late October. Eligible licences include Office 365 E5, A5 or G5 and Microsoft 365 E5, A5 or G5, with further Purview suites listed on the page; for all other licences the 1.5 TB limit remains unchanged. For E5 licences, verify that Records Management is selected and remains enabled in the user's licence settings. Where auto-expanding archiving is already enabled, the page says no additional configuration or per-GB charge applies.
 
 **Indirect costs.** Helpdesk time for the folder and count behaviour described under Risk, and admin time to check which Mac users have expanded archives.
 
@@ -155,7 +159,6 @@ Microsoft has not stated what Mac users see on arrival. No source says existing 
 
 ### After rollout
 - Watch Message center and the auto-expanding archiving page for Outlook for Mac to be added to the supported clients list.
-- Check licence assignments for mailboxes nearing 1.5 TB, since the 3 TB capacity depends on the licence the mailbox holds.
 
 ## Governance controls
 
@@ -183,13 +186,4 @@ Microsoft Learn states that the Exchange admin center and the Microsoft Purview 
 risk: Low. Client support for archive storage that already sits in Exchange Online: no new data leaves the mailbox, and the archive growth itself only starts after an administrator enables auto-expanding archiving in PowerShell.
 cost: Low. Auto-expanding archive storage comes with Exchange Online Plan 2, or Plan 1 with an Exchange Online Archiving licence; the visible cost is helpdesk and admin time. Microsoft publishes no separate charge for the Mac support.
 impact: Low. Only Outlook for Mac users whose archive mailboxes have auto-expanding archiving turned on, typically a small group with very large archives, notice the change.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Larger archives for some licences; Governance guidance: After rollout / licensing: Office 365 E5, A5 or G5 and Microsoft 365 E5, A5 or G5 qualify for 3 TB based on the assigned licence, without a service-plan qualification. | Found: For E5 licenses, verify that **Records Management** is selected and remains enabled in the user's license settings. | Fix: After the eligible-licences sentence, add: 'For E5 licences, verify that Records Management is selected and remains enabled in the user's licence settings.' This qualification is stated at https://learn.microsoft.com/purview/autoexpanding-archiving. | Source: https://learn.microsoft.com/purview/autoexpanding-archiving
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: Additional archive storage is added automatically once the archive reaches its quota. | Found: When the storage quota in the archive mailbox is reached, Microsoft Purview automatically (and incrementally) increases the size of the archive until the archive mailbox reaches 1.5 TB. | Fix: Replace 'added automatically once the archive reaches its quota' with 'added automatically as the archive approaches capacity'. The cited overview says 'gets close to its storage limit'; https://learn.microsoft.com/purview/enable-autoexpanding-archiving instead specifies conversion at 90 GB, while the overview also describes conversion at the quota. | Source: https://learn.microsoft.com/purview/autoexpanding-archiving
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist's instruction to check licence assignments has a corresponding control row. | Found: Check licence assignments for mailboxes nearing 1.5 TB ... Controls list only organisation-wide auto-expanding archiving, per-mailbox auto-expanding archiving, and archive-mailbox enablement. | Fix: The After rollout step 'Check licence assignments for mailboxes nearing 1.5 TB' has no controls-table row. Remove this checklist bullet rather than adding an unverified control row; retain the licensing information and the Records Management qualification in Cost and licensing.
 -->

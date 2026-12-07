@@ -97,15 +97,17 @@ changes:
     note: "Corrected the data exposure bullet to say deletion safeguards are not yet documented; clarified the priority cleanup wizard row; removed a Preservation Lock checklist step; updated dates to the current roadmap record."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -199,9 +201,9 @@ cost: Low. The only cost the sources show is admin time; no licence, meter or pr
 impact: Low. Compliance and Microsoft 365 administrators would use it, and it targets the data of users who have already left; nothing states that end users see a change.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Roadmap item 569721 describes the same capability for government clouds. | Found: "id": 569721; "description": "Enables admins to delete both content and containers for departed users at scale thereby keeping your tenant compliant without any manual effort." | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=569721 to sources with title 'Microsoft 365 Roadmap: item 569721' and kind 'roadmap'; its separate local record supports the government-cloud facts.
-- [supported, minor] controls[1].note / behaviour: The initial SharePoint and OneDrive priority cleanup policy runs in simulation. | Found: For the Choose the policy mode page, choose whether to run the policy first in simulation mode or leave it turned off. Running the policy in simulation mode is required to initially set up priority cleanup for SharePoint and OneDrive locations. | Fix: Replace 'the initial policy runs in simulation' in controls[1].note with 'the policy can initially run in simulation or remain off; simulation is required before it is turned on'. This preserves the required first-run safeguard without implying that creation always starts a run. | Source: https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint
+- [supported, minor] What's changing; Scope / record: Roadmap item 569721 describes the same departure cleanup capability. | Found: "id": 569721; "description": "Enables admins to delete both content and containers for departed users at scale thereby keeping your tenant compliant without any manual effort." | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=569721 to sources with title 'Microsoft 365 Roadmap: item 569721' and kind 'roadmap'; the separate local record supports the government-cloud statements.
+- [supported, minor] controls[1].note; Governance controls row 2 / behaviour: The initial SharePoint and OneDrive priority cleanup policy runs in simulation. | Found: For the Choose the policy mode page, choose whether to run the policy first in simulation mode or leave it turned off. Running the policy in simulation mode is required to initially set up priority cleanup for SharePoint and OneDrive locations. | Fix: Replace 'the initial policy runs in simulation' in controls[1].note and the rendered table with 'the policy can initially run in simulation or remain off; simulation is required before it is turned on'. This states the first-run safeguard without implying that creation always starts a run. | Source: https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint
 -->

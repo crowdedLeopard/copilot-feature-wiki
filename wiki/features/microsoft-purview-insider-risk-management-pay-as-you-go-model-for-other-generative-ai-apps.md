@@ -86,15 +86,17 @@ changes:
     note: "Corrected: the subscription-linking steps now apply only to organisations that are not classic Azure Purview customers, the consent route is added for those that are, and unsupported wording on billing-only behaviour was narrowed."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 69
+  claims: 67
+  confirmed: 66
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -194,11 +196,11 @@ cost: Variable. Insider Risk Management's generative AI indicators for non-Micro
 impact: Low. Insider Risk Management administrators and the finance owner of the Azure subscription notice; the roadmap describes a change to indicator billing.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing; Scope / record: Roadmap item 557548 describes the same Other AI apps billing transition. | Found: Record 557548: Other AI apps will move to pay-as-you-go model. Insider Risk Management indicators transitioning to a pay-as-you-go pricing model: “Entering risky prompt in Other AI apps”. | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=557548 to sources for the comparison with the Worldwide record.
-- [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls table / admin-path: The subscription-linking procedure can start at Microsoft Purview portal > Settings > Account details. | Found: This can also be done from Settings > Account details. 3. Select your active Azure subscription from the list. 4. Select the resource group. | Fix: Keep 'Settings > Account details' as the entry path and add to controls[1].note: 'Then select your active Azure subscription and resource group.' Apply the same completion to the At rollout instruction, as documented at https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement. | Source: https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement
-- [supported, minor] Scope; Governance guidance: At rollout; Governance controls / role: The consent Learn page says only a Global Administrator can provide consent. | Found: Only an account in the Global Administrator role can provide consent to switch to the pay-as-you-go model. | Fix: Retain the Learn-based Global Administrator instruction and add: 'The Azure pricing FAQ instead lists Global Administrator or Purview Administrator as able to consent.' Cite https://azure.microsoft.com/pricing/details/purview/ for that conflicting statement. | Source: https://learn.microsoft.com/purview/purview-payg-consent-based-enablement
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells existing customers to use Review Consent, but that control has no table row. | Found: At rollout: use Microsoft Purview portal > Settings > Account overview > Review Consent. Table rows cover indicator settings, subscription linking and usage viewing; the prose says the linking row covers the subscription-based procedure. | Fix: Add to the existing Governance controls explanation: 'The At rollout consent step has no row in this table.' Do not add a control row as part of this correction.
+- [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls table / admin-path: Subscription linking can start at Microsoft Purview portal > Settings > Account details. | Found: This can also be done from Settings > Account details. 3. Select your active Azure subscription from the list. 4. Select the resource group. | Fix: Keep 'Settings > Account details' as the entry path and add to controls[1].note: 'Then select your active Azure subscription and resource group.' Add the same completion to the At rollout linking instruction, as documented at https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement. | Source: https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement
+- [supported, minor] Scope; Governance guidance: At rollout; Governance controls / role: The consent Learn page says only Global Administrator can provide consent. | Found: Only an account in the Global Administrator role can provide consent to switch to the pay-as-you-go model. | Fix: Retain the Learn-based instruction and add: 'The Azure pricing FAQ instead lists Global Administrator or Purview Administrator as able to consent.' Cite https://azure.microsoft.com/pricing/details/purview/, whose FAQ lists both roles. | Source: https://learn.microsoft.com/purview/purview-payg-consent-based-enablement
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist's Review Consent control is represented in the controls table. | Found: At rollout: use Microsoft Purview portal > Settings > Account overview > Review Consent. Table rows cover indicator settings, subscription linking and usage viewing; the prose says the linking row covers the subscription-based procedure. | Fix: Add to the existing Governance controls explanation: 'The At rollout consent step has no row in this table.' Do not add a control row as part of this correction.
 -->

@@ -100,15 +100,17 @@ changes:
     note: "Correction: removed the unsupported no-new-charge claim and the statement that the indicators do not stop label changes; named the two Purview role groups; extended two admin paths; qualified who the billing enablement procedure applies to; removed policy and threshold steps from the checklist."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 70 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 66 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 69
+  claims: 66
+  confirmed: 65
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -221,8 +223,9 @@ cost: Variable. Learn says the Microsoft Fabric indicators need pay-as-you-go bi
 impact: Low. Insider risk administrators and analysts see the change, and no indicator is selected until an administrator acts; monitored users' Fabric activity is the only thing that reaches wider.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Monitored users' Fabric activity is the only thing about the change that reaches wider than administrators and analysts. | Found: Searched: Microsoft Purview Insider Risk Management Microsoft Fabric indicators end user impact notifications viewing downloading monitoring. Read policy-indicators, reports, permissions and returned IRM overview excerpts. They describe monitoring, not an exhaustive list of wider effects. | Fix: Remove the clause "monitored users' Fabric activity is the only thing that reaches wider" from the impact rationale.
+- [supported, minor] controls[0].ui; Governance controls table; Risk assessment; Governance guidance / admin-path: The indicator path is Microsoft Purview portal > Insider Risk Management > Settings > Policy indicators > Built-in Indicators > Microsoft Fabric indicators. | Found: Use Settings at the top of any Insider Risk Management page to make settings changes. | Fix: Add https://learn.microsoft.com/purview/insider-risk-management-settings to sources: it documents Settings within IRM and completes the route supported by the existing policy-indicators reference, its Built-in Indicators tab steps and Microsoft Fabric indicators section. Keep the path unchanged. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings
+- [unsupported, minor] rationale: impact / behaviour: Monitored users' Fabric activity is the only aspect of the change that reaches beyond administrators and analysts. | Found: Searched: Microsoft Fabric Insider Risk Management indicators user notifications end user impact monitoring. Read policy-indicators, reports, permissions and returned workflow excerpts. They describe detection and investigation, not an exhaustive statement of wider effects. | Fix: Remove the clause "monitored users' Fabric activity is the only thing that reaches wider" from the impact rationale.
 -->

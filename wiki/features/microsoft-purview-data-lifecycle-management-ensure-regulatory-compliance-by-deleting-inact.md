@@ -107,15 +107,17 @@ changes:
     note: "Corrected targets to match the roadmap (general availability April CY2027, and the Worldwide item 566527's own dates); added the 566527 roadmap item as a source."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0

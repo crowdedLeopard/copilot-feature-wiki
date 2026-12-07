@@ -12,7 +12,7 @@ platforms: ["Web"]
 targetDate: "January CY2026"
 previewDate: null
 risk: "medium"
-cost: "low"
+cost: "variable"
 impact: "medium"
 defaultState: "admin-opt-in"
 action: "review"
@@ -39,6 +39,12 @@ sources:
     kind: "learn"
   - title: "Import third-party platform messages to Teams using Microsoft Graph"
     url: "https://learn.microsoft.com/microsoftteams/platform/graph-api/import-messages/import-external-messages-to-teams"
+    kind: "learn"
+  - title: "Plan and manage costs for Azure Blob Storage"
+    url: "https://learn.microsoft.com/azure/storage/common/storage-plan-manage-costs"
+    kind: "learn"
+  - title: "Overview of teams and channels in Microsoft Teams"
+    url: "https://learn.microsoft.com/microsoftteams/teams-channels-overview"
     kind: "learn"
   - title: "Which administrators can run Slack to Teams migrations (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/add-users/assign-admin-roles"
@@ -114,19 +120,23 @@ changes:
     note: "New briefing: the Slack to Teams Migration Tool, its Global Administrator consent and Graph permissions, Azure storage prerequisite, and where to revoke access afterwards."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 100 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Cost rating corrected from low to variable: Azure Blob Storage for the Slack export is metered on your Azure subscription. Added the Azure Blob Storage cost page and the Teams channels overview as sources."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 100
-  confirmed: 98
+  confirmed: 99
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "397dad2b6f490f4dd66d0525c7929f68"
+  contradicted: 1
+  attempts: 0
+  hash: "4a0fe128ec0c182ef60d38d5b9f05585"
 ---
 
 ## What's changing
@@ -147,7 +157,7 @@ That consent is the main governance decision. It grants the app Microsoft Graph 
 
 **Data exposure**
 - The Slack export, including private channel content, sits in an Azure Blob Storage container you create. Learn treats deleting it as an optional post-migration step, so it stays until someone removes it.
-- Who can read migrated private Slack history depends on the destination team and channel type that the migration administrator picks. A wrong mapping exposes private conversations to a wider team. Check the mapping CSV before you select **Migrate**.
+- Who can read migrated private Slack history depends on the destination team and channel type that the migration administrator picks ([channel types](https://learn.microsoft.com/microsoftteams/teams-channels-overview)). A wrong mapping exposes private conversations to a wider team. Check the mapping CSV before you select **Migrate**.
 - For a shared destination channel, the tool may add users to the destination team and share the channel with the parent team.
 
 **Security & identity**
@@ -165,7 +175,7 @@ That consent is the main governance decision. It grants the app Microsoft Graph 
 ## Cost and licensing
 
 - **Licence:** Not yet published. The [Slack to Teams Migration Tool page](https://learn.microsoft.com/microsoftteams/slack-to-teams-migration-tool) lists admin roles, Global Administrator consent and an Azure Blob Storage account as prerequisites and names no licence. Microsoft's [Slack migration planning page](https://learn.microsoft.com/microsoftteams/migrate-slack-to-teams) tells you to list which Teams licence each mapped user has.
-- **Azure Storage:** You need an Azure Blob Storage account to hold the Slack export, under your own Azure subscription. For countries outside Europe, Microsoft recommends a US region such as East US or West US 2 "for optimal migration performance and minimum Azure bandwidth pricing cost", and a European region for countries in Europe. The storage account is created in your Azure subscription, so its storage and bandwidth charges appear there.
+- **Azure Storage:** You need an Azure Blob Storage account to hold the Slack export, under your own Azure subscription. For countries outside Europe, Microsoft recommends a US region such as East US or West US 2 "for optimal migration performance and minimum Azure bandwidth pricing cost", and a European region for countries in Europe. The storage account is created in your Azure subscription, so its storage and bandwidth charges appear there ([Plan and manage costs for Azure Blob Storage](https://learn.microsoft.com/azure/storage/common/storage-plan-manage-costs)).
 - **Indirect costs:** Admin time for exporting from Slack, mapping identities and channels, and checking scan and migration reports. Large channels take time at 2 to 3 messages per second.
 - No price or meter specific to the tool is published at the time of writing (December 2026).
 
@@ -226,19 +236,16 @@ That consent is the main governance decision. It grants the app Microsoft Graph 
 
 <!-- rationale
 risk: Medium. Using the tool means consenting to broad Microsoft Graph application permissions, including creating messages under anyone's identity, which stay granted until an administrator revokes them.
-cost: Low. The known costs are admin time and an Azure Blob Storage account in your own Azure subscription to hold the Slack export. Licensing for the tool is not yet published.
+cost: Variable. Azure Blob Storage for the Slack export is metered on your Azure subscription, alongside administrator time. Tool-specific licensing and pricing are not yet published.
 impact: Medium. Members of migrated Slack channels find their history, files and membership in Teams channels; nobody else notices until an administrator migrates a channel.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: cost; rationale: cost; Cost and licensing / consistency: The low cost rating correctly represents the known costs of this feature. | Found: cost: "low"; rationale: 'Low. The known costs are admin time and an Azure Blob Storage account'; body: 'its storage and bandwidth charges appear there.' | Fix: Set cost to variable: the standard reserves low for indirect costs only and defines Azure-metered costs as variable. Replace the cost rationale with: 'Variable. Azure Blob Storage for the Slack export is metered on your Azure subscription, alongside administrator time. Tool-specific licensing and pricing are not yet published.' The meters are confirmed at https://learn.microsoft.com/azure/storage/common/storage-plan-manage-costs.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; Open questions; rationale: cost / licensing: Tool-specific licensing is not yet published, so the licensing model is unknown. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to included under the standard's product-level licence rule. Replace the licensing lead and notes with: 'Each user needs a Teams license before using Teams; Microsoft has not published a licence specific to the migration tool. Azure Blob Storage charges fall on your Azure subscription.' Cite https://learn.microsoft.com/microsoftteams/user-access. Keep the tool-specific gap, but narrow the Open questions licensing question to a licence specific to the migration tool. | Source: https://learn.microsoft.com/microsoftteams/user-access
-- [supported, minor] licensing.notes; Cost and licensing: Azure Storage / cost: Azure storage and applicable bandwidth costs are billed to the customer's Azure subscription. | Found: you're billed for all Azure services and resources used for your Azure subscription, including the third-party services. | Fix: Add https://learn.microsoft.com/azure/storage/common/storage-plan-manage-costs to sources and cite it beside the sentence about storage and bandwidth charges appearing on the Azure subscription. | Source: https://learn.microsoft.com/azure/storage/common/storage-plan-manage-costs
-- [supported, minor] controls[0].api; Governance controls table row 1 / command: POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments | Fix: Keep the call. Extend controls[0].note with: 'The request body uses roleDefinitionId for the role, principalId for the user and directoryScopeId for the assignment scope.' These properties are documented on the cited reference page. | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments
-- [supported, minor] controls[3].ui; Governance controls table row 4 / admin-path: Destination mapping is reached through Setup > Migration and imports > Slack to Teams > Migrations > Map destinations. | Found: Select the **Migrations** tab. 2. Select the checkbox of the Slack channel to be mapped. 3. Select **Map destinations** in the toolbar. 4. Select **Manually map to destination**. | Fix: The path stops at the documented mapping menu. Extend it to 'Setup > Migration and imports > Slack to Teams > Migrations > channel > Map destinations > Manually map to destination > Microsoft Teams name > Channel name'. Add a note: 'When creating a new channel, select whether it should be shared, standard or private.' The cited guide documents these choices. | Source: https://learn.microsoft.com/microsoftteams/slack-to-teams-migration-tool
-- [contradicted, minor] Governance guidance versus controls / consistency: The governance checklist's controls are all represented in the controls table. | Found: Checklist: 'Check every identity'; 'Generate the scan and migration reports'; 'Delete the Slack export file and its container'. Table: role assignment, app permissions, storage read access, destination mapping, disconnect and tool-off switch. | Fix: The checklist steps for checking/correcting identity mappings, generating reports and deleting the Azure export have no corresponding controls-table rows. The destination-mapping and import-disconnect rows do not describe those operations.
-- [supported, minor] Risk assessment: Data exposure; Governance guidance: At rollout / applicability: Access to migrated private history depends on the selected destination team and channel type. | Found: Channels can be open to all team members (standard channels), selected team members ([private channels](https://learn.microsoft.com/microsoftteams/private-channels)), or selected people both inside and outside the team | Fix: Cite https://learn.microsoft.com/microsoftteams/teams-channels-overview beside the destination-access explanation and add it to sources; it states the membership reach of standard, private and shared channels. | Source: https://learn.microsoft.com/microsoftteams/teams-channels-overview
+- [supported, minor] front matter: licensing.model; Cost and licensing; Open questions; rationale: cost / licensing: Licensing is unknown, with no tool-specific licence published. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to included under the standard's product-level licensing rule. Replace the opening licensing sentence and matching open question with: 'Users need a Microsoft Teams product license to use Teams; Microsoft has not published a licence specific to the migration tool.' Cite https://learn.microsoft.com/microsoftteams/user-access. Keep the Azure storage cost qualification and narrow the rationale to tool-specific licensing. | Source: https://learn.microsoft.com/microsoftteams/user-access
+- [supported, minor] controls[0].api / command: POST /v1.0/roleManagement/directory/roleAssignments assigns the migration administrator role. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... "roleDefinitionId": "c2cf284d-6c41-4e6b-afac-4b80928c9034", ... "principalId": "f8ca5a85-489a-49a0-b555-0a6d81e56f0d", ... "directoryScopeId": "/" | Fix: Keep the call unchanged. Append to controls[0].note: 'The request body uses roleDefinitionId for the Microsoft 365 Migration Administrator role, principalId for the user and directoryScopeId for the assignment scope.' | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments
+- [supported, minor] controls[3].ui / admin-path: Channel destination mapping is reached through Setup > Migration and imports > Slack to Teams > Migrations > Map destinations. | Found: Select the Migrations tab. ... Select the checkbox of the Slack channel to be mapped. ... Select Map destinations in the toolbar. ... Select Manually map to destination. | Fix: The path reaches the mapping entry point but stops early. Use 'Setup > Migration and imports > Slack to Teams > Migrations > channel > Map destinations > Manually map to destination'. Add to the row note: 'Choose the team in Microsoft Teams name and the channel in Channel name; when creating a channel, select shared, standard or private.' | Source: https://learn.microsoft.com/microsoftteams/slack-to-teams-migration-tool
+- [supported, minor] Governance guidance: Before rollout, role assignment / admin-path: The abbreviated role-assignment guidance points to Microsoft 365 admin center > Roles > Role assignments. | Found: go to Roles > Role assignments. ... choose the Microsoft Entra ID, Exchange, Intune, or Billing tab. ... Select the administrator role ... On the Assigned tab, select Add users or Add groups. | Fix: Replace the abbreviated parenthetical with 'Microsoft 365 admin center > Roles > Role assignments > Microsoft Entra ID > Microsoft 365 Migration Administrator > Assigned > Add users', matching controls[0].ui. | Source: https://learn.microsoft.com/microsoft-365/admin/add-users/assign-admin-roles
+- [contradicted, minor] Governance guidance: After rollout; controls / consistency: Every cleanup control prescribed in the governance checklist is represented in the controls table. | Found: Checklist: 'Delete the Slack export file and its container from Azure Blob Storage'; controls[4].note: 'Does not delete the export file in Azure Blob Storage.' No controls row covers Azure export deletion. | Fix: The checklist step to delete the Azure Blob Storage export file and container has no corresponding controls-table row; the disconnect row expressly excludes it. This is a checklist/table coverage gap, not an incorrect disconnect control.
 -->

@@ -81,18 +81,20 @@ changes:
     note: "Corrected after the independent check: default state is now stated as not documented, role access to item contents is split by List and Content viewer, and the Entra role precedence wording is narrowed."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-11-24"
+  status: "held"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 69
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "59ddc488084227dcc656f31582e708f6"
 ---
 
@@ -187,4 +189,10 @@ The second row creates the units; membership of units is managed in Microsoft En
 risk: Low. The change narrows what role holders can see in the explorers, and Learn describes the restriction as following administrative unit assignments; the roadmap states no default for these clouds.
 cost: Low. The only cost the sources show is admin time plus the licences Learn lists for administrative units (Microsoft Entra ID P1 or P2 and a Microsoft 365 E5-level Purview licence); no separate price or meter is documented.
 impact: Low. Only administrators and analysts who hold the Content Explorer or Data Explorer roles notice it; end users see nothing.
+-->
+
+<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure; Open questions / absence: Learn does not say whether associating SharePoint sites with an administrative unit through a query affects Content Explorer or Data Explorer scoping. | Found: This support is only available for Microsoft Information Protection auto-labeling policies and Microsoft Data Loss Prevention policies that support application to SharePoint sites. | Fix: Remove ', or whether SharePoint sites added to a unit through a query affect the explorers' from Risk assessment. Replace the following sentence with 'Microsoft documents SharePoint site support in administrative units only for Information Protection auto-labeling policies and Data Loss Prevention policies that apply to SharePoint sites.' In Open questions, replace the final bullet with 'How does each explorer determine which items belong to an assigned administrative unit? The Learn administrative units page does not state the explorer-specific mapping; watch the explorer documentation.' Keep https://learn.microsoft.com/purview/purview-admin-units as the reference. | Source: https://learn.microsoft.com/purview/purview-admin-units#sharepoint-site-support-for-administrative-units
 -->

@@ -75,10 +75,12 @@ changes:
     note: "Corrected after the independent check: client release notes document the Office-style Custom Permissions dialog in version 3.2.92.0, with the post-upgrade Clear-Authentication and Set-Authentication step."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -180,8 +182,8 @@ cost: Low. Learn says the client needs a cloud-based subscription for sensitivit
 impact: Medium. Users who protect files with custom permissions from File Explorer will see a different dialog; other users of the File Labeler are not described as affected.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / availability: The Information Protection client runs on Windows only. | Found: This client runs on Windows only and replaces the Azure Information Protection (AIP) unified labeling client. | Fix: Replace the Windows-only wording in both sections with 'The Windows Information Protection client includes File Labeler; the client release notes also document a separate macOS client in preview.' The differing documentation is at https://learn.microsoft.com/purview/information-protection-client-relnotes, which states 'The Microsoft Purview Information Protection client for macOS is currently in preview and is offered as two separate applications: File Labeler and File Viewer.' | Source: https://learn.microsoft.com/purview/information-protection-client
+- [supported, minor] What's changing; Scope / availability: The Information Protection client runs on Windows only. | Found: This client runs on Windows only and replaces the Azure Information Protection (AIP) unified labeling client. | Fix: Replace the Windows-only wording in both sections with 'The Windows Information Protection client includes File Labeler; the client release notes also document a separate macOS client in preview.' The already cited https://learn.microsoft.com/purview/information-protection-client-relnotes states: 'The Microsoft Purview Information Protection client for macOS is currently in preview and is offered as two separate applications: File Labeler and File Viewer.' | Source: https://learn.microsoft.com/purview/information-protection-client
 -->

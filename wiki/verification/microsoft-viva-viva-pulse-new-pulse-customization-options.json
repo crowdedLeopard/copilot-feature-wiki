@@ -5,27 +5,938 @@
   "status": "held",
   "date": "2026-12-07",
   "version": 1,
-  "model": "none",
-  "engine": "manual",
-  "attempts": 0,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
   "hold": {
-    "reason": "unverified",
+    "reason": "failed",
     "since": "2026-12-07",
     "reasons": [
-      "Written but not yet checked against Microsoft Learn."
+      "2 blocking findings (claims 45, 58)"
     ]
   },
   "counts": {
-    "claims": 0,
-    "confirmed": 0,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
-    "minor": 0
+    "claims": 67,
+    "confirmed": 61,
+    "unconfirmed": 3,
+    "contradicted": 3,
+    "blocker": 2,
+    "major": 2,
+    "minor": 4
   },
-  "summary": "Written but not yet checked against Microsoft Learn.",
-  "claims": [],
-  "precheck": null,
-  "history": []
+  "summary": "Hold: the briefing promises that no meter applies without a Microsoft passage stating that. Its policy-precedence guidance also omits that user and group policies override the tenant policy, so a tenant-wide restriction may not disable named responses for everyone.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap describes sending surveys without a predefined audience and gathering feedback through a shared link.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "choosing to send without pre-defining an audience, and feedback can instead be gathered by sharing a link that people can access the survey and respond through",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Risk assessment: Change & support",
+      "type": "record",
+      "claim": "The roadmap describes sending a survey without a specified end date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "sending a survey without a specified end date",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "type": "record",
+      "claim": "The roadmap describes longer-term collection through surveys without an end date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "sending a survey without a specified end date, allowing for longer-term data collection",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Recipients can submit multiple responses over time under the roadmap's planned options.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "multiple responses from recipients over time",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap describes identified responses attributed to the person who submitted them.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "collecting identified responses, where answers are attributed to the person who submitted them",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The target is August CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap lists Teams and Surface Devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap lists Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "default",
+      "claim": "The new survey options are choices made by authors, classified as user-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
+      "quote": "When this option is enabled, survey senders are able to update the default setting of responses not being attributed to the responder on their pulse report",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].note; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The tenant's named-responses feature is enabled by default, making the choice available to authors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
+      "quote": "The following features are all default turned on for your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "Responses are not attributed by default within a survey unless the sender changes the setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
+      "quote": "survey senders are able to update the default setting of responses not being attributed to the responder on their pulse report",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Choosing named responses associates the responder's name with the submitted response on the author's report.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
+      "quote": "to having the responders name be associated with their submitted survey response",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Survey recipients can see when their names will be shown with their responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
+      "quote": "Survey recipients will be able to easily see when their name will be shown with their responses to a survey.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].scope and note; Risk assessment: Data exposure; Governance guidance",
+      "type": "applicability",
+      "claim": "A Viva feature access policy can enable or disable the named-responses option for the tenant, groups or users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
+      "quote": "For all of the features below, admins can use centralized feature access management to determine access at the tenant level, at the group level by using Microsoft Entra ID groups or Microsoft 365 groups, or at the user level for maximum flexibility.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Named-responses access is configured in Microsoft 365 admin center through Settings > Viva > Settings > Manage feature access > Create a policy > app > feature > Access setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. ... select the app and feature ... Select the Access setting option and choose On or Off",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaPulse -FeatureId <FeatureId from Get-VivaModuleFeature> -Name <policy name> -IsFeatureEnabled $false -Everyone creates the disabling tenant policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
+      "quote": "The FeatureId value is returned in the output of the cmdlet. ... $false: The feature is not enabled by the policy. ... The Everyone switch specifies that the policy applies to all users in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; Governance controls notes; Open questions",
+      "type": "absence",
+      "claim": "The granular access controls page does not print a FeatureID for collecting named responses.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse collecting named responses FeatureId feature access management PowerShell Get-VivaModuleFeature; read granular-access-controls in full, including Collecting named responses. No FeatureID is given for this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Governance controls notes",
+      "type": "absence",
+      "claim": "The Viva feature access management feature table does not list collecting named responses.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse collecting named responses FeatureId feature access management PowerShell Get-VivaModuleFeature; read feature-access-management, including the Pulse rows. Collecting named responses is not listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Governance guidance: Before rollout; Governance controls notes",
+      "type": "command",
+      "claim": "Get-VivaModuleFeature -ModuleId VivaPulse lists Pulse features and their associated IDs before scripting a policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "Pulse | VivaPulse ... Use the Get-VivaModuleFeature PowerShell cmdlet to get a list of all of the features available in a specific Microsoft 365 app and their associated IDs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].ui and api; Risk assessment: Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "No tenant admin UI or automation control specifically governing survey sharing without a predefined audience is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse shareable link dynamic audience tenant external sign in named responses minimum recipients admin control; read in-app setup, granular controls, feature-access-management and manage-access-policies. No link-sharing access control is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].ui and api; Risk assessment: Change & support; rationale: risk",
+      "type": "absence",
+      "claim": "No tenant admin UI or automation control specifically governing surveys without an end date is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse no end date open ended surveys admin control results minimum responses default; read in-app setup, granular controls, feature-access-management, manage-access-policies and the authoring support page. No tenant survey-length control is given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[3].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Minimum recipients is configured in Viva Pulse app > Manage > Privacy > Minimum number of recipients and responses > Minimum recipients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "In the Manage tab, go to the Privacy tab. ... Under the Minimum number of recipients and responses heading go to the Minimum recipients section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[3-6].note; Scope: Who configures it; Governance controls notes",
+      "type": "role",
+      "claim": "Users with the Viva Pulse admin role manage the in-app settings through the Manage tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "The Viva Pulse in-app experience can be managed by users with the Viva Pulse admin role. If you're the Viva Pulse admin, you see a Manage tab next to the Home tab in the Viva Pulse header.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[3].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The Minimum recipients setting allows values from 3 to 25.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "The minimum value allowed is 3 and maximum value allowed is 25.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "The minimum-recipient safeguard is applied to recipients added before sending a pulse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "All pulses require a minimum number of recipients to be added before they can be sent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[3].note; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not explained how Minimum recipients operates when a survey is shared without a predefined audience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse shareable link dynamic audience tenant external sign in named responses minimum recipients admin control; read in-app setup and Copilot impact. The general all-pulses recipient rule is stated, but its operation without an audience is not explained.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[3].api; Governance controls notes",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no PowerShell or Graph operation for setting the Pulse minimum-recipient threshold.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse Manage privacy minimum recipients minimum responses organizational message survey deletion PowerShell Microsoft Graph API; \"Viva Pulse\" \"minimum recipients\" \"Graph\". Read in-app setup and manage-access-policies; no threshold-setting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[4].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The response threshold is configured in Viva Pulse app > Manage > Privacy > Minimum number of responses required to see feedback.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "In the Manage tab, go to the Privacy tab. ... Under the Minimum number of responses required to see feedback section, enter or select a value",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[4].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The response threshold ranges from 1 to the current Minimum recipients value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "The minimum value allowed is 1 and maximum value allowed is equal to the current value of your Minimum recipients setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[4].note; Governance controls table; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "All pulses require a minimum number of responses before authors can see feedback.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "All pulses also require a minimum number of responses before authors can view feedback.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[4].api; Governance controls notes",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no PowerShell or Graph operation for setting the Pulse minimum-response threshold.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse Manage privacy minimum recipients minimum responses organizational message survey deletion PowerShell Microsoft Graph API. Read in-app setup, feature-access-management and manage-access-policies; no response-threshold operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[5].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The organisational message is configured in Viva Pulse app > Manage > Privacy > Customized organizational message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "In the Manage tab, go to the Privacy tab. ... Under the Customized organizational message section, add the text that you would like to show to your Pulse authors and responders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[5].note; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The customised organisational message is displayed when an author starts a request or a responder starts a response.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "When the feedback author starts a new request or a responder starts a new Pulse response, they are shown this message along with the link.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[5].api; Governance controls notes",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no PowerShell or Graph operation for setting the customised organisational message.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse Manage privacy minimum recipients minimum responses organizational message survey deletion PowerShell Microsoft Graph API. Read in-app setup, feature-access-management and manage-access-policies; no organisational-message operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[6].ui; Governance controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Survey deletion is reached through Viva Pulse app > Manage > Survey deletion > author > survey > Delete selected surveys.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "In the Manage tab, navigate to the Survey deletion tab. ... Search for the author's name ... select that user ... Select the Pulse surveys you want to delete and click Delete selected surveys.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[6].note; Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Admins can delete any past and current Pulse surveys in their organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "As an admin, you can delete any past and current Pulse surveys in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[6].api; Governance controls notes",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no PowerShell or Graph operation for deleting Pulse surveys.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse Manage privacy minimum recipients minimum responses organizational message survey deletion PowerShell Microsoft Graph API; \"Viva Pulse\" \"Survey deletion\" \"PowerShell\". Read in-app setup and manage-access-policies; no survey-deletion operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Survey customization is included in the licences that entitle users to Viva Pulse authoring.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements",
+      "quote": "The following list of capabilities is available to users who have a Viva Pulse license. ... Survey authoring | All customization capabilities, including create your own questions, requests, and series.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Who gets it; rationale: cost",
+      "type": "licensing",
+      "claim": "Full-premium Pulse authoring requires Viva Suite, Viva Workplace Analytics and Employee Feedback, Viva Glint or the Viva Pulse Admin-led Trial.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements",
+      "quote": "To send a Pulse request with full premium experience, you must have a license to one of the following: ... Viva Suite ... Viva Workplace Analytics and Employee Feedback ... Viva Glint ... Viva Pulse Admin-led Trial",
+      "severity": "minor",
+      "fix": "Keep the Learn licensing list. Add: 'Microsoft's authoring support page additionally requires a Microsoft Forms licence; the Viva pricing FAQ names a Viva suite licence for creating or editing surveys, unlike Learn's wider list.' Cite https://support.microsoft.com/topic/create-a-pulse-to-get-feedback-from-your-team-817d3eba-3ce7-4079-80cc-ae8ae96fa61e and https://www.microsoft.com/microsoft-viva/pricing."
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Users with a Microsoft Copilot licence have access to full Viva Pulse functionality.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
+      "quote": "Users with a Microsoft Copilot license have access to the full functionality of Viva Pulse to gather real-time feedback from their teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price for the three customization options.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse survey customization named responses pricing meter pay as you go separate charge; \"Viva Pulse\" \"meter\" \"pricing\". Read licensing-requirements, granular-access-controls and Microsoft Viva pricing; no separate price for these three options appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "No meter applies to these options.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Pulse survey customization named responses pricing meter pay as you go separate charge; \"Viva Pulse\" \"meter\" \"pricing\". Read licensing-requirements, granular-access-controls and Microsoft Viva pricing; none states that no meter applies.",
+      "severity": "blocker",
+      "fix": "Replace 'No meter applies to these options' with 'Microsoft documents no separate meter for these options at the time of writing (December 2026)'. Keep the separately supported statement that no separate price is published."
+    },
+    {
+      "n": 46,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The Pulse privacy page describes confidential thresholded feedback and says authors do not see names unless responders include identifiers in write-in answers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/get-started/privacy-and-data-protection",
+      "quote": "a minimum threshold for recipients must be met ... a minimum number of responses is required ... authors won't see employee names or any other identifiers unless the employees choose to include such information in their write-in response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Pulse requests and responses are held in the author's Exchange mailbox for eDiscovery.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Viva Pulse\" \"stored\" \"Exchange\". Read ediscovery-pulse and data-residency-for-viva-pulse excerpts. The eDiscovery page states discoverability using mailbox locations, not that all requests and responses are stored in that mailbox.",
+      "severity": "major",
+      "fix": "Replace the clause with 'Pulse requests and responses are discoverable through the author's Exchange mailbox locations in Microsoft Purview', citing https://learn.microsoft.com/viva/pulse/setup-admin-access/ediscovery-pulse."
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Data exposure; Scope: Who gets it",
+      "type": "availability",
+      "claim": "The roles page says Pulse requests can be received by users belonging to the organisation's Microsoft Entra tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/roles-viva-pulse",
+      "quote": "Pulse requests can be received by users if they are part of your organization's Microsoft Entra tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Data exposure; Scope: Who gets it; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether the new audience-free survey link admits people outside the tenant.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse shareable link dynamic audience tenant external sign in named responses minimum recipients admin control; \"Viva Pulse\" \"link\" \"sign\". Read roles, Copilot impact and authoring support. None specifies external access to the new dynamic-audience link.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether respondents using the new dynamic-audience link must sign in.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse shareable link dynamic audience tenant external sign in named responses minimum recipients admin control; \"Viva Pulse\" \"link\" \"sign\". Read roles, Copilot impact and authoring support; none states the new link's sign-in requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether named responses can be collected through the new link-shared survey.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse shareable link dynamic audience tenant external sign in named responses minimum recipients admin control. Read granular controls and Copilot impact; the latter prohibits names for pre-built audiences, not for a dynamic audience after their removal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope: Who configures it",
+      "type": "role",
+      "claim": "Add-VivaModuleFeaturePolicy requires membership of Global Administrators or the roles assigned at feature level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
+      "quote": "Currently, you need to be a member of the Global Administrators role or the roles that have been assigned at the feature level to run this cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Who configures it",
+      "type": "role",
+      "claim": "The feature-access table lists Viva Pulse admin as the managing role for the Pulse features it names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Pulse | Customization | No | Viva Pulse admin | Viva Pulse ... Delegation | No | Viva Pulse admin ... Copilot in Viva Pulse | No | Viva Pulse admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Exception",
+      "type": "behaviour",
+      "claim": "Surveys using pre-built audiences from the Copilot Dashboard cannot record named responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
+      "quote": "Pre-built audience groups are available in Public Preview. ... Record named responses is turned off and can't be enabled",
+      "severity": "minor",
+      "fix": "Change the exception to 'For pre-built audience groups from the Copilot Dashboard, which Microsoft documents as Public Preview, named responses cannot be enabled.' Keep the link-removes-audience statement separate."
+    },
+    {
+      "n": 55,
+      "where": "What's changing; Scope: Exception",
+      "type": "behaviour",
+      "claim": "Turning on a shareable link removes the pre-built audience from a survey.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
+      "quote": "Turning on a shareable link (dynamic audience) removes the pre-built audience from the survey. You're asked to confirm before this happens.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Get-VivaModuleFeatureEnablement checks the effective feature enablement for a user or group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "To check what features are disabled for a specific user or group, run the Get-VivaModuleFeatureEnablement cmdlet. This cmdlet returns what's called the enablement status for the user or group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance guidance: At rollout; Governance controls notes",
+      "type": "behaviour",
+      "claim": "Viva feature access policy changes can take up to 24 hours to reach users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "Changes to access policies take effect for the user within 24 hours, unless noted for a specific feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls notes",
+      "type": "behaviour",
+      "claim": "Viva feature access policies resolve to the most restrictive policy for each user, without distinguishing policy scope.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "The most restrictive Policy Scope Level takes precedence first. Then within a single Policy Scope Level, the most restrictive Enablement Policy takes precedence.",
+      "severity": "blocker",
+      "fix": "Replace the sentence with 'User and group policies take precedence over tenant policies; within the user/group scope, the most restrictive policy applies. If no user or group policy is assigned, the tenant policy applies, or the feature default if none is set.'"
+    },
+    {
+      "n": 59,
+      "where": "Governance controls notes",
+      "type": "behaviour",
+      "claim": "The Pulse audit events include User created a Pulse survey.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/track-pulse-events",
+      "quote": "User created a Pulse survey",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls notes",
+      "type": "behaviour",
+      "claim": "The Pulse audit events include User submitted response to a pulse survey.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/track-pulse-events",
+      "quote": "User submitted response to a pulse survey",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls notes",
+      "type": "behaviour",
+      "claim": "The Pulse audit events include User extended their pulse survey deadline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/track-pulse-events",
+      "quote": "User extended their pulse survey deadline",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls notes",
+      "type": "role",
+      "claim": "Auditing Pulse events requires the Audit Logs role in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/track-pulse-events",
+      "quote": "To audit events, you must have been assigned the Audit Logs role in Microsoft Exchange Online.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Nothing acts without a person.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Viva Pulse\" \"survey\" \"automatic\" \"named responses\". Read granular controls, Copilot impact and the authoring support page. They document author choices and scheduled surveys, not the blanket assertion that nothing acts without a person.",
+      "severity": "major",
+      "fix": "Remove 'and nothing acts without a person'. Keep the narrower, supported statement that authors choose the new survey options."
+    },
+    {
+      "n": 64,
+      "where": "front matter: action",
+      "type": "consistency",
+      "claim": "The act-now rating fits an optional author-chosen capability whose default is user-opt-in.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "action: \"act-now\"; defaultState: \"user-opt-in\"; 'the options do nothing until an author chooses them'. The standard assigns review to an optional capability that changes nothing until an admin or maker chooses it.",
+      "severity": "minor",
+      "fix": "Set action to 'review': the documented named-response option and the roadmap's author choices do not automatically change existing surveys, and no supplied Message Center deadline requires act-now."
+    },
+    {
+      "n": 65,
+      "where": "Governance guidance: At rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "Every control the governance checklist tells readers to check has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "'Confirm the named-responses policy has reached users with Get-VivaModuleFeatureEnablement'; the table has seven configuration rows, but none for effective feature-enablement inspection.",
+      "severity": "minor",
+      "fix": "Remove the checklist instruction to check enablement with Get-VivaModuleFeatureEnablement; retain the separately supported warning to allow up to 24 hours for policy changes. Do not add a new control row as part of this correction."
+    },
+    {
+      "n": 66,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[6].note; Governance controls table; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Survey deletion is a hard deletion leaving no record of the survey or its responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+      "quote": "Deletion of a Pulse survey is a hard deletion and no record of either the survey or the survey responses remain.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T10:29:43.407Z",
+    "summary": {
+      "links": 13,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=498639",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/pulse/setup-admin-access/roles-viva-pulse",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/pulse/get-started/privacy-and-data-protection",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/feature-access-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/manage-access-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/pulse/setup-admin-access/ediscovery-pulse",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/pulse/setup-admin-access/track-pulse-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/control-access-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether survey senders may collect named responses",
+        "docs": "https://learn.microsoft.com/viva/control-access-admin-center",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Manage feature access",
+          "Create a policy",
+          "feature",
+          "Access setting"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether survey senders may collect named responses",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
+        "reachable": true,
+        "token": "Add-VivaModuleFeaturePolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Minimum number of recipients required to send a pulse",
+        "docs": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Privacy",
+          "Minimum number of recipients and responses",
+          "Minimum recipients"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Minimum number of responses before authors can view feedback",
+        "docs": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Privacy",
+          "Minimum number of responses required to see feedback"
+        ],
+        "missing": []
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "Organisational message shown to Pulse authors and responders",
+        "docs": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Privacy",
+          "Customized organizational message"
+        ],
+        "missing": []
+      },
+      {
+        "index": 6,
+        "side": "ui",
+        "governs": "Deletion of past and current Pulse surveys and their responses",
+        "docs": "https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience",
+        "reachable": true,
+        "segments": [
+          "Manage",
+          "Survey deletion",
+          "author",
+          "survey",
+          "Delete selected surveys"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": [
+    {
+      "date": "2026-12-07",
+      "status": "held",
+      "version": 1,
+      "model": "none"
+    }
+  ]
 }

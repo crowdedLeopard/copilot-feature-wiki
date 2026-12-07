@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "on"
+defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "included"
@@ -100,19 +100,23 @@ changes:
     note: "Corrected: the three voice applications policy paths now include the Edit step, Scope adds that users must be in at least one call queue, and the After rollout step wrongly saying Grant-CsTeamsVoiceApplicationsPolicy tightens policy settings is removed."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 68 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-07"
+    note: "Corrected: default state is now Not stated, and Why it matters no longer says the 45-day extension arrives with no admin step; Microsoft has not stated whether it needs rollout-specific admin action."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-07"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
+  claims: 67
   confirmed: 67
-  unconfirmed: 1
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "46ccefedb8b590aca22247d327f90690"
+  attempts: 0
+  hash: "7180d8fd09464541f1e159d1a2c94dd2"
 ---
 
 ## What's changing
@@ -127,7 +131,7 @@ The roadmap item lists the change as Launched, with a target of February CY2026,
 
 Queue leads can review about six weeks of trends and staffing in the app itself. Microsoft's reporting guidance notes that the Teams admin center call queue usage report does not cover more than 28 days, and points to the Power BI historical reports and the Queues app for up to 45 days.
 
-The governance point is the agent data. A voice applications policy with **Historical agent metrics** set to `All` shows that user historical metrics for every agent in every call queue in the organisation, and the longer range means six weeks of per-agent answered calls and call durations. The change arrives with no admin step; who sees it is still decided by the policies you have already assigned, so check them now.
+The governance point is the agent data. A voice applications policy with **Historical agent metrics** set to `All` shows that user historical metrics for every agent in every call queue in the organisation, and the longer range means six weeks of per-agent answered calls and call durations. Microsoft has not stated whether the 45-day extension requires rollout-specific admin action. Historical reporting access is controlled by assigned voice applications policies, so check them now.
 
 ## Risk assessment
 
@@ -203,10 +207,4 @@ The Teams admin center switch the Manage Queues app page documents for turning t
 risk: Low. The longer range stays inside the existing voice applications policy permissions, whose historical metrics settings default to Disabled; it adds more days of data, not new viewers.
 cost: Low. Queues app needs Teams Premium and Teams Phone, which its users already hold; Microsoft publishes no separate charge for the 45-day range, so the cost is admin time and communication.
 impact: Low. Only supervisors and queue leads whose voice applications policy grants historical metrics notice the longer date range in the Queues app.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters / default: The 45-day extension is on upon arrival and requires no admin step. | Found: Searched: Queues app historical analytics automatically enabled default no administrator action 45 days; Queues app 45 days automatically admin. Opened Manage Queues app, policy guide and analytics help; app enablement is stated, but the extension's rollout default is not. | Fix: Set defaultState to unknown. Replace 'The change arrives with no admin step; who sees it is still decided by the policies you have already assigned, so check them now.' with 'Microsoft has not stated whether the 45-day extension requires rollout-specific admin action. Historical reporting access is controlled by assigned voice applications policies, so check them now.'
 -->

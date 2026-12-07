@@ -3,7 +3,7 @@
   "roadmapId": 493749,
   "title": "Microsoft Purview: new custom permissions menu in the Information Protection File Labeler",
   "status": "verified-with-gaps",
-  "date": "2026-11-24",
+  "date": "2026-12-07",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,13 @@
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: Microsoft documents the client releases, authentication refresh and both File Explorer controls it describes. The Windows-only wording should be narrowed because the cited release notes also document a macOS client in preview.",
+  "summary": "The release history, authentication instructions and both documented controls are supported, and the briefing correctly distinguishes the roadmap's status from the released client functionality. Qualify the Windows-only wording because the release notes also document a separate macOS client in preview.",
   "claims": [
     {
       "n": 1,
-      "where": "title; What's changing; Why it matters; rationale: risk",
+      "where": "title; What's changing; rationale: risk",
       "type": "record",
-      "claim": "The roadmap plans to replace the existing File Labeler custom permissions UI with the familiar Office custom permissions menu.",
+      "claim": "Microsoft plans to replace the existing File Labeler custom permissions UI with the familiar Office menu.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature borrows the familiar custom permissions menu in Office and replaces the existing custom permissions UI in the Microsoft Purview Information Protection File Labeler.",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "What's changing; Why it matters; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "The new menu enables viewer, restricted editor, editor and owner permissions to be assigned to multiple groups simultaneously.",
+      "claim": "The planned menu can assign viewer, restricted editor, editor and owner permissions to multiple groups simultaneously.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The new menu enables viewer, restricted editor, editor and owner permissions to be assigned to multiple groups at the same time.",
@@ -48,28 +48,17 @@
     },
     {
       "n": 3,
-      "where": "What's changing; Scope",
+      "where": "What's changing; Scope; summary",
       "type": "behaviour",
-      "claim": "File Labeler is a component of the Information Protection client.",
+      "claim": "File Labeler is an Information Protection client component used to apply sensitivity labels and encryption through File Explorer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-protection-client",
-      "quote": "It has the following components: ... Information protection file labeler",
+      "quote": "| Information protection file labeler | Used to apply sensitivity labels and encryption using File Explorer. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing; summary; Scope; rationale: impact",
-      "type": "behaviour",
-      "claim": "File Labeler applies sensitivity labels and encryption using File Explorer, making its custom permissions users the audience for the dialog change.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-protection-client",
-      "quote": "Information protection file labeler | Used to apply sensitivity labels and encryption using File Explorer.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "What's changing; Scope",
       "type": "availability",
       "claim": "The Information Protection client runs on Windows only.",
@@ -77,10 +66,175 @@
       "source": "https://learn.microsoft.com/purview/information-protection-client",
       "quote": "This client runs on Windows only and replaces the Azure Information Protection (AIP) unified labeling client.",
       "severity": "minor",
-      "fix": "Replace the Windows-only wording in both sections with 'The Windows Information Protection client includes File Labeler; the client release notes also document a separate macOS client in preview.' The differing documentation is at https://learn.microsoft.com/purview/information-protection-client-relnotes, which states 'The Microsoft Purview Information Protection client for macOS is currently in preview and is offered as two separate applications: File Labeler and File Viewer.'"
+      "fix": "Replace the Windows-only wording in both sections with 'The Windows Information Protection client includes File Labeler; the client release notes also document a separate macOS client in preview.' The already cited https://learn.microsoft.com/purview/information-protection-client-relnotes states: 'The Microsoft Purview Information Protection client for macOS is currently in preview and is offered as two separate applications: File Labeler and File Viewer.'"
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; Scope; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Client version 3.2.92.0 documents the Office-style Custom Permissions dialog as a client update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
+      "quote": "Version 3.2.92.0\nUpdated the Custom Permissions dialog styling to match the same experience in Office.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 6,
+      "where": "What's changing; Scope; Governance guidance: At rollout",
+      "type": "date",
+      "claim": "Version 3.2.92.0 was released on 11 June 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
+      "quote": "Version 3.2.92.0\nMicrosoft Purview Information Protection client and scanner version 3.2.92.0.\nReleased 06/11/2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Version 3.2.92.0 followed preview version 3.2.89.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
+      "quote": "This version of the Microsoft Purview Information Protection client and scanner was previewed under version 3.2.89.0",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Preview version 3.2.89.0 was released on 22 April 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
+      "quote": "Version 3.2.89.0 Preview\nMicrosoft Purview Information Protection client and scanner version 3.2.89.0 preview.\nReleased in Preview 04/22/2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Scope; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Version 3.2.172.0 preview improved custom-permissions recipient search and support for different recipient permission levels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
+      "quote": "Version 3.2.172.0 Preview\nImproved custom permissions by supporting different permission levels for recipients and improving recipient search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope; Governance guidance: At rollout",
+      "type": "date",
+      "claim": "Version 3.2.172.0 preview was released on 1 September 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
+      "quote": "Version 3.2.172.0 Preview\nMicrosoft Purview Information Protection client and scanner version 3.2.172.0 preview.\nReleased in Preview 09/01/2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "The current File Labeler shows Protect with custom permissions in File Explorer by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/exchange/client-advanced-settings?view=exchange-ps",
+      "quote": "By default, users see an option named Protect with custom permissions when they right-click in File Explorer with the file labeler.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Custom permissions let users supply encryption settings that can override a label's encryption configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/exchange/client-advanced-settings?view=exchange-ps",
+      "quote": "This option lets them set their own encryption settings that can override any encryption settings that you might have included with a label configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Reviewer is renamed Restricted Editor in the documented updated permission naming.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/rights-management-usage-rights",
+      "quote": "Reviewer is now called Restricted Editor",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Co-Author is renamed Editor in the documented updated permission naming.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/rights-management-usage-rights",
+      "quote": "Co-Author is now called Editor",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Co-Owner is renamed Owner in the documented updated permission naming.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/rights-management-usage-rights",
+      "quote": "Co-Owner is now called Owner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The updated names apply in the Purview portal and Word, Excel and PowerPoint for Windows version 2411+, while other applications retain the original names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/rights-management-usage-rights",
+      "quote": "The Microsoft Purview portal and the custom permissions dialog in Word, Excel, and PowerPoint for Windows (version 2411+) have updated permissions level naming.\nOther applications continue to use the original permissions level naming.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Microsoft distributes the Windows client through the Microsoft Download Center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
+      "quote": "The Microsoft Purview Information Protection client for Windows is available on the Microsoft Download Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "GA client releases typically reach the Microsoft Update Catalog after four weeks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
+      "quote": "After a short delay of typically four weeks, the latest general availability version is also included in the Microsoft Update Catalog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Catalog distribution supports client upgrades through WSUS, Configuration Manager and other deployment mechanisms using Microsoft Update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
+      "quote": "Including the Microsoft Purview Information Protection client in the catalog means that you can upgrade the client using Windows Server Update Services (WSUS) or Configuration Manager, or other software deployment mechanisms that use Microsoft Update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
       "claim": "The roadmap status remains In development.",
@@ -91,18 +245,18 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 21,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is July CY2026, a target month already past on the run date rather than a confirmed delivery date.",
+      "claim": "The roadmap target is July CY2026, which has passed as of the run date and is not presented as a commitment.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"July CY2026\", \"status\": \"In development\"",
+      "quote": "\"targetDate\": \"July CY2026\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
+      "n": 22,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is September CY2025.",
@@ -113,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 23,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phases are General Availability and Preview.",
+      "claim": "The record lists General Availability and Preview release phases.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -124,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 24,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop as the platform.",
+      "claim": "The roadmap platform is Desktop.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\"]",
@@ -135,21 +289,54 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 25,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "quote": "\"Worldwide (Standard Multi-Tenant)\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 26,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"GCC\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"GCC High\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"DoD\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
-      "claim": "The roadmap record was last modified on 23 January 2026.",
+      "claim": "The supplied roadmap record was last modified on 23 January 2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-01-23T00:15:29\"",
@@ -157,241 +344,32 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "summary; What's changing; Scope; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Client version 3.2.92.0 documents the Custom Permissions dialog styling matching Office.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
-      "quote": "Version 3.2.92.0 ... Updated the Custom Permissions dialog styling to match the same experience in Office.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Scope; Governance guidance: At rollout",
-      "type": "date",
-      "claim": "Client version 3.2.92.0 was released on 11 June 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
-      "quote": "Version 3.2.92.0 ... Released 06/11/2026 ... The date format used on this page is month/day/year.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Version 3.2.92.0 was previewed under version 3.2.89.0.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
-      "quote": "This version of the Microsoft Purview Information Protection client and scanner was previewed under version 3.2.89.0",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "Version 3.2.89.0 was released in preview on 22 April 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
-      "quote": "Version 3.2.89.0 Preview ... Released in Preview 04/22/2026",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Scope; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Version 3.2.172.0 is identified as a preview release.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
-      "quote": "Version 3.2.172.0 Preview ... Microsoft Purview Information Protection client and scanner version 3.2.172.0 preview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Scope; Governance guidance: At rollout",
-      "type": "date",
-      "claim": "Version 3.2.172.0 was released in preview on 1 September 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
-      "quote": "Version 3.2.172.0 Preview ... Released in Preview 09/01/2026",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Scope",
-      "type": "behaviour",
-      "claim": "Version 3.2.172.0 improved custom permissions support for different permission levels for recipients.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
-      "quote": "Improved custom permissions by supporting different permission levels for recipients and improving recipient search.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Scope; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Version 3.2.172.0 improved recipient search in custom permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
-      "quote": "Improved custom permissions by supporting different permission levels for recipients and improving recipient search.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "default",
-      "claim": "By default, File Labeler users see Protect with custom permissions when they right-click in File Explorer.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/exchange/client-advanced-settings?view=exchange-ps",
-      "quote": "By default, users see an option named Protect with custom permissions when they right-click in File Explorer with the file labeler.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The existing custom permissions option lets users choose encryption settings that can override a label's encryption configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/exchange/client-advanced-settings?view=exchange-ps",
-      "quote": "This option lets them set their own encryption settings that can override any encryption settings that you might have included with a label configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Reviewer is renamed Restricted Editor in the applications Learn specifies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/rights-management-usage-rights",
-      "quote": "Reviewer is now called Restricted Editor",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Co-Author is renamed Editor in the applications Learn specifies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/rights-management-usage-rights",
-      "quote": "Co-Author is now called Editor",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Co-Owner is renamed Owner in the applications Learn specifies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/rights-management-usage-rights",
-      "quote": "Co-Owner is now called Owner.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "The updated permission naming is documented for the Microsoft Purview portal and the custom permissions dialog in Word, Excel and PowerPoint for Windows version 2411 and later.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/rights-management-usage-rights",
-      "quote": "The Microsoft Purview portal and the custom permissions dialog in Word, Excel, and PowerPoint for Windows (version 2411+) have updated permissions level naming.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Other applications retain the original permission-level names.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/rights-management-usage-rights",
-      "quote": "Other applications continue to use the original permissions level naming.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing",
-      "type": "availability",
-      "claim": "Microsoft distributes the Windows client, including the dialog update, through the Microsoft Download Center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
-      "quote": "The Microsoft Purview Information Protection client for Windows is available on the Microsoft Download Center. The client includes the Information Protection Scanner, PowerShell, File Labeler",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The latest GA Windows client is typically added to the Microsoft Update Catalog after four weeks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
-      "quote": "After a short delay of typically four weeks, the latest general availability version is also included in the Microsoft Update Catalog.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 30,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Catalog availability supports client upgrades using WSUS, Configuration Manager or other deployment mechanisms using Microsoft Update.",
+      "where": "front matter: defaultState; Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "The sources do not explicitly state the arrival/default state of the replacement dialog, distinct from the existing custom-permissions option.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
-      "quote": "you can upgrade the client using Windows Server Update Services (WSUS) or Configuration Manager, or other software deployment mechanisms that use Microsoft Update.",
+      "source": null,
+      "quote": "Searched: information-protection-client custom permissions default; custom permissions 3.2.92.0 default. Read the roadmap, client release notes and advanced settings: existing-option default is stated, but replacement-dialog activation/default is not.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "front matter: defaultState; Why it matters; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft does not explicitly state the new dialog's arrival default, so the briefing reports unknown rather than asserting unchanged behaviour.",
+      "where": "summary; Why it matters; Risk assessment: Security & identity; Scope; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "After upgrading to 3.2.92.0, Microsoft instructs administrators to run Clear-Authentication and then Set-Authentication.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview File Labeler custom permissions default new dialog; new custom permissions dialog default enable disable UI. Read client release notes, Windows client requirements and client advanced settings; no distinct replacement-dialog default stated.",
+      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
+      "quote": "After upgrading to this version, run Clear-Authentication and then Set-Authentication so that the client and PowerShell module obtain the access tokens needed to connect to Microsoft Graph.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "summary; Why it matters; Risk assessment: Security & identity; Scope; Governance guidance: At rollout",
-      "type": "command",
-      "claim": "After upgrading to version 3.2.92.0, Microsoft's release notes instruct users to run Clear-Authentication first.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
-      "quote": "After upgrading to this version, run Clear-Authentication and then Set-Authentication so that the client and PowerShell module obtain the access tokens needed to connect to Microsoft Graph.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "summary; Why it matters; Risk assessment: Security & identity; Scope; Governance guidance: At rollout",
-      "type": "command",
-      "claim": "After Clear-Authentication, Microsoft's release notes instruct users to run Set-Authentication to obtain the client and module tokens required for Microsoft Graph.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
-      "quote": "After upgrading to this version, run Clear-Authentication and then Set-Authentication so that the client and PowerShell module obtain the access tokens needed to connect to Microsoft Graph.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Version 3.2.92.0 integrates Microsoft Graph with the client and PowerShell module to look up users and groups for custom permissions.",
+      "claim": "Version 3.2.92.0 integrates Microsoft Graph to look up users and groups when assigning custom permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
       "quote": "Integrated Microsoft Graph with the Microsoft Purview Information Protection client and PowerShell module to look up users and groups when assigning custom permissions",
@@ -399,10 +377,54 @@
       "fix": null
     },
     {
+      "n": 33,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The post-upgrade authentication refresh obtains tokens needed by the client and PowerShell module to connect to Microsoft Graph.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
+      "quote": "run Clear-Authentication and then Set-Authentication so that the client and PowerShell module obtain the access tokens needed to connect to Microsoft Graph.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified which group types the replacement File Labeler menu accepts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: File Labeler custom permissions groups; File Labeler custom permissions security groups. Read client release notes, client requirements and usage-rights documentation; none specifies supported group types for the replacement menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 35,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes a permissions menu, not an automated action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature borrows the familiar custom permissions menu in Office and replaces the existing custom permissions UI in the Microsoft Purview Information Protection File Labeler.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "Risk assessment: Change & support; Open questions",
       "type": "behaviour",
-      "claim": "The release notes describe Graph lookup as removing the dependency on the classic Outlook contact picker.",
+      "claim": "The known-issues page says the File Labeler Address Book button does not open the Outlook address book with new Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/sensitivity-labels/known-issues-ip-client",
+      "quote": "If you use new Outlook, the Address Book button in the \\*\\*Select \\_users, groups, or organizations\" field in the Information Protection File Labeler app doesn't open the Outlook address book. You must add email addresses manually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "The 3.2.92.0 release notes say Microsoft Graph lookup removes the dependency on the classic Outlook contact picker.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
       "quote": "Integrated Microsoft Graph with the Microsoft Purview Information Protection client and PowerShell module to look up users and groups when assigning custom permissions, removing the dependency on the classic Outlook contact picker.",
@@ -410,43 +432,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes a permissions menu, not an automated action.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The new menu enables viewer, restricted editor, editor and owner permissions to be assigned to multiple groups at the same time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not specify which group types the new File Labeler menu accepts.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview File Labeler custom permissions Microsoft Graph supported group types external domains; supported groups security distribution groups dialog. Read client release notes and Graph groups-overview excerpt; no menu-specific group eligibility stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 38,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "behaviour",
-      "claim": "The known-issues page says the File Labeler Address Book button does not open the Outlook address book when new Outlook is used.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/sensitivity-labels/known-issues-ip-client",
-      "quote": "If you use new Outlook, the Address Book button in the **Select _users, groups, or organizations\" field in the Information Protection File Labeler app doesn't open the Outlook address book. You must add email addresses manually.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "front matter: licensing.model",
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The menu is an option within a client covered by the product's existing sensitivity-labeling subscription requirement, supporting the included licensing model.",
+      "claim": "The menu is an option within the licensed client, whose published general requirement is a cloud-based subscription for sensitivity labelling.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-protection-client",
       "quote": "You must have a cloud-based subscription for sensitivity labeling using the Microsoft Purview Information Protection client or scanner.",
@@ -454,24 +443,35 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "n": 39,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft requires a cloud-based sensitivity-labeling subscription for the Information Protection client or scanner and links to Microsoft 365 licensing guidance.",
+      "claim": "The client requirements page names no particular plan in its subscription requirement and links to Microsoft 365 security and compliance licensing guidance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/information-protection-client",
-      "quote": "You must have a cloud-based subscription for sensitivity labeling using the Microsoft Purview Information Protection client or scanner. For more information, see: Microsoft 365 licensing guidance for security & compliance",
+      "quote": "You must have a cloud-based subscription for sensitivity labeling using the Microsoft Purview Information Protection client or scanner. For more information, see:\n- Microsoft 365 licensing guidance for security & compliance\n- Modern Work Plan Comparison (PDF download)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "No separate licence specific to the redesigned custom permissions menu is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Information Protection File Labeler custom permissions new dialog license price meter; File Labeler custom permissions menu license. Read client requirements, release notes and Purview service-description sensitivity-labeling licensing; no menu-specific licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The Windows client page itself does not name a subscription plan in its subscription requirements.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
+      "type": "absence",
+      "claim": "No price specific to the redesigned custom permissions menu is published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-protection-client",
-      "quote": "You must have a cloud-based subscription for sensitivity labeling using the Microsoft Purview Information Protection client or scanner. For more information, see: Microsoft 365 licensing guidance for security & compliance; Modern Work Plan Comparison (PDF download)",
+      "source": null,
+      "quote": "Searched: Purview Information Protection File Labeler custom permissions new dialog license price meter. Read client requirements, release notes and the Purview service-description sensitivity-labeling section; none publishes a price for the menu.",
       "severity": null,
       "fix": null
     },
@@ -479,37 +479,15 @@
       "n": 42,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "No meter specific to the new custom permissions menu is published at the time of writing.",
+      "claim": "No meter specific to the redesigned custom permissions menu is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Purview Information Protection File Labeler custom permissions dialog licensing price meter subscription. Read Windows client requirements, release notes and Purview service description: Information Protection; no menu-specific meter stated.",
+      "quote": "Searched: Purview Information Protection File Labeler custom permissions new dialog license price meter. Read client requirements, release notes and Purview service-description sensitivity-labeling licensing; no meter for the menu is specified.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No price specific to the new custom permissions menu is published at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Information Protection File Labeler custom permissions dialog licensing price meter subscription. Read Windows client requirements, release notes and Purview service description: Information Protection; no menu-specific price stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "No separate licence specific to the new custom permissions menu is published at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Information Protection File Labeler custom permissions dialog licensing price meter subscription. Read Windows client requirements, release notes and Purview service description: Information Protection; no separate menu entitlement stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
       "where": "Scope",
       "type": "availability",
       "claim": "The Windows client supports 64-bit Windows and Windows Server versions supported under the Microsoft Lifecycle Policy.",
@@ -520,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 44,
       "where": "Scope",
       "type": "availability",
       "claim": "ARM64 is supported for the viewer and File Labeler.",
@@ -531,32 +509,32 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 45,
       "where": "Scope",
       "type": "record",
-      "claim": "The macOS File Labeler and File Viewer are covered by a separate roadmap item.",
+      "claim": "File Labeler and File Viewer for macOS are covered by a separate roadmap item.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Item 561327: Microsoft Purview: Information Protection- File Labeler and File Viewer for MacOS. This feature is bringing the Information Protection Filer Labeler and Viewer applications to the MacOS platform.",
+      "quote": "Roadmap item 561327: \"title\": \"Microsoft Purview: Information Protection- File Labeler and File Viewer for MacOS\"; \"description\": \"This feature is bringing the Information Protection Filer Labeler and Viewer applications to the MacOS platform.\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[0].ui; Governance controls: rendered table",
+      "n": 46,
+      "where": "controls[0].ui; Governance controls: first row",
       "type": "absence",
-      "claim": "No admin UI for controlling the File Labeler Protect with custom permissions option is documented.",
+      "claim": "No admin UI setting is documented for hiding Protect with custom permissions through EnableCustomPermissions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: EnableCustomPermissions portal UI; Purview Information Protection client turn off custom permissions admin UI label policy advanced settings. Read client advanced settings, Windows client customizations and create-sensitivity-labels excerpt; no admin UI found.",
+      "quote": "Searched: EnableCustomPermissions portal UI settings; EnableCustomPermissions admin UI. Read Advanced settings for Microsoft Purview Information Protection client, Set-LabelPolicy and client Supported customizations; only the PowerShell setting is documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[0].api; rendered table; Why it matters; Risk assessment; Governance guidance; Governance controls",
+      "n": 47,
+      "where": "controls[0].api; Why it matters; Risk assessment: Data exposure; Governance controls",
       "type": "command",
-      "claim": "Set-LabelPolicy -Identity \"Global Policy\" -AdvancedSettings @{EnableCustomPermissions=\"False\"} hides the Protect with custom permissions option for users covered by the label policy.",
+      "claim": "Set-LabelPolicy -Identity \"Global Policy\" -AdvancedSettings @{EnableCustomPermissions=\"False\"} hides the File Explorer custom-permissions option for the label policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy?view=exchange-ps",
       "quote": "Set-LabelPolicy -Identity \"Global Policy\" -AdvancedSettings @{EnableCustomPermissions=\"False\"}\nThis example configures the specified advanced setting for the sensitivity label policy name Global Policy.",
@@ -564,54 +542,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "controls[1].ui; Governance controls: rendered table",
-      "type": "absence",
-      "claim": "No admin UI for hiding the Apply sensitivity label with Microsoft Purview File Explorer entry is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: LegacyDisable Purview UI hide File Explorer; new custom permissions dialog default enable disable UI LegacyDisable. Read Windows client supported customizations and client advanced settings; registry mechanism documented, no corresponding admin UI found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[1].api; controls[1].note; rendered table; Governance controls",
-      "type": "command",
-      "claim": "Creating the DWORD value LegacyDisable with any data under HKEY_CLASSES_ROOT\\AllFilesystemObjects\\shell\\Microsoft.Azip.RightClick hides the whole Apply sensitivity label with Microsoft Purview File Explorer entry.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/information-protection-client",
-      "quote": "To hide the Apply sensitivity label with Microsoft Purview right-click menu option in File Explorer, create the following DWORD registry key that has the value name of LegacyDisable and any value data: HKEY_CLASSES_ROOT\\AllFilesystemObjects\\shell\\Microsoft.Azip.RightClick",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Governance controls",
-      "type": "default",
-      "claim": "When EnableCustomPermissions is turned off, users by default cannot see or change custom permissions already set on an encrypted document.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/exchange/client-advanced-settings?view=exchange-ps",
-      "quote": "When you configure the advanced client setting EnableCustomPermissions to turn off custom permissions in File Explorer, by default, users are not able to see or change custom permissions that are already set in an encrypted document.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "Setting EnableCustomPermissionsForCustomProtectedFiles to True lets users see and change an encrypted document's existing custom permissions in File Explorer when custom permissions are otherwise turned off.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/exchange/client-advanced-settings?view=exchange-ps",
-      "quote": "users can see and change custom permissions for an encrypted document when they use File Explorer and right-click the file.\nKey: EnableCustomPermissionsForCustomProtectedFiles\nValue: True",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
+      "n": 48,
       "where": "controls[0].note; Governance controls",
       "type": "command",
-      "claim": "Set-LabelPolicy functions only in Security & Compliance PowerShell.",
+      "claim": "Set-LabelPolicy works only in Security & Compliance PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy?view=exchange-ps",
       "quote": "This cmdlet is functional only in Security & Compliance PowerShell.",
@@ -619,26 +553,92 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 49,
       "where": "Governance controls",
       "type": "role",
-      "claim": "Set-LabelPolicy requires assigned permissions.",
+      "claim": "An administrator must be assigned permissions to use Set-LabelPolicy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy?view=exchange-ps",
       "quote": "To use this cmdlet in Security & Compliance PowerShell, you need to be assigned permissions.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "absence",
+      "claim": "No product admin UI control is documented for hiding the entire Apply sensitivity label with Microsoft Purview File Explorer entry.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview File Labeler hide context menu LegacyDisable admin UI. Read client Supported customizations, including Hide the Apply sensitivity label with Microsoft Purview menu option in File Explorer; this documents a registry value, not an admin UI setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].api; Governance controls: second row",
+      "type": "command",
+      "claim": "Creating a DWORD named LegacyDisable with any value data under HKEY_CLASSES_ROOT\\AllFilesystemObjects\\shell\\Microsoft.Azip.RightClick hides the File Explorer entry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/information-protection-client",
+      "quote": "To hide the Apply sensitivity label with Microsoft Purview right-click menu option in File Explorer, create the following DWORD registry key that has the value name of LegacyDisable and any value data:\nHKEY_CLASSES_ROOT\\AllFilesystemObjects\\shell\\Microsoft.Azip.RightClick",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The registry customization hides the whole File Explorer Apply sensitivity label with Microsoft Purview entry rather than only the custom-permissions dialog.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/information-protection-client",
+      "quote": "Hide the \"Apply sensitivity label with Microsoft Purview\" menu option in File Explorer\nTo hide the Apply sensitivity label with Microsoft Purview right-click menu option in File Explorer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "After EnableCustomPermissions disables custom permissions, users by default cannot view or change existing custom permissions on encrypted documents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/exchange/client-advanced-settings?view=exchange-ps",
+      "quote": "When you configure the advanced client setting EnableCustomPermissions to turn off custom permissions in File Explorer, by default, users are not able to see or change custom permissions that are already set in an encrypted document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Setting EnableCustomPermissionsForCustomProtectedFiles to True lets users view and change existing custom permissions in File Explorer in that scenario.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/exchange/client-advanced-settings?view=exchange-ps",
+      "quote": "users can see and change custom permissions for an encrypted document when they use File Explorer and right-click the file.\nKey: EnableCustomPermissionsForCustomProtectedFiles\nValue: True",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "An Owner permission assignment grants extensive access, providing the factual premise for the warning about accidentally assigning it to several groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/rights-management-usage-rights",
+      "quote": "| Owner (Previously Co-Owner[3]) | Microsoft Purview portal Microsoft Purview Information Protection client | View, Open, Read; Save; Edit Content, Edit; Copy; View Rights; Change Rights; Allow Macros; Save As, Export; Print; Reply; Reply All; Forward; Full Control |",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-24T20:04:57.247Z",
+    "at": "2026-12-07T10:29:51.387Z",
     "summary": {
       "links": 7,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -649,33 +649,33 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/information-protection-client-relnotes",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/information-protection-client",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/exchange/client-advanced-settings?view=exchange-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy?view=exchange-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/rights-management-usage-rights",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/sensitivity-labels/known-issues-ip-client",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -684,16 +684,16 @@
         "side": "api",
         "governs": "Whether File Labeler users see the Protect with custom permissions option in File Explorer",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-labelpolicy?view=exchange-ps",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-LabelPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether the Apply sensitivity label with Microsoft Purview option appears in File Explorer",
         "docs": "https://learn.microsoft.com/purview/information-protection-client",
-        "reachable": true,
+        "reachable": false,
         "token": "Create DWORD",
         "found": false
       }
@@ -705,6 +705,12 @@
       "date": "2026-11-24",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

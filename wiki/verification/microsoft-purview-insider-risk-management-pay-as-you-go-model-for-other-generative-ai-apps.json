@@ -3,7 +3,7 @@
   "roadmapId": 558288,
   "title": "Microsoft Purview Insider Risk Management: pay-as-you-go billing for Other AI apps indicators (GCC, GCC High and DoD)",
   "status": "verified-with-gaps",
-  "date": "2026-11-24",
+  "date": "2026-12-07",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,43 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 70,
-    "confirmed": 69,
+    "claims": 67,
+    "confirmed": 66,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The briefing passes: its government-cloud target, consumption billing and documented controls are supported. Minor corrections should complete the subscription-linking instructions, acknowledge conflicting consent-role documentation, cite the Worldwide roadmap item and identify the consent step missing from the controls table.",
+  "summary": "The briefing passes: its government-cloud target, billing change, prerequisites and controls are supported. Minor corrections should complete the subscription-linking instruction, acknowledge Microsoft's conflicting consent-role guidance, cite the Worldwide comparison and identify the consent step missing from the controls table.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; summary; rationale: cost",
+      "where": "title; front matter: products; Scope",
       "type": "record",
-      "claim": "Microsoft plans to move Entering risky prompt in Other AI apps to pay-as-you-go pricing.",
+      "claim": "This item concerns Microsoft Purview Insider Risk Management.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Purview: Insider Risk Management – Pay-as-you-go model for Other Generative AI apps indicators",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft plans to move Other AI apps indicators to pay-as-you-go billing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Other AI apps will move to pay-as-you-go model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The transitioning indicator is named Entering risky prompt in Other AI apps.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Insider Risk Management indicators transitioning to a pay-as-you-go pricing model: “Entering risky prompt in Other AI apps”.",
@@ -36,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "n": 4,
+      "where": "summary; What's changing; Risk assessment: Change & support; rationale: risk",
       "type": "record",
-      "claim": "The roadmap asks administrators to link an Azure subscription to Purview to continue using Other AI apps indicators.",
+      "claim": "The roadmap asks customers to link an Azure subscription to Purview to continue using Other AI apps indicators.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "To continue using Other AI apps indicators, please link an Azure subscription to Microsoft Purview to enable billing.",
@@ -47,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 5,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap places the indicator under Policy indicators > Generative AI apps > Other AI apps.",
@@ -58,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The government-cloud roadmap item is In development.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -69,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: targetDate; summary; What's changing; Scope; Open questions",
+      "n": 7,
+      "where": "summary; front matter: targetDate; What's changing; Why it matters; Scope; Open questions",
       "type": "record",
-      "claim": "The government-cloud target is March CY2027.",
+      "claim": "The roadmap target is March CY2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"March CY2027\"",
@@ -80,68 +102,46 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "title; front matter: clouds; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap item lists GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [ \"GCC\", \"GCC High\", \"DoD\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The record lists General Availability as the release phase.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "front matter: platforms; What's changing; Scope",
+      "where": "title; summary; front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The platform is Web.",
+      "claim": "The record lists GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Web\" ]",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "front matter: products; Scope",
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The product is Microsoft Purview.",
+      "claim": "The platform is Web.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [ \"Microsoft Purview\" ]",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: roadmapModified",
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-05-11T23:15:11.",
+      "claim": "The record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-05-11T23:15:11\"",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
@@ -160,10 +160,10 @@
       "n": 13,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "Roadmap item 557548 lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The separate record 557548 lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Record 557548: \"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "quote": "Record 557548: \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
@@ -171,7 +171,7 @@
       "n": 14,
       "where": "What's changing",
       "type": "record",
-      "claim": "Roadmap item 557548 is Launched.",
+      "claim": "Record 557548 has status Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Record 557548: \"status\": \"Launched\"",
@@ -182,7 +182,7 @@
       "n": 15,
       "where": "What's changing",
       "type": "record",
-      "claim": "Roadmap item 557548 has an April CY2026 target.",
+      "claim": "Record 557548 has a target of April CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Record 557548: \"targetDate\": \"April CY2026\"",
@@ -193,7 +193,7 @@
       "n": 16,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap says Microsoft Copilot experiences indicators remain free without a subscription.",
+      "claim": "The roadmap says Microsoft Copilot experiences indicators can still be used free without a subscription.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Copilot experiences indicators can still be used for free even without subscription.",
@@ -204,7 +204,7 @@
       "n": 17,
       "where": "What's changing",
       "type": "cost",
-      "claim": "Learn states no pay-as-you-go requirements or charges for detection on Microsoft 365 Copilot data.",
+      "claim": "Learn says there are no pay-as-you-go billing requirements or charges for detecting risky interactions for Microsoft 365 Copilot data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "There aren't any pay-as-you-go billing requirements or charges for Microsoft 365 detecting inappropriate or risky interaction for Microsoft 365 Copilot data.",
@@ -215,7 +215,7 @@
       "n": 18,
       "where": "What's changing; Open questions",
       "type": "licensing",
-      "claim": "The Microsoft Copilot experiences indicator requires pay-as-you-go for non-Microsoft 365 AI data.",
+      "claim": "Learn requires pay-as-you-go for the Microsoft Copilot experiences indicator for non-Microsoft 365 AI data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "To use the Microsoft Copilot experiences indicator for non-Microsoft 365 AI data, enable pay-as-you-go billing in your organization.",
@@ -226,7 +226,7 @@
       "n": 19,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Other AI applications are applications users discover from browser activity.",
+      "claim": "Other AI applications covers AI applications users discover from their browser activity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "Other AI applications: AI applications that users in your organization discover from their browser activity.",
@@ -237,7 +237,7 @@
       "n": 20,
       "where": "What's changing",
       "type": "licensing",
-      "claim": "Learn already requires pay-as-you-go billing to use the Other AI applications indicator.",
+      "claim": "Learn already requires enabling pay-as-you-go billing to use the Other AI applications indicator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "Other AI applications: AI applications that users in your organization discover from their browser activity. Important To use this indicator, enable pay-as-you-go billing in your organization.",
@@ -248,18 +248,29 @@
       "n": 21,
       "where": "What's changing",
       "type": "absence",
-      "claim": "The policy-indicators page does not specify which clouds its Other AI applications billing requirement applies to.",
+      "claim": "The policy-indicators Learn page does not specify which clouds its pay-as-you-go statement covers.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Purview Other AI apps pay as you go GCC GCC High DoD default subscription indicator disabled; read insider-risk-management-settings-policy-indicators, including Generative AI apps indicators. No cloud qualification appears there.",
+      "quote": "Searched: Insider Risk Management Other AI apps indicator pay as you go default Azure subscription government GCC DoD rate billable activities; read Configure policy indicators in Insider Risk Management, including its generative AI and billing sections; no cloud qualifier given.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "front matter: licensing.model; Cost and licensing",
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not specified the arrival behaviour for existing government-cloud indicator users without a linked subscription.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Other AI apps pay-as-you-go March; Other AI apps indicator pay as you go default Azure subscription government GCC DoD. Read roadmap, indicators, enablement and pricing FAQ: continuation requires billing, but no government-rollout stop-versus-prompt mechanics are specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The licensing model for this billing change is consumption.",
+      "claim": "Pay-as-you-go is a consumption billing model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "The pay-as-you-go billing model is a consumption billing model.",
@@ -267,32 +278,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Pay-as-you-go builds on per-user licensing and the models are complementary.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-models",
-      "quote": "The pay-as-you-go billing model builds on the per-user licensing model. The two are complementary, not mutually exclusive.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 24,
-      "where": "Why it matters; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Pay-as-you-go charges are consolidated on an Azure bill generated at month end.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-models",
-      "quote": "An Azure bill is generated at the end of the month for the total number of pay-as-you-go charges across all Microsoft solutions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Cost and licensing",
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing",
       "type": "licensing",
-      "claim": "The tenant must be associated with an active Azure subscription for pay-as-you-go billing.",
+      "claim": "The tenant must be associated with an active Azure subscription for Azure-based pay-as-you-go billing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "The billing mechanisms are Azure based, so you must associate your Microsoft 365 tenant with an active Azure subscription.",
@@ -300,10 +289,43 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Cost and licensing; front matter: cost; rationale: cost",
+      "n": 25,
+      "where": "Why it matters; Cost and licensing",
       "type": "cost",
-      "claim": "Insider Risk Management uses the data security processing unit meter.",
+      "claim": "An Azure bill is generated at month-end for the total pay-as-you-go charges across Microsoft solutions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "An Azure bill is generated at the end of the month for the total number of pay-as-you-go charges across all Microsoft solutions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The pay-as-you-go model builds on and complements per-user licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "The pay-as-you-go billing model builds on the per-user licensing model. The two are complementary, not mutually exclusive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; rationale: cost; Open questions",
+      "type": "absence",
+      "claim": "The Learn pages read do not state a rate specific to the Other AI apps indicator.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Other AI billable rate; Other AI apps indicator pay as you go rate billable activities. Read billing models and policy indicators: a DSPU meter and pricing-page link are given, not an indicator-specific numeric rate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Cloud and generative AI policy indicators detecting risky behaviour for non-Microsoft 365 locations use data security processing units.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "Insider Risk Management | Detect risky behavior for non-Microsoft 365 locations when using Cloud and generative AI policy indicators | Data Security processing unit as measured on a daily basis",
@@ -311,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "Cost and licensing",
       "type": "cost",
       "claim": "The Insider Risk Management processing-unit meter is measured daily.",
@@ -322,21 +344,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "applicability",
-      "claim": "The meter covers cloud and generative AI policy indicators for non-Microsoft 365 locations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-models",
-      "quote": "Detect risky behavior for non-Microsoft 365 locations when using Cloud and generative AI policy indicators",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
+      "n": 30,
       "where": "Cost and licensing",
       "type": "cost",
-      "claim": "An Insider Risk Management processing unit represents the compute needed to process 10,000 user activities.",
+      "claim": "An Insider Risk Management processing unit represents compute to process 10,000 user activities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
       "quote": "For Insider Risk Management, a processing unit represents the compute required to process 10,000 such user activities.",
@@ -344,24 +355,13 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Cost and licensing; Open questions",
+      "n": 31,
+      "where": "Cost and licensing",
       "type": "cost",
-      "claim": "The billing documentation directs readers to the Microsoft pay-as-you-go pricing page for prices.",
+      "claim": "The billing page directs readers to Microsoft's pay-as-you-go pricing page for rates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-models",
-      "quote": "Understand pricing and estimate your expected monthly costs for pay-as-you-go capabilities: Microsoft pay-as-you-go pricing",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: licensing.notes; rationale: cost; Open questions",
-      "type": "absence",
-      "claim": "The Learn pages read state no rate specifically for the Other AI apps indicator.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Insider Risk Other AI apps billing activity price rate processing units Choose apps monitor; read purview-billing-models and policy-indicators. Azure pricing lists the general DSPU meter, not an Other AI apps-specific rate; numeric table values rendered as $-.",
+      "quote": "Cost estimator tools Understand pricing and estimate your expected monthly costs for pay-as-you-go capabilities: Microsoft pay-as-you-go pricing",
       "severity": null,
       "fix": null
     },
@@ -369,51 +369,29 @@
       "n": 32,
       "where": "Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "The documentation does not define counted billable activities in terms specific to the Other AI apps indicator.",
+      "claim": "The billing documentation does not define billable activities in terms specific to the Other AI apps indicator.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Purview Insider Risk Other AI apps billing activity price rate processing units Choose apps monitor; read purview-billing-models, policy-indicators and Azure Purview pricing. They define general processing units and selected activities, not this indicator's activity mapping.",
+      "quote": "Searched: Purview Other AI billable rate; Other AI apps indicator pay as you go rate billable activities. Opened billing models, policy indicators and Azure Purview pricing: general selected-indicator/user-activity processing is defined, not this indicator's activity-counting rules.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Security & identity; Scope; controls[1].note; Governance guidance",
-      "type": "role",
-      "claim": "Only a Global Administrator can enable pay-as-you-go through the subscription-based procedure.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Policy indicators contribute to user risk scores.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement",
-      "quote": "Only an account in the Global Administrator role can enable the pay-as-you-go model",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "Policy indicators: Indicators included in Insider Risk Management policies determine a risk score for an in-scope user.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Risk assessment: Security & identity; controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "The Insider Risk Management Admins role group can configure policies and settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-      "quote": "Configure policies and settings | Yes | Yes | No | No | No | No",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "Risk assessment: Autonomy & actions; Cost and licensing",
       "type": "behaviour",
-      "claim": "Policy indicators contribute to risk scores.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "Indicators included in Insider Risk Management policies determine a risk score for an in-scope user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Activities associated with policy indicators can generate alerts.",
+      "claim": "Indicators in policies can generate alerts for investigation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "Policies collect signals and trigger alerts when users perform activities related to the indicators.",
@@ -421,43 +399,21 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 35,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "Learn does not describe the Other AI apps indicator itself as a user-blocking control.",
+      "claim": "Learn does not describe the Other AI apps indicator itself as blocking users.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Other AI block Insider Risk; read policy-indicators and ai-other-apps excerpts. Blocking is documented through DLP or Adaptive Protection with Conditional Access, not as an action performed by this indicator itself.",
+      "quote": "Searched: Purview Other AI blocking default. Read policy indicators and other-AI-apps search excerpts: the indicator detects and scores risk; the blocking described is performed by separate DLP or Adaptive Protection policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "front matter: defaultState; Why it matters; Open questions",
+      "n": 36,
+      "where": "controls[0].note; Risk assessment: Change & support; Governance controls; rationale: risk",
       "type": "absence",
-      "claim": "The exact on-arrival behavior of the government-cloud billing transition without a linked subscription is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Other AI apps billing subscription rollout default; Purview Other AI apps pay as you go GCC GCC High DoD default subscription indicator disabled. Read both records, policy-indicators, billing and setup pages; none specifies government-cloud arrival behavior in March CY2027.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "A policy-indicators notification might prompt configuration of pay-as-you-go billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "Depending on your configured billing model, a notification might be displayed prompting you to configure pay-as-you-go billing to use these indicators.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
-      "type": "applicability",
-      "claim": "Choose apps to monitor is documented only for Microsoft Copilot experiences and Enterprise AI apps.",
+      "claim": "Choose apps to monitor is documented only for Microsoft Copilot experiences and Enterprise AI apps, not Other AI apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "For Microsoft Copilot experiences and Enterprise AI apps only, you can review and deselect apps to optimize costs and reduce alert noise.",
@@ -465,65 +421,43 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Change & support; Governance controls; rationale: risk",
-      "type": "absence",
-      "claim": "No per-app processing deselection control is documented for the Other AI apps indicator.",
+      "n": 37,
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "The Insider Risk Management Admins role group can configure policies and settings.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview Insider Risk Other AI apps billing activity price rate processing units Choose apps monitor; Other AI apps policy indicators PowerShell API enable disable. Read policy-indicators and ai-other-apps excerpts; per-app indicator deselection covers the other two groups only.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
+      "quote": "Actions | Insider Risk Management | Insider Risk Management Admins ... Configure policies and settings | Yes | Yes",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls table",
-      "type": "admin-path",
-      "claim": "The indicator settings are reached through Microsoft Purview portal > Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators.",
+      "n": 38,
+      "where": "controls[1].note; Risk assessment: Security & identity; Scope; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "The subscription-based enablement procedure requires Global Administrator.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "In the Microsoft Purview portal, go to Insider Risk Management > Settings > Policy indicators. 2. Expand Generative AI apps indicators.",
+      "source": "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement",
+      "quote": "Only an account in the Global Administrator role can enable the pay-as-you-go model",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[0].api; Governance controls table",
-      "type": "absence",
-      "claim": "No API or command is documented for enabling or disabling the Other AI apps policy indicator.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Insider Risk Management Other AI apps policy indicators PowerShell API enable disable. Read policy-indicators and search excerpts for Insider Risk Management settings, overview and other AI apps; no operation configuring this indicator was returned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
+      "n": 39,
       "where": "controls[1].ui; Governance guidance: At rollout; Governance controls table",
       "type": "admin-path",
-      "claim": "The subscription-linking procedure can start at Microsoft Purview portal > Settings > Account details.",
+      "claim": "Subscription linking can start at Microsoft Purview portal > Settings > Account details.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement",
       "quote": "This can also be done from Settings > Account details. 3. Select your active Azure subscription from the list. 4. Select the resource group.",
       "severity": "minor",
-      "fix": "Keep 'Settings > Account details' as the entry path and add to controls[1].note: 'Then select your active Azure subscription and resource group.' Apply the same completion to the At rollout instruction, as documented at https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement."
+      "fix": "Keep 'Settings > Account details' as the entry path and add to controls[1].note: 'Then select your active Azure subscription and resource group.' Add the same completion to the At rollout linking instruction, as documented at https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement."
     },
     {
-      "n": 45,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "No API or command is documented for the Microsoft Purview tenant subscription-linking procedure.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Purview pay-as-you-go link Azure subscription enablement REST API PowerShell. Read subscription-based enablement and billing models; results describe portal linking or creation of legacy Purview accounts, not an operation enabling this tenant billing association.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
+      "n": 40,
       "where": "controls[1].note; Scope; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "The subscription-based procedure applies to organizations that are not current Azure Purview customers using classic data governance pricing.",
+      "claim": "The subscription-based procedure applies to organisations that are not current Azure Purview customers using classic data governance pricing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement",
       "quote": "Applies to: Organizations that aren't current Azure Purview customers using the classic data governance pricing model customers.",
@@ -531,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[1].note; Scope; Governance controls",
+      "n": 41,
+      "where": "controls[1].note; Scope",
       "type": "availability",
-      "claim": "The subscription-based enablement feature is marked preview.",
+      "claim": "The subscription-based enablement page is marked preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement",
       "quote": "This featue is in preview.",
@@ -542,32 +476,21 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[1].note; Governance controls table",
-      "type": "admin-path",
-      "claim": "The rocket icon followed by Get Started is another entry route for subscription linking.",
+      "n": 42,
+      "where": "Scope; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "The subscription-based procedure requires an Azure subscription in the same tenant as Microsoft Purview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement",
-      "quote": "Open the Microsoft Purview portal and select the rocket icon on the top right in the header pane, near the Settings icon. 2. Select Get Started in the ribbon menu to start the process.",
+      "quote": "To enable pay-as-you go, you must have: An Azure subscription in the same tenant as Microsoft Purview.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
+      "n": 43,
       "where": "Scope; Governance guidance: Before rollout",
       "type": "licensing",
-      "claim": "The subscription-based procedure requires an Azure subscription in the same tenant as Purview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement",
-      "quote": "An Azure subscription in the same tenant as Microsoft Purview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Scope; Governance guidance: Before rollout",
-      "type": "licensing",
-      "claim": "The procedure requires a resource group in that Azure subscription.",
+      "claim": "The enablement procedure requires a resource group in that Azure subscription.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement",
       "quote": "An Azure resource group in that subscription.",
@@ -575,18 +498,29 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 44,
       "where": "Scope; Governance guidance: Before rollout",
       "type": "licensing",
-      "claim": "The subscription-based prerequisites include either MIP_S_Exchange or EXCHANGE_S_FOUNDATION.",
+      "claim": "The subscription-based procedure requires either MIP_S_Exchange or EXCHANGE_S_FOUNDATION.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement",
-      "quote": "Either of the following service plan MIP\\_S\\_Exchange EXCHANGE\\_S\\_FOUNDATION",
+      "quote": "Either of the following service plan MIP_S_Exchange EXCHANGE_S_FOUNDATION",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 45,
+      "where": "controls[1].note; Governance controls table",
+      "type": "admin-path",
+      "claim": "The rocket icon followed by Get Started is another route into subscription enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement",
+      "quote": "Open the Microsoft Purview portal and select the rocket icon on the top right in the header pane, near the Settings icon. Select Get Started in the ribbon menu to start the process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "Scope; Governance guidance: At rollout; Governance controls",
       "type": "applicability",
       "claim": "Existing Azure Purview customers using classic data governance pricing use the consent procedure.",
@@ -597,43 +531,43 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 47,
       "where": "Scope; Governance guidance: At rollout; Governance controls",
       "type": "applicability",
-      "claim": "Customers using Data Security pay-as-you-go features in free public preview use the consent procedure.",
+      "claim": "Customers using Data Security pay-as-you-go features in free public preview also use the consent procedure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-payg-consent-based-enablement",
-      "quote": "Microsoft Purview customers using Data Security pay-as-you-go features in free public preview.",
+      "quote": "Applies to: Microsoft Purview customers using Data Security pay-as-you-go features in free public preview.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 48,
       "where": "Scope; Governance guidance: At rollout; Governance controls",
       "type": "admin-path",
-      "claim": "Consent is reached through Microsoft Purview portal > Settings > Account overview > Review Consent.",
+      "claim": "Consent is given in Microsoft Purview portal > Settings > Account overview > Review Consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-payg-consent-based-enablement",
-      "quote": "Open the Microsoft Purview portal > Settings > Account overview in the new Microsoft Purview portal. 2. Select Review Consent and switch to the pay-as-you-go model.",
+      "quote": "Open the Microsoft Purview portal > Settings > Account overview in the new Microsoft Purview portal. Select Review Consent and switch to the pay-as-you-go model.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 49,
       "where": "Scope; Governance guidance: At rollout; Governance controls",
       "type": "role",
-      "claim": "The consent Learn page says only a Global Administrator can provide consent.",
+      "claim": "The consent Learn page says only Global Administrator can provide consent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-payg-consent-based-enablement",
       "quote": "Only an account in the Global Administrator role can provide consent to switch to the pay-as-you-go model.",
       "severity": "minor",
-      "fix": "Retain the Learn-based Global Administrator instruction and add: 'The Azure pricing FAQ instead lists Global Administrator or Purview Administrator as able to consent.' Cite https://azure.microsoft.com/pricing/details/purview/ for that conflicting statement."
+      "fix": "Retain the Learn-based instruction and add: 'The Azure pricing FAQ instead lists Global Administrator or Purview Administrator as able to consent.' Cite https://azure.microsoft.com/pricing/details/purview/, whose FAQ lists both roles."
     },
     {
-      "n": 56,
+      "n": 50,
       "where": "Scope; Governance controls",
       "type": "availability",
-      "claim": "The consent feature is marked preview.",
+      "claim": "The consent procedure is marked preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-payg-consent-based-enablement",
       "quote": "This feature is in preview.",
@@ -641,40 +575,73 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[2].ui; Cost and licensing; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Pay-as-you-go feature usage is viewed at Microsoft Purview portal > Usage center > Pay-as-you-go.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
-      "quote": "To access the Usage center > Pay-as-you-go and Usage center > Premium usage pages",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[2].api; Governance controls table",
+      "n": 51,
+      "where": "Scope; Governance guidance: Before rollout; Governance controls; Open questions",
       "type": "absence",
-      "claim": "No API or command is documented for the Purview Usage center's feature-level pay-as-you-go usage view.",
+      "claim": "The enablement and Usage center pages read do not specify applicability to this government-cloud rollout.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Purview Usage center pay-as-you-go usage API PowerShell report; Purview Insider Risk usage API billing. Read billing-usage and Insider Risk Management reports; returned API examples concern other products, not this Purview feature-level usage view.",
+      "quote": "Searched: Purview Other AI GCC pay; Other AI apps indicator pay as you go government GCC DoD. Read subscription enablement, consent enablement and billing usage: no GCC, GCC High or DoD rollout applicability is stated. The roadmap separately plans those clouds.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[2].note; Cost and licensing; Governance controls",
-      "type": "role",
-      "claim": "Usage center access requires Global Reader, Security Reader or Global Admin.",
+      "n": 52,
+      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The generative AI indicator settings are at Microsoft Purview portal > Insider Risk Management > Settings > Policy indicators > Generative AI apps indicators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "In the Microsoft Purview portal, go to Insider Risk Management > Settings > Policy indicators. Expand Generative AI apps indicators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API or PowerShell operation for configuring the Other AI apps policy indicator was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Insider Risk Management policy indicators generative AI Set-InsiderRiskManagementPolicy PowerShell API indicators; site:learn.microsoft.com/powershell/module/exchange insider risk policy indicators generative AI settings; InsiderRiskManagement PolicyIndicators PowerShell. Read indicators.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No documented automation equivalent to the tenant's subscription-linking procedure was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Purview pay as you go link Azure subscription enable billing REST API PowerShell account details. Read subscription enablement and the returned Azure Purview account-creation excerpt; creating a classic account does not document linking this tenant's billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].ui; Cost and licensing; Governance controls table",
+      "type": "admin-path",
+      "claim": "Pay-as-you-go usage is viewed at Microsoft Purview portal > Usage center > Pay-as-you-go.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-usage",
-      "quote": "To access the Usage center > Pay-as-you-go and Usage center > Premium usage pages, the account you use must have one of the following roles: Global Reader Security Reader Global Admin",
+      "quote": "The Usage center in the Microsoft Purview portal helps you understand and manage your usage for both billing models. To access the Usage center > Pay-as-you-go and Usage center > Premium usage pages",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 56,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No documented automation equivalent for the Purview Usage center's feature usage view was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Purview Usage center pay-as-you-go usage report API PowerShell; Purview Usage center API Insider. Read billing usage and Insider Risk Management reports; results describe portal reports, not an API for this view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
       "where": "controls[2].note; Governance controls table",
       "type": "availability",
       "claim": "Usage center is in preview.",
@@ -685,10 +652,32 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 58,
+      "where": "controls[2].note; Cost and licensing; Governance controls",
+      "type": "role",
+      "claim": "Usage center access requires Global Reader, Security Reader or Global Admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
+      "quote": "To access the Usage center > Pay-as-you-go and Usage center > Premium usage pages, the account you use must have one of the following roles: Global Reader Security Reader Global Admin",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].governs; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Usage center reports usage by feature, including Insider Risk Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
+      "quote": "The Usage center provides detailed information on Total Units Used about your pay-as-you-go billing usage by feature and by workload. Insider Risk Management | No | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
       "where": "controls[2].note; Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "Insider Risk Management cannot be paused through the Usage center pause toggle.",
+      "claim": "Insider Risk Management cannot be paused using the Usage center pause toggle.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/purview-billing-usage",
       "quote": "Feature name | Pausable | Detailed report available ... Insider Risk Management | No | Yes",
@@ -696,32 +685,21 @@
       "fix": null
     },
     {
+      "n": 61,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The policy indicators page may show a notification prompting pay-as-you-go configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "Depending on your configured billing model, a notification might be displayed prompting you to configure pay-as-you-go billing to use these indicators.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 62,
-      "where": "Scope; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The enablement pages do not confirm their procedures for the GCC, GCC High and DoD rollout.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview pay-as-you-go GCC; Purview Other AI apps pay as you go GCC GCC High DoD default subscription indicator disabled. Read both enablement pages and government deployment search excerpts; no statement maps these procedures to the government-cloud rollout.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Scope",
-      "type": "absence",
-      "claim": "The pages read do not state Usage center availability in GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview pay-as-you-go GCC; Purview Other AI apps pay as you go GCC GCC High DoD default subscription indicator disabled. Read billing-usage and government deployment excerpts; none specifies Usage center availability in these clouds.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Generative AI indicators analyze prompts entered into the covered AI applications.",
+      "claim": "The generative AI indicators analyse interactions, including prompts, entered into AI applications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
       "quote": "Use these indicators in policies to analyze interactions (prompts and responses) entered into these applications and help detect inappropriate or risky interactions or sharing of confidential information.",
@@ -729,10 +707,32 @@
       "fix": null
     },
     {
+      "n": 63,
+      "where": "Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "Indicator selection is an available governance lever.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
+      "quote": "You can turn off the policy indicators for specific areas by disabling them from all insider risk policies in global settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The variable cost rating reflects metered Insider Risk Management generative AI usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Insider Risk Management | Detect risky behavior for non-Microsoft 365 locations when using Cloud and generative AI policy indicators | Data Security processing unit as measured on a daily basis",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 65,
       "where": "Governance guidance: At rollout; Governance controls",
       "type": "consistency",
-      "claim": "The checklist tells existing customers to use Review Consent, but that control has no table row.",
+      "claim": "The checklist's Review Consent control is represented in the controls table.",
       "status": "contradicted",
       "source": "page",
       "quote": "At rollout: use Microsoft Purview portal > Settings > Account overview > Review Consent. Table rows cover indicator settings, subscription linking and usage viewing; the prose says the linking row covers the subscription-based procedure.",
@@ -741,67 +741,34 @@
     },
     {
       "n": 66,
-      "where": "Risk assessment: Data exposure; rationale: risk; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap describes a billing transition rather than specifying a new data source.",
+      "where": "Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Insider Risk Management pay-as-you-go usage reports can inform policy tuning to identify cost-saving opportunities.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Other AI apps will move to pay-as-you-go model. Insider Risk Management indicators transitioning to a pay-as-you-go pricing model: “Entering risky prompt in Other AI apps”.",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
+      "quote": "The reports let you explore granular breakdowns of billed processing usage across different data source categories and activity indicators over time. This information empowers you to identify cost-saving opportunities and fine-tune your policy configurations.",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Policy tuning is a documented way to identify pay-as-you-go cost-saving opportunities.",
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a billing transition for an existing indicator, without describing a new data source.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-reports",
-      "quote": "This information empowers you to identify cost-saving opportunities and fine-tune your policy configurations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[0].scope; Governance controls table",
-      "type": "applicability",
-      "claim": "The global policy-indicator setting has tenant scope across Insider Risk Management policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-      "quote": "To enable policy indicators for all insider risk policies, complete the following steps: 1. Select Settings, then select Policy indicators.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[1].scope; Governance controls table",
-      "type": "applicability",
-      "claim": "The subscription-linking procedure associates the Microsoft 365 tenant with Azure billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement",
-      "quote": "In this procedure, you enable the Microsoft Purview pay-as-you-go features by associating your Microsoft 365 tenant with an Azure subscription for billing purposes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[2].governs; controls[2].scope; Governance controls table",
-      "type": "behaviour",
-      "claim": "The Purview Usage center provides feature-level pay-as-you-go usage, including Insider Risk Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-billing-usage",
-      "quote": "The Usage center provides detailed information on Total Units Used about your pay-as-you-go billing usage by feature and by workload. ... Insider Risk Management | No | Yes",
+      "source": "roadmap record",
+      "quote": "Other AI apps will move to pay-as-you-go model. To continue using Other AI apps indicators, please link an Azure subscription to Microsoft Purview to enable billing.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-24T05:09:10.725Z",
+    "at": "2026-12-07T10:29:53.180Z",
     "summary": {
       "links": 8,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -809,38 +776,38 @@
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/purview-billing-models",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/purview-payg-consent-based-enablement",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/purview-billing-usage",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/insider-risk-management-reports",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=558288",
@@ -854,38 +821,49 @@
         "side": "ui",
         "governs": "Whether the Other AI apps generative AI indicator is used in Insider Risk Management policies",
         "docs": "https://learn.microsoft.com/purview/insider-risk-management-settings-policy-indicators",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Insider Risk Management",
           "Settings",
           "Policy indicators",
           "Generative AI apps indicators"
         ],
-        "missing": []
+        "missing": [
+          "Insider Risk Management",
+          "Settings",
+          "Policy indicators",
+          "Generative AI apps indicators"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Linking an Azure subscription so pay-as-you-go billing can be enabled",
         "docs": "https://learn.microsoft.com/purview/purview-payg-subscription-based-enablement",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Account details"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Account details"
+        ]
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Viewing pay-as-you-go usage by feature, including Insider Risk Management",
         "docs": "https://learn.microsoft.com/purview/purview-billing-usage",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Usage center",
           "Pay-as-you-go"
         ],
-        "missing": []
+        "missing": [
+          "Usage center",
+          "Pay-as-you-go"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -895,6 +873,12 @@
       "date": "2026-11-24",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

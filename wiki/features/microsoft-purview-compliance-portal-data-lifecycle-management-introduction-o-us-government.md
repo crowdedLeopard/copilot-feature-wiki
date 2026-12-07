@@ -114,15 +114,17 @@ changes:
     note: "Corrected: approver role requirements for all three stages and the licence statement now follow Learn; removed a checklist step with no controls row and an answered open question."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 100
+  confirmed: 100
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -237,9 +239,10 @@ cost: Medium. Microsoft's service description lists Microsoft 365 E5/A5/G5 and s
 impact: Low. Priority cleanup admins and approvers handle it; end users see a Retention message bar in Outlook on items that a policy identifies.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / record: Roadmap item 392838 describes the same Exchange Priority cleanup feature for Worldwide (Standard Multi-Tenant). | Found: 392838: "clouds": ["Worldwide (Standard Multi-Tenant)"]; "The first release of Priority cleanup enables admins to create a recurring exception ... on Exchange workload." | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=392838 to sources as kind roadmap, titled Microsoft 365 Roadmap 392838; it supports the Worldwide item, target and preview date.
-- [supported, minor] Risk assessment: Security & identity; Cost and licensing; rationale: risk / role: Learn requires three approvals for every item: a priority cleanup admin, a retention manager and an eDiscovery admin. | Found: Three approvals are always required, irrespective of which type of hold is applied to the item: One priority cleanup admin approval. One retention manager approval. One eDiscovery admin approval. | Fix: After this statement add: 'The same Learn page's approval-process section instead describes retention-manager approval as conditional on retention settings and eDiscovery-admin approval as conditional on an eDiscovery hold; confirm the actual workflow before use.' | Source: https://learn.microsoft.com/purview/priority-cleanup-exchange
+- [supported, minor] What's changing: Worldwide item; Open questions / record: Roadmap item 392838 describes the same Exchange Priority cleanup feature for Worldwide (Standard Multi-Tenant). | Found: 392838: "clouds": ["Worldwide (Standard Multi-Tenant)"]; "The first release of Priority cleanup enables admins to create a recurring exception ... on Exchange workload." | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=392838 to sources as kind roadmap, titled 'Microsoft 365 Roadmap 392838'; the independently read record supports the Worldwide scope, target and preview date.
+- [supported, minor] Risk assessment: Security & identity; Cost and licensing; rationale: risk / role: Learn requires three approvals for every item: priority cleanup admin, retention manager and eDiscovery admin. | Found: Three approvals are always required, irrespective of which type of hold is applied to the item: One priority cleanup admin approval. One retention manager approval. One eDiscovery admin approval. | Fix: After the three-approvals statement add: 'The same Learn page's approval-process section instead makes retention-admin approval conditional on retention settings and eDiscovery-admin approval conditional on an eDiscovery hold; confirm the actual workflow before use.' Source: https://learn.microsoft.com/purview/priority-cleanup-exchange. | Source: https://learn.microsoft.com/purview/priority-cleanup-exchange
+- [supported, minor] Risk assessment: Security & identity; Governance controls / role: Learn says the first-stage approver should differ from the policy creator but does not enforce that separation. | Found: This should be a different person to the user who created the priority cleanup policy, but isn't enforced. | Fix: After the non-enforcement statement add: 'The same page's prerequisites instead say each item always requires three other persons in addition to the policy creator, and its approval-process section says another priority cleanup admin is always required; confirm separation-of-duties enforcement before use.' Source: https://learn.microsoft.com/purview/priority-cleanup-exchange. | Source: https://learn.microsoft.com/purview/priority-cleanup-exchange
 -->

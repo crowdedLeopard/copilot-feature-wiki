@@ -59,15 +59,17 @@ changes:
     note: "First briefing for roadmap item 548669: planned logged-in user email on the Windows device onboarding page (Worldwide)."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 50
+  confirmed: 49
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -165,9 +167,9 @@ cost: Low. The only cost the sources show is admin time to check device client v
 impact: Low. Admins who use the Devices page notice it; the roadmap item describes no change for end users.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; rationale: cost / licensing: The licensing model is unknown because no licence specific to the new display is published. | Found: | Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance | | --- | --- | | Endpoint Data Loss Prevention (DLP) | Included | | Fix: Set licensing.model to included. Replace the licensing notes with: 'Endpoint DLP is included in Microsoft 365 E5, among the eligible plans listed in the Microsoft Purview service description. Microsoft has not published a licence statement specific to this display.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description. In the cost rationale, replace 'licensing for it is not yet published' with 'a licence statement specific to this display is not yet published'. This is the standard's minor understatement where product-level licensing is published. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
-- [contradicted, minor] Governance guidance: Before rollout; controls / consistency: Every control the governance checklist asks readers to review has a corresponding controls-table row. | Found: Checklist: 'List which Entra role holders can view device management settings'. Table rows cover device-data read routes and the absent display switch, not Entra role membership. | Fix: Remove the checklist bullet 'List which Entra role holders can view device management settings, and confirm each still needs to see device records.' It names a control without a corresponding row; do not add a new row in this correction.
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: The licensing model is unknown because no licence specific to this display is published. | Found: | Feature | Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5/G5 Information Protection & Governance | | Endpoint Data Loss Prevention (DLP) | Included | | Fix: Set licensing.model to included. Replace licensing.notes with: 'Endpoint DLP is included in Microsoft 365 E5, among the eligible plans listed in the Microsoft Purview service description. Microsoft has not published a licence statement specific to this display.' Add the source URL to sources and use those same two sentences in Cost and licensing. In the cost rationale, replace 'licensing for it is not yet published' with 'a licence statement specific to this display is not yet published'. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the governance checklist asks readers to review has a corresponding controls-table row. | Found: Checklist: 'List which Entra role holders can view device management settings'. Table: 'Where admins read each onboarded device's status and attributes' and 'Switch to turn the logged-in user detail on or off'; neither row covers role membership. | Fix: Remove the Before rollout bullet 'List which Entra role holders can view device management settings, and confirm each still needs to see device records.' It names a control with no corresponding row. Do not add a row in this correction.
 -->

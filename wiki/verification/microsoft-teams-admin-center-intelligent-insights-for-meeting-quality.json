@@ -3,7 +3,7 @@
   "roadmapId": 574108,
   "title": "Microsoft Teams: AI-powered insights on meeting quality in the Teams admin center",
   "status": "verified-with-gaps",
-  "date": "2026-11-24",
+  "date": "2026-12-07",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 77,
-    "confirmed": 77,
+    "claims": 93,
+    "confirmed": 93,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The briefing agrees with the roadmap and Microsoft's tenant notice, including the rollout windows, administrator roles and excluded telemetry. The cited control references now open successfully. Minor corrections should acknowledge the general Teams licence requirement and complete the role-assignment guidance.",
+  "summary": "The briefing matches the roadmap and tenant notice, including the rollout windows, administrator roles and excluded telemetry. Minor corrections should acknowledge the general Teams licence requirement and complete the role-assignment path and API notes.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Microsoft Teams is gaining AI-powered meeting-quality insights in the Teams admin center.",
+      "claim": "Microsoft is adding AI-powered meeting-quality insights to the Teams admin center.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Gain proactive visibility into meeting quality across your organization with AI-powered insights in the Teams admin center",
@@ -50,7 +50,7 @@
       "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "November CY2026 is the roadmap target, stated as a plan rather than a commitment.",
+      "claim": "The roadmap targets November CY2026, described as a plan.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"November CY2026\"",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -75,7 +75,7 @@
       "claim": "General Availability is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
       "severity": null,
       "fix": null
     },
@@ -86,7 +86,7 @@
       "claim": "Targeted Release is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
       "severity": null,
       "fix": null
     },
@@ -97,7 +97,7 @@
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\" ]",
       "severity": null,
       "fix": null
     },
@@ -108,7 +108,7 @@
       "claim": "The roadmap lists GCC.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\" ]",
       "severity": null,
       "fix": null
     },
@@ -119,7 +119,7 @@
       "claim": "Web is the listed platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"platforms\": [ \"Web\" ]",
       "severity": null,
       "fix": null
     },
@@ -136,6 +136,17 @@
     },
     {
       "n": 11,
+      "where": "Scope: Clouds and platform",
+      "type": "record",
+      "claim": "The record lists no other cloud, without declaring other clouds unavailable.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "What's changing",
       "type": "record",
       "claim": "MC1523077 was published on 2026-10-23.",
@@ -146,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "What's changing; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "The experience evaluates historical meeting-quality data across the organization.",
+      "claim": "The insights evaluate historical meeting-quality data across the organisation.",
       "status": "supported",
       "source": "Message Center post MC1523077",
       "quote": "The experience evaluates historical meeting-quality data across the organization",
@@ -157,21 +168,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "summary; What's changing; Why it matters; Risk assessment",
-      "type": "record",
-      "claim": "The insights highlight locations where meeting quality is behaving unusually.",
-      "status": "supported",
-      "source": "Message Center post MC1523077",
-      "quote": "highlights locations or public IPs where meeting quality is behaving unusually.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 14,
       "where": "summary; What's changing; Why it matters; Risk assessment",
       "type": "record",
-      "claim": "The insights highlight public IP addresses where meeting quality is behaving unusually.",
+      "claim": "The insights highlight locations with unusual meeting quality.",
       "status": "supported",
       "source": "Message Center post MC1523077",
       "quote": "highlights locations or public IPs where meeting quality is behaving unusually.",
@@ -180,9 +180,20 @@
     },
     {
       "n": 15,
-      "where": "What's changing; Why it matters",
+      "where": "summary; What's changing; Why it matters; Risk assessment",
       "type": "record",
-      "claim": "Administrators can see the number of users affected by a meeting-quality hotspot.",
+      "claim": "The insights highlight public IP addresses with unusual meeting quality.",
+      "status": "supported",
+      "source": "Message Center post MC1523077",
+      "quote": "highlights locations or public IPs where meeting quality is behaving unusually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters; Risk assessment",
+      "type": "record",
+      "claim": "Administrators can see how many users are affected.",
       "status": "supported",
       "source": "Message Center post MC1523077",
       "quote": "Identify meeting-quality hotspots across locations and public IPs and see how many users are affected.",
@@ -190,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "What's changing",
       "type": "record",
       "claim": "Administrators can review quality trends over time.",
@@ -201,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "What's changing",
       "type": "record",
-      "claim": "Likely network causes include bandwidth, Wi-Fi, VPN and proxy.",
+      "claim": "Likely causes include network factors such as bandwidth, Wi-Fi, VPN and proxy.",
       "status": "supported",
       "source": "Message Center post MC1523077",
       "quote": "Understand likely root causes across network factors such as bandwidth, Wi-Fi, VPN and proxy",
@@ -212,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
       "where": "What's changing",
       "type": "record",
-      "claim": "Likely compute causes include CPU, memory and client.",
+      "claim": "Likely causes include compute factors such as CPU, memory and client.",
       "status": "supported",
       "source": "Message Center post MC1523077",
       "quote": "compute factors such as CPU, memory and client",
@@ -223,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 20,
       "where": "What's changing",
       "type": "record",
-      "claim": "Likely device causes include microphones, cameras and speakers.",
+      "claim": "Likely causes include devices such as microphones, cameras and speakers.",
       "status": "supported",
       "source": "Message Center post MC1523077",
       "quote": "devices such as microphones, cameras and speakers.",
@@ -234,21 +245,21 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "summary; What's changing; Risk assessment",
+      "n": 21,
+      "where": "summary; What's changing; Why it matters; Risk assessment",
       "type": "record",
-      "claim": "The insights surface likely causes with recommended actions.",
+      "claim": "The insights provide recommended actions based on likely causes.",
       "status": "supported",
       "source": "Message Center post MC1523077",
-      "quote": "surface likely causes with recommended actions",
+      "quote": "Take recommended actions based on the likely cause and severity of the issue.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
       "where": "What's changing; Risk assessment",
       "type": "record",
-      "claim": "Administrators can review affected users and supporting evidence.",
+      "claim": "Administrators can review affected users.",
       "status": "supported",
       "source": "Message Center post MC1523077",
       "quote": "Review affected users and supporting evidence to better understand the scope and impact of the anomaly.",
@@ -256,7 +267,29 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 23,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Administrators can review supporting evidence for an anomaly.",
+      "status": "supported",
+      "source": "Message Center post MC1523077",
+      "quote": "Review affected users and supporting evidence to better understand the scope and impact of the anomaly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The insights are found at Teams admin center > Meetings > Meetings.",
+      "status": "supported",
+      "source": "Message Center post MC1523077",
+      "quote": "Administrators can find these insights in Teams admin center > Meetings > Meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "summary; What's changing; Governance guidance",
       "type": "record",
       "claim": "Insights are refreshed daily.",
@@ -267,21 +300,32 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 26,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "Machine learning evaluates anomalies dynamically, so administrators need not configure thresholds.",
+      "claim": "Machine learning dynamically evaluates anomalous meeting quality.",
       "status": "supported",
       "source": "Message Center post MC1523077",
-      "quote": "use machine learning to dynamically evaluate what constitutes anomalous behavior, so administrators don’t need to configure thresholds.",
+      "quote": "use machine learning to dynamically evaluate what constitutes anomalous behavior",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
+      "n": 27,
+      "where": "What's changing; Risk assessment: Change and support",
+      "type": "record",
+      "claim": "Administrators do not need to configure anomaly thresholds.",
+      "status": "supported",
+      "source": "Message Center post MC1523077",
+      "quote": "so administrators don’t need to configure thresholds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "What's changing",
       "type": "record",
-      "claim": "The insights use meeting data across the tenant and supported clients and platforms.",
+      "claim": "The insights use meeting data across the tenant.",
       "status": "supported",
       "source": "Message Center post MC1523077",
       "quote": "The insights use meeting data across the tenant and supported clients and platforms.",
@@ -289,7 +333,18 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 29,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The insights use data from supported clients and platforms.",
+      "status": "supported",
+      "source": "Message Center post MC1523077",
+      "quote": "The insights use meeting data across the tenant and supported clients and platforms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "What's changing; Risk assessment; Governance guidance",
       "type": "record",
       "claim": "SIP phone meeting telemetry is excluded.",
@@ -300,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 31,
       "where": "What's changing; Risk assessment; Governance guidance",
       "type": "record",
       "claim": "PSTN call telemetry is excluded.",
@@ -311,7 +366,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 32,
       "where": "What's changing; Risk assessment; Governance guidance",
       "type": "record",
       "claim": "Peer-to-peer call telemetry is excluded.",
@@ -322,19 +377,8 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "The notice directs administrators to Teams admin center > Meetings > Meetings.",
-      "status": "supported",
-      "source": "Message Center post MC1523077",
-      "quote": "Administrators can find these insights in Teams admin center > Meetings > Meetings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing; Scope; Governance guidance",
+      "n": 33,
+      "where": "What's changing; Scope; Governance guidance; changes[0]",
       "type": "record",
       "claim": "Worldwide rollout begins in mid-November 2026.",
       "status": "supported",
@@ -344,7 +388,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 34,
       "where": "What's changing; Scope; Governance guidance; Open questions",
       "type": "record",
       "claim": "Worldwide rollout is expected to complete by early December 2026.",
@@ -355,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 35,
       "where": "What's changing; Scope; Governance guidance",
       "type": "record",
       "claim": "GCC rollout begins in mid-November 2026.",
@@ -366,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 36,
       "where": "What's changing; Scope; Governance guidance; Open questions",
       "type": "record",
       "claim": "GCC rollout is expected to complete by mid-December 2026.",
@@ -377,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "front matter: defaultState; summary; Why it matters; controls[0].note",
-      "type": "default",
-      "claim": "The feature arrives for its intended administrators without configuration, supporting defaultState on.",
+      "n": 37,
+      "where": "summary; Why it matters; controls[0].note; Governance controls",
+      "type": "record",
+      "claim": "The notice says no configuration is required.",
       "status": "supported",
       "source": "Message Center post MC1523077",
       "quote": "No configuration is required. Once available in your tenant, navigate to Teams admin center > Meetings > Meetings to start reviewing insights.",
@@ -388,76 +432,21 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing; Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft Learn has no page specifically documenting these insights at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"intelligent insights\" \"meeting quality\" \"Teams\"; Teams admin center intelligent insights meeting quality AI daily licensing. Opened monitor-troubleshoot-teams-meetings-calls and best-practice-dashboard; results concern troubleshooting, CQD, recap or other insights.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "The cited troubleshooting page describes the existing user, meeting and participant troubleshooting views, not this anomaly experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "The meeting troubleshooting experience in the Teams admin center provides three interconnected views that allow you to move from a broad, cumulative perspective for a user down to the session-level details:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The notice says this feature does not alter how customer data is stored or processed.",
+      "n": 38,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "Default state is on: the view becomes available to its administrator audience without enabling it.",
       "status": "supported",
       "source": "Message Center post MC1523077",
-      "quote": "This feature uses AI/machine learning to analyze historical meeting-quality data and surface insights to admins; it does not alter how customer data is stored or processed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Existing troubleshooting obfuscates identifiable information for federated and external participants.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "For federated and external participants, end-user identifiable information (EUII) is obfuscated to protect privacy in accordance with Microsoft data handling policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Existing troubleshooting does not obfuscate relevant identifiable information in peer-to-peer calls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-      "quote": "For peer-to-peer (P2P) calls, relevant EUII is **not** obfuscated because the shared call session requires participant information to support effective troubleshooting.",
+      "quote": "No configuration is required. Once available in your tenant, navigate to Teams admin center > Meetings > Meetings to start reviewing insights.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Learn does not document how the new insights treat external participants.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"meeting quality\" \"insights\" \"external\" obfuscated. Opened monitor-troubleshoot-teams-meetings-calls; its obfuscation text covers existing participant troubleshooting, not the new location/public-IP insights.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Security & identity; Scope; Governance guidance",
-      "type": "record",
-      "claim": "Global Administrators are among the roles to which the notice makes the experience available.",
+      "where": "Risk assessment: Security and identity; Scope; Governance guidance; rationale",
+      "type": "role",
+      "claim": "Global Administrators can access the insights.",
       "status": "supported",
       "source": "Message Center post MC1523077",
       "quote": "The experience is available to Global Administrators",
@@ -465,21 +454,21 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Security & identity; Scope; Governance guidance",
-      "type": "record",
-      "claim": "Teams Administrators are among the roles to which the notice makes the experience available.",
+      "n": 40,
+      "where": "Risk assessment: Security and identity; Scope; Governance guidance; rationale",
+      "type": "role",
+      "claim": "Teams Administrators can access the insights.",
       "status": "supported",
       "source": "Message Center post MC1523077",
-      "quote": "Teams Administrators",
+      "quote": "The experience is available to Global Administrators, Teams Administrators",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Security & identity; Scope; Governance guidance",
-      "type": "record",
-      "claim": "Teams Communications Administrators are among the roles to which the notice makes the experience available.",
+      "n": 41,
+      "where": "Risk assessment: Security and identity; Scope; Governance guidance; rationale",
+      "type": "role",
+      "claim": "Teams Communications Administrators can access the insights.",
       "status": "supported",
       "source": "Message Center post MC1523077",
       "quote": "Teams Communications Administrators",
@@ -487,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Risk assessment: Security & identity; Scope; Governance guidance",
-      "type": "record",
-      "claim": "Teams Communications Support Engineers are among the roles to which the notice makes the experience available.",
+      "n": 42,
+      "where": "Risk assessment: Security and identity; Scope; Governance guidance; rationale",
+      "type": "role",
+      "claim": "Teams Communications Support Engineers can access the insights.",
       "status": "supported",
       "source": "Message Center post MC1523077",
       "quote": "Teams Communications Support Engineers",
@@ -498,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Security & identity; Scope; Governance guidance",
-      "type": "record",
-      "claim": "Teams Communications Support Specialists are among the roles to which the notice makes the experience available.",
+      "n": 43,
+      "where": "Risk assessment: Security and identity; Scope; Governance guidance; rationale",
+      "type": "role",
+      "claim": "Teams Communications Support Specialists can access the insights.",
       "status": "supported",
       "source": "Message Center post MC1523077",
       "quote": "and Teams Communications Support Specialists.",
@@ -509,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Security & identity; Governance guidance; Open questions",
+      "n": 44,
+      "where": "Risk assessment: Security and identity; Governance guidance; Open questions",
       "type": "record",
-      "claim": "Teams Reader is not included in the notice's role list.",
+      "claim": "Teams Reader is not listed in the notice's access roles.",
       "status": "supported",
       "source": "Message Center post MC1523077",
       "quote": "The experience is available to Global Administrators, Teams Administrators, Teams Communications Administrators, Teams Communications Support Engineers, and Teams Communications Support Specialists.",
@@ -520,46 +509,57 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "No new identity, permission or consent requirement is described for these insights.",
+      "n": 45,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The notice says the feature does not alter how customer data is stored.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams intelligent meeting quality insights administrative units external participants permissions consent disable spending cap. Read MC1523077 in full and opened monitor-troubleshoot-teams-meetings-calls; no new insight-specific identity, permission or consent requirement found.",
+      "source": "Message Center post MC1523077",
+      "quote": "it does not alter how customer data is stored or processed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The notice says the feature does not alter how customer data is processed.",
+      "status": "supported",
+      "source": "Message Center post MC1523077",
+      "quote": "it does not alter how customer data is stored or processed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The notice does not describe the feature changing settings itself; it presents actions for administrators to take.",
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The existing troubleshooting experience includes a per-meeting view.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams admin center\" \"intelligent insights\" configuration; Teams admin center intelligent insights meeting quality AI daily licensing tenant disable thresholds. Read MC1523077 in full: administrators can take recommended actions; no automatic setting changes are described.",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "**Meeting view** - Shows the details of a specific meeting, including participant summaries, issue trends, and suggested root cause analysis.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Licensing is unknown because no licence specific to these insights has been published.",
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The existing troubleshooting experience includes a per-user view.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": "minor",
-      "fix": "Set licensing.model to included under the standard's product-level licensing rule. Replace the opening licensing sentence with: 'Teams requires a Teams license except for joining meetings anonymously; no licence specific to these insights is yet published.' Add https://learn.microsoft.com/microsoftteams/user-access to sources and retain the warning not to assume the existing telemetry entitlements apply to the insights. This does not assert that a feature-specific add-on has been ruled out."
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "**User view** - Shows a user's meeting history alongside weekly quality and activity trends.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "MC1523077 names no licence, add-on or meter.",
+      "where": "Why it matters; controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The existing best practice dashboard highlights locations not following recommended practices.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: read the supplied MC1523077 in full for licence/license, add-on and meter requirements; none are named. Separately searched Teams admin center intelligent meeting quality insights license pricing billing meter Teams Premium.",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "The dashboard highlights locations that don't follow Microsoft's recommended best practices.",
       "severity": null,
       "fix": null
     },
@@ -578,7 +578,7 @@
       "n": 51,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The depth and retention period of existing troubleshooting telemetry vary by licence.",
+      "claim": "Existing troubleshooting telemetry depth varies by licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
       "quote": "However, the depth and retention period of telemetry data varies by license.",
@@ -587,7 +587,18 @@
     },
     {
       "n": 52,
-      "where": "Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Existing troubleshooting telemetry retention varies by licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "However, the depth and retention period of telemetry data varies by license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing; Open questions",
       "type": "licensing",
       "claim": "Existing real-time telemetry is available for Teams Premium users for seven days after a meeting ends.",
       "status": "supported",
@@ -597,8 +608,8 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Cost and licensing",
+      "n": 54,
+      "where": "Cost and licensing; Open questions",
       "type": "licensing",
       "claim": "Existing real-time telemetry is available for Teams Rooms Pro users for seven days after a meeting ends.",
       "status": "supported",
@@ -608,9 +619,9 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 55,
       "where": "Cost and licensing",
-      "type": "licensing",
+      "type": "behaviour",
       "claim": "Existing aggregated telemetry is available for all users for 30 days after a meeting ends.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
@@ -619,65 +630,43 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to these insights is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"meeting quality\" \"insights\" \"budget\" \"meter\". Read MC1523077, Teams Premium licensing search excerpts and user-access; opened monitor-troubleshoot-teams-meetings-calls and best-practice-dashboard. No insight-specific meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 56,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No spending cap specific to these insights is documented.",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The existing troubleshooting experience obfuscates identifiable information for external participants, except in peer-to-peer calls.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams intelligent meeting quality insights administrative units external participants permissions consent disable spending cap; \"meeting quality\" \"insights\" \"budget\" \"meter\". Read MC1523077 and opened the troubleshooting and best-practice dashboard pages; no insight spending cap found.",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "For federated and external participants, end-user identifiable information (EUII) is obfuscated to protect privacy in accordance with Microsoft data handling policies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No budget control specific to these insights is documented.",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The existing troubleshooting experience obfuscates identifiable information for federated participants, except in peer-to-peer calls.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"meeting quality\" \"insights\" \"budget\" \"meter\"; Teams intelligent meeting quality insights administrative units external participants permissions consent disable spending cap. Read MC1523077 and opened the cited Teams background pages; no insight-specific budget control found.",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "For federated and external participants, end-user identifiable information (EUII) is obfuscated to protect privacy in accordance with Microsoft data handling policies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Scope: Who sees it; rationale: impact; rationale: risk",
-      "type": "record",
-      "claim": "The experience is aimed at administrators in the notice's listed roles rather than an end-user experience.",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Existing troubleshooting does not obfuscate relevant identifiable information in peer-to-peer calls.",
       "status": "supported",
-      "source": "Message Center post MC1523077",
-      "quote": "This feature uses AI/machine learning to analyze historical meeting-quality data and surface insights to admins",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "For peer-to-peer (P2P) calls, relevant EUII is **not** obfuscated because the shared call session requires participant information to support effective troubleshooting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Scope: Prerequisites",
-      "type": "absence",
-      "claim": "The notice names no additional prerequisites beyond its administrator role list.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: read MC1523077 in full for prerequisites and configuration requirements. It states 'No configuration is required' and gives administrator roles, but names no additional prerequisite; opened monitor-troubleshoot-teams-meetings-calls to distinguish existing prerequisites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
       "where": "Scope: Prerequisites; Governance controls",
       "type": "applicability",
-      "claim": "For existing troubleshooting, Administrative Unit assignment determines which users' meetings an administrator can access.",
+      "claim": "Administrative Unit assignment determines which users' meetings an administrator can access in existing troubleshooting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
       "quote": "If your organization uses Administrative Units (AUs), your AU assignment determines which users' meetings you can access.",
@@ -685,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 60,
       "where": "Scope: Prerequisites",
       "type": "role",
-      "claim": "Existing troubleshooting requires GDAP partner admins to have the Support Specialist or Support Engineer role in the customer tenant.",
+      "claim": "Partner admins using GDAP need Teams Communications Support Specialist or Teams Communications Support Engineer in the customer tenant for existing troubleshooting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
       "quote": "Partner admins using Granular Delegated Admin Privileges (GDAP) must be assigned the Teams Communications Support Specialist (TCSS) or Teams Communications Support Engineer (TCSE) role in the customer tenant.",
@@ -696,76 +685,32 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Scope: Prerequisites; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated how Administrative Unit scoping applies to these tenant-wide anomaly insights.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"meeting quality\" \"insights\" \"Administrative Units\". Opened monitor-troubleshoot-teams-meetings-calls and teams-administrative-units; these describe per-user meeting troubleshooting and CQD scoping, not location/public-IP anomaly insights at Meetings > Meetings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Scope: Prerequisites",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the existing troubleshooting GDAP prerequisites apply to the new insights.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams admin center intelligent meeting quality insights GDAP partner administrator prerequisites. Read MC1523077; opened monitor-troubleshoot-teams-meetings-calls and read gdap-supported-workloads Teams tasks. No prerequisite for these anomaly insights found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[0].ui and api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No tenant or role-level switch, policy, PowerShell setting or API to disable these insights is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams meeting quality intelligent insights PowerShell Microsoft Graph enable disable policy; \"intelligent insights\" \"meeting-quality\" disable PowerShell MicrosoftTeams; \"Teams admin center\" \"intelligent insights\" configuration. Read MC1523077 and the cited Teams pages; no switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
+      "n": 61,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Role assignment starts at Microsoft Entra admin center > Entra ID > Users > select the user > Assigned roles > Add assignments.",
+      "claim": "Role assignments are reached through Microsoft Entra admin center > Entra ID > Users > select the user > Assigned roles > Add assignments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal",
       "quote": "Browse to **Entra ID** > **Users**. Search for and select the user getting the role assignment. Select **Assigned roles** from the side menu, then select **Add assignments**.",
       "severity": "minor",
-      "fix": "The printed steps are correct but stop at the entry to the assignment flow. Extend controls[1].ui.path and its table rendering to 'Entra ID > Users > select the user > Assigned roles > Add assignments > select a role > Assignment type', as documented at https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal."
+      "fix": "Extend controls[1].ui.path and its rendered path to 'Entra ID > Users > select the user > Assigned roles > Add assignments > select a role > Assignment type'. The cited page continues through choosing the role and Assignment type; the printed path stops early on the correct assignment flow."
     },
     {
-      "n": 66,
+      "n": 62,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "POST /v1.0/roleManagement/directory/roleAssignments creates a Microsoft Entra directory role assignment.",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments",
       "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
       "severity": "minor",
-      "fix": "Keep the call unchanged. Add to controls[1].note and its rendered note: 'The request body uses principalId for the assignee, roleDefinitionId for the role and directoryScopeId for the directory scope.' These properties are documented in the cited reference."
+      "fix": "Keep the call unchanged. Add to controls[1].note and its rendered note: 'The request body uses principalId for the assignee, roleDefinitionId for the role and directoryScopeId for the directory scope.' These properties appear in the cited reference's request body table and tenant-scope example."
     },
     {
-      "n": 67,
-      "where": "controls[1].governs and note; Governance controls",
-      "type": "applicability",
-      "claim": "Microsoft Entra role assignment is the general control used to assign the administrator roles that grant access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal",
-      "quote": "The ability to manage resources is granted by assigning roles that provide the required permissions. Roles can be assigned to individual users or groups.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
+      "n": 63,
       "where": "Governance controls",
       "type": "role",
-      "claim": "The cited Entra UI instructions are written for a signed-in Privileged Role Administrator.",
+      "claim": "The Entra role-assignment UI instructions are written for a signed-in Privileged Role Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal",
       "quote": "Sign in to the Microsoft Entra admin center as a Privileged Role Administrator.",
@@ -773,32 +718,32 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "controls[1].note; Governance controls",
+      "n": 64,
+      "where": "controls[1].note; Governance controls; changes[2]",
       "type": "role",
-      "claim": "Privileged Role Administrator is the least privileged supported role for delegated Graph role-assignment creation.",
+      "claim": "Privileged Role Administrator is the least privileged supported built-in role for delegated Graph directory-role assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments",
-      "quote": "*Privileged Role Administrator* is the least privileged role supported for this operation.",
+      "quote": "For delegated access using work or school accounts, the signed-in user must be assigned a supported Microsoft Entra role or a custom role that grants the permissions required for this operation. *Privileged Role Administrator* is the least privileged role supported for this operation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[1].note; Governance controls",
+      "n": 65,
+      "where": "controls[1].note; Governance controls; changes[2]",
       "type": "role",
-      "claim": "Delegated Graph role-assignment creation also supports a custom role granting the required permissions.",
+      "claim": "A custom role granting the required operation permissions is supported for delegated Graph directory-role assignment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments",
-      "quote": "For delegated access using work or school accounts, the signed-in user must be assigned a supported Microsoft Entra role or a custom role that grants the permissions required for this operation.",
+      "quote": "the signed-in user must be assigned a supported Microsoft Entra role or a custom role that grants the permissions required for this operation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Governance controls",
+      "n": 66,
+      "where": "Governance controls; changes[2]",
       "type": "command",
-      "claim": "Directory role-assignment creation requires RoleManagement.ReadWrite.Directory for delegated work or school access.",
+      "claim": "Delegated directory-role assignment requires RoleManagement.ReadWrite.Directory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments",
       "quote": "Delegated (work or school account) | RoleManagement.ReadWrite.Directory",
@@ -806,10 +751,10 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 67,
       "where": "Governance controls",
       "type": "command",
-      "claim": "Directory role-assignment creation requires RoleManagement.ReadWrite.Directory for application access.",
+      "claim": "Application directory-role assignment requires RoleManagement.ReadWrite.Directory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments",
       "quote": "Application | RoleManagement.ReadWrite.Directory",
@@ -817,10 +762,10 @@
       "fix": null
     },
     {
-      "n": 73,
-      "where": "controls[2].ui; Governance guidance; Governance controls table",
+      "n": 68,
+      "where": "controls[2].ui; Governance controls table; Governance guidance",
       "type": "admin-path",
-      "claim": "The existing dashboard is at Teams admin center > Meetings > Best practice configurations.",
+      "claim": "The existing location dashboard is at Teams admin center > Meetings > Best practice configurations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
       "quote": "In the left navigation of the Teams admin center, go to **Meetings** > **Best practice configurations**.",
@@ -828,21 +773,10 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "controls[2].note; Why it matters; Governance controls",
-      "type": "behaviour",
-      "claim": "The existing best-practice dashboard highlights locations not following recommended practices.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
-      "quote": "The dashboard highlights locations that don't follow Microsoft's recommended best practices.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
+      "n": 69,
       "where": "controls[2].note; Governance controls table",
       "type": "behaviour",
-      "claim": "The existing best-practice dashboard evaluates its monitored areas over seven days.",
+      "claim": "The existing best practice dashboard evaluates all monitored areas over seven days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
       "quote": "All monitored areas are evaluated over a period of seven days.",
@@ -850,37 +784,279 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "controls[2].governs and note; Governance controls",
-      "type": "behaviour",
-      "claim": "The best-practice dashboard is a separate existing view, not a control that configures the new insights.",
+      "n": 70,
+      "where": "controls[0].ui and api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No tenant or role-level switch, policy or PowerShell setting for the insights is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
-      "quote": "This dashboard provides you with best practice configurations, the effect of your current settings, and actions you can take to follow Microsoft's recommendations.",
+      "source": null,
+      "quote": "Searched: Teams meeting quality intelligent insights public IP enable disable tenant admin center; Teams PowerShell meeting quality insights tenant disable Set-CsTeamsMeetingPolicy intelligent. Read monitor-troubleshoot-teams-meetings-calls and Teams release-note excerpts; no insights switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API or automation operation for the existing best practice dashboard is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Best practice configurations dashboard Microsoft Graph API automation; Microsoft Graph Teams best practice configurations dashboard API endpoint. Read best-practice-dashboard and prepare-network excerpt; results documented viewing/export, not a dashboard configuration operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Licensing is unknown because no licence specific to these insights has been published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": "minor",
+      "fix": "Set licensing.model to included under the standard's product-level licensing rule. Replace the opening licensing sentence with 'Teams requires a Teams license except for joining meetings anonymously; no licence specific to these insights is yet published.' Add https://learn.microsoft.com/microsoftteams/user-access to sources, name that general requirement in licensing.notes and retain the warning not to assume existing telemetry entitlements apply. This does not rule out a future feature-specific add-on."
+    },
+    {
+      "n": 73,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "record",
+      "claim": "MC1523077 names no licence requirement.",
+      "status": "supported",
+      "source": "Message Center post MC1523077",
+      "quote": "No configuration is required. Once available in your tenant, navigate to Teams admin center > Meetings > Meetings to start reviewing insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "MC1523077 names no add-on.",
+      "status": "supported",
+      "source": "Message Center post MC1523077",
+      "quote": "No configuration is required. Once available in your tenant, navigate to Teams admin center > Meetings > Meetings to start reviewing insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "record",
+      "claim": "MC1523077 names no meter.",
+      "status": "supported",
+      "source": "Message Center post MC1523077",
+      "quote": "No configuration is required. Once available in your tenant, navigate to Teams admin center > Meetings > Meetings to start reviewing insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "No feature-specific licence or telemetry entitlement for these insights has been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams admin center intelligent meeting quality insights licensing price meter spending budget. Read user-access, monitor-troubleshoot-teams-meetings-calls and Teams Premium licensing excerpts; the December 02 release-note excerpt names insights but no feature-specific licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 77,
-      "where": "controls[2].api; Governance controls table",
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No API or automation equivalent for this best-practice dashboard view is documented.",
+      "claim": "No meter is documented for the meeting-quality insights.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"best practice configurations\" \"API\" \"PowerShell\"; \"best practice\" \"dashboard\" Teams Graph API automation; \"best-practice-dashboard\" \"api\". Opened best-practice-dashboard; no documented automation equivalent found.",
+      "quote": "Searched: Teams admin center intelligent meeting quality insights licensing price meter spending budget. Read user-access, monitor-troubleshoot-teams-meetings-calls and Teams Premium licensing excerpts; the December 02 Teams release-note excerpt names no insights meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No spending cap is documented for these insights.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams admin center intelligent meeting quality insights licensing price meter spending budget. Read user-access, monitor-troubleshoot-teams-meetings-calls and Teams release-note excerpts; no spending cap for this feature was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No budget control is documented for these insights.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams admin center intelligent meeting quality insights licensing price meter spending budget. Read user-access, monitor-troubleshoot-teams-meetings-calls and Teams release-note excerpts; no feature-specific budget control was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Risk assessment: Security and identity",
+      "type": "absence",
+      "claim": "No new identity is described for the insights.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams admin center intelligent meeting quality insights administrative units external participants identity consent. Read MC1523077, troubleshooting and teams-administrative-units pages, plus Teams release-note and role excerpts; no new identity for these insights found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Risk assessment: Security and identity",
+      "type": "absence",
+      "claim": "No new permission is described for the insights.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams admin center intelligent meeting quality insights administrative units external participants identity consent. Read MC1523077, troubleshooting and teams-administrative-units pages, plus Teams role excerpts; no new insights-specific permission found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Risk assessment: Security and identity",
+      "type": "absence",
+      "claim": "No new consent requirement is described for the insights.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams admin center intelligent meeting quality insights administrative units external participants identity consent. Read MC1523077, troubleshooting and teams-administrative-units pages and Teams release-note excerpts; no insights-specific consent requirement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Risk assessment: Autonomy and actions",
+      "type": "record",
+      "claim": "The notice describes recommendations for administrators, not the feature changing settings itself.",
+      "status": "supported",
+      "source": "Message Center post MC1523077",
+      "quote": "Take recommended actions based on the likely cause and severity of the issue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "What's changing; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "The November 2026 briefing reports no dedicated Learn page describing these insights.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams admin center intelligent insights meeting quality licensing tenant switch thresholds Administrative Unit external participants budget meter API best practice configurations. Read cited Learn pages. Found a December 02 Teams release-note excerpt, not a dedicated feature guide.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The cited troubleshooting page describes the existing individual-user and meeting experience, not the new location-anomaly insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
+      "quote": "This article describes how to use the meeting troubleshooting experience in the Microsoft Teams admin center to diagnose and resolve meeting and call quality issues for individual users and meetings across your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Learn does not state how the new insights treat external participants' identifiable information.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams admin center intelligent meeting quality insights administrative units external participants identity consent. Read monitor-troubleshoot-teams-meetings-calls and teams-administrative-units; external-participant obfuscation is described only for existing troubleshooting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Scope: Prerequisites; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not state whether existing AU and GDAP prerequisites or scoping apply to the new insights.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams admin center intelligent meeting quality insights administrative units external participants identity consent. Read monitor-troubleshoot-teams-meetings-calls and teams-administrative-units; their scoped user troubleshooting/CQD descriptions do not specify the new location insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "controls[2].note; Governance controls",
+      "type": "absence",
+      "claim": "Best practice configurations is not documented as controlling the new insights.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams admin center intelligent insights meeting quality licensing tenant switch thresholds Administrative Unit external participants budget meter API best practice configurations. Read best-practice-dashboard and MC1523077; neither documents that dashboard as controlling the new insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Scope: Who sees it; rationale: impact",
+      "type": "record",
+      "claim": "The insight experience is aimed at the listed administrators rather than end users.",
+      "status": "supported",
+      "source": "Message Center post MC1523077",
+      "quote": "The experience is available to Global Administrators, Teams Administrators, Teams Communications Administrators, Teams Communications Support Engineers, and Teams Communications Support Specialists.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice describes the insights as enhancements to the meeting and call troubleshooting flow.",
+      "status": "supported",
+      "source": "Message Center post MC1523077",
+      "quote": "Administrators will find new enhancements to the meeting and call troubleshooting flow in Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Scope: Prerequisites",
+      "type": "record",
+      "claim": "The notice names no prerequisites beyond its listed administrator audience.",
+      "status": "supported",
+      "source": "Message Center post MC1523077",
+      "quote": "No configuration is required. Once available in your tenant, navigate to Teams admin center > Meetings > Meetings to start reviewing insights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "No feature-specific governance lever beyond existing administrator-role assignments is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams admin center intelligent insights meeting quality licensing tenant switch thresholds Administrative Unit external participants budget meter API best practice configurations. Read all four cited control/background Learn pages and MC1523077; found role access, not a new feature control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "controls[1].governs and note; Governance controls",
+      "type": "applicability",
+      "claim": "The general Microsoft Entra role-assignment control governs who holds the administrator roles named for the insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal",
+      "quote": "The ability to manage resources is granted by assigning roles that provide the required permissions. Roles can be assigned to individual users or groups.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-24T05:09:12.957Z",
+    "at": "2026-12-07T10:29:53.303Z",
     "summary": {
       "links": 6,
-      "unreachable": 4,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -891,23 +1067,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/monitor-troubleshoot-teams-meetings-calls",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1523077",
@@ -921,7 +1097,7 @@
         "side": "ui",
         "governs": "Which administrators can view the insights (Microsoft Entra role assignment)",
         "docs": "https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Entra ID",
           "Users",
@@ -929,37 +1105,28 @@
           "Assigned roles",
           "Add assignments"
         ],
-        "missing": [
-          "Entra ID",
-          "Users",
-          "select the user",
-          "Assigned roles",
-          "Add assignments"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which administrators can view the insights (Microsoft Entra role assignment)",
         "docs": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/roleManagement/directory",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Existing location view for network best practices (not the new insights)",
         "docs": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Best practice configurations"
         ],
-        "missing": [
-          "Meetings",
-          "Best practice configurations"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -992,6 +1159,12 @@
     {
       "date": "2026-11-17",
       "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
+      "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"
     }

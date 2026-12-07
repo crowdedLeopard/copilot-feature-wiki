@@ -116,19 +116,23 @@ changes:
     note: "New briefing: town hall screen layouts, backgrounds and name tags, with the licensing difference between the roadmap and Microsoft's April 2026 events licensing page."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected the licensing text: Microsoft's events licensing page puts customization and production controls in Advanced event features; On with preview now described as checking presenter and shared-content arrangements."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 65
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "98fc2fad62ed8279647cb17960c7af3c"
+  claims: 69
+  confirmed: 66
+  unconfirmed: 0
+  contradicted: 3
+  attempts: 2
+  hash: "88be4a72afbbcb944deda7300d2713c3"
 ---
 
 ## What's changing
@@ -164,7 +168,7 @@ If nobody acts, producers in town halls whose organiser holds the required licen
 - No change: each customisation is applied by a person when they select it.
 
 **Change & support**
-- Producers get new layout, background and name tag controls; brief them before high-profile events, since changes go live as soon as they are selected unless **On with preview** is used.
+- Producers get new layout, background and name tag controls; brief them before high-profile events, since screen customisations apply automatically when selected.
 - The support article says attendees joining from Firefox or Safari see only the standard Teams meeting experience for presenter view.
 - The roadmap and Microsoft's events licensing page describe the entitlement differently, which is likely to produce help-desk questions about who sees the option.
 
@@ -172,7 +176,7 @@ If nobody acts, producers in town halls whose organiser holds the required licen
 
 **Licence.** The roadmap item says the feature is available to organisers with a Teams Premium licence. The [Microsoft Teams Premium licensing](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams) page says Teams Premium is licensed on a per-user subscription basis, that users need both a Teams licence and a Teams Premium licence, and that from April 1, 2026 Teams Premium continues to offer branding and personalisation.
 
-The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) lists **Manage what attendees see** among advanced event features, which come with licences including Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7, and says event features previously in Teams Premium moved to Teams Enterprise in April 2026. That page does not list layouts, backgrounds or name tags separately, so whether the screen customisations follow Manage what attendees see or stay with Teams Premium is not yet published.
+The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) lists **Manage what attendees see** among advanced event features, which come with licences including Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7, and says event features previously in Teams Premium moved to Teams Enterprise in April 2026. The roadmap names Teams Premium, while the current events licensing overview says Advanced event features licences provide the full Teams events feature set, including customization and production controls, and lists Manage what attendees see in that category.
 
 **Organisation backgrounds.** The [custom meeting backgrounds](https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds) page says only Teams Premium licensed users assigned the policy can use the backgrounds an admin uploads.
 
@@ -197,11 +201,11 @@ The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams
 ### At rollout
 - Brief town hall producers on Customize screen, the layout options, name tags and **Last updated by**.
 - Agree who approves an uploaded background for town halls open to people outside the organisation.
-- Recommend **On with preview** for high-profile events so producers can check a layout before attendees see it.
+- Recommend **On with preview** for high-profile events so producers can check presenter and shared-content arrangements before sending them live.
 
 ### After rollout
 - Ask producers whether they see the Customize screen option, and compare the answers with their licences.
-- Watch Message center and the Teams events licensing page for a statement on which licence covers the screen customisations.
+- Watch Message center and the Teams events licensing page.
 
 ## Governance controls
 
@@ -226,7 +230,6 @@ Plan for Teams events lists **No control.** for admins over Manage what attendee
 
 ## Open questions
 
-- After the April 2026 licensing change, do town hall screen customisations need Teams Premium, as the roadmap says, or an advanced event features licence such as Microsoft 365 E3? Watch the Teams events licensing page.
 - Does the "background provided by your organization" list in Customize screen come from the backgrounds uploaded in Teams admin center customization policies? Watch the custom meeting backgrounds page.
 - Where are backgrounds that producers upload to a town hall stored, and for how long?
 - Will Microsoft add an events policy setting to turn town hall screen customisation off? Watch the Set-CsTeamsEventsPolicy reference.
@@ -241,6 +244,8 @@ impact: Low. Town hall organisers, co-organisers and presenters with production 
 <!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support; Governance guidance: At rollout / behaviour: Using On with preview also prevents the new layout, background and name tag customisations from going live immediately. | Found: Searched: 'Teams town hall preview customization layout background name tags Send live'; read Manage what attendees see and Control town hall production tools. Preview documents presenter videos and shared content, not deferred Customize screen selections. | Fix: Replace the Change & support bullet with 'Producers get new layout, background and name tag controls; brief them before high-profile events, since screen customisations apply automatically when selected.' Replace the preview recommendation with 'Recommend On with preview for high-profile events so producers can check presenter and shared-content arrangements before sending them live.'
-- [contradicted, blocker] Cost and licensing; Open questions; Governance guidance: After rollout / absence: Because layouts, backgrounds and name tags are not listed separately, their entitlement after April 2026 is not yet published. | Found: These licenses provide the full Teams events feature set. They include the foundational capabilities plus advanced features such as event workflows, customization, production controls, monitoring, insights, and higher engagement event capacity. | Fix: Replace the final sentence of the events-licensing paragraph with 'The roadmap names Teams Premium, while the current events licensing overview says Advanced event features licences provide the full Teams events feature set, including customization and production controls, and lists Manage what attendees see in that category.' Remove the open question asking whether entitlement is published and remove 'for a statement on which licence covers the screen customisations' from the after-rollout checklist. Do not infer an unpublished entitlement solely because the component options lack separate table rows. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
+- [contradicted, blocker] front matter: licensing.model and notes; Governance guidance: Before rollout; Cost and licensing / licensing: The mixed entitlement guidance treats holding Teams Premium or an advanced event features licence as sufficient, without qualifying Teams Premium by purchase date and expiry. | Found: Teams Premium licenses purchased after April 2026 don't directly provide access to these capabilities. ... Customers who purchased Teams Premium licenses before April 1, 2026 will continue to have access ... until they expire. | Fix: Keep the roadmap's attributed Teams Premium statement and the mixed model, but add to licensing.notes and Cost and licensing: 'Teams Premium licences purchased before April 1, 2026 retain their previously included features only until they expire; newly purchased Teams Premium licences do not directly provide these event capabilities.' Replace the first Before rollout bullet with 'List town hall organisers and check their advanced event features licences, including any unexpired legacy Teams Premium subscriptions purchased before April 1, 2026, in Microsoft 365 admin center (Billing > Licenses).' Cite https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] front matter: action / consistency: The prepare action rating conflicts with the standard's review rating for an optional capability chosen by a producer. | Found: action: prepare; defaultState: user-opt-in; 'The customisations are applied only when a producer selects them.' The standard defines review for an optional capability that changes nothing until chosen. | Fix: Set action to 'review': the documented screen customisations are optional, and no supplied notice sets an administrator deadline.
+- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist recommends setting On with preview, but the controls table has no row for this event-level setting. | Found: 'Recommend On with preview for high-profile events'; controls cover the admin-switch absence, event creation, attendance, video backgrounds and licence assignment, but not the preview setting. | Fix: Remove the At rollout bullet recommending On with preview, which has no corresponding control row. Its supported description in What's changing can remain.
 -->

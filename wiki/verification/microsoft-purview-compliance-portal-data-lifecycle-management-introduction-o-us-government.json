@@ -3,7 +3,7 @@
   "roadmapId": 473493,
   "title": "Microsoft Purview: Priority cleanup to permanently delete Exchange mailbox items under holds (GCC, GCC High, DoD)",
   "status": "verified-with-gaps",
-  "date": "2026-11-24",
+  "date": "2026-12-07",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 80,
-    "confirmed": 80,
+    "claims": 100,
+    "confirmed": 100,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 3
   },
-  "summary": "The briefing passes: its roadmap facts, controls, licensing and deletion safeguards are supported. Add the Worldwide roadmap citation and acknowledge that the Exchange documentation gives conflicting descriptions of when all three approvals are required.",
+  "summary": "The briefing passes: its roadmap facts, licensing, controls and deletion warnings are supported, and it appropriately separates preview documentation from unconfirmed government-cloud availability. It should flag Microsoft's internally inconsistent approval instructions and cite the separate Worldwide roadmap item.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title; summary; Scope",
+      "where": "title; front matter: products; What's changing",
       "type": "record",
-      "claim": "Microsoft plans Priority cleanup for the Exchange workload in Data Lifecycle Management.",
+      "claim": "This roadmap change is Microsoft Purview Data Lifecycle Management Priority cleanup for Exchange.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Data Lifecycle Management - Introduction of secure workflow to bypass legal holds and retention policies in Exchange",
+      "quote": "Microsoft Purview compliance portal: Data Lifecycle Management - Introduction of secure workflow to bypass legal holds and retention policies in Exchange",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing",
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
       "type": "record",
-      "claim": "The roadmap describes a recurring exception to delete items under a broader retention policy or legal hold.",
+      "claim": "The roadmap plans a recurring exception to delete Exchange items under broader retention policies or legal holds.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The first release of Priority cleanup enables admins to create a recurring exception to delete items under a broader retention policy and/or legal hold on Exchange workload.",
@@ -48,40 +48,40 @@
     },
     {
       "n": 3,
-      "where": "What's changing; summary",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Creating a Priority cleanup requires a separate security role.",
+      "claim": "The roadmap says creating a Priority cleanup requires a separate security role.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Creating a Priority cleanup will require a separate security role",
+      "quote": "Creating a Priority cleanup will require a separate security role, multiple approvers, and will have a complete audit trail",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing; summary",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Creating a Priority cleanup requires multiple approvers.",
+      "claim": "The roadmap requires multiple approvers.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Creating a Priority cleanup will require a separate security role, multiple approvers",
+      "quote": "Creating a Priority cleanup will require a separate security role, multiple approvers, and will have a complete audit trail",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "What's changing; summary",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap promises a complete audit trail.",
+      "claim": "The roadmap promises a complete audit trail for the planned workflow.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "and will have a complete audit trail",
+      "quote": "Creating a Priority cleanup will require a separate security role, multiple approvers, and will have a complete audit trail",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "front matter: clouds; title; summary; What's changing; Scope",
+      "where": "title; summary; front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC, GCC High and DoD.",
       "status": "supported",
@@ -116,7 +116,7 @@
       "n": 9,
       "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap target is November CY2026.",
+      "claim": "The roadmap target is November CY2026, not a confirmed availability date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"November CY2026\"",
@@ -127,7 +127,7 @@
       "n": 10,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The government-cloud roadmap item lists General Availability as its release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -138,7 +138,7 @@
       "n": 11,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The supplied roadmap record has no preview date.",
+      "claim": "The government-cloud record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -147,141 +147,20 @@
     },
     {
       "n": 12,
-      "where": "What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "Learn documents Exchange Priority cleanup as rolling out in preview and subject to change.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Priority cleanup is rolling out in preview and subject to change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Why it matters; Open questions",
-      "type": "absence",
-      "claim": "The Exchange Learn page does not identify the clouds its feature description covers.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"priority cleanup\" \"GCC\" \"default\"; read priority-cleanup-exchange in full and government-cloud search results; no cloud-specific scope statement found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The policy uses a Keyword Query Language search query over mailboxes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "enter text into the KeyQL editor box to construct a query using Exchange email properties",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The administrator can choose deletion as soon as possible or after retaining items for a specified period.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "choose whether to permanently delete the matched items as soon as possible or retain them for a specific period and then delete them",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The policy configuration names approvers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "For the Assign who'll approve what gets deleted page, this is where you need to specify another priority cleanup approver",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Items follow the normal retention deletion process and timings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Items still go through the same deletion process with the same timings to ensure a compliant permanent deletion",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Priority cleanup does not require waiting for the retention period to expire or the hold to be released.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "there's no need to wait for the retention period to expire or the hold to be released",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "Simulation mode allows review of returned samples.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "priority cleanup supports simulation, so you can check the returned samples in case the policy configuration needs any fine-tuning",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Governance guidance",
-      "type": "behaviour",
-      "claim": "Simulation for Exchange is recommended but not required.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Simulation required before running the policy: | No (but recommended) | Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Priority cleanup cannot delete items marked as records or regulatory records.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "You can't use priority cleanup for items that are marked as a record or regulatory record.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Priority cleanup cannot delete data already copied into an eDiscovery review set.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "the data might already be copied to an eDiscovery review set where it can't be deleted by priority cleanup",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing",
+      "where": "What's changing: Worldwide item; Open questions",
       "type": "record",
       "claim": "Roadmap item 392838 describes the same Exchange Priority cleanup feature for Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "392838: \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]; \"The first release of Priority cleanup enables admins to create a recurring exception ... on Exchange workload.\"",
       "severity": "minor",
-      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=392838 to sources as kind roadmap, titled Microsoft 365 Roadmap 392838; it supports the Worldwide item, target and preview date."
+      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=392838 to sources as kind roadmap, titled 'Microsoft 365 Roadmap 392838'; the independently read record supports the Worldwide scope, target and preview date."
     },
     {
-      "n": 24,
-      "where": "What's changing; Open questions",
+      "n": 13,
+      "where": "What's changing: Worldwide item; Open questions",
       "type": "record",
-      "claim": "The Worldwide item targets January CY2027.",
+      "claim": "Roadmap item 392838 targets January CY2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "392838: \"targetDate\": \"January CY2027\"",
@@ -289,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing",
+      "n": 14,
+      "where": "What's changing: Worldwide item",
       "type": "record",
-      "claim": "The Worldwide item lists a preview date of February CY2025.",
+      "claim": "Roadmap item 392838 has a preview date of February CY2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "392838: \"previewDate\": \"February CY2025\"",
@@ -300,54 +179,43 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "n": 15,
+      "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Priority cleanup can override existing holds and Preservation Lock.",
+      "claim": "Microsoft Learn describes Exchange Priority cleanup as rolling out in preview and subject to change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "the deletion is irreversible and can override existing holds and even Preservation Lock",
+      "quote": "Priority cleanup is rolling out in preview and subject to change.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Why it matters; Risk assessment: Data exposure; summary; rationale: risk",
-      "type": "behaviour",
-      "claim": "After all required approvals, deletion is permanent and users, administrators and Microsoft cannot restore items.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "When all the required approvals are complete, items are permanently deleted and cannot be restored by users, by admins, or by Microsoft.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Microsoft lists data spillage and privacy requests as use cases.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Privacy request: You receive a request to remove personal information ... Data spillage: An employee accidentally emailed sensitive information",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "front matter: defaultState; Why it matters; Open questions; rationale: risk",
+      "n": 16,
+      "where": "What's changing; Why it matters; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated a default specifically for the government-cloud rollout, so the briefing uses unknown.",
+      "claim": "The cited Exchange feature page does not identify the clouds its preview description covers.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"priority cleanup\" \"GCC\" \"default\"; read roadmap 473493 and priority-cleanup-exchange; the record has no default and Learn gives no government-cloud rollout qualification.",
+      "quote": "Searched: '\"priority cleanup\" \"GCC\" default'; read priority-cleanup-exchange in full and government-cloud search excerpts. The feature page names no cloud scope; results did not confirm GCC, GCC High or DoD rollout.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 17,
+      "where": "front matter: defaultState; Why it matters; Open questions; rationale: risk",
+      "type": "default",
+      "claim": "The arrival default for this government-cloud roadmap change is not stated, so defaultState is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"priority cleanup\" \"GCC\" default' and 'Priority cleanup Exchange tenant switch PowerShell enabled configuration GCC GCC High DoD default'; read roadmap 473493 and priority-cleanup-exchange. Neither states a government-cloud arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "Why it matters; Open questions",
       "type": "default",
-      "claim": "The Exchange Learn page says the feature is enabled by default at tenant level.",
+      "claim": "The Learn page says the feature itself is enabled by default at tenant level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
       "quote": "Because of the built-in safeguards, the feature itself is enabled by default at the tenant level.",
@@ -355,13 +223,145 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 19,
       "where": "Why it matters",
       "type": "absence",
-      "claim": "No source states that existing retention behaviour changes on arrival of this rollout.",
+      "claim": "No source states that existing retention behaviour changes merely on arrival of this roadmap capability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Priority cleanup Exchange tenant configuration disable PowerShell Set PriorityCleanupEnabled GCC GCC High DoD default pricing meter; read roadmap 473493 and priority-cleanup-exchange; neither states an automatic change to existing retention.",
+      "quote": "Searched: '\"priority cleanup\" \"Exchange\" automatic existing retention policies default rollout'; read roadmap 473493, priority-cleanup-exchange and retention search excerpts. They describe policies an administrator creates, not automatic changes to existing retention on arrival.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "An Exchange priority cleanup policy uses a Keyword Query Language query over mailbox content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "For the Tell us what you're looking for page, enter text into the KeyQL editor box to construct a query using Exchange email properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The policy can be configured to permanently delete matching items as soon as possible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "choose whether to permanently delete the matched items as soon as possible or retain them for a specific period and then delete them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The policy can instead retain matching items for a specified period before deleting them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "choose whether to permanently delete the matched items as soon as possible or retain them for a specific period and then delete them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The policy creator names approvers during configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "For the Assign who'll approve what gets deleted page, this is where you need to specify another priority cleanup approver",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Items still follow normal retention deletion processes and timings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Items still go through the same deletion process with the same timings to ensure a compliant permanent deletion",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Priority cleanup does not require waiting for the broader retention period to expire.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "there's no need to wait for the retention period to expire or the hold to be released.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Priority cleanup does not require waiting for a hold to be released.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "there's no need to wait for the retention period to expire or the hold to be released.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Simulation mode allows review of returned samples and refinement of the query before activation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Running the policy in simulation mode delays permanent deletion but allows you to verify sample matches and refine the query.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Simulation is recommended but not required for Exchange.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Simulation required before running the policy: | No (but recommended) | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "applicability",
+      "claim": "Items marked as records cannot be deleted using priority cleanup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "You can't use priority cleanup for items that are marked as a record or regulatory record.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "applicability",
+      "claim": "Items marked as regulatory records cannot be deleted using priority cleanup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "You can't use priority cleanup for items that are marked as a record or regulatory record.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Priority cleanup cannot delete copies already in an eDiscovery review set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "the data might already be copied to an eDiscovery review set where it can't be deleted by priority cleanup.",
       "severity": null,
       "fix": null
     },
@@ -369,29 +369,7 @@
       "n": 32,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Deleting a policy after approval completes may still leave its items to be permanently deleted.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Although you can delete a priority cleanup policy, if the approval process for it is complete, items might still be permanently deleted.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Security & identity; Cost and licensing; rationale: risk",
-      "type": "role",
-      "claim": "Learn requires three approvals for every item: a priority cleanup admin, a retention manager and an eDiscovery admin.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Three approvals are always required, irrespective of which type of hold is applied to the item: One priority cleanup admin approval. One retention manager approval. One eDiscovery admin approval.",
-      "severity": "minor",
-      "fix": "After this statement add: 'The same Learn page's approval-process section instead describes retention-manager approval as conditional on retention settings and eDiscovery-admin approval as conditional on an eDiscovery hold; confirm the actual workflow before use.'"
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Review-set data is automatically deleted when the entire eDiscovery case is deleted.",
+      "claim": "The Learn page says review-set data is automatically deleted when the entire eDiscovery case is deleted.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
       "quote": "This data is automatically deleted when the entire eDiscovery case is deleted by an eDiscovery admin.",
@@ -399,10 +377,76 @@
       "fix": null
     },
     {
+      "n": 33,
+      "where": "title; summary; Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "After all required approvals, deletion is permanent and items cannot be restored by users, administrators or Microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "When all the required approvals are complete, items are permanently deleted and cannot be restored by users, by admins, or by Microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; Governance guidance: Before rollout; rationale: risk",
+      "type": "applicability",
+      "claim": "Exchange priority cleanup can override Preservation Lock.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Because the deletion is irreversible and can override existing holds and even Preservation Lock, the process requires multiple approvals, specific roles, and is audited.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 35,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The workflow can delete content subject to litigation holds as well as retention policies and eDiscovery holds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "an approver for when an identified item has retention settings applied (such as a retention policy, retention label, or litigation hold policy)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft identifies privacy requests as a use case.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Privacy request: You receive a request to remove personal information about an employee who has left the organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft identifies data spillage as a use case.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Data spillage: An employee accidentally emailed sensitive information about a future acquisition and you need to delete this information, despite any eDiscovery holds in progress in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Deleting a policy after approvals are complete may not prevent permanent deletion of its items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Although you can delete a priority cleanup policy, if the approval process for it is complete, items might still be permanently deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "Risk assessment: Security & identity; Scope; controls[0].note",
       "type": "role",
-      "claim": "Priority Cleanup Admin is required to create policies, enable or disable the feature and approve the initial stage.",
+      "claim": "The Priority Cleanup Admin role is required to create and manage priority cleanup policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
       "quote": "This role is required to create and manage priority cleanup policies, enable or disable the feature, or approve items within the initial approval stage.",
@@ -410,21 +454,32 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Security & identity; Governance controls",
+      "n": 40,
+      "where": "Risk assessment: Security & identity; controls[0].note",
       "type": "role",
-      "claim": "First-stage approvers need Priority Cleanup Admin, Data Classification Content Viewer, Data Classification List Viewer and Disposition Management.",
+      "claim": "The Priority Cleanup Admin role is required to enable or disable the tenant feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Priority cleanup admins | - Priority Cleanup admin- Data Classification Content Viewer- Data Classification List Viewer- Disposition Management",
+      "quote": "This role is required to create and manage priority cleanup policies, enable or disable the feature, or approve items within the initial approval stage.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Security & identity; Governance guidance; controls[2].note",
+      "n": 41,
+      "where": "Risk assessment: Security & identity; Governance controls",
       "type": "role",
-      "claim": "Priority Cleanup Admin is automatically added to Organization Management only and must be added manually to other role groups.",
+      "claim": "Priority Cleanup Admin is required for first-stage approval.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "This role is required to create and manage priority cleanup policies, enable or disable the feature, or approve items within the initial approval stage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].note; Risk assessment: Security & identity; Governance guidance: At rollout",
+      "type": "role",
+      "claim": "Priority Cleanup Admin is added automatically to Organization Management and must be manually added to other role groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
       "quote": "This role is automatically added to the Organization Management role group but must be manually added to any other role group.",
@@ -432,384 +487,21 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 43,
       "where": "Risk assessment: Security & identity; Governance controls",
       "type": "role",
-      "claim": "The first-stage approver should differ from the creator, but Learn says this is not enforced.",
+      "claim": "The first-stage approver's required role set is Priority Cleanup Admin, Data Classification Content Viewer, Data Classification List Viewer and Disposition Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "This should be a different person to the user who created the priority cleanup policy, but isn't enforced.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "Approvers must be individual users; mail-enabled security groups are not supported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Approvers must be individual users. Mail-enabled security groups are not currently supported.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Applying an enabled policy to items and triggering approval can take up to seven days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "it can take up to seven days to apply the policy to items and trigger the approval process",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Permanent deletion of approved items can take up to seven days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Allow up to seven days for items to be permanently deleted.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "behaviour",
-      "claim": "Learn describes typical Exchange policy use as Rare.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Typical policy use: | Rare",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Change & support; rationale: impact",
-      "type": "behaviour",
-      "claim": "Identified emails display an Outlook Retention message bar with the policy name and (-1 days).",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "users see a Retention: message bar on their emails in Outlook when they're identified for priority cleanup. They also see the name of the priority cleanup policy, then (-1 days)",
+      "quote": "Priority cleanup admins | - Priority Cleanup admin- Data Classification Content Viewer- Data Classification List Viewer- Disposition Management",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Risk assessment: Change & support; controls[4].note; Governance guidance",
-      "type": "behaviour",
-      "claim": "PriorityCleanupTagApplied and PriorityCleanupDelete are mailbox cleanup audit operations without portal friendly names.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Operation name of PriorityCleanupTagApplied ... Operation name of PriorityCleanupDelete ... Currently, these events don't have friendly names to select from the Microsoft Purview portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "Entitlement has mixed licensed routes, including suite licences and Information Protection and Governance licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5; Microsoft Purview Suite/EDU/GOV/FLW; Microsoft Defender + Purview Suite FLW; Microsoft 365 E5/A5/F5/G5 Information Protection and Governance; Office 365 E5/A5/G5",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Cost and licensing; licensing.notes; rationale: cost",
-      "type": "licensing",
-      "claim": "The listed Microsoft 365, Office 365, Purview Suite, Defender + Purview Suite FLW and Information Protection and Governance licences provide Priority cleanup user rights.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Microsoft 365 E5/A5/G5; Microsoft Purview Suite/EDU/GOV/FLW; Microsoft Defender + Purview Suite FLW; Microsoft 365 E5/A5/F5/G5 Information Protection and Governance; Office 365 E5/A5/G5",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Every user benefiting from the service requires a licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Any user benefiting from the service requires a license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Users assigned a Purview role for portal use are among those requiring a licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Users with a Purview role assigned for use in the Microsoft Purview portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Users associated with Exchange user mailboxes need the required licence when a Purview policy or feature is used there.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "Exchange user mailboxes, OneDrive accounts, Teams chats, and devices are associated with a user account, so the user must have the required license assigned when a Purview policy or feature is used in these locations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing; licensing.notes; rationale: cost",
-      "type": "absence",
-      "claim": "No feature-specific meter, price or storage charge is documented in the feature page or service description.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"priority cleanup\" \"price\" \"meter\" licensing; read priority-cleanup-exchange and searched microsoft-purview-service-description for Priority cleanup, price, meter and storage charge; no cleanup-specific charge found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Cost and licensing; Governance guidance; Governance controls",
-      "type": "role",
-      "claim": "Each reviewer's required roles must be assigned before creation, or policy creation fails.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "The approver at each stage of the review process must have the correct roles assigned before the policy can be created. ... If the reviewer at any stage doesn't have the correct roles assigned in advance, policy creation fails with an error.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Scope; Governance guidance; controls[3].note",
-      "type": "date",
-      "claim": "Auditing must be enabled at least one day before creating and running the first policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Make sure that auditing is enabled at least one day before you create and run the first priority cleanup policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "A mailbox requires at least 10 MB of data to support Priority cleanup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "A mailbox must have at least 10-MB data to support priority cleanup.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Group mailboxes are supported only through adaptive scopes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Group mailboxes are supported via adaptive scopes only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Scope; controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The tenant-level switch covers Exchange, SharePoint and OneDrive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "When you turn off priority cleanup, you're turning it off for SharePoint and OneDrive as well as for Exchange.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "One cleanup policy cannot cover all three workloads.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "you can't create a cleanup policy for all three locations in same policy",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Scope; controls[2].note",
-      "type": "availability",
-      "claim": "The Purview role-group page supports security groups only in commercial-cloud organisations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Security groups are supported only in Microsoft 365 commercial cloud organizations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "The tenant switch is at Microsoft Purview portal > Solutions > Data Lifecycle Management > Priority cleanup settings > Configuration > control for priority cleanup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Solutions > Data Lifecycle Management. ... select Priority cleanup settings. ... From the Configuration page, turn off the control for priority cleanup",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No API or PowerShell setting for the tenant-wide switch is documented as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"priority cleanup\" \"tenant\" \"PowerShell\" disable configuration; PriorityCleanupEnabled GCC GCC High DoD; read Exchange switch instructions and PowerShell search results; found policy/label operations, not a tenant-wide switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Policy creation starts at Microsoft Purview portal > Solutions > Data Lifecycle Management > Priority cleanup > + Create a priority cleanup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Sign in to the Microsoft Purview portal > Solutions > Data Lifecycle Management > Priority cleanup, and then select + Create a priority cleanup.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "Security & Compliance PowerShell supports New-RetentionCompliancePolicy -Name <policy name> -PriorityCleanup to create a Priority cleanup policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy",
-      "quote": "This cmdlet is available only in Security & Compliance PowerShell. ... The PriorityCleanup switch specifies whether to create a Priority cleanup policy. You don't need to specify a value with this switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "The printed Purview Settings > Roles and scopes > Role groups route reaches Choose users for editing a built-in role group's membership.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/purview-permissions",
-      "quote": "Settings > Roles and scopes ... Select Role groups. ... On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group, select Choose users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" grants the role group's permissions to the selected user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-      "quote": "The Identity parameter specifies the role group to add a member to. ... The Member parameter specifies who you want to add to the role group. ... User ID or user principal name (UPN)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[3].ui; controls[3].note",
-      "type": "admin-path",
-      "claim": "When auditing is off, Microsoft Purview portal > Audit > Start recording user and admin activity enables auditing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Select the Audit solution card. ... If auditing isn't turned on for your organization, a banner is displayed ... Select the Start recording user and admin activity banner.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[3].api",
-      "type": "command",
-      "claim": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true enables auditing in Exchange Online PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Connect to Exchange Online PowerShell. ... Run the following PowerShell command to turn on auditing. Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[4].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Microsoft Purview portal > Audit > Search is the audit search route.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "Sign in to the Microsoft Purview portal. ... Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[4].api",
-      "type": "command",
-      "claim": "Search-UnifiedAuditLog searches the audit log using Exchange Online PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "you can use this cmdlet to search the audit log instead of using the search tool on the Audit page in the Microsoft Purview portal. You have to run this cmdlet in Exchange Online PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[4].note",
-      "type": "role",
-      "claim": "Audit Logs or View-Only Audit Logs is required for audit search.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-search",
-      "quote": "You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log. ... To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Existing priority cleanup policies continue running after the tenant control is disabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "If priority cleanup policies are already created when you turn off the control: Existing priority cleanup policies continue to function",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Existing policies remain deletable after the tenant control is disabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Existing priority cleanup policies can be deleted",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Existing policies cannot be modified after the tenant control is disabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Existing priority cleanup policies can't be modified",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
       "where": "Governance controls",
       "type": "role",
-      "claim": "Retention approvers need Retention Management, Data Classification Content Viewer, Data Classification List Viewer and Disposition Management.",
+      "claim": "Retention approvers require Retention Management, Data Classification Content Viewer, Data Classification List Viewer and Disposition Management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
       "quote": "Retention managers | - Retention Management- Data Classification Content Viewer- Data Classification List Viewer- Disposition Management",
@@ -817,7 +509,7 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 45,
       "where": "Governance controls",
       "type": "role",
       "claim": "The detailed eDiscovery approver requirements list Search And Purge, Hold, Review, Data Classification Content Viewer, Data Classification List Viewer and Disposition Management.",
@@ -828,21 +520,516 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "Governance controls",
+      "n": 46,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout; Governance controls",
       "type": "role",
-      "claim": "The policy-wizard instructions name eDiscovery Administrator for the eDiscovery stage.",
+      "claim": "Approver roles must be assigned before policy creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "eDiscovery admins: Must be assigned the eDiscovery Administrator role.",
+      "quote": "The approver at each stage of the review process must have the correct roles assigned before the policy can be created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Policy creation fails if a reviewer lacks the required roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "If the reviewer at any stage doesn't have the correct roles assigned in advance, policy creation fails with an error.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Security & identity; Cost and licensing; rationale: risk",
+      "type": "role",
+      "claim": "Learn requires three approvals for every item: priority cleanup admin, retention manager and eDiscovery admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Three approvals are always required, irrespective of which type of hold is applied to the item: One priority cleanup admin approval. One retention manager approval. One eDiscovery admin approval.",
+      "severity": "minor",
+      "fix": "After the three-approvals statement add: 'The same Learn page's approval-process section instead makes retention-admin approval conditional on retention settings and eDiscovery-admin approval conditional on an eDiscovery hold; confirm the actual workflow before use.' Source: https://learn.microsoft.com/purview/priority-cleanup-exchange."
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "Learn says the first-stage approver should differ from the policy creator but does not enforce that separation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "This should be a different person to the user who created the priority cleanup policy, but isn't enforced.",
+      "severity": "minor",
+      "fix": "After the non-enforcement statement add: 'The same page's prerequisites instead say each item always requires three other persons in addition to the policy creator, and its approval-process section says another priority cleanup admin is always required; confirm separation-of-duties enforcement before use.' Source: https://learn.microsoft.com/purview/priority-cleanup-exchange."
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Approvers must be individual users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Approvers must be individual users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Mail-enabled security groups are not supported as approvers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Mail-enabled security groups are not currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "After activation, applying the policy to items and triggering approval can take up to seven days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "If you turn on the policy, as with auto-apply retention label policies, it can take up to seven days to apply the policy to items and trigger the approval process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Permanently deleting approved items can take up to seven days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Allow up to seven days for items to be permanently deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "behaviour",
+      "claim": "Learn describes typical Exchange policy use as Rare.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Typical policy use: | Rare | For Teams meeting recordings and transcripts: Continual",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Change & support; rationale: impact",
+      "type": "behaviour",
+      "claim": "Users see a Retention message bar in Outlook on emails identified for priority cleanup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "users see a Retention: message bar on their emails in Outlook when they're identified for priority cleanup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The priority cleanup policy name is visible to end users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "The name is visible to end users, but the optional description is visible only to priority cleanup admins and the policy's specified approvers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The Outlook message shows the policy name followed by (-1 days) for deletion as soon as possible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "They also see the name of the priority cleanup policy, then (-1 days) to indicate that it should be deleted as soon as possible",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The two mailbox-specific priority cleanup audit events do not have friendly names in the portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Currently, these events don't have friendly names to select from the Microsoft Purview portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[4].note; Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "PriorityCleanupTagApplied is an audit operation specific to mailbox priority cleanup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Operation name of PriorityCleanupTagApplied: When an item is identified for priority cleanup, and if this resulted in removing an existing retention label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[4].note; Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "PriorityCleanupDelete is the audit operation for deletion of a mailbox item by priority cleanup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Operation name of PriorityCleanupDelete: The deletion of a mailbox item by priority cleanup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, with rights available through full Microsoft 365 or Office 365 plans and Purview licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "To use the Priority cleanup policy to apply labels that bypass existing retention or eDiscovery holds, the following licenses provide user rights: Microsoft 365 E5/A5/G5; Microsoft Purview Suite/EDU/GOV/FLW",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 E5/A5/G5 provides user rights to Priority cleanup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "To use the Priority cleanup policy to apply labels that bypass existing retention or eDiscovery holds, the following licenses provide user rights: Microsoft 365 E5/A5/G5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Purview Suite/EDU/GOV/FLW provides user rights to Priority cleanup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "To use the Priority cleanup policy to apply labels that bypass existing retention or eDiscovery holds, the following licenses provide user rights: ... Microsoft Purview Suite/EDU/GOV/FLW",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Defender + Purview Suite FLW provides user rights to Priority cleanup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "To use the Priority cleanup policy to apply labels that bypass existing retention or eDiscovery holds, the following licenses provide user rights: ... Microsoft Defender + Purview Suite FLW",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 E5/A5/F5/G5 Information Protection and Governance provides user rights to Priority cleanup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "To use the Priority cleanup policy to apply labels that bypass existing retention or eDiscovery holds, the following licenses provide user rights: ... Microsoft 365 E5/A5/F5/G5 Information Protection and Governance",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 E5/A5/G5 provides user rights to Priority cleanup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "To use the Priority cleanup policy to apply labels that bypass existing retention or eDiscovery holds, the following licenses provide user rights: ... Office 365 E5/A5/G5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Any user benefiting from the Purview service requires a licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Any user benefiting from the service requires a license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Users assigned a Purview role for portal use are among the users who require a licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Users with a Purview role assigned for use in the Microsoft Purview portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The user associated with an Exchange user mailbox must have the required licence when a Purview policy or feature is used there.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "Exchange user mailboxes, OneDrive accounts, Teams chats, and devices are associated with a user account, so the user must have the required license assigned when a Purview policy or feature is used in these locations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate Priority cleanup consumption meter is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Priority cleanup price meter storage charge licensing', '\"priority cleanup\" licensing price meter', '\"priority cleanup\" \"licensing\"'; read priority-cleanup-exchange and the service description's Priority cleanup licensing passage. No Priority cleanup meter was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The feature page and Purview service description publish no separate Priority cleanup price.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Priority cleanup price meter storage charge licensing', '\"priority cleanup\" licensing price meter', '\"priority cleanup\" \"licensing\"'; read priority-cleanup-exchange and the service description's Priority cleanup passage. Neither supplies a separate feature price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The feature page and Purview service description document no storage charge specific to Priority cleanup.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Priority cleanup price meter storage charge licensing'; read priority-cleanup-exchange and the service description's Priority cleanup passage. Storage-meter results described other services, not mailbox Priority cleanup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "A mailbox must contain at least 10 MB of data to support priority cleanup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "A mailbox must have at least 10-MB data to support priority cleanup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "Group mailboxes are supported only through adaptive scopes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Group mailboxes are supported via adaptive scopes only.",
       "severity": null,
       "fix": null
     },
     {
       "n": 75,
+      "where": "controls[0].note; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "The tenant-level priority cleanup switch also governs SharePoint and OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "When you turn off priority cleanup, you're turning it off for SharePoint and OneDrive as well as for Exchange.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "One cleanup policy cannot cover Exchange, SharePoint and OneDrive together.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "As a result of these differences, you can't create a cleanup policy for all three locations in same policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The tenant switch is in Microsoft Purview portal > Solutions > Data Lifecycle Management > Priority cleanup settings > Configuration > control for priority cleanup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Solutions > Data Lifecycle Management. From the top right, select Priority cleanup settings. From the Configuration page, turn off the control for priority cleanup, and select Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No documented API or PowerShell setting changes the tenant-level priority cleanup switch.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"priority cleanup\" \"PowerShell\" \"tenant\"', '\"priority cleanup\" \"Set-PolicyConfig\"', '\"priority cleanup\" \"tenant\" \"disable\" API'; read feature page, Set-PolicyConfig parameters and policy-cmdlet excerpts. No tenant-switch operation was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Policy creation starts in Microsoft Purview portal > Solutions > Data Lifecycle Management > Priority cleanup > + Create a priority cleanup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Sign in to the Microsoft Purview portal > Solutions > Data Lifecycle Management > Priority cleanup, and then select + Create a priority cleanup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Security & Compliance PowerShell documents New-RetentionCompliancePolicy -Name <policy name> -PriorityCleanup for creating a Priority cleanup policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell. The Name parameter specifies the unique name of the retention policy. The PriorityCleanup switch specifies whether to create a Priority cleanup policy. You don't need to specify a value with this switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "controls[1].note",
+      "type": "absence",
+      "claim": "The New-RetentionCompliancePolicy reference does not describe the Exchange approver steps.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: approv and PriorityCleanup in the fetched New-RetentionCompliancePolicy reference; the reference names the policy-creation switch but contains no approver instructions. Read the Exchange feature page for the separate approval workflow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The membership route is Microsoft Purview portal > Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Go to Settings > Roles and scopes ... Select Role groups. On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group ... Select Edit ... On Edit members of the role group, select Choose users or Choose groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-RoleGroupMember -Identity \"<role-group>\" -Member \"<user-UPN>\" adds an individual user to a role group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
+      "quote": "Use the Add-RoleGroupMember cmdlet to add members to a management role group. The Identity parameter specifies the role group to add a member to. ... User ID or user principal name (UPN)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "controls[2].note; Scope",
+      "type": "availability",
+      "claim": "Purview role-group security-group support is limited to Microsoft 365 commercial cloud organisations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-permissions",
+      "quote": "Security groups are supported only in Microsoft 365 commercial cloud organizations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Auditing can be enabled through Microsoft Purview portal > Audit > Start recording user and admin activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+      "quote": "Select the Audit solution card. ... Select the Start recording user and admin activity banner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true turns on unified auditing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+      "quote": "Run the following PowerShell command to turn on auditing. Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "The Start recording user and admin activity banner appears when auditing is off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+      "quote": "If auditing isn't turned on for your organization, a banner is displayed prompting you to start recording user and admin activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "controls[3].note; Scope; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Auditing must be enabled at least one day before creating and running the first priority cleanup policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Make sure that auditing is enabled at least one day before you create and run the first priority cleanup policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "controls[4].ui; Governance controls table; Governance controls",
+      "type": "admin-path",
+      "claim": "Audit searches are performed in Microsoft Purview portal > Audit > Search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Sign in to the Microsoft Purview portal. Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog is the Exchange Online PowerShell operation for searching the unified audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "The underlying cmdlet used to search the audit log is an Exchange Online cmdlet, which is Search-UnifiedAuditLog. ... You have to run this cmdlet in Exchange Online PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "controls[4].note",
+      "type": "role",
+      "claim": "Audit search requires Audit Logs or View-Only Audit Logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log. ... To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The portal displays a Cleanup ID after policy creation.",
+      "claim": "The portal shows the Cleanup ID after policy creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
       "quote": "On the Your priority cleanup policy has been created page, you see the Cleanup ID that's used to track and monitor this policy.",
@@ -850,10 +1037,10 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "controls[4].note; Governance guidance; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The cleanup ID can be used as an audit keyword search term to monitor the policy.",
+      "n": 93,
+      "where": "controls[4].note; Governance guidance: At rollout and After rollout",
+      "type": "applicability",
+      "claim": "The cleanup ID can be used as an audit keyword search string to monitor a policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
       "quote": "Use the details of a policy to identify its cleanup ID, and paste this number as a keyword search string from the auditing solution.",
@@ -861,59 +1048,92 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Learn suggests highly regulated organisations using Preservation Lock may want to disable priority cleanup at tenant level.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "highly regulated organizations that use Preservation Lock might want the additional safeguard of turning off priority cleanup at the tenant level to ensure that their policies remain in compliance with required regulations",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
+      "n": 94,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "The tenant-level control is the only documented switch for stopping creation of new policies.",
+      "claim": "The tenant-level control is the only documented switch that stops creation of new priority cleanup policies.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"priority cleanup\" \"tenant\" \"PowerShell\" disable configuration; read priority-cleanup-exchange and tenant-switch search results; no other switch for stopping new-policy creation was documented.",
+      "quote": "Searched: '\"priority cleanup\" \"PowerShell\" \"tenant\"', '\"priority cleanup\" \"tenant\" \"disable\" API', '\"priority cleanup\" \"Set-PolicyConfig\"'; read feature page, Set-PolicyConfig parameters and policy references. No second switch blocking new policies was documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
-      "where": "controls[1].note",
-      "type": "absence",
-      "claim": "The New-RetentionCompliancePolicy reference does not describe the Exchange approver steps.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new-retentioncompliancepolicy reference text for approv, eDiscovery Administrator and Retention Management; no matches. Read its PriorityCleanup parameter description.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "controls[0]; Governance controls",
+      "n": 95,
+      "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "Disabling the tenant control prevents new priority cleanup policies from being created until it is enabled again.",
+      "claim": "Existing priority cleanup policies continue running after the tenant control is turned off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "New priority cleanup policies can't be created until you turn on the control and select Save again.",
+      "quote": "If priority cleanup policies are already created when you turn off the control: Existing priority cleanup policies continue to function",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Existing policies remain deletable after the tenant control is turned off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Existing priority cleanup policies can be deleted",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 97,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Existing policies cannot be modified after the tenant control is turned off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Existing priority cleanup policies can't be modified",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft suggests highly regulated organisations using Preservation Lock consider turning off priority cleanup at tenant level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "highly regulated organizations that use Preservation Lock might want the additional safeguard of turning off priority cleanup at the tenant level to ensure that their policies remain in compliance with required regulations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 99,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The Learn policy-wizard instructions name eDiscovery Administrator, separately from the detailed approver role list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "eDiscovery admins: Must be assigned the eDiscovery Administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 100,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft Learn says the priority cleanup process is audited.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Because the deletion is irreversible and can override existing holds and even Preservation Lock, the process requires multiple approvals, specific roles, and is audited.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-24T03:56:38.059Z",
+    "at": "2026-12-07T10:29:51.697Z",
     "summary": {
       "links": 8,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 5,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 5,
       "apiCalls": 4,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 4,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -924,38 +1144,38 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/purview-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-search",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -964,7 +1184,7 @@
         "side": "ui",
         "governs": "Whether priority cleanup policies can be created in the tenant",
         "docs": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Solutions",
           "Data Lifecycle Management",
@@ -972,37 +1192,48 @@
           "Configuration",
           "control for priority cleanup"
         ],
-        "missing": []
+        "missing": [
+          "Solutions",
+          "Data Lifecycle Management",
+          "Priority cleanup settings",
+          "Configuration",
+          "control for priority cleanup"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Creating a priority cleanup policy for Exchange mailboxes",
         "docs": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Solutions",
           "Data Lifecycle Management",
           "Priority cleanup",
           "+ Create a priority cleanup"
         ],
-        "missing": []
+        "missing": [
+          "Solutions",
+          "Data Lifecycle Management",
+          "Priority cleanup",
+          "+ Create a priority cleanup"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Creating a priority cleanup policy for Exchange mailboxes",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "New-RetentionCompliancePolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Who holds the Priority Cleanup Admin and approver roles",
         "docs": "https://learn.microsoft.com/purview/purview-permissions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Settings",
           "Roles and scopes",
@@ -1013,58 +1244,73 @@
           "Edit members of the role group",
           "Choose users"
         ],
-        "missing": []
+        "missing": [
+          "Settings",
+          "Roles and scopes",
+          "Role groups",
+          "Role groups for Microsoft Purview solutions",
+          "role group",
+          "Edit",
+          "Edit members of the role group",
+          "Choose users"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Who holds the Priority Cleanup Admin and approver roles",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-RoleGroupMember",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Whether the unified audit log records activity",
         "docs": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Audit",
           "Start recording user and admin activity"
         ],
-        "missing": []
+        "missing": [
+          "Audit",
+          "Start recording user and admin activity"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Whether the unified audit log records activity",
         "docs": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-AdminAuditLogConfig",
-        "found": true
+        "found": false
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Searching the audit trail of a priority cleanup",
         "docs": "https://learn.microsoft.com/purview/audit-search",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Audit",
           "Search"
         ],
-        "missing": []
+        "missing": [
+          "Audit",
+          "Search"
+        ]
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Searching the audit trail of a priority cleanup",
         "docs": "https://learn.microsoft.com/purview/audit-search",
-        "reachable": true,
+        "reachable": false,
         "token": "Search-UnifiedAuditLog",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1074,6 +1320,12 @@
       "date": "2026-11-24",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

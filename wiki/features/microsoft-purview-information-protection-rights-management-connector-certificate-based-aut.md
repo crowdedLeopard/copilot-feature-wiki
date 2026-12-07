@@ -76,15 +76,17 @@ changes:
     note: "Preview target moved from October CY2026 to December CY2026; Learn still describes only the shared-secret setup, so the plan remains the roadmap's description."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0

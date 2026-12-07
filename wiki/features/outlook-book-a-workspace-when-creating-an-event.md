@@ -75,7 +75,7 @@ controls:
     scope: "other"
     ui:
       surface: "Places management web app"
-      path: "desk pool > ellipsis (...) > Edit reservation settings"
+      path: "desk pool > ellipsis (...) > Edit reservation settings > Restrict reservation to specific users or groups"
       docs: "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app"
     api:
       kind: "powershell"
@@ -91,19 +91,23 @@ changes:
     note: "New briefing: workspace booking from the event Location field in Outlook for iOS and Android, with the Places and Exchange controls over who can book."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected the individual desk licensing note to include the Teams Premium transition until renewal, and removed the unsupported claim that only published workspaces appear in Browse Workspaces."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 45
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "59c43b740bc964f32d5d3b266d2ef882"
+  claims: 50
+  confirmed: 50
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "01c1c8b61aaa86df05c601b7c507ffe2"
 ---
 
 ## What's changing
@@ -123,7 +127,7 @@ For most tenants nothing appears until workspace booking is enabled. Organisatio
 ## Risk assessment
 
 **Data exposure**
-- **Browse Workspaces** lists workspaces your organisation has set up. Microsoft has not described what details the mobile picker shows for each one, so check it in a pilot before telling users about it.
+- The release notes document search or **Browse Workspaces** but do not describe which workspaces the mobile picker lists. Microsoft has not described what details the mobile picker shows for each one, so check it in a pilot before telling users about it.
 
 **Security & identity**
 - Who can reserve a workspace is set on the workspace: `BookInPolicy` in Exchange, or **Restrict reservation to specific users or groups** in Places reservation settings. Without such a policy, Exchange guidance says anyone can book resources.
@@ -137,7 +141,7 @@ For most tenants nothing appears until workspace booking is enabled. Organisatio
 ## Cost and licensing
 
 - **Licence.** The Outlook for iOS and Android FAQ states that commercial users need an Office 365 or Microsoft 365 subscription that includes the Office desktop applications; users with Office 365 E1, F1, A1, Microsoft 365 Business Basic or an Exchange Online licence only may use the app on devices with integrated screens of 10.1 inches diagonally or less.
-- **Places.** The Microsoft Places licence page lists "Book room and workspaces (also known as desk pools)" as a core feature for users with Microsoft 365 Business Basic, Standard or Premium, Microsoft 365 or Office 365 E1, E3 or E5, the Education A plans, F1 and F3, and the Teams Enterprise, Essentials and standalone plans. The same page treats individual desk booking separately: since April 1, 2026 it needs a space licence on the desk.
+- **Places.** The Microsoft Places licence page lists "Book room and workspaces (also known as desk pools)" as a core feature for users with Microsoft 365 Business Basic, Standard or Premium, Microsoft 365 or Office 365 E1, E3 or E5, the Education A plans, F1 and F3, and the Teams Enterprise, Essentials and standalone plans. Since April 1, 2026, individual desk booking uses per-space licensing, but customers with active Teams Premium subscriptions can continue using premium features until renewal.
 - **Meter.** Microsoft documents no meter for this feature.
 - **Indirect cost.** Admin time to create workspace mailboxes, place them in the Places hierarchy and set booking policies.
 - **Not yet published.** A licence or price specific to booking workspaces from Outlook mobile.
@@ -158,7 +162,7 @@ For most tenants nothing appears until workspace booking is enabled. Organisatio
 - Test in a pilot tenant or group which setting makes **Browse Workspaces** appear in Outlook mobile, since Microsoft has not named it.
 
 ### At rollout
-- Tell mobile users where the option is (event Location field, search or **Browse Workspaces**) and that only published workspaces appear.
+- Tell mobile users where the option is (event Location field, search or **Browse Workspaces**).
 - Brief the service desk that a missing option usually means workspace booking is not enabled for the user or the organisation.
 
 ### After rollout
@@ -174,7 +178,7 @@ For most tenants nothing appears until workspace booking is enabled. Organisatio
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide switch for workspace booking from the Outlook mobile event Location field</strong><br><small>Tenant</small><br><small class="controls__note">Release notes say the option needs workspace booking enabled by your organisation but name no setting.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which workspaces (desk pools) exist for users to book</strong><br><small class="controls__note">Places, Building and Desk Admins use the web app. The Desks page then links the workspace to a section with Set-PlaceV3.</small></td><td data-label="Admin UI"><strong>Places management web app</strong><br>Create new › desk pool <a href="https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-Mailbox -Room -Alias &lt;mailbox_alias&gt; -Name &lt;workspace_name&gt; | Set-Mailbox -Type Workspace</code> <a href="https://learn.microsoft.com/microsoft-365/places/room-desk-booking/desks" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users or groups can reserve a workspace</strong><br><small class="controls__note">In the web app this is the setting Restrict reservation to specific users or groups. Exchange guidance says by default anyone can book resources.</small></td><td data-label="Admin UI"><strong>Places management web app</strong><br>desk pool › ellipsis (...) › Edit reservation settings <a href="https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CalendarProcessing -Identity &lt;mailbox_alias&gt; -AllBookInPolicy $false -BookInPolicy &lt;users or groups&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-calendarprocessing?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users or groups can reserve a workspace</strong><br><small class="controls__note">In the web app this is the setting Restrict reservation to specific users or groups. Exchange guidance says by default anyone can book resources.</small></td><td data-label="Admin UI"><strong>Places management web app</strong><br>desk pool › ellipsis (...) › Edit reservation settings › Restrict reservation to specific users or groups <a href="https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CalendarProcessing -Identity &lt;mailbox_alias&gt; -AllBookInPolicy $false -BookInPolicy &lt;users or groups&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-calendarprocessing?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -185,7 +189,7 @@ For most tenants nothing appears until workspace booking is enabled. Organisatio
 ## Open questions
 
 - Which admin setting does "enabled by your IT admin" refer to: the existence of workspace mailboxes, a Places setting, or an Outlook mobile setting? Watch the Outlook mobile release notes and Microsoft Places documentation.
-- Does **Browse Workspaces** list only desk pools, or also individual desks that need a space licence?
+- Does **Browse Workspaces** list only desk pools, or also individual desks subject to per-space licensing, with the Teams Premium transition allowance until renewal?
 - Does a booking made from Outlook mobile go through the workspace mailbox's booking policy in the same way as one made in Room Finder?
 - What is the user-side setting the roadmap item refers to, and is it on by default?
 
@@ -193,13 +197,4 @@ For most tenants nothing appears until workspace booking is enabled. Organisatio
 risk: Low. Users reserve workspaces your organisation has already set up, and who may book each one is set on the workspace itself through Exchange booking policy or Places reservation settings.
 cost: Low. Outlook mobile and booking workspaces (desk pools) come with the Microsoft 365 and Office 365 plans Microsoft lists; the cost is admin time to set up workspace mailboxes and booking policies.
 impact: Low. Only Outlook mobile users in organisations that have enabled workspace booking see the new option when creating an event.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Places; Open questions: individual desks / licensing: Since April 1, 2026, individual desk booking needs a space licence on the desk, without a transition exception. | Found: Individual desk booking shifts from a per-user to a per-space licensing model. To ensure a smooth transition, customers with active Teams Premium subscriptions continue to enjoy premium features until renewal. | Fix: Replace the last sentence of the Places licensing bullet with 'Since April 1, 2026, individual desk booking uses per-space licensing, but customers with active Teams Premium subscriptions can continue using premium features until renewal.' Replace the individual-desk Open question with 'Does Browse Workspaces list only desk pools, or also individual desks subject to per-space licensing, with the Teams Premium transition allowance until renewal?' Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
-- [unsupported, major] Risk assessment: Data exposure; Governance guidance: At rollout / behaviour: Browse Workspaces lists only workspaces the organisation has published. | Found: Searched: Outlook mobile "Browse Workspaces" picker details published workspaces; Outlook mobile "Browse Workspaces" "workspace" settings booking. Opened release notes and Desks; read Room Finder excerpts. No passage states the mobile picker's precise listing or publication rule. | Fix: Remove 'and that only published workspaces appear' from the At rollout bullet. Replace the Data exposure bullet's first sentence with 'The release notes document search or Browse Workspaces but do not describe which workspaces the mobile picker lists.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls: rendered table; Governance guidance / admin-path: desk pool > ellipsis (...) > Edit reservation settings in the Places management web app reaches reservation settings. | Found: In the Places management web app, find the place you want to configure. Select the ellipsis (...) next to it, then select Edit reservation settings. Adjust settings as needed. | Fix: Extend controls[2].ui.path and its rendered path to 'desk pool > ellipsis (...) > Edit reservation settings > Restrict reservation to specific users or groups', using https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 564617,
   "title": "Microsoft Purview: Rights Management connector moves to certificate-based authentication",
   "status": "verified",
-  "date": "2026-11-24",
+  "date": "2026-12-07",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 59,
-    "confirmed": 59,
+    "claims": 64,
+    "confirmed": 64,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its roadmap dates, existing connector requirements and administrator command are supported. It distinguishes the planned certificate authentication from today's documented setup and appropriately leaves the new configuration and migration details unresolved.",
+  "summary": "The briefing accurately separates the planned certificate-authentication change from the connector's documented current setup. The administrator command, licensing context and roadmap targets are supported; targeted searches did not find documentation for the new configuration or existing-connector migration. The cited Learn pages were accessible during this check, so the pre-check's rate-limit responses do not establish broken links.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "The change is a Microsoft Purview Rights Management connector authentication change.",
+      "claim": "This roadmap change belongs to Microsoft Purview.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft Purview: Information Protection - Rights Management connector – Certificate-based authentication",
+      "quote": "\"products\": [\"Microsoft Purview\"]",
       "severity": null,
       "fix": null
     },
@@ -39,18 +39,18 @@
       "n": 2,
       "where": "summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "The connector is planned to move from shared-secret authentication to certificate-based authentication.",
+      "claim": "The RMS connector is planned to move from shared-secret authentication to certificate-based authentication.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "The Microsoft Rights Management (RMS) connector is moving from shared-secret authentication to certificate-based authentication",
+      "quote": "The Microsoft Rights Management (RMS) connector is moving from shared-secret authentication to certificate-based authentication, improving its security posture.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Why it matters; Security & identity; rationale: risk",
+      "where": "summary; What's changing; Security & identity; rationale: risk",
       "type": "record",
-      "claim": "Administrators configure their own Microsoft Entra app registration under the plan.",
+      "claim": "Administrators will configure their own Microsoft Entra app registration.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "With this update, administrators configure their own Microsoft Entra app registration and certificate",
@@ -59,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "summary; What's changing; Why it matters; Security & identity; rationale: cost",
+      "where": "summary; What's changing; Security & identity; Cost and licensing; rationale: cost",
       "type": "record",
-      "claim": "Administrators supply and configure their own certificate under the plan.",
+      "claim": "Administrators will supply and configure their own certificate.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "With this update, administrators configure their own Microsoft Entra app registration and certificate",
@@ -70,67 +70,67 @@
     },
     {
       "n": 5,
-      "where": "What's changing; Change & support; Governance guidance; controls[1].note",
+      "where": "What's changing; controls[1].note; At rollout",
       "type": "record",
-      "claim": "A new PowerShell module configures the certificate for Connector, Exchange, SharePoint and FCI individually.",
+      "claim": "A new PowerShell module is planned for certificate configuration.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "then use the new PowerShell module to configure the certificate for each workload (Connector, Exchange, SharePoint, and FCI).",
+      "quote": "then use the new PowerShell module to configure the certificate for each workload",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "What's changing",
+      "where": "What's changing; Change & support; Before rollout",
       "type": "record",
-      "claim": "New cmdlets handle certificate import.",
+      "claim": "Connector is a workload covered by the planned certificate configuration.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "New PowerShell cmdlets handle certificate import, registry configuration, private-key permissions, and validation.",
+      "quote": "configure the certificate for each workload (Connector, Exchange, SharePoint, and FCI)",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "What's changing",
+      "where": "What's changing; Change & support; Before rollout",
       "type": "record",
-      "claim": "New cmdlets handle registry configuration.",
+      "claim": "Exchange is a workload covered by the planned certificate configuration.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "New PowerShell cmdlets handle certificate import, registry configuration, private-key permissions, and validation.",
+      "quote": "configure the certificate for each workload (Connector, Exchange, SharePoint, and FCI)",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "What's changing; Governance guidance: At rollout",
+      "where": "What's changing; Change & support; Before rollout",
       "type": "record",
-      "claim": "The new configuration includes certificate private-key permissions.",
+      "claim": "SharePoint is a workload covered by the planned certificate configuration.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "New PowerShell cmdlets handle certificate import, registry configuration, private-key permissions, and validation.",
+      "quote": "configure the certificate for each workload (Connector, Exchange, SharePoint, and FCI)",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing; Change & support; Governance guidance: At rollout",
+      "where": "What's changing; Change & support; Before rollout",
       "type": "record",
-      "claim": "New cmdlets provide validation.",
+      "claim": "FCI is a workload covered by the planned certificate configuration.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "New PowerShell cmdlets handle certificate import, registry configuration, private-key permissions, and validation.",
+      "quote": "configure the certificate for each workload (Connector, Exchange, SharePoint, and FCI)",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing; Security & identity",
-      "type": "record",
-      "claim": "Under the plan, connector setup no longer provisions an Entra service principal on the customer's behalf.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "FCI means File Classification Infrastructure.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "As part of this change, the connector setup no longer provisions an Entra service principal or issues a shared secret on the customer's behalf.",
+      "source": "https://learn.microsoft.com/azure/information-protection/deploy-rms-connector",
+      "quote": "file servers that run Windows Server and File Classification Infrastructure (FCI)",
       "severity": null,
       "fix": null
     },
@@ -138,7 +138,51 @@
       "n": 11,
       "where": "What's changing",
       "type": "record",
-      "claim": "Under the plan, connector setup no longer issues a shared secret on the customer's behalf.",
+      "claim": "New PowerShell cmdlets will handle certificate import.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "New PowerShell cmdlets handle certificate import, registry configuration, private-key permissions, and validation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "New PowerShell cmdlets will handle registry configuration.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "New PowerShell cmdlets handle certificate import, registry configuration, private-key permissions, and validation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Security & identity; At rollout",
+      "type": "record",
+      "claim": "New PowerShell cmdlets will handle private-key permissions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "New PowerShell cmdlets handle certificate import, registry configuration, private-key permissions, and validation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Change & support; At rollout",
+      "type": "record",
+      "claim": "New PowerShell cmdlets will handle validation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "New PowerShell cmdlets handle certificate import, registry configuration, private-key permissions, and validation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Security & identity",
+      "type": "record",
+      "claim": "The planned connector setup will no longer provision an Entra service principal on the customer's behalf.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "As part of this change, the connector setup no longer provisions an Entra service principal or issues a shared secret on the customer's behalf.",
@@ -146,10 +190,21 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Why it matters; Scope; Governance guidance",
+      "n": 16,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap asks customers to register an Entra ID application before installing or upgrading the connector.",
+      "claim": "The planned connector setup will no longer issue a shared secret on the customer's behalf.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "As part of this change, the connector setup no longer provisions an Entra service principal or issues a shared secret on the customer's behalf.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary; What's changing; Scope; Before rollout; At rollout",
+      "type": "record",
+      "claim": "Customers should register an Entra ID application before installing or upgrading the connector.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Customers should plan to register an Entra ID application and upload a certificate before installing or upgrading the connector.",
@@ -157,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Scope; Governance guidance",
+      "n": 18,
+      "where": "summary; What's changing; Scope; Before rollout; At rollout",
       "type": "record",
-      "claim": "The roadmap asks customers to upload a certificate before installing or upgrading the connector.",
+      "claim": "Customers should upload a certificate before installing or upgrading the connector.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Customers should plan to register an Entra ID application and upload a certificate before installing or upgrading the connector.",
@@ -168,7 +223,106 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 19,
+      "where": "What's changing; changes: November 24",
+      "type": "absence",
+      "claim": "Learn does not yet describe the roadmap's new connector-to-Azure-RMS certificate-authentication setup.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Rights Management connector certificate based authentication PowerShell module app registration; \"RMS connector\" \"certificate\" \"authentication\" \"module\". Read deploy-rms-connector, install-configure-rms-connector and configure-servers-rms-connector; results describe existing setup or HTTPS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The RMS connector is installed on-premises.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/information-protection/deploy-rms-connector",
+      "quote": "The RMS connector is a small-footprint service that you install on-premises",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "In the current documented installation procedure, an administrator signs in during installation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/information-protection/install-configure-rms-connector",
+      "quote": "Select Sign In to sign in to your account. Make sure you enter credentials for an account that has sufficient privileges to configure the RMS connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The current installer sets up security tokens that authorize connector operations with Azure RMS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/information-protection/install-configure-rms-connector",
+      "quote": "A set of security tokens for the connector, which authorize operations with Azure RMS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The current connector's security tokens are stored in the local registry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/information-protection/install-configure-rms-connector",
+      "quote": "These tokens are downloaded from Azure RMS and installed on the local computer in the registry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Security & identity",
+      "type": "behaviour",
+      "claim": "The current connector creates an Entra service principal named Aadrm_S-1-7-0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/rights-management-requirements",
+      "quote": "The service principal account in Microsoft Entra ID, Aadrm_S-1-7-0, that the connector creates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Why it matters; Scope; After rollout",
+      "type": "behaviour",
+      "claim": "The connector supports on-premises Exchange Server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/information-protection/deploy-rms-connector",
+      "quote": "The RMS connector supports the following on-premises servers: Exchange Server, SharePoint Server, and file servers that run Windows Server and use File Classification Infrastructure",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Why it matters; Scope; After rollout",
+      "type": "behaviour",
+      "claim": "The connector supports on-premises SharePoint Server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/information-protection/deploy-rms-connector",
+      "quote": "The RMS connector supports the following on-premises servers: Exchange Server, SharePoint Server, and file servers that run Windows Server and use File Classification Infrastructure",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Why it matters; Scope; After rollout",
+      "type": "behaviour",
+      "claim": "The connector supports Windows file servers using FCI to classify and protect Office documents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/information-protection/deploy-rms-connector",
+      "quote": "file servers that run Windows Server and use File Classification Infrastructure to classify and apply policies to Office documents in a folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -179,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: previewDate; What's changing; changes",
+      "n": 29,
+      "where": "front matter: previewDate; What's changing; changes: November 24; Before rollout",
       "type": "record",
-      "claim": "The current preview target is December CY2026.",
+      "claim": "The roadmap preview target is December CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"December CY2026\"",
@@ -190,21 +344,21 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: targetDate; What's changing; Why it matters",
+      "n": 30,
+      "where": "front matter: targetDate; What's changing; Why it matters; Before rollout",
       "type": "record",
-      "claim": "The General Availability target is January CY2027, not a committed launch date.",
+      "claim": "The roadmap General Availability target is January CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"targetDate\": \"January CY2027\"",
+      "quote": "\"targetDate\": \"January CY2027\", \"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 31,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
-      "claim": "The record lists General Availability and Preview release phases.",
+      "claim": "The roadmap release phases are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -212,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 32,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
+      "claim": "The roadmap record lists Worldwide (Standard Multi-Tenant) only.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -223,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 33,
       "where": "front matter: platforms; Scope",
       "type": "record",
-      "claim": "The record lists the Web platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -234,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 34,
       "where": "Scope; Open questions",
       "type": "record",
-      "claim": "The record does not list US Government clouds, without establishing that the change is unavailable there.",
+      "claim": "The roadmap record does not list US Government clouds.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -245,186 +399,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-11-24T00:13:11.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-24T00:13:11\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The default state of the new connector authentication is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Rights Management connector certificate-based authentication default existing permissions renewal'; read roadmap and connector deployment and installation pages. No arrival default for this change is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "front matter: licensing.model and notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The licensing model is included in the subscription entitlement for the underlying Azure Rights Management service.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/azure-rights-management-learn-about",
-      "quote": "Use the Azure Rights Management service with Microsoft 365 subscriptions or subscriptions for Microsoft Purview Information Protection.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Learn says to use Azure Rights Management with Microsoft 365 subscriptions or subscriptions for Microsoft Purview Information Protection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/azure-rights-management-learn-about",
-      "quote": "Use the Azure Rights Management service with Microsoft 365 subscriptions or subscriptions for Microsoft Purview Information Protection.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No licence specific to the connector's certificate-based authentication is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Rights Management connector certificate-based authentication licensing price meter Azure Rights Management subscriptions'; read Azure Rights Management overview and searched Microsoft Purview service description. No feature-specific licence is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No price specific to the connector's certificate-based authentication is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Rights Management connector certificate-based authentication licensing price meter Azure Rights Management subscriptions'; read Azure Rights Management overview and searched Microsoft Purview service description. No feature-specific price is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to the connector's certificate-based authentication is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Rights Management connector certificate-based authentication licensing price meter Azure Rights Management subscriptions'; read Azure Rights Management overview and searched Microsoft Purview service description. No feature-specific meter is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The connector deployment page names no separate licence among its prerequisites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/information-protection/deploy-rms-connector",
-      "quote": "The protection service is activated; Directory synchronization between your on-premises Active Directory forests and Microsoft Entra ID; A minimum of two member computers on which to install the RMS connector; TLS version 1.2",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing; front matter: confidence; controls[1].note",
-      "type": "absence",
-      "claim": "Learn does not yet describe the planned connector-to-service certificate authentication change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'RMS connector certificate PowerShell authentication app registration'; read connector deployment and installation pages and AIPService module. No planned certificate-authentication setup is described; the documented HTTPS certificates serve a different purpose.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Today's installation requires an administrator to sign in.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/information-protection/install-configure-rms-connector",
-      "quote": "Select Sign In to sign in to your account. Make sure you enter credentials for an account that has sufficient privileges to configure the RMS connector.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Today's installation sets up security tokens for the connector.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/information-protection/install-configure-rms-connector",
-      "quote": "Azure RMS is also prepared for configuration by creating the following: ... A set of security tokens for the connector, which authorize operations with Azure RMS.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Today's connector security tokens are stored in the local registry.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/information-protection/install-configure-rms-connector",
-      "quote": "These tokens are downloaded from Azure RMS and installed on the local computer in the registry.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing; Security & identity",
-      "type": "behaviour",
-      "claim": "Today's connector creates an Entra service principal named Aadrm_S-1-7-0.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/rights-management-requirements",
-      "quote": "The service principal account in Microsoft Entra ID, Aadrm_S-1-7-0, that the connector creates.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What's changing; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "The on-premises connector supports Exchange Server.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/information-protection/deploy-rms-connector",
-      "quote": "The RMS connector supports the following on-premises servers: Exchange Server, SharePoint Server, and file servers that run Windows Server and use File Classification Infrastructure",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 35,
-      "where": "What's changing; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "The on-premises connector supports SharePoint Server.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/information-protection/deploy-rms-connector",
-      "quote": "The RMS connector supports the following on-premises servers: Exchange Server, SharePoint Server, and file servers that run Windows Server and use File Classification Infrastructure",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What's changing; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "The connector supports Windows file servers that use File Classification Infrastructure, abbreviated FCI.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/rights-management-requirements",
-      "quote": "The following on-premises servers are supported with the Azure Rights Management service when you use the Microsoft Rights Management connector: ... File servers that run Windows Server and use File Classification Infrastructure (FCI)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Why it matters; Data exposure; Cost and licensing",
+      "where": "Why it matters; Data exposure",
       "type": "behaviour",
-      "claim": "The connector is an on-premises relay between the supported servers and the cloud Azure Rights Management service.",
+      "claim": "The connector is a relay between on-premises servers and the cloud Rights Management service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/information-protection/deploy-rms-connector",
       "quote": "After you deploy the connector, it acts as a communications interface (a relay) between the on-premises servers and the cloud service",
@@ -432,43 +410,32 @@
       "fix": null
     },
     {
+      "n": 36,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The change's default state is unknown because Microsoft has not stated what happens to already-installed connectors.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Rights Management connector\" certificate authentication default existing connectors upgrade shared secret. Read roadmap record, deploy-rms-connector and install-configure-rms-connector; none states automatic migration, continued shared-secret operation or an existing-connector cutover.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No reviewed source states that existing connector behaviour changes before the January CY2027 target.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Rights Management connector\" certificate authentication default existing connectors upgrade shared secret. Read roadmap record and connector deployment/installation pages; no existing-installation change date or mandatory shared-secret retirement date was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 38,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "The connector's credential authorizes its operations against Azure RMS on behalf of the servers using it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/information-protection/install-configure-rms-connector",
-      "quote": "An empty table of servers that are authorized to use the connector to communicate with Azure RMS. ... A set of security tokens for the connector, which authorize operations with Azure RMS.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated the certificate migration behaviour or deadline for already-installed connectors.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Rights Management connector certificate-based authentication default existing permissions renewal'; read roadmap and connector deployment and installation pages. Existing-version update instructions do not cover this change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source states that existing connector behaviour changes before the January CY2027 target.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Rights Management connector certificate-based authentication default existing permissions renewal'; read roadmap and connector deployment and installation pages. The roadmap gives preview and GA targets but no automatic change or existing-connector enforcement date.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
       "where": "Data exposure; rationale: risk",
       "type": "role",
-      "claim": "Accounts specified for the Exchange Server role in the connector configuration receive the Azure RMS super user role.",
+      "claim": "Accounts specified for the Exchange Server role in connector configuration receive the Azure RMS super user role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/information-protection/install-configure-rms-connector",
       "quote": "All accounts that you specify for the Exchange Server role in the connector configuration are granted the super user role in Azure RMS",
@@ -476,43 +443,43 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 39,
       "where": "Data exposure",
       "type": "behaviour",
-      "claim": "Those Exchange accounts have access to all content for the RMS tenant.",
+      "claim": "That super user role gives those Exchange accounts access to all content for the RMS tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/information-protection/install-configure-rms-connector",
-      "quote": "All accounts that you specify for the Exchange Server role in the connector configuration are granted the super user role in Azure RMS, which gives them access to all content for this RMS tenant.",
+      "quote": "which gives them access to all content for this RMS tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 40,
       "where": "Data exposure",
-      "type": "record",
-      "claim": "The roadmap description does not say whether the existing Exchange super user privileges change.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The Microsoft Rights Management (RMS) connector is moving from shared-secret authentication to certificate-based authentication",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Security & identity; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not published the permissions needed by the new connector app registration.",
+      "claim": "The roadmap item does not state whether the Exchange super user privileges change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'RMS connector Entra permissions certificate'; read roadmap, connector deployment and installation pages and AIPService module. No new app permissions are specified; Entra Connect and Exchange Online results concern different products.",
+      "quote": "Searched: \"Rights Management connector\" certificate authentication permissions role administrator cmdlets portal. Read the entire roadmap description and install-configure-rms-connector; the record describes authentication changes but no Exchange privilege change.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 41,
+      "where": "Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published the permissions needed by the new RMS connector app registration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Rights Management connector\" certificate authentication permissions role administrator cmdlets portal. Read connector setup and Zero Trust Assessment permissions; the latter's Application.Read.All concerns its AIP assessment connector, not this on-premises RMS connector update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Security & identity",
-      "type": "behaviour",
-      "claim": "The account that installs and configures today's connector must not require MFA.",
+      "type": "applicability",
+      "claim": "Learn currently says the account that installs and configures the connector must not require MFA.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/rights-management-requirements",
       "quote": "If you deploy the connector or scanner, the following accounts mustn't require MFA: The account that installs and configures the connector.",
@@ -520,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 43,
       "where": "Security & identity",
-      "type": "behaviour",
-      "claim": "Today's Aadrm_S-1-7-0 service principal must not require MFA.",
+      "type": "applicability",
+      "claim": "Learn currently says the connector-created Aadrm_S-1-7-0 service principal must not require MFA.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/rights-management-requirements",
       "quote": "If you deploy the connector or scanner, the following accounts mustn't require MFA: ... The service principal account in Microsoft Entra ID, Aadrm_S-1-7-0, that the connector creates.",
@@ -531,18 +498,18 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 44,
       "where": "Autonomy & actions; rationale: impact",
       "type": "record",
-      "claim": "The roadmap describes authentication and administrator configuration, not new autonomous or end-user actions.",
+      "claim": "The roadmap describes an administrator authentication change and no new autonomous or end-user actions.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "administrators configure their own Microsoft Entra app registration and certificate, then use the new PowerShell module to configure the certificate for each workload (Connector, Exchange, SharePoint, and FCI).",
+      "quote": "With this update, administrators configure their own Microsoft Entra app registration and certificate, then use the new PowerShell module to configure the certificate for each workload (Connector, Exchange, SharePoint, and FCI).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 45,
       "where": "Change & support",
       "type": "behaviour",
       "claim": "Learn requires at least two connector computers for fault tolerance.",
@@ -553,32 +520,120 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Scope",
-      "type": "role",
-      "claim": "A tenant global administrator can sign in to install today's connector.",
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Learn says to use Azure Rights Management with Microsoft 365 subscriptions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/azure/information-protection/install-configure-rms-connector",
-      "quote": "You can use an account that has one of the following privileges: Global administrator for your tenant: An account that is a global administrator for your Microsoft 365 tenant or Microsoft Entra tenant.",
+      "source": "https://learn.microsoft.com/purview/azure-rights-management-learn-about",
+      "quote": "Use the Azure Rights Management service with Microsoft 365 subscriptions or subscriptions for Microsoft Purview Information Protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Learn also says to use Azure Rights Management with subscriptions for Microsoft Purview Information Protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/azure-rights-management-learn-about",
+      "quote": "Use the Azure Rights Management service with Microsoft 365 subscriptions or subscriptions for Microsoft Purview Information Protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included as a new authentication option inside the already-licensed Rights Management service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/azure-rights-management-learn-about",
+      "quote": "Use the Azure Rights Management service with Microsoft 365 subscriptions or subscriptions for Microsoft Purview Information Protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "The connector is part of Azure Rights Management's on-premises deployment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/azure-rights-management-learn-about",
+      "quote": "you can use the Azure Rights Management service with the following on-premises services when you deploy the Microsoft Rights Management connector: - Exchange Server - SharePoint Server - Windows Server running File Classification Infrastructure",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "Scope",
-      "type": "role",
-      "claim": "An Azure Rights Management global administrator can sign in to install today's connector.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The connector deployment page's prerequisites do not list a separate connector licence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/azure/information-protection/install-configure-rms-connector",
-      "quote": "You can use an account that has one of the following privileges: ... Azure Rights Management global administrator: An account in Microsoft Entra ID that has been assigned the Azure RMS global administrator role.",
+      "source": "https://learn.microsoft.com/azure/information-protection/deploy-rms-connector",
+      "quote": "The protection service is activated; Directory synchronization between your on-premises Active Directory forests and Microsoft Entra ID; A minimum of two member computers on which to install the RMS connector; TLS version 1.2",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No price specific to this connector certificate-authentication change is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Rights Management connector\" certificate authentication licensing price cost. Read roadmap record, deploy-rms-connector, rights-management-requirements and azure-rights-management-learn-about; no change-specific price was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to this connector certificate-authentication change is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Rights Management connector\" certificate authentication licensing price cost. Read roadmap record and connector deployment, Azure RMS requirements and Azure RMS overview pages; no change-specific consumption meter was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licence specific to certificate-based connector authentication is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Rights Management connector\" certificate authentication licensing price cost. Read deploy-rms-connector, rights-management-requirements and azure-rights-management-learn-about; only the surrounding service's subscription context was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope",
+      "type": "role",
+      "claim": "A tenant Global Administrator can sign in to install the current connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/information-protection/install-configure-rms-connector",
+      "quote": "Global administrator for your tenant: An account that is a global administrator for your Microsoft 365 tenant or Microsoft Entra tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope",
+      "type": "role",
+      "claim": "An Azure RMS global administrator can sign in to install the current connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/information-protection/install-configure-rms-connector",
+      "quote": "Azure Rights Management global administrator: An account in Microsoft Entra ID that has been assigned the Azure RMS global administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
       "where": "Scope; controls[0].note; Governance controls",
       "type": "role",
-      "claim": "An Azure Rights Management connector administrator can install and administer today's connector.",
+      "claim": "An Azure RMS connector administrator can sign in to install and administer the current connector.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/information-protection/install-configure-rms-connector",
       "quote": "Azure Rights Management connector administrator: An account in Microsoft Entra ID that has been granted rights to install and administer the RMS connector for your organization.",
@@ -586,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 57,
       "where": "Scope",
       "type": "role",
-      "claim": "If onboarding controls are configured, the installing account must be able to protect content.",
+      "claim": "When onboarding controls are configured, the installing account must also be allowed to protect content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/information-protection/install-configure-rms-connector",
       "quote": "If you have implemented onboarding controls, make sure that the account you specify is able to protect content.",
@@ -597,18 +652,18 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 58,
       "where": "Scope",
       "type": "role",
-      "claim": "When protection is restricted to a group, the installing account must belong to that permitted group.",
+      "claim": "If onboarding controls restrict protection to a group, the installing account must belong to that permitted group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/information-protection/install-configure-rms-connector",
-      "quote": "For example, if you restricted the ability to protect content to the \"IT department\" group, the account that you specify here must be a member of that group.",
+      "quote": "if you restricted the ability to protect content to the \"IT department\" group, the account that you specify here must be a member of that group.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 59,
       "where": "Scope",
       "type": "role",
       "claim": "Microsoft Entra Application Administrators can create and manage app registrations.",
@@ -619,10 +674,43 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 60,
+      "where": "controls[0].api; Governance controls; Before rollout",
+      "type": "command",
+      "claim": "Add-AipServiceRoleBasedAdministrator -EmailAddress <email address> -Role ConnectorAdministrator grants the current connector administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/aipservice/add-aipservicerolebasedadministrator",
+      "quote": "-EmailAddress: Specifies the email address of a user or group to have administrative rights for the protection service. ... -Role: ... the account is granted least privileges to configure and run the Rights Management (RMS) connector. ... ConnectorAdministrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[0].ui; Governance controls",
+      "type": "absence",
+      "claim": "The delegated connector administrator assignment has no documented management-portal configuration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Azure Rights Management delegated administration ConnectorAdministrator management portal admin UI. Read Add-AipServiceRoleBasedAdministrator, which explicitly requires PowerShell and rules out a management portal for configuring delegated administrative control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[1].ui/api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The planned certificate-authentication control has neither a documented admin UI nor a named command.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"RMS connector\" \"certificate\" \"authentication\" \"module\"; \"Rights Management connector\" certificate authentication permissions role administrator cmdlets portal. Read deployment, installation, server configuration and AIPService reference; no new configuration control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
       "where": "Scope",
       "type": "role",
-      "claim": "Microsoft Entra Application Administrators can manage application credentials.",
+      "claim": "Microsoft Entra Application Administrators can manage app registration credentials.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
       "quote": "This role grants the ability to manage application credentials. Users assigned this role can add credentials to an application, and use those credentials to impersonate the application's identity.",
@@ -630,59 +718,26 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Scope; controls[0].note; Governance controls; Open questions",
+      "n": 64,
+      "where": "Scope; Open questions",
       "type": "absence",
-      "claim": "The existing connector administrator delegation is documented, but its applicability to the new certificate PowerShell module is not.",
+      "claim": "Connector-specific authorization for the new certificate-configuration PowerShell module is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Rights Management connector administrator delegated administration management portal UI Add-AipServiceRoleBasedAdministrator certificate module authorization'; read its cmdlet reference, AIPService module and connector installation. No new module authorisation is specified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[0].ui; Governance controls",
-      "type": "absence",
-      "claim": "Delegated administration of the protection service has no management portal configuration surface.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/aipservice/add-aipservicerolebasedadministrator",
-      "quote": "You must use PowerShell to configure delegated administrative control for the protection service; you cannot do this configuration by using a management portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Add-AipServiceRoleBasedAdministrator -EmailAddress <email address> -Role ConnectorAdministrator assigns connector administration rights through the AIPService module.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/aipservice/add-aipservicerolebasedadministrator",
-      "quote": "Add-AipServiceRoleBasedAdministrator [-EmailAddress <String>] [-Role <Role>]; Accepted values: GlobalAdministrator, ConnectorAdministrator; the account is granted least privileges to configure and run the Rights Management (RMS) connector",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[1].ui and api; controls[1].note; Governance controls",
-      "type": "absence",
-      "claim": "Learn documents neither an admin UI nor a command to configure the planned certificate authentication for the connector and its workloads.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'RMS connector certificate PowerShell authentication app registration' and 'Rights Management connector certificate-based licensing pricing admin UI'; read connector installation, deployment and AIPService module. No setting or operation for the planned authentication is documented.",
+      "quote": "Searched: \"Rights Management connector\" certificate authentication permissions role administrator cmdlets portal. Read install-configure-rms-connector, Add-AipServiceRoleBasedAdministrator and Zero Trust Assessment permissions; no authorization requirements for the new RMS configuration module found.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-24T01:20:03.475Z",
+    "at": "2026-12-07T10:29:53.079Z",
     "summary": {
       "links": 7,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -693,33 +748,33 @@
       },
       {
         "url": "https://learn.microsoft.com/azure/information-protection/deploy-rms-connector",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/azure/information-protection/install-configure-rms-connector",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/rights-management-requirements",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/azure-rights-management-learn-about",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/aipservice/add-aipservicerolebasedadministrator",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -728,9 +783,9 @@
         "side": "api",
         "governs": "Who may sign in to install and administer the connector",
         "docs": "https://learn.microsoft.com/powershell/module/aipservice/add-aipservicerolebasedadministrator",
-        "reachable": true,
+        "reachable": false,
         "token": "Add-AipServiceRoleBasedAdministrator",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -746,6 +801,12 @@
       "date": "2026-11-21",
       "status": "verified",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

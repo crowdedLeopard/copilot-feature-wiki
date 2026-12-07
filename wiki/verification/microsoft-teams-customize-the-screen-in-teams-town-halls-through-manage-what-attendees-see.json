@@ -4,10 +4,10 @@
   "title": "Microsoft Teams: town hall producers customise layouts, backgrounds and name tags in Manage what attendees see",
   "status": "held",
   "date": "2026-12-07",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,19 +16,19 @@
     "reason": "failed",
     "since": "2026-12-07",
     "reasons": [
-      "1 blocking finding (claim 44)"
+      "1 blocking finding (claim 43)"
     ]
   },
   "counts": {
-    "claims": 67,
-    "confirmed": 65,
-    "unconfirmed": 1,
-    "contradicted": 1,
+    "claims": 69,
+    "confirmed": 66,
+    "unconfirmed": 0,
+    "contradicted": 3,
     "blocker": 1,
-    "major": 1,
-    "minor": 0
+    "major": 0,
+    "minor": 2
   },
-  "summary": "The paths, commands and roadmap details are supported. However, the briefing treats current entitlement as unpublished despite Microsoft's statement that advanced event licences provide the full event feature set, including customization. It also extends preview protection to screen customisations beyond the presenter and shared-content arrangements the documentation describes.",
+  "summary": "Hold: the licensing guidance treats Teams Premium as an alternative entitlement without distinguishing legacy subscriptions from newly purchased licences. Microsoft says new Teams Premium licences do not directly provide these event capabilities; legacy access lasts only until the subscription expires. The documented controls and roadmap facts otherwise check out.",
   "claims": [
     {
       "n": 1,
@@ -43,39 +43,6 @@
     },
     {
       "n": 2,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: clouds; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), not GCC, GCC High or DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: platforms; What's changing; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap platform list says Desktop, without separately naming Mac or web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is October CY2025.",
@@ -86,30 +53,52 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: previewDate",
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Desktop, not Mac or web separately.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "Scope; Open questions",
+      "type": "record",
+      "claim": "GCC, GCC High and DoD are not listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 2025-10-21T23:15:01.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2025-10-21T23:15:01\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: licensing.notes; What's changing; Cost and licensing; Scope; rationale: cost",
+      "where": "licensing.notes; What's changing; Cost and licensing; Scope; controls[4].note; rationale: cost",
       "type": "record",
       "claim": "The roadmap says the feature is available to organisers with a Teams Premium licence.",
       "status": "supported",
@@ -119,10 +108,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap description also mentions theme colours.",
+      "claim": "The roadmap description mentions theme colours.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Organizers and presenters can apply layouts, backgrounds, theme colors, and name tags",
@@ -130,10 +119,10 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "title; summary; What's changing; Why it matters; Scope; rationale: risk and impact",
+      "n": 9,
+      "where": "title; summary; What's changing; Risk assessment; Scope; rationales",
       "type": "behaviour",
-      "claim": "Town hall producers can customise the stage that attendees see with layouts, backgrounds and name tag colours.",
+      "claim": "Town hall producers can customise the attendee stage's layout, background and name tag colour.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
       "quote": "Customize the main stage for the attendees in your town hall event by choosing a layout, background, and name tag color.",
@@ -141,8 +130,8 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "summary; What's changing; Risk assessment: Security & identity; Scope; rationale: risk",
+      "n": 10,
+      "where": "summary; What's changing; Risk assessment; Scope; rationales",
       "type": "role",
       "claim": "Only people with control of production tools can customise the event screen.",
       "status": "supported",
@@ -152,10 +141,21 @@
       "fix": null
     },
     {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Teams displays up to seven presenters at a time, depending on the view.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
+      "quote": "Depending on the view, Teams displays up to seven presenters at a time.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 12,
       "where": "What's changing; Why it matters; Governance guidance",
       "type": "admin-path",
-      "claim": "The event window has a Customize screen option.",
+      "claim": "The town hall event window has a Customize screen option.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
       "quote": "To customize your town hall screen, select Customize screen in the event window.",
@@ -164,9 +164,9 @@
     },
     {
       "n": 13,
-      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: impact",
+      "where": "What's changing; Risk assessment; rationale: impact",
       "type": "behaviour",
-      "claim": "Screen customisations apply automatically when a producer selects them.",
+      "claim": "A screen customisation is applied automatically when a producer selects it.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
       "quote": "When you select a customization, the changes will be applied automatically.",
@@ -175,20 +175,9 @@
     },
     {
       "n": 14,
-      "where": "What's changing",
+      "where": "What's changing; Governance guidance",
       "type": "behaviour",
-      "claim": "Depending on the view, Teams shows up to seven presenters at a time.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
-      "quote": "Depending on the view, Teams displays up to seven presenters at a time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Last updated by identifies the person who most recently changed the live screen.",
+      "claim": "Last updated by identifies who most recently changed the live event screen.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
       "quote": "Last updated by shows who most recently made a change to the live event screen.",
@@ -196,7 +185,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "What's changing: Speaker layouts",
       "type": "behaviour",
       "claim": "Classic shows the presenter's full camera view.",
@@ -207,7 +196,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 16,
       "where": "What's changing: Speaker layouts",
       "type": "behaviour",
       "claim": "Panelist shows the presenter without their video background.",
@@ -218,10 +207,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 17,
       "where": "What's changing: Speaker layouts",
       "type": "behaviour",
-      "claim": "Dynamic arranges presenter videos dynamically as presenters are added.",
+      "claim": "Dynamic arranges presenter videos as presenters are added.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
       "quote": "Dynamic: Arranges presenter videos dynamically as presenters are added.",
@@ -229,10 +218,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 18,
       "where": "What's changing: Content layouts",
       "type": "behaviour",
-      "claim": "Speaker focus is an available content layout.",
+      "claim": "Speaker focus is a content layout option.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
       "quote": "Speaker focus: Emphasizes the presenters rather than the shared content.",
@@ -240,10 +229,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 19,
       "where": "What's changing: Content layouts",
       "type": "behaviour",
-      "claim": "Content focus is an available content layout.",
+      "claim": "Content focus is a content layout option.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
       "quote": "Content focus: Makes the shared content larger than the presenters.",
@@ -251,10 +240,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 20,
       "where": "What's changing: Content layouts",
       "type": "behaviour",
-      "claim": "Content only is an available content layout.",
+      "claim": "Content only is a content layout option.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
       "quote": "Content only: Shows only the shared content.",
@@ -262,10 +251,21 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 21,
       "where": "What's changing: Backgrounds",
       "type": "behaviour",
-      "claim": "Producers can choose a Microsoft background.",
+      "claim": "A producer can choose a Microsoft background.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
+      "quote": "Choose a Microsoft background, an available background provided by your organization, or upload your own.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing: Backgrounds; Open questions",
+      "type": "behaviour",
+      "claim": "A producer can choose an available organisation-provided background.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
       "quote": "Choose a Microsoft background, an available background provided by your organization, or upload your own.",
@@ -274,9 +274,9 @@
     },
     {
       "n": 23,
-      "where": "What's changing: Backgrounds; Open questions",
+      "where": "What's changing: Backgrounds; Why it matters; Risk assessment; rationales",
       "type": "behaviour",
-      "claim": "Producers can choose an available background provided by their organisation.",
+      "claim": "A producer can upload their own town hall background.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
       "quote": "Choose a Microsoft background, an available background provided by your organization, or upload your own.",
@@ -285,20 +285,9 @@
     },
     {
       "n": 24,
-      "where": "What's changing: Backgrounds; Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Producers can upload their own background for the town hall stage shown to attendees.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
-      "quote": "Customize the main stage for the attendees in your town hall event by choosing a layout, background, and name tag color. ... Choose a Microsoft background, an available background provided by your organization, or upload your own.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
       "where": "What's changing: Backgrounds",
       "type": "behaviour",
-      "claim": "Producers can choose to use no background.",
+      "claim": "A producer can choose no background.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
       "quote": "You can also choose to use no background.",
@@ -306,7 +295,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 25,
       "where": "What's changing: Name tags",
       "type": "behaviour",
       "claim": "Name tags can be turned on or off.",
@@ -317,18 +306,425 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 26,
       "where": "What's changing: Name tags",
       "type": "behaviour",
       "claim": "A custom name tag colour can be chosen from a colour wheel.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
-      "quote": "Turn name tags on or off, or choose a custom name tag color. Choose from the color wheel to match your preferred color choice.",
+      "quote": "Choose from the color wheel to match your preferred color choice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0]; summary; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No dedicated admin UI or automation switch for town hall screen customisation is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams town hall Customize screen admin policy disable customization Manage what attendees see PowerShell. Read Plan for Teams events (Manage what attendees see: No control.), set-up-events and Set-CsTeamsEventsPolicy syntax; no dedicated screen-customisation switch.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
+      "where": "Why it matters; Risk assessment; Scope; rationale: risk",
+      "type": "role",
+      "claim": "Organisers choose which organisers, co-organisers or presenters control production tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "Organizers can choose specific organizers, co-organizers, or presenters who can control production tools can start the event, manage what attendees see, and end the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Plan for Teams events lists no admin control over who has control of production tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "| Who has control of production tools | No control. | Organizers can choose specific organizers, co-organizers, or presenters",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Risk assessment; Scope; rationales",
+      "type": "behaviour",
+      "claim": "The selected town hall background is part of the stage shown to attendees.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
+      "quote": "Customize the main stage for the attendees in your town hall event by choosing a layout, background, and name tag color.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].note; Why it matters; Risk assessment",
+      "type": "default",
+      "claim": "Who can attend events optimized for a large audience defaults to Everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "By default, both settings are set to Everyone. When users with this policy create events with up to 1,000 attendees or events optimized for large audiences, any user can attend.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment; controls[2].governs; Governance guidance",
+      "type": "applicability",
+      "claim": "The events attendance policy governs whether people outside the organisation can attend these town halls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Controls who can attend events optimized for large audiences (such as town halls) created by organizers with this policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated the storage location or retention of backgrounds uploaded through town hall screen customisation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams town hall screen background upload storage retention Customize screen. Read Manage what attendees see, custom-meeting-backgrounds and search results. The documented local video-background Uploads folder does not identify town hall stage-background storage or retention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The support article says Firefox and Safari attendees get the standard Teams meeting experience rather than presenter view.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
+      "quote": "Firefox and Safari aren't currently supported. Attendees joining from these browsers can only view the standard Teams meeting experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Teams Premium is an add-on licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+      "quote": "Microsoft Teams Premium is a Teams add-on license that allows organizations with Microsoft 365 subscriptions to enhance their Teams experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Teams Premium is licensed on a per-user subscription basis.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+      "quote": "Teams Premium is licensed on a per-user subscription basis",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams Premium users need both Teams and Teams Premium licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+      "quote": "Users must have both a Teams license and a Teams Premium license for Teams and Teams Premium features to work properly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "From April 1, 2026, Teams Premium continues to offer branding and personalisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+      "quote": "As of April 1, 2026 ... Teams Premium continues to offer advanced meeting protection, advanced communication (like the Queues app), branding and personalization, and intelligence capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "licensing.notes; Why it matters; Cost and licensing; controls[4].note; rationale: cost",
+      "type": "licensing",
+      "claim": "The events licensing overview lists Manage what attendees see as an advanced event feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Organizers with a license in the Advanced event features category have all foundational event capabilities plus the following advanced event features. ... Manage what attendees see",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Advanced event features include Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "| Enterprise | Not applicable | Office 365 E1, E3, E5Microsoft 365 E3, E5, E7 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "licensing.notes; Why it matters; Cost and licensing",
+      "type": "date",
+      "claim": "Microsoft moved event features previously in Teams Premium to Teams Enterprise in April 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "As part of the April 2026 licensing changes, event features that were previously part of Teams Premium moved to Teams Enterprise.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Advanced event features licences provide the full Teams events feature set, including customisation and production controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "These licenses provide the full Teams events feature set. They include the foundational capabilities plus advanced features such as event workflows, customization, production controls, monitoring, insights, and higher engagement event capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.model and notes; Governance guidance: Before rollout; Cost and licensing",
+      "type": "licensing",
+      "claim": "The mixed entitlement guidance treats holding Teams Premium or an advanced event features licence as sufficient, without qualifying Teams Premium by purchase date and expiry.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Teams Premium licenses purchased after April 2026 don't directly provide access to these capabilities. ... Customers who purchased Teams Premium licenses before April 1, 2026 will continue to have access ... until they expire.",
+      "severity": "blocker",
+      "fix": "Keep the roadmap's attributed Teams Premium statement and the mixed model, but add to licensing.notes and Cost and licensing: 'Teams Premium licences purchased before April 1, 2026 retain their previously included features only until they expire; newly purchased Teams Premium licences do not directly provide these event capabilities.' Replace the first Before rollout bullet with 'List town hall organisers and check their advanced event features licences, including any unexpired legacy Teams Premium subscriptions purchased before April 1, 2026, in Microsoft 365 admin center (Billing > Licenses).' Cite https://learn.microsoft.com/microsoftteams/events-licensing."
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Organisation backgrounds; controls[3].governs",
+      "type": "licensing",
+      "claim": "Organisation-uploaded meeting backgrounds are available to Teams Premium users assigned the background policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds",
+      "quote": "Only you and Teams Premium licensed users that you assign this custom background policy to can use custom meeting backgrounds during meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "licensing",
+      "claim": "Managing Teams Premium features requires at least one user with an active Teams Premium licence in the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+      "quote": "For admins to be able to manage Teams Premium features, their tenant needs at least one user with an active Teams Premium license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Prerequisite; controls[1].governs",
+      "type": "default",
+      "claim": "Events optimized for a large audience defaults to On.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Events optimized for a large audience ... On/Enabled(Default) ... Create events optimized for large audiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls; controls[1].note",
+      "type": "applicability",
+      "claim": "Turning the town hall creation setting Off prevents already scheduled events from being run or started.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To prevent organizers with this policy from creating events optimized for large audiences ... If you change the value to Off after a user schedules an event, they can't run or start the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Set-CsTeamsEventsPolicy reference marks the policy as still in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+      "quote": "Note that this policy is currently still in preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Town hall creation is controlled at Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "go to Meetings > Events policies. ... Select an existing policy or create a new one. ... turn the Events optimized for a large audience toggle On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents town hall creation for users with that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Town hall attendance is controlled at Teams admin center > Meetings > Events policies > policy > Who can attend events optimized for a large audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "go to Meetings > Events policies. ... Select an existing policy or create a new one. ... in the Who can attend events optimized for a large audience dropdown list, select one of the following",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests restricts town hall attendees to the organisation and guests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To only allow users in your organization and guests to attend events optimized for large audiences ... Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[3].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The organisation meeting-background setting is at Teams admin center > Meetings > Customization policies > policy > Meeting backgrounds > Use background images from my organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds",
+      "quote": "Select Meetings ... select Customization Policies to select an existing policy ... navigate to the Meeting Backgrounds section. ... Toggle the Use background images from my organization setting",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingBrandingPolicy -Identity <policy name> -EnableMeetingBackgroundImages $false disables custom meeting backgrounds in that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingbrandingpolicy",
+      "quote": "-EnableMeetingBackgroundImages: Enables custom meeting backgrounds. Type: Boolean. ... -Identity: Identity of meeting branding policy that will be updated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[4].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Licences can be assigned at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page. Select a product. On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the specified licence to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[3].note; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingBrandingPolicy cannot upload images; its reference directs image uploads to the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingbrandingpolicy",
+      "quote": "However, it cannot be used to upload the images. If you want to upload the images, you should use Teams Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[3].note; Governance controls",
+      "type": "applicability",
+      "claim": "The custom meeting backgrounds control is documented for presenters' video feeds in town halls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "Can upload images for organizers, co-organizers, and presenters with a Teams Premium license in your organization to display in the background of their video feed during meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[3].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly connected the town hall stage-background list to customization-policy video backgrounds.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams town hall Customize screen background organization customization policy uploaded images stored retention. Read Manage what attendees see, custom-meeting-backgrounds and Plan for Teams events; no explicit stage-background policy mapping.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Screen customisation is user-opt-in: licensed producers can choose customisations without a dedicated admin enablement switch.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
+      "quote": "When you select a customization, the changes will be applied automatically. Searched: Teams town hall Customize screen admin policy disable customization Manage what attendees see PowerShell; read Plan for Teams events and Set-CsTeamsEventsPolicy; no dedicated enablement switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "front matter: action",
+      "type": "consistency",
+      "claim": "The prepare action rating conflicts with the standard's review rating for an optional capability chosen by a producer.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "action: prepare; defaultState: user-opt-in; 'The customisations are applied only when a producer selects them.' The standard defines review for an optional capability that changes nothing until chosen.",
+      "severity": "minor",
+      "fix": "Set action to 'review': the documented screen customisations are optional, and no supplied notice sets an administrator deadline."
+    },
+    {
+      "n": 62,
+      "where": "Governance guidance: At rollout",
+      "type": "consistency",
+      "claim": "The checklist recommends setting On with preview, but the controls table has no row for this event-level setting.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "'Recommend On with preview for high-profile events'; controls cover the admin-switch absence, event creation, attendance, video backgrounds and licence assignment, but not the preview setting.",
+      "severity": "minor",
+      "fix": "Remove the At rollout bullet recommending On with preview, which has no corresponding control row. Its supported description in What's changing can remain."
+    },
+    {
+      "n": 63,
+      "where": "licensing.notes",
+      "type": "absence",
+      "claim": "The events licensing overview does not list screen customisations separately.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams town hall Customize screen screen customizations layouts backgrounds name tags events licensing Teams Premium. Read events-licensing feature tables, Premium licensing and Manage what attendees see; no separate screen-customisation row in the events licensing overview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
       "where": "What's changing",
       "type": "default",
       "claim": "Manage what attendees see is On by default in town halls.",
@@ -339,437 +735,63 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 65,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The town hall's Manage what attendees see setting offers Off, On and On with preview.",
+      "claim": "Organisers can select Off to turn Manage what attendees see off.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
-      "quote": "Under Manage what attendees see, choose: ... Off to turn this setting off completely. ... On (default) ... On with preview",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "On with preview lets production-tool operators queue presenter and shared-content arrangements before sending them live.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
-      "quote": "Use Preview to arrange presenter videos and shared content without showing attendees each change as you make it. ... When the preview is ready, select Send live.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Using On with preview also prevents the new layout, background and name tag customisations from going live immediately.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Teams town hall preview customization layout background name tags Send live'; read Manage what attendees see and Control town hall production tools. Preview documents presenter videos and shared content, not deferred Customize screen selections.",
-      "severity": "major",
-      "fix": "Replace the Change & support bullet with 'Producers get new layout, background and name tag controls; brief them before high-profile events, since screen customisations apply automatically when selected.' Replace the preview recommendation with 'Recommend On with preview for high-profile events so producers can check presenter and shared-content arrangements before sending them live.'"
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Change & support",
-      "type": "availability",
-      "claim": "For presenter view, Firefox and Safari attendees receive only the standard Teams meeting experience.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
-      "quote": "Firefox and Safari aren't currently supported. Attendees joining from these browsers can only view the standard Teams meeting experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Security & identity; Scope; rationale: risk",
-      "type": "role",
-      "claim": "Organisers choose which organisers, co-organisers or presenters control production tools.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
-      "quote": "Organizers can choose specific organizers, co-organizers, or presenters who can control production tools can start the event, manage what attendees see, and end the event.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Why it matters; Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "Plan for Teams events lists no admin control over who has control of production tools.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
-      "quote": "Who has control of production tools | No control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[0]; summary; Why it matters; Governance controls",
-      "type": "absence",
-      "claim": "No separate admin UI switch or API control for town hall screen customisation is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams town hall \"Customize screen\" \"policy\"' and '\"Set-CsTeamsEventsPolicy\" \"layout\" \"background\"'; read Plan for Teams events (No control), Set-CsTeamsEventsPolicy syntax and Manage what attendees see. No separate screen-customisation switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "front matter: defaultState; Why it matters; What's changing; rationale: impact",
-      "type": "default",
-      "claim": "Screen customisation is user-opt-in: producers choose whether to use the available customisations.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
-      "quote": "To customize your town hall screen, select Customize screen in the event window. When you select a customization, the changes will be applied automatically.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated where producer-uploaded town hall stage backgrounds are stored.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams \"town hall\" \"background\" \"stored\"' and 'Teams town hall screen customization backgrounds uploaded storage retention organization background customization policy'; read Manage what attendees see and custom meeting backgrounds. No stage-image storage passage found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "front matter: licensing.notes; controls[4].note; Why it matters; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The events licensing overview lists Manage what attendees see among advanced event features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "Organizers with a license in the Advanced event features category have all foundational event capabilities plus the following advanced event features. ... Manage what attendees see",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Advanced event feature licences include Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "Enterprise | Not applicable | Office 365 E1, E3, E5Microsoft 365 E3, E5, E7",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: licensing.notes; Why it matters; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft moved event features previously included in Teams Premium to Teams Enterprise in April 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "As part of the April 2026 licensing changes, event features that were previously part of Teams Premium moved to Teams Enterprise.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Teams Premium continues to offer branding and personalisation after the April 1, 2026 licensing change.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Teams Premium continues to offer advanced meeting protection, advanced communication (like the Queues app), branding and personalization, and intelligence capabilities.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Teams Premium is a per-user subscription add-on.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Microsoft Teams Premium is a Teams add-on license ... Teams Premium is licensed on a per-user subscription basis",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Teams Premium features require both a Teams licence and a Teams Premium licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Users must have both a Teams license and a Teams Premium license for Teams and Teams Premium features to work properly.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing; Open questions; Governance guidance: After rollout",
-      "type": "absence",
-      "claim": "Because layouts, backgrounds and name tags are not listed separately, their entitlement after April 2026 is not yet published.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "These licenses provide the full Teams events feature set. They include the foundational capabilities plus advanced features such as event workflows, customization, production controls, monitoring, insights, and higher engagement event capacity.",
-      "severity": "blocker",
-      "fix": "Replace the final sentence of the events-licensing paragraph with 'The roadmap names Teams Premium, while the current events licensing overview says Advanced event features licences provide the full Teams events feature set, including customization and production controls, and lists Manage what attendees see in that category.' Remove the open question asking whether entitlement is published and remove 'for a statement on which licence covers the screen customisations' from the after-rollout checklist. Do not infer an unpublished entitlement solely because the component options lack separate table rows."
-    },
-    {
-      "n": 45,
-      "where": "front matter: licensing.model and licensing.notes",
-      "type": "licensing",
-      "claim": "The mixed licensing description reflects the roadmap's Premium entitlement alongside current suite-based and legacy-Premium event entitlements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "Enterprise | Not applicable | Office 365 E1, E3, E5Microsoft 365 E3, E5, E7 ... Other | Microsoft Teams ExploratoryMicrosoft Teams TrialMicrosoft Teams Essentials | Teams Premium Legacy",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The medium cost rating is based on the roadmap's organiser-level Teams Premium requirement.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This feature is available to organizers with a Teams Premium license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[3]; Cost and licensing: Organisation backgrounds",
-      "type": "licensing",
-      "claim": "Organisation-uploaded custom meeting backgrounds are available to Teams Premium users assigned the custom background policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds",
-      "quote": "Only you and Teams Premium licensed users that you assign this custom background policy to can use custom meeting backgrounds during meetings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[3].note; Governance controls",
-      "type": "applicability",
-      "claim": "The custom meeting backgrounds documentation describes backgrounds for presenters' video feeds.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
-      "quote": "Can upload images for organizers, co-organizers, and presenters with a Teams Premium license in your organization to display in the background of their video feed during meetings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[3].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not state whether the town hall stage-background list draws on custom meeting background policy images.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams town hall screen customization backgrounds uploaded storage retention organization background customization policy'; read Manage what attendees see, custom meeting backgrounds and Plan for Teams events. Stage backgrounds and video-feed backgrounds are not explicitly connected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[3].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The branding-policy cmdlet cannot upload images; image upload uses the Teams admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingbrandingpolicy",
-      "quote": "However, it cannot be used to upload the images. If you want to upload the images, you should use Teams Admin Center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Governance controls",
-      "type": "licensing",
-      "claim": "A tenant needs at least one user with an active Teams Premium licence for admins to manage Teams Premium features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "For admins to be able to manage Teams Premium features, their tenant needs at least one user with an active Teams Premium license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "The creation toggle is at Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "go to Meetings > Events policies. ... Select an existing policy or create a new one. ... turn the Events optimized for a large audience toggle On or Off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[1].api; controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents users with that policy creating large-audience events.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command: ... Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Scope: Prerequisite",
-      "type": "default",
-      "claim": "The organiser's policy must allow large-audience events to create them.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "Events optimized for a large audience ... Controls whether users with this policy can create events optimized for large audiences, such as town halls. ... On/Enabled(Default)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Turning event creation Off after an event is scheduled prevents the organiser running or starting it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "If you change the value to Off after a user schedules an event, they can't run or start the event.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[1].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The Set-CsTeamsEventsPolicy reference labels the policy as still in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
-      "quote": "This cmdlet allows you to configure options for customizing Teams events experiences. Note that this policy is currently still in preview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[2].ui; Governance controls table; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Attendee access is at Teams admin center > Meetings > Events policies > policy > Who can attend events optimized for a large audience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "go to Meetings > Events policies. ... Select an existing policy or create a new one. ... in the Who can attend events optimized for a large audience dropdown list, select one of the following",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests restricts access to organisation users and guests.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "To only allow users in your organization and guests to attend events optimized for large audiences created by organizers with this policy, run the following command: ... -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[2].note; Why it matters; Risk assessment: Data exposure",
-      "type": "default",
-      "claim": "The attendee-access policy setting defaults to Everyone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "By default, both settings are set to Everyone.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Everyone permits an audience that includes people outside the organisation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
-      "quote": "Everyone: Anyone with the join link may enter or register for the event.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[3].ui; Governance controls table; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Custom backgrounds are controlled at Teams admin center > Meetings > Customization policies > policy > Meeting backgrounds > Use background images from my organization.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds",
-      "quote": "Select Meetings ... select Customization Policies to select an existing policy ... Within your chosen policy, navigate to the Meeting Backgrounds section. ... Toggle the Use background images from my organization setting",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[3].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingBrandingPolicy -Identity <policy name> -EnableMeetingBackgroundImages $false disables custom meeting background images in that policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingbrandingpolicy",
-      "quote": "[-EnableMeetingBackgroundImages <Boolean>] [-Identity] <String> ... -EnableMeetingBackgroundImages: Enables custom meeting backgrounds. ... -Identity: Identity of meeting branding policy that will be updated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "controls[4].ui; Governance controls table; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Licence assignment is at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Billing > Licenses page. ... Select a product. ... On the product details page, select Assign licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[4].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence to a user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. ... Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "A town hall's attendee audience can number in the thousands.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
-      "quote": "Host events for up to 10,000 attendees in a view-only experience, with Q&A.",
+      "quote": "Under Manage what attendees see, choose: Off to turn this setting off completely.",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "The events licensing overview does not list layouts, backgrounds or name tags as separate feature entries.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "On is an available Manage what attendees see option.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams \"Manage what attendees see\" \"name tags\" license'; read Teams events licensing overview in full. Its advanced table lists Manage what attendees see without separate layout, background or name tag entries.",
+      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
+      "quote": "On (default) to bring presenters on and off screen during the event. Attendees will see changes made in the Manage screen pane live.",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "Scope: Prerequisite",
-      "type": "default",
-      "claim": "The events policy's Events optimized for a large audience setting is On by default.",
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "On with preview lets producers queue and check presenter and shared-content arrangements before sending them live.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
+      "quote": "Use Preview to arrange presenter videos and shared content without showing attendees each change as you make it. ... Review the presenters and shared content in Preview before sending the arrangement live.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Only people with control of production tools can manage the preview attendee view.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
+      "quote": "Only people with control of production tools can manage what attendees see with preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Scope: Prerequisite; controls[1].governs; Why it matters",
+      "type": "applicability",
+      "claim": "The organiser's events policy must allow Events optimized for a large audience for town hall creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "Events optimized for a large audience setting ... On/Enabled(Default)",
+      "quote": "Events optimized for a large audience (On,Off) ... Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T07:48:36.422Z",
+    "at": "2026-12-07T10:29:45.391Z",
     "summary": {
       "links": 11,
       "unreachable": 0,
@@ -930,5 +952,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-07",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

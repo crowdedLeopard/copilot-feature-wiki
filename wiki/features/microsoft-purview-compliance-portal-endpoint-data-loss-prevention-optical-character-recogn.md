@@ -109,15 +109,17 @@ changes:
     note: "Corrected the Teams file-size limit (20 MB, against 50 MB for Windows and macOS endpoints) and added the Azure owner or contributor rights needed to set up pay-as-you-go billing."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 84
+  claims: 80
+  confirmed: 79
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -228,11 +230,11 @@ cost: Variable. OCR is billed pay-as-you-go through an Azure subscription; Learn
 impact: Medium. Users of onboarded Macs notice only where an existing DLP policy matches text in an image; compliance admins configure OCR for the tenant and a Global or SharePoint admin with owner or contributor rights to the Azure subscription sets up billing.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; rendered controls table / admin-path: Tenant OCR configuration is in Microsoft Purview portal > Settings > Optical character recognition (OCR). | Found: Select Settings. Select Optical character recognition (OCR) to enter your OCR configuration settings. Select the locations where you want to scan images. Select the groups that you want included or excluded from OCR scans. | Fix: Keep the documented path; add to controls[0].note: 'On this page, select the locations to scan and the groups to include or exclude.' The path currently stops on the correct configuration page. | Source: https://learn.microsoft.com/purview/ocr-learn-about
-- [supported, minor] controls[3].ui; rendered controls table / admin-path: Configuration, policy sync and device attributes are accessible through Settings > Device onboarding > Devices. | Found: Sign in to the Microsoft Purview portal > Settings (gear icon in the upper right corner) > Device onboarding > Devices. Select a device to open the details pane for more information on the specific device attributes under Device details. | Fix: Add to controls[3].note: 'Select a device to open its details pane; specific attributes are under Device details.' The printed path stops on the correct device-list page. | Source: https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync
-- [supported, minor] Governance guidance: Before rollout, cost estimator / admin-path: The OCR estimator is reached from Microsoft Purview portal > Settings > Optical character recognition (OCR). | Found: Select Settings. Select Optical character recognition (OCR). Under Estimate the cost of an OCR scan for free, select Try for free. | Fix: Replace the parenthesised route with 'Settings > Optical character recognition (OCR) > Estimate the cost of an OCR scan for free > Try for free'. The existing route stops on the correct page. | Source: https://learn.microsoft.com/purview/ocr-cost-estimator
-- [contradicted, minor] Governance guidance; Governance controls / consistency: Some governance checklist controls have no corresponding controls-table row. | Found: Before rollout: confirm billing; use the OCR cost estimator; check proxy and firewall rules. At rollout: review existing DLP rules. After rollout: watch the OCR meter in Cost Management. The table covers OCR scope, bandwidth, path exclusions and device monitoring. | Fix: The checklist's billing, cost-estimator, network-rule, existing-DLP-rule and Cost Management checks have no corresponding rows. Remove those checklist bullets to bring the checklist into agreement with the existing table; retain their documented facts in the prose.
+- [supported, minor] controls[0].ui; rendered Governance controls / admin-path: The tenant OCR configuration page is in Microsoft Purview portal > Settings > Optical character recognition (OCR). | Found: Select Settings. Select Optical character recognition (OCR) to enter your OCR configuration settings. Select the locations where you want to scan images. Select the groups that you want included or excluded from OCR scans. | Fix: Keep the path, which reaches the correct configuration page. Add to controls[0].note: 'On this page, select the locations to scan and the groups to include or exclude.' | Source: https://learn.microsoft.com/purview/ocr-learn-about
+- [supported, minor] controls[3].ui; rendered Governance controls / admin-path: Device configuration, sync status and attributes can be reached through Purview > Settings > Device onboarding > Devices. | Found: Sign in to the Microsoft Purview portal > Settings (gear icon in the upper right corner) > Device onboarding > Devices. ... Select a device to open the details pane for more information on the specific device attributes under Device details. | Fix: Keep the path, which reaches the correct device-list page. Add to controls[3].note: 'Select a device to open its details pane; specific attributes are under Device details.' | Source: https://learn.microsoft.com/purview/dlp-edlp-tshoot-sync
+- [supported, minor] Governance guidance: Before rollout, cost estimator / admin-path: The OCR estimator is reached from Purview > Settings > Optical character recognition (OCR). | Found: Select Settings. Select Optical character recognition (OCR). Under Estimate the cost of an OCR scan for free, select Try for free. | Fix: Replace the parenthesised route with 'Settings > Optical character recognition (OCR) > Estimate the cost of an OCR scan for free > Try for free'. | Source: https://learn.microsoft.com/purview/ocr-cost-estimator
+- [contradicted, minor] Governance guidance; Governance controls / consistency: The governance checklist names some controls that have no corresponding controls-table row. | Found: Checklist: confirm billing; use the OCR cost estimator; check proxy and firewall rules; review existing DLP rules; watch the OCR meter in Cost Management. Table: OCR scope, bandwidth, path exclusions and device monitoring. | Fix: Remove the checklist bullets for billing confirmation, the cost estimator, proxy/firewall checks, existing-DLP-rule review and Cost Management monitoring to align the checklist with the existing controls table; retain their documented facts in the prose.
 -->

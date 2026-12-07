@@ -82,19 +82,23 @@ changes:
     note: "New briefing: Interpreter in 1:1 Teams VoIP calls, its calling-policy PowerShell switches and the Microsoft Copilot licence it needs."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected the open question on where call audio is processed: it now says only that the Interpreter admin page names no processing region, and no longer says Learn is silent on the EU Data Boundary."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 66
+  confirmed: 65
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "3938c3de6a4eba72b9dfa12fb82d330d"
+  attempts: 0
+  hash: "ef071bfe4a99cf795a3474f86e323f22"
 ---
 
 ## What's changing
@@ -186,7 +190,7 @@ Learn says PowerShell must be used to manage Interpreter for the whole organisat
 - In a 1:1 call, does the other party need a Microsoft Copilot licence to hear the interpretation, or only the user who turns it on? Watch the Interpreter admin page.
 - Does Interpreter in calls cover 1:1 calls with external (federated) or guest users, and group calls? Learn lists only 1:1 Teams-to-Teams VoIP calls.
 - What can an administrator do about voice simulation in calls, given the calling-policy reference lists only Disabled and Enabled and no option to hide it?
-- Where is call audio processed for interpretation, and does it fall under the EU Data Boundary? Learn does not say.
+- Where is call audio processed for interpretation? The Interpreter admin page does not specify a processing region.
 
 <!-- rationale
 risk: Medium. Interpreter processes speech in the cloud and users can have Interpreter simulate their voice; the documented controls are calling-policy parameters set in PowerShell, one of which the cmdlet reference marks as not yet released.
@@ -194,11 +198,10 @@ cost: None. Microsoft Learn says Interpreter is available as part of the Microso
 impact: Medium. Users with a Microsoft Copilot licence notice it in 1:1 Teams VoIP calls; 1:1 PSTN calls are not supported.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: last bullet / absence: Learn does not say whether Interpreter call audio falls under the EU Data Boundary. | Found: Microsoft 365 customers with a sign-up location in a country or region in the EU or EFTA are in scope for the EU Data Boundary. Customer Data — All data, including text, sound, video, image files, and software | Fix: Narrow the last Open questions bullet to: 'Where is call audio processed for interpretation? The Interpreter admin page does not specify a processing region.' Remove the assertion that Learn says nothing about EU Data Boundary applicability: Microsoft publishes the general Microsoft 365 customer-data scope, excluding Multi-Geo customers and allowing documented transfer exceptions, at https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-eu-data-boundary. | Source: https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-eu-data-boundary
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity; Governance controls / command: For meetings, Set-CsTeamsMeetingPolicy -VoiceSimulationInInterpreter VoiceSimulationDisabled hides the voice-simulation option. | Found: VoiceSimulationDisabled: Hides the Simulate my voice option in Interpreter settings so users can't select voice simulation. | Fix: After the meeting-policy value comparison, add: 'The Set-CsTeamsMeetingPolicy reference lists only Disabled and Enabled as possible values, unlike the Interpreter admin page, which also documents VoiceSimulationDisabled.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy in sources. Do not remove the command supported by the Interpreter admin page. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] Governance controls: meeting-policy default / default: The Interpreter admin page gives Enabled as the meeting-policy voice-simulation default. | Found: By default, this parameter is set to enabled. | Fix: After the meeting-policy default comparison, add: 'The Set-CsTeamsMeetingPolicy reference instead lists Disabled as the default, so the two Microsoft pages disagree on the meeting-policy default.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy in sources. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] What's changing; Scope: Languages / availability: Learn lists Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish. | Found: Interpreter supports the following languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish. | Fix: After the language list, add: 'The Teams admin release notes for May 20, 2026 also report Traditional Chinese support, which the Interpreter admin page's language list does not separately name.' Cite https://learn.microsoft.com/officeupdates/teams-admin#may-20-2026; its entry says 'Traditional Chinese is now officially supported.' | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] Governance controls / default: The Interpreter admin page gives the meeting-policy VoiceSimulationInInterpreter parameter a default of Enabled. | Found: The org-wide **`-VoiceSimulationInInterpreter`** parameter controls whether users can select voice simulation ... **By default, this parameter is set to enabled.** | Fix: After the meeting-policy default comparison, add: 'The Set-CsTeamsMeetingPolicy reference instead lists Disabled as the default for VoiceSimulationInInterpreter.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps, whose parameter table says 'Default value: Disabled', and add that URL to sources. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The page asks readers to review and set the meeting Interpreter policy, but its controls table has no meeting-policy row. | Found: 'whether that decision matches the one taken for meetings through Set-CsTeamsMeetingPolicy -AIInterpreter'; 'so set both where Interpreter is unwanted.' The table contains only call Interpreter, call voice simulation and licence assignment rows. | Fix: In Before rollout, replace the first bullet with 'Decide whether Interpreter in 1:1 calls is acceptable for your organisation.' In Governance controls, remove ', so set both where Interpreter is unwanted'. Keep the factual explanation of separate meeting and calling policies; do not add a control row.
 -->

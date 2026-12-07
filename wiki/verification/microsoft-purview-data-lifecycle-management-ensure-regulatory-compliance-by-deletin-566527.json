@@ -3,7 +3,7 @@
   "roadmapId": 566527,
   "title": "Microsoft Purview: delete inactive OneDrives and mailboxes for departed users (Worldwide)",
   "status": "verified-with-gaps",
-  "date": "2026-11-24",
+  "date": "2026-12-07",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 63,
-    "confirmed": 63,
+    "claims": 65,
+    "confirmed": 65,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing accurately reports the roadmap targets and distinguishes existing cleanup controls from the planned capability. The controls and licensing background are supported; cite the government-cloud roadmap entry and clarify that a newly created cleanup policy can initially be left off.",
+  "summary": "The briefing distinguishes Microsoft's planned departure cleanup capability from the existing controls, whose paths and commands are supported by Learn. Clarify that a new priority cleanup policy can remain off before its required simulation, and cite the separate government-cloud roadmap item. The cited Learn pages opened successfully despite the pre-check's rate-limit responses.",
   "claims": [
     {
       "n": 1,
       "where": "title; What's changing; Scope",
       "type": "record",
-      "claim": "The planned Data Lifecycle Management capability concerns inactive OneDrives and mailboxes for departing employees.",
+      "claim": "The planned capability concerns inactive OneDrives and mailboxes for departing employees.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Purview: Data Lifecycle Management - Ensure regulatory compliance by deleting inactive OneDrives and mailboxes for departing employees",
@@ -37,12 +37,12 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; rationale: risk",
+      "where": "front matter: products; summary; What's changing",
       "type": "record",
-      "claim": "Microsoft plans to let administrators delete departed users' content.",
+      "claim": "The capability belongs to Microsoft Purview Data Lifecycle Management.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Enables admins to delete both content and containers for departed users at scale thereby keeping your tenant compliant without any manual effort.",
+      "quote": "\"products\": [\"Microsoft Purview\"]; \"title\": \"Microsoft Purview: Data Lifecycle Management - Ensure regulatory compliance by deleting inactive OneDrives and mailboxes for departing employees\"",
       "severity": null,
       "fix": null
     },
@@ -50,10 +50,10 @@
       "n": 3,
       "where": "summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "Microsoft plans to let administrators delete departed users' containers.",
+      "claim": "Microsoft plans to let administrators delete both content and containers for departed users.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Enables admins to delete both content and containers for departed users at scale",
+      "quote": "Enables admins to delete both content and containers for departed users at scale thereby keeping your tenant compliant without any manual effort.",
       "severity": null,
       "fix": null
     },
@@ -64,7 +64,7 @@
       "claim": "The roadmap describes deletion at scale.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "delete both content and containers for departed users at scale",
+      "quote": "Enables admins to delete both content and containers for departed users at scale",
       "severity": null,
       "fix": null
     },
@@ -81,9 +81,9 @@
     },
     {
       "n": 6,
-      "where": "front matter: clouds; title; summary; What's changing; Scope",
+      "where": "title; summary; front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "This roadmap item lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The item lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -92,9 +92,20 @@
     },
     {
       "n": 7,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The item lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The feature is In development.",
+      "claim": "The status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -102,10 +113,21 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The general availability target is March CY2027, not a shipped commitment.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2027\", \"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: previewDate; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap targets preview in January CY2027.",
+      "claim": "The preview target is January CY2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"January CY2027\"",
@@ -113,18 +135,7 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: targetDate; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap targets general availability in March CY2027.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"March CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 11,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phases are General Availability and Preview.",
@@ -135,35 +146,24 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: platforms; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the Web platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "Roadmap item 569721 describes the same capability for government clouds.",
+      "claim": "Roadmap item 569721 describes the same departure cleanup capability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"id\": 569721; \"description\": \"Enables admins to delete both content and containers for departed users at scale thereby keeping your tenant compliant without any manual effort.\"",
       "severity": "minor",
-      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=569721 to sources with title 'Microsoft 365 Roadmap: item 569721' and kind 'roadmap'; its separate local record supports the government-cloud facts."
+      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=569721 to sources with title 'Microsoft 365 Roadmap: item 569721' and kind 'roadmap'; the separate local record supports the government-cloud statements."
     },
     {
       "n": 13,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "Roadmap item 569721 lists GCC, GCC High and DoD.",
+      "claim": "The separate government-cloud item lists GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Item 569721: \"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "quote": "\"id\": 569721; \"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
       "severity": null,
       "fix": null
     },
@@ -171,10 +171,10 @@
       "n": 14,
       "where": "What's changing",
       "type": "record",
-      "claim": "The government-cloud roadmap entry has the same In development status.",
+      "claim": "The government-cloud item has the same In development status.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Item 569721: \"status\": \"In development\"",
+      "quote": "\"id\": 569721; \"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
@@ -182,10 +182,10 @@
       "n": 15,
       "where": "What's changing",
       "type": "record",
-      "claim": "The government-cloud roadmap entry targets preview in November CY2026.",
+      "claim": "The government-cloud preview target is November CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Item 569721: \"previewDate\": \"November CY2026\"",
+      "quote": "\"id\": 569721; \"previewDate\": \"November CY2026\"",
       "severity": null,
       "fix": null
     },
@@ -193,21 +193,21 @@
       "n": 16,
       "where": "What's changing",
       "type": "record",
-      "claim": "The government-cloud roadmap entry targets general availability in April CY2027.",
+      "claim": "The government-cloud general availability target is April CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Item 569721: \"targetDate\": \"April CY2027\"",
+      "quote": "\"id\": 569721; \"targetDate\": \"April CY2027\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The supplied roadmap record does not describe the implementation mechanism or connect it to priority cleanup or inactive mailbox hold removal.",
+      "where": "summary; What's changing; Governance guidance; Governance controls",
+      "type": "absence",
+      "claim": "Learn has not yet documented this combined content-and-container departure cleanup feature or its configuration path.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enables admins to delete both content and containers for departed users at scale thereby keeping your tenant compliant without any manual effort.",
+      "source": null,
+      "quote": "Searched: 'inactive OneDrives and mailboxes'; 'Purview departed users delete OneDrive mailbox containers'. Read priority-cleanup-onedrive-sharepoint, priority-cleanup-exchange, priority-cleanup-permanent-deletion and delete-an-inactive-mailbox; no combined feature documentation.",
       "severity": null,
       "fix": null
     },
@@ -215,7 +215,7 @@
       "n": 18,
       "where": "What's changing",
       "type": "record",
-      "claim": "The supplied roadmap record gives no licence requirement.",
+      "claim": "The roadmap description specifies no implementation mechanism, default, licence or admin path.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enables admins to delete both content and containers for departed users at scale thereby keeping your tenant compliant without any manual effort.",
@@ -224,20 +224,75 @@
     },
     {
       "n": 19,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The supplied roadmap record gives no admin path.",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions; rationale: risk",
+      "type": "default",
+      "claim": "The feature's default state is not stated.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"moreInfoLink\": null; \"description\": \"Enables admins to delete both content and containers for departed users at scale thereby keeping your tenant compliant without any manual effort.\"",
+      "source": null,
+      "quote": "Searched: 'Purview deleting inactive OneDrives mailboxes departed users 566527 licensing default policy'; 'Purview departing employees default licence permissions deletion'. Read the roadmap and neighboring cleanup pages; no default for the combined content-and-container feature was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "No licence entitlement specific to this feature is published, so its licensing model remains unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview deleting inactive OneDrives mailboxes departed users 566527 licensing default policy'; 'Purview departing employees default licence permissions deletion'. Read Purview service description; no combined departure cleanup entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a price specific to this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview deleting inactive OneDrives mailboxes departed users 566527 licensing default policy'; 'Purview inactive containers deletion licensing default'. Read Purview service description and neighboring cleanup pages; no price for the combined departure cleanup feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a meter specific to this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview deleting inactive OneDrives mailboxes departed users 566527 licensing default policy'; 'Purview inactive containers deletion licensing default'. Read Purview service description and neighboring cleanup pages; no meter for the combined departure cleanup feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
       "where": "Scope",
       "type": "record",
-      "claim": "Beyond identifying departing employees' inactive OneDrives and mailboxes, the record gives no detailed eligibility, prerequisites or exclusions.",
+      "claim": "The roadmap states no detailed eligibility criteria beyond inactive OneDrives and mailboxes for departing employees.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Ensure regulatory compliance by deleting inactive OneDrives and mailboxes for departing employees; Enables admins to delete both content and containers for departed users at scale",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope; Risk assessment: Security & identity; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Specific roles for the new combined departure cleanup feature are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview departing employees default licence permissions deletion'; 'inactive OneDrives and mailboxes'. Read permissions search results and priority cleanup pages; their roles are for existing retention, mailbox management and priority cleanup, not the combined feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The roadmap states no prerequisites for this feature.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enables admins to delete both content and containers for departed users at scale thereby keeping your tenant compliant without any manual effort.",
@@ -245,98 +300,54 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not stated this capability's default state or whether existing behaviour changes on arrival.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview delete inactive OneDrives mailboxes departed users containers 566527 default licensing safeguards; read both roadmap records, priority cleanup pages and related Learn search excerpts; no feature-specific default or arrival change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "summary; What's changing; Governance guidance: At rollout",
-      "type": "absence",
-      "claim": "Learn does not yet describe this planned capability or publish a control to configure it.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview delete inactive OneDrives mailboxes departed users containers 566527 default licensing safeguards; \"Purview\" \"departed\" \"containers\"; read cleanup pages, inactive mailbox page and What's new search excerpt; only existing mechanisms documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Risk assessment: Data exposure; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not documented this capability's deletion safeguards or treatment of retained and held data.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview delete inactive OneDrives mailboxes departed users containers 566527 default licensing safeguards; \"Purview\" \"departed\" \"containers\"; read both cleanup pages and inactive mailbox deletion; safeguards describe existing mechanisms only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Scope; Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "Roles required for this planned capability are not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview delete inactive OneDrives mailboxes departing employees licensing price meter default permissions; read roadmap, existing cleanup permissions and returned Learn excerpts; none names roles for this new capability.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Security & identity; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Approvals required for this planned capability are not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview delete inactive OneDrives mailboxes departed users containers 566527 default licensing safeguards; read roadmap and both priority cleanup approval sections; no passage identifies approvals for the new capability.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 26,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "Which licence covers this new capability is not yet published.",
+      "where": "Scope",
+      "type": "record",
+      "claim": "The roadmap states no detailed exclusions for this feature.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview delete inactive OneDrives mailboxes departing employees licensing price meter default permissions; read Purview service description's Data Lifecycle & Records Management section and cleanup pages; no entitlement identifies this new mechanism.",
+      "source": "roadmap record",
+      "quote": "Enables admins to delete both content and containers for departed users at scale thereby keeping your tenant compliant without any manual effort.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Cost and licensing; rationale: cost",
+      "where": "Risk assessment: Data exposure, Security & identity, Autonomy & actions; rationale: risk",
       "type": "absence",
-      "claim": "A meter specific to this feature is not published as of November 2026.",
+      "claim": "The combined feature's deletion safeguards, approval requirements and triggers are not yet documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview delete inactive OneDrives mailboxes departing employees licensing price meter default permissions; read Purview service description, cleanup pages and returned Learn excerpts; no meter for this planned capability.",
+      "quote": "Searched: 'Purview departed users delete OneDrive mailbox containers'; 'Purview departing employees default licence permissions deletion'. Read the three priority cleanup pages and delete-an-inactive-mailbox; none describes safeguards, approvals or triggers for combined content-and-container cleanup.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Cost and licensing; rationale: cost",
+      "where": "Why it matters",
       "type": "absence",
-      "claim": "A price specific to this feature is not published as of November 2026.",
+      "claim": "No source found states that this planned capability changes existing behavior automatically on arrival.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Purview delete inactive OneDrives mailboxes departing employees licensing price meter default permissions; read Purview service description, cleanup pages and returned Learn excerpts; no price for this planned capability.",
+      "quote": "Searched: 'Purview deleting inactive OneDrives mailboxes departed users 566527 licensing default policy'; 'inactive OneDrives and mailboxes'. Read the roadmap and neighboring cleanup documentation; no automatic change to existing behavior was stated for the new combined feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "What's changing; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the feature builds on priority cleanup or existing inactive mailbox deletion.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Purview departed users delete OneDrive mailbox containers'; 'inactive OneDrives and mailboxes'. Read roadmap, priority-cleanup-onedrive-sharepoint, priority-cleanup-exchange, priority-cleanup-permanent-deletion and delete-an-inactive-mailbox; no implementation relationship stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The Purview service description lists Priority cleanup policy usage licences beginning with Microsoft 365 E5/A5/G5.",
+      "claim": "The service description lists user-rights licences for Priority cleanup policy, beginning with Microsoft 365 E5/A5/G5.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
       "quote": "To use the Priority cleanup policy to apply labels that bypass existing retention or eDiscovery holds, the following licenses provide user rights:\n- Microsoft 365 E5/A5/G5",
@@ -344,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 31,
       "where": "Why it matters; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "A user's OneDrive site cannot be deleted while its Preservation Hold library has items with unexpired retention periods.",
+      "claim": "A user's OneDrive site cannot be deleted while items in its Preservation Hold library have an unexpired retention period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
       "quote": "When one or more items in a Preservation Hold library have an unexpired retention period, the OneDrive site for the user can't be deleted.",
@@ -355,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Why it matters; Governance guidance: Before rollout",
+      "n": 32,
+      "where": "Why it matters; Governance guidance: Before rollout; controls[2]",
       "type": "behaviour",
-      "claim": "An inactive mailbox can be permanently deleted by removing all its holds.",
+      "claim": "An inactive mailbox is permanently deleted by removing all its holds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
       "quote": "When you no longer need to keep the contents of an inactive mailbox, you can permanently delete the mailbox by removing all holds on it.",
@@ -366,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 33,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Priority cleanup cannot be used for items marked as records or regulatory records.",
+      "claim": "Priority cleanup cannot be used on items marked as a record or regulatory record.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
       "quote": "You can't use priority cleanup for items that are marked as a record or regulatory record.",
@@ -377,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Priority cleanup cannot delete data already copied to an eDiscovery review set.",
+      "claim": "Priority cleanup cannot delete data already copied into an eDiscovery review set.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
       "quote": "Although priority cleanup can override eDiscovery holds, the data might already be copied to an eDiscovery review set where it can't be deleted by priority cleanup.",
@@ -388,21 +399,21 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 35,
       "where": "controls[0].note; Risk assessment: Security & identity; Scope",
       "type": "role",
-      "claim": "Managing SharePoint and OneDrive priority cleanup, including its tenant switch, requires the Priority Cleanup Admin role.",
+      "claim": "Priority cleanup for SharePoint and OneDrive requires the Priority Cleanup Admin role to create or manage policies and enable or disable the feature.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
-      "quote": "you must have the Priority Cleanup Admin role. For SharePoint and OneDrive, this role is required to create and manage priority cleanup policies, and enable or disable the feature.",
+      "quote": "To successfully access and manage Priority cleanup in the Microsoft Purview portal, you must have the Priority Cleanup Admin role. For SharePoint and OneDrive, this role is required to create and manage priority cleanup policies, and enable or disable the feature.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 36,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "SharePoint and OneDrive priority cleanup requires approval by at least one person besides the policy creator.",
+      "claim": "SharePoint and OneDrive priority cleanup requires approval from at least one person besides the policy creator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
       "quote": "each item subject to priority cleanup always requires at least one other person to approve the deletion in addition to the person who created the priority cleanup policy.",
@@ -410,7 +421,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 37,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "SharePoint and OneDrive priority cleanup must run in simulation at least once.",
@@ -421,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 38,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "An inactive mailbox becomes eligible for permanent deletion after a 30-day soft-deleted retention period following removal of its final hold.",
+      "claim": "After the last hold is removed, an inactive mailbox is permanently deleted after the 30-day soft-deleted mailbox retention period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
       "quote": "if you remove the final hold from an inactive mailbox the mailbox will be permanently deleted after the 30-day soft-deleted mailbox retention period expires.",
@@ -432,7 +443,7 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 39,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "A permanently deleted inactive mailbox cannot be recovered.",
@@ -443,32 +454,32 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[0].ui",
+      "n": 40,
+      "where": "controls[0].ui; Governance controls row 1",
       "type": "admin-path",
-      "claim": "The tenant priority cleanup switch is at Microsoft Purview portal > Solutions > Data Lifecycle Management > Priority cleanup settings > Configuration > control for priority cleanup.",
+      "claim": "The tenant priority cleanup control is in Microsoft Purview portal > Solutions > Data Lifecycle Management > Priority cleanup settings > Configuration > control for priority cleanup.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
-      "quote": "Solutions > Data Lifecycle Management.\n2. From the top right, select Priority cleanup settings.\n3. From the Configuration page, turn off the control for priority cleanup, and select Save.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[0].api",
-      "type": "absence",
-      "claim": "An automation operation for the tenant priority cleanup availability switch is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview priority cleanup tenant configuration disable PowerShell Set PriorityCleanup enabled; \"priority cleanup\" \"Set-PolicyConfig\" tenant enable disable; read both cleanup pages and searched all Set-PolicyConfig parameter names; no tenant-switch operation.",
+      "quote": "Sign in to the Microsoft Purview portal > Solutions > Data Lifecycle Management.\nFrom the top right, select Priority cleanup settings.\nFrom the Configuration page, turn off the control for priority cleanup",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
+      "where": "controls[0].api; Governance controls row 1",
+      "type": "absence",
+      "claim": "No automation operation is documented for the tenant control that permits creation of priority cleanup policies.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'priority cleanup tenant PowerShell disable Set-PolicyConfig'; 'priority cleanup disable tenant PowerShell API configuration'. Read both cleanup tenant-control sections and all Set-PolicyConfig parameter names; no documented operation for this switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "The tenant priority cleanup switch applies to Exchange, SharePoint and OneDrive.",
+      "claim": "The tenant priority cleanup control applies to Exchange as well as SharePoint and OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
       "quote": "When you turn off priority cleanup, you're turning it off for Exchange as well as for SharePoint and OneDrive.",
@@ -476,7 +487,205 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 43,
+      "where": "controls[0].note; Governance controls",
+      "type": "availability",
+      "claim": "Exchange priority cleanup is rolling out in preview and is subject to change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
+      "quote": "Priority cleanup is rolling out in preview and subject to change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].ui; controls[1].note; Governance controls row 2",
+      "type": "admin-path",
+      "claim": "The priority cleanup creation wizard opens in Microsoft Purview portal via Solutions > Data Lifecycle Management > Priority cleanup > + Create a priority cleanup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
+      "quote": "Sign in to the Microsoft Purview portal > Solutions > Data Lifecycle Management > Priority cleanup, and then select + Create a priority cleanup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].api; controls[1].note; Governance controls row 2",
+      "type": "command",
+      "claim": "New-RetentionCompliancePolicy -Name <policy name> -PriorityCleanup creates a priority cleanup policy in Security & Compliance PowerShell that overrides retention settings or eDiscovery holds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell.\nThe PriorityCleanup switch specifies whether to create a Priority cleanup policy.\nPriority cleanup policies expedite the deletion of sensitive content by overriding any existing retention settings or eDiscovery holds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].note; Governance controls row 2",
+      "type": "behaviour",
+      "claim": "The creation wizard lets the administrator select the OneDrive location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
+      "quote": "For Static scope, select Policy for SharePoint/OneDrive and then select one or more of the locations for sites and OneDrive accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].note; Governance controls row 2",
+      "type": "behaviour",
+      "claim": "The creation wizard lets the administrator define a query for targeted files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
+      "quote": "For the Tell us what you're looking for page, enter text into the KeyQL editor box to construct a query to target specific files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].note; Governance controls row 2",
+      "type": "behaviour",
+      "claim": "The creation wizard includes assignment of approvers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
+      "quote": "For the Assign who'll approve what gets deleted page, this is where you need to specify an approver for when an identified item has one or more eDiscovery holds applied",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].note; Governance controls row 2",
+      "type": "behaviour",
+      "claim": "The initial SharePoint and OneDrive priority cleanup policy runs in simulation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
+      "quote": "For the Choose the policy mode page, choose whether to run the policy first in simulation mode or leave it turned off.\nRunning the policy in simulation mode is required to initially set up priority cleanup for SharePoint and OneDrive locations.",
+      "severity": "minor",
+      "fix": "Replace 'the initial policy runs in simulation' in controls[1].note and the rendered table with 'the policy can initially run in simulation or remain off; simulation is required before it is turned on'. This states the first-run safeguard without implying that creation always starts a run."
+    },
+    {
+      "n": 50,
+      "where": "controls[1].note; Governance controls row 2",
+      "type": "role",
+      "claim": "Learn requires a second priority cleanup administrator to review the simulation results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
+      "quote": "Once simulation results are available, ask a second priority cleanup admin to review the results from the Priority Cleanup Policies page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].api; Governance controls row 3",
+      "type": "command",
+      "claim": "Set-Mailbox <identity of inactive mailbox> -ExcludeFromAllOrgHolds removes an inactive mailbox from organization-wide retention policies that use older retention locations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "For retention policies that use the older retention locations, such as Exchange mailboxes, Teams chats and Copilot interactions, and Teams channel messages:\nSet-Mailbox <identity of inactive mailbox> -ExcludeFromAllOrgHolds",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].note; Governance controls row 3",
+      "type": "applicability",
+      "claim": "This command is for policies configured for the entire location using older retention locations; other hold configurations require other procedures.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "Static scope: How to remove an inactive mailbox from a retention policy that's configured for the entire location\nFor retention policies that use the older retention locations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].note; Governance controls row 3",
+      "type": "behaviour",
+      "claim": "An inactive mailbox cannot be removed from a retention policy with Preservation Lock.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "You won't be able to remove an inactive mailbox if the retention policy has Preservation Lock applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].ui; controls[2].note; Governance controls row 3; Governance controls prose",
+      "type": "absence",
+      "claim": "The documented inactive mailbox hold-removal procedures require Exchange Online PowerShell, not an Exchange admin center or Microsoft Purview portal UI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
+      "quote": "You must use Exchange Online PowerShell to remove holds from an inactive mailbox. You can't use the Exchange admin center (EAC), or the Microsoft Purview portal for these procedures.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[3].ui; Governance controls row 4",
+      "type": "admin-path",
+      "claim": "Auditing can be enabled in Microsoft Purview portal via Audit > Start recording user and admin activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+      "quote": "Select the Audit solution card.\nIf auditing isn't turned on for your organization, a banner is displayed prompting you to start recording user and admin activity.\nSelect the Start recording user and admin activity banner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[3].api; Governance controls row 4",
+      "type": "command",
+      "claim": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true turns on auditing using Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+      "quote": "Complete the following steps to turn on auditing by using Exchange Online PowerShell:\nSet-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[3].note; Governance controls row 4; Governance controls prose",
+      "type": "role",
+      "claim": "Turning auditing on or off requires the Audit Logs role in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+      "quote": "You must be assigned the Audit Logs role in Exchange Online to turn auditing on or off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[3].note; Scope; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Priority cleanup requires auditing enabled at least one day before the first policy is created and run.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
+      "quote": "Make sure that auditing is enabled at least one day before you create and run the first priority cleanup policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[3].governs; Governance controls row 4; Governance guidance",
+      "type": "applicability",
+      "claim": "The unified audit setting governs recording user and administrator activity for the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
+      "quote": "When you turn on auditing in the Microsoft Purview portal, the audit log records user and admin activity from your organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "PriorityCleanupFileRecycled is an audit operation for deletion of SharePoint or OneDrive items by standard priority cleanup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
+      "quote": "Operation name of PriorityCleanupFileRecycled: The deletion of an item in SharePoint or OneDrive by priority cleanup.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
       "where": "Governance controls",
       "type": "default",
       "claim": "Existing priority cleanup is enabled by default at the tenant level.",
@@ -487,21 +696,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[0].governs; Governance controls",
-      "type": "behaviour",
-      "claim": "Turning off the tenant switch prevents creation of new priority cleanup policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
-      "quote": "New priority cleanup policies can't be created until you turn on the control and select Save again.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
+      "n": 62,
       "where": "Governance guidance: At rollout; Governance controls",
       "type": "behaviour",
-      "claim": "Existing priority cleanup policies continue to function when the tenant switch is off.",
+      "claim": "Existing priority cleanup policies continue to function when the tenant priority cleanup control is off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
       "quote": "If priority cleanup policies are already created when you turn off the control:\n- Existing priority cleanup policies continue to function",
@@ -509,224 +707,48 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Existing priority cleanup policies can be deleted when the tenant switch is off.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
-      "quote": "Existing priority cleanup policies can be deleted",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Existing priority cleanup policies cannot be modified when the tenant switch is off.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
-      "quote": "Existing priority cleanup policies can't be modified",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Microsoft Purview portal > Solutions > Data Lifecycle Management > Priority cleanup > + Create a priority cleanup opens the policy creation wizard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
-      "quote": "Sign in to the Microsoft Purview portal > Solutions > Data Lifecycle Management > Priority cleanup, and then select + Create a priority cleanup.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "New-RetentionCompliancePolicy -Name <policy name> -PriorityCleanup creates a priority cleanup policy in Security & Compliance PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy",
-      "quote": "This cmdlet is available only in Security & Compliance PowerShell. The Name parameter specifies the unique name of the retention policy. The PriorityCleanup switch specifies whether to create a Priority cleanup policy. You don't need to specify a value with this switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "The wizard configures the OneDrive location.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
-      "quote": "For Static scope, select Policy for SharePoint/OneDrive and then select one or more of the locations for sites and OneDrive accounts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "The wizard configures a query to target specific files.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
-      "quote": "For the Tell us what you're looking for page, enter text into the KeyQL editor box to construct a query to target specific files.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "The wizard configures approvers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
-      "quote": "For the Assign who'll approve what gets deleted page, this is where you need to specify an approver for when an identified item has one or more eDiscovery holds applied:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "The initial SharePoint and OneDrive priority cleanup policy runs in simulation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
-      "quote": "For the Choose the policy mode page, choose whether to run the policy first in simulation mode or leave it turned off. Running the policy in simulation mode is required to initially set up priority cleanup for SharePoint and OneDrive locations.",
-      "severity": "minor",
-      "fix": "Replace 'the initial policy runs in simulation' in controls[1].note with 'the policy can initially run in simulation or remain off; simulation is required before it is turned on'. This preserves the required first-run safeguard without implying that creation always starts a run."
-    },
-    {
-      "n": 53,
-      "where": "controls[1].note",
-      "type": "role",
-      "claim": "SharePoint and OneDrive priority cleanup requires a second priority cleanup administrator in the configuration flow.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
-      "quote": "Another priority cleanup admin is included in the policy configuration flow before the policy is turned on",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[2].ui; Governance controls",
-      "type": "absence",
-      "claim": "The documented procedure for excluding an inactive mailbox from older organization-wide retention holds has no admin-centre UI equivalent.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview inactive mailbox remove retention policy hold admin center UI ExcludeFromAllOrgHolds; read Delete an inactive mailbox and returned excerpts. Its instructions require Exchange Online PowerShell, not EAC or Purview, for these procedures.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[2].api; controls[2].note",
-      "type": "command",
-      "claim": "Set-Mailbox <identity of inactive mailbox> -ExcludeFromAllOrgHolds in Exchange Online PowerShell removes organization-wide retention policy holds using older retention locations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
-      "quote": "For retention policies that use the older retention locations, such as Exchange mailboxes, Teams chats and Copilot interactions, and Teams channel messages:\nSet-Mailbox <identity of inactive mailbox> -ExcludeFromAllOrgHolds",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[2].note",
-      "type": "behaviour",
-      "claim": "An inactive mailbox cannot be removed from a retention policy with Preservation Lock.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
-      "quote": "You won't be able to remove an inactive mailbox if the retention policy has Preservation Lock applied.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[3].ui",
-      "type": "admin-path",
-      "claim": "Microsoft Purview portal > Audit > Start recording user and admin activity enables auditing when it is off.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Select the Audit solution card. If auditing isn't turned on for your organization, a banner is displayed prompting you to start recording user and admin activity. Select the Start recording user and admin activity banner.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[3].api",
-      "type": "command",
-      "claim": "Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true enables organization auditing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "Run the following PowerShell command to turn on auditing.\nSet-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[3].note; Governance controls",
-      "type": "role",
-      "claim": "Turning auditing on or off requires the Audit Logs role in Exchange Online.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-      "quote": "You must be assigned the Audit Logs role in Exchange Online to turn auditing on or off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[3].note; Scope",
-      "type": "behaviour",
-      "claim": "Priority cleanup requires auditing enabled at least one day before the first policy is created and run.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
-      "quote": "Make sure that auditing is enabled at least one day before you create and run the first priority cleanup policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "PriorityCleanupFileRecycled is the audit operation for deletion of a SharePoint or OneDrive item by priority cleanup.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
-      "quote": "Operation name of PriorityCleanupFileRecycled: The deletion of an item in SharePoint or OneDrive by priority cleanup.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[0].note; Governance controls",
-      "type": "availability",
-      "claim": "Exchange mailbox priority cleanup is rolling out in preview and subject to change.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-      "quote": "Priority cleanup is rolling out in preview and subject to change.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 63,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "The existing control rows are not documented as controls for the new roadmap capability.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Existing priority cleanup policies can be deleted when the tenant control is off.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Purview delete inactive OneDrives mailboxes departed users containers 566527 default licensing safeguards; read priority cleanup, mailbox deletion and auditing pages; none identifies its controls as governing this planned combined content-and-container capability.",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
+      "quote": "If priority cleanup policies are already created when you turn off the control:\n- Existing priority cleanup policies can be deleted",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Existing priority cleanup policies cannot be modified when the tenant control is off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
+      "quote": "If priority cleanup policies are already created when you turn off the control:\n- Existing priority cleanup policies can't be modified",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[0].governs; Governance controls; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Turning off the tenant priority cleanup control prevents creation of new priority cleanup policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
+      "quote": "New priority cleanup policies can't be created until you turn on the control and select Save again.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-24T01:20:00.919Z",
+    "at": "2026-12-07T10:29:52.432Z",
     "summary": {
       "links": 7,
-      "unreachable": 0,
+      "unreachable": 6,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 3,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -737,33 +759,33 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/priority-cleanup-exchange",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -772,7 +794,7 @@
         "side": "ui",
         "governs": "Whether priority cleanup policies can be created in the tenant",
         "docs": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Solutions",
           "Data Lifecycle Management",
@@ -780,60 +802,74 @@
           "Configuration",
           "control for priority cleanup"
         ],
-        "missing": []
+        "missing": [
+          "Solutions",
+          "Data Lifecycle Management",
+          "Priority cleanup settings",
+          "Configuration",
+          "control for priority cleanup"
+        ]
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Creating a priority cleanup policy that overrides holds on OneDrive files",
         "docs": "https://learn.microsoft.com/purview/priority-cleanup-onedrive-sharepoint",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Solutions",
           "Data Lifecycle Management",
           "Priority cleanup",
           "+ Create a priority cleanup"
         ],
-        "missing": []
+        "missing": [
+          "Solutions",
+          "Data Lifecycle Management",
+          "Priority cleanup",
+          "+ Create a priority cleanup"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Creating a priority cleanup policy that overrides holds on OneDrive files",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "New-RetentionCompliancePolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Deleting an inactive mailbox by removing its retention policy hold",
         "docs": "https://learn.microsoft.com/purview/delete-an-inactive-mailbox",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-Mailbox",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Whether the unified audit log records activity for the organisation",
         "docs": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Audit",
           "Start recording user and admin activity"
         ],
-        "missing": []
+        "missing": [
+          "Audit",
+          "Start recording user and admin activity"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Whether the unified audit log records activity for the organisation",
         "docs": "https://learn.microsoft.com/purview/audit-log-enable-disable",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-AdminAuditLogConfig",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -843,6 +879,12 @@
       "date": "2026-11-21",
       "status": "verified-with-gaps",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

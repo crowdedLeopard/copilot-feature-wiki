@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "on"
+defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "included"
@@ -36,6 +36,9 @@ sources:
     kind: "learn"
   - title: "Release notes for Microsoft Teams admin features"
     url: "https://learn.microsoft.com/officeupdates/teams-admin"
+    kind: "learn"
+  - title: "Use Call Analytics to troubleshoot poor call quality (earlier experience)"
+    url: "https://learn.microsoft.com/microsoftteams/use-call-analytics-to-troubleshoot-poor-call-quality"
     kind: "learn"
   - title: "Which administrators can open users' meeting and call troubleshooting details (Teams admin roles) (Microsoft Entra admin center)"
     url: "https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal"
@@ -62,7 +65,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/roleManagement/directory/roleAssignments"
       docs: "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0"
-    note: "The request body sets principalId, roleDefinitionId and directoryScopeId (/administrativeUnits/{administrativeunit-ID} scopes to an administrative unit). Privileged Role Administrator required."
+    note: "Body sets principalId, roleDefinitionId, directoryScopeId. The Entra UI procedure uses Privileged Role Administrator; for delegated Graph access it is the least privileged supported role, or a custom role with the permissions."
   - governs: "Which users' real-time telemetry is kept for seven days after a meeting (Teams Premium or Teams Rooms Pro licence)"
     scope: "user"
     ui:
@@ -83,19 +86,23 @@ changes:
     note: "New briefing: redesigned meeting and call troubleshooting in the Teams admin center, with the roles that open it and telemetry retention by licence."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 67 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected: default state now unknown, participant-view exposure tied to the admin's role, and the Graph role requirement qualified for delegated access."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 64
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "10808d5eb69afd3c45ee7ad3a589aa0d"
+  claims: 73
+  confirmed: 73
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "90f257e4174ab01160af6f5c631b0cfa"
 ---
 
 ## What's changing
@@ -110,12 +117,12 @@ The roadmap item is **Rolling out**, with a target of January CY2026, as general
 
 This changes the tool helpdesk and voice engineers use daily, not what users see. Runbooks, training and escalation criteria that point to the **Advanced** or **Debug** sections, or that count Good and Poor calls, stop matching the screen, and staff need to know that the old detail now comes through **Export**. Issues flagged during a live meeting are measured against target values, and the page warns that an issue "doesn't necessarily mean the user experienced degraded media quality", so support staff should not treat every flag as a fault.
 
-Learn documents the new views as the Teams admin center's current troubleshooting experience, so expect support staff to meet them without any admin action. Retention shapes investigations too: real-time telemetry is kept for seven days only for Teams Premium and Teams Rooms Pro users, so a next-day complaint from anyone else can be investigated only from aggregated values.
+Learn documents the updated troubleshooting experience, but Microsoft has not explicitly stated what happens on arrival. Retention shapes investigations too: real-time telemetry is kept for seven days only for Teams Premium and Teams Rooms Pro users, so a next-day complaint from anyone else can be investigated only from aggregated values.
 
 ## Risk assessment
 
 **Data exposure**
-- The participant view shows each participant's username and licence type, device, location based on public IP, and network details such as the public egress IP of the media connection, to anyone whose role opens **Meetings & calls**. Review who holds those roles (controls table, first row).
+- The participant view documents username and licence type, device, location based on public IP, and network telemetry including public egress IP; visibility depends on the administrator's role. Review who holds those roles (controls table, first row).
 - For federated and external participants the page says end-user identifiable information is obfuscated; for peer-to-peer calls it is not, so troubleshooting a one-to-one call with an outside user shows that person's details.
 - **Export** downloads completed meeting data for the 30-day period as a CSV file, plus advanced telemetry per meeting; once saved, those files are outside the admin centre's role checks.
 
@@ -174,12 +181,12 @@ Learn documents the new views as the Teams admin center's current troubleshootin
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which administrators can open users' meeting and call troubleshooting details (Teams admin roles)</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets principalId, roleDefinitionId and directoryScopeId (/administrativeUnits/{administrativeunit-ID} scopes to an administrative unit). Privileged Role Administrator required.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Users › user › Assigned roles › Add assignments <a href="https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/roleManagement/directory/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which administrators can open users' meeting and call troubleshooting details (Teams admin roles)</strong><br><small>Tenant</small><br><small class="controls__note">Body sets principalId, roleDefinitionId, directoryScopeId. The Entra UI procedure uses Privileged Role Administrator; for delegated Graph access it is the least privileged supported role, or a custom role with the permissions.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › Users › user › Assigned roles › Add assignments <a href="https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/roleManagement/directory/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users' real-time telemetry is kept for seven days after a meeting (Teams Premium or Teams Rooms Pro licence)</strong><br><small>User</small><br><small class="controls__note">Affects retention only: troubleshooting data is available for all Teams users regardless of licence type.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Who can open the troubleshooting views is decided by Microsoft Entra role assignment, not by a Teams admin center setting for this feature. Assigning roles in the Microsoft Entra admin center is done as a Privileged Role Administrator, which is also the least privileged role for the Graph operation. To limit an admin to a set of users, scope the Teams role to an administrative unit: in Graph, the request body's directoryScopeId takes `/administrativeUnits/{administrativeunit-ID}`, and a scoped admin can perform real-time or past meetings troubleshooting only for users in that administrative unit. Teams Reader cannot access Meetings & Calls details of users. The licence row changes only how long a user's real-time telemetry is kept; aggregated telemetry stays available for 30 days for everyone. The page describes the obfuscation of federated and external participants' identifiable information as following Microsoft data handling policies.
+Who can open the troubleshooting views is decided by Microsoft Entra role assignment, not by a Teams admin center setting for this feature. Assigning roles in the Microsoft Entra admin center is done as a Privileged Role Administrator. For delegated Graph access, Privileged Role Administrator is the least privileged supported role; a custom role granting the required permissions is also supported. To limit an admin to a set of users, scope the Teams role to an administrative unit: in Graph, the request body's directoryScopeId takes `/administrativeUnits/{administrativeunit-ID}`, and a scoped admin can perform real-time or past meetings troubleshooting only for users in that administrative unit. Teams Reader cannot access Meetings & Calls details of users. The licence row changes only how long a user's real-time telemetry is kept; aggregated telemetry stays available for 30 days for everyone. The page describes the obfuscation of federated and external participants' identifiable information as following Microsoft data handling policies.
 
 ## Open questions
 
@@ -194,13 +201,8 @@ cost: Low. Microsoft says the troubleshooting data is available for all Teams us
 impact: Low. Only administrators and support staff who troubleshoot calls in the Teams admin center notice; end users see nothing new.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters: second paragraph / default: The redesign is on by default and reaches support staff without any admin action. | Found: Searched: Teams admin center new meeting call troubleshooting enable disable setting default rollout; "Troubleshoot meetings and calls" "default" "automatically". Read troubleshooting, Teams admin release notes and earlier Call Analytics; no automatic-arrival statement. | Fix: Set defaultState to "unknown". Replace "Learn documents the new views as the Teams admin center's current troubleshooting experience, so expect support staff to meet them without any admin action" with "Learn documents the updated troubleshooting experience, but Microsoft has not explicitly stated what happens on arrival."
-- [contradicted, blocker] Risk assessment: Data exposure, first bullet / role: Anyone whose role opens Meetings & calls can see each participant's identifying and network details. | Found: Teams Communications Support Specialist ... Can only view user information for the specific user being searched for. | Fix: Replace the first sentence with "The participant view documents username and licence type, device, location based on public IP, and network telemetry including public egress IP; visibility depends on the administrator's role." Keep the existing instruction to review role holders and the Scope paragraph describing the Support Specialist restriction. | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
-- [contradicted, blocker] controls[0].note; Governance controls / role: Privileged Role Administrator is required for the Graph operation without an access-mode qualification. | Found: For delegated access using work or school accounts, the signed-in user must be assigned a supported Microsoft Entra role or a custom role that grants the permissions required for this operation. Privileged Role Administrator is the least privileged role supported for this operation. | Fix: Replace "Privileged Role Administrator required" in controls[0].note and the rendered note with "The Entra UI procedure uses Privileged Role Administrator. For delegated Graph access, it is the least privileged supported role; a custom role granting the required permissions is also supported." Qualify the Graph role sentence in Governance controls with the same delegated-access wording. | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: Teams roles are assigned through Microsoft Entra admin center > Entra ID > Users > user > Assigned roles > Add assignments. | Found: Browse to Entra ID > Users. Search for and select the user getting the role assignment. ... Select Assigned roles from the side menu, then select Add assignments. | Fix: The path stops at the correct role-assignment entry point. Extend controls[0].ui.path and its rendered copy to "Entra ID > Users > user > Assigned roles > Add assignments > role > Assignment type" to include the documented role and active/eligible choices. | Source: https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal
-- [supported, minor] summary; rationale: risk / role: Microsoft Entra Teams admin and communications-support roles already provided access to user meeting and call troubleshooting before this redesign. | Found: This article describes an earlier meeting and call quality troubleshooting experience ... This article explains how to use Call Analytics ... if you hold the Teams Administrator, Teams communications support specialist, or Teams communications support engineer role. | Fix: Add https://learn.microsoft.com/microsoftteams/use-call-analytics-to-troubleshoot-poor-call-quality to sources as evidence for the historical access statement; identify it as documentation of the earlier experience. | Source: https://learn.microsoft.com/microsoftteams/use-call-analytics-to-troubleshoot-poor-call-quality
+- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: The role assignment UI route is Entra ID > Users > user > Assigned roles > Add assignments. | Found: Select Assigned roles from the side menu, then select Add assignments. ... Select a role to assign from the dropdown list and select the Next button. ... Select an Assignment type. | Fix: Extend controls[0].ui.path and the rendered route to 'Entra ID > Users > user > Assigned roles > Add assignments > role > Assignment type', following https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal. The printed route reaches the correct assignment panel but stops before its selections. | Source: https://learn.microsoft.com/entra/fundamentals/users-assign-role-azure-portal
 -->
