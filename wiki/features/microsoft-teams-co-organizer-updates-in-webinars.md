@@ -86,7 +86,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowEmailEditing Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/manage-email-communications"
-    note: "Default is On (Enabled)."
+    note: "Default is On (Enabled). Custom emails require an organiser licence in the Advanced event features category of the Teams events licensing overview."
 confidence: "medium"
 created: "2026-12-07"
 updated: "2026-12-07"
@@ -96,19 +96,23 @@ changes:
     note: "New briefing: webinar co-organisers gain organiser rights to edit, publish and cancel; notes the Graph pages still describe publish and cancel as organiser-only."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 42 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected: the webinar attendance setting is now described as applying to webinars created by organisers with the policy, and custom event emails are noted as needing an Advanced event features licence."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 40
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "84afe746e53be8ab336bc01f7f34491a"
+  contradicted: 0
+  attempts: 0
+  hash: "c29a1f44b251597f0c99c15e4ad83bff"
 ---
 
 ## What's changing
@@ -128,14 +132,14 @@ Microsoft has not stated what happens on arrival, and Microsoft Learn documents 
 ## Risk assessment
 
 **Data exposure**
-- Publishing makes a webinar visible to its audience. Who can attend webinars is set by the **Who can attend events up to 1k attendees** setting in the Teams events policy, which defaults to **Everyone**. Microsoft has not said whose policy applies when a co-organiser, rather than the organiser, publishes.
+- Publishing makes a webinar visible to its audience. Who can attend webinars is set by the **Who can attend events up to 1k attendees** setting in the Teams events policy, which defaults to **Everyone**. The setting applies to webinars created by organisers assigned the policy.
 
 **Security & identity**
 - No change to sign-in or identity is described. Co-organisers are chosen per event by the organiser; Microsoft's events planning page lists admin control over choosing co-organisers as "No control".
 
 **Autonomy & actions**
 - A co-organiser can cancel a webinar. Through Microsoft Graph, the cancel reference says only the organiser can cancel, so apps acting for co-organisers should not expect to cancel or publish until that page changes.
-- **Event cancellation** is one of the email templates organisers and co-organisers can edit, unless **Customize event emails** is turned off in the events policy.
+- **Event cancellation** is one of the email templates organisers and co-organisers can edit, unless **Customize event emails** is turned off in the events policy. Custom emails require an organiser licence in the Advanced event features category of the [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing).
 
 **Change & support**
 - Expect help-desk questions from organisers who did not know a co-organiser could edit or cancel their event, and from co-organisers whose Graph integrations still fail to cancel or publish.
@@ -180,7 +184,7 @@ No meter is documented for this change. The indirect cost is time: telling event
 <tr><td data-label="Control"><strong>What webinar co-organisers may do, separately from organisers</strong><br><small>Tenant</small><br><small class="controls__note">Co-organisers are chosen per event by the organiser; the events planning page lists admin control over choosing co-organisers as No control.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether organisers can create events with up to 1,000 attendees (webinars)</strong><br><small>User</small><br><small class="controls__note">Applies to users assigned the policy. Turning it off after an event is scheduled means the user can't run or start it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Events up to 1k attendees <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowWebinars Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who can attend webinars created by organisers with the policy</strong><br><small>User</small><br><small class="controls__note">Default is Everyone. Applies to events created by organisers with this policy.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Who can attend events up to 1k attendees <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -EventAccessType EveryoneInCompanyExcludingGuests</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether organisers and co-organisers can edit event email templates, including the cancellation email</strong><br><small>User</small><br><small class="controls__note">Default is On (Enabled).</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Customize event emails <a href="https://learn.microsoft.com/microsoftteams/manage-email-communications" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowEmailEditing Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/manage-email-communications" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether organisers and co-organisers can edit event email templates, including the cancellation email</strong><br><small>User</small><br><small class="controls__note">Default is On (Enabled). Custom emails require an organiser licence in the Advanced event features category of the Teams events licensing overview.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Customize event emails <a href="https://learn.microsoft.com/microsoftteams/manage-email-communications" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowEmailEditing Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/manage-email-communications" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -188,7 +192,6 @@ None of the rows governs co-organiser permissions themselves. The Teams events p
 
 ## Open questions
 
-- When a co-organiser publishes a webinar, does the attendance setting of the organiser's events policy or the co-organiser's apply? Watch the Teams events admin pages on Microsoft Learn.
 - Will the Microsoft Graph publish and cancel operations for webinars accept co-organisers, as the Teams client does per the roadmap? Watch the virtualEventWebinar reference.
 - Does co-organiser parity extend to town halls, which the roadmap item does not mention? Watch Message center and the roadmap.
 
@@ -198,11 +201,9 @@ cost: Low. Microsoft's events licensing overview says eligible Teams licences in
 impact: Low. Webinar organisers and the co-organisers they name notice the change; attendees notice only when a co-organiser edits or cancels an event.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Open questions: attendance policy / absence: Microsoft has not said whose attendance policy applies when a co-organiser publishes the webinar. | Found: Controls who can attend events with up to 1,000 attendees (such as webinars) created by organizers with this policy. | Fix: Replace the final sentence of Data exposure with 'The setting applies to webinars created by organisers assigned the policy.' Remove the corresponding attendance-policy question from Open questions. The documented scope is the creator's policy, not the identity of the person publishing; see https://learn.microsoft.com/microsoftteams/set-up-events. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
-- [contradicted, blocker] Risk assessment: Autonomy & actions; controls[3].note / licensing: Organisers and co-organisers can edit event email templates unless Customize event emails is turned off, without a stated licensing qualification. | Found: Organizers with a license in the Advanced event features category have all foundational event capabilities plus the following advanced event features. ... Custom emails | Organizers and co-organizers can customize the email templates sent to attendees. | Fix: Qualify the email-editing sentence and controls[3].note with 'Custom emails require an organiser licence in the Advanced event features category of the Teams events licensing overview.' Retain the policy condition and its default. Cite https://learn.microsoft.com/microsoftteams/events-licensing; this qualification concerns email customisation, not the new edit, publish and cancel rights. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled prevents webinar creation for organisers with the policy. | Found: To prevent organizers with this policy from creating events with up to 1,000 attendees, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled | Fix: Add one qualification after the controls table: 'The Set-CsTeamsEventsPolicy reference still labels this policy as preview, although the Teams admin guidance documents these settings without that label.' Cite the already-listed https://learn.microsoft.com/powershell/module/teams/set-csteamseventspolicy, which says 'this policy is currently still in preview.' The commands themselves are supported. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
+- [supported, minor] What's changing: Learn coverage and roadmap-only framing; Open questions: town halls / absence: Learn has no standalone page for this change, so the briefing relies on the roadmap for the in-app behaviour. | Found: Searched: Teams webinar co-organizer edit publish cancel permissions admin policy automatic default rollout 168524. Read officeupdates/teams-admin: "Coorganizer can edit event details, publish, and cancel the event, similar to the organizer." No standalone page found. | Fix: Replace the roadmap-only framing with: 'The roadmap describes these webinar rights, and Microsoft's February 13, 2025 Teams admin release notes also document co-organisers editing details, publishing and cancelling events under "Co-organizer experience updates in webinars and town halls".' Cite https://learn.microsoft.com/officeupdates/teams-admin#february-13,-2025 in sources. Remove the town-hall parity open question, which those release notes answer; retain the Graph documentation discrepancy.
+- [supported, minor] controls[1].api; Governance controls / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled prevents assigned organisers from creating webinars. | Found: To prevent organizers with this policy from creating events with up to 1,000 attendees, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled | Fix: Add to the Governance controls prose: 'The Set-CsTeamsEventsPolicy reference labels the events policy as still in preview.' The already-cited reference at https://learn.microsoft.com/powershell/module/teams/set-csteamseventspolicy states: 'Note that this policy is currently still in preview.' This qualification covers the three policy commands; do not relabel the launched roadmap change as preview. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
 -->

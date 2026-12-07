@@ -65,15 +65,17 @@ changes:
     note: "Status moved to Launched; removed the GCC tag (added from the record) and updated the preview PowerShell controls now that November 1, 2026 has passed."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0

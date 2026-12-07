@@ -106,15 +106,17 @@ changes:
     note: "Corrected after the independent check: OneLake row now shows the Update Tenant Setting call, not a read-only list call; custom-workspace prerequisites stated as Microsoft gives them; wizard path drops the process name field; F-capacity billing notes the one-minute minimum."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 92
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -209,8 +211,8 @@ cost: Variable. The export uses Fabric capacity; F-capacity compute is billed th
 impact: Medium. Makers who own object-centric processes and analysts who build Power BI reports on the model notice it; other users do not.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Power Automate maker path reaches the optional export decision and the workspace-selection wizard. | Found: In the Choose where to export step, select Continue to set up the export of OCPM semantic model in your Fabric workspace, or Skip export. To set up the Fabric workspace: Select from the list of available Fabric workspaces. | Fix: For the workspace-selection route use 'Process mining > Start here > Object-centric process mining > Data source > Azure Data Lake or OneLake > Continue > Choose where to export > Continue > fabric workspace'. Keep 'Skip export' as the alternative in the note. The current route stops on the right wizard step before selecting the workspace; see https://learn.microsoft.com/power-automate/object-centric-ingest-event-log. | Source: https://learn.microsoft.com/power-automate/object-centric-ingest-event-log
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Power Automate maker path reaches the optional export decision and the wizard for selecting a destination workspace. | Found: In the Choose where to export step, select Continue to set up the export of OCPM semantic model in your Fabric workspace, or Skip export. To set up the Fabric workspace: Select from the list of available Fabric workspaces. | Fix: Use 'Process mining > Start here > Object-centric process mining > Data source > Azure Data Lake or OneLake > Continue > Choose where to export > Continue > fabric workspace' for the workspace-selection route. Put 'Skip export' as the alternative in the note. The current route stops on the right step before choosing the workspace; https://learn.microsoft.com/power-automate/object-centric-ingest-event-log gives the continuation. | Source: https://learn.microsoft.com/power-automate/object-centric-ingest-event-log
 -->

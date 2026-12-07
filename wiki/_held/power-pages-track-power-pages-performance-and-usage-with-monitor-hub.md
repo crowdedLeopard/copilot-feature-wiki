@@ -86,18 +86,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-24"
+  status: "held"
+  date: "2026-12-07"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
+  claims: 49
   confirmed: 47
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "6ef83980384099ac8975bbb3276230cb"
 ---
 
@@ -180,8 +182,13 @@ cost: Low. Licensing is not yet published; the only known cost is admin time to 
 impact: Low. The roadmap describes an admin-center reporting capability for site owners, makers and administrators.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing; Governance guidance: At rollout / absence: There is no Learn page for this capability yet. | Found: # Metrics for Power Pages (preview) [This article is prerelease documentation and is subject to change.] Power Pages operational health metrics are available in the new Power Platform admin center. | Fix: Replace 'I found no Learn page for this capability yet' with 'Microsoft Learn now documents Power Pages metrics in preview, while the roadmap still says In development and targets general availability for January CY2027.' Cite https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-pages in sources and this paragraph. Replace 'Review the monitor hub once the preview appears in your tenant' with 'Review the Power Pages metrics preview where available in your tenant.' Keep the four metrics explicitly attributed to the roadmap: the preview Learn page lists Sessions, Average session duration and Page load time (P75), but not error rate. | Source: https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-pages
+- [contradicted, blocker] Cost and licensing; Open questions / absence: Any Power Pages-specific differences from the general seven-day log and 28-day metric guidance are not yet published. | Found: The site list shows values for the last 30 days, and the charts in the details pane show one value for each day. | Fix: Replace 'any Power Pages-specific differences are not yet published' with 'The Power Pages preview documentation says the site list shows values for the last 30 days and the details charts show one value per day.' Cite https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-pages. In Open questions replace the retention question with 'How does the Power Pages preview's 30-day metrics view relate to the general Monitor overview's 28-day metric guidance, and what do the downloadable reports contain?' Do not infer a Power Pages-specific log-retention period. | Source: https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-pages
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing; Open questions / behaviour: General Monitor documentation states that metrics are available for up to 28 days. | Found: Metrics are available for only up to 28 days. | Fix: Keep the attribution to the overview, then add: "Microsoft's prerelease Monitor metrics export documentation instead describes a 30-day retention window (https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export)." That page says: "Retain a historical record beyond Monitor's 30-day retention window in your own storage." | Source: https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview
+- [supported, minor] Risk assessment: Change & support; Governance guidance: At rollout / behaviour: Monitor figures can differ from Application Insights figures because tools use different measurement rules. | Found: Tools such as Google Analytics or Application Insights measure visits with their own rules. | Fix: Cite https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-pages beside 'Metric definitions may differ from existing Application Insights figures' and add that page to sources; keep the advice to compare figures. | Source: https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-pages
+- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: Licensing is unknown and licensing for this integration is not yet published. | Found: Power Pages (formerly Power Apps portals) licensing is capacity based and offers two types of capacities based on user type: Authenticated users per website/month and Anonymous users per website/month. | Fix: Set licensing.model to 'included' under the standard's product-level-licensing rule. Replace the notes and the broad 'No licence or meter is published' sentence with: 'Power Pages has capacity-based licensing for authenticated and anonymous users per website/month, with subscription and pay-as-you-go options. No licence or meter specific to this Monitor integration was found as of December 2026.' Cite https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-pages. Do not describe website-user capacity charges as a new charge for viewing Monitor. | Source: https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-pages
+- [supported, minor] Cost and licensing; Open questions / behaviour: The general Monitor overview states that metrics are available for up to 28 days. | Found: Metrics are available for only up to 28 days. | Fix: Keep the attribution to the overview and append: 'Microsoft's prerelease Monitor metrics export documentation instead describes a 30-day retention window.' Cite https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export, which says 'Retain a historical record beyond Monitor's 30-day retention window in your own storage.' | Source: https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview
 -->

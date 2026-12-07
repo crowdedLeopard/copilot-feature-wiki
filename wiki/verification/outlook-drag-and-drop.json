@@ -1,0 +1,429 @@
+{
+  "slug": "outlook-drag-and-drop",
+  "roadmapId": 568367,
+  "title": "Outlook for iOS and Android: reschedule calendar events by dragging them in day and multi-day views",
+  "status": "held",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "1 blocking finding (claim 11)"
+    ]
+  },
+  "counts": {
+    "claims": 33,
+    "confirmed": 32,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The briefing says Microsoft Learn does not describe the gesture, but Microsoft's iOS release notes document it under build 5.2632.0. The roadmap scope and published app licensing are accurate; the claimed documentation gap needs narrowing.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Risk assessment: Autonomy; Cost and licensing; rationale: risk",
+      "type": "record",
+      "claim": "Outlook mobile users can reschedule calendar events by dragging them to a new time slot.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now reschedule events by dragging them to a new time slot in your calendar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Scope: Views; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "Drag-to-reschedule is available in day and multi-day calendar views.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature is available in day and multi day views.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; summary; What's changing; Scope: Rollout; changes",
+      "type": "record",
+      "claim": "The roadmap lists the feature as Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap target is August CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; title; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap platforms are Android and iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on September 30, 2026, at 23:31:03.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-30T23:31:03\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: Microsoft Learn does not describe this feature yet",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe drag-to-reschedule as of December 2026, so feature behaviour is documented only by the roadmap.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile#august-21,-2026",
+      "quote": "## August 21, 2026\n*Build 5.2632.0*\n### Feature updates\n### iOS\n- You can now reschedule events by dragging them to a new time slot in your calendar. This feature is available in single- and multi-day views.",
+      "severity": "blocker",
+      "fix": "Replace the first sentence of that paragraph with: 'Microsoft Learn documents drag-to-reschedule in single- and multi-day views for iOS in the August 21, 2026 release notes for build 5.2632.0.' Add https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile#august-21,-2026 to sources. Retain the following sentence about what the roadmap description does not specify."
+    },
+    {
+      "n": 12,
+      "where": "What's changing: That description does not say how the drag starts",
+      "type": "record",
+      "claim": "The roadmap description does not explain how a user starts dragging an event.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now reschedule events by dragging them to a new time slot in your calendar. This feature is available in day and multi day views.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: whether the user is asked to confirm",
+      "type": "record",
+      "claim": "The roadmap description does not specify whether a drag requires confirmation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now reschedule events by dragging them to a new time slot in your calendar. This feature is available in day and multi day views.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: whether moving a meeting sends an update",
+      "type": "record",
+      "claim": "The roadmap description does not specify whether an organiser dragging a meeting sends an update to attendees.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now reschedule events by dragging them to a new time slot in your calendar. This feature is available in day and multi day views.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].ui and .api; summary; Why it matters; Risk assessment: Change; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no gesture-specific admin UI switch or automation operation for disabling drag-to-reschedule.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook mobile drag reschedule disable administrator app configuration Exchange PowerShell calendar drag drop'; 'Outlook drag reschedule Set-MailboxCalendarConfiguration'. Read app configuration keys and Exchange cmdlet syntax; no gesture switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The default state is user-opt-in: users choose whether to use the available drag gesture, and users who do not drag events do not invoke it.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now reschedule events by dragging them to a new time slot in your calendar. Searched: Outlook mobile drag reschedule disable administrator app configuration Exchange PowerShell calendar drag drop; no gesture-specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft documents no new data access for this gesture.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook iOS Android drag reschedule calendar new data access permission sign-in connection admin role'. Read release notes, FAQ and Outlook mobile architecture excerpts; no gesture-specific new data access described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft documents no new permission for this gesture.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook drag iOS permission'; 'Outlook iOS Android drag reschedule calendar new data access permission sign-in connection admin role'. Read FAQ, configuration and release notes; native calendar sync permissions describe a different feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft documents no new sign-in requirement for this gesture.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook iOS Android drag reschedule calendar new data access permission sign-in connection admin role'. Read FAQ, release notes and Outlook mobile architecture excerpts; no gesture-specific sign-in requirement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft documents no new connection for this gesture.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook iOS Android drag reschedule calendar new data access permission sign-in connection admin role'. Read FAQ, release notes and Outlook mobile architecture excerpts; no gesture-specific connection described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters; Risk assessment: Autonomy; Open questions: meeting updates",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether an organiser dragging a meeting automatically notifies attendees or prompts first.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook mobile drag event organizer attendee send update confirmation'; 'Outlook drag mobile confirmation'. Read Outlook mobile release notes and FAQ; returned meeting-update troubleshooting describes Windows clients, not this mobile gesture.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Autonomy; Governance guidance: Before rollout; Open questions: attendees",
+      "type": "absence",
+      "claim": "Microsoft has not documented what happens when an attendee attempts to drag a meeting they did not organise.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook mobile drag event organizer attendee send update confirmation'; 'Outlook iOS Android drag drop reschedule calendar day multi day meeting update attendees minimum version'. Read mobile release notes and FAQ; no attendee-drag behaviour found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope: Users; rationale: cost",
+      "type": "licensing",
+      "claim": "Licensing is included in the existing Outlook mobile app entitlement rather than a separately documented feature licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing: free for consumer use",
+      "type": "cost",
+      "claim": "Outlook for iOS and Android is free for consumer use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Outlook for iOS and Android is free for consumer usage from the iOS App store and from Google Play.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; rationale: cost",
+      "type": "licensing",
+      "claim": "Commercial users generally require an Office 365 or Microsoft 365 subscription including Office desktop applications, subject to the following small-screen plan exceptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing: small-screen subscriptions",
+      "type": "licensing",
+      "claim": "Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic and Exchange Online-only users may use Outlook mobile on integrated screens of 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing: no meter",
+      "type": "absence",
+      "claim": "Microsoft documents no feature-specific meter for drag-to-reschedule.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook iOS Android calendar drag reschedule licensing price meter permissions connection administrator role'. Read Outlook mobile FAQ licensing and release notes; no meter for the gesture found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing: no feature-specific licence",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence requirement specific to drag-to-reschedule beyond the app's general entitlement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook drag Android reschedule license'; 'Outlook iOS Android calendar drag reschedule licensing price meter permissions connection administrator role'. Read FAQ licensing and release notes; found product-level licensing, not a separate gesture licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: no feature-specific price",
+      "type": "absence",
+      "claim": "Microsoft publishes no price specific to drag-to-reschedule.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook iOS Android calendar drag reschedule licensing price meter permissions connection administrator role'. Read Outlook mobile FAQ licensing and release notes; no gesture-specific price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Governance controls: calendar configuration keys",
+      "type": "behaviour",
+      "claim": "The cited app configuration reference's calendar keys cover native calendar sync, calendar sharing and notifications, not drag-to-reschedule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "com.microsoft.outlook.Calendar.NativeSyncEnabled; com.microsoft.outlook.Calendar.NativeSyncEnabled.UserChangeAllowed; com.microsoft.outlook.Calendar.BlockSharing; com.microsoft.outlook.Calendar.NativeSyncAvailable.IntuneMAMOnly; com.microsoft.outlook.Calendar.Notifications.IntuneMAMOnly",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance controls: keys Microsoft Intune can push to the app",
+      "type": "behaviour",
+      "claim": "The app configuration reference documents settings that Microsoft Intune can deliver to Outlook for iOS and Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "With Microsoft Intune, app configuration delivered through the mobile device management OS channel is referred to as a Managed Devices App Configuration Policy (ACP)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Scope: Roles",
+      "type": "absence",
+      "claim": "Microsoft documents no administrator role for configuring this gesture.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook iOS Android drag reschedule calendar new data access permission sign-in connection admin role'. Read FAQ, app configuration reference and Outlook mobile release notes; no gesture-specific administrator role found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Rollout; Open questions: minimum versions",
+      "type": "absence",
+      "claim": "Microsoft has not published an explicit minimum app version for the gesture.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook iOS Android drag drop reschedule calendar day multi day meeting update attendees minimum version'. Read mobile release notes: no explicit minimum stated, but the August 21, 2026 iOS feature update identifies build 5.2632.0.",
+      "severity": "minor",
+      "fix": "Replace 'Microsoft has not published a minimum app version' with 'The August 21, 2026 iOS release notes list the gesture under build 5.2632.0; this is a documented release build, not an explicit minimum-version guarantee.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile#august-21,-2026."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T20:10:40.149Z",
+    "summary": {
+      "links": 3,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=568367",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

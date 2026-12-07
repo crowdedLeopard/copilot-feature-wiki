@@ -2,36 +2,42 @@
   "slug": "power-pages-track-power-pages-performance-and-usage-with-monitor-hub",
   "roadmapId": 577859,
   "title": "Power Pages: performance and usage metrics in the Power Platform admin center monitor hub",
-  "status": "verified-with-gaps",
-  "date": "2026-11-24",
+  "status": "held",
+  "date": "2026-12-07",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "2 blocking findings (claims 17, 33)"
+    ]
+  },
   "counts": {
-    "claims": 47,
+    "claims": 49,
     "confirmed": 47,
     "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
+    "contradicted": 2,
+    "blocker": 2,
     "major": 0,
-    "minor": 1
+    "minor": 3
   },
-  "summary": "The briefing passes: its roadmap facts and documented administrative paths are supported, and searches confirmed the feature-specific documentation gaps. Microsoft gives conflicting general Monitor metric-retention periods; the briefing should mention the export documentation's 30-day window alongside the overview's 28 days.",
+  "summary": "Hold: Microsoft now documents Power Pages metrics in preview, contrary to the briefing's statement that no Learn page exists. The feature documentation also describes a 30-day metrics view, so Power Pages-specific differences from the general Monitor guidance can no longer be described as unpublished. The two existing admin paths and the roadmap fields are supported.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
+      "where": "title; summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "The roadmap item concerns Power Pages.",
+      "claim": "The roadmap describes integrating Power Pages performance and usage insights into the Power Platform admin center monitor hub.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Power Pages\"]",
+      "quote": "Power Pages is integrated into the monitor hub. This integration empowers site owners, makers, and administrators to access performance and usage insights directly within the monitor hub of the Power Platform admin center.",
       "severity": null,
       "fix": null
     },
@@ -39,7 +45,7 @@
       "n": 2,
       "where": "front matter: status",
       "type": "record",
-      "claim": "The feature is in development.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -59,9 +65,20 @@
     },
     {
       "n": 4,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Power Pages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Power Pages\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only listed roadmap cloud; government clouds are not listed.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap, which does not list government clouds.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -69,10 +86,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: platforms",
       "type": "record",
-      "claim": "The roadmap lists the Web platform.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -80,10 +97,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "General availability is targeted for January CY2027.",
+      "claim": "The roadmap targets general availability for January CY2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
@@ -91,10 +108,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "Preview is targeted for October CY2026.",
+      "claim": "The roadmap targets preview for October CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"October CY2026\"",
@@ -102,10 +119,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified on 2026-10-27T23:05:02.",
+      "claim": "The roadmap record was modified at 2026-10-27T23:05:02.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-10-27T23:05:02\"",
@@ -113,24 +130,13 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "summary; What's changing; rationale: risk",
-      "type": "record",
-      "claim": "Power Pages is being integrated into the monitor hub in the Power Platform admin center.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Power Pages is integrated into the monitor hub. This integration empowers site owners, makers, and administrators to access performance and usage insights directly within the monitor hub of the Power Platform admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
       "where": "What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The planned insights are for site owners, makers and administrators.",
+      "claim": "The roadmap names site owners, makers and administrators as the audience for the insights.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This integration empowers site owners, makers, and administrators to access performance and usage insights",
+      "quote": "This integration empowers site owners, makers, and administrators to access performance and usage insights directly within the monitor hub of the Power Platform admin center.",
       "severity": null,
       "fix": null
     },
@@ -138,7 +144,7 @@
       "n": 11,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap lists session count as a metric.",
+      "claim": "The roadmap lists session count as a metric tracking the number of sessions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Session count: Tracks the number of sessions.",
@@ -149,7 +155,7 @@
       "n": 12,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Session duration measures average time spent in a session.",
+      "claim": "The roadmap lists average time spent in a session as session duration.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Session duration: Measures the average time spent in a session.",
@@ -160,7 +166,7 @@
       "n": 13,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Page load time is a P75 metric.",
+      "claim": "The roadmap lists page load time at P75.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Page load time: Captures the time it takes for a web page to fully load (P75).",
@@ -171,7 +177,7 @@
       "n": 14,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Error rate is the share of requests where pages become unresponsive or return component-level errors.",
+      "claim": "The roadmap lists error rate as the share of requests where pages become unresponsive or return component-level errors.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Error rate: Measures the percentage of requests where pages become unresponsive or return component-level errors.",
@@ -180,50 +186,39 @@
     },
     {
       "n": 15,
-      "where": "summary; What's changing; rationale: risk",
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
       "type": "record",
       "claim": "The roadmap includes trend visualisation.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Additional capabilities include trend visualization",
+      "quote": "Additional capabilities include trend visualization and the ability to download detailed reports for further analysis",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "summary; What's changing; rationale: risk",
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
       "type": "record",
       "claim": "The roadmap includes downloading detailed reports for further analysis.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "the ability to download detailed reports for further analysis",
+      "quote": "Additional capabilities include trend visualization and the ability to download detailed reports for further analysis",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: defaultState",
-      "type": "default",
-      "claim": "Microsoft has not stated the arrival default for this Power Pages integration.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages Monitor default performance metrics; Power Pages Monitor session performance usage hub default enable roles reports. Read roadmap, Monitor overview, tenant-level analytics and list tenant settings; none states this integration's arrival default.",
-      "severity": null,
-      "fix": null
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "absence",
+      "claim": "There is no Learn page for this capability yet.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-pages",
+      "quote": "# Metrics for Power Pages (preview)\n\n[This article is prerelease documentation and is subject to change.]\n\nPower Pages operational health metrics are available in the new Power Platform admin center.",
+      "severity": "blocker",
+      "fix": "Replace 'I found no Learn page for this capability yet' with 'Microsoft Learn now documents Power Pages metrics in preview, while the roadmap still says In development and targets general availability for January CY2027.' Cite https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-pages in sources and this paragraph. Replace 'Review the monitor hub once the preview appears in your tenant' with 'Review the Power Pages metrics preview where available in your tenant.' Keep the four metrics explicitly attributed to the roadmap: the preview Learn page lists Sessions, Average session duration and Page load time (P75), but not error rate."
     },
     {
       "n": 18,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No Learn page describing this Power Pages Monitor capability was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages Monitor session performance usage hub default enable roles reports; Power Pages monitor hub reports identifiers retention roles. Read Monitor overview and export documentation and Power Pages analytics; results describe surrounding features, not this integration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
       "where": "Why it matters",
       "type": "behaviour",
       "claim": "Existing Learn guidance documents site traffic analytics in the Power Platform admin center.",
@@ -234,10 +229,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 19,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Existing website error logging sends application errors to Azure Blob storage.",
+      "claim": "Website error logs can be sent to Azure Blob storage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/view-portal-error-log",
       "quote": "To access the logs, configure your website to send all application errors to an Azure Blob storage account that you own.",
@@ -245,24 +240,35 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The described metrics cover aggregate usage and performance.",
+      "n": 20,
+      "where": "Risk assessment: Data exposure; Governance controls: prose",
+      "type": "behaviour",
+      "claim": "Monitor reports aggregate usage and performance metrics calculated from runtime event logs.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Session count: Tracks the number of sessions. Session duration: Measures the average time spent in a session.",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Admins use it to understand aggregate operational health in the tenant or in specific environments. Metrics are calculated by aggregating daily event logs from runtime activity; they're not real-time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The identifiers appearing in Power Pages downloadable reports are not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Power Pages\" \"Monitor\" \"download\" \"identifiers\"'; opened monitor-power-pages and monitor-data-export. The feature page gives no report schema; the general export page gives resource identities but no Power Pages identifier mapping.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "The identifiers in downloadable reports for this integration are not yet published.",
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "General Monitor documentation grants Power Platform service admins access to Monitor data across the tenant.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages monitor hub reports identifiers retention roles. Read Power Pages analytics, capacity management, website consumption report search excerpts and Monitor export documentation; none specifies this integration's downloadable report identifiers.",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "Admin experiences are available to Power Platform service and Dynamics 365 admins, who can view Monitor data across the tenant.",
       "severity": null,
       "fix": null
     },
@@ -270,7 +276,7 @@
       "n": 23,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "General Monitor documentation allows Power Platform service admins to view Monitor data across the tenant.",
+      "claim": "General Monitor documentation grants Dynamics 365 admins access to Monitor data across the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
       "quote": "Admin experiences are available to Power Platform service and Dynamics 365 admins, who can view Monitor data across the tenant.",
@@ -281,18 +287,7 @@
       "n": 24,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "General Monitor documentation allows Dynamics 365 admins to view Monitor data across the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "Admin experiences are available to Power Platform service and Dynamics 365 admins, who can view Monitor data across the tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "Viewing resource names in Monitor requires the environment system administrator role.",
+      "claim": "Viewing names of resources in an environment requires its system administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
       "quote": "You must be assigned to the system administrator role of the environment to view the name of resources that belong to the environment.",
@@ -300,57 +295,68 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 25,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "absence",
-      "claim": "Additional Power Pages-specific roles for these Monitor metrics are not yet published.",
+      "claim": "Additional Power Pages-specific role requirements beyond the documented Monitor roles are not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages monitor hub reports identifiers retention roles; Power Pages Monitor session performance usage hub default enable roles reports. Read Monitor overview and Power Pages RBAC search excerpts; those excerpts cover site management, not these Monitor metrics.",
+      "quote": "Searched: '\"Power Pages\" \"Monitor\" \"roles\"'; opened monitor-power-pages and monitoring-overview. The feature FAQ mentions System administrators' environment scope, but no additional role beyond Monitor's documented roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap description does not describe autonomous site actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Metrics available\n\nThe following metrics will be surfaced in monitor hub:",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes metrics, trends and report downloads, not autonomous site actions.",
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Monitor figures can differ from Application Insights figures because tools use different measurement rules.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Additional capabilities include trend visualization and the ability to download detailed reports for further analysis",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-pages",
+      "quote": "Tools such as Google Analytics or Application Insights measure visits with their own rules.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-pages beside 'Metric definitions may differ from existing Application Insights figures' and add that page to sources; keep the advice to compare figures."
     },
     {
       "n": 28,
       "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Microsoft has not published which licence covers this Monitor integration.",
+      "claim": "Licensing is unknown and licensing for this integration is not yet published.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages monitor hub licensing price meter paid report export; Monitor Power Platform admin center license licensing health metrics cost. Read Monitor overview/export, tenant-level analytics and Power Pages licensing FAQ excerpts; no entitlement for this integration is stated.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-pages",
+      "quote": "Power Pages (formerly Power Apps portals) licensing is capacity based and offers two types of capacities based on user type: Authenticated users per website/month and Anonymous users per website/month.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included' under the standard's product-level-licensing rule. Replace the notes and the broad 'No licence or meter is published' sentence with: 'Power Pages has capacity-based licensing for authenticated and anonymous users per website/month, with subscription and pay-as-you-go options. No licence or meter specific to this Monitor integration was found as of December 2026.' Cite https://learn.microsoft.com/power-platform/admin/powerapps-flow-licensing-faq#power-pages. Do not describe website-user capacity charges as a new charge for viewing Monitor."
     },
     {
       "n": 29,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "No meter is published for this Monitor integration.",
+      "claim": "No meter specific to the Power Pages Monitor integration is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages monitor hub licensing price meter paid report export; Monitor Power Platform admin center license licensing health metrics cost. Read Monitor overview/export and pay-as-you-go meter search excerpts; website-visitor meters do not meter this admin reporting integration.",
+      "quote": "Searched: '\"Power Pages\" \"Monitor\" \"licensing\"'; opened monitor-power-pages, monitoring-overview, capacity-management and powerapps-flow-licensing-faq#power-pages; reviewed pay-as-you-go-meters search excerpt. No integration-specific meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Cost and licensing",
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Paid export options for this integration are not yet published.",
+      "claim": "Paid export options specific to Power Pages Monitor reports are not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages monitor hub licensing price meter paid report export. Read Monitor export documentation, Monitor overview and Power Pages capacity management; no paid export option for this integration is stated.",
+      "quote": "Searched: '\"Power Pages\" \"Monitor\" \"paid export\"'; opened monitor-data-export and monitor-power-pages. General export documentation requires a Managed Environment but gives no Power Pages-specific paid export option or price.",
       "severity": null,
       "fix": null
     },
@@ -369,73 +375,84 @@
       "n": 32,
       "where": "Cost and licensing; Open questions",
       "type": "behaviour",
-      "claim": "General Monitor documentation states that metrics are available for up to 28 days.",
+      "claim": "The general Monitor overview states that metrics are available for up to 28 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
       "quote": "Metrics are available for only up to 28 days.",
       "severity": "minor",
-      "fix": "Keep the attribution to the overview, then add: \"Microsoft's prerelease Monitor metrics export documentation instead describes a 30-day retention window (https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export).\" That page says: \"Retain a historical record beyond Monitor's 30-day retention window in your own storage.\""
+      "fix": "Keep the attribution to the overview and append: 'Microsoft's prerelease Monitor metrics export documentation instead describes a 30-day retention window.' Cite https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export, which says 'Retain a historical record beyond Monitor's 30-day retention window in your own storage.'"
     },
     {
       "n": 33,
       "where": "Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "Power Pages-specific differences from general Monitor retention are not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages monitor hub reports identifiers retention roles. Read Monitor overview/export and Power Pages analytics/error-log documentation; no retention rule for this integration is stated. Existing site diagnostic-log retention is a different mechanism.",
-      "severity": null,
-      "fix": null
+      "claim": "Any Power Pages-specific differences from the general seven-day log and 28-day metric guidance are not yet published.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-pages",
+      "quote": "The site list shows values for the last 30 days, and the charts in the details pane show one value for each day.",
+      "severity": "blocker",
+      "fix": "Replace 'any Power Pages-specific differences are not yet published' with 'The Power Pages preview documentation says the site list shows values for the last 30 days and the details charts show one value per day.' Cite https://learn.microsoft.com/power-platform/admin/monitoring/monitor-power-pages. In Open questions replace the retention question with 'How does the Power Pages preview's 30-day metrics view relate to the general Monitor overview's 28-day metric guidance, and what do the downloadable reports contain?' Do not infer a Power Pages-specific log-retention period."
     },
     {
       "n": 34,
-      "where": "controls[0].ui",
+      "where": "controls[0].ui; Governance controls: Site traffic analytics",
       "type": "admin-path",
-      "claim": "Site traffic analytics is reached at Power Platform admin center > Manage > Products > Power Pages > Analytics (preview).",
+      "claim": "Site traffic analytics is reached in the Power Platform admin center through Manage > Products > Power Pages > Analytics (preview).",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/admin-center-analytics",
-      "quote": "Sign in to the Power Platform admin center. In the left navigation, select Manage. Under Products, select Power Pages and then select Analytics (preview).",
+      "quote": "In the left navigation, select Manage.\n3. Under Products, select Power Pages and then select Analytics (preview).",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "controls[0].api",
+      "where": "controls[0].api; Governance controls: Site traffic analytics",
       "type": "absence",
-      "claim": "No API or automation equivalent for the existing site traffic analytics control is documented.",
+      "claim": "An API or automation equivalent for the existing site traffic analytics dashboard is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages analytics traffic API Power Platform API pac admin PowerShell; Power Pages traffic analytics API. Read analytics page, Websites API operations, pac power-pages/pages excerpts and Monitor export documentation; no equivalent for the existing traffic dashboard is stated.",
+      "quote": "Searched: '\"Power Platform API\" \"Power Pages\" \"traffic\" analytics' and '\"Power Pages\" \"analytics\" \"Get-Admin\"'; opened admin-center-analytics, Websites API operations and pac power-pages reference; no equivalent traffic analytics operation found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "controls[0].note",
-      "type": "role",
-      "claim": "Dynamics 365 administrators can access the existing traffic analytics dashboard.",
+      "where": "controls[0].scope; Governance controls: Site traffic analytics",
+      "type": "applicability",
+      "claim": "The traffic analytics dashboard has tenant-wide scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/admin-center-analytics",
-      "quote": "To access the analytics dashboard, you should have one of the following roles: Dynamics 365 administrator",
+      "quote": "View traffic analytics for all websites in a tenant",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "controls[0].note",
+      "where": "controls[0].note; Governance controls: Site traffic analytics",
       "type": "role",
-      "claim": "Power Platform administrators can access the existing traffic analytics dashboard.",
+      "claim": "Dynamics 365 administrators can access the traffic analytics dashboard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/admin-center-analytics",
-      "quote": "To access the analytics dashboard, you should have one of the following roles: ... Power Platform administrator",
+      "quote": "To access the analytics dashboard, you should have one of the following roles:\n\n- Dynamics 365 administrator",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[0].note",
+      "where": "controls[0].note; Governance controls: Site traffic analytics",
       "type": "role",
-      "claim": "System administrators can access traffic analytics only for their environments.",
+      "claim": "Power Platform administrators can access the traffic analytics dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/admin/admin-center-analytics",
+      "quote": "To access the analytics dashboard, you should have one of the following roles:\n\n- Dynamics 365 administrator\n- Power Platform administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].note; Governance controls: Site traffic analytics",
+      "type": "role",
+      "claim": "System administrators can view traffic analytics only for environments where they hold that role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/admin-center-analytics",
       "quote": "System administrator (You can only see environments for which you're a system administrator.)",
@@ -443,10 +460,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[0].note; Governance controls",
-      "type": "availability",
-      "claim": "Existing traffic analytics reports cover public sites and exclude private sites.",
+      "n": 40,
+      "where": "controls[0].note; Governance controls: prose",
+      "type": "applicability",
+      "claim": "The existing traffic reports cover public sites and exclude private sites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/admin-center-analytics",
       "quote": "Traffic reports are available only for public sites. Private sites aren't included in these reports.",
@@ -454,41 +471,52 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[1].ui",
+      "n": 41,
+      "where": "controls[1].ui; Governance controls: Diagnostic logs for a site",
       "type": "admin-path",
-      "claim": "Site diagnostic logging is reached at Power Platform admin center > Resources > Power Pages sites > site > Site Actions > Enable diagnostics logs.",
+      "claim": "Diagnostic logging is reached in the Power Platform admin center through Resources > Power Pages sites > site > Site Actions > Enable diagnostics logs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/view-portal-error-log#enable-diagnostic-logging",
-      "quote": "Open the Power Platform admin center. Under the Resources section, select Power Pages sites. Select your website. From the Site Actions menu, select Enable diagnostics logs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[1].api",
-      "type": "absence",
-      "claim": "No documented API or automation equivalent enables this site's diagnostic logging to Azure Blob storage.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Pages enable diagnostic logging API Power Platform pac pages PowerShell; Power Pages diagnostic logging API enable. Read error-log page, Websites API operations and PAC excerpts; PowerPagesLog table excerpts concern WAF/CDN logs, not this logging configuration.",
+      "quote": "Open the Power Platform admin center.\n2. Under the Resources section, select Power Pages sites.\n3. Select your website.\n4. From the Site Actions menu, select Enable diagnostics logs.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "controls[2].ui and api; controls[2].note; Governance controls",
+      "where": "controls[1].api; Governance controls: Diagnostic logs for a site",
       "type": "absence",
-      "claim": "No Power Pages-specific Monitor enablement or scoping switch is documented on the UI or automation surfaces.",
+      "claim": "An automation equivalent for enabling site diagnostic logs to Azure Blob storage is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Pages Monitor hub enable disable scoping tenant settings API; Power Pages Monitor default performance metrics. Read Monitor overview, tenant analytics, list tenant settings, Websites API and PAC excerpts; Copilot hub AI switches are for a different capability.",
+      "quote": "Searched: '\"Power Platform API\" \"Power Pages\" \"diagnostic\"' and 'Power Pages diagnostic logging PowerShell Set-PowerAppPortal Enable diagnostics API'; opened view-portal-error-log, Websites API operations and pac power-pages; no enabling operation found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "controls[2].note; Governance controls",
+      "where": "controls[1].scope; Governance controls: Diagnostic logs for a site",
+      "type": "applicability",
+      "claim": "Diagnostic logging is configured for an individual site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-pages/admin/view-portal-error-log#enable-diagnostic-logging",
+      "quote": "Select your website.\n4. From the Site Actions menu, select Enable diagnostics logs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].ui and controls[2].api; Governance controls: prose",
+      "type": "absence",
+      "claim": "No Power Pages-specific Monitor enablement or scoping switch is documented in the UI or API.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Power Pages\" \"Monitor\" \"enablement\"' and '\"Power Pages\" \"Monitor\" \"scoping\"'; opened monitor-power-pages, monitoring-overview, Websites API operations and pac power-pages. No feature-specific enablement or scoping switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[2].note; Governance controls: prose",
       "type": "applicability",
       "claim": "Monitor generally requires tenant-level analytics to be enabled.",
       "status": "supported",
@@ -498,57 +526,57 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Governance controls",
+      "n": 46,
+      "where": "Governance controls: tenant-level analytics path",
       "type": "admin-path",
-      "claim": "The general analytics enablement path is Power Platform admin center > Manage > Tenant settings > Analytics > Tenant-level analytics > Enable > Save.",
+      "claim": "Tenant-level analytics can be enabled in the Power Platform admin center through Manage > Tenant settings > Analytics > Tenant-level analytics > Enable > Save.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
-      "quote": "In the navigation pane, select Manage. In the Manage pane, select Tenant settings. On the Tenant settings page, select Analytics. In the Analytics pane, turn the Tenant-level analytics option to Enable. Select Save.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Monitor is an area of the Power Platform admin center for operational health reporting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "Your organization can use the Monitor area of the Power Platform admin center to measure and improve operational health metrics of resources that are built or deployed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "General Monitor aggregates runtime event logs into health metrics for admins and makers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-      "quote": "The Monitor experience is available to both makers ... and admins ... Metrics are calculated by aggregating daily event logs from runtime activity; they're not real-time.",
+      "quote": "In the navigation pane, select Manage.\n3. In the Manage pane, select Tenant settings.\n4. On the Tenant settings page, select Analytics.\n5. In the Analytics pane, turn the Tenant-level analytics option to Enable.\n6. Select Save.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Governance controls",
+      "where": "Governance controls: Monitor description",
       "type": "behaviour",
-      "claim": "Power Pages capacity management includes capacity and licensing views.",
+      "claim": "The Monitor area of the Power Platform admin center is part of an experience available to administrators and makers for resource health reporting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
+      "quote": "The Monitor experience is available to both makers (in experiences such as Power Apps) and admins (in experiences such as the Power Platform admin center).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls: capacity management link",
+      "type": "behaviour",
+      "claim": "Power Pages capacity management provides capacity consumption and licensing views.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-pages/admin/capacity-management",
       "quote": "The Power Pages capacity management experience in the Power Platform admin center allows administrators to manage Power Pages capacity and monitor capacity consumption. This experience also provides an overview of the different licensing models in use.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The Power Pages Monitor integration's default state on arrival is not explicitly stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Power Pages\" \"Monitor\" \"default\"'; read roadmap record, monitor-power-pages, monitoring-overview and tenant-level-analytics. They describe availability and an analytics prerequisite, but not the integration's rollout default for existing tenants.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-24T07:39:42.821Z",
+    "at": "2026-12-07T20:10:54.542Z",
     "summary": {
       "links": 7,
-      "unreachable": 6,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -561,33 +589,33 @@
       },
       {
         "url": "https://learn.microsoft.com/power-pages/admin/admin-center-security",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/admin/admin-center-analytics",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/admin/view-portal-error-log#enable-diagnostic-logging",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/tenant-level-analytics",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-pages/admin/capacity-management",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -596,38 +624,28 @@
         "side": "ui",
         "governs": "Site traffic analytics",
         "docs": "https://learn.microsoft.com/power-pages/admin/admin-center-analytics",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Products",
           "Power Pages",
           "Analytics"
         ],
-        "missing": [
-          "Manage",
-          "Products",
-          "Power Pages",
-          "Analytics"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Diagnostic logs for a site",
         "docs": "https://learn.microsoft.com/power-pages/admin/view-portal-error-log#enable-diagnostic-logging",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Resources",
           "Power Pages sites",
           "Site Actions",
           "Enable diagnostics logs"
         ],
-        "missing": [
-          "Resources",
-          "Power Pages sites",
-          "Site Actions",
-          "Enable diagnostics logs"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -653,6 +671,12 @@
     },
     {
       "date": "2026-11-17",
+      "status": "verified-with-gaps",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
       "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"

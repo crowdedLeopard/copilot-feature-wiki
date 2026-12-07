@@ -3,7 +3,7 @@
   "roadmapId": 576794,
   "title": "Power Automate: configure Flow checker rules and notifications for desktop flows in the admin portal",
   "status": "verified-with-gaps",
-  "date": "2026-11-24",
+  "date": "2026-12-07",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 60,
-    "confirmed": 60,
+    "claims": 59,
+    "confirmed": 59,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing accurately distinguishes the roadmap's launched notifications from Learn's documented rule configuration. The licensing, permissions and PowerShell call are supported; the admin-center path could be extended to name the Excluded Rules control. The cited Learn pages opened successfully despite the pre-check's rate-limit errors.",
+  "summary": "The briefing correctly distinguishes the roadmap's notification capability from the documented Flow checker rule settings. No blocking errors were found; the Solution checker path could be extended to name the Excluded Rules dropdown.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: roadmapId, products; title",
-      "type": "record",
-      "claim": "Roadmap item 576794 concerns Power Automate desktop-flow checker notifications in the admin portal.",
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "Power Automate provides portal configuration of desktop Flow checker rules.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 576794; \"title\": \"Power Automate: Desktop flows - Configure notifications for desktop flow checker in admin portal\"; \"products\": [\"Power Automate\"]",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
+      "quote": "Define and manage rules through Solution checker in the Power Platform admin center and Flow checker configuration in the Power Automate portal.",
       "severity": null,
       "fix": null
     },
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The roadmap lists the feature as Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant), and no US Government cloud.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -72,7 +72,7 @@
       "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The platform listed is Web.",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record supplies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -114,9 +114,75 @@
     },
     {
       "n": 9,
-      "where": "What's changing; summary; controls[2].note",
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The documented rule configuration is included through the Managed Environments entitlement in Power Automate Premium and other qualifying licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
+      "quote": "Managed environments are included as an entitlement in the following licenses: Power Apps Premium, Power Automate Premium, Microsoft Copilot Studio",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.notes; summary; Cost and licensing; Scope",
+      "type": "availability",
+      "claim": "The documented Flow checker configuration is available only in Managed Environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
+      "quote": "Known limitations\n\n- Available only in Managed Environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "All active usage in a managed environment requires a qualifying standalone licence or pay-as-you-go meter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
+      "quote": "When you activate managed environments in an environment, all active usage requires one of these standalone licenses or pay-as-you-go meters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Notification-specific licensing has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"desktop flow checker\" notifications licensing pricing. Opened Flow checker and Licensing requirements for managed environments; neither names notification-specific licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published notification-specific pricing or charges.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"desktop flow checker\" notifications licensing pricing. Opened Flow checker and Licensing requirements for managed environments; neither states a notification price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The notification control's default state is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"desktop flow checker\" \"notification\" \"default\"; \"desktop\" \"Flow checker\" notifications default recurrence recipients. Read roadmap and Flow checker; automatic enablement does not specify whether alerts are sent before configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; controls[2].governs",
       "type": "record",
-      "claim": "The roadmap describes configurable notifications in the Power Automate portal for violations across all desktop flows in an environment.",
+      "claim": "The roadmap describes configurable notifications for checker violations across all desktop flows in an environment.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The desktop flow checker in the Power Automate portal extends rule-based static analysis to provide configurable notifications for violations detected across all desktop flows in an environment.",
@@ -124,8 +190,8 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing; controls[2].governs",
+      "n": 16,
+      "where": "What's changing; controls[2].note",
       "type": "record",
       "claim": "The roadmap says administrators can select error, warning or informational notification types.",
       "status": "supported",
@@ -135,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 17,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap says administrators can adjust severity levels.",
@@ -146,43 +212,43 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 18,
       "where": "What's changing; controls[2].governs",
       "type": "record",
-      "claim": "The roadmap describes configurable notification thresholds.",
+      "claim": "The roadmap names thresholds as configurable parameters.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "define parameters such as thresholds, recurrence, and scope",
+      "quote": "define parameters such as thresholds, recurrence, and scope.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 19,
       "where": "What's changing; controls[2].governs",
       "type": "record",
-      "claim": "The roadmap describes configurable notification recurrence.",
+      "claim": "The roadmap names recurrence as a configurable parameter.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "define parameters such as thresholds, recurrence, and scope",
+      "quote": "define parameters such as thresholds, recurrence, and scope.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 20,
       "where": "What's changing; controls[2].governs",
       "type": "record",
-      "claim": "The roadmap describes configurable notification scope.",
+      "claim": "The roadmap names scope as a configurable parameter.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "define parameters such as thresholds, recurrence, and scope",
+      "quote": "define parameters such as thresholds, recurrence, and scope.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 21,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says the checker uses the same rule engine that runs during flow initialisation and analysis.",
+      "claim": "The roadmap says the checker uses the rule engine that runs during flow initialisation and analysis.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The checker uses the same rule engine that runs during initialization and analysis of flows",
@@ -190,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 22,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says that engine loads default and custom rules.",
+      "claim": "The roadmap says the engine loads default and custom rules.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "loading default and custom rules to evaluate quality, performance, and maintainability issues.",
@@ -201,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 23,
       "where": "Why it matters",
       "type": "record",
-      "claim": "The roadmap's stated purpose is to help administrators identify quality issues before run failures or support escalations.",
+      "claim": "The roadmap's stated purpose is earlier identification of quality issues before run failures or support escalations.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "But today you only discover problems when they cause run failures or support escalations. With configurable notifications in the admin portal, you choose which rule violations trigger alerts",
@@ -212,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 24,
       "where": "What's changing; Open questions",
       "type": "record",
       "claim": "The record says Enabled for admins/makers/marketers automatically.",
@@ -223,32 +289,32 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 25,
       "where": "What's changing",
-      "type": "absence",
-      "claim": "The record does not specify whether a notification is sent before administrators configure one.",
+      "type": "record",
+      "claim": "The roadmap does not state whether a notification is sent before an administrator configures one.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: read the full roadmap description, including 'Enabled for admins/makers/marketers automatically'; it describes capability availability but no initial notification configuration or sending behaviour.",
+      "source": "roadmap record",
+      "quote": "Administrators can select the notification type (error, warning, or informational), adjust severity levels, and define parameters such as thresholds, recurrence, and scope.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 26,
       "where": "What's changing; controls[0].governs; Governance guidance",
-      "type": "behaviour",
-      "claim": "Administrators and appropriately permitted users can enable or disable Flow checker rules.",
+      "type": "role",
+      "claim": "Administrators and appropriately permitted users can enable or disable rules.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
-      "quote": "Administrators and users with the appropriate permissions can: Enable or disable rules.",
+      "quote": "Administrators and users with the appropriate permissions can:\n\n- Enable or disable rules.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 27,
       "where": "What's changing; controls[0].governs; Governance guidance",
       "type": "behaviour",
-      "claim": "Flow checker rule severity can be configured as error, warning or info.",
+      "claim": "Rule severity can be configured as error, warning or info.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
       "quote": "Configure severity levels (error, warning, info).",
@@ -256,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 28,
       "where": "What's changing; controls[0].governs; Scope; Governance guidance",
       "type": "behaviour",
-      "claim": "Rules supporting parameters allow custom values such as thresholds and limits in the Power Automate portal.",
+      "claim": "The Power Automate portal supports custom values such as thresholds and limits for rules that support parameters.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
       "quote": "Configure custom values for rules that support parameters, such as thresholds and limits (Power Automate portal only).",
@@ -267,21 +333,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "controls[0].ui; What's changing; Governance guidance; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Power Automate portal route is Desktop flows > Flow checker > Flow checker configuration > Save.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
-      "quote": "Go to the Desktop flows page in the Power Automate portal. Select Flow checker. In the Flow checker configuration pane, configure the desired rules. For each rule, you can: ... Select Save.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing; Why it matters; Scope; controls[0].scope; rationale: risk",
-      "type": "behaviour",
-      "claim": "Flow checker configuration applies at environment level and affects every desktop flow in the selected environment.",
+      "n": 29,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; controls[0].scope; rationale: impact",
+      "type": "applicability",
+      "claim": "Flow checker configuration affects all desktop flows in the selected environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
       "quote": "Flow checker configuration applies at the environment level and affects all desktop flows within the selected environment.",
@@ -289,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "n": 30,
+      "where": "What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "Desktop flows already open in the designer must be reopened for configuration changes to take effect.",
+      "claim": "Makers must reopen desktop flows already open in the designer for configuration changes to take effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
       "quote": "For desktop flows that are already open in the designer, reopen the flow for configuration changes to take effect.",
@@ -300,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; controls[1].governs, note; Risk assessment; Governance guidance; Governance controls",
+      "n": 31,
+      "where": "What's changing; controls[1].governs and note; Risk assessment; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "Power Platform admin-center Solution checker enforcement takes precedence over portal Flow checker configuration.",
+      "claim": "Power Platform admin center Solution checker enforcement takes precedence over Power Automate portal Flow checker configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
       "quote": "Solution checker enforcement settings that you configure in the Power Platform admin center take precedence over Flow checker configuration settings in the Power Automate portal.",
@@ -311,8 +366,8 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "n": 32,
+      "where": "What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
       "claim": "Rules restricted through Solution checker enforcement cannot be modified in the Power Automate portal.",
       "status": "supported",
@@ -322,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 33,
       "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "Environments in a group with defined configuration inherit rule settings that cannot be edited individually.",
+      "claim": "An environment in an environment group with a defined configuration inherits rule settings that cannot be edited individually.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
       "quote": "If the environment is part of an environment group with a defined configuration, the rule settings are inherited and can't be edited individually.",
@@ -333,142 +388,98 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[2]; summary; What's changing; Scope; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "Learn documents no desktop-flow checker notification UI or API for notification types, thresholds, recurrence or scope as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Flow checker notifications default recurrence'; 'Flow checker notification configuration Power Platform API pac admin PowerShell'. Read static-analysis, solution-checker enforcement, msdyn_analysisoverride and monitoring/alerts; none documents these checker notification controls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing; Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Learn does not document recipients, delivery channel or message contents for these desktop-flow checker notifications.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'desktop flow Flow checker notifications recurrence recipients default licensing charges'. Read static-analysis and monitoring/alerts; runtime-notifications search excerpt concerns console runs, not checker violations. No checker notification recipients, channel or payload found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0].api; Governance controls table",
-      "type": "absence",
-      "claim": "Microsoft documents no API operation for the portal's Flow checker rule enablement, severity and custom parameter configuration.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Flow checker configuration API Dataverse table PowerShell parameters enable rules'; desktop-flow static-analysis table/entity reference. Read static-analysis and msdyn_analysisoverride messages/columns; the table describes solution checker, not this portal configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Solution checker enforcement and exclusions are reached at Manage > Environments > environment > Edit Managed Environments > Solution checker enforcement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker",
-      "quote": "select Manage. ... select Environments. Select a managed environment. ... select Edit Managed Environments ... under Solution checker enforcement. ... Use the Excluded Rules dropdown list to select the rules to exclude from enforcement.",
-      "severity": "minor",
-      "fix": "For rule exclusions, extend controls[1].ui.path and its rendered table cell to 'Manage > Environments > environment > Edit Managed Environments > Solution checker enforcement > Excluded Rules'. The current path correctly reaches the section containing both controls."
-    },
-    {
-      "n": 33,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "SetManagedEnvironmentSolutionCheckerEnforcementLevel supports -EnvironmentId, -Level warn and -RuleExclusions with rule names.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker",
-      "quote": "SetManagedEnvironmentSolutionCheckerEnforcementLevel -EnvironmentId 8d996ece-8558-4c4e-b459-a51b3beafdb4 -Level warn; SetManagedEnvironmentSolutionCheckerEnforcementLevel -EnvironmentId 8d996ece-8558-4c4e-b459-a51b3beafdb4 -Level none -RuleExclusions \"web-use-async,web-use-offline\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 34,
-      "where": "summary; licensing.notes; Cost and licensing; Scope; controls[1].note",
-      "type": "availability",
-      "claim": "The documented Flow checker rule configuration is available only in Managed Environments.",
+      "where": "controls[0].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Power Automate portal path is Desktop flows > Flow checker > Flow checker configuration > Save.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
-      "quote": "Known limitations: Available only in Managed Environments.",
+      "quote": "Go to the Desktop flows page in the Power Automate portal.\n2. Select Flow checker.\n3. In the Flow checker configuration pane, configure the desired rules.\n4. Select Save.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "front matter: licensing.model, licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The documented configuration has an included entitlement through Managed Environments in Power Automate Premium and other qualifying licences.",
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented automation for the environment-level Flow checker rule configuration.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
-      "quote": "Managed environments are included as an entitlement in the following licenses: Power Apps Premium, Power Automate Premium, Microsoft Copilot Studio",
+      "source": null,
+      "quote": "Searched: \"Flow checker\" \"configuration\" API analysisoverride rule severity parameters; \"Flow checker\" \"configuration\" \"Power Platform API\" \"pac\" PowerShell; \"msdyn_analysisoverride\" \"desktop\". Read Flow checker and Analysis Override reference; no mapped operation for this control.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "All active usage in an activated Managed Environment requires a qualifying standalone licence or meter.",
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Solution checker enforcement and rule exclusions are reached through Manage > Environments > environment > Edit Managed Environments > Solution checker enforcement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
-      "quote": "When you activate managed environments in an environment, all active usage requires one of these standalone licenses or pay-as-you-go meters.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker",
+      "quote": "select Manage. ... select Environments. ... Select a managed environment. ... select Edit Managed Environments ... under Solution checker enforcement. ... Use the Excluded Rules dropdown list to select the rules to exclude from enforcement.",
+      "severity": "minor",
+      "fix": "Extend controls[1].ui.path and the corresponding rendered table path to 'Manage > Environments > environment > Edit Managed Environments > Solution checker enforcement > Excluded Rules' for exclusions, as documented at https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker. The existing path reaches the correct section."
     },
     {
       "n": 37,
-      "where": "licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "A licence requirement specific to desktop-flow checker notifications is not yet published.",
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "SetManagedEnvironmentSolutionCheckerEnforcementLevel supports -EnvironmentId, -Level warn and -RuleExclusions to configure environment enforcement and excluded rules.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Flow checker notifications licensing price meter'; 'desktop flow Flow checker notifications recurrence recipients default licensing charges'. Read static-analysis and managed-environment-licensing; general entitlement is published, but no notification-specific licence requirement found.",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker",
+      "quote": "SetManagedEnvironmentSolutionCheckerEnforcementLevel -EnvironmentId 8d996ece-8558-4c4e-b459-a51b3beafdb4 -Level warn\nSetManagedEnvironmentSolutionCheckerEnforcementLevel -EnvironmentId 8d996ece-8558-4c4e-b459-a51b3beafdb4 -Level none -RuleExclusions \"web-use-async,web-use-offline\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A price, charge or meter specific to desktop-flow checker notifications is not yet published.",
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The enforcement PowerShell function is defined in PowerApps-Samples and must be imported before use.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Flow checker notifications licensing price meter'. Read static-analysis and managed-environment-licensing; pay-as-you-go-meters search excerpts meter flow runs, not checker notifications. No notification-specific price or meter found.",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker",
+      "quote": "These functions are defined in the PowerApps-Samples repo, which must be imported before invoking.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The initial sending or enforcement state of the new notification control is unknown.",
+      "where": "controls[2].ui and api; summary; What's changing; Scope; Governance guidance; Governance controls",
+      "type": "absence",
+      "claim": "Learn does not document UI or API controls for Flow checker notification types, thresholds, recurrence or scope.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Flow checker notifications default recurrence'; read roadmap description and static-analysis. Automatic availability does not specify configured alerts; designer analysis runs automatically, but no new notification control's initial sending or enforcement state is stated.",
+      "quote": "Searched: \"Flow checker\" \"notifications\" \"configuration\"; \"desktop\" \"Flow checker\" notifications default recurrence recipients; \"Flow checker\" \"API\" \"rules\" \"Power Platform\". Read Flow checker, Solution checker enforcement and Analysis Override reference; no notification control.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Why it matters",
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "The sources do not say that this notification change alters existing rule defaults.",
+      "claim": "Microsoft has not documented the delivery channel, recipients or content of these Flow checker notifications.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Flow checker notifications default recurrence'. Read roadmap description and full static-analysis, including rule severities and known limitations; neither states that this notification rollout changes existing defaults.",
+      "quote": "Searched: \"desktop\" \"Flow checker\" notifications default recurrence recipients; \"Flow checker\" \"notifications\" \"configuration\". Read Flow checker; runtime-notifications search excerpts concern console run states, not checker-violation alerts.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The sources do not state whether this notification feature changes existing rule defaults.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"desktop flow checker\" \"notification\" \"default\"; \"Flow checker\" \"notifications\" \"configuration\". Read roadmap and Flow checker; neither states that this release changes existing rule defaults.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "The checker analyses desktop flows against rules.",
+      "claim": "Flow checker performs rule-based static analysis of desktop flows and reports violations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
       "quote": "Static analysis rules are predefined guidelines that help ensure your flows are secure, maintainable, and performant. Each rule targets specific aspects of flow design",
@@ -476,21 +487,32 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Why it matters; Risk assessment: Security & identity; rationale: risk, impact",
+      "n": 43,
+      "where": "Why it matters; rationale: impact",
       "type": "behaviour",
-      "claim": "Makers see rule violations and their severity in the desktop-flow designer.",
+      "claim": "Desktop-flow makers see rule violations in the designer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
-      "quote": "Flow checker error violations show an inline indicator and a popup with more details. Warnings also appear inline in the designer workspace, like errors.",
+      "quote": "On the right side of the designer, you see a dedicated Flow Checker button. The number on the button shows the total violations in the desktop flow.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Risk assessment: Security & identity; Scope",
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The Flow checker page documents no new data source or external destination introduced by this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"desktop flows\" \"static analysis\" \"data\" \"automatically\". Read the full Flow checker page; it describes flow analysis, configuration and results, not a new data source or notification destination.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Security & identity; Scope: Roles",
       "type": "role",
-      "claim": "Analysis Override Read permits viewing current configuration.",
+      "claim": "Analysis Override Read privileges allow roles to view the current configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
       "quote": "prvReadmsdyn_analysisoverride (Analysis Override - Read) to view the current configuration.",
@@ -498,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Security & identity; Scope",
+      "n": 46,
+      "where": "Risk assessment: Security & identity; Scope: Roles",
       "type": "role",
-      "claim": "Analysis Override Write permits modifying severity, parameter values and rule enablement.",
+      "claim": "Analysis Override Write privileges allow roles to modify severity, parameter values and rule enablement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
       "quote": "prvWritemsdyn_analysisoverride (Analysis Override - Write) to modify rule settings, including severity levels, parameter values, and rule enablement.",
@@ -509,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Security & identity; Scope",
+      "n": 47,
+      "where": "Risk assessment: Security & identity; Scope: Roles",
       "type": "role",
-      "claim": "Analysis Override Create permits creating new rule overrides.",
+      "claim": "Analysis Override Create privileges allow roles to create new rule overrides.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
       "quote": "prvCreatemsdyn_analysisoverride (Analysis Override - Create) to create new rule overrides.",
@@ -520,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Risk assessment: Security & identity; Scope",
+      "n": 48,
+      "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Learn tells Power Platform administrators to assign appropriate Analysis Override privileges to roles requiring access.",
+      "claim": "Learn tells Power Platform administrators to assign appropriate Analysis Override privileges to roles requiring feature access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
       "quote": "Power Platform administrators should assign the appropriate Analysis Override privileges to any roles that require access to the feature:",
@@ -531,32 +553,65 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Unsafe password security is a documented security rule.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
-      "quote": "Unsafe password security ... Type: Security",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Unsafe password security has Warning as its listed severity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
-      "quote": "Unsafe password security ... Severity: Warning",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 49,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Unsafe password security is a security rule listed on the Flow checker page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
+      "quote": "Unsafe password security\n\n- Severity: Warning\n- Type: Security\n- Error details: Passwords are managed insecurely in the flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The Flow checker page lists Warning as the severity for Unsafe password security.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
+      "quote": "Unsafe password security\n\n- Severity: Warning",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Disabling a rule through the environment configuration removes that rule's signal across desktop flows in that environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
+      "quote": "Enable or disable rules. ... Flow checker configuration applies at the environment level and affects all desktop flows within the selected environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "absence",
+      "claim": "Learn documents no checker step that edits or stops a flow or changes its data.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"desktop flows\" \"static analysis\" blocks running data notifications; \"desktop flows\" \"static analysis\" \"data\" \"automatically\". Read Flow checker in full; it describes inspection, reports and suggested fixes, not automatic flow edits or stopping.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The Flow checker page does not say whether a static-analysis violation can block a desktop flow from running.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"desktop flows\" \"static analysis\" blocks running data notifications. Read Flow checker; no execution-blocking statement. Handle errors search excerpt describes design-time errors generally, not whether these static-analysis rule violations block execution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Deleting copied actions after viewing a violation detail can trigger unhandled errors.",
+      "claim": "Deleting copied actions after viewing a rule violation can trigger unhandled errors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
       "quote": "Deleting copied actions after viewing a rule violation detail can trigger unhandled errors.",
@@ -564,158 +619,92 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "A nonsensitive password variable in Display input dialog causes static analysis to fail during rule evaluation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
-      "quote": "Using a nonsensitive password variable in the following actions causes static analysis to fail during rule evaluation. Display input dialog",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "A nonsensitive password variable in Display select folder dialog causes static analysis to fail during rule evaluation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
-      "quote": "Using a nonsensitive password variable in the following actions causes static analysis to fail during rule evaluation. ... Display select folder dialog",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "A nonsensitive password variable in Display custom form causes static analysis to fail during rule evaluation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
-      "quote": "Using a nonsensitive password variable in the following actions causes static analysis to fail during rule evaluation. ... Display custom form",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Scope; Open questions",
-      "type": "behaviour",
-      "claim": "Learn's known limitation says customisation is limited to enablement and severity, unlike its Rule management section's parameter support.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
-      "quote": "Configure custom values for rules that support parameters, such as thresholds and limits (Power Automate portal only). ... Rule customization is limited to enabling or disabling rules and configuring severity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Scope; controls[1].governs, scope",
-      "type": "applicability",
-      "claim": "Learn documents applying rules to environments or environment groups through the Power Platform admin center for Managed Environments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
-      "quote": "Apply rules to specific environments or environment groups (Managed Environments, Power Platform admin center only). ... In the Solution checker enforcement section, configure which rules should be excluded for the selected environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 55,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "The Flow checker Learn page documents no new data source or external destination.",
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A nonsensitive password variable in Display input dialog, Display select folder dialog or Display custom form causes static analysis to fail during rule evaluation.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'desktop flows Flow checker block running data destination'. Read full static-analysis, including portal and designer analysis, rules and limitations; no new analysis data source or external destination is specified.",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
+      "quote": "Using a nonsensitive password variable in the following actions causes static analysis to fail during rule evaluation.\n    - Display input dialog\n    - Display select folder dialog\n    - Display custom form",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "absence",
-      "claim": "Learn documents reporting violations, not a checker step that automatically edits or stops a desktop flow.",
+      "where": "Scope; controls[1].governs and scope",
+      "type": "applicability",
+      "claim": "Solution checker enforcement allows rule exclusions for the selected managed environment.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'desktop flows Flow checker block running data destination'. Read full static-analysis: reporting, highlighting and suggested manual fixes are described; no automatic flow edit or runtime stop is documented. Solution checker import blocking is a different operation.",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker",
+      "quote": "Select a managed environment. ... select Edit Managed Environments ... under Solution checker enforcement. ... Use the Excluded Rules dropdown list to select the rules to exclude from enforcement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The Flow checker page does not say whether a static-analysis violation can block a desktop flow from running.",
+      "where": "Scope: Environments and flows; controls[1].note",
+      "type": "applicability",
+      "claim": "Applying rules to specific environments or environment groups is documented as a Power Platform admin center capability for Managed Environments.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'desktop flows Flow checker block running data destination'. Read static-analysis in full; no execution-blocking behaviour stated. The errors search excerpt distinguishes ordinary design-time errors and warnings, not severity overrides of static-analysis rules.",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
+      "quote": "Apply rules to specific environments or environment groups (Managed Environments, Power Platform admin center only).",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "summary",
-      "type": "absence",
-      "claim": "The supplied roadmap and documentation impose no mandatory administrator action for this notification feature.",
+      "where": "Scope: Prerequisite; Open questions",
+      "type": "behaviour",
+      "claim": "The Flow checker page's known limitations restrict customisation to enablement and severity, despite its Rule management section also documenting parameter values.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'desktop flow Flow checker notifications recurrence recipients default licensing charges'. Read full roadmap and static-analysis; neither imposes a required notification-configuration action or deadline. No Message Center post was supplied.",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
+      "quote": "Rule customization is limited to enabling or disabling rules and configuring severity. ... Configure custom values for rules that support parameters, such as thresholds and limits (Power Automate portal only).",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "controls[1].note; Governance controls",
-      "type": "command",
-      "claim": "The enforcement PowerShell function is defined in Microsoft's PowerApps-Samples repository.",
+      "where": "Scope: Cloud and platform",
+      "type": "record",
+      "claim": "The roadmap record lists no US Government cloud.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker",
-      "quote": "You can use PowerShell to turn on solution checker enforcement. These functions are defined in the PowerApps-Samples repo",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "The sample functions must be imported before invocation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker",
-      "quote": "These functions are defined in the PowerApps-Samples repo, which must be imported before invoking.",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-24T07:39:40.532Z",
+    "at": "2026-12-07T20:10:49.171Z",
     "summary": {
       "links": 5,
-      "unreachable": 4,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/msdyn_analysisoverride",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=576794",
@@ -729,47 +718,37 @@
         "side": "ui",
         "governs": "Flow checker rule enablement, severity and parameter values in an environment",
         "docs": "https://learn.microsoft.com/power-automate/desktop-flows/static-analysis",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Desktop flows",
           "Flow checker",
           "Flow checker configuration",
           "Save"
         ],
-        "missing": [
-          "Desktop flows",
-          "Flow checker",
-          "Flow checker configuration",
-          "Save"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Solution checker enforcement and rule exclusions that take precedence over Flow checker settings",
         "docs": "https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
           "Edit Managed Environments",
           "Solution checker enforcement"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "Edit Managed Environments",
-          "Solution checker enforcement"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Solution checker enforcement and rule exclusions that take precedence over Flow checker settings",
         "docs": "https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker",
-        "reachable": false,
+        "reachable": true,
         "token": "SetManagedEnvironmentSolutionCheckerEnforcementLevel -EnvironmentId",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -791,6 +770,12 @@
       "date": "2026-11-24",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
+      "status": "verified-with-gaps",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

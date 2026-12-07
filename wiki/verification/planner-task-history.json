@@ -1,43 +1,45 @@
 {
   "slug": "planner-task-history",
   "roadmapId": 569933,
-  "title": "Planner: task history shows what changed on a task, when and by whom",
-  "status": "held",
+  "title": "Planner: task history shows what changed on a task and when",
+  "status": "verified",
   "date": "2026-12-07",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
-  "notes": [
-    "claim 60: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-07",
-    "reasons": [
-      "1 blocking finding (claim 14)",
-      "5 major findings"
-    ]
-  },
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 61,
-    "confirmed": 54,
-    "unconfirmed": 6,
-    "contradicted": 1,
-    "blocker": 1,
-    "major": 5,
-    "minor": 5
+    "claims": 63,
+    "confirmed": 63,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
   },
-  "summary": "The licensing statements incorrectly exclude existing Plan 5 subscribers, whose plan includes Plan 3 capabilities. The briefing also presents details from the Graph history resources as confirmed behaviour of Planner's Task History screens without documentation connecting the two.",
+  "summary": "The briefing passes: its roadmap details, licensing and administrative controls are supported. It distinguishes the documented beta Graph history API from the Planner screens and leaves the undocumented rollout default open.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing",
+      "where": "title; front matter: products",
       "type": "record",
-      "claim": "The roadmap describes Task History as showing recent task activity, what changed and when, to track progress.",
+      "claim": "This roadmap item concerns Task History in Planner.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Planner: Task History\", \"products\": [\"Planner\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes viewing recent task activity to see what changed, when it changed and progress over time.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Task History helps keep teams up to date on changes made to a task. View recent activity to see what changed, when it changed, and track progress over time.",
@@ -45,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -56,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -67,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is October CY2026.",
@@ -78,7 +80,18 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -89,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platforms are Teams and Surface Devices, and Web.",
@@ -100,21 +113,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-26T23:15:50.",
+      "claim": "The roadmap modification timestamp is 2026-10-26T23:15:50.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-10-26T23:15:50\"",
@@ -122,32 +124,21 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "summary; licensing.notes; What's changing; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "The Planner service description includes task history with Planner and Project Plan 3.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
-      "quote": "| Capability | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| **Monitoring, tracking, and insights** | Task history | No | No | Yes | Yes |",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
-      "where": "summary; licensing.notes; What's changing; Cost and licensing; Scope; rationale: cost",
+      "where": "front matter: licensing.model; cost; rationale: cost",
       "type": "licensing",
-      "claim": "The Planner service description includes task history with Microsoft 365 Copilot.",
+      "claim": "Add-on licensing and medium cost describe extending task history to users whose Microsoft 365 or Plan 1 entitlement does not include it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
-      "quote": "| Capability | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| **Monitoring, tracking, and insights** | Task history | No | No | Yes | Yes |",
+      "quote": "Microsoft Planner includes capabilities available through Microsoft 365 and Office 365 suites, with additional capabilities available through Planner Plan 1, Planner and Project Plan 3 subscriptions, and Microsoft 365 Copilot, depending on licensing.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "licensing.notes; controls[1].note; What's changing; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.notes; summary; What's changing; Cost and licensing; Scope; rationales",
       "type": "licensing",
-      "claim": "The Planner capabilities included in Microsoft 365 suites do not include task history.",
+      "claim": "Task history is included with Planner and Project Plan 3.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
       "quote": "| Capability | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| **Monitoring, tracking, and insights** | Task history | No | No | Yes | Yes |",
@@ -156,7 +147,29 @@
     },
     {
       "n": 12,
-      "where": "licensing.notes; controls[1].note; What's changing; Cost and licensing",
+      "where": "front matter: licensing.notes; summary; What's changing; Cost and licensing; Scope; rationales",
+      "type": "licensing",
+      "claim": "Task history is included with Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Capability | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| **Monitoring, tracking, and insights** | Task history | No | No | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; What's changing; Why it matters; controls[1].note; Scope; rationales",
+      "type": "licensing",
+      "claim": "Planner included in Microsoft 365 suites does not include task history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Capability | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| **Monitoring, tracking, and insights** | Task history | No | No | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; What's changing; Why it matters; controls[1].note; Scope; rationales",
       "type": "licensing",
       "claim": "Planner Plan 1 does not include task history.",
       "status": "supported",
@@ -166,43 +179,87 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: licensing.model; cost; rationale: cost",
-      "type": "licensing",
-      "claim": "Task history requires an additional licensed entitlement beyond Planner in Microsoft 365, fitting add-on licensing and medium cost.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
-      "quote": "Microsoft Planner includes capabilities available through Microsoft 365 and Office 365 suites, with additional capabilities available through Planner Plan 1, Planner and Project Plan 3 subscriptions, and Microsoft 365 Copilot, depending on licensing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "Why it matters; Risk assessment: Change & support; Scope: Users; rationale: impact",
-      "type": "licensing",
-      "claim": "Members without either Planner and Project Plan 3 or Microsoft 365 Copilot do not get task history.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
-      "quote": "Existing customers may continue to use their subscriptions in line with applicable renewal and lifecycle policies.\n\nPlan 5 includes all Planner and Project Plan 3 capabilities, plus the following:",
-      "severity": "blocker",
-      "fix": "Replace the exclusive licensing statements, including Scope: Users and the impact rationale, with: 'Task history is included with Planner and Project Plan 3 and Microsoft 365 Copilot. Existing Planner and Project Plan 5 subscriptions include all Plan 3 capabilities; Microsoft 365 suites alone and Planner Plan 1 do not include task history.' Use the already-cited Planner service description. Do not direct existing Plan 5 holders to buy another licence."
-    },
-    {
       "n": 15,
-      "where": "What's changing; Why it matters; Risk assessment; Scope: Plans",
+      "where": "summary; licensing.notes; What's changing; controls[1].note; Scope; rationale: impact",
       "type": "licensing",
-      "claim": "Unified-plan members need not hold the same licence, and each member's available capabilities depend on their assigned licence.",
+      "claim": "Existing Planner and Project Plan 5 subscriptions include all Plan 3 capabilities.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/planner/planner-for-admins",
-      "quote": "A unified plan doesn't require every member of the plan to have the same license. Users can collaborate in the same plan, while the capabilities available to each user depend on their assigned license.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Existing customers may continue to use their subscriptions in line with applicable renewal and lifecycle policies.\nPlan 5 includes all Planner and Project Plan 3 capabilities, plus the following:",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
+      "where": "licensing.notes; Risk assessment; Cost and licensing; Scope; Governance guidance",
+      "type": "licensing",
+      "claim": "The Planner and Project Plan 3 trial includes task history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
+      "quote": "Plan 3 includes features such as task history, advanced dependencies, custom calendars, timeline (Gantt) view, sprints, custom fields, people view, and managing goals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated the Task History arrival default or a change to existing behaviour for users without its licences.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner Task History on by default rollout licensed users enable; \"Planner\" \"Task History\" \"default\". Read roadmap, Planner for admins, service description and trial guidance; none states a Task History arrival default or unlicensed-user rollout change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0]; summary; Governance controls",
+      "type": "absence",
+      "claim": "No separate tenant or user Task History on/off control is documented for the admin UI or automation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner Task History enable disable tenant user setting Set-PlannerConfiguration task history default automatically; \"Planner\" \"task history\" \"setting\"; \"Set-PlannerConfiguration\" \"history\". Read Planner for admins, disable-planner and turn-off-planner-agent; no separate switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the Planner Task History screens.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner Task History view screen before after values application edits actor activity; \"Planner\" \"Task History\" \"view\" \"screen\". Read Planner for admins and trial guidance; screen results describe Dynamics 365 or Fabric, not Planner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; Governance guidance",
+      "type": "licensing",
+      "claim": "Capabilities available to each unified-plan member depend on that member's assigned licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Users can collaborate in the same plan, while the capabilities available to each user depend on their assigned license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Change & support; Scope: Plans",
+      "type": "licensing",
+      "claim": "Members of a unified plan do not need to hold the same licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "A unified plan doesn't require every member of the plan to have the same license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
       "where": "What's changing",
       "type": "licensing",
-      "claim": "Planner for admins names task history as an example of a unified-plan capability available to Microsoft Copilot users.",
+      "claim": "Planner for admins gives task history as an example of a capability Microsoft Copilot users can use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/planner-for-admins",
       "quote": "For example, users with Microsoft Copilot can use premium and AI-powered capabilities included with that license, such as Planner Agent, Goals, task scheduling, task history, and task dependencies.",
@@ -210,79 +267,13 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "Cost and licensing: Licence; Governance guidance: After rollout",
-      "type": "licensing",
-      "claim": "Microsoft warns that the service description's feature table may change without notice.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
-      "quote": "The following table lists the major Microsoft Planner features available across plans. Certain caveats apply. For more information, see the footnotes. This table may change without notice.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "Microsoft has not stated whether the new Task History experience is on by default for licensed users.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Planner task history default enabled disable setting; site:learn.microsoft.com/planner \"task history\" \"default\"; \"task history\" \"automatic\". Read roadmap, Planner for admins, service description and trial page; none specifies the feature's arrival default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Learn does not document the new Task History screens or establish that they display the Graph snapshots' detail.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Planner task history view changes due date completed unified plans; \"Planner\" \"task history\" \"screen\". Read Planner for admins, trials, service description and Graph history resources. Results describing Fabric or Dynamics screens do not establish this Planner experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[0]; summary; Governance controls",
-      "type": "absence",
-      "claim": "No separate tenant- or user-level Task History on/off control is documented on the admin UI or automation surface.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Planner task history turn off default setting; \"Set-PlannerConfiguration\" \"history\". Read Planner for admins, disable-planner, turn-off-planner-agent and beta plannerPlan/history references. No independent history enable/disable setting found; deleting an item is not such a switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft Graph documents a beta List historyItems operation for changes made to tasks within a plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/plannerplan-list-historyitems?view=graph-rest-beta",
-      "quote": "APIs under the `/beta` version in Microsoft Graph are subject to change.\n\nGet the history of changes made to tasks within a plan.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Microsoft does not support beta Graph APIs in production applications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/plannerplan-list-historyitems?view=graph-rest-beta",
-      "quote": "Use of these APIs in production applications is not supported. To determine whether an API is available in v1.0, use the Version selector.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 23,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Graph history event types include created, updated, deleted, undeleted and moved.",
+      "claim": "Microsoft Graph has a beta List historyItems operation for changes made to tasks within a plan.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/plannerhistoryitem?view=graph-rest-beta",
-      "quote": "The type of change event that occurred. The possible values are: `created`, `updated`, `deleted`, `undeleted`, `moved`, `unknownFutureValue`.",
+      "source": "https://learn.microsoft.com/graph/api/plannerplan-list-historyitems?view=graph-rest-beta",
+      "quote": "APIs under the `/beta` version in Microsoft Graph are subject to change.\nGet the history of changes made to tasks within a plan.",
       "severity": null,
       "fix": null
     },
@@ -290,50 +281,105 @@
       "n": 24,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "A Graph history item records when the change occurred.",
+      "claim": "Graph history items identify created, updated, deleted, undeleted and moved events.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/plannerhistoryitem?view=graph-rest-beta",
-      "quote": "occurredDateTime | DateTimeOffset | The date and time when the change occurred.",
+      "source": "https://learn.microsoft.com/graph/api/resources/taskhistoryitem?view=graph-rest-beta",
+      "quote": "The type of change event that occurred. The possible values are: `created`, `updated`, `deleted`, `undeleted`, `moved`, `unknownFutureValue`.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "What's changing; Risk assessment: Security & identity",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "A Graph history item identifies the user or application that performed the change.",
+      "claim": "Graph history items record when a change occurred.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/plannerhistoryitem?view=graph-rest-beta",
-      "quote": "actor | identitySet | The identity of the user or application that performed the change.",
+      "source": "https://learn.microsoft.com/graph/api/resources/taskhistoryitem?view=graph-rest-beta",
+      "quote": "occurredDateTime | DateTimeOffset | The date and time when the change occurred.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "where": "What's changing; Risk assessment: Security & identity; rationale: risk",
       "type": "behaviour",
-      "claim": "Task history items carry a snapshot of the task state before a change.",
+      "claim": "The Graph actor property identifies the user or application that performed the change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/taskhistoryitem?view=graph-rest-beta",
-      "quote": "oldData | plannerTaskData | A snapshot of the task state before the change. This property is `null` for creation and undeletion events.",
-      "severity": "minor",
-      "fix": "Qualify the before-state statement with: 'The before-state snapshot is null for creation and undeletion events.'"
+      "quote": "The identity of the user or application that performed the change.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 27,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Task history items carry a snapshot of the task state after a change.",
+      "claim": "Graph task history provides a snapshot of the task state before a change.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/taskhistoryitem?view=graph-rest-beta",
-      "quote": "newData | plannerTaskData | A snapshot of the task state after the change. This property is `null` for deletion events.",
-      "severity": "minor",
-      "fix": "Qualify the after-state statement with: 'The after-state snapshot is null for deletion events.'"
+      "quote": "oldData | plannerTaskData | A snapshot of the task state before the change. This property is `null` for creation and undeletion events.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 28,
-      "where": "Risk assessment: Data exposure",
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
+      "claim": "Graph task history provides a snapshot of the task state after a change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/taskhistoryitem?view=graph-rest-beta",
+      "quote": "newData | plannerTaskData | A snapshot of the task state after the change. This property is `null` for deletion events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The before-state snapshot is null for creation and undeletion events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/taskhistoryitem?view=graph-rest-beta",
+      "quote": "A snapshot of the task state before the change. This property is `null` for creation and undeletion events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The after-state snapshot is null for deletion events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/taskhistoryitem?view=graph-rest-beta",
+      "quote": "A snapshot of the task state after the change. This property is `null` for deletion events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Use of Microsoft Graph beta APIs in production applications is not supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/plannerplan-list-historyitems?view=graph-rest-beta",
+      "quote": "Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "A caller able to read a plan's Graph history can read earlier task values carried in its snapshots.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/plannerplan-list-historyitems?view=graph-rest-beta",
+      "quote": "\"oldData\": {\n        \"title\": \"Initial Task Title\",\n        \"percentComplete\": 0\n      },\n      \"newData\": {\n        \"title\": \"Updated Task Title\",\n        \"percentComplete\": 50\n      }",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
       "claim": "Tasks.Read is the least privileged delegated work-or-school permission listed for List historyItems.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/plannerplan-list-historyitems?view=graph-rest-beta",
@@ -342,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 34,
       "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Tasks.Read.All is the least privileged application permission listed for List historyItems.",
+      "type": "applicability",
+      "claim": "An app already granted Tasks.Read.All meets the application permission listed for List historyItems.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/plannerplan-list-historyitems?view=graph-rest-beta",
       "quote": "| Application | Tasks.Read.All | Tasks.ReadWrite.All |",
@@ -353,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Scope: Cloud; Open questions",
+      "n": 35,
+      "where": "Scope: Cloud",
       "type": "availability",
-      "claim": "The beta List historyItems reference lists global-service availability but not US Government L4, L5 (DOD) or China operated by 21Vianet.",
+      "claim": "The beta List historyItems API is available in the global service, not US Government L4, L5 or China operated by 21Vianet.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/plannerplan-list-historyitems?view=graph-rest-beta",
       "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet |\n| --- | --- | --- | --- |\n| ✅ | ❌ | ❌ | ❌ |",
@@ -364,98 +410,54 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The plannerHistoryItem resource reference lists only a List method.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/plannerhistoryitem?view=graph-rest-beta",
-      "quote": "## Methods\n| Method | Return type | Description |\n| List | plannerHistoryItem collection | Get the history of changes made to tasks within a plan. |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "absence",
-      "claim": "The roadmap and Learn do not describe Task History itself acting on tasks.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Planner task history default enabled disable setting; Planner view task history due date completed changes author unified plans. Read roadmap, Planner for admins, List historyItems and both history resources; they describe recording or retrieving changes, not executing tasks.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "The new Planner Task History experience shows who changed a task's due date.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Planner view task history due date completed changes author unified plans; \"Planner\" \"task history\" \"screen\". Read roadmap, Planner for admins and Graph history resources. Graph actor and dueDateTime properties do not document the new Planner screen.",
-      "severity": "major",
-      "fix": "Replace 'who moved a due date' with 'recent task activity', attributed to the roadmap. Do not describe due-date attribution in the new Planner screen as confirmed."
-    },
-    {
-      "n": 34,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "The new Planner Task History experience shows who marked a task complete.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Planner view task history due date completed changes author unified plans. Read Planner for admins, service description, List historyItems and taskHistoryItem. The Graph snapshots document completion fields, not what the new Planner view displays.",
-      "severity": "major",
-      "fix": "Remove 'who marked a task complete' from the description of the new Planner experience. Keep the roadmap's narrower description of seeing what changed and when."
-    },
-    {
-      "n": 35,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "The new Planner Task History experience shows what a field said before.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Planner\" \"task history\" \"view\" \"changed\"; \"Planner\" \"task history\" \"screen\". Read Planner for admins and taskHistoryItem. oldData documents a beta API snapshot, not the contents of the new Planner screen.",
-      "severity": "major",
-      "fix": "Remove 'what a field said before' from Why it matters. Retain the separately sourced beta Graph oldData description and the existing open question about UI parity."
-    },
-    {
       "n": 36,
-      "where": "title; Why it matters; Governance guidance: Before rollout; rationale: risk",
-      "type": "behaviour",
-      "claim": "The new Planner screen attributes colleagues' edits by name.",
-      "status": "unsupported",
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The Planner screen's treatment of application edits is not documented.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: \"Planner\" \"task history\" \"by name\"; Planner view task history changes author unified plans. Read roadmap, Planner for admins and Graph history references. The roadmap states what and when; Graph actor identity does not establish named attribution in the UI.",
-      "severity": "major",
-      "fix": "Remove 'and by whom' from the title. Replace named-attribution assertions in Why it matters, Before rollout and the risk rationale with: 'Confirm during rollout how the Planner view displays the identity of the person who made a change.'"
+      "quote": "Searched: Planner Task History view screen before after values application edits actor activity. Read taskHistoryItem, plannerHistoryItem, Planner for admins and trial guidance; actor is documented for Graph, not the Planner screen.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 37,
-      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Planner makes connected-app and flow edits visible alongside people's edits.",
-      "status": "unsupported",
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Learn does not describe whether the Planner Task History view shows the same before-and-after detail as Graph.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: Planner task history view changes author unified plans; \"Planner\" \"task history\" \"by name\". Read plannerHistoryItem, taskHistoryItem and Planner for admins. The API actor property supports application identity, not this claim about Planner's display.",
-      "severity": "major",
-      "fix": "Replace the display assertion with: 'In the beta Graph history resource, actor identifies the user or application that performed the change; the Planner screen's treatment of application edits is not documented.' Apply the same narrowing to Before rollout."
+      "quote": "Searched: Planner Task History view screen before after values application edits actor activity; \"Planner\" \"Task History\" \"view\" \"screen\". Read Planner for admins, trial guidance and Graph history references; no Planner screen-to-snapshot equivalence is stated.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 38,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "No source states that this rollout changes behaviour for users without the named task-history entitlements.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The Graph plannerHistoryItem resource reference lists only a List method.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/planner \"task history\" \"default\"; \"task history\" \"automatic\". Read roadmap, Planner for admins, service description and trial page. No rollout change for users lacking a task-history entitlement is described.",
+      "source": "https://learn.microsoft.com/graph/api/resources/plannerhistoryitem?view=graph-rest-beta",
+      "quote": "## Methods\n| Method | Return type | Description |\n| --- | --- | --- |\n| List | plannerHistoryItem collection | Get the history of changes made to tasks within a plan. |",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "licensing.notes; Risk assessment: Change & support; Cost and licensing: Trials",
-      "type": "licensing",
-      "claim": "Planner prompts users to enable a 30-day Planner and Project Plan 3 trial.",
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "absence",
+      "claim": "Neither the roadmap nor Learn describes Task History acting on tasks rather than recording and displaying changes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner Task History enable disable tenant user setting Set-PlannerConfiguration task history default automatically; Planner Task History view screen before after values application edits actor activity. Read roadmap and Graph history references: recording and retrieval, no task actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Planner presents prompts that users can follow to start a Plan 3 trial.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
       "quote": "When users follow the prompts in planner to enable a 30-day trial, they gain access to all the features and functionality available with a subscription license for Planner and Project Plan 3.",
@@ -463,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Cost and licensing: Trials",
-      "type": "cost",
-      "claim": "The 30-day Plan 3 trial is at no cost.",
+      "n": 41,
+      "where": "licensing.notes; Risk assessment; Cost and licensing; Governance guidance",
+      "type": "licensing",
+      "claim": "The Planner and Project Plan 3 trial lasts 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
       "quote": "By signing up for a Planner and Project Plan 3 trial, they can experience the advanced features in Planner for 30 days at no cost.",
@@ -474,21 +476,21 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "licensing.notes; Risk assessment; Cost and licensing; Scope; Governance guidance",
-      "type": "licensing",
-      "claim": "The Plan 3 trial includes task history in Planner in Teams and on the web.",
+      "n": 42,
+      "where": "Cost and licensing: Trials",
+      "type": "cost",
+      "claim": "The 30-day Planner and Project Plan 3 trial is at no cost.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
-      "quote": "Plan 3 includes features such as task history, advanced dependencies, custom calendars, timeline (Gantt) view, sprints, custom fields, people view, and managing goals. Once the trial starts, users can access these features within Planner in Teams and Planner for the web.",
+      "quote": "By signing up for a Planner and Project Plan 3 trial, they can experience the advanced features in Planner for 30 days at no cost.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment; Cost and licensing; Governance guidance: After rollout",
-      "type": "licensing",
-      "claim": "Users can request a Plan 3 licence from their Microsoft 365 administrator after the trial.",
+      "n": 43,
+      "where": "Risk assessment: Change & support; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "At the end of the trial, users can request a Plan 3 licence from their Microsoft 365 administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
       "quote": "At the end of the 30-day trial, they can request a Planner and Project Plan 3 license from their Microsoft 365 administrator.",
@@ -496,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 44,
       "where": "Risk assessment: Change & support",
       "type": "default",
       "claim": "Self-service trials are enabled by default.",
@@ -507,84 +509,106 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "The Planner service description says some Planner Graph APIs are metered without naming them.",
+      "n": 45,
+      "where": "Cost and licensing: Licence; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The Planner service description says its feature table may change without notice.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
-      "quote": "Some Planner APIs in Microsoft Graph are metered. For more information, see Microsoft Graph overview.",
-      "severity": "minor",
-      "fix": "Keep the attribution but add: 'Microsoft Graph's metered API list currently lists only SharePoint and OneDrive assignSensitivityLabel, so these Microsoft pages do not give a consistent account of Planner API metering.' Cite https://learn.microsoft.com/graph/metered-api-list. Do not infer a rate or no charge for historyItems."
-    },
-    {
-      "n": 45,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "The List historyItems reference does not state whether the operation is metered.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/graph \"historyItems\" \"metered\". Read the full List historyItems reference, Planner service description and Graph metered API list. The operation's reference contains no metering statement.",
+      "quote": "This table may change without notice.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "controls[1].ui; Governance guidance: Before rollout, At rollout",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Billing > Licenses > product > Assign licenses is a documented licence-assignment route.",
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The Planner service description says some Planner APIs in Microsoft Graph are metered without identifying those APIs.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "In the admin center, go to the Billing > Licenses page.\n2. Select a product.\n3. On the product details page, select Assign licenses.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Some Planner APIs in Microsoft Graph are metered. For more information, see Microsoft Graph overview.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "controls[1].api; Governance guidance: At rollout",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence.",
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The List historyItems reference does not say whether that operation is metered.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell.\n\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "source": null,
+      "quote": "Searched: Planner task history Microsoft Graph historyItems metered billing. Read the complete List historyItems reference, Planner service description and Graph metered API list; List historyItems has no metering statement.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "controls[2].ui; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Settings > Org settings > Services > Self-service trials and purchases > product > Do not allow blocks product self-service.",
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Microsoft Graph's metered API list currently lists only SharePoint and OneDrive assignSensitivityLabel.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
-      "quote": "go to the Settings > Org settings page.\n2. On the Services tab ... select Self-service trials and purchases.\n... select the product name.\n... select Allow, Allow for trials only, or Do not allow.",
+      "source": "https://learn.microsoft.com/graph/metered-api-list",
+      "quote": "The following table lists the metered APIs and services.\n| API | Billing and license information |\n| --- | --- |\n| SharePoint and OneDrive for Business assignSensitivityLabel | $0.00185 (USD) per API callEnable metered APIs and services in Microsoft Graph |",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False disables a product's self-service purchase and trials.",
+      "where": "controls[1].ui; Governance guidance",
+      "type": "admin-path",
+      "claim": "Assigning product licences uses Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups",
-      "quote": "Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False\n\nWhen you disable self-service purchase for a product, users can't sign up for trials or purchase licenses independently for that product.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page.\nSelect a product.\nOn the product details page, select Assign licenses.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "controls[2].note; Scope: Roles",
-      "type": "role",
-      "claim": "The cited admin-center steps for changing self-service trial and purchase settings require Global Administrator.",
+      "where": "controls[1].api; Governance guidance",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a product licence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
-      "quote": "You must be a Global Administrator to do the following steps.",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
+      "where": "controls[2].ui; Governance guidance",
+      "type": "admin-path",
+      "claim": "The self-service blocking path is Microsoft 365 admin center > Settings > Org settings > Services > Self-service trials and purchases > product > Do not allow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+      "quote": "On the Services tab of the Org settings page, select Self-service trials and purchases.\nTo manage the settings for a specific product, select the product name.\nTo change the setting for the product, select Allow, Allow for trials only, or Do not allow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False blocks independent trials and purchases for that product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups",
+      "quote": "Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False\nWhen you disable self-service purchase for a product, users can't sign up for trials or purchase licenses independently for that product.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].note; Scope: Roles",
+      "type": "role",
+      "claim": "The admin-center steps for allowing or blocking self-service trials and purchases require Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+      "quote": "### Use the Microsoft 365 admin center to allow or block self-service purchases and trials\nYou must be a Global Administrator to do the following steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
       "where": "controls[2].note; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "Disabling the self-service policy can take up to 72 hours to take effect.",
@@ -595,10 +619,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 55,
       "where": "controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "Users can still request a Microsoft Project licence when trials are disabled.",
+      "claim": "Users can still request a Project licence when trials are disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/project-for-the-web/manage-self-service-purchases-org-trials-for-msproject",
       "quote": "If trials are disabled, users won't be allowed to start a trial, but rather will be given the ability to request a license for Microsoft Project.",
@@ -606,54 +630,54 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Governance controls; summary",
+      "n": 56,
+      "where": "controls[2]; Governance controls",
       "type": "applicability",
-      "claim": "The self-service setting operates per product and covers both purchases and trials, including Microsoft Project.",
+      "claim": "The self-service policy is per product and controls both purchases and trials.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
-      "quote": "The AllowSelfServicePurchase policy is managed on a per-product basis.\n\nWhen you use the AllowSelfServicePurchase policy, it controls both purchases and trials.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[3].ui",
-      "type": "admin-path",
-      "claim": "Teams admin center > Teams apps > Manage apps > Planner > Block turns off the Planner app for the organization.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
-      "quote": "In the left pane of the Teams admin center, go to Teams apps > Manage apps.\n... To turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[3].api",
-      "type": "command",
-      "claim": "Set-PlannerConfiguration -IsPlannerAllowed $false is documented on the Turn off Planner page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/disable-planner",
-      "quote": "## Turn off Planner for your organization using PowerShell\n\nSet-PlannerConfiguration -IsPlannerAllowed $false\n\nTo turn on Planner back:\n\nSet-PlannerConfiguration -IsPlannerAllowed $true",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[3].note; Governance controls",
-      "type": "applicability",
-      "claim": "The Planner PowerShell off-switch page applies to basic plans in Teams and web and all plans in other endpoints, with premium plans directed to a separate page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/planner/disable-planner",
-      "quote": "Basic plans in the Planner app in Teams and Web\n- All plans in other Planner endpoints (including Planner mobile, and Planner connectors). For\n- premium plans, see Disable Project for the web or Roadmap from Microsoft 365.",
+      "quote": "The AllowSelfServicePurchase policy is managed on a per-product basis.\nWhen you use the AllowSelfServicePurchase policy, it controls both purchases and trials.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Planner can be blocked at Teams admin center > Teams apps > Manage apps > Planner > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "In the left pane of the Teams admin center, go to Teams apps > Manage apps.\nTo turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration -IsPlannerAllowed $false is the documented Planner off command.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "## Turn off Planner for your organization using PowerShell\nSet-PlannerConfiguration -IsPlannerAllowed $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
       "where": "controls[3].note; Governance controls",
       "type": "applicability",
-      "claim": "Blocking Planner in Teams is a control over Planner in Teams, not a Task History-specific switch.",
+      "claim": "The PowerShell off guidance covers basic plans in Teams and Web and all plans in other Planner endpoints, with separate premium-plan guidance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "Basic plans in the Planner app in Teams and Web\nAll plans in other Planner endpoints (including Planner mobile, and Planner connectors). For\npremium plans, see Disable Project for the web or Roadmap from Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[3].note; Governance controls",
+      "type": "applicability",
+      "claim": "The Teams app block controls Planner in Teams rather than Task History on its own.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
       "quote": "Planner is enabled by default for all Teams users in your organization. You can turn off or turn on the app at the org level on the Manage apps page in the Teams admin center.",
@@ -661,10 +685,21 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 61,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft documents a separate switch for Planner Agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "To turn off Planner Agent and Planner Agent chat for all users:\nSet-PlannerConfiguration -AllowPlannerCopilot $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
       "where": "Governance controls",
       "type": "admin-path",
-      "claim": "Trial-related licence requests can be accepted or denied under Billing > Licenses > Requests.",
+      "claim": "Post-trial licence requests are available under Microsoft 365 admin center > Billing > Licenses > Requests.",
       "status": "supported",
       "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
       "quote": "You can accept or deny each request using the Licenses tab located under Billing. Within the Requests tab, you can see all the submitted requests and assign the licenses either one at a time or in bulk.",
@@ -672,43 +707,21 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 63,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft documents a separate switch for Planner Agent.",
+      "claim": "Administrators can accept or deny post-trial licence requests.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
-      "quote": "To turn off Planner Agent and Planner Agent chat for all users:\n\nSet-PlannerConfiguration -AllowPlannerCopilot $false",
-      "severity": "minor",
-      "fix": "Cite https://learn.microsoft.com/planner/turn-off-planner-agent for the sentence about a separate Planner Agent switch, or remove that comparison."
-    },
-    {
-      "n": 60,
-      "where": "rationale: risk",
-      "type": "behaviour",
-      "claim": "Task History moves no data out of existing plan boundaries.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/planner \"task history\" \"data\" \"boundary\". Read roadmap, Planner for admins, service description, Planner in Purview and Graph history references. No feature-specific statement establishes that data-boundary guarantee.",
-      "severity": "minor",
-      "fix": "Remove 'it moves no data out' from the risk rationale. Retain the narrower documented premise: 'The roadmap describes viewing task changes, and the beta Graph history resources expose earlier task values and actor identities.'"
-    },
-    {
-      "n": 61,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Reading Graph task-history items can reveal overwritten task values through the oldData snapshot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/plannerplan-list-historyitems?view=graph-rest-beta",
-      "quote": "\"eventType\": \"updated\",\n...\n\"oldData\": {\n  \"title\": \"Initial Task Title\",\n  \"percentComplete\": 0\n},\n\"newData\": {\n  \"title\": \"Updated Task Title\",\n  \"percentComplete\": 50\n}",
+      "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
+      "quote": "As an admin, you can manage license assignments within your organization and review incoming license requests following the 30-day trial",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T14:13:35.987Z",
+    "at": "2026-12-07T20:10:43.519Z",
     "summary": {
-      "links": 15,
+      "links": 17,
       "unreachable": 0,
       "uiPaths": 3,
       "uiPathsWithMissingWords": 0,
@@ -754,6 +767,16 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/self-service-purchase-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/metered-api-list",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/turn-off-planner-agent",
         "ok": true,
         "status": 200
       },
@@ -868,5 +891,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-07",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

@@ -3,7 +3,7 @@
   "roadmapId": 529851,
   "title": "Outlook: custom organisation properties on profile cards",
   "status": "verified",
-  "date": "2026-11-24",
+  "date": "2026-12-07",
   "version": 5,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 73,
-    "confirmed": 73,
+    "claims": 80,
+    "confirmed": 80,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: the planned capability, January rollout targets and admin-required default match Microsoft's records. The control routes and Graph calls are documented, and the page distinguishes general connector licensing and existing Entra controls from the new properties.",
+  "summary": "The briefing passes: the planned rollout, administrator opt-in, licensing caveats and documented controls are supported. It correctly distinguishes the new connector-sourced properties from the existing Microsoft Entra profile card API.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "Microsoft plans organisation-specific custom properties on Microsoft 365 profile cards.",
+      "claim": "Microsoft plans organisation-specific profile card properties sourced from external systems such as HR platforms.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Customers can now customize their M365 profile cards by adding custom properties unique to their organization.",
+      "quote": "These properties can be sourced from external systems like HR platforms, enriching user profiles with relevant organizational details.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Governance guidance; Cost and licensing",
+      "where": "summary; What's changing; Cost and licensing; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Admins can add up to 10 custom properties.",
+      "claim": "Organisations can add up to 10 custom properties.",
       "status": "supported",
       "source": "Message Center post MC1193692",
       "quote": "You can add up to 10 custom properties to profile cards using Microsoft Graph People connectors.",
@@ -48,86 +48,64 @@
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Why it matters",
+      "where": "What's changing; controls[0].note; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The properties can come from external systems such as HR platforms.",
+      "claim": "Tenant admins can configure a display name for each property.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "These properties can be sourced from external systems like HR platforms, enriching user profiles with relevant organizational details.",
+      "quote": "Tenant admins can configure these properties with a display name and icon",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "What's changing; controls[0].note; Governance guidance",
+      "where": "What's changing; controls[0].note; Governance guidance: At rollout",
       "type": "record",
-      "claim": "Admins can configure a display name for each property.",
+      "claim": "Tenant admins can configure an icon for each property.",
       "status": "supported",
-      "source": "Message Center post MC1193692",
-      "quote": "Admins can configure visibility, display name, and icon for each property in Microsoft 365 admin center",
+      "source": "roadmap record",
+      "quote": "Tenant admins can configure these properties with a display name and icon",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "What's changing; controls[0].note; Governance guidance",
+      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: impact",
       "type": "record",
-      "claim": "Admins can configure an icon for each property.",
+      "claim": "The custom properties appear in the Contact Information section of profile cards.",
       "status": "supported",
-      "source": "Message Center post MC1193692",
-      "quote": "Admins can configure visibility, display name, and icon for each property in Microsoft 365 admin center",
+      "source": "roadmap record",
+      "quote": "which will appear in the Contact Information section of the profile cards.",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "What's changing; controls[0].note; Governance guidance",
+      "where": "What's changing; Scope; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "Admins configure visibility separately for each property.",
+      "claim": "The new properties are ingested using Microsoft Graph People connectors.",
       "status": "supported",
       "source": "Message Center post MC1193692",
-      "quote": "Admins can configure visibility, display name, and icon for each property",
+      "quote": "You can add up to 10 custom properties to profile cards using Microsoft Graph People connectors.",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "What's changing; Risk assessment; rationale: impact",
+      "where": "summary; What's changing; Risk assessment: Change & support; Scope; rationale: impact",
       "type": "record",
-      "claim": "Enabled properties appear in the Contact Information section of profile cards.",
+      "claim": "Microsoft's notice names Outlook on the web as the surface for the new properties.",
       "status": "supported",
       "source": "Message Center post MC1193692",
-      "quote": "Once enabled, properties appear in the Contact Information section of profile cards in Outlook Web",
+      "quote": "Once enabled, properties appear in the Contact Information section of profile cards in Outlook Web:",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "summary; What's changing; Scope; Open questions; rationale: impact",
-      "type": "record",
-      "claim": "The notice names Outlook on the web as the display surface, not other clients.",
-      "status": "supported",
-      "source": "Message Center post MC1193692",
-      "quote": "Once enabled, properties appear in the Contact Information section of profile cards in Outlook Web",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "What's changing; Scope: Prerequisites; Governance guidance",
-      "type": "record",
-      "claim": "The notice specifies Microsoft Graph People connectors for ingesting the properties.",
-      "status": "supported",
-      "source": "Message Center post MC1193692",
-      "quote": "Ingest these properties using a Microsoft Graph People connector.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: defaultState; summary; Why it matters; rationales",
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationales: risk and impact",
       "type": "default",
-      "claim": "The card feature is admin-opt-in: off by default and unchanged until an admin configures it.",
+      "claim": "The feature is off by default and requires administrator configuration, supporting admin-opt-in.",
       "status": "supported",
       "source": "Message Center post MC1193692",
       "quote": "This feature is OFF by default and requires admin configuration to enable.",
@@ -135,8 +113,19 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Risk assessment; Governance guidance: After rollout",
+      "n": 9,
+      "where": "What's changing; controls[0]; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Admins configure each property's visibility in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "Message Center post MC1193692",
+      "quote": "Admins can configure visibility, display name, and icon for each property in Microsoft 365 admin center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "record",
       "claim": "Changes can take up to 24 hours to propagate across profile cards.",
       "status": "supported",
@@ -146,10 +135,21 @@
       "fix": null
     },
     {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice says future updates will include direct ingestion from SAP SuccessFactors connectors.",
+      "status": "supported",
+      "source": "Message Center post MC1193692",
+      "quote": "Future updates will include direct ingestion from SAP SuccessFactors and Workday connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 12,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice plans future direct ingestion from SAP SuccessFactors.",
+      "claim": "The notice says future updates will include direct ingestion from Workday connectors.",
       "status": "supported",
       "source": "Message Center post MC1193692",
       "quote": "Future updates will include direct ingestion from SAP SuccessFactors and Workday connectors.",
@@ -158,17 +158,6 @@
     },
     {
       "n": 13,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice plans future direct ingestion from Workday connectors.",
-      "status": "supported",
-      "source": "Message Center post MC1193692",
-      "quote": "Future updates will include direct ingestion from SAP SuccessFactors and Workday connectors.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -179,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is January CY2027.",
@@ -190,18 +179,7 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
+      "n": 15,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -212,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 16,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -223,7 +201,18 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 17,
+      "where": "Scope",
+      "type": "record",
+      "claim": "No other cloud is listed on the roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -234,8 +223,19 @@
       "fix": null
     },
     {
+      "n": 19,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 20,
-      "where": "What's changing; changes[0]",
+      "where": "What's changing; changes",
       "type": "record",
       "claim": "MC1193692 was updated on 6 November 2026.",
       "status": "supported",
@@ -246,9 +246,9 @@
     },
     {
       "n": 21,
-      "where": "What's changing; Scope: Rollout; changes[0]",
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice targets January 2027 for rollout to begin, previously November 2026.",
+      "claim": "The notice targets the beginning of rollout for January 2027.",
       "status": "supported",
       "source": "Message Center post MC1193692",
       "quote": "We will begin rolling out in January 2027 (previously November 2026)",
@@ -257,9 +257,9 @@
     },
     {
       "n": 22,
-      "where": "What's changing; Scope: Rollout",
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The notice expects rollout completion in January 2027, previously November 2026.",
+      "claim": "The notice targets completion of rollout for January 2027.",
       "status": "supported",
       "source": "Message Center post MC1193692",
       "quote": "expect to complete in January 2027 (previously November 2026).",
@@ -268,12 +268,12 @@
     },
     {
       "n": 23,
-      "where": "What's changing",
+      "where": "What's changing; Governance guidance: After rollout; changes",
       "type": "record",
-      "claim": "The notice metadata shows Microsoft's end date as 2027-03-01.",
+      "claim": "The notice previously targeted November 2026, so the rollout date has moved.",
       "status": "supported",
       "source": "Message Center post MC1193692",
-      "quote": "Published 2025-12-10; last updated 2026-11-06; Microsoft's end date 2027-03-01",
+      "quote": "January 2027 (previously November 2026)",
       "severity": null,
       "fix": null
     },
@@ -281,7 +281,18 @@
       "n": 24,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice sets no act-by date.",
+      "claim": "Microsoft's end-date field for the notice is 2027-03-01.",
+      "status": "supported",
+      "source": "Message Center post MC1193692",
+      "quote": "Published 2025-12-10; last updated 2026-11-06; Microsoft's end date 2027-03-01",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1193692",
       "quote": "Act by: none",
@@ -289,32 +300,21 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "Scope: Audience",
-      "type": "record",
-      "claim": "Microsoft identifies tenant admins managing profile cards as the affected audience.",
-      "status": "supported",
-      "source": "Message Center post MC1193692",
-      "quote": "Who is affected: Microsoft 365 tenant admins managing user profile cards",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 26,
-      "where": "What's changing; controls[0].note; Governance controls",
+      "where": "What's changing; controls[0].note",
       "type": "absence",
-      "claim": "Learn has not yet described the new connector-sourced custom-property display configuration.",
+      "claim": "Learn does not yet document the new connector-sourced custom-property display feature or its notice-specific path.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: profile cards custom properties connectors visibility API admin; Graph beta connector sourced custom profile card properties visibility icon API. Opened customize-profile-cards, peopleconnectors, build-connectors-with-people-data and add-properties-profilecard; no new display configuration.",
+      "quote": "Searched: custom profile cards connector sourced custom properties visibility display name icon API profileCardProperty customPropertySettings 529851; opened customize-profile-cards, peopleconnectors and build-connectors-with-people-data.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "What's changing",
+      "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "Learn's profile-card page covers existing optional-property visibility settings.",
+      "claim": "Learn documents a related existing setting to show or hide optional profile card properties.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
       "quote": "Admins can choose to show or hide certain properties on the profile cards. They're hidden by default",
@@ -323,9 +323,20 @@
     },
     {
       "n": 28,
-      "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
-      "type": "availability",
-      "claim": "Connector people data is visible to all users in the tenant by default, rather than scoped to HR or managers.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The people-data connector documentation describes ingesting external people data into Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/peopleconnectors",
+      "quote": "Use people data connectors to bring authoritative people information from external systems such as HR, recruiting, talent, and people platforms into Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "type": "default",
+      "claim": "People data provided through a Copilot connector is visible to all users in the tenant by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "By default, people data provided via a Copilot connector is visible to all users in the tenant.",
@@ -333,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Connector people data is stored in the user's Microsoft 365 profile.",
+      "claim": "Connector-sourced people data is stored in the user's Microsoft 365 profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "This connector data is stored in the user's Microsoft 365 profile.",
@@ -344,21 +355,21 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 31,
       "where": "Risk assessment: Data exposure",
       "type": "absence",
-      "claim": "Learn documents no per-audience visibility setting for these connector-sourced custom properties.",
+      "claim": "Learn documents no per-audience setting for these connector-sourced custom properties.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: people connectors profile cards custom properties audience visibility hide data deletion tenant switch. Opened peopleconnectors, customize-profile-cards, build-connectors-with-people-data and deployment-overview; people items require everyone access, with no custom-property audience setting.",
+      "quote": "Searched: \"people connectors\" \"visibility\" \"audience\"; read peopleconnectors, build-connectors-with-people-data and customize-profile-cards. Found tenant-wide visibility, required everyone ACL and no staged connections, not per-audience custom-property settings.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
       "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
       "type": "applicability",
-      "claim": "The people-connector build guide requires everyone access in the ACL on ingested items.",
+      "claim": "The build guide requires ingested people-data items to grant ACL access to everyone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
       "quote": "You must set the access control list (ACL) on items ingested by the connector to grant access to everyone.",
@@ -366,24 +377,13 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Hiding an existing optional property removes it from profile cards.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
-      "quote": "Hiding a property removes it from profile cards",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 33,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Hiding an existing optional property does not delete its underlying Microsoft 365 profile data.",
+      "claim": "For existing optional properties, hiding a property does not delete the underlying Microsoft 365 profile data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
-      "quote": "doesn't delete the underlying data from Microsoft 365 profiles",
+      "quote": "Hiding a property removes it from profile cards but doesn't delete the underlying data from Microsoft 365 profiles",
       "severity": null,
       "fix": null
     },
@@ -391,7 +391,7 @@
       "n": 34,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Hiding an existing optional property does not stop its appearance in other Microsoft 365 experiences.",
+      "claim": "For existing optional properties, hiding a property does not stop it appearing in other Microsoft 365 experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
       "quote": "or stop the property from appearing in other Microsoft 365 experiences.",
@@ -402,10 +402,10 @@
       "n": 35,
       "where": "Risk assessment: Data exposure",
       "type": "absence",
-      "claim": "The effect of hiding the new connector custom properties on other experiences and underlying data is not documented.",
+      "claim": "The effect of hiding the new connector custom properties on other experiences is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 connector custom profile card properties hiding underlying profile data. Opened customize-profile-cards, peopleconnectors and add-properties-profilecard; hiding guidance concerns existing optional or Entra properties, not the new custom-property control.",
+      "quote": "Searched: \"connector\" \"custom properties\" \"profile cards\" \"hide\"; opened customize-profile-cards and peopleconnectors, read build-connectors-with-people-data. The hiding note concerns the existing optional properties; no new custom-property hiding semantics were found.",
       "severity": null,
       "fix": null
     },
@@ -422,9 +422,9 @@
     },
     {
       "n": 37,
-      "where": "Risk assessment; controls[1].note; Scope; Open questions",
+      "where": "Risk assessment: Security & identity; controls[1].note; Open questions",
       "type": "role",
-      "claim": "The people-connector page names Global Administrator and Copilot Administrator as the configuration roles.",
+      "claim": "The people-connector page says only users with Global Administrator and Copilot Administrator roles can configure them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "Only users with Global Administrator and Copilot Administrator roles can configure people connectors.",
@@ -433,9 +433,9 @@
     },
     {
       "n": 38,
-      "where": "Risk assessment; controls[1].note; Scope; Open questions",
+      "where": "Risk assessment: Security & identity; controls[1].note; Open questions",
       "type": "role",
-      "claim": "The general connector prerequisites page instead requires AI administrator for configuration and deployment.",
+      "claim": "The connector prerequisites page instead names AI administrator for configuration and deployment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
       "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
@@ -446,7 +446,7 @@
       "n": 39,
       "where": "Risk assessment: Security & identity",
       "type": "applicability",
-      "claim": "People-data Copilot connectors comply with Microsoft Purview Information Barriers.",
+      "claim": "Copilot connectors for people data comply with Microsoft Purview Information Barriers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "Microsoft 365 Copilot connectors for people data comply with information barriers (IB) to ensure compliance across various platforms.",
@@ -457,7 +457,7 @@
       "n": 40,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft 365 Copilot uses the composed connector people data.",
+      "claim": "Microsoft 365 Copilot uses the composed people data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "Experiences such as Microsoft 365 Copilot, Microsoft Search, profile cards, and Org Explorer use that composed people data.",
@@ -468,7 +468,7 @@
       "n": 41,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft Search uses the composed connector people data.",
+      "claim": "Microsoft Search uses the composed people data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "Experiences such as Microsoft 365 Copilot, Microsoft Search, profile cards, and Org Explorer use that composed people data.",
@@ -479,7 +479,7 @@
       "n": 42,
       "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Org Explorer uses the composed connector people data.",
+      "claim": "Org Explorer uses the composed people data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "Experiences such as Microsoft 365 Copilot, Microsoft Search, profile cards, and Org Explorer use that composed people data.",
@@ -490,7 +490,7 @@
       "n": 43,
       "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Connector-ingested properties are read-only for users.",
+      "claim": "Properties ingested through people connectors are read-only for users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "All properties ingested via the people connectors are read-only.",
@@ -501,7 +501,7 @@
       "n": 44,
       "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "An admin corrects connector data in the source system.",
+      "claim": "The documented correction process has the administrator update the source system.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "The administrator can update the information directly in the source system.",
@@ -512,7 +512,7 @@
       "n": 45,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Corrected source data appears on the card after the next scheduled crawl.",
+      "claim": "Source corrections are reflected on the profile card after the next scheduled connector crawl.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "After the connector performs its next scheduled crawl, the updated data is reflected on the user's profile card.",
@@ -521,45 +521,45 @@
     },
     {
       "n": 46,
-      "where": "front matter: licensing.model and notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The included licensing model refers to the general connector requirement for tenant Microsoft 365 licenses, not a separately published custom-property entitlement.",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "A licence requirement specific to the new custom profile card properties is not published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Your tenant must have Microsoft 365 licenses.",
+      "source": null,
+      "quote": "Searched: \"profile cards\" \"custom\" \"connector\" \"license\"; people data connectors custom profile card properties licensing price meter audience visibility hide property. Read connector prerequisites, peopleconnectors and customize-profile-cards; no feature-specific licence found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Available connector types and user surfaces depend on the organisation's licensing.",
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "Neither the roadmap record nor the supplied notice names a licence requirement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "The surfaces available to your users (Microsoft Search, Microsoft 365 Copilot grounding, Copilot Chat agents) and the connector types you can deploy depend on your organization's licensing.",
+      "source": "roadmap record",
+      "quote": "Customers can now customize their M365 profile cards by adding custom properties unique to their organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
       "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "type": "record",
+      "claim": "Neither the roadmap record nor the supplied notice names a meter.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "source": "Message Center post MC1193692",
+      "quote": "We're introducing the ability for organizations to customize Microsoft 365 profile cards by adding up to 10 custom properties sourced from external systems such as HR platforms.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost",
-      "type": "absence",
-      "claim": "No licence requirement specific to the new custom profile-card properties has been published.",
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "Neither the roadmap record nor the supplied notice gives a price.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: custom profile card properties licensing price meter connectors; Microsoft 365 people data connectors licensing custom profile card properties. Opened connector prerequisites, peopleconnectors, customize-profile-cards and build-connectors-with-people-data; only general licensing was documented.",
+      "source": "Message Center post MC1193692",
+      "quote": "You can add up to 10 custom properties to profile cards using Microsoft Graph People connectors.",
       "severity": null,
       "fix": null
     },
@@ -567,18 +567,73 @@
       "n": 50,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No meter or price for the new property display is documented, including in the supplied record and notice.",
+      "claim": "No meter is documented specifically for these custom profile card properties.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: custom profile card properties licensing price meter connectors. Read the roadmap, MC1193692, connector prerequisites, peopleconnectors and customize-profile-cards; none names a custom-property display price or meter.",
+      "quote": "Searched: \"profile cards\" \"custom properties\" \"meter\" price; people data connectors custom profile card properties licensing price meter audience visibility hide property. Read connector prerequisites, customize-profile-cards and peopleconnectors; no feature meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Scope: Roles; controls[0].note; Governance guidance: At rollout",
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The included licensing model rests on the general connector requirement for Microsoft 365 tenant licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Your tenant must have Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The connector types an organisation can deploy depend on its licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "The surfaces available to your users (Microsoft Search, Microsoft 365 Copilot grounding, Copilot Chat agents) and the connector types you can deploy depend on your organization's licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The connector surfaces available to users depend on organisational licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "The surfaces available to your users (Microsoft Search, Microsoft 365 Copilot grounding, Copilot Chat agents) and the connector types you can deploy depend on your organization's licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The general prerequisites say indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The notice identifies Microsoft 365 tenant admins managing profile cards as the affected audience.",
+      "status": "supported",
+      "source": "Message Center post MC1193692",
+      "quote": "Who is affected: Microsoft 365 tenant admins managing user profile cards",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope; controls[0].note; Governance guidance: At rollout",
       "type": "role",
-      "claim": "Global Administrator or People Administrator can modify People settings and the documented profile-card settings.",
+      "claim": "Global Administrator or People Administrator can change the documented profile card and People settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/people-settings-in-microsoft-365-admin-center",
       "quote": "To view or modify People settings, you must be a Global Administrator or have the People Administrator role in Microsoft 365",
@@ -586,10 +641,21 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 57,
+      "where": "Scope: Prerequisites",
+      "type": "record",
+      "claim": "Supplying the new properties requires a people-data connector or custom people-data connection.",
+      "status": "supported",
+      "source": "Message Center post MC1193692",
+      "quote": "Ingest these properties using a Microsoft Graph People connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Microsoft Graph ignores people-connector accounts without an Exchange Online mailbox.",
+      "claim": "Microsoft Graph ignores accounts without an Exchange Online mailbox when ingesting people data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
       "quote": "Microsoft Graph ignores accounts without an Exchange Online mailbox.",
@@ -597,10 +663,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 59,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "Nonmatching user accounts are ignored.",
+      "claim": "Non-matching user accounts are ignored.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
       "quote": "Nonmatched user accounts (userPrincipalName or externalDirectoryObjectId) are ignored.",
@@ -608,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 60,
       "where": "Scope: Prerequisites",
       "type": "behaviour",
-      "claim": "New people-data connections can take up to 6 hours to become available.",
+      "claim": "A newly created people-data connection can take up to six hours to become available.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
       "quote": "Microsoft 365 might take up to 6 hours after the connection is created before it becomes available in search, people experiences, or Copilot.",
@@ -619,10 +685,43 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 61,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Prebuilt people-data connectors can be selected from the Human resources & recruiting gallery category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/peopleconnectors",
+      "quote": "Browse the Connectors gallery in the Microsoft 365 admin center and check the Human resources & recruiting category. For example, you can use the BambooHR Microsoft 365 Copilot connector",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Custom people-data connectors are built using Microsoft Graph external connections APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
+      "quote": "You build Microsoft 365 Copilot connectors for people data in the same way that you build other Copilot connectors, by using the Microsoft Graph external connections APIs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "People-data connections do not support staged connections.",
+      "claim": "The people-data connector page recommends piloting with a limited audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/peopleconnectors",
+      "quote": "Before rollout, confirm governance, privacy, and admin requirements for your connector and pilot with a limited audience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "People-data connections do not support staged connections, so the generic pilot recommendation is not an audience-scoping control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
       "quote": "Connections with people data don't support staged connections.",
@@ -630,65 +729,54 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[0].ui; Governance controls",
+      "n": 65,
+      "where": "controls[0].ui; Governance controls: first row and first paragraph",
       "type": "admin-path",
-      "claim": "The new per-property control is at Microsoft 365 admin center > Settings > Org settings > People settings > Profile > Person info on profile cards, as the notice states.",
+      "claim": "The supplied notice gives Microsoft 365 admin center > Settings > Org settings > People settings > Profile > Person info on profile cards.",
       "status": "supported",
       "source": "Message Center post MC1193692",
-      "quote": "Microsoft 365 admin center under: Settings > Org settings > People settings > Profile > Person info on profile cards",
+      "quote": "Admins can configure visibility, display name, and icon for each property in Microsoft 365 admin center under: Settings > Org settings > People settings > Profile > Person info on profile cards",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[0].api; Governance controls; Open questions",
+      "n": 66,
+      "where": "controls[0].api; Governance controls: first paragraph",
       "type": "absence",
-      "claim": "No API is documented for the new connector-sourced display control.",
+      "claim": "No API for configuring the visibility, display name and icon of connector-sourced custom card properties is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Graph beta connector sourced custom profile card properties visibility icon API. Opened add-properties-profilecard and Create profileCardProperty; read profileCardProperty search excerpts. These cover Entra directory attributes, not connector custom-property visibility or icons.",
+      "quote": "Searched: custom profile cards connector sourced custom properties visibility display name icon API profileCardProperty customPropertySettings 529851; \"people\" \"custom properties\" \"profile cards\" API visibility icon beta. Read add-properties-profilecard and Create profileCardProperty.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls",
+      "n": 67,
+      "where": "controls[1].ui; Governance controls: second row and second paragraph",
       "type": "admin-path",
-      "claim": "The people source is selected via Microsoft 365 admin center > Copilot > Connectors > Gallery > Human resources & recruiting > data source.",
+      "claim": "A people-data source is selected through Microsoft 365 admin center > Copilot > Connectors > Gallery > Human resources & recruiting > data source.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/peopleconnectors",
-      "quote": "Browse the Connectors gallery in the Microsoft 365 admin center and check the Human resources & recruiting category.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
+      "quote": "In the left pane, choose Copilot > Connectors. On the Connectors tab, in the left pane, choose Gallery, and select the data source you want to connect",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[1].api; Governance controls",
+      "n": 68,
+      "where": "controls[1].api; Governance controls: second row",
       "type": "command",
-      "claim": "POST https://graph.microsoft.com/v1.0/external/connections creates an external connection.",
+      "claim": "POST https://graph.microsoft.com/v1.0/external/connections creates the external connection used for people data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/externalconnectors-external-post-connections",
-      "quote": "Create a new externalConnection object. POST https://graph.microsoft.com/v1.0/external/connections",
+      "quote": "Create a new externalConnection object.\nPOST https://graph.microsoft.com/v1.0/external/connections",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[2].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "Existing optional properties are configured at Microsoft 365 admin center > Settings > Org settings > Services > People settings > Profile card > Contact info.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
-      "quote": "They're hidden by default, but admins can configure their visibility by navigating to Settings > Org settings > People settings > Profile card > Contact info in the Microsoft 365 admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[1].note; Governance controls",
+      "n": 69,
+      "where": "controls[1].note; Governance controls: second paragraph",
       "type": "command",
-      "claim": "contentCategory is a top-level externalConnection property, not inside configuration.",
+      "claim": "The people connection's contentCategory is a top-level externalConnection property set to people, not a property inside configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection",
       "quote": "contentCategory | microsoft.graph.externalConnectors.contentCategory | Specifies the domain category of the content associated with the external connection.",
@@ -696,43 +784,54 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[1].note",
-      "type": "command",
-      "claim": "People-data connections must set contentCategory to people.",
+      "n": 70,
+      "where": "controls[2].ui; Governance controls: third row",
+      "type": "admin-path",
+      "claim": "Existing optional profile card properties are configured at Settings > Org settings > Services > People settings > Profile card > Contact info.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
-      "quote": "Copilot connectors that contain people data must have the value people in the contentCategory property of the externalConnections API.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "admins can configure their visibility by navigating to Settings > Org settings > People settings > Profile card > Contact info in the Microsoft 365 admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[2].api",
+      "n": 71,
+      "where": "controls[2].api; Governance controls: third row",
       "type": "command",
-      "claim": "POST https://graph.microsoft.com/v1.0/admin/people/profileCardProperties configures an Entra attribute to display on organisation profile cards.",
+      "claim": "POST https://graph.microsoft.com/v1.0/admin/people/profileCardProperties adds the existing directory-property card configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
-      "quote": "POST https://graph.microsoft.com/v1.0/admin/people/profileCardProperties. The value for the Alias attribute is displayed on a user's profile card.",
+      "quote": "POST https://graph.microsoft.com/v1.0/admin/people/profileCardProperties",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "controls[2].note",
-      "type": "command",
-      "claim": "directoryPropertyName specifies the Entra directory property to display.",
+      "n": 72,
+      "where": "controls[2].note; Governance controls: third row",
+      "type": "applicability",
+      "claim": "The existing profileCardProperty API covers Microsoft Entra attributes including CustomAttribute1 through CustomAttribute15.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/peopleadminsettings-post-profilecardproperties",
-      "quote": "directoryPropertyName | String | The name of the directory property that is intended to surface on the profile card. Required.",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "You can add any of the 15 Microsoft Entra ID custom extension attributes to users' profile cards by configuring your organization settings and adding the corresponding value as a profileCardProperty in Microsoft Graph.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
+      "n": 73,
+      "where": "controls[2].note; Governance controls: third paragraph; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not confirmed that the existing Microsoft Entra profileCardProperty API governs connector-sourced custom properties.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: custom profile cards connector sourced custom properties visibility display name icon API profileCardProperty customPropertySettings 529851; read add-properties-profilecard, Create profileCardProperty and profileCardProperty resource search excerpts. Their scope is Entra attributes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
       "where": "controls[2].note",
       "type": "command",
-      "claim": "annotations supplies alternative or localised labels.",
+      "claim": "The profileCardProperty request body uses annotations for alternative or localised labels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/peopleadminsettings-post-profilecardproperties",
       "quote": "annotations | profileCardAnnotation collection | Any alternative or localized labels that an administrator chose to specify. Optional.",
@@ -740,10 +839,21 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 75,
       "where": "controls[2].note",
       "type": "command",
-      "claim": "isVisible controls whether the directory property is shown.",
+      "claim": "The profileCardProperty request body uses directoryPropertyName to identify the directory property to surface.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/peopleadminsettings-post-profilecardproperties",
+      "quote": "directoryPropertyName | String | The name of the directory property that is intended to surface on the profile card. Required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "The v1.0 profileCardProperty request body supports isVisible to control directory-property visibility.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/peopleadminsettings-post-profilecardproperties",
       "quote": "isVisible | Boolean | Indicates whether the given directory property should be shown on a user's profile card. Optional.",
@@ -751,21 +861,10 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[2].note; Governance controls",
-      "type": "applicability",
-      "claim": "The existing API covers Microsoft Entra properties, including CustomAttribute1 through CustomAttribute15.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
-      "quote": "You can add any of the 15 Microsoft Entra ID custom extension attributes to users' profile cards",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Governance controls",
+      "n": 77,
+      "where": "Governance controls: third paragraph",
       "type": "role",
-      "claim": "The profile-card API overview says delegated operations require a Tenant Administrator role.",
+      "claim": "The profile card API overview says delegated operations require a Tenant Administrator role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
       "quote": "Operations on the profileCardProperty resource that use delegated permissions require the signed-in user to have a Tenant Administrator role.",
@@ -773,8 +872,8 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Governance controls",
+      "n": 78,
+      "where": "Governance controls: third paragraph",
       "type": "role",
       "claim": "The Create profileCardProperty reference names People Administrator as the least privileged supported role.",
       "status": "supported",
@@ -784,59 +883,37 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "Governance controls",
+      "n": 79,
+      "where": "Governance controls: third paragraph",
       "type": "command",
-      "claim": "Profile-card property writes require PeopleSettings.ReadWrite.All.",
+      "claim": "Writes to the existing profileCardProperty configuration require PeopleSettings.ReadWrite.All.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/peopleadminsettings-post-profilecardproperties",
-      "quote": "Delegated (work or school account) | PeopleSettings.ReadWrite.All | Not available.",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "The new command requires the PeopleSettings.ReadWrite.All permission.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 71,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Learn recommends piloting people connectors with a limited audience.",
+      "n": 80,
+      "where": "Governance controls: first paragraph",
+      "type": "admin-path",
+      "claim": "Learn labels the existing optional-property setting Profile card > Contact info, differently from the notice's new-feature labels.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/peopleconnectors",
-      "quote": "Before rollout, confirm governance, privacy, and admin requirements for your connector and pilot with a limited audience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Governance guidance: Before rollout; What's changing",
-      "type": "behaviour",
-      "claim": "Custom people connectors can be built with Microsoft Graph external connections APIs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
-      "quote": "You build Microsoft 365 Copilot connectors for people data in the same way that you build other Copilot connectors, by using the Microsoft Graph external connections APIs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "controls[2].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The existing Entra profile-card API is not confirmed to govern connector-sourced custom properties.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph beta connector sourced custom profile card properties visibility icon API. Opened add-properties-profilecard, Create profileCardProperty and customize-profile-cards; the API's directoryPropertyName values describe Entra attributes, with no connector-property configuration.",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "Settings > Org settings > People settings > Profile card > Contact info",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-24T11:32:47.323Z",
+    "at": "2026-12-07T20:10:46.108Z",
     "summary": {
       "links": 12,
-      "unreachable": 10,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 2,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -852,53 +929,53 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/people-settings-in-microsoft-365-admin-center",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/peopleconnectors",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/add-properties-profilecard",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/peopleadminsettings-post-profilecardproperties",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/externalconnectors-external-post-connections",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/deployment-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -928,7 +1005,7 @@
         "side": "ui",
         "governs": "Which people-data connection supplies the properties",
         "docs": "https://learn.microsoft.com/graph/peopleconnectors",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot",
           "Connectors",
@@ -936,29 +1013,23 @@
           "Human resources & recruiting",
           "data source"
         ],
-        "missing": [
-          "Copilot",
-          "Connectors",
-          "Gallery",
-          "Human resources & recruiting",
-          "data source"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which people-data connection supplies the properties",
         "docs": "https://learn.microsoft.com/graph/api/externalconnectors-external-post-connections",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/external/connections",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Optional Microsoft Entra properties shown on profile cards (existing control)",
         "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Org settings",
@@ -968,12 +1039,7 @@
           "Contact info"
         ],
         "missing": [
-          "Settings",
-          "Org settings",
-          "Services",
-          "People settings",
-          "Profile card",
-          "Contact info"
+          "Services"
         ]
       },
       {
@@ -981,9 +1047,9 @@
         "side": "api",
         "governs": "Optional Microsoft Entra properties shown on profile cards (existing control)",
         "docs": "https://learn.microsoft.com/graph/add-properties-profilecard",
-        "reachable": false,
+        "reachable": true,
         "token": "/v1.0/admin/people",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1023,6 +1089,12 @@
       "date": "2026-11-24",
       "status": "held",
       "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
+      "status": "verified",
+      "version": 5,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -1,0 +1,1381 @@
+{
+  "slug": "archive-mailboxes",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Archive mailboxes in Exchange Online: who gets one, what moves into it and how big it can grow",
+  "status": "held",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "6 blocking findings (claims 17, 42, 48, 64, 65, 94)"
+    ]
+  },
+  "counts": {
+    "claims": 105,
+    "confirmed": 98,
+    "unconfirmed": 0,
+    "contradicted": 7,
+    "blocker": 6,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "Hold: the retention-tag wizard path omits the choice that makes the archive action available, and the storage guidance overstates the initial archive size. The page also omits an E5 eligibility condition for 3 TB archives and overstates restrictions on small and shared mailboxes.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What it is, opening paragraph",
+      "type": "behaviour",
+      "claim": "In-Place Archiving creates an additional associated mailbox and makes the existing mailbox the primary mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/archive-mailboxes",
+      "quote": "After you turn on archive mailboxes, sometimes also known as In-Place Archiving, a user's current mailbox becomes their primary mailbox and an additional and associated mailbox is created, called the archive mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary",
+      "type": "applicability",
+      "claim": "Archive mailboxes are available for user mailboxes and shared mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "Archive mailboxes in Microsoft Purview provide user mailboxes and shared mailboxes with additional mailbox storage space.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "The archive provides extra storage for older mail.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/archive-mailboxes",
+      "quote": "Moves items that are two years or older from a user's primary mailbox to their archive mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What it is, opening paragraph",
+      "type": "applicability",
+      "claim": "Content search treats the primary mailbox and archive as the user's mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/archive-mailboxes",
+      "quote": "Both mailboxes are considered a user's mailbox for compliance features such as Content search from the Microsoft Purview portal, Microsoft 365 retention, and Litigation Hold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What it is, opening paragraph",
+      "type": "applicability",
+      "claim": "Microsoft 365 retention covers both mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/archive-mailboxes",
+      "quote": "Both mailboxes are considered a user's mailbox for compliance features such as Content search from the Microsoft Purview portal, Microsoft 365 retention, and Litigation Hold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is, opening paragraph; Governance controls, Interaction",
+      "type": "applicability",
+      "claim": "Litigation Hold covers the primary mailbox and archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "When you put a mailbox on In-Place Hold or Litigation Hold, the hold is placed on both the primary and the archive mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What it is, second paragraph and mechanism table",
+      "type": "availability",
+      "claim": "Users can access the archive in Outlook and Outlook on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/archive-mailboxes",
+      "quote": "Users can access and store messages in their archive mailboxes by using Outlook and Outlook on the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What it is, second paragraph and mechanism table",
+      "type": "behaviour",
+      "claim": "Users can move or copy messages between the primary mailbox and archive themselves.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/archive-mailboxes",
+      "quote": "Users can also move or copy messages between their primary mailbox and their archive mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What it is, MRM table row; controls[4].note",
+      "type": "default",
+      "claim": "The Default MRM Policy is automatically assigned to mailboxes when created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/set-up-an-archive-and-deletion-policy-for-mailboxes",
+      "quote": "When the mailbox is created, it's automatically assigned a default retention policy, named Default MRM Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What it is, MRM table row",
+      "type": "behaviour",
+      "claim": "The default MRM archive policy moves items two years or older to the archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/archive-mailboxes",
+      "quote": "Moves items that are two years or older from a user's primary mailbox to their archive mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What it is, MRM table row; controls[5].note",
+      "type": "behaviour",
+      "claim": "MRM archive tags take effect through a retention policy linked to the tags and assigned to mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/set-up-an-archive-and-deletion-policy-for-mailboxes",
+      "quote": "Retention tags are linked to an MRM retention policy, that in turn is assigned to a user's mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is, MRM table row; Risks and limits; controls[4].note",
+      "type": "behaviour",
+      "claim": "A mailbox can have only one MRM retention policy at a time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/set-up-an-archive-and-deletion-policy-for-mailboxes",
+      "quote": "A mailbox can have only one MRM retention policy assigned to it at any one time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is, Auto-archiving table row",
+      "type": "behaviour",
+      "claim": "Auto-archiving moves the oldest items when primary mailbox use exceeds a size threshold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+      "quote": "Managed Folder Assistant automatically archives the oldest items first until usage drops below the threshold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is, Auto-archiving table row; controls[6].note",
+      "type": "default",
+      "claim": "The default auto-archiving threshold is 96 percent of quota.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+      "quote": "Default Value: 96 Valid Range: 80–100",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What it is, paragraph after mechanism table",
+      "type": "behaviour",
+      "claim": "The Managed Folder Assistant applies MRM retention policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/set-up-an-archive-and-deletion-policy-for-mailboxes",
+      "quote": "It applies the settings in the retention policy by inspecting items in the mailbox and determining whether they're subject to retention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is, paragraph after mechanism table",
+      "type": "behaviour",
+      "claim": "The Managed Folder Assistant processes each mailbox at least once every seven days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/set-up-an-archive-and-deletion-policy-for-mailboxes",
+      "quote": "the Managed Folder Assistant processes mailboxes at least once every 7 days.",
+      "severity": "minor",
+      "fix": "Replace 'processes each mailbox at least once every seven days' with 'normally processes mailboxes at least once every seven days; automatic MRM processing excludes mailboxes smaller than 10 MB'. The exception is documented at https://learn.microsoft.com/troubleshoot/microsoft-365/purview/archive-mailboxes/message-not-moved-to-archive."
+    },
+    {
+      "n": 17,
+      "where": "What it is, paragraph after mechanism table",
+      "type": "licensing",
+      "claim": "A new archive has 100 GB.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+      "quote": "| Feature | Exchange Server | Exchange Online Plan 1 | Exchange Online Plan 2 | Exchange Online Kiosk |\n| Archive mailboxes^8,9^ | 100 GB^1^ | 50 GB | 1.5 TB^2^ | Not available^5^ |",
+      "severity": "blocker",
+      "fix": "Replace 'a new archive has 100 GB' with 'initial archive capacity depends on the licence: Exchange Online Plan 1 provides 50 GB, while Plan 2 initially provides 100 GB'. These capacities and the Plan 2 initial-capacity footnote are at https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits."
+    },
+    {
+      "n": 18,
+      "where": "What it is, paragraph after mechanism table",
+      "type": "behaviour",
+      "claim": "Auto-expanding archiving adds archive storage incrementally up to the documented base limit of 1.5 TB.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "Microsoft Purview automatically (and incrementally) increases the size of the archive until the archive mailbox reaches 1.5 TB.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What it is; Cost and licensing; Open questions",
+      "type": "behaviour",
+      "claim": "Microsoft announces an increase in maximum auto-expanding archive capacity from 1.5 TB to 3 TB for eligible mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "Microsoft is increasing the maximum auto-expanding archive capacity for eligible Exchange Online mailboxes from 1.5 TB to 3 TB.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What it is, paragraph after mechanism table",
+      "type": "date",
+      "claim": "The announced 3 TB rollout begins in mid-October 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "Rollout begins in mid-October 2026 and is expected to complete by late October.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What it is, final paragraph",
+      "type": "behaviour",
+      "claim": "An Exchange archive mailbox is different from Microsoft 365 Archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Microsoft 365 Archive provides cost-effective storage for inactive SharePoint files and sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What it is, final paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft recommends Microsoft 365 retention policies and retention labels instead of MRM for retention and deletion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/set-up-an-archive-and-deletion-policy-for-mailboxes",
+      "quote": "To retain and delete emails, we recommend you use Microsoft 365 retention policies and retention labels rather than the older messaging records management (MRM) from Exchange Online.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What it is, final paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft identifies moving email to archives as a valid reason to retain MRM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/set-up-an-archive-and-deletion-policy-for-mailboxes",
+      "quote": "However, a valid reason to still use this older feature is to automatically move emails from a user's primary mailbox to their archive mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters, first paragraph",
+      "type": "behaviour",
+      "claim": "Auto-archiving is designed to prevent mail-flow disruptions caused by a nearly full primary mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+      "quote": "this feature is designed to prevent disruptions in mail flow when a user's mailbox exceeds 96% of its quota.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters, first paragraph; Risks and limits, ceiling bullet",
+      "type": "behaviour",
+      "claim": "A full archive can cause the primary mailbox to reach quota and sending or receiving to stop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "Should the main archive also reaches its quota, no more data will be stored there, which can result in the primary mailbox also reaching its quota. Then, processing can stop for sending or receiving email and other items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Risks and limits, Auto-archiving bullet",
+      "type": "behaviour",
+      "claim": "Auto-archiving requires a provisioned archive with free capacity and does not create one.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+      "quote": "The archive mailbox must be provisioned for the user.\nThe archive mailbox must have remaining storage capacity.\nAuto-archiving feature doesn't provision archive mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; controls[3].note",
+      "type": "behaviour",
+      "claim": "Auto-expanding archiving needs an archive that has already been enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "A user's mailbox must already be enabled for archive before you can enable auto-expanding archiving.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Risks and limits; controls[2].note; controls[3].note",
+      "type": "behaviour",
+      "claim": "Auto-expanding archiving cannot be turned off after enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "After you turn on auto-expanding archiving for your organization or for a specific user, it can't be turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Risks and limits, one-way bullet",
+      "type": "behaviour",
+      "claim": "A mailbox with auto-expanding archiving cannot be recovered or restored if it later becomes inactive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "if you enable auto-expanding archiving for a mailbox, and the mailbox becomes inactive in the future, you won't be able to recover the inactive mailbox or restore it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters, second paragraph",
+      "type": "behaviour",
+      "claim": "A cloud archive with auto-expanding archiving cannot be moved back to on-premises Exchange.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "after auto-expanding archiving is enabled for a cloud-based archive mailbox, you can't off-board that archive mailbox back to the on-premises Exchange organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing, first paragraph",
+      "type": "licensing",
+      "claim": "The service description lists Plan 2, Business Premium, Microsoft 365 E3/E5/F5 Compliance and Office 365 A3/A5/E3/E5 as including archiving without the add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "Exchange Online Plan 2 • Microsoft 365 Business Premium • Microsoft 365 E3 • Microsoft 365 E5 • Microsoft 365 F5 Compliance • Office 365 A3 • Office 365 A5 • Office 365 E3 • Office 365 E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing, first paragraph",
+      "type": "licensing",
+      "claim": "The service description offers the archiving add-on for Plan 1, Kiosk, Business Basic/Standard, Office 365 E1/A1/G1/F3 and Microsoft 365 F3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "Exchange Online Plan 1 • Exchange Online Kiosk • Microsoft 365 Business Basic • Microsoft 365 Business Standard • Office 365 E1 • Office 365 A1 • Office 365 G1 • Office 365 F3 • Microsoft 365 F3",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing, first paragraph",
+      "type": "licensing",
+      "claim": "The Exchange Online Archiving add-on adds auto-expanding archiving.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "Exchange Online Archiving for Exchange Online add-on adds auto-expanding archiving and In-Place Hold and Litigation Hold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing, first paragraph",
+      "type": "licensing",
+      "claim": "The archiving add-on adds In-Place Hold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "Exchange Online Archiving for Exchange Online add-on adds auto-expanding archiving and In-Place Hold and Litigation Hold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing, first paragraph",
+      "type": "licensing",
+      "claim": "The archiving add-on adds Litigation Hold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "Exchange Online Archiving for Exchange Online add-on adds auto-expanding archiving and In-Place Hold and Litigation Hold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing, first paragraph",
+      "type": "licensing",
+      "claim": "Exchange Online Plan 1 has a 50 GB archive allowance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+      "quote": "| Feature | Exchange Server | Exchange Online Plan 1 | Exchange Online Plan 2 | Exchange Online Kiosk |\n| Archive mailboxes^8,9^ | 100 GB^1^ | 50 GB | 1.5 TB^2^ | Not available^5^ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing, first paragraph",
+      "type": "licensing",
+      "claim": "Exchange Online limits lists 1.5 TB for Plan 2 archives with auto-expanding archiving.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+      "quote": "Additional storage space is added incrementally until the archive storage capacity reaches 1.5 TB, which includes the \"Recoverable Items\" folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing, first paragraph",
+      "type": "licensing",
+      "claim": "Kiosk does not include an archive without an add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+      "quote": "Archive mailboxes aren't included in Exchange Online Kiosk. However, they can be purchased as an add-on through Exchange Online Archiving.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing, first paragraph",
+      "type": "absence",
+      "claim": "The Exchange Online Archiving service description itself gives no price.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Exchange Online Archiving service description\" price; read the full service description, including Available plans, Exchange Online Archiving plans, Licensing terms and User subscriptions. It gives no price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing, first paragraph",
+      "type": "behaviour",
+      "claim": "The service description points readers to the Exchange Online Archiving product page for plan details.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "For detailed plan information on subscriptions that enable users for Exchange Online Archiving, see Exchange Online Archiving.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing, second paragraph",
+      "type": "licensing",
+      "claim": "Auto-archiving has the same licensing requirements as time-based archiving.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+      "quote": "Same licenses requirements for time-based archiving",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing, second paragraph",
+      "type": "licensing",
+      "claim": "The listed Office 365 and Microsoft 365 E5/A5/G5 and Microsoft 365 Purview Suite licences qualify mailboxes for 3 TB archives without further stated licence settings.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "For E5 licenses, verify that Records Management is selected and remains enabled in the user's license settings.",
+      "severity": "blocker",
+      "fix": "After the sentence about eligible licences and no per-GB charge, add: 'For E5 licences, Records Management must be selected and remain enabled in the user’s licence settings.' Source: https://learn.microsoft.com/purview/autoexpanding-archiving."
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing, second paragraph",
+      "type": "cost",
+      "claim": "The eligible 3 TB increase adds no per-GB charge where auto-expanding archiving is already enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "If auto-expanding archiving is already enabled, no additional configuration or per-GB charge applies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing, second paragraph",
+      "type": "licensing",
+      "claim": "The 1.5 TB limit remains for licences outside the eligible group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "For all other licenses, the existing 1.5 TB limit remains unchanged.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risks and limits, one-way bullet",
+      "type": "behaviour",
+      "claim": "Administrators cannot adjust the storage quota for auto-expanding archiving.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "Administrators can't adjust the storage quota for auto-expanding archiving.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risks and limits, one-way bullet",
+      "type": "behaviour",
+      "claim": "Content search export is the documented way to retrieve data from an inactive mailbox with auto-expanding archiving.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "After you enable auto-expanding archiving for an inactive mailbox, the only way to recover data is by using the content search tool in the Microsoft Purview portal to export the data from the mailbox and import to another mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risks and limits, ceiling bullet",
+      "type": "behaviour",
+      "claim": "Recoverable Items count toward the archive's documented 1.5 TB limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "The size that counts toward the 1.5 TB limit is the total of all items in the archive, including items in the Recoverable Items folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risks and limits, ceiling bullet",
+      "type": "licensing",
+      "claim": "The 1.5 TB ceiling stops further archive storage without distinguishing eligible 3 TB mailboxes.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "Microsoft is increasing the maximum auto-expanding archive capacity for eligible Exchange Online mailboxes from 1.5 TB to 3 TB.",
+      "severity": "blocker",
+      "fix": "Change the bullet opening to '**Archive limits count Recoverable Items.** For licences that retain the 1.5 TB limit, reaching that limit stops further storage in the auto-expanding archive.' Keep the following mail-flow consequence. Source: https://learn.microsoft.com/purview/autoexpanding-archiving."
+    },
+    {
+      "n": 49,
+      "where": "Risks and limits, growth bullet",
+      "type": "behaviour",
+      "claim": "Auto-expanding archiving supports growth no greater than 1 GB per day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "auto-expanding archiving supports a growth rate of no more than 1 GB per day.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risks and limits, growth bullet",
+      "type": "applicability",
+      "claim": "An auto-expanding archive is for one individual user's or one shared mailbox's mail.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "Auto-expanding archiving is supported only for mailboxes used for individual users (or shared mailboxes) with a growth rate that doesn't exceed 1 GB per day. A user's archive mailbox is intended for just that user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risks and limits, growth bullet; What to check, final bullet",
+      "type": "behaviour",
+      "claim": "Using journaling, transport rules or auto-forwarding to copy messages into an archive for archiving is not permitted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "Using journaling, transport rules, or auto-forwarding rules to copy messages to an archive mailbox for the purposes of archiving is not permitted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risks and limits, growth bullet",
+      "type": "behaviour",
+      "claim": "Microsoft reserves the right to deny additional archive storage for inappropriate use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "Microsoft reserves the right to deny additional archiving in instances where a user's archive mailbox is used to store archive data for other users or in other cases of the inappropriate use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risks and limits, provisioning bullet",
+      "type": "behaviour",
+      "claim": "Provisioning additional auto-expanded storage can take up to 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "It can take up to 30 days for the additional storage space to be provisioned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risks and limits, provisioning bullet",
+      "type": "behaviour",
+      "claim": "Organisation-wide auto-expanding enablement does not add the per-mailbox 10 GB buffer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "This additional storage space isn't added when you run the Set-OrganizationConfig -AutoExpandingArchive to enable auto-expanding archiving for all mailboxes in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risks and limits, provisioning bullet",
+      "type": "behaviour",
+      "claim": "Per-user Enable-Mailbox -AutoExpandingArchive adds 10 GB of buffer for a mailbox on hold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "The storage quota for the user's primary archive mailbox is increased by 10 GB (from 100 GB to 110 GB).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risks and limits, user actions bullet",
+      "type": "behaviour",
+      "claim": "Users cannot delete archive folders after an auto-expanded storage area has been provisioned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "after an auto-expanded storage area has been provisioned, they can't delete any folders in the archive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risks and limits, user actions bullet",
+      "type": "behaviour",
+      "claim": "Users with auto-expanded archives cannot use Recover Deleted Items to recover archive items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "Users can delete items in an auto-expanded storage area. However, they can't use the Recover Deleted Items feature to recover an item after auto-expanding archiving is enabled for their mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risks and limits, user actions bullet",
+      "type": "behaviour",
+      "claim": "Classic Outlook for Windows searches auto-expanded archives only within the current search scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "For classic Outlook on Windows, search is restricted to the current Outlook search scope. For example, search from the primary mailbox won’t return items from auto-expanded archives.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risks and limits, disabling bullet; controls[0].note",
+      "type": "behaviour",
+      "claim": "A disabled archive's original contents are permanently deleted and unrecoverable after 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "After 30 days, the contents of the original archive mailbox are permanently deleted and can't be recovered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risks and limits, Auto-archiving bullet",
+      "type": "behaviour",
+      "claim": "Auto-archiving excludes data received less than 60 days ago.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+      "quote": "Auto-Archiving doesn't archive data received less than 60 days ago.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risks and limits, Auto-archiving bullet",
+      "type": "behaviour",
+      "claim": "Auto-archiving excludes items tagged Never Move to Archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+      "quote": "Items tagged with \"Never Move to Archive\" are excluded from auto-archiving.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risks and limits, Auto-archiving bullet",
+      "type": "behaviour",
+      "claim": "Auto-archiving stops moving items when the main archive is full and auto-expanding archiving is not enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+      "quote": "If the main archive mailbox is full and auto-expanding archive isn't enabled, auto-archiving isn't moving items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risks and limits; controls[6].note; Open questions",
+      "type": "availability",
+      "claim": "The auto-archiving documentation still describes the feature in preview terms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+      "quote": "Auto-archiving is a new feature for Exchange Online that enters public preview in November 2025. Currently in private preview for selected customers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risks and limits, MRM moves bullet",
+      "type": "behaviour",
+      "claim": "The MRM policy runs only on primary mailboxes larger than 10 MB.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/archive-mailboxes/message-not-moved-to-archive",
+      "quote": "For mailboxes that are smaller than 10 MB, manually run the Start-ManagedFolderAssistant –Identity <mailbox> cmdlet every time that you want to move messages to the archive.",
+      "severity": "blocker",
+      "fix": "Replace 'the policy runs only on primary mailboxes larger than 10 MB' with 'the policy runs automatically only on primary mailboxes larger than 10 MB'. Source: https://learn.microsoft.com/troubleshoot/microsoft-365/purview/archive-mailboxes/message-not-moved-to-archive."
+    },
+    {
+      "n": 65,
+      "where": "Risks and limits, MRM moves bullet",
+      "type": "applicability",
+      "claim": "MRM does not move items when the associated user account is disabled, without a shared-mailbox exception.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/archive-mailboxes/message-not-moved-to-archive",
+      "quote": "This issue also occurs if the primary mailbox has an associated user account that's disabled, unless the mailbox is a shared mailbox.",
+      "severity": "blocker",
+      "fix": "Replace 'items are not moved for a disabled user account' with 'items are not moved when the associated user account is disabled, unless the mailbox is a shared mailbox'. Source: https://learn.microsoft.com/troubleshoot/microsoft-365/purview/archive-mailboxes/message-not-moved-to-archive."
+    },
+    {
+      "n": 66,
+      "where": "controls[0].note; Governance controls, Roles",
+      "type": "role",
+      "claim": "Enabling or disabling an archive requires the Mail Recipients role in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "You must be assigned the Mail Recipients role in Exchange Online to enable or disable archive mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls, Roles",
+      "type": "role",
+      "claim": "Recipient Management and Organization Management include Mail Recipients by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "By default, this role is assigned to the Recipient Management and Organization Management role groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[2].note; Governance controls, Roles",
+      "type": "role",
+      "claim": "Organisation-wide auto-expanding enablement requires Global Administrator or Organization Management membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "To enable auto-expanding archiving, you must be a global administrator in your organization or a member of the Organization Management role group in your Exchange Online organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[3].note; Governance controls, Roles",
+      "type": "role",
+      "claim": "A role group including Mail Recipients can enable auto-expanding archiving for specific users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "Alternately, to enable auto-expanding archiving for specific users, you must be a member of a role group that includes the Mail Recipients role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls, Roles",
+      "type": "role",
+      "claim": "The archive mailbox diagnostic check in the Microsoft 365 admin center requires Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "You must be a Microsoft 365 global admin to use the archive mailbox diagnostic check.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls, Roles",
+      "type": "availability",
+      "claim": "The archive mailbox diagnostic check is unavailable in Microsoft 365 Government clouds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "this feature isn't available in Microsoft 365 Government clouds, Microsoft 365 operated by 21Vianet, or Microsoft 365 Germany.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls, Interaction",
+      "type": "behaviour",
+      "claim": "Organisation-wide auto-expanding enablement does not change AutoExpandingArchiveEnabled on individual mailboxes to True.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "Running the Set-OrganizationConfig cmdlet to enable auto-expanding archiving for your organization doesn't change the AutoExpandingArchiveEnabled property on user mailboxes to True.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls, Interaction; What to check",
+      "type": "command",
+      "claim": "Get-OrganizationConfig | FL AutoExpandingArchiveEnabled checks organisation-wide auto-expanding enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "To verify that auto-expanding archiving is enabled for your organization, run the following command in Exchange Online PowerShell.\nGet-OrganizationConfig | FL AutoExpandingArchiveEnabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls, Interaction",
+      "type": "applicability",
+      "claim": "For a hybrid user with an on-premises primary mailbox, cloud archive auto-expansion requires organisation-wide enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "you can't use the Enable-Mailbox -AutoExpandingArchive command to enable auto-expanding archiving for a specific user whose primary mailbox is on-premises and whose archive mailbox is cloud-based.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance controls, Interaction",
+      "type": "behaviour",
+      "claim": "Auto-archiving overrides existing archiving policies when triggered.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+      "quote": "Auto-archiving temporarily overrides existing archiving policies when triggered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Governance controls, Interaction",
+      "type": "behaviour",
+      "claim": "Auto-archiving does not change deletion or retention policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+      "quote": "The feature doesn't change deletion or retention policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Governance controls, Interaction",
+      "type": "applicability",
+      "claim": "Mailbox holds also cover content in auto-expanded archive storage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+      "quote": "When you put a mailbox on hold by using methods such as Microsoft 365 retention, eDiscovery case holds, and Litigation Hold in Exchange Online, content located in an auto-expanded archive is also placed on hold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance controls, Auto-archiving off switch; Open questions",
+      "type": "behaviour",
+      "claim": "The auto-archiving page says it cannot be disabled at organisation level, conflicting with its threshold-100 note.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+      "quote": "Auto-archiving can't be disabled at the organization level, however autoarchive threshold can be configured for organization.\nSetting the threshold to 100 disables auto-archiving for the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance controls, Auto-archiving off switch",
+      "type": "command",
+      "claim": "Export-MailboxDiagnosticLogs -Identity <user mailbox> -ComponentName MRM exposes individual mailbox auto-archiving diagnostics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+      "quote": "Administrators can access detailed diagnostics using the Exchange Online shell for individual mailbox:\nExport-MailboxDiagnosticLogs -Identity <user mailbox> -ComponentName MRM",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The Exchange admin center archive switch is at Recipients > Mailboxes > mailbox > Others > Mailbox archive > Manage mailbox archive > Mailbox archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "navigate to Recipients > Mailboxes.\nIn the flyout pane, select Others, and under Mailbox archive, select Manage mailbox archive:\nOn the Manage mailbox archive pane, turn on Mailbox archive, and then Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "controls[0].api; What to check, first bullet",
+      "type": "command",
+      "claim": "Enable-Mailbox -Identity <username> -Archive enables the selected archive mailbox in Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "Run the following command to enable the archive mailbox for a single user.\nEnable-Mailbox -Identity <username> -Archive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "Disable-Mailbox -Identity <username> -Archive disables an archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "Run the following command to disable the archive mailbox for a single user.\nDisable-Mailbox -Identity <username> -Archive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "controls[1].api; controls[1].governs; What to check",
+      "type": "command",
+      "claim": "Set-OrganizationConfig -AutoEnableArchiveMailbox $true enables archive provisioning when primary mailbox use reaches 90 percent of quota.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "automatically provision an archive mailbox when a primary Exchange Online mailbox reaches 90% of its storage quota.\nSet-OrganizationConfig -AutoEnableArchiveMailbox $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "controls[1].note",
+      "type": "applicability",
+      "claim": "Automatic archive provisioning applies to Exchange Online user mailboxes and shared mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "The mailbox is a User Mailbox or Shared Mailbox in Exchange Online.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "controls[1].note; What to check",
+      "type": "licensing",
+      "claim": "Automatic provisioning requires archiving to be included in the assigned licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "Archiving is included in the Microsoft 365 assigned license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "controls[1].note",
+      "type": "applicability",
+      "claim": "Automatic archive provisioning excludes mailboxes synchronised from on-premises.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "The mailbox is not synchronized from an on‑premises environment (the IsDirSynced property is set to False).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "No admin UI is documented for configuring automatic archive provisioning at 90 percent.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"AutoEnableArchiveMailbox\" \"UI\"; Exchange Online AutoEnableArchiveMailbox AutoArchivingThresholdPercentage AutoArchivingEnabled admin center UI configure. Opened enable-archive-mailboxes; its auto-enable section documents PowerShell, not a UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-OrganizationConfig -AutoExpandingArchive enables auto-expanding archiving organisation-wide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "To enable auto-expanding archiving for your entire organization, run the following command:\nSet-OrganizationConfig -AutoExpandingArchive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "controls[2].ui; controls[2].note; Governance controls, Interaction",
+      "type": "absence",
+      "claim": "Organisation-wide auto-expanding archiving has no EAC or Purview UI and requires Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "You can't use the Exchange admin center or the Microsoft Purview portal to enable auto-expanding archiving. You must use Exchange Online PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Enable-Mailbox <user mailbox> -AutoExpandingArchive enables auto-expanding archiving for a specific eligible mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "To enable auto-expanding archiving for a specific user, run the following command.\nEnable-Mailbox <user mailbox> -AutoExpandingArchive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "controls[3].ui",
+      "type": "absence",
+      "claim": "Per-mailbox auto-expanding archiving has no EAC or Purview UI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+      "quote": "You can't use the Exchange admin center or the Microsoft Purview portal to enable auto-expanding archiving. You must use Exchange Online PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "An individual mailbox's MRM policy is selected at Exchange admin center > Recipients > Mailboxes > mailbox > Mailbox > Retention policy > Manage mailbox policies > Retention policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/apply-retention-policy",
+      "quote": "select Mailbox, and then for the Retention policy section, select Manage mailbox policies.\nIn the Mailbox policies pane, use the dropdown list box for Retention policy to select the policy you want to apply to the mailbox",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "Set-Mailbox <mailbox> -RetentionPolicy <retention policy> assigns the MRM retention policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/apply-retention-policy",
+      "quote": "The following example applies the retention policy RP-Finance to Morris's mailbox:\nSet-Mailbox \"Morris\" -RetentionPolicy \"RP-Finance\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "controls[5].ui",
+      "type": "admin-path",
+      "claim": "The MRM archive-tag wizard goes directly from New tag to Define retention settings > Retention Action.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/set-up-an-archive-and-deletion-policy-for-mailboxes",
+      "quote": "On the Define how the tag will be applied page, select Automatically to entire mailbox (default).",
+      "severity": "blocker",
+      "fix": "Replace the path with 'Solutions > Data Lifecycle Management > Exchange (legacy) > MRM Retention tags > New tag > Define how the tag will be applied > Automatically to entire mailbox (default) > Define retention settings > Retention Action > Move item to archive'. The omitted wizard choice is required for this default archive tag. Source: https://learn.microsoft.com/purview/set-up-an-archive-and-deletion-policy-for-mailboxes."
+    },
+    {
+      "n": 95,
+      "where": "controls[5].api",
+      "type": "command",
+      "claim": "New-RetentionPolicyTag -Name <name> -Type All -AgeLimitForRetention <days> -RetentionAction MoveToArchive creates the default age-based archive tag.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/create-a-retention-policy",
+      "quote": "New-RetentionPolicyTag -Name \"DPT-Corp-Move\" -Type All -AgeLimitForRetention 730 -RetentionAction MoveToArchive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
+      "where": "controls[6].api",
+      "type": "command",
+      "claim": "Set-OrganizationConfig -AutoArchivingThresholdPercentage <80-100> configures the tenant auto-archiving threshold within its documented range.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+      "quote": "Set-OrganizationConfig –AutoArchivingThresholdPercentage 90\nDefault Value: 96 Valid Range: 80–100",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 97,
+      "where": "controls[6].ui",
+      "type": "absence",
+      "claim": "No admin UI is documented for the tenant auto-archiving threshold.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"AutoArchivingThresholdPercentage\" \"portal\"; Exchange Online AutoEnableArchiveMailbox AutoArchivingThresholdPercentage AutoArchivingEnabled admin center UI configure. Opened auto-archiving and archive-mailboxes; the threshold instructions give PowerShell only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
+      "where": "controls[7].api",
+      "type": "command",
+      "claim": "Set-Mailbox <user mailbox> -AutoArchivingEnabled $false disables auto-archiving for a mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+      "quote": "Example how to disable auto-archiving feature for a user:\nSet-Mailbox <user mailbox> -AutoArchivingEnabled $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 99,
+      "where": "controls[7].ui",
+      "type": "absence",
+      "claim": "No admin UI is documented for the per-mailbox auto-archiving switch.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"AutoArchivingEnabled\" \"admin center\"; Exchange Online AutoEnableArchiveMailbox AutoArchivingThresholdPercentage AutoArchivingEnabled admin center UI configure. Opened auto-archiving and archive-mailboxes; no UI for this mailbox switch was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 100,
+      "where": "controls[7].note",
+      "type": "default",
+      "claim": "Auto-archiving is enabled by default at mailbox level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+      "quote": "Auto-archiving feature can be enabled or disabled at mailbox level (the default setting is enabled)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 101,
+      "where": "controls[6].note; Governance controls, Auto-archiving off switch",
+      "type": "behaviour",
+      "claim": "The auto-archiving page documents threshold 100 as disabling auto-archiving for the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+      "quote": "Setting the threshold to 100 disables auto-archiving for the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 102,
+      "where": "Governance controls, Roles",
+      "type": "behaviour",
+      "claim": "The archive mailbox diagnostic opens in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "A flyout page opens in the Microsoft 365 admin center. Enter the email address of the mailbox you want to check and click Run Tests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 103,
+      "where": "What it is, introduction to mechanism table",
+      "type": "behaviour",
+      "claim": "The table describes three ways mail reaches the archive, but introduces them all as automatic mechanisms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/archive-mailboxes",
+      "quote": "Users can also move or copy messages between their primary mailbox and their archive mailbox.\nMessages can also be moved automatically to the archive mailbox by the default Exchange retention policy",
+      "severity": "minor",
+      "fix": "Replace 'Three mechanisms also move mail into it automatically:' with 'Mail reaches the archive in three ways:'. The table's user-action row is manual, unlike its other two rows."
+    },
+    {
+      "n": 104,
+      "where": "What to check, final bullet",
+      "type": "consistency",
+      "claim": "The checklist asks administrators to inspect journaling and transport rules without a corresponding control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Look for journaling or transport rules that copy mail into a single archive mailbox.\nThe controls table has archive provisioning, auto-expansion, MRM and auto-archiving rows, but no journaling or transport-rule row.",
+      "severity": "minor",
+      "fix": "The final What to check bullet, 'Look for journaling or transport rules that copy mail into a single archive mailbox', has no corresponding controls-table row. Remove this checklist bullet; the prohibition can remain in Risks and limits."
+    },
+    {
+      "n": 105,
+      "where": "sources",
+      "type": "behaviour",
+      "claim": "The distinction from Microsoft 365 Archive and the qualifications to MRM restrictions rely on Microsoft pages missing from sources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Microsoft 365 Archive provides cost-effective storage for inactive SharePoint files and sites.",
+      "severity": "minor",
+      "fix": "Add these Microsoft pages to sources: https://learn.microsoft.com/microsoft-365/archive/archive-overview and https://learn.microsoft.com/troubleshoot/microsoft-365/purview/archive-mailboxes/message-not-moved-to-archive. The latter documents manual processing below 10 MB and the disabled-account exception for shared mailboxes."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T20:10:33.070Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 8,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/purview/archive-mailboxes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/autoexpanding-archiving",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/set-up-an-archive-and-deletion-policy-for-mailboxes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/apply-retention-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/create-a-retention-policy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a mailbox has an archive mailbox",
+        "docs": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Mailboxes",
+          "mailbox",
+          "Others",
+          "Mailbox archive",
+          "Manage mailbox archive",
+          "Mailbox archive"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether a mailbox has an archive mailbox",
+        "docs": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+        "reachable": true,
+        "token": "Enable-Mailbox",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Automatic creation of an archive when a primary mailbox reaches 90% of its quota",
+        "docs": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+        "reachable": true,
+        "token": "Set-OrganizationConfig",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Auto-expanding archiving for every mailbox in the organisation",
+        "docs": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+        "reachable": true,
+        "token": "Set-OrganizationConfig",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Auto-expanding archiving for one mailbox",
+        "docs": "https://learn.microsoft.com/purview/enable-autoexpanding-archiving",
+        "reachable": true,
+        "token": "Enable-Mailbox",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Which MRM retention policy, and so which archive policy, applies to a mailbox",
+        "docs": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/apply-retention-policy",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Mailboxes",
+          "mailbox",
+          "Mailbox",
+          "Retention policy",
+          "Manage mailbox policies",
+          "Retention policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Which MRM retention policy, and so which archive policy, applies to a mailbox",
+        "docs": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/apply-retention-policy",
+        "reachable": true,
+        "token": "Set-Mailbox",
+        "found": true
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "The age at which items move to the archive (MRM Move to Archive tag)",
+        "docs": "https://learn.microsoft.com/purview/set-up-an-archive-and-deletion-policy-for-mailboxes",
+        "reachable": true,
+        "segments": [
+          "Solutions",
+          "Data Lifecycle Management",
+          "Exchange",
+          "MRM Retention tags",
+          "New tag",
+          "Define retention settings",
+          "Retention Action"
+        ],
+        "missing": []
+      },
+      {
+        "index": 5,
+        "side": "api",
+        "governs": "The age at which items move to the archive (MRM Move to Archive tag)",
+        "docs": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/create-a-retention-policy",
+        "reachable": true,
+        "token": "New-RetentionPolicyTag",
+        "found": true
+      },
+      {
+        "index": 6,
+        "side": "api",
+        "governs": "Mailbox usage threshold at which auto-archiving moves the oldest items",
+        "docs": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+        "reachable": true,
+        "token": "Set-OrganizationConfig",
+        "found": true
+      },
+      {
+        "index": 7,
+        "side": "api",
+        "governs": "Whether auto-archiving runs for a mailbox",
+        "docs": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/auto-archiving",
+        "reachable": true,
+        "token": "Set-Mailbox",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

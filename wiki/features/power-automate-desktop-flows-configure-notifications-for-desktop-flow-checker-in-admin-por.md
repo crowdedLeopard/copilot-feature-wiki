@@ -83,15 +83,17 @@ changes:
     note: "Corrected after verification: removed the Dataverse GET call and its explanation, licensing model now 'included' via the Managed Environments entitlement, and two checklist steps without control rows removed."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -192,8 +194,8 @@ cost: Low. Admin time is the known incremental cost for environments already ent
 impact: Medium. Desktop-flow makers see violations in the designer, and admins set rules for an environment.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Solution checker enforcement and exclusions are reached at Manage > Environments > environment > Edit Managed Environments > Solution checker enforcement. | Found: select Manage. ... select Environments. Select a managed environment. ... select Edit Managed Environments ... under Solution checker enforcement. ... Use the Excluded Rules dropdown list to select the rules to exclude from enforcement. | Fix: For rule exclusions, extend controls[1].ui.path and its rendered table cell to 'Manage > Environments > environment > Edit Managed Environments > Solution checker enforcement > Excluded Rules'. The current path correctly reaches the section containing both controls. | Source: https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Solution checker enforcement and rule exclusions are reached through Manage > Environments > environment > Edit Managed Environments > Solution checker enforcement. | Found: select Manage. ... select Environments. ... Select a managed environment. ... select Edit Managed Environments ... under Solution checker enforcement. ... Use the Excluded Rules dropdown list to select the rules to exclude from enforcement. | Fix: Extend controls[1].ui.path and the corresponding rendered table path to 'Manage > Environments > environment > Edit Managed Environments > Solution checker enforcement > Excluded Rules' for exclusions, as documented at https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker. The existing path reaches the correct section. | Source: https://learn.microsoft.com/power-platform/admin/managed-environment-solution-checker
 -->

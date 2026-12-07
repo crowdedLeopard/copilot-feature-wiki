@@ -61,15 +61,17 @@ changes:
     note: "Correction: removed the claim that the file-commenting parameter's reach is not stated, and set the licensing model to included, citing the OneDrive and SharePoint service descriptions."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
+  claims: 50
+  confirmed: 49
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -170,8 +172,8 @@ cost: Low. The roadmap names no licence or meter, so the only cost the sources s
 impact: Medium. It is on by default, so users who review PDFs in OneDrive and SharePoint on the web will see commenting and @mentions without any admin step.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits an on-by-default change. | Found: impact: "medium"; defaultState: "on"; "Medium. It is on by default". The assessment scale defines high impact as "most users, or a change to default behaviour". | Fix: Set impact to high and replace the impact rationale with: "High. It is on by default, so users who review PDFs in OneDrive and SharePoint on the web will see commenting and @mentions without any admin step."
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits a change whose deciding impact is that it is on by default. | Found: impact: "medium"; defaultState: "on"; "Medium. It is on by default". The assessment scale defines high impact as "most users, or a change to default behaviour". | Fix: Set impact to high and replace its rationale with: "High. It is on by default, so users who review PDFs in OneDrive and SharePoint on the web will see commenting and @mentions without any admin step."
 -->

@@ -129,15 +129,17 @@ changes:
     note: "Added the pac CLI command for restricting who may allocate add-on capacity, set the licence model to included from Power Automate Premium, and moved the allocation request body into a note."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 45
+  claims: 47
+  confirmed: 46
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -216,8 +218,8 @@ cost: Low, provisional. No change to licensing is stated; existing Power Automat
 impact: Medium. The roadmap says it is enabled automatically for admins, makers and marketers, and it affects specific roles: process analysts and process owners.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action; Governance guidance; rationale: impact / consistency: An action rating of none fits this automatically enabled workspace change. | Found: action: "none"; "The roadmap says it is enabled automatically for admins, makers and marketers"; "Create shared templates for common analyses, and name an owner for each template that teams will share." | Fix: Set action to prepare: the roadmap says enablement is automatic, and the briefing recommends decisions about shared templates and ownership before users adopt the changed workspace.
+- [contradicted, minor] front matter: action; Governance guidance; rationale: impact / consistency: The action rating none is consistent with the briefing's automatically enabled workspace change and recommended ownership decisions. | Found: action: "none"; "The roadmap says it is enabled automatically for admins, makers and marketers"; "Create shared templates for common analyses, and name an owner for each template that teams will share." | Fix: Set action to prepare: this is an automatically enabled change for which the briefing recommends template and ownership decisions, not awareness alone.
 -->

@@ -37,6 +37,9 @@ sources:
   - title: "Securing Outlook for iOS and Android in Exchange Online"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/secure-outlook-for-ios-and-android"
     kind: "learn"
+  - title: "Build accessible apps with semantic properties"
+    url: "https://learn.microsoft.com/dotnet/maui/fundamentals/accessibility?view=net-maui-10.0#enabling-screen-readers"
+    kind: "learn"
 videos: []
 related: ["outlook-share-availability","outlook-duplicate-events-in-outlook-mobile-apps"]
 controls:
@@ -54,19 +57,23 @@ changes:
     note: "New briefing: send availability returning to Outlook for iOS and Android, with licensing from the app's Exchange Online FAQ and no documented admin setting."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 41 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected two statements: the release notes are now said only to not identify the build that restores send availability, and the rollout line no longer names app updates as the delivery route. Added a source for VoiceOver."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 39
-  unconfirmed: 2
+  claims: 45
+  confirmed: 45
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "dfbaedfdd766e9e7e83e0f89b78393e6"
+  attempts: 0
+  hash: "715fb947b9ad612521e5e56a633e1923"
 ---
 
 ## What's changing
@@ -75,7 +82,7 @@ Microsoft is bringing send availability back to Outlook for iOS and Outlook for 
 
 Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. The roadmap does not say what the feature places in a message or where it sits in the apps. Microsoft's Outlook mobile release notes show that it existed before: in September 2024 they record Send Availability as one of the calendar actions in the Android compose toolbar, grouped under a single **Calendar** action alongside Convert to Meeting. The roadmap's word "back" indicates it was later removed; when and why is not stated.
 
-The roadmap item is **Rolling out**, released as General Availability, with a target of October CY2026, for Worldwide (Standard Multi-Tenant) on iOS and Android. The Outlook mobile release notes for the builds from October to 4 December 2026 do not mention send availability, so the build that restores it is not yet published.
+The roadmap item is **Rolling out**, released as General Availability, with a target of October CY2026, for Worldwide (Standard Multi-Tenant) on iOS and Android. The Outlook mobile release notes for the builds from October to 4 December 2026 do not mention send availability, so these notes do not identify which build restores it.
 
 ## Why it matters
 
@@ -114,7 +121,7 @@ Microsoft has not stated whether the option appears for every user as the apps u
 - **Platforms:** iOS and Android, as the roadmap record lists them. The keyboard and VoiceOver improvements are described for iOS only.
 - **Clouds:** Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap item. The record does not list GCC, GCC High or DoD; Microsoft has not said whether or when it reaches them.
 - **Roles:** Microsoft documents no admin role or setting for this feature.
-- **Rollout:** through Outlook mobile app updates; the roadmap status is Rolling out, with an October CY2026 target.
+- **Rollout:** The roadmap status is Rolling out, with an October CY2026 target.
 
 ## Governance guidance
 
@@ -156,13 +163,4 @@ Microsoft Learn documents no admin switch for send availability at the time of w
 risk: Low. The roadmap describes restoring a scheduling feature the mobile apps had before, with better keyboard and VoiceOver access on iOS; it names no new data source, licence or meter.
 cost: Low. The feature is part of Outlook for iOS and Android, which Microsoft licenses through the Microsoft 365 and Office 365 plans it lists; the only cost the sources show is service desk and communication time.
 impact: Low. Mobile users who schedule meetings by email will notice the option return, and iPhone and iPad users of VoiceOver or a keyboard gain access to more of it.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What's changing: third paragraph / availability: The build that restores send availability has not yet been published. | Found: Searched: "send availability" "Outlook" "2026"; Outlook mobile "send availability" default rollout license GCC. Read roadmap and October-December release notes. The notes do not identify a restoring build, but do not say no restoring build has shipped. | Fix: Replace 'so the build that restores it is not yet published' with 'so these notes do not identify which build restores it'. Absence from the notes does not establish that the build is unpublished.
-- [unsupported, major] Scope: Rollout / behaviour: This restoration is delivered through Outlook mobile app updates. | Found: Searched: Outlook mobile "send availability" default rollout license GCC; "send availability" "Outlook" "2026". Read roadmap and release notes. General weekly app updates are documented, but no source identifies app updates as the delivery mechanism for this restoration. | Fix: Remove 'through Outlook mobile app updates;' from the Rollout bullet, leaving 'The roadmap status is Rolling out, with an October CY2026 target.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: first paragraph / behaviour: VoiceOver is Apple's screen reader. | Found: VoiceOver is the primary screen reader used on iOS and macOS. | Fix: Add https://learn.microsoft.com/dotnet/maui/fundamentals/accessibility?view=net-maui-10.0#enabling-screen-readers to sources for the screen-reader description. | Source: https://learn.microsoft.com/dotnet/maui/fundamentals/accessibility?view=net-maui-10.0#enabling-screen-readers
 -->

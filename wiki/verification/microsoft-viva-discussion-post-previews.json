@@ -1,0 +1,498 @@
+{
+  "slug": "microsoft-viva-discussion-post-previews",
+  "roadmapId": 566699,
+  "title": "Viva Engage: preview discussion posts before publishing on the web",
+  "status": "verified-with-gaps",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 38,
+    "confirmed": 37,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 0
+  },
+  "summary": "The briefing passes: its release details match the roadmap, and targeted searches confirm the stated gaps in preview-specific controls, licensing and default behaviour. The assurance that previews are not a new data path should be narrowed: Microsoft describes the authoring step but does not document its data processing.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Discussion post previews let authors review how their posts will appear before publishing, helping them catch formatting issues and validate content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Discussion post previews allow users to review how their discussion posts will appear before publishing, helping them catch formatting issues, validate content, and post with greater confidence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is September CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope; Governance guidance; Open questions",
+      "type": "record",
+      "claim": "Web is the only platform listed in the roadmap; mobile and Teams are not listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: products; What's changing",
+      "type": "record",
+      "claim": "The roadmap names the product only as Microsoft Viva.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Viva\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "Discussions are a Viva Engage post type listed alongside polls, praise, announcements and questions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
+      "quote": "| Discussions, Polls, Praise, Announcements, and Questions | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Viva Engage service description lists discussions as available in Small Business, Enterprise and Education plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
+      "quote": "| Feature | Small Business | Enterprise | Education | ... | Discussions, Polls, Praise, Announcements, and Questions | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Users assigned licenses through a bundled Microsoft 365 subscription such as Microsoft 365 Enterprise receive a Viva Engage Core license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365",
+      "quote": "When you assign user licenses as part of a bundled Microsoft 365 subscription plan, such as Microsoft 365 Enterprise, the user receives a Viva Engage Core license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing model is included: this option inside discussion authoring uses the product's existing discussion entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
+      "quote": "| Feature | Small Business | Enterprise | Education | ... | Discussions, Polls, Praise, Announcements, and Questions | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Rich text formatting is documented for the Viva Engage mobile app, desktop app and web client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/rich-text-formatting",
+      "quote": "You can compose messages with rich text formatting on the Viva Engage mobile app, the desktop app, and on the web client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe discussion post previews at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage discussion post previews preview before publishing default admin setting licensing price meter; \"Viva Engage\" \"discussion\" \"preview\" publishing default. Opened the cited rich-text-formatting and service-description pages; results describe other features, not these previews.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state is unknown: Microsoft has not stated whether previews reach everyone on arrival or depend on a setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"discussion\" \"preview\" publishing default; \"Viva Engage\" \"preview\" \"discussion posts\" tenant group user setting. Read the roadmap and cited formatting, conversation-settings and feature-access pages; none specifies these previews' arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0] (ui and api both null); summary; Scope; Governance guidance; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no tenant-wide switch specific to discussion post previews in the Engage admin center, feature access management or Microsoft Graph.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"post previews\" admin settings PowerShell Microsoft Graph beta feature access management. Opened conversation-settings, feature-access-management and Graph engagement-api-overview; read manage-access-policies search excerpts. No preview switch or setting operation appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no group or user setting specific to discussion post previews.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"preview\" \"discussion posts\" tenant group user setting. Opened feature-access-management and conversation-settings; read tenant-settings and user-management search excerpts. None documents a group or user setting for these previews.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented for discussion post previews at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"discussion post previews\" license pricing meter. Opened the service-description and manage-engage-licenses pages; read setup and premium-feature licensing search excerpts. None names a meter for discussion post previews.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing: Meter and Not yet published; front matter: licensing.notes; rationale: cost",
+      "type": "absence",
+      "claim": "No charge or price specific to discussion post previews is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"discussion post previews\" license pricing meter. Opened the service-description and manage-engage-licenses pages; read setup and premium-feature licensing search excerpts. No preview-specific charge or price appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost",
+      "type": "absence",
+      "claim": "A license specific to discussion post previews is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"discussion post previews\" license pricing meter. Opened the service-description and manage-engage-licenses pages; read setup licensing excerpts. These state product-level entitlements but do not name a license specific to discussion post previews.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes authors reviewing their own posts and describes no new data access or sharing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Discussion post previews allow users to review how their discussion posts will appear before publishing, helping them catch formatting issues, validate content, and post with greater confidence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters: first sentence",
+      "type": "behaviour",
+      "claim": "Discussion post previews are not a new data path.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Engage discussion post previews data access processing sharing security publishing behaviour. Read security-and-compliance search excerpts and the cited formatting page; neither documents preview data processing. The roadmap describes the review step, not its data path.",
+      "severity": "major",
+      "fix": "Replace 'This is an authoring aid, not a new data path.' with 'The roadmap describes an authoring aid and does not describe new data access.'"
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "No security or identity change is described in the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Discussion post previews allow users to review how their discussion posts will appear before publishing, helping them catch formatting issues, validate content, and post with greater confidence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a preview before author publication and does not describe anything publishing on the author's behalf.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Discussion post previews allow users to review how their discussion posts will appear before publishing, helping them catch formatting issues, validate content, and post with greater confidence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "rationale: impact",
+      "type": "record",
+      "claim": "The roadmap describes no change for people who read posts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Discussion post previews allow users to review how their discussion posts will appear before publishing, helping them catch formatting issues, validate content, and post with greater confidence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance controls: Conversation settings list",
+      "type": "behaviour",
+      "claim": "The Conversation settings page lists File uploads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "File uploads | Restrict upload permissions if deemed necessary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance controls: Conversation settings list",
+      "type": "behaviour",
+      "claim": "The Conversation settings page lists GIFs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "GIFs | Off by default. Enable the ability for users to add GIFs to messages in Engage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls: Conversation settings list",
+      "type": "behaviour",
+      "claim": "The Conversation settings page lists URL metadata.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "URL metadata | On by default. Microsoft uses an external service to include titles, summaries, and images with URLs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls: Conversation settings list",
+      "type": "behaviour",
+      "claim": "The Conversation settings page lists Message translation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "Message translation | Off by default. Enable the setting to allow users to translate messages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls: Conversation settings list",
+      "type": "behaviour",
+      "claim": "The Conversation settings page lists Abbreviated mentions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "Abbreviated mentions | Users can refer to and address others by their first name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance controls: Conversation settings list",
+      "type": "behaviour",
+      "claim": "The Conversation settings page lists Private messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "Private messages | Off by default. Control the appearance of private messages on the network with this toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls: Conversation settings list",
+      "type": "behaviour",
+      "claim": "The Conversation settings page lists Recommended comments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "Recommended comments | On by default. Recommended comments allow the user's two most relevant comments to appear in their home feed conversation cards.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance controls: Conversation settings list",
+      "type": "behaviour",
+      "claim": "The Conversation settings page lists Move conversation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "Move conversation | On by default. Governs use of this feature for all Engage roles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls: Conversation settings list",
+      "type": "behaviour",
+      "claim": "The Conversation settings page lists Report conversations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "Report conversations | Off by default. Admins can enable network users to report conversations and comments that don't follow organizational guidelines or policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls: Feature access management",
+      "type": "behaviour",
+      "claim": "Feature access management lists AI Summarization as its Viva Engage feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "| App | Feature | Control for user opt-out? | Who can manage access | ModuleID | ... | | AI Summarization | Yes | Engage admin | Viva Engage |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls: Microsoft Graph Viva Engage API",
+      "type": "behaviour",
+      "claim": "The Microsoft Graph Viva Engage API manages communities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+      "quote": "The Microsoft Graph API enables apps to manage communities and roles in Viva Engage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls: Microsoft Graph Viva Engage API",
+      "type": "behaviour",
+      "claim": "The Microsoft Graph Viva Engage API manages roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+      "quote": "The Microsoft Graph API enables apps to manage communities and roles in Viva Engage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that existing posting behaviour changes on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"discussion\" \"preview\" publishing default; Viva Engage discussion post previews data access processing sharing security publishing behaviour. Read the roadmap and cited rich-text-formatting page; neither states a replacement or mandatory change to existing posting.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T20:10:38.373Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=566699",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/viva-engage-service-description/viva-engage-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/rich-text-formatting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/feature-access-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

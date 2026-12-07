@@ -107,10 +107,12 @@ changes:
     note: "Corrected after verification: removed the statement that Learn describes no way to force a density, since Display density set to Off applies Comfortable; added the Features and Upcoming tabs to the app row note."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -223,8 +225,8 @@ cost: Low. The Learn page and the roadmap item name no licence or meter for disp
 impact: Low. The documented default is Comfortable, so most users see a difference only if an environment or app default is changed or they pick Cozy or Compact themselves in Personal settings.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: app row / admin-path: The app's Display density control is reached through Power Apps > Solutions > solution > app > Edit > Settings. | Found: In the app designer select Settings on the command bar. When you select Settings from the command bar, select Features to enable or disable model-driven app features for the app. | Fix: Extend controls[1].ui.path and the matching table path to 'Solutions > solution > app > Edit > Settings > Features or Upcoming > Display density'. The existing note correctly explains which tab applies; the settings guide at https://learn.microsoft.com/power-apps/maker/data-platform/create-edit-configure-settings documents those tabs, and https://learn.microsoft.com/power-apps/user/appearance-settings names Display density. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/app-properties
+- [supported, minor] controls[1].ui; Governance controls: app row / admin-path: The app density control is reached through Power Apps > Solutions > solution > app > Edit > Settings. | Found: In the app designer select Settings on the command bar. ... When you select Settings from the command bar, select Features to enable or disable model-driven app features for the app. | Fix: Extend controls[1].ui.path and the matching table path to 'Solutions > solution > app > Edit > Settings > Features or Upcoming > Display density'. Keep the note explaining release-level tabs. The tab steps are documented at https://learn.microsoft.com/power-apps/maker/data-platform/create-edit-configure-settings and Display density is named at https://learn.microsoft.com/power-apps/user/appearance-settings. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/app-properties
 -->

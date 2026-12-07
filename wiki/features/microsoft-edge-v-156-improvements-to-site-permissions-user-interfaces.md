@@ -104,7 +104,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 64 statements contradicted, 5 unconfirmed; taken offline until corrected"
   - date: "2026-12-07"
     note: "Corrected: version 146 rollout note now attributed to the Stable notes only; user scope, impact rationale and the content settings policy description narrowed to what Microsoft states; removed unsupported data-access and autonomy statements."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
 version: 2
+verification:
+  status: "verified"
+  date: "2026-12-07"
+  version: 2
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 67
+  confirmed: 67
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "1315b197eca1bd9079ad1c6f8a97e0af"
 ---
 
 ## What's changing

@@ -34,6 +34,12 @@ sources:
   - title: "Use the Microsoft Graph API to work with Viva Engage"
     url: "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0"
     kind: "learn"
+  - title: "Configure the Viva Engage tenant"
+    url: "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/configure-viva-engage"
+    kind: "learn"
+  - title: "Configure conversation settings for the Viva Engage network"
+    url: "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings"
+    kind: "learn"
 videos: []
 related: ["microsoft-viva-engage-community-feed-improvements","m365-copilot-catchup-skill-copilot-in-engage","microsoft-viva-hide-a-user-s-messages-in-viva-engage"]
 controls:
@@ -51,19 +57,23 @@ changes:
     note: "New briefing on the Recent feed in Viva Engage Home, launched per the roadmap; no admin control is documented."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 34 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected the Roles line in Scope to say Microsoft has not documented a Recent-specific configuration role, and cited the Viva Engage tenant and conversation settings pages."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 36 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
-  confirmed: 33
-  unconfirmed: 1
+  claims: 36
+  confirmed: 36
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "94e92991ceb7c6582231a9df8e1f3b9a"
+  attempts: 0
+  hash: "f264c7c9c81d51c219dc75c98afb204a"
 ---
 
 ## What's changing
@@ -107,7 +117,7 @@ Microsoft has not stated what happens on arrival: whether every user sees Recent
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists.
 - **Platforms:** Android, iOS, Teams and Surface Devices, and Web, as the roadmap record lists.
 - **Rollout:** the service description says Viva Engage doesn't use Targeted release to roll out some Microsoft 365 updates, and that Engage users are subject to A/B feature testing or flighting that customers can't opt out of.
-- **Roles:** no admin role is involved, because no setting for this feature is documented.
+- **Roles:** Microsoft has not documented a Recent-specific configuration role at the time of writing (December 2026).
 
 ## Governance guidance
 
@@ -150,11 +160,8 @@ cost: Low. The Viva Engage service description lists Viva Engage feeds in its Sm
 impact: Medium. People who read the Viva Engage Home feed and the communicators who post to them notice a second feed; Microsoft has not stated which feed opens first.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Scope: Roles / role: No administrator role is involved because no setting for Recent is documented. | Found: Searched: 'Viva Engage "Recent feed" administrator role permissions enable'. Read tenant settings and returned administrator-role and setup excerpts. None establishes that no administrator role is involved with Recent; absence of a documented switch does not establish that fact. | Fix: Replace the Roles bullet with: '**Roles:** Microsoft has not documented a Recent-specific configuration role at the time of writing (December 2026).'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: tenant settings / absence: The documented Viva Engage tenant settings do not include a setting for the Recent feed. | Found: Searched: 'Viva Engage Recent feed default home disable admin settings PowerShell Microsoft Graph API'. Read Configure the Viva Engage tenant: tenant name, usage policy, tenant logo, notification settings, language, conversation settings and content management; no Recent control. | Fix: Cite 'Configure the Viva Engage tenant' at https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/configure-viva-engage in sources for this statement.
-- [supported, minor] Governance controls: conversation settings / absence: The documented conversation settings do not include a setting to select or disable Recent. | Found: Searched: 'Viva Engage Recent feed default home disable admin settings PowerShell Microsoft Graph API'. Read Configure conversation settings for the Viva Engage network; its file, GIF, URL, translation, mention, messaging, comment, move and reporting controls do not select or disable Recent. | Fix: Cite 'Configure conversation settings for the Viva Engage network' at https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings in sources for this statement.
+- [supported, minor] Why it matters: opening paragraph / behaviour: Home is a place to discover organizational communications, including leadership posts. | Found: Home Feed - Keep up with what's happening in your organization. It's useful for finding out what your leadership team, coworkers, and people in other departments are talking about and seeing news from SharePoint. | Fix: Replace the first sentence of Why it matters with 'The Home feed helps users keep up with what their leadership team, coworkers and other departments are discussing.' Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features and add it to sources. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features
 -->

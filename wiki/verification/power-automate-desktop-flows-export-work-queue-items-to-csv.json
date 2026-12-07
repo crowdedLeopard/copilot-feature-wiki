@@ -3,7 +3,7 @@
   "roadmapId": 577791,
   "title": "Power Automate: export work queue items to CSV from the automation center",
   "status": "verified",
-  "date": "2026-11-24",
+  "date": "2026-12-07",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 63,
-    "confirmed": 63,
+    "claims": 64,
+    "confirmed": 64,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: the rollout facts match the roadmap, and Microsoft Learn supports the Premium licensing requirement and Dataverse access controls. Independent searches confirmed the stated gaps about the native CSV export, including its administrator switch, columns and export-specific licensing.",
+  "summary": "The briefing passes: its release details and automatic availability match the roadmap, and Microsoft Learn supports its Premium licensing and Dataverse access controls. Independent searches confirmed the stated documentation gaps for the native CSV export, including its administrator switch, columns and export-specific charges.",
   "claims": [
     {
       "n": 1,
       "where": "title; front matter: products",
       "type": "record",
-      "claim": "The feature belongs to Power Automate.",
+      "claim": "This feature belongs to Power Automate.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Power Automate\"]",
@@ -37,94 +37,17 @@
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Governance guidance",
+      "where": "front matter: status; summary; What's changing",
       "type": "record",
-      "claim": "Work queue items can now be exported directly from the automation center's Work Queues experience.",
+      "claim": "The roadmap marks the feature as Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "You can now export work queue items directly from the Automation Center portal. A new option available in the Work Queues experience lets you download items as a CSV file.",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The new option downloads work queue items as a CSV file.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "A new option available in the Work Queues experience lets you download items as a CSV file.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes the export as supporting further analysis of work queue data.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This capability allows you to access work queue data in a portable format for further analysis, reporting, or integration with other tools",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes the export as supporting reporting.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This capability allows you to access work queue data in a portable format for further analysis, reporting, or integration with other tools",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes the portable data as usable with other tools.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This capability allows you to access work queue data in a portable format for further analysis, reporting, or integration with other tools",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap says the export avoids reliance on external APIs.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "without needing to rely on external APIs or custom solutions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap says the export avoids reliance on custom solutions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "without needing to rely on external APIs or custom solutions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: status; summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is July CY2026.",
@@ -135,10 +58,21 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap does not supply a preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -146,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Web as the platform.",
@@ -157,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -168,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC.",
@@ -179,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC High.",
@@ -190,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists DoD.",
@@ -201,29 +135,7 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap has no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope",
-      "type": "default",
-      "claim": "The feature is on automatically for admins and makers without administrator action.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enabled for admins/makers/marketers automatically",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
+      "n": 11,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-10-22T23:45:44.",
@@ -234,10 +146,98 @@
       "fix": null
     },
     {
+      "n": 12,
+      "where": "title; summary; What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "A new option exports work queue items directly from the automation center's Work Queues experience.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now export work queue items directly from the Automation Center portal. A new option available in the Work Queues experience lets you download items as a CSV file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The export downloads items as a CSV file.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A new option available in the Work Queues experience lets you download items as a CSV file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes further analysis as a use of the exported data.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This capability allows you to access work queue data in a portable format for further analysis, reporting, or integration with other tools",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes reporting as a use of the exported data.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This capability allows you to access work queue data in a portable format for further analysis, reporting, or integration with other tools",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes integration with other tools as a use of the exported data.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This capability allows you to access work queue data in a portable format for further analysis, reporting, or integration with other tools",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says this export avoids needing external APIs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "without needing to rely on external APIs or custom solutions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says this export avoids needing custom solutions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "without needing to rely on external APIs or custom solutions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope",
+      "type": "default",
+      "claim": "Default state on reflects automatic enablement for admins and makers.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enabled for admins/makers/marketers automatically",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 20,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The export is an included option within the existing Power Automate Premium work queue entitlement.",
+      "claim": "The licensing model is included within the existing Power Automate Premium work queue entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/automation-center-overview",
       "quote": "Data under the **Work queues** tab is a premium feature, which requires a Power Automate Premium license.",
@@ -248,7 +248,7 @@
       "n": 21,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Data under the automation center Work queues tab requires a Power Automate Premium licence.",
+      "claim": "Automation center Work queues data requires a Power Automate Premium licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/automation-center-overview",
       "quote": "Data under the **Work queues** tab is a premium feature, which requires a Power Automate Premium license.",
@@ -268,31 +268,42 @@
     },
     {
       "n": 23,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a separate licence specific to the native work queue CSV export.",
+      "where": "Cost and licensing; Scope; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Work queues require the Environment maker role or other roles that include access to work queue tables.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Automate Premium licensing automation center work queues CSV export separate license. Read automation-center-overview, desktop-flows/work-queues, and licensing/types and licensing/faqs search excerpts; no export-specific licence found.",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/work-queues",
+      "quote": "Environment maker role (or other roles that include access to work queue tables)",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not published a meter specific to the native work queue CSV export.",
+      "claim": "Microsoft has not published a separate licence specific to the native work queue CSV export.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: work queue CSV export license meter price request limits. Read automation-center-overview, work-queues, api-request-limits-allocations and pay-as-you-go-meters search excerpts; no export-specific meter found.",
+      "quote": "Searched: \"work queue\" \"CSV\" \"export\" \"license\"; Power Automate automation center work queue CSV export license pricing meter request count columns. Read automation-center-overview, work-queues and power-automate-licensing/types; no export-specific licence found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a meter specific to this native CSV export.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Automate automation center work queue CSV export license pricing meter request count columns. Read pay-as-you-go-meters, api-request-limits-allocations and automation-center-overview; no export-specific meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "Cost and licensing",
       "type": "record",
-      "claim": "The roadmap item names no licence for the export.",
+      "claim": "The roadmap description names no licence for the export.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enabled for:\n\nEnabled for admins/makers/marketers automatically",
@@ -300,18 +311,18 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 27,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Security role assignments are managed in Power Platform admin center at Manage > Environments > environment > Settings > Users + permissions > Users > user > Manage security roles.",
+      "claim": "The Power Platform admin center path is Manage > Environments > environment > Settings > Users + permissions > Users > user > Manage security roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
-      "quote": "select **Manage** ... select **Environments**, and then select an environment ... Select **Settings** ... Select **Users + permissions**, and then select **Users** ... select a user, and then select **Manage security roles**.",
+      "quote": "In the navigation pane, select **Manage**. ... select **Environments**, and then select an environment from the list. ... Select **Settings**. ... Select **Users + permissions**, and then select **Users**. ... select a user, and then select **Manage security roles**.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 28,
       "where": "controls[0].api; Governance controls table",
       "type": "command",
       "claim": "POST [Organization URI]/api/data/v9.0/systemusers(azureactivedirectoryobjectid=<user object ID>)/systemuserroles_association/$ref assigns a security role to a user.",
@@ -322,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 29,
       "where": "controls[0].note; Governance controls table",
       "type": "command",
       "claim": "The role-assignment request body sets @odata.id to the role reference.",
@@ -333,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 30,
       "where": "controls[0].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "The cited API page demonstrates role assignment for a Microsoft Entra ID group user.",
+      "type": "role",
+      "claim": "The API reference describes this operation for a Microsoft Entra ID group user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team",
       "quote": "An administrator can assign a security role to a Microsoft Entra ID group user.",
@@ -344,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 31,
       "where": "controls[0].governs and note; Why it matters; Risk assessment; Governance controls",
       "type": "applicability",
-      "claim": "Dataverse security roles control access to the automation center's underlying work queue data.",
+      "claim": "Dataverse security roles govern access to the automation center's underlying work queue data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/automation-center-overview",
       "quote": "The automation center's underlying data is managed through Dataverse tables, secured through role-based access control (RBAC).",
@@ -355,7 +366,18 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
+      "where": "controls[0].scope; Governance controls table",
+      "type": "applicability",
+      "claim": "The security-role assignment control is scoped to an environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
+      "quote": "In the **Manage** pane, select **Environments**, and then select an environment from the list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "In standard Dataverse environments, necessary automation center privileges are included in the default environment maker role.",
@@ -366,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 34,
       "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
       "type": "role",
-      "claim": "In Default environments with a provisioned Dataverse database, all users automatically become environment makers.",
+      "claim": "In Default environments with a Dataverse database, all users automatically become environment makers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/automation-center-overview",
       "quote": "In **Default** environments with a provisioned Dataverse database, all users automatically become environment makers.",
@@ -377,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 35,
       "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Custom security roles can provide narrower access to automation center data.",
+      "type": "role",
+      "claim": "Custom security roles can narrow access to automation center data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/automation-center-overview",
       "quote": "Additionally, administrators can create custom security roles with row-level privileges to control the data users can view and interact with.",
@@ -388,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 36,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The automation center documentation describes an Items tab listing individual work queue items.",
@@ -399,32 +421,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Items tab displays work queue item status.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/automation-center-overview",
-      "quote": "The **Items** tab displays individual work queue items with detailed information about their status, priority, enqueue date, completion date, and assigned processors.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Items tab displays work queue item priority.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/automation-center-overview",
-      "quote": "The **Items** tab displays individual work queue items with detailed information about their status, priority, enqueue date, completion date, and assigned processors.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 37,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Items tab displays work queue item enqueue dates.",
+      "claim": "The Items tab displays item status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/automation-center-overview",
       "quote": "The **Items** tab displays individual work queue items with detailed information about their status, priority, enqueue date, completion date, and assigned processors.",
@@ -435,7 +435,7 @@
       "n": 38,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Items tab displays work queue item completion dates.",
+      "claim": "The Items tab displays item priority.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/automation-center-overview",
       "quote": "The **Items** tab displays individual work queue items with detailed information about their status, priority, enqueue date, completion date, and assigned processors.",
@@ -446,7 +446,7 @@
       "n": 39,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Items tab displays assigned processors.",
+      "claim": "The Items tab displays enqueue date.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/automation-center-overview",
       "quote": "The **Items** tab displays individual work queue items with detailed information about their status, priority, enqueue date, completion date, and assigned processors.",
@@ -455,9 +455,31 @@
     },
     {
       "n": 40,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Items tab displays completion date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/automation-center-overview",
+      "quote": "The **Items** tab displays individual work queue items with detailed information about their status, priority, enqueue date, completion date, and assigned processors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Items tab displays assigned processors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/automation-center-overview",
+      "quote": "The **Items** tab displays individual work queue items with detailed information about their status, priority, enqueue date, completion date, and assigned processors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "The New work queue item panel has an alphanumeric Input value.",
+      "claim": "The New work queue item panel includes an alphanumeric Input value.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/work-queues-manage",
       "quote": "Enter the actual alphanumeric **Input** value of the work queue item.",
@@ -465,7 +487,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 43,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
       "claim": "The New work queue item panel includes optional Processing notes.",
@@ -476,62 +498,62 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 44,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
       "claim": "Microsoft has not documented which columns the native work queue CSV export contains.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: automation center work queue CSV export scheduled columns rollout; Power Automate work queue export CSV automation center. Read automation-center-overview and work-queues-manage; search results describe imports or other products' exports, not this export's columns.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The automation center Learn page does not describe the native work queue CSV export in November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Automate work queue export CSV automation center. Read automation-center-overview, including Work queues page and Items tab; searched its complete fetched text for export, CSV, scheduled and rollout, with no matches.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The Manage work queues Learn page does not describe the native CSV export.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Automate work queue export CSV automation center. Read the complete work-queues-manage page; it documents viewing, creating, editing, sharing, deleting, item fields and SLA, but not CSV export.",
+      "quote": "Searched: Power Automate automation center work queue CSV export license pricing meter request count columns. Read automation-center-overview and work-queues-manage; no export column list found. CSV import examples and other products' exports do not specify this export's columns.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "What's changing",
       "type": "absence",
-      "claim": "No Microsoft documentation found describes automated or scheduled operation of this native work queue export.",
+      "claim": "The automation center Learn page does not describe the native work queue CSV export.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: automation center work queue CSV export scheduled columns rollout. Read automation-center-overview and work-queues-manage; results covered CSV imports and scheduled Dynamics 365 exports, not scheduled operation of this native export.",
+      "quote": "Searched: Power Automate automation center export work queue items CSV enable disable columns licensing scheduled export. Read automation-center-overview Work queues and Items sections; searched its full fetched text for export, csv and download, with no matches.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "controls[1]; summary; Why it matters; Risk assessment; Governance controls",
+      "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn documents no tenant or environment UI or API setting to turn the native work queue CSV export on or off.",
+      "claim": "The Manage work queues Learn page does not describe the native work queue CSV export.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: work queue CSV export disable Power Platform API setting; Power Automate automation center work queue CSV export PowerShell pac admin Power Platform settings enable disable. Read automation-center-overview, work-queues-manage and workqueue entity reference; no export toggle found.",
+      "quote": "Searched: Power Automate automation center export work queue items CSV enable disable columns licensing scheduled export. Read work-queues-manage in full: viewing, creation, sharing, editing, deletion, item fields and SLA are documented, but the native CSV export is not.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "No Microsoft page found describes an automated or scheduled mode for this native export.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Automate automation center work queue items scheduled automatic export CSV rollout. Read automation-center-overview and work-queues-manage; search results describe imports, run-history exports and other workloads, not scheduling this native export.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1]; summary; Why it matters; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No tenant or environment UI or API switch for the native work queue CSV export is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Automate automation center work queues CSV export admin setting enable disable Power Platform; Power Automate work queue CSV export environment settings Web API export switch. Read automation-center-overview, work-queues-manage and workqueue reference; no switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
       "where": "Cost and licensing",
       "type": "applicability",
       "claim": "Dataverse request limits cover read operations.",
@@ -542,32 +564,32 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Cost and licensing",
-      "type": "applicability",
-      "claim": "Dataverse request limits include user-driven requests required to complete CRUD transactions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/api-request-limits-allocations",
-      "quote": "including user-driven and internal system requests required to complete CRUD transactions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing",
-      "type": "applicability",
-      "claim": "Dataverse request limits include internal requests required to complete CRUD transactions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/api-request-limits-allocations",
-      "quote": "including user-driven and internal system requests required to complete CRUD transactions",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 50,
       "where": "Cost and licensing",
       "type": "applicability",
-      "claim": "The counted Dataverse operations can originate from any client.",
+      "claim": "The counted Dataverse operations include user-driven requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/api-request-limits-allocations",
+      "quote": "including user-driven and internal system requests required to complete CRUD transactions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing",
+      "type": "applicability",
+      "claim": "The counted Dataverse operations include internal requests required to complete CRUD transactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/api-request-limits-allocations",
+      "quote": "including user-driven and internal system requests required to complete CRUD transactions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing",
+      "type": "applicability",
+      "claim": "Those Dataverse operations can originate from any client.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/api-request-limits-allocations",
       "quote": "These operations can be from any client or application (including Dynamics 365) and use any endpoint (SOAP or REST).",
@@ -575,21 +597,21 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 53,
       "where": "Cost and licensing",
       "type": "absence",
       "claim": "Microsoft has not published the request count for a native work queue CSV download.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: work queue CSV export license meter price request limits. Read api-request-limits-allocations, automation-center-overview and work-queues-known-limitations; no per-download request count found.",
+      "quote": "Searched: Power Automate automation center work queue CSV export license pricing meter request count columns. Read api-request-limits-allocations, automation-center-overview and work-queues-known-limitations; no request count per native CSV download found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 54,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "Work queues are based on Dataverse technologies.",
+      "claim": "Work queues are based on Dataverse.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/work-queues-known-limitations",
       "quote": "Work queues are based on Dataverse technologies, hence the same service protection and API limits apply.",
@@ -597,7 +619,7 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 55,
       "where": "Cost and licensing",
       "type": "applicability",
       "claim": "Dataverse service protection limits apply to work queues.",
@@ -608,7 +630,7 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 56,
       "where": "Cost and licensing",
       "type": "applicability",
       "claim": "Dataverse API limits apply to work queues.",
@@ -619,7 +641,7 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 57,
       "where": "Scope",
       "type": "availability",
       "claim": "The automation center Work Queue tab is unavailable in Dataverse for Teams environments.",
@@ -630,29 +652,18 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Cost and licensing; Scope",
-      "type": "role",
-      "claim": "Work queue prerequisites include the Environment maker role or another role with access to work queue tables.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/work-queues",
-      "quote": "Environment maker role (or other roles that include access to work queue tables)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
+      "n": 58,
       "where": "Scope",
       "type": "absence",
-      "claim": "Rollout mechanics beyond the roadmap target date are not documented for the native export.",
+      "claim": "Rollout mechanics beyond the roadmap target date are not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Automate automation center work queue CSV export rollout release deployment. Read automation-center-overview and work-queues-manage; search results contained surrounding product documentation and unrelated releases, not export rollout mechanics.",
+      "quote": "Searched: Power Automate automation center work queue items scheduled automatic export CSV rollout. Read automation-center-overview and work-queues-manage and the supplied roadmap record; no export-specific rollout mechanics found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 58,
+      "n": 59,
       "where": "Governance controls",
       "type": "role",
       "claim": "Assigning security roles requires at least Read and Assign privileges on the Security Role table.",
@@ -663,10 +674,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 60,
       "where": "Governance controls",
       "type": "role",
-      "claim": "The System Administrator role has the required role-assignment privileges by default.",
+      "claim": "The System Administrator role has the required security-role assignment privileges by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/assign-security-roles",
       "quote": "By default, the System Administrator security role has all the required privileges to assign security roles to any user, including assigning the System Administrator security role.",
@@ -674,24 +685,13 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 61,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Microsoft documents Dataverse RBAC for limiting work queue use in API-based scenarios.",
+      "claim": "Microsoft documents Dataverse RBAC for limiting access to underlying work queue tables in API-based scenarios.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/work-queues-known-limitations",
-      "quote": "if you want to limit the use of work queues in cloud flow and API-based scenarios, you should use Dataverse RBAC to control access to the underlying tables.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Work queues hold process-relevant data for processing by automations or people.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/work-queues",
-      "quote": "with the highest-priority items being completed first, regardless of whether they've been processed by digital workers, human workers, or through integrations.",
+      "quote": "Additionally, if you want to limit the use of work queues in cloud flow and API-based scenarios, you should use Dataverse RBAC to control access to the underlying tables.",
       "severity": null,
       "fix": null
     },
@@ -699,7 +699,7 @@
       "n": 62,
       "where": "Governance guidance: Before rollout; Governance controls",
       "type": "behaviour",
-      "claim": "The automation center uses the Work Queue Dataverse table to store work queue data.",
+      "claim": "The automation center uses the Work Queue table for work queue data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/automation-center-overview",
       "quote": "| Work Queue | `prvReadworkqueue` | Stores work queue data. |",
@@ -710,16 +710,27 @@
       "n": 63,
       "where": "Governance guidance: Before rollout; Governance controls",
       "type": "behaviour",
-      "claim": "The automation center uses the Work Queue Item Dataverse table to store work queue item data.",
+      "claim": "The automation center uses the Work Queue Item table for item data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/automation-center-overview",
       "quote": "| Work Queue Item | `prvReadworkqueueitem` | Stores work queue item data belonging to a particular work queue. |",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Work queues hold process-relevant data processed by automations or human workers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/work-queues",
+      "quote": "Work queues in Power Automate can be used to store process-relevant data ... regardless of whether they've been processed by digital workers, human workers, or through integrations.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-24T11:32:39.677Z",
+    "at": "2026-12-07T20:10:50.803Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -817,6 +828,12 @@
       "date": "2026-11-24",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

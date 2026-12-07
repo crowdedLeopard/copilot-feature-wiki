@@ -3,7 +3,7 @@
   "roadmapId": 579906,
   "title": "Power Automate: self-healing repairs desktop flow selector failures with AI",
   "status": "verified-with-gaps",
-  "date": "2026-11-24",
+  "date": "2026-12-07",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 65,
-    "confirmed": 65,
+    "claims": 63,
+    "confirmed": 63,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: the roadmap facts, preview licensing, captured data and configuration requirements are supported by Microsoft's text. The maker path needs a minor clarification showing how to open the flow before selecting its action; the briefing already reports the conflicting Microsoft descriptions of supported actions.",
+  "summary": "The briefing passes: its roadmap facts, preview licensing, behaviour and administrative controls are supported. The maker-side path should include opening the flow before selecting an action; no blocking findings were identified.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "Self-healing is an AI fallback for UI or web automation failures in Power Automate desktop flows.",
+      "claim": "Self-healing is a Power Automate for desktop capability for recovering from UI or web automation failures.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Self-healing is an agentic feature that improves the resilience of desktop flows by recovering from UI or web automation failures.",
@@ -39,7 +39,7 @@
       "n": 2,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "When a selector cannot locate the intended element, AI identifies it and generates an alternative selector.",
+      "claim": "When an existing selector fails to locate its intended element, Power Automate for desktop uses AI to identify that element.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When an existing selector can no longer locate the intended UI element, Power Automate for desktop uses AI to identify the element and generate an alternative selector.",
@@ -48,9 +48,20 @@
     },
     {
       "n": 3,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Self-healing generates an alternative selector.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Power Automate for desktop uses AI to identify the element and generate an alternative selector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes self-healing as an agentic feature improving desktop flow resilience.",
+      "claim": "The roadmap describes self-healing as an agentic feature intended to improve desktop flow resilience.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Self-healing is an agentic feature that improves the resilience of desktop flows",
@@ -58,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "What's changing; summary; rationale: impact",
+      "n": 5,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The planned preview includes action-level opt-in for automatic recovery from selector errors.",
+      "claim": "The roadmap preview phase includes action-level opt-in for automatic recovery attempts.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The preview phase includes an action-level opt-in option for automatically trying to recover from a selector error",
@@ -69,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 6,
+      "where": "What's changing; Risk assessment; Open questions",
       "type": "record",
-      "claim": "General availability is planned to add a flow-level opt-in log-only option.",
+      "claim": "General availability is planned to add a flow-level opt-in to log an alternative working selector on an error.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "the GA phase will additionally include a flow-level opt-in option to only log the alternative, working selector in case of an error",
@@ -80,29 +91,40 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The planned log-only option records a working alternative selector without applying the runtime fix.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "only log the alternative, working selector in case of an error, without applying the fix during runtime.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 7,
-      "where": "front matter: status; What's changing",
+      "where": "What's changing; Risk assessment",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The planned log-only option would not apply the fix during runtime.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "without applying the fix during runtime.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: targetDate; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The general availability target is March CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is April CY2026.",
@@ -113,76 +135,65 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: targetDate; What's changing; Governance guidance: After rollout",
-      "type": "record",
-      "claim": "The roadmap general availability target is March CY2027.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"March CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap platform is Desktop.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\"]",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: releasePhase",
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap release phases are General Availability and Preview.",
+      "claim": "The roadmap platform is Desktop.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "quote": "\"platforms\": [\n    \"Desktop\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; Risk assessment: Change & support; Cost and licensing",
-      "type": "behaviour",
-      "claim": "The dedicated Learn page documents a preview and is marked prerelease documentation subject to change.",
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "[This topic is prerelease documentation and is subject to change.] ... This feature is in preview.",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "Learn does not yet describe the roadmap's flow-level log-only option as of November 2026.",
+      "where": "What's changing; Risk assessment; Cost and licensing",
+      "type": "availability",
+      "claim": "Microsoft Learn describes self-healing as a preview and marks its documentation as prerelease.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"self-healing\" \"log-only\" \"Power Automate\"; read self-healing, errors and build 2608. Results describe runtime recovery and successful-attempt logs, not flow-level log-only configuration.",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
+      "quote": "[This topic is prerelease documentation and is subject to change.]",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Learn does not yet describe the roadmap's flow-level log-only option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Automate \"self-healing\" \"log\" \"flow-level\" licensing credits meter general availability. Opened the self-healing page and Build 2608 notes; neither documents a flow-level log-only option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "For a supported action's Element not found runtime error, retries precede self-healing, variable/subflow rules and continue/throw handling.",
+      "claim": "For a supported action's Element not found error, the order is retry policy, self-healing, Set variable / Run subflow rules, then Continue flow run / Throw error.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
       "quote": "Retry policy → Self-healing (preview) → 'Set variable / Run subflow' rules → Continue flow run / Throw error",
@@ -190,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "A successful self-healing repair allows the flow to continue.",
+      "claim": "A successful runtime repair is applied and the flow continues.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
       "quote": "If the repair succeeds, the flow continues.",
@@ -201,7 +212,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Normal error handling resumes if self-healing fails.",
@@ -212,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 19,
+      "where": "What's changing; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Self-healing repairs are applied at runtime.",
+      "claim": "Self-healing is runtime-only rather than a persistent designer repair.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
       "quote": "Self-healing is a runtime-only capability.",
@@ -223,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 20,
       "where": "What's changing",
       "type": "applicability",
       "claim": "Self-healing applies to console runs.",
@@ -234,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
       "where": "What's changing",
       "type": "applicability",
       "claim": "Self-healing applies to attended cloud runs.",
@@ -245,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
       "where": "What's changing",
       "type": "applicability",
       "claim": "Self-healing applies to unattended cloud runs.",
@@ -256,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 23,
       "where": "What's changing",
       "type": "applicability",
       "claim": "Self-healing has no effect during designer runs.",
@@ -267,24 +278,13 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 24,
       "where": "What's changing; Scope; controls[2].note",
       "type": "applicability",
-      "claim": "The dedicated page limits self-healing to specific UI and browser actions interacting with a single element.",
+      "claim": "The dedicated preview page limits self-healing to specific UI and browser automation actions interacting with a single UI element.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "Is available only for specific UI and browser automation actions that interact with a single UI element",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing",
-      "type": "applicability",
-      "claim": "The dedicated page lists Element not found as a supported error.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "Applies only to Element not found and Window not found errors.",
+      "quote": "Is available only for specific UI and browser automation actions that interact with a single UI element (for example, clicking a button or selecting a checkbox).",
       "severity": null,
       "fix": null
     },
@@ -292,7 +292,7 @@
       "n": 25,
       "where": "What's changing",
       "type": "applicability",
-      "claim": "The dedicated page also lists Window not found as a supported error.",
+      "claim": "The dedicated page lists Element not found errors as supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
       "quote": "Applies only to Element not found and Window not found errors.",
@@ -301,6 +301,17 @@
     },
     {
       "n": 26,
+      "where": "What's changing",
+      "type": "applicability",
+      "claim": "The dedicated page also lists Window not found errors as supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
+      "quote": "Applies only to Element not found and Window not found errors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Element not found errors are captured on primary and secondary screens.",
@@ -311,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 28,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Window not found errors are captured only when the window is found on the main screen.",
@@ -322,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 29,
       "where": "What's changing",
       "type": "applicability",
-      "claim": "The general error-handling article still says self-healing applies only to Element not found errors, unlike the dedicated page.",
+      "claim": "The general error-handling article still describes support for Element not found errors only, unlike the dedicated page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/errors#configure-error-handling-functionality",
       "quote": "Self-healing is currently available only for specific UI and browser automation actions that interact with a single UI element, and applies only to Element not found errors.",
@@ -333,8 +344,8 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Scope; Governance guidance: At rollout; controls[2].note",
+      "n": 30,
+      "where": "What's changing; Scope; Governance guidance; controls[2].note",
       "type": "availability",
       "claim": "Self-healing requires Power Automate for desktop version 2.66 or higher.",
       "status": "supported",
@@ -344,21 +355,21 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 31,
       "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "Learn says self-healing is not currently available in GCC, GCC High or DoD.",
+      "claim": "Self-healing is not currently available in GCC, GCC High or DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "isn't currently available for use in government clouds (GCC, GCC High, DoD)",
+      "quote": "Self-healing in Power Automate for desktop isn't currently available for use in government clouds (GCC, GCC High, DoD) or sovereign clouds.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
       "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "Learn says self-healing is not currently available in sovereign clouds.",
+      "claim": "Self-healing is not currently available in sovereign clouds.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
       "quote": "isn't currently available for use in government clouds (GCC, GCC High, DoD) or sovereign clouds.",
@@ -366,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 33,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "When invoked, self-healing captures a screenshot of the missing UI element.",
+      "claim": "When self-healing is invoked it captures a screenshot of the missing UI element.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
       "quote": "Power Automate for desktop captures contextual information, including a screenshot of the missing UI element",
@@ -377,21 +388,21 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 34,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "The capture includes the title of the missing element's parent window.",
+      "claim": "The captured context includes the title of the missing element's parent window.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "including a screenshot of the missing UI element, the title of its parent window, and an image of that window",
+      "quote": "a screenshot of the missing UI element, the title of its parent window, and an image of that window",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance: Before rollout; rationale: risk",
+      "n": 35,
+      "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Self-healing captures an image of the parent window to identify the intended element.",
+      "claim": "The captured context includes an image of the parent window for identifying the intended element.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
       "quote": "the title of its parent window, and an image of that window, so that it can identify the most likely intended element and recapture its selector.",
@@ -399,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 36,
       "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Learn identifies GPT-6 Luna as the model powering self-healing.",
+      "claim": "Self-healing is powered by GPT-6 Luna.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
       "quote": "Self-healing is powered by the GPT‑6 Luna model.",
@@ -410,87 +421,21 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "The sources do not say existing flows change on arrival.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Automate desktop self-healing per action toggle API admin switch; read roadmap record, self-healing, errors, governance and build 2608. They describe action-level enabling, not automatic changes to existing flows.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 37,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "Self-healing is user-opt-in: makers enable it per action once the required admin settings are enabled.",
+      "where": "summary; Risk assessment; Scope; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Self-healing requires the environment's Move data across regions setting where that checkbox applies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "Enable self-healing per action: ... Open the Error handling settings. ... Turn on Self-healing (Preview).",
+      "quote": "Self-healing relies on generative AI and requires the following settings to be enabled:",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Why it matters; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The Power Automate portal displays self-healing details in action-level flow-run logs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "The Power Automate portal surfaces self-healing details in the action-level logs of the flow runs where self-healing was invoked",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Why it matters; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "These logs identify the selector used in each successful self-healing attempt.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "mentioning the selector that was used per case in each successful self-healing attempt.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The desktop flow run page provides a summary of that run's self-healing activity.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "In the desktop flow run page, you can also find a summary of the self-healing activity that corresponds to that specific run",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The run summary includes details from up to three successful self-healing attempts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "including details from up to three successful self-healing attempts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "summary; Risk assessment: Security & identity; Scope; Governance guidance: At rollout; controls[0]",
+      "where": "controls[0].note; Risk assessment; Scope; Governance guidance",
       "type": "applicability",
-      "claim": "Self-healing requires the environment's Move data across regions setting where that checkbox applies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "Self-healing relies on generative AI and requires the following settings to be enabled: ... select the Move data across regions checkbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[0].note; Risk assessment: Data exposure; Scope; Governance guidance: At rollout",
-      "type": "availability",
-      "claim": "Move data across regions is neither displayed nor needed for US cloud regions.",
+      "claim": "The Move data across regions checkbox is not displayed or needed for US cloud regions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
       "quote": "The Move data across regions checkbox isn't displayed or needed for US cloud regions.",
@@ -498,18 +443,40 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "summary; controls[1].note; Risk assessment: Security & identity; Scope; Governance controls",
+      "n": 39,
+      "where": "summary; controls[1].note; Risk assessment; Scope; Governance controls",
       "type": "applicability",
-      "claim": "The general Copilot in Power Automate setting is also a required admin configuration for self-healing.",
+      "claim": "Self-healing requires the general Copilot in Power Automate setting to be on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "Required admin configuration ... Under the Power Automate section, select Copilot in Power Automate, then enable the On check box in the displayed pane.",
+      "quote": "Under the Power Automate section, select Copilot in Power Automate, then enable the On check box in the displayed pane.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
+      "n": 40,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Self-healing is user-opt-in: makers enable it per action after the administrative prerequisites, rather than existing flows changing automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
+      "quote": "Enable self-healing per action: ... Turn on Self-healing (Preview).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The Power Automate portal shows action-level self-healing logs including the selector used for each successful attempt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
+      "quote": "The Power Automate portal surfaces self-healing details in the action-level logs of the flow runs where self-healing was invoked, mentioning the selector that was used per case in each successful self-healing attempt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "behaviour",
       "claim": "Self-healing can occasionally identify an unintended UI element.",
@@ -520,8 +487,30 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
+      "n": 43,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The desktop flow run page includes a summary of self-healing activity for that run.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
+      "quote": "In the desktop flow run page, you can also find a summary of the self-healing activity that corresponds to that specific run",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The run summary includes details from up to three successful self-healing attempts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
+      "quote": "including details from up to three successful self-healing attempts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
       "claim": "The preview is included for organization premium accounts.",
       "status": "supported",
@@ -531,20 +520,20 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 46,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "cost",
-      "claim": "The preview is currently available at no extra cost.",
+      "claim": "The preview currently has no extra cost for those accounts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "Self-healing in Power Automate for desktop is currently available for organization premium accounts at no extra cost.",
+      "quote": "currently available for organization premium accounts at no extra cost.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
-      "where": "front matter: licensing.notes; Risk assessment: Change & support; Cost and licensing; rationale: cost",
-      "type": "cost",
+      "n": 47,
+      "where": "front matter: licensing.notes; Risk assessment; Cost and licensing; rationale: cost",
+      "type": "licensing",
       "claim": "Preview usage might be subject to service limits or changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
@@ -553,13 +542,24 @@
       "fix": null
     },
     {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Licensing specifically for self-healing at general availability is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"self-healing\" \"Power Automate\" \"credits\" \"licensing\" \"general availability\". Opened Self-healing (preview); read Types of Power Automate licenses search excerpts. No self-healing GA entitlement was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 49,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "No self-healing meter is documented as of November 2026.",
+      "claim": "Microsoft Learn does not document a meter for self-healing itself.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"self-healing\" \"Power Automate\" \"credits\" \"licensing\"; read self-healing and licensing/meter search excerpts. The feature has a preview no-extra-cost statement; general flow-run meters do not name a self-healing meter.",
+      "quote": "Searched: Power Automate \"self-healing\" \"log\" \"flow-level\" licensing credits meter general availability. Opened Self-healing (preview); read Pay-as-you-go meters excerpts. No self-healing meter was stated.",
       "severity": null,
       "fix": null
     },
@@ -567,10 +567,10 @@
       "n": 50,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "No self-healing credit rate is documented as of November 2026.",
+      "claim": "Microsoft Learn does not publish a credit rate specific to self-healing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"self-healing\" \"Power Automate\" \"credits\" \"licensing\"; read self-healing and AI Builder/Copilot Credits licensing excerpts. No excerpt identifies self-healing as a metered AI Builder operation or gives its credit rate.",
+      "quote": "Searched: \"self-healing\" \"Power Automate\" \"credits\" \"licensing\" \"general availability\". Opened Self-healing (preview); read licensing and AI Builder credit search excerpts. No self-healing credit rate was stated.",
       "severity": null,
       "fix": null
     },
@@ -578,128 +578,40 @@
       "n": 51,
       "where": "Cost and licensing",
       "type": "absence",
-      "claim": "No self-healing cap is documented as of November 2026.",
+      "claim": "Microsoft Learn does not document a spending or usage cap specific to self-healing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Power Automate self-healing licensing meter credits cap general availability; read self-healing and licensing FAQ/meter excerpts. The feature page warns of possible service limits without specifying a self-healing cap.",
+      "quote": "Searched: Power Automate \"self-healing\" \"log\" \"flow-level\" licensing credits meter general availability. Opened Self-healing (preview); read meter and credit excerpts. The feature page gives only unspecified possible service limits, not a cap.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Licensing specific to self-healing general availability is not yet published.",
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "The dedicated page excludes window and screen handling actions, a limitation the briefing contrasts with Build 2608.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Automate self-healing licensing general availability; \"self-healing\" \"Power Automate\" \"credits\" \"licensing\". Read self-healing and Power Automate licensing excerpts; only preview-specific entitlement is stated.",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
+      "quote": "Doesn't apply to window or screen handling actions",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "controls[0].ui; Governance controls: table",
-      "type": "admin-path",
-      "claim": "The cross-region setting is at Power Platform admin center > Manage > Environments > environment > Generative AI features > Edit > Move data across regions.",
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "The dedicated page excludes actions interacting with multiple elements, such as Drag and drop UI element in window.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "go to Manage > Environments. Select your environment so that you can see its details. In the Generative AI features card, select Edit. ... select the Move data across regions checkbox.",
+      "quote": "or actions that interact with multiple elements like 'Drag and drop UI element in window'.",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "controls[0].api; Governance controls: table and notes",
-      "type": "command",
-      "claim": "Set-PowerPlatformGenerativeAiSettings -EnvironmentName <environment-id> -CrossGeoDataMovement $true enables cross-region movement for that environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-powerplatformgenerativeaisettings?view=pa-ps-latest",
-      "quote": "Set-PowerPlatformGenerativeAiSettings -EnvironmentName 00aa00aa-bb11-cc22-dd33-44ee44ee44ee -CrossGeoDataMovement $true -BingSearch $true -Microsoft365Services $true ... -CrossGeoDataMovement: Enables or disables cross-geo data movement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[1].ui; Governance controls: table",
-      "type": "admin-path",
-      "claim": "Copilot is enabled at Power Platform admin center > Copilot > Settings > Power Automate > Copilot in Power Automate > On.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "In Power Platform admin center, go to Copilot > Settings. Under the Power Automate section, select Copilot in Power Automate, then enable the On check box in the displayed pane.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[1].api; Governance controls: notes",
-      "type": "absence",
-      "claim": "No API is documented for the Copilot in Power Automate switch required by self-healing as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot in Power Automate tenant switch API PowerShell Set-TenantSettings Power Platform API enable disable. Read self-healing, governance, copilot-overview and list-tenantsettings; disableCopilot is specified for cloud flows, not this desktop prerequisite.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[2].ui; Governance controls: table",
-      "type": "admin-path",
-      "claim": "Makers enable self-healing through action > Error handling > Self-healing (Preview) in Power Automate for desktop.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "Select a supported UI or browser automation action in the flow designer. ... Open the Error handling settings. ... Turn on Self-healing (Preview).",
-      "severity": "minor",
-      "fix": "Expand controls[2].ui.path and its rendered path to 'My flows > flow > action > Error handling > Self-healing (Preview)'. Add https://learn.microsoft.com/power-automate/desktop-flows/flow-designer to sources: it says to open an existing flow from My flows to reach the designer. The existing docs URL supports the control's final steps."
-    },
-    {
-      "n": 58,
-      "where": "controls[2].api; Governance controls: notes",
-      "type": "absence",
-      "claim": "No API is documented for the per-action self-healing toggle as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Power Automate desktop self-healing per action toggle API Dataverse workflow entity reference; \"self-healing\" \"workflow\" \"API\". Read self-healing, desktop-flow-public-apis and workflow reference; searched that reference for self-healing/repair, with no match.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
       "where": "Scope",
       "type": "applicability",
-      "claim": "The dedicated page excludes window handling actions, while the briefing explicitly reports the contrary build 2608 statement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "Doesn't apply to window or screen handling actions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "The dedicated page excludes screen handling actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "Doesn't apply to window or screen handling actions",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Self-healing does not apply to multi-element actions such as Drag and drop UI element in window.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
-      "quote": "Doesn't apply to ... actions that interact with multiple elements like 'Drag and drop UI element in window'.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Scope",
-      "type": "applicability",
-      "claim": "Build 2608 release notes instead state that self-healing also supports window manipulation actions in UI automation.",
+      "claim": "Build 2608 release notes instead report support for window manipulation actions in UI automation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/released-versions/power-automate-desktop/2608",
       "quote": "Self-healing is now also supported for window manipulation actions in UI automation.",
@@ -707,10 +619,76 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Governance controls: logs",
+      "n": 55,
+      "where": "controls[0].ui; Governance controls: table",
       "type": "admin-path",
-      "claim": "The DisableRunFilesCleanup registry setting is under HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Power Automate Desktop\\Global.",
+      "claim": "The cross-region setting is at Power Platform admin center > Manage > Environments > environment > Generative AI features > Edit > Move data across regions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
+      "quote": "go to Manage > Environments. Select your environment so that you can see its details. In the Generative AI features card, select Edit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].api; Governance controls: table and prose",
+      "type": "command",
+      "claim": "Set-PowerPlatformGenerativeAiSettings -EnvironmentName <environment-id> -CrossGeoDataMovement $true enables cross-region data movement for the environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-powerplatformgenerativeaisettings?view=pa-ps-latest",
+      "quote": "-CrossGeoDataMovement: Enables or disables cross-geo data movement. ... -EnvironmentName: Specifies the ID of the environment you want to modify.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].ui; Governance controls: table",
+      "type": "admin-path",
+      "claim": "The Copilot control is at Power Platform admin center > Copilot > Settings > Power Automate > Copilot in Power Automate > On.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
+      "quote": "In Power Platform admin center, go to Copilot > Settings. Under the Power Automate section, select Copilot in Power Automate, then enable the On check box in the displayed pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[1].api; Governance controls: table and prose",
+      "type": "absence",
+      "claim": "No API is documented for the Copilot in Power Automate switch as a self-healing prerequisite.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot in Power Automate\" tenant setting API PowerShell Set-TenantSettings Power Platform; \"Copilot in Power Automate\" \"disableCopilot\". Opened list-tenantsettings and self-healing. disableCopilot is expressly for cloud flows, not this desktop prerequisite.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[2].ui; Governance controls: table",
+      "type": "admin-path",
+      "claim": "Makers enable self-healing through action > Error handling > Self-healing (Preview) in Power Automate for desktop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/self-healing",
+      "quote": "Select a supported UI or browser automation action in the flow designer. ... Open the Error handling settings. ... Turn on Self-healing (Preview).",
+      "severity": "minor",
+      "fix": "Expand controls[2].ui.path and the rendered path to 'My flows > flow > action > Error handling > Self-healing (Preview)'. Add https://learn.microsoft.com/power-automate/desktop-flows/flow-designer to sources: its Open the flow designer section documents opening an existing flow from My flows. Keep the existing docs link for the final steps."
+    },
+    {
+      "n": 60,
+      "where": "controls[2].api; Governance controls: table and prose",
+      "type": "absence",
+      "claim": "Microsoft Learn does not document an API that sets the per-action self-healing toggle.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"self-healing\" \"Power Automate\" \"API\" \"workflow\" \"toggle\"; \"self-healing\" \"workflow\" \"entity\" \"reference\" Power Automate. Opened self-healing; read Workflow entity reference excerpts. No operation/property for the per-action toggle was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: local logs",
+      "type": "command",
+      "claim": "The documented registry setting is DisableRunFilesCleanup under HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Power Automate Desktop\\Global.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/governance",
       "quote": "| HKEY_LOCAL_MACHINE | SOFTWARE\\Microsoft\\Power Automate Desktop\\Global | DisableRunFilesCleanup | DWORD |",
@@ -718,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Governance controls: logs",
+      "n": 62,
+      "where": "Governance controls: local logs",
       "type": "behaviour",
-      "claim": "The value that disables local flow-run action log cleanup is 1.",
+      "claim": "Setting DisableRunFilesCleanup to 1 preserves Actions.log on the local disk after the run completes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-automate/desktop-flows/governance",
       "quote": "1: Flow run action details stored in the Actions.log file aren't deleted from the local disk after the run is completed.",
@@ -729,19 +707,19 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Governance controls: logs",
-      "type": "behaviour",
-      "claim": "DisableRunFilesCleanup retains Actions.log on the local disk after the run completes.",
+      "n": 63,
+      "where": "Open questions: self-healing-specific switch; front matter: defaultState",
+      "type": "absence",
+      "claim": "No self-healing-specific tenant or environment switch is documented beyond the general prerequisites and maker toggle.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-automate/desktop-flows/governance",
-      "quote": "Flow run action details stored in the Actions.log file aren't deleted from the local disk after the run is completed.",
+      "source": null,
+      "quote": "Searched: \"self-healing\" \"Power Automate\" admin switch Power Platform API pac powershell. Opened self-healing, governance and list-tenantsettings; read pac admin search excerpts. No additional self-healing-specific administrative switch was documented.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-24T03:56:40.379Z",
+    "at": "2026-12-07T20:10:53.843Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -872,6 +850,12 @@
       "date": "2026-11-24",
       "status": "held",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
+      "status": "verified-with-gaps",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

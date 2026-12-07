@@ -119,7 +119,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
   - date: "2026-12-07"
     note: "Corrected the cost rating from low to medium, since full premium compute and manual or partial recalculation need the paid Python in Excel add-on; added the GCC High and DoD service description as a source."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
 version: 3
+verification:
+  status: "verified"
+  date: "2026-12-07"
+  version: 3
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 73
+  confirmed: 73
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "666914df290464fe7b0550fe945e45ad"
 ---
 
 ## What's changing

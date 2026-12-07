@@ -1,0 +1,406 @@
+{
+  "slug": "outlook-follow-meetings-in-outlook-mobile",
+  "roadmapId": 557347,
+  "title": "Outlook mobile: Follow as a meeting response for invitees who cannot attend",
+  "status": "held",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "1 blocking finding (claim 18)"
+    ]
+  },
+  "counts": {
+    "claims": 30,
+    "confirmed": 29,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "Hold: the briefing incorrectly says Microsoft Learn does not describe Follow. Outlook mobile release notes document the iOS response option; replace that blanket absence with the narrower outstanding questions about tracking and reminders.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope: Users; rationale: risk",
+      "type": "record",
+      "claim": "Outlook mobile adds Follow as a meeting response that an invitee unable to attend can choose to stay informed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If you're unable to attend a meeting, you can select Follow as your response to help you stay informed of the meeting events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Why it matters; Risk assessment; Scope: Organisers; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "Following a meeting reminds the organiser to record it.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Following a meeting reminds the organizer to record the meeting and alert you to any follow-up items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "Following a meeting reminds the organiser to alert the follower to follow-up items.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Following a meeting reminds the organizer to record the meeting and alert you to any follow-up items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope: Release",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope: Release",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope: Release",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap lists Android and iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Follow is user-opt-in: each invitee chooses the response rather than an administrator enabling it.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If you're unable to attend a meeting, you can select Follow as your response to help you stay informed of the meeting events. Searched: Outlook mobile Follow disable tenant policy app configuration; no Follow switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The licensing model is included in Outlook mobile, subject to the app's general commercial licensing requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "The FAQ names subscriptions with desktop applications, including Apps for Business, Business Standard, Apps for enterprise, Enterprise E3 and Enterprise E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Corresponding Government and Education versions of those plans qualify.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "or the corresponding versions of those plans for Government or Education.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Enterprise E1, Office 365 F1, Office 365 A1, Business Basic and Exchange Online-only users may use Outlook mobile on integrated screens of 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost",
+      "type": "absence",
+      "claim": "No licensing statement specific to the Follow response is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Follow meeting response feature licensing price meter subscription; Outlook Follow meetings mobile license pricing. Read Outlook mobile FAQ licensing and release notes; no Follow-specific entitlement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter or price for Follow.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Follow meeting response feature licensing price meter subscription; Outlook Follow meetings mobile license pricing. Read Outlook mobile FAQ and release notes; no Follow meter or separate price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0] (ui and api null); summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No tenant, policy, app configuration key or automation setting to hide or govern the Follow response is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile Follow disable tenant policy app configuration Set-OrganizationConfig Set-OwaMailboxPolicy; Graph Follow meeting responseStatus. Read app configuration keys, Set-MailboxCalendarConfiguration and responseStatus; no Follow availability control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: second paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this feature yet.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile#august-07,-2026",
+      "quote": "## August 07, 2026\n*Build 5.2630.0*\n### Feature updates\n### iOS\n- If you're unable to attend a meeting, you can select Follow as your response to help you stay informed of the meeting events.",
+      "severity": "blocker",
+      "fix": "Replace the first sentence of the second paragraph with: \"Microsoft Learn's Outlook mobile release notes list Follow for iOS in build 5.2630.0 on 7 August 2026; the reminder behaviour described here comes from the roadmap.\" Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile#august-07,-2026 in sources."
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented how the Follow response appears to organisers across Outlook clients.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile Follow meeting response organizer notification reminder tracking tentative declined recording transcript recap access; Outlook Follow meeting response organizer declined. Read mobile release notes and Graph responseStatus; no organiser display description found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether Follow is tracked as a decline or tentative acceptance.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Follow meeting response organizer declined; Graph Follow meeting responseStatus. Read responseStatus and Outlook mobile release notes; no Follow-to-declined or Follow-to-tentative mapping found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented what the follower receives after the meeting, including any access granted by choosing Follow.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile Follow meeting response organizer notification reminder tracking tentative declined recording transcript recap access; Outlook Follow meeting recording. Read mobile release notes and Graph responseStatus; no Follow-specific delivery or access mechanism found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Autonomy & actions; Scope: Organisers",
+      "type": "absence",
+      "claim": "Microsoft has not documented the reminder's appearance or which organiser client displays it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile Follow meeting response organizer notification reminder tracking tentative declined recording transcript recap access. Read Outlook mobile release notes and app configuration reference; no reminder appearance or organiser-client description found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap description specifies no new sign-in, permission, identity or data-access behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If you're unable to attend a meeting, you can select Follow as your response to help you stay informed of the meeting events. Following a meeting reminds the organizer to record the meeting and alert you to any follow-up items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes a reminder to record, rather than describing automatic recording.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Following a meeting reminds the organizer to record the meeting and alert you to any follow-up items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout; Open questions",
+      "type": "behaviour",
+      "claim": "The Graph v1.0 responseStatus reference lists none, organizer, tentativelyAccepted, accepted, declined and notResponded, without Follow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/responsestatus?view=graph-rest-1.0",
+      "quote": "The response type. The possible values are: `none`, `organizer`, `tentativelyAccepted`, `accepted`, `declined`, `notResponded`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance controls: closing paragraph",
+      "type": "command",
+      "claim": "Set-MailboxCalendarConfiguration modifies mailbox calendar settings for Outlook on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "Use the Set-MailboxCalendarConfiguration cmdlet to modify mailbox calendar settings for Outlook on the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance controls: closing paragraph",
+      "type": "absence",
+      "claim": "Set-MailboxCalendarConfiguration has no documented Follow parameter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Set-MailboxCalendarConfiguration reference text for follow, RSVP and meeting response; Outlook Follow meetings mobile PowerShell admin setting. Opened the full cmdlet reference; no Follow parameter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "The app configuration reference lists calendar keys for native calendar synchronisation and calendar notification content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "com.microsoft.outlook.Calendar.NativeSyncAvailable.IntuneMAMOnly | By default, an App Protection Policy allows for calendar synchronization with the native Calendar app",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls: closing paragraph",
+      "type": "absence",
+      "claim": "The Outlook mobile app configuration reference lists no key for meeting responses.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: app configuration reference text for whole-word follow, RSVP, meeting response and Calendar keys. Opened the full reference; calendar sync, sharing and notification keys appear, but no meeting-response key.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Admin roles",
+      "type": "absence",
+      "claim": "No administrator role is documented for configuring the Follow option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile Follow meeting response disable tenant policy app configuration Set-OrganizationConfig Set-OwaMailboxPolicy. Read app configuration reference, mailbox calendar cmdlet and mobile release notes; no Follow setting or associated admin role found.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T20:10:41.033Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=557347",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/responsestatus?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

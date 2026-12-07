@@ -4,7 +4,7 @@ slug: "planner-conditional-coloring"
 roadmapId: 569476
 topic: "modern-work"
 products: ["Planner"]
-summary: "Planner users can highlight tasks by criteria they select, to make priorities and status easier to spot. Planner Plan 1 and Planner and Project Plan 3 holders get the full feature; others are view only. No admin action is required; expect licence requests."
+summary: "Planner users can highlight tasks by criteria they select. Planner Plan 1 and Planner and Project Plan 3 holders get full use; Planner included in Microsoft 365 and Microsoft 365 Copilot are view only. No admin action is required; expect licence requests."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -70,7 +70,7 @@ controls:
       kind: "powershell"
       call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
       docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    note: "Full use needs Planner Plan 1 or Planner and Project Plan 3; Microsoft 365 and Microsoft 365 Copilot users are view only, per the service description."
+    note: "The service description lists full use for Planner Plan 1 and Planner and Project Plan 3; Microsoft 365 and Microsoft 365 Copilot users are view only, per the service description."
   - governs: "Whether users can start trials or buy a product themselves, per product"
     scope: "tenant"
     ui:
@@ -102,19 +102,23 @@ changes:
     note: "New briefing: conditional coloring in Planner, with its per-licence entitlements and the licence and trial controls."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 43 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected the licensing wording in the summary, the licence control note and the cost rationale so they follow the service description's table without excluding existing Planner and Project Plan 5 subscriptions."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 42
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "3fce634bf850c071cad28878d0fb6a0a"
+  contradicted: 0
+  attempts: 0
+  hash: "ff8863b149d63dc36010f6c5f3162e91"
 ---
 
 ## What's changing
@@ -188,7 +192,7 @@ If nobody acts, licensed users can use the feature as it reaches them, since Mic
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide switch for Planner conditional coloring</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no admin setting for this feature at the time of writing (December 2026). Licence assignment decides who gets full use.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users hold a licence that allows full use of conditional coloring</strong><br><small>User</small><br><small class="controls__note">Full use needs Planner Plan 1 or Planner and Project Plan 3; Microsoft 365 and Microsoft 365 Copilot users are view only, per the service description.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Requests › request › Select a product <a href="https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users hold a licence that allows full use of conditional coloring</strong><br><small>User</small><br><small class="controls__note">The service description lists full use for Planner Plan 1 and Planner and Project Plan 3; Microsoft 365 and Microsoft 365 Copilot users are view only, per the service description.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Requests › request › Select a product <a href="https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can start trials or buy a product themselves, per product</strong><br><small>Tenant</small><br><small class="controls__note">Global Administrator. Microsoft's Project trials page points to this control. Can take up to 72 hours to apply.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Services › Self-service trials and purchases › product › Do not allow <a href="https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId &lt;ProductId&gt; -Enabled $False</code> <a href="https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Planner is available at all (coarse alternative, not specific to conditional coloring)</strong><br><small>Tenant</small><br><small class="controls__note">Removes Planner, not this feature. The cmdlet page applies to basic plans in Teams and web; the Teams block covers the Planner app in Teams.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Planner › Block <a href="https://learn.microsoft.com/microsoftteams/manage-planner-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlannerConfiguration -IsPlannerAllowed $false</code> <a href="https://learn.microsoft.com/planner/disable-planner" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -206,12 +210,6 @@ Microsoft Learn documents no tenant or plan-level setting for conditional colori
 
 <!-- rationale
 risk: Low. The roadmap describes a visual highlight of existing task details inside a plan, and Microsoft documents no new data access, permission or automated action for it.
-cost: Medium. The service description gives full use of Conditional coloring to Planner Plan 1 and Planner and Project Plan 3 only; Microsoft 365 and Microsoft 365 Copilot users are view only, so wider use means buying those per-user subscriptions.
+cost: Medium. The service description gives full use of Conditional coloring to Planner Plan 1 and Planner and Project Plan 3; Microsoft 365 and Microsoft 365 Copilot users are view only, so wider use means buying those per-user subscriptions.
 impact: Medium. Plan members notice it where a colleague with a premium Planner licence sets up colouring; admins may see it as licence requests and trials.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary; controls[1].note; rationale: cost / licensing: Only Planner Plan 1 and Planner and Project Plan 3 holders get full use; everyone else is view only. | Found: Existing customers may continue to use their subscriptions in line with applicable renewal and lifecycle policies. ... Plan 5 includes all Planner and Project Plan 3 capabilities, plus the following: | Fix: In the summary replace 'others are view only' with 'Planner included in Microsoft 365 and Microsoft 365 Copilot are view only'. In controls[1].note, including its rendered table copy, replace 'Full use needs Planner Plan 1 or Planner and Project Plan 3' with 'The service description lists full use for Planner Plan 1 and Planner and Project Plan 3'. In the cost rationale remove 'only'. These narrow claims to the published table without excluding existing Plan 5 subscriptions; the Plan 5 qualification is already correctly stated in Cost and licensing. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description
 -->

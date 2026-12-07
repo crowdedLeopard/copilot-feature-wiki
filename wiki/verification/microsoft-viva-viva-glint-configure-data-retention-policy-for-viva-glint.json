@@ -2,41 +2,66 @@
   "slug": "microsoft-viva-viva-glint-configure-data-retention-policy-for-viva-glint",
   "roadmapId": 560551,
   "title": "Viva Glint: configure a data retention policy for survey data",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-07",
-  "version": 2,
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
-  "notes": [
-    "claim 47: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-07",
-    "reasons": [
-      "1 blocking finding (claim 33)"
-    ]
-  },
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
     "claims": 47,
-    "confirmed": 45,
-    "unconfirmed": 1,
-    "contradicted": 1,
-    "blocker": 1,
+    "confirmed": 47,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 0
   },
-  "summary": "The retention settings, default, licensing model and roadmap details are supported. The role-assignment guidance omits Microsoft's separate procedure for support users; following the employee procedure for those users prevents sign-in. Microsoft also does not substantiate the assertion that employees see no change.",
+  "summary": "The briefing's retention settings, administrator paths, licensing and roadmap details are supported by Microsoft's documentation and the roadmap record. Searches confirmed the narrowly stated documentation gaps; no corrections are required.",
   "claims": [
     {
       "n": 1,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Viva as the product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Viva\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Glint service administrators can configure retention for their Glint instances based on organisational policy.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature will introduce the capability for Glint service administrators to configure a data retention policy for their Glint instances based on the organizational policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap covers retention or deletion of past engagement, always-on, lifecycle and 360 survey cycles.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Any past survey cycles including engagement surveys, always-on surveys, lifecycle surveys and 360s will be retained/deleted based on this data retention configuration period.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "The item is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\"",
@@ -44,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 5,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is June CY2026.",
@@ -55,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -66,18 +91,7 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Web is the listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -88,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists GCC.",
@@ -99,10 +113,21 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap has no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -110,65 +135,10 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-08-10T22:43:02.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-08-10T22:43:02\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Viva.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Viva\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap describes Glint service administrators configuring instance retention to organisational policy.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This feature will introduce the capability for Glint service administrators to configure a data retention policy for their Glint instances based on the organizational policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 11,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes retention or deletion of past engagement, always-on, lifecycle and 360 survey cycles.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Any past survey cycles including engagement surveys, always-on surveys, lifecycle surveys and 360s will be retained/deleted based on this data retention configuration period.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "title; summary; What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Viva Glint has a Data retention policy control for deciding how long to keep instance survey data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
-      "quote": "Use the **Data retention policy** control to define the data retention policy for your Glint instance.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[0].ui; Governance controls",
+      "where": "controls[0].ui; What's changing; Governance controls",
       "type": "admin-path",
-      "claim": "The control is at Viva Glint admin dashboard > Configuration > Service Configuration > General Settings > User Data > Data retention policy.",
+      "claim": "The retention control is in the Viva Glint admin dashboard at Configuration > Service Configuration > General Settings > User Data > Data retention policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
       "quote": "Select the **Configuration** symbol on your Viva Glint admin dashboard and then **General Settings** in the **Service Configuration** section.\n## User Data\n### Data retention policy",
@@ -176,21 +146,65 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 12,
       "where": "controls[0].api; Governance controls",
       "type": "absence",
-      "claim": "Microsoft documents no PowerShell, Graph or other API for setting the Viva Glint retention period.",
+      "claim": "No PowerShell, Microsoft Graph or other API for configuring the Viva Glint retention policy is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Glint data retention policy PowerShell Microsoft Graph API configure retention months licensing; \"Viva Glint\" \"data retention\" \"API\". Read General Settings and Data residency; results for Purview retention cmdlets list other locations, not Glint.",
+      "quote": "Searched: Viva Glint data retention policy API PowerShell Microsoft Graph retention months; \"Viva Glint\" \"retention policy\" \"API\" configure. Read General Settings and Graph security-vivaglintdataretention; the latter describes audit data, not a configuration operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[1].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Employee Service Admins are assigned in the Microsoft 365 admin center at Settings > Viva > Viva Glint > Assign Glint service admin > Add users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Go to **Settings** and select **Viva**.\nIn the list of applications, select **Viva Glint**.\nSelect **Assign Glint service admin** and choose **Add users**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "An API or automation operation for assigning the Viva Glint Service Admin role is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Service Administrator assign role Microsoft Graph PowerShell API; site:learn.microsoft.com/graph \"Glint\" \"service\" \"role\"; \"Viva Glint Service\" \"PowerShell\" assign. Read assignment and support-user pages; results document UI, not a Service Admin assignment API.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
+      "where": "summary; What's changing; controls[0].note; Governance guidance; rationale: risk",
+      "type": "default",
+      "claim": "Until subscription ends is the retention control's default value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+      "quote": "**Until subscription ends** (default)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "The default retains Glint data indefinitely while the tenant has an active Viva Glint subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+      "quote": "Glint data is retained indefinitely as long as the tenant has an active Viva Glint subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "Admin-opt-in describes the new control because a custom retention period is not enforced by default.",
+      "claim": "The new retention restriction is admin-opt-in: it does not start deleting data by age until an administrator configures a custom period.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
       "quote": "**Until subscription ends** (default) | Glint data is retained indefinitely as long as the tenant has an active Viva Glint subscription.",
@@ -198,21 +212,21 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "controls[0].note; What's changing; Governance guidance",
+      "n": 18,
+      "where": "What's changing; controls[0].note; Governance guidance",
       "type": "behaviour",
-      "claim": "The two choices are Until subscription ends and Custom time period.",
+      "claim": "Custom time period is the alternative retention value.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
-      "quote": "**Until subscription ends** (default)\n**Custom time period**",
+      "quote": "**Custom time period** | Erase all data related to the requester, including survey responses. Enter a numerical retention period (in months) to define the data retention time period.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "controls[0].note; What's changing; Governance guidance",
+      "n": 19,
+      "where": "What's changing; controls[0].note; Governance guidance",
       "type": "behaviour",
-      "claim": "The custom period is a numerical value from 6 to 1000 months.",
+      "claim": "A custom retention period is specified in months and must be between 6 and 1000.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
       "quote": "Enter a numerical retention period (in months) to define the data retention time period. The value must be between 6-1000 months.",
@@ -220,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "n": 20,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Applicable survey data is permanently deleted when the configured retention period is met.",
+      "claim": "Applicable Glint survey data is permanently deleted when the configured retention period is met.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
       "quote": "When the retention period is met, applicable Glint survey data is permanently deleted.",
@@ -231,8 +245,8 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "controls[0].note; What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "n": 21,
+      "where": "What's changing; controls[0].note; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
       "claim": "Retention deletion is irreversible and deleted data cannot be recovered.",
       "status": "supported",
@@ -242,54 +256,21 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "default",
-      "claim": "The default retains Glint data indefinitely while the tenant has an active Viva Glint subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
-      "quote": "**Until subscription ends** (default) | Glint data is retained indefinitely as long as the tenant has an active Viva Glint subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[0].scope; controls[0].note; Risk assessment; Scope; Governance controls",
-      "type": "applicability",
-      "claim": "The instance-level General Settings control applies across all survey programs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
-      "quote": "Any initial actions or subsequent changes in General Settings apply to all survey programs in your Viva Glint platform.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 22,
-      "where": "What's changing; Governance guidance: At rollout",
+      "where": "What's changing; Governance guidance",
       "type": "behaviour",
-      "claim": "Engagement surveys, including recurring, ad-hoc and lifecycle, use the survey cycle end date for retention.",
+      "claim": "Recurring, ad-hoc and lifecycle engagement surveys are evaluated using the survey cycle end date once the cycle is Completed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
-      "quote": "**Engagement surveys (Recurring, Ad‑hoc, Lifecycle)** will be evaluated for retention based on the **survey cycle end date**, once the survey cycle is in a **Completed** state.",
+      "quote": "**Engagement surveys (Recurring, Ad-hoc, Lifecycle)** will be evaluated for retention based on the **survey cycle end date**, once the survey cycle is in a **Completed** state.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "What's changing",
+      "where": "What's changing; Governance guidance",
       "type": "behaviour",
-      "claim": "An engagement cycle is evaluated once it is in the Completed state.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
-      "quote": "once the survey cycle is in a **Completed** state.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Always-on surveys use the survey response date for retention.",
+      "claim": "Always-on surveys are evaluated using the survey response date.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
       "quote": "**Always on surveys**, based on **survey response date**.",
@@ -297,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Governance guidance: At rollout",
+      "n": 24,
+      "where": "What's changing; Governance guidance",
       "type": "behaviour",
-      "claim": "360 surveys use the feedback cycle effective due date for retention.",
+      "claim": "360 surveys are evaluated using the feedback cycle effective due date.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
       "quote": "**360 surveys** are subject to retention based on the **feedback cycle effective due date** (the latest subject due date, or the cycle due date if no subjects exist).",
@@ -308,10 +289,21 @@
       "fix": null
     },
     {
+      "n": 25,
+      "where": "What's changing; Risk assessment; Scope",
+      "type": "applicability",
+      "claim": "Focus Areas are covered by retention using their due date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+      "quote": "**Focus Areas** & **Goals** based on **due date**.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 26,
-      "where": "What's changing; Scope",
-      "type": "behaviour",
-      "claim": "Focus Areas and Goals use their due date for retention.",
+      "where": "What's changing; Risk assessment; Scope",
+      "type": "applicability",
+      "claim": "Goals are covered by retention using their due date.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
       "quote": "**Focus Areas** & **Goals** based on **due date**.",
@@ -320,9 +312,9 @@
     },
     {
       "n": 27,
-      "where": "What's changing; Risk assessment: Change & support",
+      "where": "What's changing; Risk assessment; Governance guidance",
       "type": "applicability",
-      "claim": "The policy also applies to historical imports.",
+      "claim": "The retention policy also applies to historical imports.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
       "quote": "Data retention policy also applies to historical imports.",
@@ -331,9 +323,9 @@
     },
     {
       "n": 28,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "where": "What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "Imported historical data older than the retention period is deleted shortly after the import finishes.",
+      "claim": "Historical imported data older than the configured period is deleted shortly after the import finishes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
       "quote": "If the historical data being imported is older than the data retention policy in place, that imported data will be deleted shortly after the import finishes.",
@@ -344,7 +336,7 @@
       "n": 29,
       "where": "What's changing; Scope",
       "type": "applicability",
-      "claim": "The data retention policy does not apply to configurations set in place.",
+      "claim": "The retention policy does not apply to configurations set in place.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
       "quote": "This does not apply to configurations set in place.",
@@ -353,7 +345,18 @@
     },
     {
       "n": 30,
-      "where": "Risk assessment: Data exposure; Scope",
+      "where": "controls[0].scope; controls[0].note; Risk assessment; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "General Settings changes, including retention, apply across all survey programs in the Glint instance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+      "quote": "Any initial actions or subsequent changes in General Settings apply to all survey programs in your Viva Glint platform.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure",
       "type": "applicability",
       "claim": "Covered survey data includes programs, 360 data, associated reporting conversations and actions.",
       "status": "supported",
@@ -363,43 +366,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The documented employee Service Admin assignment path is Microsoft 365 admin center > Settings > Viva > Viva Glint > Assign Glint service admin > Add users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
-      "quote": "Go to **Settings** and select **Viva**.\nIn the list of applications, select **Viva Glint**.\nSelect **Assign Glint service admin** and choose **Add users**.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 32,
-      "where": "controls[1].api; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no automation operation for assigning the Viva Glint Service Admin role.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Glint\" \"Service Admin\" \"Graph\"; \"Viva Glint\" \"Service Admin\" \"PowerShell\". Read Assign Administrators, support-user procedures and role-definition excerpts; no Service Admin assignment API found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
+      "where": "Risk assessment: Security & identity; controls[1].governs; Governance controls",
       "type": "role",
-      "claim": "Only Global Administrators or Glint Tenant Administrators can add or remove Service Admins, always through the Microsoft 365 admin center.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/viva/glint/setup/add-external-user",
-      "quote": "Don't assign support users to the Viva Glint Service Admin role through the Microsoft 365 admin center. Support users assigned in this way can't sign in to Viva Glint.\nThe **Service Admin User Role** is selected by default.",
-      "severity": "blocker",
-      "fix": "Qualify the role-assignment row, its note and every repeated exclusivity statement as applying to employee Service Admins: 'Employee Service Admin assignments are managed by a Microsoft 365 Global Administrator or Viva Glint Tenant Administrator in the Microsoft 365 admin center.' Replace the inference that only those roles decide all access with: 'Support users follow a separate procedure in the Viva Glint application, where the Service Admin User Role is selected by default; do not assign support users through the Microsoft 365 admin center.' Cite https://learn.microsoft.com/viva/glint/setup/add-external-user."
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Security & identity; controls[1].governs",
-      "type": "role",
-      "claim": "Service Admins own the Glint app and have access to all administrative functionality, including the retention setting.",
+      "claim": "Service Admins own the Glint app and have all administrative functionality, including access to the retention setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
       "quote": "Users in this role are the \"owners\" of the Viva Glint app, having access to all administrative functionality and all survey data within the app.",
@@ -407,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 33,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Microsoft recommends typically no more than five Service Admins.",
+      "claim": "Learn recommends assigning no more than five Service Admins.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
       "quote": "At least one Service Admin is required, and typically no more than 5 users assigned to this role is recommended.",
@@ -418,21 +388,54 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "Included is the licensing model for this configuration option inside licensed Viva Glint.",
+      "n": 34,
+      "where": "controls[1].note; Risk assessment; Governance controls",
+      "type": "role",
+      "claim": "A Microsoft 365 Global Administrator can add or remove employee Service Admin assignments in the Microsoft 365 admin center.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
-      "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note; Risk assessment; Governance controls",
+      "type": "role",
+      "claim": "A Viva Glint Tenant Administrator can add or remove employee Service Admin assignments in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+      "quote": "Users can only be added/removed to this role by a Microsoft 365 Global Administrator or a Viva Glint Tenant Administrator from the Microsoft 365 Admin Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "behaviour",
+      "claim": "Support users are added through a separate procedure in the Viva Glint application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/add-external-user",
+      "quote": "navigate to your Viva Glint instance for the following steps.\nFrom the admin dashboard, select the **Configuration** symbol and then in **Employees**, select **People**.\nIn the **Actions** dropdown menu, select **Add a support user**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "controls[1].note; Risk assessment; Governance controls",
+      "type": "role",
+      "claim": "Support users must not be assigned Service Admin through the Microsoft 365 admin center because users assigned that way cannot sign in to Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/add-external-user",
+      "quote": "Don't assign support users to the Viva Glint Service Admin role through the Microsoft 365 admin center. Support users assigned in this way can't sign in to Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Using Viva Glint requires a Viva Suite or Viva Glint subscription plan.",
+      "claim": "The control is an included option within Viva Glint, whose use requires a Viva Suite or Viva Glint subscription plan.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
       "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
@@ -440,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 39,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Individual user licence assignment is not required for using Viva Glint itself.",
+      "claim": "Individual user licence assignment is not required for using Viva Glint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
       "quote": "Individual user license assignment isn't required for using Viva Glint.",
@@ -451,46 +454,35 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 40,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "No separate licence specific to the Data retention policy control is published.",
+      "claim": "Microsoft has not published a separate licence specific to the retention control.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Glint\" \"retention\" \"price\" license. Read Viva Glint licensing and General Settings; neither names a retention-specific licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate price for this retention control.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Viva Glint\" \"retention\" \"price\" license. Read General Settings, Viva Glint licensing and Data residency excerpts; no retention-control price stated.",
+      "quote": "Searched: Viva Glint data retention policy pricing licensing charge audit event schedule deletion; \"Viva Glint\" \"data retention\" \"price\" license. Read General Settings and Viva Glint licensing; neither names a retention-specific licence.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The retention control's Learn documentation names no meter.",
+      "claim": "Microsoft has not published a separate price for the retention control.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Glint\" \"retention\" \"price\" license. Read General Settings and Viva Glint licensing; neither names a meter for this setting.",
+      "quote": "Searched: Viva Glint data retention policy pricing licensing charge audit event schedule deletion; \"Viva Glint\" \"data retention\" \"price\" license. Read General Settings and Viva Glint licensing; no retention-specific price was stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Governance controls",
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "The retention setting is documented in the Glint application, not as a Microsoft 365 admin center setting.",
+      "claim": "The Learn page for the retention control lists no separate meter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Glint\" \"data retention\" \"API\". Read General Settings and Microsoft 365 admin-center role/experience excerpts; retention configuration is given only in the Glint application.",
+      "quote": "Searched: Viva Glint data retention policy pricing licensing charge audit event schedule deletion. Read Manage General Settings in Viva Glint in full and Viva Glint licensing; neither specifies a meter for configuring retention.",
       "severity": null,
       "fix": null
     },
@@ -501,7 +493,7 @@
       "claim": "Details changes saved is documented as change activity in General Settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/glint/setup/activity-audit-log",
-      "quote": "| Details changes saved | Change activity in General Settings or Advanced Configuration: Details. |",
+      "quote": "Details changes saved | Change activity in General Settings or Advanced Configuration: Details.",
       "severity": null,
       "fix": null
     },
@@ -509,10 +501,10 @@
       "n": 44,
       "where": "Open questions: audit event",
       "type": "absence",
-      "claim": "An event specifically identifying Data retention policy changes remains unspecified in the cited audit documentation.",
+      "claim": "The documentation checked does not identify which event specifically denotes a Data retention policy configuration change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Glint\" \"retention policy\" \"audit\". Read Activity Audit Log and Purview's complete Viva Glint activities table; generic settings and DSR events are listed, but none specifically identifies this retention-period control.",
+      "quote": "Searched: \"Glint\" \"retention\" \"changed\" \"audit\"; \"Viva Glint\" \"retention\" \"policy\" \"audit\" \"changed\". Read Activity Audit Log, Purview Viva Glint activity excerpts and Graph vivaGlintDataRetention; none specifically maps a retention-policy configuration change.",
       "severity": null,
       "fix": null
     },
@@ -520,40 +512,40 @@
       "n": 45,
       "where": "Open questions: deletion schedule",
       "type": "absence",
-      "claim": "Microsoft does not state a precise deletion schedule after ordinary survey data reaches its retention period.",
+      "claim": "Microsoft has not stated a precise deletion schedule after a cycle passes its retention period.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Glint\" \"retention policy\" \"schedule\". Read General Settings and Data residency excerpts; only historical imports have the timing 'shortly after the import finishes'.",
+      "quote": "Searched: site:learn.microsoft.com \"Glint\" \"retention\" \"schedule\". Read General Settings in full and Data residency retention excerpt; they state deletion when the period is met and shortly after historical imports, but give no precise cycle-deletion schedule.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Open questions: GCC",
+      "where": "Open questions: GCC availability",
       "type": "absence",
-      "claim": "The Viva Glint GCC feature-availability page does not name this retention control.",
+      "claim": "The GCC feature availability page does not name the Data retention policy control.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: the complete Viva Glint GCC feature-availability page for retention and Data retention policy. Its table covers core surveys, administration, reporting, users and integrations but does not name this control.",
+      "quote": "Searched: Viva Glint data retention policy GCC supported environments. Read Feature availability for Microsoft Viva Glint in Microsoft 365 Government Community Cloud (GCC) in full; its feature table and remaining sections do not name the retention control.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "rationale: impact",
-      "type": "behaviour",
-      "claim": "Employees see no change from the retention control.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Viva Glint\" \"retention\" \"employees\" notification. Read General Settings, Communications setup and Data residency excerpts; none states that employees see no change.",
-      "severity": "minor",
-      "fix": "Remove 'and employees see no change' from the impact rationale; retain the statements that Service Admins configure retention and leaders can notice the loss of older reporting data."
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "default",
+      "claim": "The Service Admin User Role is selected by default when adding a support user in Viva Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/add-external-user",
+      "quote": "The **Service Admin User Role** is selected by default. Work with your partner to assign the appropriate role for their responsibilities.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T14:13:46.774Z",
+    "at": "2026-12-07T20:10:39.601Z",
     "summary": {
-      "links": 6,
+      "links": 7,
       "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 0,
@@ -579,6 +571,11 @@
       },
       {
         "url": "https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/add-external-user",
         "ok": true,
         "status": 200
       },
@@ -637,6 +634,12 @@
     {
       "date": "2026-11-24",
       "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
+      "status": "held",
       "version": 2,
       "model": "gpt-6.1-sol"
     }

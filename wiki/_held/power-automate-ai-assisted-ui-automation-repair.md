@@ -88,18 +88,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 46 statements contradicted, 3 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-11-24"
+  status: "held"
+  date: "2026-12-07"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 46
-  confirmed: 46
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  confirmed: 42
+  unconfirmed: 3
+  contradicted: 1
+  attempts: 1
   hash: "51416a32b9051eabeb127b2f2aee8aa6"
 ---
 
@@ -184,4 +186,13 @@ For Copilot feedback, the desktop Copilot page names a "Copilot feedback" tenant
 risk: Low. The repair runs in the maker's design session, needs a person to capture and accept each selector, and needs the shared Copilot in Power Automate setting; the repair article does not specify its initial state.
 cost: Low. The preview is documented as available for organization premium accounts at no extra cost, so the known cost is maker time. Pricing for general availability is not yet published.
 impact: Low. It affects makers who build UI and browser automation in desktop flows, not end users or flow consumers.
+-->
+
+<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Why it matters / default: The broader Copilot in Power Automate overview says Copilot is on by default. | Found: Searched: "Power Automate" "Copilot" "on by default"; "power-automate/copilot-overview" "disable". Read the complete current Copilot in Power Automate overview through Learn fetch and web fetch; neither returned any statement of its default. | Fix: Remove ', the broader Copilot in Power Automate overview says Copilot is on by default, but describes tenant-level rather than environment-level controls' and end the preceding statement as 'The repair article does not specify the initial state of its required setting.'
+- [unsupported, blocker] Why it matters; Governance controls: scope disagreement / applicability: The Copilot in Power Automate overview describes disabling Copilot through tenant-level rather than environment-level controls. | Found: Searched: "power-automate/copilot-overview" "disable"; "Power Automate" "Copilot" "environment-level support". Opened Copilot in Power Automate twice; its current text has no enable-or-disable section or tenant-level configuration guidance. | Fix: Remove the overview's claimed tenant-level scope from Why it matters. Replace the Governance controls paragraph beginning 'The pages disagree on scope' with 'The Copilot hub page says settings can be configured at the environment level, with most also configurable through environment groups.' Keep the existing Copilot hub citation.
+- [contradicted, blocker] Governance controls: scope disagreement / absence: Environment-level support for disabling Copilot is unavailable, according to the Power Automate overview. | Found: You can configure settings at the environment level, with most settings also configurable through environment groups and rules. When you select a setting, a panel opens where you can select your environment or group, select Edit setting, and configure the control. | Fix: Remove the assertion that environment-level support is unavailable and the assertion that the current pages disagree. Use 'The Copilot hub page says settings can be configured at the environment level, with most also configurable through environment groups.' with the existing Copilot hub citation. | Source: https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings
+- [unsupported, blocker] Governance controls: runtime repair and cross-geo / applicability: In regions without local GPU capacity, Copilot depends on the cross-geo toggle described in the cited Power Automate overview. | Found: Searched: "Power Automate" "Copilot" "GPU capacity"; "Power Automate" "Copilot" "cross-geo" "tenant" disable. Read the overview and Move data across regions: the overview has no such guidance; the latter names cloud designer Copilot, not this debugging feature. | Fix: Remove 'In regions without local GPU capacity, Copilot depends on the cross-geo data movement toggle described in the Copilot overview.' The current cited overview does not state it, and the general data-movement article does not establish this prerequisite for AI-assisted designer repair.
 -->

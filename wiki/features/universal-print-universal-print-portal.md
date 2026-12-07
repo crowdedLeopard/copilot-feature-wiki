@@ -96,19 +96,23 @@ changes:
     note: "New briefing: QR code secure release moves from the Microsoft 365 Copilot app to the browser-based Universal Print portal."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 93 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected the print-volume pool wording (Student Use Benefit exception), added Microsoft's compliance requirement for overage, limited add-on prices to commercial and government, and reworded the portal switch and personal-device statements."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 93
-  confirmed: 88
-  unconfirmed: 2
-  contradicted: 3
-  attempts: 1
-  hash: "1626393cc8485fc34940bd9d979d3c16"
+  claims: 88
+  confirmed: 87
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "bc4ce2fe9b39a716668cc0b8de6895c1"
 ---
 
 ## What's changing
@@ -129,7 +133,7 @@ The portal cannot be excluded from Conditional Access as a separate application,
 
 **Data exposure**
 - After signing in, the portal shows the user's pending print jobs at the printer. Releasing still needs the work account that sent the job, and Microsoft states that a personal Microsoft account cannot release that work account's jobs.
-- If Conditional Access allows unmanaged devices, users can see and release their jobs from personal phones. Whether that is acceptable is decided by your Conditional Access policies, not by a Universal Print setting.
+- If Conditional Access allows unmanaged devices, users can see and release their jobs from personal phones. Whether that is acceptable is decided by your Conditional Access policies.
 
 **Security & identity**
 - Sign-in uses Microsoft Entra single sign-on. Microsoft says Conditional Access applies through the resources the portal calls, such as Microsoft Graph, not through a separate portal application. Policies that apply to all cloud apps, or that require a compliant or managed device, can block sign-in.
@@ -146,7 +150,7 @@ The portal cannot be excluded from Conditional Access as a separate application,
 
 **Licence.** The QR code secure release page lists "a Universal Print license assigned to the user's work account" as a prerequisite. The Get access to Universal Print page says Universal Print is included with Microsoft 365 Enterprise E3, E5 and F3, Microsoft 365 Business Premium, Windows 10/11 Enterprise E3 and E5, Microsoft 365 A3 and A5, and the listed government plans, or can be bought as Universal Print (standalone). The same page says that "All Universal Print features are included with every eligible license."
 
-**Print volume.** Universal Print counts print jobs, not pages. Each eligible licence adds jobs to a monthly pool shared across the tenant, for example 100 jobs a month for Microsoft 365 E3, E5 and Business Premium, and 5 for F3 and standalone. A job is counted when it is delivered to a printer. The QR code page says jobs that are never released and expire are not counted or charged. If the tenant uses more than its pool, users can keep printing and the administrator of record gets an overage alert. Add-ons are published at $25/mo for 500 jobs and $300/mo for 10,000 jobs, with an annual commitment.
+**Print volume.** Universal Print counts print jobs, not pages. Eligible licences contribute to a monthly pool shared across the tenant, except that licences provided through the Student Use Benefit programme do not contribute additional print jobs. Commercial examples are 100 jobs a month for Microsoft 365 E3, E5 and Business Premium, and 5 for F3 and standalone. A job is counted when it is delivered to a printer. The QR code page says jobs that are never released and expire are not counted or charged. If the tenant uses more than its pool, users can keep printing and the administrator of record gets an overage alert. To remain in compliance, the appropriate number of additional licences or add-ons must be purchased to cover the organisation's ongoing print usage. Commercial and government add-ons are published at $25/mo for 500 jobs and $300/mo for 10,000 jobs, with an annual commitment.
 
 **Portal-specific charges.** Microsoft publishes no separate price or meter for the Universal Print portal at the time of writing (December 2026).
 
@@ -190,7 +194,7 @@ The portal cannot be excluded from Conditional Access as a separate application,
 </tbody>
 </table>
 
-There is no separate on/off switch for the portal. On a printer share, admins control whether jobs are held for release (and so whether the portal has anything to release) and who can print to the share. Microsoft documents the QR code release method as always enabled for every printer registered in Universal Print.
+Microsoft has not documented a separate on/off switch for the portal at the time of writing (December 2026). On a printer share, admins control whether jobs are held for release (and so whether the portal has anything to release) and who can print to the share. Microsoft documents the QR code release method as always enabled for every printer registered in Universal Print.
 
 Universal Print's documentation uses the name "Universal Print portal" for two different things: the user-facing release portal that this briefing covers (`https://aka.ms/upuserportal`), and the management experience in the Azure portal where printer shares are configured. The first row of the table refers to the management experience. The Share printers using Azure Portal page still says users scan the QR code "using the Microsoft 365 mobile app", which disagrees with the newer QR code and portal pages.
 
@@ -209,15 +213,8 @@ cost: Low. Microsoft states all Universal Print features are included with every
 impact: Medium. Users who release held jobs at printers by scanning a QR code notice the change; people printing to shares that print immediately do not.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Data exposure / applicability: Whether personal phones may be used is decided by Conditional Access policies, not by a Universal Print setting. | Found: Searched: 'Universal Print setting block personal unmanaged devices portal device access'; read portal setup, FAQ, QR code prerequisites, tenant-wide settings and Graph printSettings v1.0/beta. They document access-policy requirements but do not rule out every Universal Print setting. | Fix: Remove ', not by a Universal Print setting' from the Data exposure bullet. Microsoft documents that device and browser access policies apply, but the search does not establish that no Universal Print setting can affect access.
-- [contradicted, blocker] Cost and licensing: Print volume / cost: Each eligible licence adds jobs to the monthly tenant pool. | Found: Only paid student licenses contribute print jobs to the pool. Licenses provided through the Student Use Benefit program do not contribute additional print jobs to the pool. | Fix: Replace 'Each eligible licence adds jobs to a monthly pool shared across the tenant' with 'Eligible licences contribute to a monthly pool shared across the tenant, except that licences provided through the Student Use Benefit programme do not contribute additional print jobs.' Keep the existing commercial examples. The exception is documented at https://learn.microsoft.com/universal-print/get-access-to-universal-print. | Source: https://learn.microsoft.com/universal-print/get-access-to-universal-print
-- [contradicted, blocker] Cost and licensing: Print volume / licensing: Users can continue printing beyond the tenant pool, without the sentence retaining Microsoft's compliance requirement. | Found: To remain in compliance, the appropriate number of additional licenses or add-ons must be purchased to cover your organization’s ongoing print usage. | Fix: Keep the continued-printing and alert statements, then add: 'To remain in compliance, the appropriate number of additional licences or add-ons must be purchased to cover the organisation's ongoing print usage.' This qualification is required by https://learn.microsoft.com/universal-print/get-access-to-universal-print. | Source: https://learn.microsoft.com/universal-print/get-access-to-universal-print
-- [unsupported, blocker] Governance controls: opening sentence after table / behaviour: There is no separate on/off switch for the portal. | Found: Searched: 'Universal Print portal tenant disable turn off enable portal setting Microsoft Graph'; read portal setup, tenant-wide settings, Graph printSettings v1.0/beta and printerShare update. None states that a separate portal on/off switch does not exist. | Fix: Replace 'There is no separate on/off switch for the portal.' with 'Microsoft has not documented a separate on/off switch for the portal at the time of writing (December 2026).' The search supports an absence of documentation, not a categorical absence of a control.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Print volume / cost: Microsoft publishes a 500-job add-on price of $25 per month. | Found: 500 jobs | $25/mo | Fix: Narrow the price sentence to 'Commercial and government add-ons are published at $25/mo for 500 jobs and $300/mo for 10,000 jobs, with an annual commitment.' The cited licensing page publishes separate education prices, so these should not appear to be universal prices. | Source: https://learn.microsoft.com/universal-print/get-access-to-universal-print
-- [supported, minor] Cost and licensing: Print volume / cost: Microsoft publishes a 10,000-job add-on price of $300 per month. | Found: 10,000 jobs | $300/mo | Fix: Use the same narrowed sentence: 'Commercial and government add-ons are published at $25/mo for 500 jobs and $300/mo for 10,000 jobs, with an annual commitment.' This limits the published prices to the segments shown at https://learn.microsoft.com/universal-print/get-access-to-universal-print. | Source: https://learn.microsoft.com/universal-print/get-access-to-universal-print
-- [contradicted, minor] Governance guidance; Governance controls / consistency: Some controls or monitoring surfaces named in the governance checklist have no corresponding controls-table row. | Found: Check that proxy and allowlist rules permit ...; Update printer name and location properties ...; Investigate blocked users in Microsoft Entra ID > Monitoring & health > Sign-in logs ... . The table covers job holding, share access, portal-specific CA targeting and a portal switch. | Fix: The Before rollout proxy/allowlist check, At rollout printer-name/location update and After rollout sign-in-log investigation have no corresponding controls-table row. This is a checklist/table coverage mismatch; do not add control rows as part of this correction.
+- [contradicted, minor] Governance guidance; Governance controls table / consistency: The checklist names governance controls not represented by rows in the controls table. | Found: Check that proxy and allowlist rules permit; Deploy a browser to the Android work profile; Update printer name and location properties; Investigate blocked users in Microsoft Entra ID > Monitoring & health > Sign-in logs. | Fix: The checklist's network allowlisting, Android work-profile browser deployment, printer name/location maintenance and sign-in-log inspection have no corresponding controls-table rows. Do not add rows in this correction; the existing holding-jobs and printer-share access review steps do have rows.
 -->
