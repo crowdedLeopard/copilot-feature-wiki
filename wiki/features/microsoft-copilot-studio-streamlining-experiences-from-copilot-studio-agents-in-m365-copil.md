@@ -71,15 +71,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 57
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -181,8 +183,9 @@ cost: Low. The only cost the sources show is admin and communication time; licen
 impact: Medium. People who use Copilot Studio agents inside Microsoft 365 Copilot would notice new formatting, streaming and citations, and makers and support teams would see changed behaviour.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown, although the notes and body give existing Copilot Studio agent billing rules. | Found: Copilot Credits are the common currency across Copilot Studio capabilities. You can get them through pay-as-you-go meters, prepurchase plans, and Copilot Credit prepaid pack subscriptions. | Fix: Set licensing.model to "mixed". Replace licensing.notes with: "Existing Copilot Studio agent licensing includes qualifying authenticated Microsoft 365 Copilot licence-holder usage; other agent usage can consume Copilot Credits. No licensing change specific to this response redesign is published. See Cost and licensing and https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing." | Source: https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing
+- [supported, minor] Risk assessment: Data exposure / behaviour: Citations refer users to the sources behind an answer. | Found: Citations are references to the sources of information used by the agent to generate its responses. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/extensibility/ux-custom-engine-agent to sources for the sentence explaining what citations reference. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/ux-custom-engine-agent
+- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: The licensing model is unknown because no licensing specific to this response redesign has been published. | Found: Copilot Credits are the common currency across Copilot Studio capabilities. You can get them through pay-as-you-go meters, prepurchase plans, and Copilot Credit prepaid pack subscriptions. | Fix: Set licensing.model to "mixed". Replace licensing.notes with: "Existing Copilot Studio licensing includes qualifying authenticated Microsoft 365 Copilot licence-holder usage; other agent usage can consume Copilot Credits. No licensing change specific to this response redesign is published. See Cost and licensing and https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing." The standard treats unknown beside a published product-level licence as a minor understatement. | Source: https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing
 -->

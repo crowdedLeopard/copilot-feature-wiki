@@ -1,0 +1,411 @@
+{
+  "slug": "microsoft-teams-automatic-removal-of-exif-data-from-shared-images",
+  "roadmapId": 542795,
+  "title": "Microsoft Teams: automatic removal of EXIF metadata from images shared in conversations",
+  "status": "verified-with-gaps",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 31,
+    "confirmed": 30,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "The briefing passes: its rollout facts match the roadmap, and independent searches found no documented EXIF-removal control or feature-specific licensing requirement. Microsoft has not documented whether removal happens without a warning; the Targeted Release testing advice also needs a qualification for existing enrollment.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; governance; rationales",
+      "type": "record",
+      "claim": "Microsoft plans for Teams to remove EXIF metadata automatically from images shared in conversations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams will automatically remove hidden metadata (EXIF) from images shared in conversations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing: EXIF definition; Why it matters: photo taken on a phone",
+      "type": "behaviour",
+      "claim": "A camera or phone can write hidden photographic metadata into an image.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-hardware/drivers/stream/mf-capture-metadata",
+      "quote": "Windows Camera pipeline uses the Windows WIC JPEG encoder to consume EXIF metadata obtained from MF_CAPTURE_METADATA_EXIF and muxes this with image pixel data into a JPEG file",
+      "severity": "minor",
+      "fix": "Narrow the parenthetical definition to 'the hidden photo metadata that the roadmap says can include photo location and device details', so it rests on the cited roadmap rather than an uncited account of how cameras write it."
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; Risk assessment; governance; rationales",
+      "type": "record",
+      "claim": "The metadata targeted by the roadmap includes photo location and device details.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This privacy protection helps prevent sensitive information such as photo location and device details from being shared without your knowledge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes EXIF removal as privacy protection against unknowingly sharing sensitive information.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This privacy protection helps prevent sensitive information such as photo location and device details from being shared without your knowledge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; summary; What's changing; Risk assessment; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Desktop is the only platform listed in the roadmap record; web and mobile are not listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-01-30T23:15:49.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-01-30T23:15:49\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The default state is on: removal reaches its intended users automatically without administrator enablement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams will automatically remove hidden metadata (EXIF) from images shared in conversations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included under the Teams product entitlement, with no feature-specific entitlement published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "All supported subscription plans are eligible for access to Teams desktop clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licence or add-on specific to EXIF removal is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams EXIF metadata removal licensing price charge'; read Teams service description in full and Teams Premium licensing search excerpts. No EXIF-removal entitlement was found; the roadmap names none.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Neither the roadmap record nor the Teams service description names a separate charge for EXIF removal.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams EXIF metadata removal licensing price charge'; read the roadmap record and Teams service description, including Available plans, Feature availability and Additional Services. Neither names EXIF removal or a charge for it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: Microsoft Learn does not describe this feature yet",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this EXIF-removal feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams \"EXIF\"' and 'Microsoft Teams automatic removal hidden metadata images conversations EXIF prerequisites notification warning'; read messaging policies and both cited messaging cmdlet references. No feature documentation was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: sharing routes; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not specify whether pasted images, attached image files or images shared from OneDrive and SharePoint are covered.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams will automatically remove hidden metadata (EXIF) from images shared in conversations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: chats and channels",
+      "type": "record",
+      "claim": "The roadmap does not specify whether chats and channels are treated alike.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams will automatically remove hidden metadata (EXIF) from images shared in conversations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: previously posted images; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not specify whether images posted before the change are affected.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams will automatically remove hidden metadata (EXIF) from images shared in conversations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new identity, permission or sign-in behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams will automatically remove hidden metadata (EXIF) from images shared in conversations. This privacy protection helps prevent sensitive information such as photo location and device details from being shared without your knowledge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes no automatic action beyond removal of the metadata itself.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams will automatically remove hidden metadata (EXIF) from images shared in conversations. This privacy protection helps prevent sensitive information such as photo location and device details from being shared without your knowledge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether this removal retains a copy of the original image with its EXIF metadata.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams EXIF removal original retained image retention eDiscovery'; read Learn retention-for-Teams and SharePoint cloud-attachment excerpts. They describe retained copies generally, not whether this feature preserves original EXIF.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].ui and controls[0].api; Scope: Roles and settings; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI or automation control to turn EXIF removal on or off is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams EXIF removal admin UI switch disable preserve metadata' and 'Microsoft Teams remove image metadata EXIF Graph API PowerShell parameter'; read messaging policies and both cited messaging cmdlet references. No EXIF toggle found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note; Governance controls: messaging policy settings",
+      "type": "absence",
+      "claim": "The messaging policy settings listed in Teams admin documentation contain no image-metadata or EXIF setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Teams EXIF removal images admin setting policy PowerShell Set-CsTeamsMessagingPolicy Set-CsTeamsMessagingConfiguration'; read the full Messaging policy settings list in Manage messaging policies in Teams. No metadata or EXIF setting appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note; Governance controls: Set-CsTeamsMessagingPolicy",
+      "type": "absence",
+      "claim": "Set-CsTeamsMessagingPolicy documents no parameter for image metadata or EXIF removal.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: the fetched Set-CsTeamsMessagingPolicy reference for 'EXIF|metadata|image' and every parameter heading. AllowPasteInternetImage permits pasting internet images; DesignerForBackgroundsAndImages permits image generation. Neither controls EXIF.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Governance controls: Set-CsTeamsMessagingConfiguration",
+      "type": "absence",
+      "claim": "Set-CsTeamsMessagingConfiguration documents no parameter for image metadata or EXIF removal.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Teams EXIF removal images admin setting policy PowerShell Set-CsTeamsMessagingPolicy Set-CsTeamsMessagingConfiguration'; read the full Set-CsTeamsMessagingConfiguration syntax and parameter descriptions. No EXIF or metadata-removal parameter appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "Feature-specific prerequisites are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Teams automatic removal hidden metadata images conversations EXIF prerequisites notification warning'; read the roadmap and Teams service description. No EXIF-removal prerequisites were found beyond the documented Teams entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "EXIF removal happens without warning to users.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Teams automatic removal hidden metadata images conversations EXIF prerequisites notification warning'; read roadmap and messaging policies. 'Without your knowledge' describes sensitive information being shared, not whether removal presents a warning.",
+      "severity": "major",
+      "fix": "Remove 'without warning' from the Change & support bullet."
+    },
+    {
+      "n": 31,
+      "where": "Governance guidance: Before rollout, Targeted Release test",
+      "type": "availability",
+      "claim": "A Teams desktop client in Targeted Release can be used to test eligible changes ahead of broader release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365",
+      "quote": "If your organization is using Targeted release for Microsoft 365 services, you can continue to do so until its retirement",
+      "severity": "minor",
+      "fix": "Replace 'Test on a desktop client in the Targeted Release ring: share a photo with known location data in a chat and inspect the copy the recipient downloads.' with 'Test on a desktop client: share a photo with known location data in a chat and inspect the copy the recipient downloads.' Targeted Release is not a universally available testing route: commercial enrollment closed in November 2026, and the supporting release-options page is not cited."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T07:48:36.096Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=542795",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

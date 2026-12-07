@@ -1,0 +1,865 @@
+{
+  "slug": "microsoft-teams-interpreter-in-microsoft-teams-calls",
+  "roadmapId": 526777,
+  "title": "Microsoft Teams: Interpreter real-time speech translation in 1:1 Teams calls",
+  "status": "held",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "1 blocking finding (claim 67)"
+    ]
+  },
+  "counts": {
+    "claims": 67,
+    "confirmed": 66,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: the briefing treats EU Data Boundary coverage as undocumented, although Microsoft publishes a Microsoft 365 customer-data scope that includes sound, with tenant eligibility conditions and transfer exceptions. The calling controls, licensing and roadmap facts are supported, and the briefing correctly discloses the conflicting release-status documentation. The meeting voice-simulation guidance should also disclose disagreements with its cmdlet reference.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "General Availability is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "Targeted Release is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop as its platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Desktop\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing: opening paragraph",
+      "type": "record",
+      "claim": "Interpreter expands functionality previously available in meetings to Teams calls.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This brings the same functionality previously available in meetings to calls, enabling users to speak and listen in up to nine supported languages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing: opening paragraph",
+      "type": "record",
+      "claim": "The roadmap describes speaking and listening in up to nine supported languages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "enabling users to speak and listen in up to nine supported languages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "Users can opt to have Interpreter simulate their personal voice.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "For a more inclusive experience, users can also opt to have Interpreter simulate their personal voice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "availability",
+      "claim": "Real-time speech interpretation is documented for 1:1 Teams-to-Teams VoIP calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Use CsTeamsCallingPolicy to configure Interpreter for supported 1:1 Teams-to-Teams VoIP calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope: Languages",
+      "type": "behaviour",
+      "claim": "The supported languages are Mandarin Chinese, English, French, German, Italian, Japanese, Korean, Portuguese and Spanish.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Interpreter supports the following languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance; rationale: impact",
+      "type": "availability",
+      "claim": "Interpreter is not supported in 1:1 PSTN calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Interpreter isn't supported on the following platforms and clients:\n\n- 1:1 PSTN calls (Public Switched Telephone Network)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Cost and licensing: Meters",
+      "type": "availability",
+      "claim": "Consecutive interpretation is supported in meetings only, not calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Consecutive interpretation is supported in Teams meetings only, not calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Cost and licensing: Meters",
+      "type": "cost",
+      "claim": "The Interpreter page documents Copilot Credits billing for consecutive interpretation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Consecutive interpretation is a usage-based billing experience that consumes Copilot Credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].api; What's changing; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled is the documented command to turn off Interpreter in calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "To turn off Interpreter for your entire organization, use the following script:\n\nSet-CsTeamsCallingPolicy -Identity <policy name> -AIInterpreter Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; summary; controls[0].note; Why it matters",
+      "type": "default",
+      "claim": "Interpreter availability in calls is enabled by default without administrator action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "The -AIInterpreter parameter controls whether your users with a Microsoft Copilot license can use Interpreter during 1:1 VoIP calls in your organization. This parameter is enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].ui; Governance controls",
+      "type": "absence",
+      "claim": "No Teams admin center setting for Interpreter availability in calls is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Interpreter agent calls voice simulation Teams admin center PowerShell AIInterpreter setting'; opened learn.microsoft.com/microsoftteams/interpreter-agent-teams and learn.microsoft.com/microsoftteams/teams-calling-policy; only PowerShell is documented for Interpreter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].scope; controls[0].note; Scope: Configuration",
+      "type": "applicability",
+      "claim": "Calling-policy controls apply to users assigned the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "You can assign a policy directly to users, either individually or at scale through a batch assignment (if supported for the policy type), or to a group that the users are members of (if supported for the policy type).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; What's changing; Risk assessment; Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "The calling-policy reference marks AIInterpreter as unreleased and says enabling or disabling it makes no change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "### -AIInterpreter\n\nThis feature has not been released yet and will have no changes if it is enabled or disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].api; Scope: Configuration",
+      "type": "command",
+      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -VoiceSimulationInInterpreter Disabled is a documented MicrosoftTeams PowerShell operation for the calling-policy voice-simulation control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "### -VoiceSimulationInInterpreter\n\nThis feature has not been released yet and will have no changes if it is enabled or disabled.\n\nEnables the user to use the voice simulation feature while being AI interpreted.\n\nPossible Values:\n\n- Disabled\n- Enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].ui; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No Teams admin center setting for voice simulation in calls is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Interpreter\" \"calls\" \"VoiceSimulationInInterpreter\" \"admin center\"'; opened learn.microsoft.com/microsoftteams/interpreter-agent-teams and learn.microsoft.com/microsoftteams/teams-calling-policy; neither documents this admin UI setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
+      "type": "command",
+      "claim": "The calling-policy reference lists Disabled and Enabled as the possible VoiceSimulationInInterpreter values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "### -VoiceSimulationInInterpreter\n\nEnables the user to use the voice simulation feature while being AI interpreted.\n\nPossible Values:\n\n- Disabled\n- Enabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; Governance controls",
+      "type": "default",
+      "claim": "The calling-policy reference gives VoiceSimulationInInterpreter a default of Disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "### -VoiceSimulationInInterpreter\n\n| Type: | String |\n| --- | --- |\n| Default value: | Disabled |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The calling-policy reference marks VoiceSimulationInInterpreter as unreleased and says enabling or disabling it makes no change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "### -VoiceSimulationInInterpreter\n\nThis feature has not been released yet and will have no changes if it is enabled or disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center licence-assignment path is Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page.\n2. Select a product.\n3. On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a product licence to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\n\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "Assigning licences requires at least a License or User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Interpreter is included as part of the Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Interpreter agent is available as part of the Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope: Users",
+      "type": "licensing",
+      "claim": "Users accessing Interpreter in calls need an eligible Microsoft 365 base licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "The following list contains the prerequisites for users to access Interpreter in Teams meetings and Teams calls (VoIP only). Users must meet all the following requirements:\n\n- An eligible Microsoft 365 base license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope: Users",
+      "type": "licensing",
+      "claim": "Users accessing Interpreter in calls need an eligible Microsoft Teams licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "An eligible Microsoft Teams license.\n    - Teams licenses might be included in your Microsoft 365 subscription, or you might need to purchase a separate Teams license if you have Microsoft 365 (no Teams) licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "summary; controls[2].governs; Cost and licensing; Scope; Governance guidance",
+      "type": "licensing",
+      "claim": "Microsoft Copilot licensing is a prerequisite for users to use Interpreter in 1:1 VoIP calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "The -AIInterpreter parameter controls whether your users with a Microsoft Copilot license can use Interpreter during 1:1 VoIP calls in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing: Allowance; rationale: cost",
+      "type": "licensing",
+      "claim": "A Microsoft Copilot licence includes 20 hours of interpretation per user per month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "20 hours of interpretation is included per user per month with a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing: Allowance",
+      "type": "licensing",
+      "claim": "Access beyond the included interpretation hours is subject to available capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Access beyond the hours included is subject to available capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "cost",
+      "claim": "The existing simultaneous-interpretation licensing and billing model remains unchanged for calls and meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "The existing licensing and billing model for simultaneous interpretation remains unchanged for both calls and meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The change adds an included capability for existing Microsoft Copilot licence holders, supporting a cost rating of none.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Interpreter agent is available as part of the Microsoft Copilot license.\n\nThe existing licensing and billing model for simultaneous interpretation remains unchanged for both calls and meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "Participants can choose a simulated voice or preset automated voices Ava, Andrew or Fable Turbo.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "participants can choose to have Interpreter simulate their own voice when translating to others or select one of the following preset automated voices: Ava (female), Andrew (male), Fable Turbo (neutral).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing: release notes",
+      "type": "date",
+      "claim": "The Teams admin release notes list Interpreter in Microsoft Teams calls under January 28, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "## January 28, 2026\n\n- Interpreter in Microsoft Teams calls: Interpreter, now available in Teams meetings, is expanding to Teams calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "Learn's general simultaneous-interpretation client list includes Teams desktop on Windows and Mac.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "## Supported platforms and clients (simultaneous interpretation)\n\n### Supported\n\nInterpreter is supported on the following platforms and clients:\n\n- 1:1 Teams-to-Teams VoIP calls\n- Teams desktop (Windows and Mac)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Scope: Platforms",
+      "type": "availability",
+      "claim": "Learn's general simultaneous-interpretation client list includes Teams mobile on iOS and Android without a separate calls list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "## Supported platforms and clients (simultaneous interpretation)\n\n- Teams mobile (iOS and Android)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing; Scope: Platforms",
+      "type": "availability",
+      "claim": "Learn's general simultaneous-interpretation client list includes Teams web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Teams web (Chrome, Microsoft Edge, Safari, and Firefox)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing; Scope: Platforms",
+      "type": "availability",
+      "claim": "Learn's general simultaneous-interpretation client list includes VDI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Virtual Desktop Infrastructure (VDI)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing: documentation disagreement",
+      "type": "date",
+      "claim": "The calling-policy cmdlet reference was updated in October 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "<meta name=\"updated_at\" content=\"2026-10-15T17:39:00Z\" />",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "Learn requires PowerShell for organisation-wide Interpreter management and documents no Teams admin center switch for calls or meetings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Interpreter agent calls voice simulation Teams admin center PowerShell AIInterpreter setting'; opened learn.microsoft.com/microsoftteams/interpreter-agent-teams, which says 'You must use PowerShell to manage Interpreter for your entire organization.'",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Interpreter uses Azure Cognitive Services for speech recognition, machine translation and text-to-speech.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Interpreter performs real-time speech-to-speech (STS) translation using Azure Cognitive Services, supporting multi-speaker, mixed-language conversations in Teams meetings.\n\n1. Speech Recognition (ST)\n2. Machine translation (MT)\n3. Text-to-speech (TTS)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The documented architecture sends meeting audio through a bot for cloud processing and returns translations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "A bot transmits meeting audio for cloud-based processing and returns translations instantly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Voice samples used for voice simulation are not stored.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "When your users allow Interpreter to simulate their voice, their voice sample isn't stored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft says voice simulation does not store biometric data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Voice samples or biometric data are never stored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The Interpreter page does not separately describe the call-audio processing mechanism.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Interpreter calls audio processing region EU Data Boundary voice data'; opened learn.microsoft.com/microsoftteams/interpreter-agent-teams; its architecture describes meeting audio, with no separate call-audio mechanism.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Data exposure; Open questions: last bullet",
+      "type": "absence",
+      "claim": "The Interpreter admin page does not identify a specific geographic processing location for call audio.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Interpreter calls audio processing region EU Data Boundary voice data'; opened learn.microsoft.com/microsoftteams/interpreter-agent-teams and learn.microsoft.com/microsoft-365/enterprise/m365-dr-eu-data-boundary; no specific Interpreter call-processing region was given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "command",
+      "claim": "For meetings, Set-CsTeamsMeetingPolicy -VoiceSimulationInInterpreter VoiceSimulationDisabled hides the voice-simulation option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "VoiceSimulationDisabled: Hides the Simulate my voice option in Interpreter settings so users can't select voice simulation.",
+      "severity": "minor",
+      "fix": "After the meeting-policy value comparison, add: 'The Set-CsTeamsMeetingPolicy reference lists only Disabled and Enabled as possible values, unlike the Interpreter admin page, which also documents VoiceSimulationDisabled.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy in sources. Do not remove the command supported by the Interpreter admin page."
+    },
+    {
+      "n": 52,
+      "where": "Governance controls: meeting-policy default",
+      "type": "default",
+      "claim": "The Interpreter admin page gives Enabled as the meeting-policy voice-simulation default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "By default, this parameter is set to enabled.",
+      "severity": "minor",
+      "fix": "After the meeting-policy default comparison, add: 'The Set-CsTeamsMeetingPolicy reference instead lists Disabled as the default, so the two Microsoft pages disagree on the meeting-policy default.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy in sources."
+    },
+    {
+      "n": 53,
+      "where": "Why it matters; Governance guidance: Before rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Interpreter in meetings is governed by Set-CsTeamsMeetingPolicy -AIInterpreter separately from the calling-policy control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "| Teams meetings | CsTeamsMeetingPolicy |\n| 1:1 Teams VoIP calls | CsTeamsCallingPolicy |\n\nSet-CsTeamsMeetingPolicy -Identity <policy name> -AIInterpreter Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "Interpreter is not supported in Teams events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Interpreter isn't supported on the following platforms and clients:\n\n- Teams events",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "Interpreter is not supported in Microsoft Teams free.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "Interpreter isn't supported on the following platforms and clients:\n\n- Microsoft Teams free",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Scope: Configuration; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Calling policies include an automatically created Global (Org-wide default) policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "You can use the global (Org-wide default) policy that's created automatically or create and assign custom policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Scope: Configuration; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Custom calling policies can be assigned to individual users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "You can assign a policy directly to users, either individually or at scale through a batch assignment (if supported for the policy type)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Scope: Configuration",
+      "type": "applicability",
+      "claim": "Calling-policy assignment can use groups where the policy type supports it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "or to a group that the users are members of (if supported for the policy type).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: Allowance",
+      "type": "licensing",
+      "claim": "The included 20-hour allowance is not described as an unconditional hard stop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+      "quote": "20 hours of interpretation is included per user per month with a Microsoft Copilot license. Access beyond the hours included is subject to available capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing: Allowance",
+      "type": "absence",
+      "claim": "Learn does not describe the user experience when interpretation capacity beyond the included hours is unavailable.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Interpreter simultaneous interpretation 20 hours capacity unavailable limit calls'; opened learn.microsoft.com/microsoftteams/interpreter-agent-teams; it makes access subject to available capacity but gives no unavailable-capacity user experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The documented Interpreter capability produces translated speech and no other autonomous actions are documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Interpreter agent actions capabilities speech translation audio bot'; opened learn.microsoft.com/microsoftteams/interpreter-agent-teams; it describes speech translation and voice simulation, not other autonomous actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Open questions: other party's licence",
+      "type": "absence",
+      "claim": "The call-specific documentation does not explicitly distinguish the other party's licence requirement from that of the user turning on Interpreter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Interpreter Teams calls other participant license hear interpretation external federated guest group calls'; opened learn.microsoft.com/microsoftteams/interpreter-agent-teams; prerequisites cover users accessing Interpreter but do not distinguish the two parties in a call.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Open questions: external calls",
+      "type": "absence",
+      "claim": "Interpreter documentation does not explicitly address federated-user 1:1 calls.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Interpreter Teams calls other participant license hear interpretation external federated guest group calls'; opened learn.microsoft.com/microsoftteams/interpreter-agent-teams; its supported calls list says 1:1 Teams-to-Teams VoIP without a federated-user qualification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Open questions: guest calls",
+      "type": "absence",
+      "claim": "Interpreter documentation does not explicitly address guest-user calls.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Interpreter Teams calls other participant license hear interpretation external federated guest group calls'; opened learn.microsoft.com/microsoftteams/interpreter-agent-teams; no guest-user call eligibility is specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Open questions: group calls",
+      "type": "absence",
+      "claim": "Learn lists 1:1 Teams-to-Teams VoIP calls without documenting Interpreter support for group calls.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Interpreter Teams calls other participant license hear interpretation external federated guest group calls'; opened learn.microsoft.com/microsoftteams/interpreter-agent-teams; it lists 1:1 Teams-to-Teams VoIP calls but no group-call support.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Open questions: hiding voice simulation in calls",
+      "type": "absence",
+      "claim": "The calling-policy documentation does not provide a separate value to hide the voice-simulation option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Interpreter\" \"calls\" \"VoiceSimulationInInterpreter\" \"admin center\"'; opened learn.microsoft.com/microsoftteams/interpreter-agent-teams and learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy; no call-specific hide-option value is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Open questions: last bullet",
+      "type": "absence",
+      "claim": "Learn does not say whether Interpreter call audio falls under the EU Data Boundary.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-eu-data-boundary",
+      "quote": "Microsoft 365 customers with a sign-up location in a country or region in the EU or EFTA are in scope for the EU Data Boundary.\n\nCustomer Data — All data, including text, sound, video, image files, and software",
+      "severity": "blocker",
+      "fix": "Narrow the last Open questions bullet to: 'Where is call audio processed for interpretation? The Interpreter admin page does not specify a processing region.' Remove the assertion that Learn says nothing about EU Data Boundary applicability: Microsoft publishes the general Microsoft 365 customer-data scope, excluding Multi-Geo customers and allowing documented transfer exceptions, at https://learn.microsoft.com/microsoft-365/enterprise/m365-dr-eu-data-boundary."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T07:48:37.010Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=526777",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/teams-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can use Interpreter in 1:1 Teams VoIP calls",
+        "docs": "https://learn.microsoft.com/microsoftteams/interpreter-agent-teams",
+        "reachable": true,
+        "token": "Set-CsTeamsCallingPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users can use voice simulation when interpreted in calls",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsCallingPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users hold the Microsoft Copilot licence that Interpreter in calls requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which users hold the Microsoft Copilot licence that Interpreter in calls requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -43,8 +43,14 @@ sources:
   - title: "Work with search folders by using EWS in Exchange"
     url: "https://learn.microsoft.com/exchange/client-developer/exchange-web-services/how-to-work-with-search-folders-by-using-ews-in-exchange"
     kind: "learn"
+  - title: "Release notes for Outlook for Windows (new)"
+    url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-new"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 549287"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=549287"
+    kind: "roadmap"
+  - title: "Microsoft 365 Roadmap item 549286"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=549286"
     kind: "roadmap"
 videos: []
 related: ["outlook-instantly-find-rules-quick-steps-and-more-by-name","outlook-sort-your-subfolders-from-a-to-z","outlook-choose-to-show-unread-or-total-count-for-each-folder"]
@@ -77,24 +83,28 @@ changes:
     note: "New briefing for the GCC, GCC High and DoD roadmap item, with the SearchFoldersEnabled mailbox policy control and how to assign it."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 43 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected the statement that Microsoft Learn does not describe this change: the new Outlook release notes for January 23, 2026 document new search folder options, including scoping to specific folders. Added roadmap item 549286 as a source."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 42
+  claims: 44
+  confirmed: 44
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "e322f4b73de977e1706443eae5275d33"
+  contradicted: 0
+  attempts: 0
+  hash: "abdf4ca3737464363f03c43af85b5918"
 ---
 
 ## What's changing
 
-Search folders in the new Outlook for Windows and Outlook on the web move into the Settings experience, and users get more kinds of search folder to choose from. The roadmap item names mail with attachments, old mail and large mail "and more", and says users will also be able to limit a search folder to specific folders. Microsoft Learn does not describe this change yet, so what follows about its behaviour is the roadmap's description.
+Search folders in the new Outlook for Windows and Outlook on the web move into the Settings experience, and users get more kinds of search folder to choose from. The roadmap item names mail with attachments, old mail and large mail "and more", and says users will also be able to limit a search folder to specific folders. Microsoft Learn release notes for January 23, 2026 document new search-folder options, including scoping to specific folders; the Settings move and named types are described in the roadmap item.
 
 A search folder is not a copy of mail. Exchange's developer documentation describes it as a persistent "always-on" search in a user's mailbox that holds a "virtual" copy of the items in its search scope that match its criteria. The new types are new saved searches over the same mailbox.
 
@@ -185,10 +195,9 @@ cost: Low. Search folders come with the Outlook licence users already need, and 
 impact: Medium. Users who rely on search folders in new Outlook for Windows or Outlook on the web find them managed from Settings and gain new types; other users notice little.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: first paragraph / absence: Microsoft Learn does not describe this change yet. | Found: January 23, 2026 - **Search folders:** Added new options, including scoping to specific folders. | Fix: Replace the sentence with: 'Microsoft Learn release notes for January 23, 2026 document new search-folder options, including scoping to specific folders; the Settings move and named types are described in the roadmap item.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: final paragraph / record: Roadmap item 549286 describes the same search-folder change. | Found: 549286: "Outlook: New search folder types"; "Search Folders are being moved to the Settings experience in the new Outlook for Web and Windows" | Fix: Add 'Microsoft 365 Roadmap item 549286' at https://www.microsoft.com/microsoft-365/roadmap?id=549286 to sources to support the Worldwide comparison.
+- [supported, minor] title; summary; front matter: clouds; What's changing; Scope / availability: The item covers GCC, GCC High and DoD, with new Outlook for Windows and the web presented together. | Found: "clouds": ["GCC", "GCC High", "DoD"]; "platforms": ["Desktop", "Web"] | Fix: Keep the record's clouds and platforms, but qualify the summary to say 'The roadmap lists new search folder options for GCC, GCC High and DoD; Microsoft's government release notes currently scope new Outlook for Windows to GCC. Search Folders remain visible unless a mailbox policy hides them.' Add in Scope: 'The roadmap lists Desktop and Web for GCC, GCC High and DoD. Microsoft's government release notes currently scope new Outlook for Windows to GCC and say GCC-High and DoD labels may describe Outlook on the web.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc, which states that qualification.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Exchange admin center policy-assignment path is Recipients > Mailboxes > mailbox > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy. | Found: go to Recipients > Mailboxes ... In the Details flyout that opens, select Manage email apps settings under Email apps & mobile devices ... In the Manage settings for email apps flyout ... Outlook web app mailbox policy box. | Fix: Include the omitted page and flyout headings in controls[1].ui.path and its rendered row: 'Recipients > Mailboxes > Manage mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Manage settings for email apps > Outlook web app mailbox policy'. These are the headings in https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy; the existing selectable steps are correct. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy
 -->

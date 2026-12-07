@@ -1,0 +1,960 @@
+{
+  "slug": "outlook-new-third-party-enriched-properties-available-for-customizing-profile-cards",
+  "roadmapId": 503111,
+  "title": "Outlook: show HR properties such as cost center, division and employee type on profile cards",
+  "status": "held",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "2 blocking findings (claims 62, 65)"
+    ]
+  },
+  "counts": {
+    "claims": 69,
+    "confirmed": 64,
+    "unconfirmed": 2,
+    "contradicted": 3,
+    "blocker": 2,
+    "major": 2,
+    "minor": 3
+  },
+  "summary": "Hold: source precedence changes which value applications return, not what profile data is held, so it must not be presented as a data-removal control. The attribute reference also documents a mapping to the profile's role field, contrary to the stated absence. The documented visibility switch, default, licensing prerequisites and automation calls otherwise check out.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms and products; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Outlook and the Web platform only.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"], \"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record has no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap describes adding new HR properties ingested from external sources such as HR systems.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers can now customize their M365 profile cards by adding new properties such as Cost Center, Role, Employee Type, Employee ID and Division.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Open questions: Contact Information",
+      "type": "record",
+      "claim": "The roadmap says the properties show in Contact Information and can be ingested from HR systems.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "These properties will show in the Contact Information section and can be ingested from external sources like HR systems",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; controls[0].note; Risk assessment",
+      "type": "behaviour",
+      "claim": "Admins can individually show or hide Division, Role, Employee number, Employee type and Cost center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "Admins can choose to show or hide certain properties on the profile cards. ... Division; Role; Employee number; Employee type; Cost center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing: other optional properties",
+      "type": "behaviour",
+      "claim": "The optional-property list also includes User principal name, Alias, Fax and address fields.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "User principal name; Alias; Fax; Street address; State; Postal code",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; summary; Why it matters; controls[0].note; rationales",
+      "type": "default",
+      "claim": "The five properties remain hidden until an admin enables them, supporting admin-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "They're hidden by default, but admins can configure their visibility by navigating to Settings > Org settings > People settings > Profile card > Contact info",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].ui; Governance controls: row 1; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The visibility path is Microsoft 365 admin center > Settings > Org settings > Services > People settings > Profile card > Contact info.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "Settings > Org settings > People settings > Profile card > Contact info. People-settings page: On the Org settings page, find the Services tab ... Select People settings from the list of services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: visibility path",
+      "type": "admin-path",
+      "claim": "The prose gives Settings > Org settings > People settings > Profile card > Contact info.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/people-settings-in-microsoft-365-admin-center",
+      "quote": "On the Org settings page, find the Services tab (the list of service-specific settings). Select People settings from the list of services.",
+      "severity": "minor",
+      "fix": "Use the same full path as the table: Settings > Org settings > Services > People settings > Profile card > Contact info. The cited people-settings page supplies Services; the profile-card page supplies the last steps."
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "date",
+      "claim": "Visibility changes can take up to 24 hours to appear on profile cards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "After an admin changes the visibility of these properties, it can take up to 24 hours for changes to be reflected on profile cards.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: data sources",
+      "type": "behaviour",
+      "claim": "Profile-card properties map to the Microsoft 365 profile and can be populated from Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "Properties in profile cards map to attributes in the Microsoft 365 profile resource and can be populated from various sources, including: Microsoft Entra ID",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: data sources; Scope: prerequisites",
+      "type": "behaviour",
+      "claim": "Organizational data in Microsoft 365 can populate profile-card properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "Properties in profile cards map to attributes in the Microsoft 365 profile resource and can be populated from various sources, including: ... Organizational data in Microsoft 365",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: data sources; summary; Scope: prerequisites",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Copilot connectors for people data can populate profile-card properties from external systems.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
+      "quote": "enable you to ingest people data and knowledge from your source systems (for example human resources, talent management, or other people systems) into Microsoft Graph.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: data sources",
+      "type": "behaviour",
+      "claim": "User-provided details are another documented source of profile-card properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "Properties in profile cards map to attributes in the Microsoft 365 profile resource and can be populated from various sources, including: ... User-provided details",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Open questions: attribute mapping",
+      "type": "behaviour",
+      "claim": "Microsoft_CostCenter maps to a Microsoft 365 user-profile costcenter field.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/orgdata-attributes",
+      "quote": "Microsoft_CostCenter | positions-> positionDetail ->company->costcenter",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Open questions: attribute mapping",
+      "type": "behaviour",
+      "claim": "Microsoft_Division maps to a Microsoft 365 user-profile division field.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/orgdata-attributes",
+      "quote": "Microsoft_Division | positions-> positionDetail ->company->division",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Open questions: attribute mapping",
+      "type": "behaviour",
+      "claim": "Microsoft_EmploymentType maps to a Microsoft 365 user-profile EmployeeType field.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/orgdata-attributes",
+      "quote": "Microsoft_EmploymentType | positions->positionDetail->EmployeeType",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Open questions: attribute mapping",
+      "type": "behaviour",
+      "claim": "Microsoft_EmployeeID maps to a Microsoft 365 user-profile employeeid field.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/orgdata-attributes",
+      "quote": "Microsoft_EmployeeID | positions->positionDetail->employeeid",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Open questions: Profile tab",
+      "type": "behaviour",
+      "claim": "Learn says enabled optional properties appear in the Profile tab, unlike the roadmap's Contact Information wording.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "When enabled, these properties appear in the Profile tab of the profile cards",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope: users; rationale: impact",
+      "type": "availability",
+      "claim": "Learn lists Outlook Web, Outlook for Windows, Teams, Microsoft Copilot app and People Companion app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "in Outlook Web, Outlook for Windows, Teams, Microsoft Copilot app and People Companion app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment: Data exposure; summary; rationale: risk",
+      "type": "behaviour",
+      "claim": "Enabled properties are visible on users' own cards and when colleagues view their cards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "They're visible to users viewing their own profile and when viewing the profiles of others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note; Why it matters; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Hiding a property removes it from cards but does not delete the underlying Microsoft 365 profile data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "Hiding a property removes it from profile cards but doesn't delete the underlying data from Microsoft 365 profiles",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Hiding a property does not stop it appearing in other Microsoft 365 experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "or stop the property from appearing in other Microsoft 365 experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft directs admins to remove data from the source system to permanently delete it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "To permanently delete the data, admins need to remove it from the source system.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "licensing.notes; controls[0].note; Risk assessment; Scope; Governance controls; rationale: risk",
+      "type": "role",
+      "claim": "Global Administrator or People Administrator can configure the profile-card settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "You must be a Global Administrator or a People Administrator to do the tasks in this article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Global Readers can view People settings read-only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/people-settings-in-microsoft-365-admin-center",
+      "quote": "Global Readers can view these settings (read-only).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].note; Risk assessment: Change & support",
+      "type": "default",
+      "claim": "By default Entra data takes precedence over Organizational Data Service when both supply a value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/organizational-data",
+      "quote": "In the Microsoft 365 User Profile, by default, Microsoft Entra data takes precedence over Microsoft 365 Organizational Data Service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].ui; Governance controls: row 3",
+      "type": "admin-path",
+      "claim": "Precedence is configured at Settings > Viva > Data management > Microsoft 365 Organizational Data Service > Settings > Data prioritization > Edit data prioritization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+      "quote": "On the left, select Settings. Under Data prioritization, select Edit data prioritization. ... Use the arrows in the table to re-order the list of connectors",
+      "severity": "minor",
+      "fix": "Keep the path, whose first steps are documented in the already cited get-started page. Add to the row note: 'In the opened table, use the arrows to reorder sources.' This completes the route to the deciding control documented at https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence."
+    },
+    {
+      "n": 33,
+      "where": "controls[2].api and note; Governance controls: row 3",
+      "type": "command",
+      "claim": "PATCH /v1.0/admin/people/profilePropertySettings/{profilePropertySettingId} sets precedence through prioritizedSourceUrls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/profilepropertysetting-update",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/admin/people/profilePropertySettings/00000000-0000-0000-0000-000000000001; prioritizedSourceUrls: A collection of prioritized profile source URLs ordered by data precedence within an organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls: role for Graph precedence",
+      "type": "role",
+      "claim": "People Administrator is the least privileged role for the delegated Graph precedence update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/profilepropertysetting-update",
+      "quote": "For delegated access using work or school accounts ... People Administrator is the least privileged role supported for this operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls: role for UI precedence",
+      "type": "role",
+      "claim": "The Organizational Data Service precedence guide applies to Microsoft 365 Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+      "quote": "Applies to: Microsoft 365 Global Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[3].ui; Governance controls: row 4",
+      "type": "admin-path",
+      "claim": "A people connector is deleted at Microsoft 365 admin center > Copilot > Connectors > Your Connections > connector > Delete.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/peopleconnectors",
+      "quote": "On the Your Connections tab, select the connector you want to delete. Select the Delete option. Get-started page: On the left, under Copilot, select Connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3].api; Governance controls: row 4",
+      "type": "command",
+      "claim": "DELETE /v1.0/external/connections/{connectionsId} deletes the people connector's external connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete",
+      "quote": "Deletes an externalConnection object. DELETE https://graph.microsoft.com/v1.0/external/connections/contosohr",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[3].note; Governance controls: row 4",
+      "type": "behaviour",
+      "claim": "Connector deletion removes the connector from all instances but can take time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/peopleconnectors",
+      "quote": "If a connector is deleted, it's removed from all instances, but delays can be expected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "People data provided through a Copilot connector is visible to all tenant users by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/peopleconnectors",
+      "quote": "By default, people data provided via a Copilot connector is visible to all users in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Each user's people-connector attributes are stored in that user's Exchange Online mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/peopleconnectors",
+      "quote": "each user's data attributes are scoped to their Microsoft 365 user profile and stored in the user's Exchange Online mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Copilot connectors for people data comply with Microsoft Purview Information Barriers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/peopleconnectors",
+      "quote": "Microsoft 365 Copilot connectors for people data comply with information barriers (IB) ... Microsoft Purview Information Barriers restrict communication and collaboration",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The people-connectors page names Global Administrator and Copilot Administrator for connector configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/peopleconnectors",
+      "quote": "Only users with Global Administrator and Copilot Administrator roles can configure people connectors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The connector prerequisites page requires AI administrator for deploying Copilot connectors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "To configure and deploy Copilot connectors, you must be an AI administrator in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Microsoft Graph ignores people-connector accounts without an Exchange Online mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
+      "quote": "Microsoft Graph ignores accounts without an Exchange Online mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "HR data ingested through people connectors is not editable by users on the card.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/peopleconnectors",
+      "quote": "All properties ingested via the people connectors are read-only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Exporting profile-card data lets users identify each property's source ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "Users can learn the source of each property on their profile cards by exporting their profile card data. The export shows source IDs for each property",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft directs users to share the source ID with their admin so the admin can correct organization-managed information at source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "users should find the source ID of the property and share it with their admin. Admins can then update the info in the source system.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.model and notes",
+      "type": "licensing",
+      "claim": "The feature is treated as included in the product's existing licensing, with Exchange Online named for Microsoft 365 Profile's organizational-data consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Licensing requirements vary based on the Microsoft 365 or Viva app that will consume organizational data ... Microsoft 365 Profile | At least one Exchange Online license in the tenant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "The profile-card article's prerequisite section lists admin roles and names no licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+      "quote": "Before you begin: You must be a Global Administrator or a People Administrator to do the tasks in this article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 Profile requires at least one Exchange Online licence in the tenant to consume Organizational Data Service data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Microsoft 365 Profile | At least one Exchange Online license in the tenant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for the profile-card visibility setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 profile card optional properties licensing price meter cost. Opened customize-profile-cards, org-data-service/get-started and copilot/connectors/prerequisites; no visibility-setting meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "Indexing of synced connector data incurs no extra cost for tenants with Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: Indirect costs; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends regular organizational-data refreshes, for example weekly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+      "quote": "we recommend that you upload refreshed organizational data regularly (for example, weekly).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Organizational Data Service guidance advises avoiding uploads of sensitive personal data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+      "quote": "Also avoid uploading sensitive personal data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].api and note; Governance controls: row 2; Why it matters",
+      "type": "command",
+      "claim": "POST /v1.0/admin/people/profileCardProperties exposes supported Entra custom extension attributes using directoryPropertyName and isVisible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "POST https://graph.microsoft.com/v1.0/admin/people/profileCardProperties ... \"directoryPropertyName\": \"CustomAttribute1\", \"isVisible\": true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].note; Governance controls; Why it matters",
+      "type": "behaviour",
+      "claim": "The existing profileCardProperty control supports listed Entra attributes and CustomAttribute1 through CustomAttribute15, not the five new built-in properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/profilecardproperty",
+      "quote": "Allowed values for this field are: UserPrincipalName, Fax, StreetAddress, PostalCode, StateOrProvince, Alias, CustomAttribute1, CustomAttribute2, CustomAttribute3 ... CustomAttribute15.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].api; Governance controls; Open questions: Graph",
+      "type": "absence",
+      "claim": "No Microsoft Graph or PowerShell operation is documented for showing the five new built-in properties as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: profile card Division Role Employee number Employee type Cost center visibility Microsoft Graph PowerShell admin settings. Read profileCardProperty v1.0/beta, add-properties-profilecard and PowerShell excerpts; allowed directoryPropertyName values omit the five new properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[1].ui; Governance controls: row 2",
+      "type": "absence",
+      "claim": "No admin UI is documented for exposing Entra custom extension attributes on profile cards.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: profile card custom extension attributes admin center UI show CustomAttribute1. Opened customize-profile-cards and add-properties-profilecard; found Graph/PowerShell configuration, not an admin UI for extension-attribute display.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Open questions: classic Outlook",
+      "type": "availability",
+      "claim": "The Graph customization article says its customizations do not apply to Win32 apps such as Outlook and Office desktop clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "The profile card properties customizations described in this article don't apply to Win32 applications such as Outlook and Office desktop clients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Why it matters: opening sentence",
+      "type": "behaviour",
+      "claim": "Many organizations have previously displayed cost centre or employee type by copying HR data to Entra extension attributes.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: organizations used profile cards cost center employee type extension attributes history; profile card customization organizations previously extension attributes employee type cost centre. Read add-properties-profilecard: a Cost center example, not evidence of widespread past use.",
+      "severity": "major",
+      "fix": "Replace the opening sentence with: 'Microsoft documents exposing an Entra extension attribute on profile cards with the display name Cost center through the profile card API.' Cite https://learn.microsoft.com/graph/add-properties-profilecard."
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature takes no actions.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: profile card optional properties displays data actions automation. Read customize-profile-cards and the roadmap description; they document display changes but do not state the blanket no-actions assertion.",
+      "severity": "major",
+      "fix": "Replace 'No change: the feature displays profile data and takes no actions' with 'The documented change is the display of additional profile properties.'"
+    },
+    {
+      "n": 62,
+      "where": "Open questions: attribute mapping",
+      "type": "absence",
+      "claim": "The Organizational Data Service attribute reference does not name Role.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/orgdata-attributes",
+      "quote": "Microsoft_JobDiscipline | positions -> positionDetail -> role | FunctionType",
+      "severity": "blocker",
+      "fix": "Remove Role from this absence: replace the first Open questions bullet with 'Which source attribute populates Employee number on the card? The Organizational Data Service reference maps Microsoft_EmployeeID to positions->positionDetail->employeeid, but does not explicitly identify the card label Employee number.' Keep its existing attribute-reference link."
+    },
+    {
+      "n": 63,
+      "where": "Open questions: attribute mapping",
+      "type": "absence",
+      "claim": "The attribute reference does not explicitly name the card label Employee number.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Organizational Data Service Role Employee number Microsoft_JobDiscipline employeeid profile card. Read the complete orgdata-attributes tables: Microsoft_EmployeeID maps to employeeid; no explicit Employee number card label appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The profile-card API can list the tenant's existing profile-card properties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/profilecardproperty",
+      "quote": "List ... Get a collection of profileCardProperty resources for an organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: paragraph after table",
+      "type": "applicability",
+      "claim": "The import and connector rows are controls over what profile data is held at all.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+      "quote": "The data precedence you assign only impacts the returned value in Microsoft 365 services and non-Microsoft services when there are different values for the same attribute from different sources.",
+      "severity": "blocker",
+      "fix": "Replace the paragraph after the table with: 'The profile card switch decides display only. Hiding a property does not delete the data from Microsoft 365 profiles or stop it appearing in other Microsoft 365 experiences. Source precedence changes which value is returned when sources disagree; it does not remove the underlying profile data.' The table has a precedence row, not an import-removal row."
+    },
+    {
+      "n": 66,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist's instruction to list current profile-card properties is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'List the tenant's existing profile card properties with the profile card API'. The table's extension-attribute API is POST /v1.0/admin/people/profileCardProperties, which adds rather than lists properties.",
+      "severity": "minor",
+      "fix": "The Before rollout step for listing existing profile-card properties has no corresponding table row. Remove that checklist step rather than adding an unrequested control row."
+    },
+    {
+      "n": 67,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Global Administrator or Organizational Data Source Administrator can access Organizational Data Service and manage data uploads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+      "quote": "Only Global Administrators and Organizational Data Source Administrators can upload data. ... required administrative permissions (Microsoft 365 Global Administrator or Organizational Data Source Administrator).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Why it matters: custom attributes",
+      "type": "behaviour",
+      "claim": "Microsoft warns that custom profile-card attributes are added for all users and require precautions against exposing sensitive data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/add-properties-profilecard",
+      "quote": "Custom profile card attributes are added for all users in the organization, requiring necessary precautions to prevent accidental exposure of sensitive data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on February 18, 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-18T00:00:38\"",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T07:48:41.434Z",
+    "summary": {
+      "links": 14,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 2,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=503111",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/people-settings-in-microsoft-365-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/peopleconnectors",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/get-started",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/import/orgdata-attributes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/organizational-data",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/profilecardproperty",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/add-properties-profilecard",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/profilepropertysetting-update",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Division, Role, Employee number, Employee type and Cost center show on profile cards",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/customize-profile-cards",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Org settings",
+          "Services",
+          "People settings",
+          "Profile card",
+          "Contact info"
+        ],
+        "missing": [
+          "Services"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which Microsoft Entra ID custom extension attributes show on profile cards",
+        "docs": "https://learn.microsoft.com/graph/add-properties-profilecard",
+        "reachable": true,
+        "token": "/v1.0/admin/people",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which source wins when several supply the same profile property",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Data management",
+          "Microsoft 365 Organizational Data Service",
+          "Settings",
+          "Data prioritization",
+          "Edit data prioritization"
+        ],
+        "missing": [
+          "Viva",
+          "Data management"
+        ]
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which source wins when several supply the same profile property",
+        "docs": "https://learn.microsoft.com/graph/api/profilepropertysetting-update",
+        "reachable": true,
+        "token": "/v1.0/admin/people",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which people data connectors feed HR data into Microsoft 365 profiles",
+        "docs": "https://learn.microsoft.com/graph/peopleconnectors",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "Delete"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which people data connectors feed HR data into Microsoft 365 profiles",
+        "docs": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete",
+        "reachable": true,
+        "token": "/v1.0/external/connections",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -53,7 +53,7 @@ controls:
     scope: "user"
     ui:
       surface: "Teams admin center"
-      path: "Voice > Voice applications policies > policy > Historical agent metrics"
+      path: "Voice > Voice applications policies > policy > Edit > Historical agent metrics"
       docs: "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies"
     api:
       kind: "powershell"
@@ -64,7 +64,7 @@ controls:
     scope: "user"
     ui:
       surface: "Teams admin center"
-      path: "Voice > Voice applications policies > policy > Historical call queue metrics"
+      path: "Voice > Voice applications policies > policy > Edit > Historical call queue metrics"
       docs: "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies"
     api:
       kind: "powershell"
@@ -75,7 +75,7 @@ controls:
     scope: "user"
     ui:
       surface: "Teams admin center"
-      path: "Voice > Voice applications policies > policy > Historical auto attendant metrics"
+      path: "Voice > Voice applications policies > policy > Edit > Historical auto attendant metrics"
       docs: "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies"
     api:
       kind: "powershell"
@@ -96,19 +96,23 @@ changes:
     note: "New briefing: Queues app historical reporting extends to 45 days, with the voice applications policy settings that decide who sees it."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 6 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected: the three voice applications policy paths now include the Edit step, Scope adds that users must be in at least one call queue, and the After rollout step wrongly saying Grant-CsTeamsVoiceApplicationsPolicy tightens policy settings is removed."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 68 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 52
-  unconfirmed: 0
-  contradicted: 6
-  attempts: 1
-  hash: "f95503363725e43f2cc75ed38a6a2950"
+  claims: 68
+  confirmed: 67
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 2
+  hash: "46ccefedb8b590aca22247d327f90690"
 ---
 
 ## What's changing
@@ -149,7 +153,7 @@ The governance point is the agent data. A voice applications policy with **Histo
 
 ## Scope
 
-- **Who sees it:** Teams Premium and Teams Phone licensed, voice-enabled users who are authorised users of at least one call queue or auto attendant and whose voice applications policy grants historical metrics.
+- **Who sees it:** Teams Premium and Teams Phone licensed, voice-enabled users who are authorised users of at least one call queue or auto attendant, whose voice applications policy grants historical metrics, and who are in at least one call queue ([Manage Queues app](https://learn.microsoft.com/microsoftteams/manage-queues-app)).
 - **Clouds:** the roadmap item lists Worldwide (Standard Multi-Tenant).
 - **Platforms:** the roadmap item lists Desktop and Mac. Microsoft Learn states that the Queues app on Teams phones does not support real-time analytics or historical reporting, and that the Queues app is not supported on web clients.
 - **Configuration:** voice applications policies in the Teams admin center or the MicrosoftTeams PowerShell module.
@@ -166,7 +170,6 @@ The governance point is the agent data. A voice applications policy with **Histo
 - Check with one supervisor account that **Analytics** > **Historical** offers the longer range for the queues that user is authorised for.
 
 ### After rollout
-- Reassign or tighten voice applications policies with Grant-CsTeamsVoiceApplicationsPolicy when supervisors change roles.
 - Point authorised users without Teams Premium to the Power BI historical reports, where the policies page lists historical metrics as generally available without it.
 
 ## Governance controls
@@ -176,9 +179,9 @@ The governance point is the agent data. A voice applications policy with **Histo
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which agents' historical metrics an authorised user sees in the Queues app</strong><br><small>User</small><br><small class="controls__note">Values Disabled (default), AuthorizedOnly, All. Queues App access needs Teams Premium.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Voice applications policies › policy › Historical agent metrics <a href="https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsVoiceApplicationsPolicy -Identity &lt;policy name&gt; -HistoricalAgentMetricsPermission AuthorizedOnly</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which call queues' historical metrics an authorised user sees in the Queues app</strong><br><small>User</small><br><small class="controls__note">Values Disabled (default), AuthorizedOnly, All. The Learn policies page lists the parameter as HistoricalQueueMetricsPermission.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Voice applications policies › policy › Historical call queue metrics <a href="https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsVoiceApplicationsPolicy -Identity &lt;policy name&gt; -HistoricalCallQueueMetricsPermission AuthorizedOnly</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which auto attendants' historical metrics an authorised user sees in the Queues app</strong><br><small>User</small><br><small class="controls__note">Values Disabled (default), AuthorizedOnly, All.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Voice applications policies › policy › Historical auto attendant metrics <a href="https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsVoiceApplicationsPolicy -Identity &lt;policy name&gt; -HistoricalAutoAttendantMetricsPermission AuthorizedOnly</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which agents' historical metrics an authorised user sees in the Queues app</strong><br><small>User</small><br><small class="controls__note">Values Disabled (default), AuthorizedOnly, All. Queues App access needs Teams Premium.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Voice applications policies › policy › Edit › Historical agent metrics <a href="https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsVoiceApplicationsPolicy -Identity &lt;policy name&gt; -HistoricalAgentMetricsPermission AuthorizedOnly</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which call queues' historical metrics an authorised user sees in the Queues app</strong><br><small>User</small><br><small class="controls__note">Values Disabled (default), AuthorizedOnly, All. The Learn policies page lists the parameter as HistoricalQueueMetricsPermission.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Voice applications policies › policy › Edit › Historical call queue metrics <a href="https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsVoiceApplicationsPolicy -Identity &lt;policy name&gt; -HistoricalCallQueueMetricsPermission AuthorizedOnly</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which auto attendants' historical metrics an authorised user sees in the Queues app</strong><br><small>User</small><br><small class="controls__note">Values Disabled (default), AuthorizedOnly, All.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Voice applications policies › policy › Edit › Historical auto attendant metrics <a href="https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsVoiceApplicationsPolicy -Identity &lt;policy name&gt; -HistoricalAutoAttendantMetricsPermission AuthorizedOnly</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Length of the Queues app historical reporting window</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for the date range at the time of writing (December 2026); the voice applications policy decides access, not range.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -205,11 +208,5 @@ impact: Low. Only supervisors and queue leads whose voice applications policy gr
 <!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Who sees it / role: The stated access prerequisites allow a licensed, voice-enabled user authorised only for an auto attendant to use the reporting without a call queue assignment. | Found: In order to use Queues app, your users must be in at least one Call queue. | Fix: Add the qualification 'and are in at least one call queue' to Scope's Who sees it sentence, retaining its existing licensing, voice-enablement, authorisation and reporting-policy conditions. Cite https://learn.microsoft.com/microsoftteams/manage-queues-app. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
-- [contradicted, blocker] controls[0].ui; Governance controls table / admin-path: The path to Historical agent metrics is Voice > Voice applications policies > policy > Historical agent metrics. | Found: Select the option to the left of the policy name, and then select Edit. | Fix: Set controls[0].ui.path and the corresponding rendered path to 'Voice > Voice applications policies > policy > Edit > Historical agent metrics'. The cited page requires Edit after selecting the policy. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies
-- [contradicted, blocker] controls[1].ui; Governance controls table / admin-path: The path to Historical call queue metrics is Voice > Voice applications policies > policy > Historical call queue metrics. | Found: Select the option to the left of the policy name, and then select Edit. | Fix: Set controls[1].ui.path and the corresponding rendered path to 'Voice > Voice applications policies > policy > Edit > Historical call queue metrics'. The cited page requires Edit after selecting the policy. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies
-- [contradicted, blocker] controls[2].ui; Governance controls table / admin-path: The path to Historical auto attendant metrics is Voice > Voice applications policies > policy > Historical auto attendant metrics. | Found: Select the option to the left of the policy name, and then select Edit. | Fix: Set controls[2].ui.path and the corresponding rendered path to 'Voice > Voice applications policies > policy > Edit > Historical auto attendant metrics'. The cited page requires Edit after selecting the policy. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies
-- [contradicted, blocker] Governance guidance: After rollout, first bullet / command: Grant-CsTeamsVoiceApplicationsPolicy can tighten the settings of voice applications policies. | Found: Set-CsTeamsVoiceApplicationsPolicy: Update Teams voice applications policy settings. Grant-CsTeamsVoiceApplicationsPolicy: Assign a Teams voice applications policy to one or more users. | Fix: Replace 'Reassign or tighten voice applications policies with Grant-CsTeamsVoiceApplicationsPolicy when supervisors change roles' with 'Reassign voice applications policies with Grant-CsTeamsVoiceApplicationsPolicy when supervisors change roles'. Grant changes the assignment, not the policy settings. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The governance checklist's policy-reassignment control is represented in the controls table. | Found: Checklist: 'Reassign or tighten voice applications policies with Grant-CsTeamsVoiceApplicationsPolicy'. The table contains three reporting-permission settings and the reporting-window gap, but no policy-assignment control. | Fix: The After rollout policy-reassignment step has no corresponding controls-table row. Remove that checklist bullet; the separately documented assignment command in Governance controls can remain.
+- [unsupported, blocker] front matter: defaultState; Why it matters / default: The 45-day extension is on upon arrival and requires no admin step. | Found: Searched: Queues app historical analytics automatically enabled default no administrator action 45 days; Queues app 45 days automatically admin. Opened Manage Queues app, policy guide and analytics help; app enablement is stated, but the extension's rollout default is not. | Fix: Set defaultState to unknown. Replace 'The change arrives with no admin step; who sees it is still decided by the policies you have already assigned, so check them now.' with 'Microsoft has not stated whether the 45-day extension requires rollout-specific admin action. Historical reporting access is controlled by assigned voice applications policies, so check them now.'
 -->

@@ -37,14 +37,14 @@ sources:
   - title: "Manage scheduled prompts for Microsoft Copilot"
     url: "https://learn.microsoft.com/copilot/manage/scheduled-prompts"
     kind: "learn"
+  - title: "Use app centric management to manage access to apps"
+    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
+    kind: "learn"
   - title: "Whether the Workflows app, and so AI workflows, is allowed or blocked for the organisation (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
     kind: "learn"
   - title: "Whether the Workflows app, and so AI workflows, is allowed or blocked for the organisation (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    kind: "learn"
-  - title: "Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one) (Teams admin center)"
-    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
     kind: "learn"
   - title: "Which users hold a Microsoft 365 Copilot licence, required to be provisioned in the environment that runs AI workflows (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
@@ -65,7 +65,7 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Covers the whole Workflows app. The release notes say AI Workflows are off by default unless the Workflows app is enabled."
+    note: "Covers the whole Workflows app. The release notes say AI Workflows are off by default unless the Workflows app is enabled. Tenants not migrated to unified app management also allow it under Integrated apps."
   - governs: "Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one)"
     scope: "app"
     ui:
@@ -107,19 +107,23 @@ changes:
     note: "New briefing: launched AI workflow templates in the Teams Workflows app, the Microsoft 365 environment that runs them, and the Workflows app and licence controls."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected: Workflows app access guidance now notes that tenants not migrated to unified app management must also allow the app on the Integrated apps page; impact rationale narrowed to Power Platform administrators."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 49
-  unconfirmed: 1
+  claims: 57
+  confirmed: 56
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "32b949a043178aa7f1a1c5620811f625"
+  attempts: 0
+  hash: "b2f3c7072636cab4da060c81ff111b57"
 ---
 
 ## What's changing
@@ -134,7 +138,7 @@ The roadmap record lists the item as **Launched**, targeted for September CY2025
 
 ## Why it matters
 
-The governance that applies here is not the Power Platform governance you may already run. The Microsoft 365 environment has a fixed data policy that allows only Microsoft 365 Copilot actions, Microsoft Teams and Outlook (Office 365 Outlook) connectors, and Microsoft states that tenant-level and environment-level data policies don't apply to it. That narrows what these workflows can connect to, but it also means your own data policies are not the control: the Workflows app's status in the Teams admin center and who holds a Microsoft 365 Copilot licence are.
+The governance that applies here is not the Power Platform governance you may already run. The Microsoft 365 environment has a fixed data policy that allows only Microsoft 365 Copilot actions, Microsoft Teams and Outlook (Office 365 Outlook) connectors, and Microsoft states that tenant-level and environment-level data policies don't apply to it. That narrows what these workflows can connect to, but it also means your own data policies are not the control: the Workflows app's status in the Teams admin center and who holds a Microsoft 365 Copilot licence are. For tenants not migrated to unified app management, Microsoft's app centric management page says to allow apps in both the Teams admin center and the **Integrated apps** page in the Microsoft 365 admin center; for migrated tenants, allowing them in either admin centre is sufficient.
 
 If nobody acts, the outcome depends on the Workflows app. Where it is already enabled, expect Copilot-licensed users to find AI workflows there and a new **Microsoft 365** environment to appear in the Power Platform admin center the first time one is used. Confirm the app's status now rather than learning of the feature from that environment.
 
@@ -174,7 +178,7 @@ If nobody acts, the outcome depends on the Workflows app. Where it is already en
 ## Governance guidance
 
 ### Before rollout
-- Check the Workflows app's status in the Teams admin center (Teams apps > Manage apps) to know whether AI workflows are already reachable.
+- Check the Workflows app's status in the Teams admin center (Teams apps > Manage apps) to know whether AI workflows are already reachable; if your organisation isn't migrated to unified app management, check the **Integrated apps** page in the Microsoft 365 admin center too, since the app must be allowed in both.
 - Decide which users and groups should have the Workflows app, and set its availability through app centric management.
 - List who holds Microsoft 365 Copilot licences, since only they are provisioned in the environment that runs AI workflows.
 - Brief Power Platform administrators that a **Microsoft 365** environment will be created automatically and is governed by a fixed data policy, not by tenant data policies.
@@ -194,7 +198,7 @@ If nobody acts, the outcome depends on the Workflows app. Where it is already en
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the Workflows app, and so AI workflows, is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Covers the whole Workflows app. The release notes say AI Workflows are off by default unless the Workflows app is enabled.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Workflows app, and so AI workflows, is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Covers the whole Workflows app. The release notes say AI Workflows are off by default unless the Workflows app is enabled. Tenants not migrated to unified app management also allow it under Integrated apps.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one)</strong><br><small>App</small><br><small class="controls__note">The reference lists Everyone, UsersandGroups and Noone for -AppAssignmentType. Changes take up to 24 hours to apply.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence, required to be provisioned in the environment that runs AI workflows</strong><br><small>User</small><br><small class="controls__note">Licence requirement stated on the Power Platform page for the Microsoft 365 environment for recurring Copilot prompts.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Switch for AI workflows separate from the rest of the Workflows app</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft documents access to AI Workflows only through Teams app management settings for the Workflows app.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -202,7 +206,7 @@ If nobody acts, the outcome depends on the Workflows app. Where it is already en
 </tbody>
 </table>
 
-Microsoft's release notes say access to AI Workflows is controlled through Teams app management settings, so the Workflows app rows are the deciding controls; they cover the whole Workflows app, not AI workflows alone. Availability changes through app centric management take up to 24 hours, and in rare cases up to six days, to reach clients. The Update-M365TeamsApp reference describes -IsBlocked as the app's state in the tenant, but its examples describe -IsBlocked $true as unblocking; test the value before scripting a block. The environment's data policy is set by Microsoft: tenant-level and environment-level data policies don't apply to it and custom policies cannot be applied.
+Microsoft's release notes say access to AI Workflows is controlled through Teams app management settings, so the Workflows app rows are the deciding controls; they cover the whole Workflows app, not AI workflows alone. For tenants not migrated to unified app management, allow the Workflows app in both the Teams admin center and the **Integrated apps** page in the Microsoft 365 admin center. For migrated tenants, allowing it in either admin centre is sufficient. Availability changes through app centric management take up to 24 hours, and in rare cases up to six days, to reach clients. The Update-M365TeamsApp reference describes -IsBlocked as the app's state in the tenant, but its examples describe -IsBlocked $true as unblocking; test the value before scripting a block. The environment's data policy is set by Microsoft: tenant-level and environment-level data policies don't apply to it and custom policies cannot be applied.
 
 ## Open questions
 
@@ -215,14 +219,13 @@ Microsoft's release notes say access to AI Workflows is controlled through Teams
 <!-- rationale
 risk: Medium. AI workflows run in a Microsoft-managed Power Platform environment whose fixed data policy your own tenant and environment data policies do not reach; the Workflows app's status in Teams is the documented gate.
 cost: Medium. Microsoft documents a Microsoft 365 Copilot licence as the requirement for users to be provisioned in the environment that runs Teams AI workflows; no separate meter for AI workflows is documented.
-impact: Medium. Copilot-licensed Teams users who open the Workflows app on desktop or Mac notice it; others, and administrators of the Power Platform admin centre, see a new environment appear.
+impact: Medium. Copilot-licensed Teams users who open the Workflows app on desktop or Mac notice it; Power Platform administrators see a new Microsoft 365 environment appear in the Power Platform admin center.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Governance guidance: Before rollout; Governance controls / applicability: The Teams admin center Workflows app settings and Copilot licence assignment are sufficient access controls, without qualifying app allowance by unified app management migration. | Found: If your organization isn't migrated to unified app management, allow apps and Copilot agents in Teams admin center and under the Integrated apps page in Microsoft 365 admin center. | Fix: Qualify the access guidance and the Workflows app control notes with: 'For tenants not migrated to unified app management, allow the Workflows app in both the Teams admin center and the Integrated apps page in the Microsoft 365 admin center. For migrated tenants, allowing it in either admin centre is sufficient.' Cite https://learn.microsoft.com/microsoftteams/app-centric-management. Keep the verified Teams paths and calls; do not add a control row. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Risk assessment: Autonomy & actions; Governance guidance / behaviour: The release notes describe available Teams AI Workflows as Copilot-powered scheduled prompts that automate recurring work. | Found: AI Workflows are available in the Workflows app in Microsoft Teams. Users can use these Copilot-powered scheduled prompts to automate complex tasks and support day-to-day work. | Fix: Add to What's changing: 'The release notes describe AI Workflows as available, but the linked Microsoft Support page still marks the Workflows app experience as public preview.' Cite https://support.microsoft.com/topic/b7023604-c62a-44d3-a097-fddb68e41ff3?preview=true, which states that the app is available as part of the public preview program; do not change the roadmap's Launched status. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
-- [unsupported, minor] rationale: impact / behaviour: People other than Copilot-licensed Teams users, as well as Power Platform administrators, see a new environment appear. | Found: Searched: Microsoft 365 environment recurring Copilot prompts users visibility Power Platform admin center permissions. Read recurring-copilot-prompts and scheduled-prompts-environment excerpts: visibility is stated in the admin center, not for other users generally. | Fix: Replace the impact rationale's second clause with 'Power Platform administrators see a new Microsoft 365 environment appear in the Power Platform admin center.' Remove 'others'; https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts documents the admin-center appearance, not general user visibility.
+- [supported, minor] title; summary; What's changing / behaviour: AI Workflows provide Copilot-powered templates in the Teams Workflows app. | Found: AI Workflows are available in the Workflows app in Microsoft Teams. Users can use these Copilot-powered scheduled prompts to automate complex tasks and support day-to-day work. | Fix: Add to What's changing: 'The roadmap lists this item as launched, and the Copilot release notes describe it as available; Microsoft's Get started with the Workflows app page still labels the app public preview.' Cite https://support.microsoft.com/topic/b7023604-c62a-44d3-a097-fddb68e41ff3?preview=true, which states: 'The Workflows app in Microsoft Teams is available as part of the public preview program'. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [supported, minor] What's changing / behaviour: The environment page names Microsoft 365 Copilot scheduled prompts alongside Teams AI workflow templates. | Found: The following list includes examples of Copilot features that support recurrence: ... Scheduled prompts from Microsoft 365 Copilot ... AI workflow templates from the Workflows app in Microsoft Teams | Fix: Replace 'alongside scheduled prompts from Microsoft 365 Copilot' with 'alongside legacy Power Platform scheduled prompts from Microsoft 365 Copilot; the scheduled-prompts management page says those retire on December 31, 2026, and replacement scheduled tasks no longer use a Power Platform environment'. The latter facts are stated at the already-cited https://learn.microsoft.com/copilot/manage/scheduled-prompts; do not extend that retirement claim to Teams AI workflows. | Source: https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts
+- [contradicted, minor] Governance guidance: Before rollout, first bullet / consistency: Every control the governance checklist asks readers to check appears in the controls table. | Found: check the Integrated apps page in the Microsoft 365 admin center too ... Controls rows: Workflows app allow/block in Teams; app availability in Teams; Copilot licensing; separate AI workflow switch absent; customer data policy absent. | Fix: The first Before rollout bullet tells non-unified tenants to check Integrated apps, but no row documents that control. Remove that checklist instruction; keep the verified both-admin-centres qualification in Why it matters and Governance controls. Do not add a control row as part of this correction.
 -->

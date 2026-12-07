@@ -84,15 +84,17 @@ changes:
     note: "Corrected after verification: risk now Low, earlier-preview tenants must enable the new policy, stale-credential cleanup described as the page states, and the profile row's API note narrowed."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 91
+  claims: 94
+  confirmed: 93
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -210,10 +212,10 @@ cost: Variable. Learn lists Microsoft Entra ID P1 plus a Face Check licence, and
 impact: Low. Admins configure it and only users in a profile's scope who have lost all authentication methods would use it; the tenant policy is disabled until an admin enables it.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Verified ID > ID verification profiles > Profiles > Create profile opens the profile creation wizard in Microsoft Entra admin center. | Found: Go to Verified ID > ID verification profiles. ... If you already have profiles, select Profiles > Create profile instead. | Fix: Keep the printed path and narrow controls[1].governs to 'Creating an identity verification profile' in front matter and the rendered table: Create profile starts the wizard rather than reaching its user-group, provider, purpose and mode controls. | Source: https://learn.microsoft.com/entra/verified-id/how-to-create-id-verification-profile
-- [supported, minor] controls[1].note; Governance controls table / command: isEnabledForTestOnly selects evaluation or production usage. | Found: isEnabledForTestOnly | Boolean | Sets profile usage for evaluation (test-only) or production. | Fix: Add https://learn.microsoft.com/graph/api/resources/verifiedidusageconfiguration?view=graph-rest-1.0 to sources to substantiate the documented meaning of isEnabledForTestOnly. | Source: https://learn.microsoft.com/graph/api/resources/verifiedidusageconfiguration?view=graph-rest-1.0
-- [contradicted, minor] Governance guidance; Governance controls table / consistency: The checklist asks readers to inspect directory name fields, sign-in logs and profile audit logs, but the table has no rows for those controls. | Found: Check that users ... have first and last name properties ... Check the Conditional Access results in the sign-in logs ... use View audit logs ... Table rows: tenant recovery settings; profile creation. | Fix: Remove the checklist bullet beginning 'Check that users in the pilot group', the bullet beginning 'Check the Conditional Access results', and the clause ', and use View audit logs on the Profiles tab to review configuration changes'. Keep the verified explanatory prose; do not add control rows.
+- [supported, minor] controls[1].ui; controls[1].governs; Governance controls table / admin-path: Verified ID > ID verification profiles > Profiles > Create profile in Microsoft Entra admin center is the route given for configuring recovery profile users, provider, purpose and mode. | Found: Go to Verified ID > ID verification profiles. ... If you already have profiles, select Profiles > Create profile instead. | Fix: Keep the path, but change controls[1].governs and the rendered row heading to 'Creating an identity verification profile': the path opens the wizard rather than reaching every configuration field. Add a source note that https://learn.microsoft.com/entra/identity-platform/tutorial-custom-authentication-extension-account-recovery#step-3-add-the-custom-authentication-extension-to-the-account-recovery-policy still gives 'Entra ID > Account Recovery > Identity verification profiles', while this briefing follows the current Verified ID profile guide. | Source: https://learn.microsoft.com/entra/verified-id/how-to-create-id-verification-profile
+- [supported, minor] controls[1].note; Governance controls table / command: isEnabledForTestOnly selects evaluation or production usage. | Found: isEnabledForTestOnly | Boolean | Sets profile usage for evaluation (test-only) or production. | Fix: Add https://learn.microsoft.com/graph/api/resources/verifiedidusageconfiguration?view=graph-rest-1.0 to sources; it states the evaluation-versus-production meaning of isEnabledForTestOnly. | Source: https://learn.microsoft.com/graph/api/resources/verifiedidusageconfiguration?view=graph-rest-1.0
+- [contradicted, minor] Governance guidance; Governance controls table / consistency: The checklist names directory name-field checks, Conditional Access sign-in results and profile audit logs without corresponding control rows. | Found: Check that users ... have first and last name properties ... Check the Conditional Access results in the sign-in logs ... use View audit logs ... Table rows: tenant recovery settings; profile creation. | Fix: Remove the checklist bullet beginning 'Check that users in the pilot group', the bullet beginning 'Check the Conditional Access results', and the clause ', and use **View audit logs** on the Profiles tab to review configuration changes'. Keep the verified explanatory prose; do not add control rows.
 -->

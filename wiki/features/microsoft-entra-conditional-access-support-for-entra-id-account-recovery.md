@@ -108,15 +108,17 @@ changes:
     note: "First briefing: Conditional Access for Entra ID account recovery, with the user-action policy, global exclusion and sign-in log controls."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 76 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 87 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 74
+  claims: 87
+  confirmed: 85
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -216,12 +218,11 @@ cost: Variable. Account recovery needs Microsoft Entra ID P1 plus a Face Check l
 impact: Low. Admins who set the policies notice first, and users notice only if they have lost every authentication method and go through recovery.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Conditional Access does not change recovery's identity-verification data flow. | Found: Searched: account recovery Conditional Access identity verification data flow biometric government documents unchanged. Opened recovery overview, recovery settings, FAQ and CA identity-verification guidance; none explicitly establishes an unchanged data flow. | Fix: Replace 'CA does not change that data flow; it adds conditions to the journey.' with 'CA adds conditions to the recovery journey.'
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Conditional Access does not change the recovery identity-verification data flow. | Found: Searched: account recovery Conditional Access identity verification biometric data flow unchanged. Read recovery overview, settings, FAQ and CA identity-verification guidance; none states that Conditional Access leaves the data flow unchanged. | Fix: Replace 'CA does not change that data flow; it adds conditions to the journey.' with 'CA adds conditions to the recovery journey.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: Recovery enablement and TAP issuance settings are reached through Microsoft Entra admin center > Entra ID > Account recovery > Settings (preview). | Found: Go to Entra ID > Account recovery. Open Settings (preview). Use Actions after recovery in Account recovery settings to choose how users register replacement methods. | Fix: Keep the shared path, which reaches the settings page, and append to the row note: 'On this page, enable the Account recovery policy; under Actions after recovery, choose Issue Temporary Access Pass.' | Source: https://learn.microsoft.com/entra/identity/authentication/how-to-account-recovery-enable
-- [supported, minor] controls[2].note; Governance controls / availability: The settings operation is a beta API subject to change. | Found: APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported. | Fix: Append to the beta qualification: 'Microsoft does not support using beta APIs in production applications.' | Source: https://learn.microsoft.com/graph/api/conditionalaccesssettings-update?view=graph-rest-beta
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks the reader to configure a recovery profile in Evaluation mode but the table has no profile control row. | Found: start with a test group and an ID verification profile in Evaluation mode; table rows cover recovery settings, CA user-action policies, global exclusions and sign-in logs. | Fix: The At rollout step's ID verification profile mode and group-scope control has no corresponding table row. Remove 'and an ID verification profile in Evaluation mode' from that checklist step; do not add a row in this correction.
+- [supported, minor] controls[0].ui; Governance controls / admin-path: Recovery enablement and TAP issuance are on Microsoft Entra admin center > Entra ID > Account recovery > Settings (preview). | Found: Go to Entra ID > Account recovery. Open Settings (preview). Use Actions after recovery in Account recovery settings to choose how users register replacement methods. | Fix: The path reaches the correct page but stops before its controls. Keep the shared path and append to the row note: 'On this page, enable the Account recovery policy; under Actions after recovery, choose Issue Temporary Access Pass.' | Source: https://learn.microsoft.com/entra/identity/authentication/how-to-account-recovery-enable
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks the reader to configure an ID verification profile in Evaluation mode, but the controls table has no profile-mode row. | Found: start with a test group and an ID verification profile in Evaluation mode; table rows cover recovery settings, Conditional Access user-action policies, global exclusions and sign-in logs. | Fix: Remove 'and an ID verification profile in Evaluation mode' from the first At rollout checklist step; that control has no corresponding table row. Do not add a row in this correction.
 -->

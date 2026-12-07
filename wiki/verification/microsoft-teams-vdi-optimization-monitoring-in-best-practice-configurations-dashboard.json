@@ -1,0 +1,844 @@
+{
+  "slug": "microsoft-teams-vdi-optimization-monitoring-in-best-practice-configurations-dashboard",
+  "roadmapId": 526781,
+  "title": "Microsoft Teams: unoptimised VDI monitoring in the Best practice configurations dashboard",
+  "status": "held",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "4 blocking findings (claims 43, 47, 48, 52)"
+    ]
+  },
+  "counts": {
+    "claims": 66,
+    "confirmed": 59,
+    "unconfirmed": 5,
+    "contradicted": 2,
+    "blocker": 4,
+    "major": 2,
+    "minor": 3
+  },
+  "summary": "Hold: Get-CsTeamsVdiPolicy retrieves configured policies, not a user's policy assignment, so the checklist gives the wrong operation for that check. Microsoft supports the dashboard route, export roles and policy-setting commands, but does not establish the claims that scoped admins can see counts, that the dashboard has no switches, or that nothing changes for users.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "Roadmap item 526781 is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record specifies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-02-11T00:15:04.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-11T00:15:04\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "The Teams admin center Best practice configurations dashboard provides an administrator view of unoptimised VDI meeting streams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "To view unoptimized VDI streams, select Optimize for virtual desktop environment in the Best practice configurations table.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The view monitors locations with a high percentage of streams routed through unoptimised VDI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "This dashboard monitors locations and identifies those with a high percentage of streams routed through unoptimized Virtual Desktop Infrastructure (VDI).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Media optimisation offloads Teams media from the virtual machine to the user's local device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "When activated, media optimization offloads Teams media traffic to the user's local client, reducing latency and improving reliability for Teams media workloads.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "In unoptimised server-side rendering, multimedia is handled by the virtual machine without endpoint offloading.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Users in this scenario will revert to server-side rendering, where all the multimedia is handled by the virtual machine with no offloading to the endpoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "The VDI view identifies impacted cities and regions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "The following details are available: Cities and regions impacted",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "The view lists public reflexive IP addresses with a high proportion of unoptimised VDI streams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "Public IPs (reflexive) that have high proportion of streams using unoptimized VDI",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The view lists the number of streams originating from unoptimised VDI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "Number and percentage of streams originating from unoptimized VDI",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The view lists the percentage of streams originating from unoptimised VDI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "Number and percentage of streams originating from unoptimized VDI",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The view lists the number of users on unoptimised VDI connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "Number and list of users on unoptimized VDI connection",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "The view provides a list of users on unoptimised VDI connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "Administrators with the appropriate roles can export a list of users currently connected to Virtual Desktop Infrastructure (VDI) sessions without media optimization enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "All monitored areas are evaluated over seven days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "All monitored areas are evaluated over a period of seven days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The dashboard table can be exported as a shareable CSV file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "You can also export the dashboard's table in a CSV file that you can share.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft recommends enabling media optimisation for all VDI connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "To enhance user experience, enabling media optimization for all VDI connections is recommended.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Why it matters",
+      "type": "date",
+      "claim": "The Teams admin release notes list this monitoring feature under January 28, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "January 28, 2026\nTeams admin center - VDI optimization monitoring in Best practice configurations dashboard: Administrators can monitor which locations and users across their organization are facing meeting-related quality issues due to unoptimized Virtual Desktop Infrastructure (VDI).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "Government Channel release notes list this feature under Teams Admin: January 28 for GCC customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/governmentchannel",
+      "quote": "Teams Admin: January 28\nGCC Customers\nTeams admin center - VDI optimization monitoring in Best practice configurations dashboard",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The view is reached in Teams admin center through Meetings > Best practice configurations > Optimize for virtual desktop environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Best practice configurations.\nTo view unoptimized VDI streams, select Optimize for virtual desktop environment in the Best practice configurations table.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented an API or PowerShell equivalent for viewing and exporting this dashboard's VDI locations and user list.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams best practice configurations dashboard VDI export API Microsoft Graph PowerShell' and '\"Best practice configurations\" \"Set-\" \"VDI\"'; read best-practice-dashboard, Graph callrecords-api-overview and Teams API search excerpts. No dashboard equivalent found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented an admin UI for the VDI2Optimization setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams VDI policy Teams admin center VDI2Optimization DisableCallsAndMeetings configure UI' and '\"VDI2Optimization\" \"admin center\" policy UI configure'; read vdi-2 and Set-CsTeamsVdiPolicy. No UI path for this setting found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].api; Governance controls table and prose",
+      "type": "command",
+      "claim": "Set-CsTeamsVdiPolicy -Identity <policy name> -VDI2Optimization Enabled updates an existing policy to allow VDI 2.0 optimisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy",
+      "quote": "Set-CsTeamsVdiPolicy\n[-VDI2Optimization <String>]\n[-Identity] <String>\nDetermines whether a user can be VDI 2.0 optimized.\nEnabled - allow a user to be VDI 2.0 optimized.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented an admin UI for the VDI policy's DisableCallsAndMeetings setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams VDI policy Teams admin center VDI2Optimization DisableCallsAndMeetings configure UI'; read vdi-2, Set-CsTeamsVdiPolicy and Teams on RDS excerpts. The RDS UI sets separate calling and meeting policies, not DisableCallsAndMeetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsVdiPolicy -Identity <policy name> -DisableCallsAndMeetings $true disallows calls, meeting joins and screen sharing from chat for non-optimised users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy",
+      "quote": "[-DisableCallsAndMeetings <Boolean>]\n[-Identity] <String>\nSet this to TRUE to disallow a non-optimized user to make calls, join meetings, and screen share from chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; controls[1-2].scope; Governance controls prose",
+      "type": "command",
+      "claim": "Grant-CsTeamsVdiPolicy assigns a VDI policy at per-user scope, including the printed Identity and PolicyName example.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Grant-CsTeamsVdiPolicy | Allows administrators to assign a Teams VDI policy at a per-user scope.\nPS C:\\> Grant-CsTeamsVdiPolicy -identity \"Ken Myer\" -PolicyName RestrictedUserPolicy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; Governance controls table and prose",
+      "type": "default",
+      "claim": "VDI2Optimization defaults to Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "VDI2Optimization: Enabled (default value)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "VDI2Optimization Disabled disallows VDI 2.0 optimisation for users with that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy",
+      "quote": "Disabled - disallow a user to be VDI 2.0 optimized.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].note; Governance controls table and prose",
+      "type": "default",
+      "claim": "The default VDI policy has DisableCallsAndMeetings False.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "The default policy configurations are:\nDisableCallsAndMeetings: False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].note; Governance controls table",
+      "type": "applicability",
+      "claim": "DisableCallsAndMeetings governs calls and meetings on non-optimised VDI sessions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy",
+      "quote": "Determines whether a user on a non-optimized Vdi environment can make all types of calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope; controls[0].note; Governance controls; Governance guidance",
+      "type": "role",
+      "claim": "Teams Administrator is a supported role for the user-list export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "The following roles are supported for this export functionality:\nTeams Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope; controls[0].note; Governance controls; Governance guidance",
+      "type": "role",
+      "claim": "Teams Communications Administrator is a supported role for the user-list export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "The following roles are supported for this export functionality:\nTeams Communications Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope; controls[0].note; Governance controls; Governance guidance",
+      "type": "role",
+      "claim": "Teams Communications Support Engineer is a supported role for the user-list export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "The following roles are supported for this export functionality:\nTeams Communications Support Engineer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope; controls[0].note; Governance controls; Governance guidance",
+      "type": "role",
+      "claim": "Teams Telephony Administrator is a supported role for the user-list export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "The following roles are supported for this export functionality:\nTeams Telephony Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope; controls[0].note; Risk assessment; Governance controls; rationale: risk",
+      "type": "role",
+      "claim": "Teams Reader is a supported role for the user-list export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "The following roles are supported for this export functionality:\nTeams Reader",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope; controls[0].note; Governance controls; Governance guidance",
+      "type": "role",
+      "claim": "Global Administrator is a supported role for the user-list export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "The following roles are supported for this export functionality:\nGlobal Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope; controls[0].note; Risk assessment; Governance controls; rationale: risk",
+      "type": "role",
+      "claim": "Global Reader is a supported role for the user-list export.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "The following roles are supported for this export functionality:\nGlobal Reader",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].note; Scope; Risk assessment; Governance guidance; Governance controls; Open questions",
+      "type": "role",
+      "claim": "Administrators scoped to an administrative unit cannot currently download the user list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "Downloading the user list isn't currently supported for administrators who are scoped to an administrative unit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Delegated regional administrators scoped to administrative units will see the dashboard's counts.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Best practice configurations dashboard administrative unit scoped administrators view counts user list'; read best-practice-dashboard and teams-administrative-units excerpts. They do not state that scoped administrators can view this dashboard's counts.",
+      "severity": "blocker",
+      "fix": "Remove 'so delegated regional admins will see counts but must ask a tenant-wide admin for names'. Keep: 'Administrators scoped to an administrative unit cannot currently download the user list.'"
+    },
+    {
+      "n": 44,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "The dashboard view's default state is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Best practice configurations Optimize virtual desktop environment enable dashboard default setting'; read best-practice-dashboard and the release-note excerpts. None states the dashboard's default or an enabling setting; VDI optimisation defaults concern a separate policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "The licensing model is unknown because no licence specific to this dashboard view is published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included' under the standard's product-level licensing rule. State: 'Teams users need a Teams license, except for anonymous meeting joins. Microsoft has not published a licence specific to this dashboard view.' Cite https://learn.microsoft.com/microsoftteams/user-access. Do not turn this into a claim that the dashboard requires Teams Premium."
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The dashboard's own Learn page lists export roles but names no licence for the dashboard or its VDI view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Best practice configurations dashboard VDI license licensing Teams Premium required' and '\"Best practice configurations\" \"license\" VDI'; read best-practice-dashboard and searched Teams Premium licensing. No feature-specific licence passage found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls prose",
+      "type": "absence",
+      "claim": "The dashboard itself has no switches.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams best practice configurations dashboard automatic remediation read only no switches enable setting user impact' and the dashboard default-setting query; read best-practice-dashboard. No enabling switch is documented, but no passage states that no switches exist.",
+      "severity": "blocker",
+      "fix": "Replace 'The dashboard itself has no switches: access follows the admin role' with 'Microsoft documents no enabling setting for this view as of December 2026. The user-list export supports the roles listed in Scope.'"
+    },
+    {
+      "n": 48,
+      "where": "summary; Why it matters; Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "default",
+      "claim": "Nothing changes for users unless administrators act on the dashboard.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams best practice configurations dashboard automatic remediation read only no switches enable setting user impact'; read best-practice-dashboard and both release-note excerpts. They describe monitoring, not an explicit guarantee of unchanged user behaviour on arrival.",
+      "severity": "blocker",
+      "fix": "Replace the categorical 'nothing changes', 'No change' and 'users notice nothing unless admins act' statements with 'Microsoft has not stated what happens on arrival; no source says existing user behaviour changes.' Keep defaultState 'unknown' and the advice to review this monitoring capability."
+    },
+    {
+      "n": 49,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The dashboard is read-only and takes no action of its own.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams best practice configurations dashboard automatic remediation read only no switches enable setting user impact'; read best-practice-dashboard and prepare-network excerpts. They describe monitoring and recommended actions, without stating a read-only/no-action guarantee.",
+      "severity": "major",
+      "fix": "Replace the read-only/no-action assertions with 'The dashboard monitors unoptimised VDI streams and recommends remediation.' Retain the separately documented VDI platform and policy controls without claiming an exhaustive absence of dashboard actions."
+    },
+    {
+      "n": 50,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; Cost and licensing",
+      "type": "applicability",
+      "claim": "VDI platform configuration and the Teams VDI policy are separate places to control media optimisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "where WebRTC optimization was disabled using the VDI Partner's policy engine\nThis policy now has an additional argument as the only configuration point to control whether or not a user can get the new optimization mode based on SlimCore.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-CsTeamsVdiPolicy retrieves configured VDI policies for an administrator to inspect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Get-CsTeamsVdiPolicy | Allows administrators to retrieve information about all the VDI policies configured in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Get-CsTeamsVdiPolicy checks which VDI policy is assigned to a listed user.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsvdipolicy",
+      "quote": "-Identity\nUnique identifier of the policy to be returned. To refer to the global policy, use this syntax: -Identity global. To refer to a per-user policy, use syntax similar to this: -Identity SalesDepartmentPolicy.",
+      "severity": "blocker",
+      "fix": "Replace the checklist bullet with 'Use Get-CsTeamsVdiPolicy to inspect configured VDI policies before changing VDI2Optimization or DisableCallsAndMeetings.' The command returns policy definitions, not user assignments; this fix does not introduce a new assignment-lookup procedure."
+    },
+    {
+      "n": 53,
+      "where": "Governance controls prose",
+      "type": "command",
+      "claim": "New-CsTeamsVdiPolicy creates VDI policies that can subsequently be assigned to users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "New-CsTeamsVdiPolicy | Allows administrators to define new VDI policies that can be assigned to users for controlling Teams features related to meetings on a VDI environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls prose",
+      "type": "applicability",
+      "claim": "VDI2Optimization is the only configuration point for whether a user can receive the SlimCore-based optimisation mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "This policy now has an additional argument as the only configuration point to control whether or not a user can get the new optimization mode based on SlimCore. In other words, the VDI Partner's policy engines don't control the new optimization mode:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls prose",
+      "type": "applicability",
+      "claim": "WebRTC optimisation is controlled by the VDI partner's policy engine, including Citrix Studio, the VMware HTML5 ADMX template or an AVD/Windows 365 registry key.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "where WebRTC optimization was disabled using the VDI Partner's policy engine (Citrix Studio, VMware HTML5 ADMX template, or this registry key for AVD and Windows 365).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "CQD's Second Client VDI Is Optimized dimension accurately shows whether the user was optimised.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "The dimension 'Second Client VDI Is Optimized' is the accurate way to display if the user was optimized or not, as this dimension computes an end-to-end resulting value between VDI Mode and 'Second Client VDI Connected State'.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Teams displays a warning icon when the user is not optimised.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "In cases where Microsoft Teams isn't optimized, the user sees a warning icon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users can choose Optimize virtual desktop and restart to attempt repair.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Users can select the three dots and choose Optimize virtual desktop and restart to attempt a repair.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Teams shows unoptimised users an error code for support diagnosis.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "This selection triggers a Teams restart, which can solve some known issues. If the user is still unoptimized, an error code displays for quick diagnosis by IT Admins based on the connection error table.",
+      "severity": "minor",
+      "fix": "Replace the sentence with 'Teams shows users who are not optimised a warning icon and an Optimize virtual desktop and restart option. If the user remains unoptimised after that restart, an error code displays for IT diagnosis.'"
+    },
+    {
+      "n": 60,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Teams client health in Teams admin center provides VDI optimization failure errors for troubleshooting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2-troubleshooting",
+      "quote": "Under the \"Issues\" tab, administrators can find \"VDI optimization failure\" errors, with descriptions and remediation actions to manage and fix issues before they impact end user productivity or cause further escalations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "Microsoft's dashboard page says high percentage without publishing the VDI action threshold.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Best practice configurations dashboard unoptimized VDI high percentage threshold'; read best-practice-dashboard in full and matching search excerpts. The VDI section says 'high percentage' but gives no numerical threshold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "The user export puts names and locations together in a CSV file.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"unoptimized VDI\" \"export\" \"CSV\" users names city'; read best-practice-dashboard. It documents location/IP dashboard data, a CSV table export and a user-list export, but does not specify the user export's columns or per-user location/IP association.",
+      "severity": "major",
+      "fix": "Describe the documented exports separately: 'The dashboard table can be exported to CSV, and supported administrators can export the list of users on unoptimised VDI connections.' Remove assertions that the user export specifically contains names and locations together, or associates each user with a city and public IP. Retain user-list handling advice without specifying undocumented columns."
+    },
+    {
+      "n": 63,
+      "where": "Why it matters; What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft's release notes relate unoptimised VDI to meeting quality issues.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "Administrators can monitor which locations and users across their organization are facing meeting-related quality issues due to unoptimized Virtual Desktop Infrastructure (VDI).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "What's changing; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Administrators with appropriate roles can export the user list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "Administrators with the appropriate roles can export a list of users currently connected to Virtual Desktop Infrastructure (VDI) sessions without media optimization enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "The Learn access steps document no setting to enable this dashboard view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Best practice configurations Optimize virtual desktop environment enable dashboard default setting'; read best-practice-dashboard in full. The access steps specify Meetings > Best practice configurations and selecting the VDI row, without an enabling setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance guidance: Before rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist tells administrators to remove reader-role assignments, but the controls table has no control for changing role assignments.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'remove reader roles that do not need names and locations of VDI users'. Table controls: 'Viewing and exporting locations and users', 'Whether a user can be optimised', and 'Whether users on unoptimised VDI can make calls'.",
+      "severity": "minor",
+      "fix": "Remove the role-removal clause from the first Before rollout bullet, leaving 'Confirm which admins hold the seven roles that can export the user list.' This checklist action has no role-assignment control row; do not add a new row during correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T07:48:38.971Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/vdi-2",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/vdi-2-troubleshooting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/teams-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/governmentchannel",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=526781",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Viewing and exporting locations and users on unoptimised VDI connections",
+        "docs": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Best practice configurations",
+          "Optimize for virtual desktop environment"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether a user can be optimised with the SlimCore-based VDI 2.0 mode",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsVdiPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users on unoptimised VDI can make calls, join meetings and share screen from chat",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsVdiPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -1,0 +1,752 @@
+{
+  "slug": "outlook-chat-for-outlook-ios-and-android",
+  "roadmapId": 500160,
+  "title": "Outlook for iOS and Android: Copilot Chat opens as an overlay that is aware of what is on screen",
+  "status": "held",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "2 blocking findings (claims 24, 54)"
+    ]
+  },
+  "counts": {
+    "claims": 55,
+    "confirmed": 51,
+    "unconfirmed": 0,
+    "contradicted": 4,
+    "blocker": 2,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the briefing treats the overlay's coverage by Copilot data loss prevention rules as unresolved, although Microsoft documents the rules' reach and content exclusions. It also guarantees which existing users will receive the overlay without evidence of its rollout eligibility, and says Learn does not describe the overlay despite citing a description in the release notes.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Microsoft is introducing a Copilot Chat overlay in Outlook for iOS and Android on phones.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "On phone devices, users currently access Copilot Chat in Outlook Mobile via a tab at the bottom of their screen (or in Apps). Outlook is introducing a new Copilot Chat overlay experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "record",
+      "claim": "The roadmap describes the existing entry point as a bottom tab or Apps.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "On phone devices, users currently access Copilot Chat in Outlook Mobile via a tab at the bottom of their screen (or in Apps).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The planned overlay lets users chat while continuing to interact with email, calendar and contacts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Outlook is introducing a new Copilot Chat overlay experience, allowing users to chat with Copilot while continuing to interact with their email, calendar, and contacts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap says the overlay understands what the user is viewing and can answer about on-screen content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This overlay will be context-aware—understanding what the user is viewing—so users can ask Copilot about the content on their screen.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing; Scope",
+      "type": "record",
+      "claim": "The roadmap says Microsoft 365 Copilot licensed users also benefit from Microsoft 365 Graph grounding.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users with M365 Copilot licenses will also benefit from Copilot’s ability to  draw on Microsoft 365 Graph to provide richer, more personalized responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; summary; What's changing; Scope; changes",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is September CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Android and iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Android\", \"iOS\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2025-09-22T23:00:43.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-09-22T23:00:43\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated the overlay's default state or what happens on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS Android Copilot Chat overlay 500160 default automatic rollout setting; read roadmap, Manage Copilot Chat, Copilot requirements and Outlook mobile release notes. None states the overlay's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.model and licensing.notes",
+      "type": "licensing",
+      "claim": "The overlay is an included Copilot Chat experience rather than a separately licensed option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": "minor",
+      "fix": "Keep model included. Add 'Copilot Chat (Basic) is included with eligible Microsoft 365 licenses; no overlay-specific licensing is published' to the licensing notes and cite https://learn.microsoft.com/copilot/plan/copilot-overview."
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "A Microsoft Copilot licence is not required for eligible Copilot Chat users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "A Microsoft Copilot license isn't required for Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing; Scope: Prerequisites",
+      "type": "licensing",
+      "claim": "An Exchange Online mailbox is required for experiences that use email, calendar, meeting or other mailbox data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "An Exchange Online mailbox is required for experiences that use email, calendar, meeting, or other mailbox data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Scope: Users",
+      "type": "behaviour",
+      "claim": "Copilot Chat users in this organizational experience need a Microsoft Entra ID work or school account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users must have a work or school account in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "A supported app version is a prerequisite for the mobile experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Use a supported version of the Microsoft 365 or Copilot mobile app and a supported mobile operating system.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope: Rollout",
+      "type": "date",
+      "claim": "The cited iOS floating-window update is listed under December 04, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "## December 04, 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope: Rollout",
+      "type": "behaviour",
+      "claim": "That release-note entry is build 5.2647.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "Build 5.2647.0",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Scope: Rollout",
+      "type": "behaviour",
+      "claim": "The iOS feature update describes chatting with Copilot in a floating window alongside email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "Copilot: Chat with Copilot in a floating window alongside your email, so you can get help without switching away from what you’re working on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The floating-window release note does not identify roadmap item 500160.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 500160 in the fetched Outlook mobile release notes; read the December 04, 2026 entry. No roadmap identifier accompanies the floating-window line.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Open questions: Android build",
+      "type": "absence",
+      "claim": "There is no matching Android floating-window entry in build 5.2647.0.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: floating and overlay in Outlook mobile release notes; read both platforms under December 04, 2026, build 5.2647.0. The Android feature updates list Files and Calendar, not a Copilot floating window.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "consistency",
+      "claim": "Learn does not describe the overlay itself yet, although the next paragraph cites a matching Learn description.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Microsoft Learn does not describe the overlay itself yet. / The Outlook mobile release notes ... list a feature update that matches this description: \"Chat with Copilot in a floating window alongside your email\".",
+      "severity": "blocker",
+      "fix": "Replace 'Microsoft Learn does not describe the overlay itself yet, so what follows about its behaviour is the roadmap's description' with 'The roadmap supplies the description of the overlay's context-aware behaviour; the iOS release notes describe a matching floating chat window.'"
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Open questions: bottom tab",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the overlay replaces the bottom tab or coexists with it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile Copilot Chat context aware overlay iOS Android floating window replaces tab default enable disable setting rollout; read roadmap, Manage Copilot Chat and mobile release notes. No replacement/coexistence statement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No separate setting for the context-aware overlay is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile Copilot overlay context aware rollout default tab floating window admin settings; read Manage Copilot Chat, mobile release notes and Configure Microsoft Copilot settings search excerpts. No overlay-specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
+      "type": "applicability",
+      "claim": "The integrated Copilot app supplies Copilot Chat in Outlook on web, desktop and mobile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "The Copilot app is an integrated app that provides Copilot Chat via web, in the Microsoft Copilot app (web, desktop, mobile) and in Outlook (web, desktop, mobile).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Governance guidance: Before rollout; rationale: impact",
+      "type": "consistency",
+      "claim": "Every current mobile Copilot Chat user will meet the overlay, while its arrival behaviour is explicitly not stated.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "whoever can use Copilot Chat in Outlook on a phone today is who will meet the overlay / Microsoft has not stated what happens on arrival",
+      "severity": "minor",
+      "fix": "Replace the audience guarantee with 'The Copilot app controls access to Copilot Chat in Outlook mobile; confirm the overlay's availability on test devices.' Remove 'and so whether they see it' in Governance controls, change 'so you know which users will see the overlay' to 'so you know who can access Copilot Chat', and change 'Everyone ... meets' in the impact rationale to 'Mobile Copilot Chat users are the audience for'."
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft Copilot can use archive, shared and delegate mailbox content that the user has permission to access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Copilot can also use content that a user is permitted to access in archive, shared, and delegate mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot responses can draw on SharePoint and OneDrive files, providing the factual basis for the oversharing warning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office/office-365-management-api/copilot-schema",
+      "quote": "AccessedResources | References to all the files and documents Copilot used in M365 services like OneDrive and SharePoint Online to respond to the user’s request.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new identity for the overlay.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Outlook is introducing a new Copilot Chat overlay experience, allowing users to chat with Copilot while continuing to interact with their email, calendar, and contacts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap description does not add autonomous actions to this change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This overlay will be context-aware—understanding what the user is viewing—so users can ask Copilot about the content on their screen.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "No overlay-specific licensing requirement has been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Copilot Chat overlay mobile license pricing meter charge; read Copilot requirements, Copilot overview and mobile release notes. General Copilot Chat eligibility is documented; no overlay-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter or charge specific to the overlay is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Copilot Chat overlay mobile license pricing meter charge; read requirements and overview, plus meters and agent-billing search excerpts. Published consumption billing concerns agents, not this overlay.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Monitoring; controls[2].note",
+      "type": "behaviour",
+      "claim": "Copilot interactions are logged through Audit (Standard) when organizational auditing is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "The system automatically logs these activities as part of Audit (Standard). If your organization enables auditing, you don't need to take extra steps to configure auditing support for Copilot and AI applications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Monitoring",
+      "type": "cost",
+      "claim": "Pay-as-you-go audit billing does not apply to Microsoft applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "Pay-as-you-go billing doesn't apply to Microsoft applications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].ui; Governance controls table: row 1",
+      "type": "admin-path",
+      "claim": "The block path is Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, and then select Integrated Apps. ... Select the Available Apps list. ... Select an app from the Available Apps list to open the overview pane. ... Select Block app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].api; Governance controls table: row 1; Open questions: scripting",
+      "type": "absence",
+      "claim": "No automation for blocking the integrated Copilot app is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph Exchange PowerShell Copilot integrated app block availability users package management API; read Integrated Apps, Package Management overview/block and Set-App excerpts. Packages are agents/tools; Set-App concerns Outlook add-ins, not this cross-application app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].ui; Governance controls table: row 2",
+      "type": "admin-path",
+      "claim": "The availability path is Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, then select Integrated Apps. ... Select the Available Apps list. ... select the app ... select the Users tab ... Specific users/group in the organization can install",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].api; Governance controls table: row 2; Open questions: scripting",
+      "type": "absence",
+      "claim": "No automation for the integrated Copilot app's self-install availability is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot app Integrated Apps availability block Exchange Online PowerShell Set-App Microsoft Graph API self install users; read Integrated Apps and Set-App excerpts, plus Package Management overview. No operation documented for this Copilot app availability setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].note; controls[1].note; Scope: Roles; Governance controls: Roles",
+      "type": "role",
+      "claim": "The cited Integrated Apps controls are available only to Global Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].governs and note; Governance controls: block reach",
+      "type": "applicability",
+      "claim": "Blocking the Copilot app is tenant-wide across Microsoft Copilot, Outlook and the web, including licensed users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "If you block the Copilot app using the Integrated app control, you block the Copilot app tenant-wide across the Microsoft Copilot app, Outlook, and the web, including for users assigned a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].governs; Governance controls: Availability versus deployment",
+      "type": "applicability",
+      "claim": "Specific users/group availability controls which selected users can self-install and use the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Specific users/group in the organization can install means that only the users selected by you are able to install the app on their own from the store and use it in the client. Unselected users are not able to do so.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].note; Governance controls: Availability versus deployment",
+      "type": "behaviour",
+      "claim": "The availability setting does not affect admin-deployed apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The availability setting of an app doesn't impact any admin deployed apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note",
+      "type": "applicability",
+      "claim": "Integrated Apps CoPilot settings apply to both Microsoft Copilot and Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "On the Integrated Apps page, the CoPilot app settings apply to both Microsoft Copilot and the Copilot Chat apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].ui; Governance controls table: row 3; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The audit search control is Microsoft Purview portal > Audit > Activities – operation names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "Access Copilot audit logs by using the Microsoft Purview portal and selecting Audit. ... use the Activities – operation names field in the Microsoft Purview portal",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].api; Governance controls table: row 3",
+      "type": "command",
+      "claim": "POST /v1.0/security/auditLog/queries creates a Microsoft Graph audit-log query.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0",
+      "quote": "Create a new auditLogQuery object. ... POST https://graph.microsoft.com/v1.0/security/auditLog/queries",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "The Graph query body uses operationFilters to select the activity name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0",
+      "quote": "operationFilters | String collection | The name of the user or admin activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].governs and note; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "CopilotInteraction audit records cover Copilot use in Outlook, including mobile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "For user interactions with Copilot or Cowork, this property contains CopilotInteraction. ... Outlook ... The user in engaging Copilot while using Outlook (desktop, web, or mobile).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].note; Governance controls: Audit API clouds",
+      "type": "availability",
+      "claim": "The Graph audit query API is listed for the global service, not US Government L4 or L5 (DOD).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0",
+      "quote": "| Global service | US Government L4 | US Government L5 (DOD) | China operated by 21Vianet | ... | ✅ | ❌ | ❌ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: At rollout; Governance controls: User setting",
+      "type": "admin-path",
+      "claim": "Outlook mobile's user-level control is Settings > Privacy > Connected experiences that analyze your content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "We're making a change to the privacy control \"Connected experiences that analyze your content,\" found in Settings > Privacy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: At rollout; Governance controls: User setting",
+      "type": "applicability",
+      "claim": "That privacy control also disables Copilot features on iOS and Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "This control also disables Copilot features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: Which surfaces a block reaches",
+      "type": "behaviour",
+      "claim": "The two cited management pages disagree about whether the Integrated Apps block also reaches Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "This setting blocks Copilot in the Microsoft Copilot app, Teams, Outlook, and Copilot Chat on the web for all users. / Integrated Apps: The app is only be blocked in the Microsoft Copilot application and Outlook. Teams continues to honor the current setting",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Open questions: Purview data loss prevention",
+      "type": "applicability",
+      "claim": "Whether Copilot DLP rules cover the overlay's on-screen content remains undocumented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "A rule configured to protect items with sensitivity labels applies to Microsoft 365 Copilot, Copilot Chat, and Cowork ... Emails sent on or after January 1, 2025. ... Calendar invites aren't supported.",
+      "severity": "blocker",
+      "fix": "Replace this open question with 'Microsoft documents that sensitivity-label DLP rules apply to Copilot Chat and cover emails sent on or after January 1, 2025; calendar invites are not supported.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. Do not assert identical overlay and side-pane UI behavior."
+    },
+    {
+      "n": 55,
+      "where": "Governance guidance: At rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The guidance names the Outlook mobile privacy control, but that control has no row in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Brief the helpdesk ... on the user-level Settings > Privacy control ... / Controls table contains only Copilot app blocking, app availability and audit search.",
+      "severity": "minor",
+      "fix": "Remove the privacy-control clause from the At rollout checklist bullet, leaving 'Brief the helpdesk on the overlay.' Keep the documented user-setting explanation in Governance controls; do not add a new row during correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T07:48:40.347Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500160",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office/office-365-management-api/copilot-schema",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat#block-users-from-using-copilot-chat",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether the Copilot app, and so Copilot Chat in Outlook mobile, is blocked for the whole organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Block app"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users can install and use the Copilot app themselves in Outlook and the Microsoft Copilot app",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Users",
+          "Specific users/group in the organization can install"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Audit search for Copilot interactions, Outlook included",
+        "docs": "https://learn.microsoft.com/purview/audit-copilot",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Activities – operation names"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Audit search for Copilot interactions, Outlook included",
+        "docs": "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/security/auditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

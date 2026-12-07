@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap 549286"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=549286"
     kind: "roadmap"
+  - title: "Microsoft 365 Roadmap 549287"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=549287"
+    kind: "roadmap"
   - title: "Release notes for Outlook for Windows (new)"
     url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-new"
     kind: "learn"
@@ -39,6 +42,9 @@ sources:
     kind: "learn"
   - title: "View or modify policy properties in Exchange Online for Outlook on the web and the new Outlook for Windows"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties"
+    kind: "learn"
+  - title: "Outlook on the web in Exchange Online"
+    url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-web-app-mailbox-policies"
     kind: "learn"
   - title: "Understand licensing in new Outlook for Windows"
     url: "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options"
@@ -71,19 +77,23 @@ changes:
     note: "New briefing: Worldwide launch of new Search Folder types, folder filters and Search Folders in Settings, with the SearchFoldersEnabled policy control."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 48 statements contradicted, 4 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected: removed unsupported statements that Search Folders reach no new data and that the change adds no sign-in, permission or sharing mechanism; added two sources."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
+  claims: 44
   confirmed: 44
-  unconfirmed: 4
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "f7d1607f279d18a108076fab64b06e81"
+  attempts: 0
+  hash: "8bcad95173cefb5457f7ddc3381ff69c"
 ---
 
 ## What's changing
@@ -96,17 +106,17 @@ This roadmap item covers the Worldwide (Standard Multi-Tenant) cloud on Desktop 
 
 ## Why it matters
 
-For most tenants this is a user-experience change, not a governance one. Search Folders only gather mail the user can already open, so the new types (attachments, age, size) and the folder filter change how people find mail, not what they can reach. The visible change for support staff is that managing Search Folders now sits in Settings, and that Search Folders now expire automatically, which may prompt "my Search Folder disappeared" calls.
+For most tenants this is a user-experience change, not a governance one. Search Folders display mailbox items matching their search scope and criteria, so the new types (attachments, age, size) and the folder filter change how people find mail. The visible change for support staff is that managing Search Folders now sits in Settings, and that Search Folders now expire automatically, which may prompt "my Search Folder disappeared" calls.
 
 If nobody acts, users get the new options: the release notes say these features roll out automatically, and Search Folders are visible by default in Outlook on the web mailbox policies.
 
 ## Risk assessment
 
 **Data exposure**
-- No change: a Search Folder shows items from folders in its search scope that match its criteria, so the new types surface nothing the user could not already open.
+- Search Folders display mailbox items matching their search scope and criteria.
 
 **Security & identity**
-- No change: the feature introduces no new sign-in, permission or sharing mechanism.
+- Microsoft's roadmap description does not mention changes to sign-in, permissions or sharing.
 
 **Autonomy & actions**
 - No change: Search Folders filter and display mail; Microsoft describes no actions they take on items.
@@ -169,19 +179,13 @@ If nobody acts, users get the new options: the release notes say these features 
 - Will Microsoft add a per-type setting so administrators can hide individual Search Folder types? Watch Message center.
 
 <!-- rationale
-risk: Low. Search Folders group items already in the user's own mailbox; the change adds ways to filter them and moves their management into Settings, and reaches no new data.
+risk: Low. Search Folders display mailbox items matching their search scope and criteria; the change adds ways to filter them and moves their management into Settings.
 cost: Low. New Outlook for Windows needs a plan that includes the Microsoft 365 desktop apps; Microsoft publishes no separate licence or charge for these Search Folder types. The only cost shown is help desk and communication time.
 impact: Low. Users who build Search Folders in new Outlook or Outlook on the web notice the new types and the move to Settings; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: The new types surface nothing the user could not already open and reach no new data. | Found: Searched: 'new Outlook Search Folders permissions sign in sharing existing access virtual folder mail'. Read EWS search-folder documentation and new Outlook release notes; they describe scope and virtual items, not this change's access-boundary guarantee. | Fix: Remove the guarantees 'only gather mail the user can already open', 'nothing the user could not already open' and 'reaches no new data'. Retain the verified premise: 'Search Folders display mailbox items matching their search scope and criteria.'
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature introduces no new sign-in mechanism. | Found: Searched: '"Search Folders" "new Outlook" "sign-in" "permissions"'. Read new Outlook release notes, policy-management and EWS search-folder documentation; none states that this change introduces no sign-in mechanism. | Fix: Replace the Security & identity bullet with 'Microsoft's roadmap description does not mention changes to sign-in, permissions or sharing.'
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature introduces no new permission mechanism. | Found: Searched: '"Search Folders" "new Outlook" "sign-in" "permissions"'. Read EWS search-folder documentation, new Outlook release notes and policy-management; none states that the new types introduce no permission mechanism. | Fix: Replace the Security & identity bullet with 'Microsoft's roadmap description does not mention changes to sign-in, permissions or sharing.'
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature introduces no new sharing mechanism. | Found: Searched: '"Search Folders" "new Outlook" "sharing"'. Read new Outlook release notes, EWS search-folder documentation and returned Outlook sharing material; none states that this feature introduces no sharing mechanism. | Fix: Replace the Security & identity bullet with 'Microsoft's roadmap description does not mention changes to sign-in, permissions or sharing.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].governs; controls[0].note; Governance controls / applicability: The availability setting reaches the mailboxes to which the Outlook on the web mailbox policy applies. | Found: Outlook on the web mailbox policies control the availability of settings and features in Outlook on the web (formerly known as Outlook Web App). A mailbox can only have one Outlook on the web mailbox policy applied to it. | Fix: Add 'Outlook on the web in Exchange Online' at https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-web-app-mailbox-policies to sources. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-web-app-mailbox-policies
-- [supported, minor] What's changing; Scope: Clouds / record: The same feature for GCC, GCC High and DoD is listed under separate roadmap item 549287. | Found: "id": 549287, "title": "Outlook: New search folder types", "clouds": ["GCC", "GCC High", "DoD"] | Fix: Add 'Microsoft 365 Roadmap 549287' at https://www.microsoft.com/microsoft-365/roadmap?id=549287 to sources for the government-cloud comparison.
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope: Licences; rationale: cost / licensing: Using classic or new Outlook for Windows with a Microsoft 365 organisational address needs a plan including the desktop Microsoft 365 apps. | Found: To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps. | Fix: Clarify the licence wording in the notes, body, Scope and cost rationale: 'For a single-account setup, classic or new Outlook for Windows with a Microsoft 365 organisational address needs a plan including the desktop Microsoft 365 apps. In a multiple-account setup, once an account with a qualifying desktop-app licence is added, secondary accounts such as Business Basic or E1 can also be added.' Retain the citation to https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
 -->

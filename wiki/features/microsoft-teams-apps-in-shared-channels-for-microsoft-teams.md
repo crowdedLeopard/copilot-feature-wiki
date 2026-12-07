@@ -120,7 +120,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Entra admin center"
-      path: "External Identities > Cross-tenant access settings > Organizational settings > organization's inbound access > B2B direct connect > Customize settings > External users and groups"
+      path: "External Identities > Cross-tenant access settings > Organizational settings > organization's inbound access > B2B direct connect > Customize settings > External users and groups > Allow access > All external users and groups"
       docs: "https://learn.microsoft.com/microsoft-365/solutions/collaborate-teams-direct-connect"
     api:
       kind: "graph"
@@ -147,19 +147,23 @@ changes:
     note: "New briefing: apps in shared channels, with the app availability, shared channel policy, B2B direct connect and audit controls that govern them."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 78 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected the manifest guidance (supportsChannelFeatures replaces supportedChannelTypes on v1.25 or later; earlier published apps keep working), removed an unsupported claim that bots act only in the channel, and extended the B2B direct connect inbound path."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 75
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "8fe1cf14d2759b79adfeee64f12dff9c"
+  claims: 88
+  confirmed: 88
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "981f15c4aa25ce664d06bfa7c7963e4e"
 ---
 
 ## What's changing
@@ -189,10 +193,10 @@ Shared channels are enabled by default in Teams, but no app appears in a shared 
 - App centric management's **Specific users or groups** option excludes guests even if they are assigned. Microsoft has not documented how app availability applies to B2B direct connect participants, who are not guests.
 
 **Autonomy & actions**
-- A bot added to a shared channel answers external participants in the channel. Microsoft's testing guidance notes that a direct message from an agent to a user outside your tenant fails, and the activity feed notification API does not support cross-tenant notifications for apps in a shared channel, so bots act only in the channel for those users.
+- A bot added to a shared channel answers external participants in the channel. Microsoft's testing guidance notes that a direct message from an agent to a user outside your tenant fails, and the activity feed notification API does not support cross-tenant notifications for apps in a shared channel.
 
 **Change & support**
-- Owners who expect a team's apps to appear in a shared channel will not find them: each app is added per channel, from the host team. Custom apps need manifest updates (supportsChannelFeatures: tier1, in app manifest v1.25 and later); see /features/microsoft-teams-identify-custom-apps-that-need-updates-for-teams-private-and-shared-channe/.
+- Owners who expect a team's apps to appear in a shared channel will not find them: each app is added per channel, from the host team. When updating an app manifest to v1.25 or later, replace supportedChannelTypes with supportsChannelFeatures: tier1. Apps already published with an earlier manifest version continue to work. See /features/microsoft-teams-identify-custom-apps-that-need-updates-for-teams-private-and-shared-channe/.
 
 ## Cost and licensing
 
@@ -214,7 +218,7 @@ Third-party apps may carry their own charges: the Teams app management article l
 - Review which apps are available to **Everyone** under Teams apps > Manage apps, since apps available to your organisation are also available in shared channels.
 - Decide which users may create shared channels and invite external participants, using **Create shared channels** and **Invite external users to shared channels** in Teams policies.
 - List the partner organisations with inbound B2B direct connect access in cross-tenant access settings; their participants can use apps your owners add.
-- Ask owners of custom apps to declare supportsChannelFeatures: tier1 (app manifest v1.25 and later) and test with an external participant before offering the app in shared channels.
+- Ask owners of custom apps to test with an external participant before offering the app in shared channels.
 
 ### At rollout
 - Tell shared channel owners that apps are added per channel from the host team, and that external participants can use what they add.
@@ -236,7 +240,7 @@ Third-party apps may carry their own charges: the Teams app management article l
 <tr><td data-label="Control"><strong>Tenant or policy switch for apps in shared channels</strong><br><small>Tenant</small><br><small class="controls__note">Shared channel owners manage tabs and apps in their channel; members only where the owner allows.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users can create shared channels, and so become the owners who add apps</strong><br><small>User</small><br><small class="controls__note">Policy changes may take 24 hours to take effect.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams › Teams policies › policy › Edit › Create shared channels <a href="https://learn.microsoft.com/microsoft-365/solutions/collaborate-teams-direct-connect" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsChannelsPolicy -Identity &lt;policy name&gt; -AllowSharedChannelCreation $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether shared channel owners can invite people from other organisations</strong><br><small>User</small><br><small class="controls__note">External members or teams already in a channel keep access when this is set to FALSE.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams › Teams policies › policy › Edit › Invite external users to shared channels <a href="https://learn.microsoft.com/microsoft-365/solutions/collaborate-teams-direct-connect" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsChannelsPolicy -Identity &lt;policy name&gt; -AllowChannelSharingToExternalUser $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users from a partner organisation can be invited to your shared channels (B2B direct connect inbound)</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets b2bDirectConnectInbound. B2B direct connect is disabled by default. Changes may take up to six hours.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>External Identities › Cross-tenant access settings › Organizational settings › organization's inbound access › B2B direct connect › Customize settings › External users and groups <a href="https://learn.microsoft.com/microsoft-365/solutions/collaborate-teams-direct-connect" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/policies/crossTenantAccessPolicy/partners/{id}</code> <a href="https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationpartner-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users from a partner organisation can be invited to your shared channels (B2B direct connect inbound)</strong><br><small>Tenant</small><br><small class="controls__note">The request body sets b2bDirectConnectInbound. B2B direct connect is disabled by default. Changes may take up to six hours.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>External Identities › Cross-tenant access settings › Organizational settings › organization's inbound access › B2B direct connect › Customize settings › External users and groups › Allow access › All external users and groups <a href="https://learn.microsoft.com/microsoft-365/solutions/collaborate-teams-direct-connect" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/policies/crossTenantAccessPolicy/partners/{id}</code> <a href="https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationpartner-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Audit search for apps installed and tabs added in Teams</strong><br><small>Tenant</small><br><small class="controls__note">Monitoring only. TabAdded records a user adding a tab to a channel.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Audit › Activities <a href="https://learn.microsoft.com/microsoftteams/audit-app-management-activities" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;start date&gt; -EndDate &lt;end date&gt; -Operations AppInstalled</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -260,13 +264,9 @@ cost: Low. The Teams service description lists Teams Apps and shared channels in
 impact: Medium. Shared channel owners, members and external participants see apps in the channels where an owner adds them; people outside shared channels see no change.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Autonomy & actions / behaviour: Bots act only in the channel for external users. | Found: Searched: 'Teams shared channel bots external users only channel direct message limitations'; '"shared channels" "bots" "only" "external"'. Read build-apps-for-shared-private-channels and apps-external-users. Neither states that these messaging restrictions confine all bot actions to the channel. | Fix: Delete ', so bots act only in the channel for those users'. Retain the two individually documented direct-message and activity-feed restrictions; they do not establish a general action or data boundary.
-- [contradicted, blocker] Risk assessment: Change & support; Governance guidance: Before rollout / behaviour: Custom apps need manifest updates to declare supportsChannelFeatures: tier1. | Found: Replace `supportedChannelTypes` with `supportsChannelFeatures` when you update your app manifest to v1.25 or later. Apps already published with an earlier app manifest version continue to work. | Fix: Replace the blanket requirement with: 'When updating an app manifest to v1.25 or later, replace supportedChannelTypes with supportsChannelFeatures: tier1. Apps already published with an earlier manifest version continue to work.' Use this qualification wherever manifest updates are requested. Source: https://learn.microsoft.com/microsoftteams/platform/build-apps-for-shared-private-channels. | Source: https://learn.microsoft.com/microsoftteams/platform/build-apps-for-shared-private-channels
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: What works depends on the app / behaviour: The developer page says agent and tab apps are currently supported in shared and private channels. | Found: Currently, agent and tab apps are supported in shared and private channels. | Fix: Add: 'The Teams limits article still says bots, connectors and message extensions are not supported in shared channels, which conflicts with the developer guidance.' Cite https://learn.microsoft.com/microsoftteams/limits-specifications-teams#teams-and-channels, whose limitations state 'Bots, connectors, and message extensions aren't supported.' | Source: https://learn.microsoft.com/microsoftteams/platform/build-apps-for-shared-private-channels
-- [supported, minor] controls[5].ui / admin-path: Inbound B2B direct connect users are configured at External Identities > Cross-tenant access settings > Organizational settings > organization's inbound access > B2B direct connect > Customize settings > External users and groups. | Found: Select the inbound access link for the organization that you want to modify. 3. On the **B2B direct connect** tab, choose **Customize settings**. 4. On the **External users and groups** tab, choose **Allow access** and **All external users and groups**. | Fix: The organization's inbound access wording is a valid placeholder, not a wrong label. The route reaches the correct tab but stops before its controls. Extend it to 'External Identities > Cross-tenant access settings > Organizational settings > organization's inbound access > B2B direct connect > Customize settings > External users and groups > Allow access > All external users and groups'. Source: https://learn.microsoft.com/microsoft-365/solutions/collaborate-teams-direct-connect. | Source: https://learn.microsoft.com/microsoft-365/solutions/collaborate-teams-direct-connect
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist instructs setting the custom-app manifest's channel-readiness control without a corresponding controls-table row. | Found: Checklist: 'Ask owners of custom apps to declare supportsChannelFeatures: tier1'. Controls table: app availability, app blocking, missing tenant switch, channel creation, invitations, B2B direct connect and audit; no manifest-setting row. | Fix: Remove the manifest-setting instruction from the checklist, leaving 'Ask owners of custom apps to test with an external participant before offering the app in shared channels.' Keep the corrected manifest explanation in Risk assessment. Do not add a control row.
+- [supported, minor] controls[3].ui; rendered table; Governance guidance / admin-path: Shared channel creation is controlled through Teams admin center > Teams > Teams policies > policy > Edit > Create shared channels. | Found: You manage teams policies by going to Teams > Teams policies in the Microsoft Teams admin center. To access this policy in the new experience, navigate to Settings & policies -> Custom Policies for users and groups -> Teams. | Fix: Keep controls[3].ui: its cited collaborate-teams-direct-connect procedure gives this route. Add to Governance controls: 'In the new Teams admin center experience, Teams policies are under Settings & policies > Custom Policies for users and groups > Teams.' Cite https://learn.microsoft.com/microsoftteams/teams-policies. | Source: https://learn.microsoft.com/microsoftteams/teams-policies
+- [supported, minor] controls[4].ui; rendered table; Governance guidance / admin-path: External invitations are controlled through Teams admin center > Teams > Teams policies > policy > Edit > Invite external users to shared channels. | Found: You manage teams policies by going to Teams > Teams policies in the Microsoft Teams admin center. To access this policy in the new experience, navigate to Settings & policies -> Custom Policies for users and groups -> Teams. | Fix: Keep controls[4].ui: its cited collaborate-teams-direct-connect procedure gives this route. The same single sentence requested for controls[3].ui covers this row: 'In the new Teams admin center experience, Teams policies are under Settings & policies > Custom Policies for users and groups > Teams.' Cite https://learn.microsoft.com/microsoftteams/teams-policies. | Source: https://learn.microsoft.com/microsoftteams/teams-policies
 -->

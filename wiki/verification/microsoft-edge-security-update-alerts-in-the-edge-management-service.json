@@ -3,7 +3,7 @@
   "roadmapId": 558435,
   "title": "Microsoft Edge: security update alerts with a severity threshold in the Edge management service",
   "status": "verified-with-gaps",
-  "date": "2026-11-24",
+  "date": "2026-12-07",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -12,37 +12,147 @@
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
   "notes": [
-    "claim 66: severity blocker on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page",
+    "claim 56: severity blocker on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page",
     "the verifier wrote \"hold\" but listed no blocker and fewer than three majors; the claims decide, so the page is not held"
   ],
   "hold": null,
   "counts": {
-    "claims": 66,
-    "confirmed": 64,
+    "claims": 57,
+    "confirmed": 55,
     "unconfirmed": 1,
     "contradicted": 1,
     "blocker": 0,
     "major": 1,
     "minor": 2
   },
-  "summary": "The briefing incorrectly says Microsoft Learn never mentions end users: the cited dashboard page describes restart notifications sent to users. The alert behaviour, rollout dates and admin paths are supported; the automation row is a policy instruction rather than a runnable call, and the claim about every managed device is unsubstantiated.",
+  "summary": "The alert behaviour, rollout notice and documented navigation are supported. The impact rationale incorrectly says Learn never mentions end users: its separate restart actions can notify users or restart their browsers, though these are not automatic consequences of security alerts. The automation column also contains an instruction rather than a scriptable call.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
-      "type": "record",
-      "claim": "This roadmap change concerns Microsoft Edge.",
+      "where": "title; summary; What's changing; Why it matters; controls[0].note",
+      "type": "behaviour",
+      "claim": "Administrators can configure a minimum severity threshold so security update alerts identify releases meeting or exceeding it.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Edge\"]",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "You can configure a minimum severity threshold for security update alerts. Alerts are generated when a newly released Microsoft Edge update includes security fixes that meet or exceed the configured severity level, including zero-day vulnerability fixes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Security update alerts include zero-day vulnerability fixes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "Alerts are generated when a newly released Microsoft Edge update includes security fixes that meet or exceed the configured severity level, including zero-day vulnerability fixes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing: roadmap aim",
+      "type": "record",
+      "claim": "The roadmap describes identifying updates needing attention while avoiding routine-release notifications.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This helps organizations quickly identify updates that may require attention, while avoiding unnecessary notifications for routine releases.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Security update alerts appear in the monitoring dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "When a new security update becomes available, an alert is displayed in the monitoring dashboard with information about the release, its severity, the security vulnerabilities addressed, and the devices that may require updating.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing: alert contents",
+      "type": "behaviour",
+      "claim": "Each alert identifies the released Edge version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "Edge version released - The Microsoft Edge version containing the security update and the date the update was released.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing: alert contents",
+      "type": "behaviour",
+      "claim": "Each alert includes the update release date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "Edge version released - The Microsoft Edge version containing the security update and the date the update was released.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing: alert contents",
+      "type": "behaviour",
+      "claim": "The alert severity is the highest security severity among vulnerabilities addressed in the release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "Severity level - The highest security severity associated with vulnerabilities addressed in the release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing: alert contents",
+      "type": "behaviour",
+      "claim": "Alerts list the addressed CVEs, meaning Common Vulnerabilities and Exposures.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "CVEs addressed - The Common Vulnerabilities and Exposures (CVEs) addressed by the release, helping you understand the security issues resolved by the update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Alerts show affected managed-device counts by Edge channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "Affected devices by channel - The number of managed devices in each Microsoft Edge channel that may require updating.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing: alert contents",
+      "type": "behaviour",
+      "claim": "Alerts give the latest available versions for Stable, Extended Stable, Beta, Dev and Canary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "Latest available version by channel - The current version available for each Microsoft Edge channel, including Stable, Extended Stable, Beta, Dev, and Canary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "An administrator can review update details from an alert and take action to bring managed devices up to date.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "From the alert, you can review the update details, understand which CVEs were addressed, identify affected devices across channels, and take action to help ensure managed devices are running the latest secure version of Microsoft Edge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -50,51 +160,7 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: releasePhase; Scope",
-      "type": "record",
-      "claim": "The roadmap lists General Availability as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: releasePhase; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Preview as a release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists the platform as Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
+      "n": 13,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The General Availability target is October CY2026.",
@@ -105,7 +171,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 14,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is April CY2026.",
@@ -116,164 +182,43 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-13T23:01:05.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-13T23:01:05\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "summary; What's changing; Why it matters; controls[0]",
-      "type": "behaviour",
-      "claim": "Administrators can configure a minimum severity threshold so alerts concern new Edge updates with security fixes meeting or exceeding that threshold.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "You can configure a minimum severity threshold for security update alerts. Alerts are generated when a newly released Microsoft Edge update includes security fixes that meet or exceed the configured severity level, including zero-day vulnerability fixes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "The threshold-based alerts include zero-day vulnerability fixes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "Alerts are generated when a newly released Microsoft Edge update includes security fixes that meet or exceed the configured severity level, including zero-day vulnerability fixes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes the aim as identifying updates needing attention while avoiding routine-release notifications.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This helps organizations quickly identify updates that may require attention, while avoiding unnecessary notifications for routine releases.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Security update alerts appear in the monitoring dashboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "When a new security update becomes available, an alert is displayed in the monitoring dashboard with information about the release, its severity, the security vulnerabilities addressed, and the devices that may require updating.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "An alert shows the released Edge version.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "Edge version released - The Microsoft Edge version containing the security update and the date the update was released.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "An alert shows the update's release date.",
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "Edge version released - The Microsoft Edge version containing the security update and the date the update was released.",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "An alert shows the highest severity among vulnerabilities addressed in the release.",
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "Severity level - The highest security severity associated with vulnerabilities addressed in the release.",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "An alert lists the Common Vulnerabilities and Exposures addressed by the update.",
+      "where": "front matter: releasePhase; Scope",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Preview.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "CVEs addressed - The Common Vulnerabilities and Exposures (CVEs) addressed by the release, helping you understand the security issues resolved by the update.",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "An alert gives counts of affected managed devices by Edge channel.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "Affected devices by channel - The number of managed devices in each Microsoft Edge channel that may require updating.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "An alert shows the latest available version for each Edge channel.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "Latest available version by channel - The current version available for each Microsoft Edge channel, including Stable, Extended Stable, Beta, Dev, and Canary.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The documented channel list includes Stable, Extended Stable, Beta, Dev and Canary.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "Latest available version by channel - The current version available for each Microsoft Edge channel, including Stable, Extended Stable, Beta, Dev, and Canary.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "An administrator can review update details from an alert.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "From the alert, you can review the update details, understand which CVEs were addressed, identify affected devices across channels",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Learn describes administrators taking action from alerts to help get managed devices onto the latest secure version.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "From the alert, you can review the update details, understand which CVEs were addressed, identify affected devices across channels, and take action to help ensure managed devices are running the latest secure version of Microsoft Edge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
       "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "The severity filter is admin-opt-in: the existing experience notifying admins of every new Edge update remains by default.",
+      "claim": "The severity-filtering control is admin-opt-in: notifications for all new updates remain the default.",
       "status": "supported",
       "source": "Message Center post MC1458480",
       "quote": "By default, the existing experience that notifies admins of all new Edge updates will remain. Admins can now choose to specify when they would like to receive new update notifications.",
@@ -281,30 +226,8 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Microsoft's notice says no action is taken on the administrator's behalf.",
-      "status": "supported",
-      "source": "Message Center post MC1458480",
-      "quote": "No action will be taken on behalf of the administrator.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Microsoft's notice says administrators can choose when to receive new-update notifications.",
-      "status": "supported",
-      "source": "Message Center post MC1458480",
-      "quote": "Admins can now choose to specify when they would like to receive new update notifications.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "summary",
+      "n": 19,
+      "where": "summary: no action required",
       "type": "record",
       "claim": "The rollout requires no administrator action.",
       "status": "supported",
@@ -314,10 +237,21 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Scope",
+      "n": 20,
+      "where": "What's changing: Microsoft's notice",
       "type": "record",
-      "claim": "Microsoft's notice says Worldwide General Availability rollout begins mid-October 2026.",
+      "claim": "Microsoft says no action is taken on the administrator's behalf.",
+      "status": "supported",
+      "source": "Message Center post MC1458480",
+      "quote": "No action will be taken on behalf of the administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Scope: rollout begins",
+      "type": "record",
+      "claim": "Microsoft's notice says rollout begins mid-October 2026.",
       "status": "supported",
       "source": "Message Center post MC1458480",
       "quote": "General Availability (Worldwide): We will begin rolling out mid-October 2026 (previously mid-September)",
@@ -325,10 +259,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Scope",
+      "n": 22,
+      "where": "What's changing; Scope: expected completion",
       "type": "record",
-      "claim": "Microsoft's notice expects rollout completion by the end of October 2026.",
+      "claim": "Microsoft expects rollout to complete by end of October 2026.",
       "status": "supported",
       "source": "Message Center post MC1458480",
       "quote": "expect to complete by end of October 2026 (previously end of September).",
@@ -336,32 +270,32 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing",
+      "n": 23,
+      "where": "What's changing: previous rollout start",
       "type": "record",
       "claim": "The previously announced rollout start was mid-September.",
       "status": "supported",
       "source": "Message Center post MC1458480",
-      "quote": "mid-October 2026 (previously mid-September)",
+      "quote": "We will begin rolling out mid-October 2026 (previously mid-September)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing",
+      "n": 24,
+      "where": "What's changing: previous rollout completion",
       "type": "record",
-      "claim": "The previously announced rollout completion was the end of September.",
+      "claim": "The previously announced completion was end of September.",
       "status": "supported",
       "source": "Message Center post MC1458480",
-      "quote": "end of October 2026 (previously end of September).",
+      "quote": "expect to complete by end of October 2026 (previously end of September).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 25,
       "where": "What's changing; Risk assessment: Change & support; Scope",
       "type": "availability",
-      "claim": "Monitoring data is currently Windows-only, excluding macOS, iOS and Android from dashboard device counts.",
+      "claim": "Monitoring data is currently available only for Windows devices, not macOS, iOS or Android.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
       "quote": "Monitoring data is currently only available for Windows devices.",
@@ -369,95 +303,18 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[0].ui; controls[0].api; What's changing; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft documents a configurable severity threshold but not its admin UI route or automation operation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge policy security update alerts severity threshold API Microsoft Graph monitoring EdgeManagementEnabled. Read Monitoring dashboard, EdgeManagementEnabled and release-note excerpts; no threshold route or automation operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "What's changing; Risk assessment: Security & identity; Open questions",
-      "type": "absence",
-      "claim": "Learn does not list the selectable severity levels for this threshold.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge management service security update alerts minimum severity threshold setting severity levels email notification Enable version monitoring. Read Monitoring dashboard and release-note excerpts; no selectable levels listed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Data exposure; Governance controls",
-      "type": "behaviour",
-      "claim": "Enable version monitoring is a mandatory prerequisite for viewing device insights on the dashboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "To view device insights on this page, you must first turn on the toggle to Enable version monitoring.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Learn describes version monitoring as necessary for Edge to receive diagnostic data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "This is a mandatory step to ensure that Microsoft Edge receives the necessary diagnostic data to keep the browser secure, up to date, and performing as expected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The without-URL version-monitoring option sends optional diagnostic data but disables URL and per-page usage data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "It also disables the UrlDiagnosticDataEnabled policy to not send data about page URLs and per-page usage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The with-URL version-monitoring option sends optional diagnostic data including URL and per-page usage data.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "It also enables the UrlDiagnosticDataEnabled policy to send data about page URLs and per-page usage to help make browsing and search better.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The service deletes a device's update information when the device has not sent data for 30 days.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "If a device has not sent data for 30 days, then the update information for that device will be deleted from the Edge management service.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[1].note; licensing.notes; Risk assessment; Scope; Governance guidance; Governance controls",
+      "n": 26,
+      "where": "controls[1].note; Risk assessment; Cost and licensing; Scope; Governance guidance; Governance controls",
       "type": "role",
-      "claim": "Access to the Edge management service requires the Microsoft Edge Administrator role.",
+      "claim": "The service prerequisites require the Microsoft Edge Administrator role for access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
-      "quote": "You must be a Microsoft Edge Administrator to access the experience in Microsoft 365 Admin Center",
+      "quote": "You must be a Microsoft Edge Administrator to access the experience in Microsoft 365 Admin Center (Note: GDAP roles are currently not fully supported).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 27,
       "where": "controls[1].note; Risk assessment; Governance guidance",
       "type": "role",
       "claim": "GDAP roles are currently not fully supported.",
@@ -468,118 +325,30 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The dashboard has a Force auto restart when device is idle update action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "Force auto restart when device is idle: This action automatically restarts the users' browsers to apply the latest update when their device is detected as idle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The forced-restart action may cause loss of content input.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "Note: This may cause loss of content input.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The dashboard has a Recommend restart update action.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "Recommend restart: This action sends a notification to the user to restart their browser to apply the latest update.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Why it matters; Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The sources do not say that an alert automatically updates devices or triggers either restart action.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge management service security update alerts minimum severity threshold setting severity levels email notification Enable version monitoring. Read dashboard update actions and alert section, roadmap, and MC1458480; no automatic alert-triggered action stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "Learn does not document email or other delivery channels for security update alerts.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge management service security update alerts minimum severity threshold setting severity levels email notification Enable version monitoring. Read dashboard and release-note excerpts; email result concerns extension requests, not security update alerts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; Open questions",
-      "type": "licensing",
-      "claim": "The security update alert licensing model is unknown because Microsoft has not published a licence requirement for this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge management service security update alerts license pricing billing monitoring dashboard. Read Monitoring dashboard, service prerequisites, and release-note excerpts; none names a licence for security update alerts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "The monitoring dashboard page names no licence requirement for security update alerts.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge management service security update alerts license pricing billing monitoring dashboard. Read the full Monitoring dashboard page, including Security update alerts; it names no licence requirement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The service prerequisites name an admin role, Edge version and supported operating systems but no licence for the service itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge management service security update alerts license pricing billing monitoring dashboard. Read Get started with configuration policies: prerequisites name version, role and OS; the Intune licence applies to creating Intune policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Creating an Intune-type configuration policy requires an Intune licence.",
+      "n": 28,
+      "where": "Scope; Cost and licensing: prerequisites",
+      "type": "availability",
+      "claim": "The service requires Microsoft Edge 115.0.1901.7 or greater.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
-      "quote": "Choose whether you would like to create an Intune type policy or Cloud (you must have an Intune license to be able to create an Intune policy).",
+      "quote": "You must have Microsoft Edge 115.0.1901.7 or greater installed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft documents no meter for security update alerts at the time of writing in November 2026.",
+      "n": 29,
+      "where": "Scope; Cost and licensing: prerequisites",
+      "type": "availability",
+      "claim": "The service prerequisites name Windows, macOS, iOS and Android as supported operating systems.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge management service security update alerts license pricing billing monitoring dashboard. Read dashboard, service page and release-note excerpts; none publishes a meter or charge for security update alerts.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "You must be using one of the following supported operating systems: Windows, macOS, iOS, or Android.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Scope",
+      "n": 30,
+      "where": "Scope: GCC",
       "type": "availability",
       "claim": "The Edge management service is currently unavailable to customers with GCC plans.",
       "status": "supported",
@@ -589,43 +358,32 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Scope; Cost and licensing",
-      "type": "availability",
-      "claim": "The service prerequisites require Microsoft Edge 115.0.1901.7 or greater.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
-      "quote": "You must have Microsoft Edge 115.0.1901.7 or greater installed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Scope; Cost and licensing",
-      "type": "availability",
-      "claim": "The service prerequisites list Windows, macOS, iOS and Android as supported operating systems.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
-      "quote": "You must be using one of the following supported operating systems: Windows, macOS, iOS, or Android.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Scope",
+      "n": 31,
+      "where": "controls[0].ui and .api; What's changing; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Learn does not say which licences a user needs for their device to be counted in monitoring.",
+      "claim": "Microsoft has not documented a navigation path or automation operation for configuring the security-alert severity threshold.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge management service security update alerts diagnostic data version monitoring EdgeManagementEnabled required license affected devices. Read dashboard, service prerequisites and release-note excerpts; no device-counting licence stated.",
+      "quote": "Searched: Edge security update alerts severity threshold settings configure severity levels API policy; Edge security update alerts Graph beta. Read monitoring dashboard, service setup, Graph browser-edge-concept-overview and release-note excerpts; no threshold path or operation found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[1].ui; Governance controls",
+      "n": 32,
+      "where": "What's changing; Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Learn does not list the severity levels available for the threshold.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge management service security update alerts severity threshold settings configure severity levels API policy. Read the monitoring dashboard and release-note excerpts; they say minimum severity threshold without enumerating selectable levels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].ui; rendered Governance controls table and prose",
       "type": "admin-path",
-      "claim": "Access the Edge management service in the Microsoft 365 admin center at Settings > Microsoft Edge.",
+      "claim": "The Microsoft 365 admin center path Settings > Microsoft Edge opens the Edge management service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
       "quote": "Go to the Microsoft 365 admin center and sign in. In the main left navigation bar, go to Settings > Microsoft Edge.",
@@ -633,21 +391,21 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "controls[1].api",
+      "n": 34,
+      "where": "controls[1].api; rendered Governance controls table",
       "type": "absence",
-      "claim": "No API equivalent is documented for entering the Edge management service experience.",
+      "claim": "No automation equivalent is documented for opening the Edge service experience in the admin centre.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge management service access experience Settings Microsoft Edge API automation administrator role monitoring security update alerts. Read service Access the experience and Graph Edge overview excerpt; APIs shown manage IE site lists, not entry to the experience.",
+      "quote": "Searched: Microsoft Graph Edge management service access administrator role assignment API Edge Administrator. Read service Access the experience and Graph browser-edge-concept-overview; role-assignment APIs manage permissions, not this row's navigation into the service.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
+      "n": 35,
       "where": "controls[2].ui; rendered Governance controls table",
       "type": "admin-path",
-      "claim": "The Windows Group Policy path is Administrative Templates > Microsoft Edge > Manageability > Microsoft Edge management enabled.",
+      "claim": "The Group Policy path is Administrative Templates > Microsoft Edge > Manageability > Microsoft Edge management enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementenabled",
       "quote": "GP name: Microsoft Edge management enabled; GP path (Mandatory): Administrative Templates/Microsoft Edge/Manageability",
@@ -655,21 +413,32 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 36,
       "where": "controls[2].api; rendered Governance controls table",
       "type": "command",
-      "claim": "Setting EdgeManagementEnabled to 0 or disabled stops browsers checking in with the Edge management service.",
+      "claim": "Setting EdgeManagementEnabled to 0 or disabled disables browser check-in with the service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
       "quote": "To disable the checking in with the Edge management service you can set the EdgeManagementEnabled policy to 0 or disabled.",
       "severity": "minor",
-      "fix": "Remove controls[2] and its rendered table row, retaining the supported policy explanation in Governance controls prose. The instruction is true but is not a runnable API or automation call; do not replace it with a claim that automation is undocumented."
+      "fix": "Remove controls[2] and its rendered table row, retaining the supported policy explanation in Governance controls prose. The instruction is accurate but is not a scriptable operation; do not replace it with a claim that policy automation is undocumented."
     },
     {
-      "n": 59,
-      "where": "controls[2].governs; Governance controls",
+      "n": 37,
+      "where": "controls[2].note; Governance controls",
+      "type": "availability",
+      "claim": "The EdgeManagementEnabled Group Policy setting is Windows-only; its reference marks macOS, Android and iOS unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementenabled",
+      "quote": "Windows: ≥ 115; macOS: Not supported; Android: Not supported; iOS: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].governs; Governance controls: policy explanation",
       "type": "behaviour",
-      "claim": "EdgeManagementEnabled controls browsers connecting to the service to download policies assigned to the signed-in account.",
+      "claim": "EdgeManagementEnabled controls browser connections to retrieve policies assigned to the signed-in account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementenabled",
       "quote": "If you enable or don't configure this policy, Microsoft Edge attempts to connect to the Microsoft Edge management service to download and apply policy assigned to the Azure AD account of the user.",
@@ -677,65 +446,186 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[2].note; Governance controls",
-      "type": "availability",
-      "claim": "The documented EdgeManagementEnabled policy setting supports Windows but not macOS, Android or iOS.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementenabled",
-      "quote": "Windows: >= 115; macOS: Not supported; Android: Not supported; iOS: Not supported",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
+      "n": 39,
       "where": "controls[2].note; Governance controls",
       "type": "absence",
-      "claim": "Microsoft has not confirmed that EdgeManagementEnabled governs monitoring data or security update alerts.",
+      "claim": "Microsoft has not stated whether EdgeManagementEnabled controls monitoring-data collection or security update alerts.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge management service security update alerts diagnostic data version monitoring EdgeManagementEnabled required license affected devices. Read EdgeManagementEnabled, service page and dashboard; the policy describes policy retrieval, not alert or monitoring applicability.",
+      "quote": "Searched: EdgeManagementEnabled monitoring alerts. Read EdgeManagementEnabled, service setup and monitoring dashboard. The policy describes policy retrieval and service connections, but none explicitly specifies effects on monitoring data or security alerts.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 40,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "Enable version monitoring must be turned on to see device insights, enabling the necessary diagnostic data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "To view device insights on this page, you must first turn on the toggle to Enable version monitoring. This is a mandatory step to ensure that Microsoft Edge receives the necessary diagnostic data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "One monitoring option sends optional diagnostic data without URL and per-page usage data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "Send optional diagnostic data without URL data: This option sets the DiagnosticData policy on your tenant-level to send optional diagnostic data for better product and service improvement. It also disables the UrlDiagnosticDataEnabled policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The other monitoring option includes URL and per-page usage data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "It also enables the UrlDiagnosticDataEnabled policy to send data about page URLs and per-page usage to help make browsing and search better.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Learn does not explicitly state whether the security update alert feature itself requires Enable version monitoring.",
+      "claim": "Learn does not specifically state whether security update alerts themselves require the version-monitoring toggle.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge management service security update alerts diagnostic data version monitoring EdgeManagementEnabled required license affected devices. Read full dashboard: toggle is required for device insights; alert generation is not explicitly conditional on the toggle.",
+      "quote": "Searched: Edge security update alerts automatically restart email monitoring diagnostic data; Edge management service monitoring security update alerts Enable version monitoring. Read the dashboard: its prerequisite names device insights, not whether release alerts themselves require it.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The service deletes a device's update information after the device has sent no data for 30 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "If a device has not sent data for 30 days, then the update information for that device will be deleted from the Edge management service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The dashboard offers Force auto restart when device is idle as an update action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "Force auto restart when device is idle: This action automatically restarts the users' browsers to apply the latest update when their device is detected as idle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Forcing an idle-device browser restart may cause loss of content input.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "Note: This may cause loss of content input.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Recommend restart is another dashboard update action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "Recommend restart: This action sends a notification to the user to restart their browser to apply the latest update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The sources do not say an alert automatically updates devices, restarts browsers or triggers the separate restart actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge security update alerts automatically restart email monitoring diagnostic data. Read dashboard Security update alerts and Edge update status, roadmap and MC1458480; actions are administrator choices, with no automatic alert-triggered action described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Learn does not document email or other delivery channels, or recipient configuration, for these alerts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge management service monitoring security update alerts email notifications recipients; Edge security update alerts automatically restart email monitoring diagnostic data. Read dashboard and service setup; only dashboard alert display is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published the licence entitlement for security update alerts or for devices counted by this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge management service security update alerts licensing license pricing meter Microsoft 365; Edge management service license prerequisites. Read dashboard, service prerequisites and search results; no licence entitlement for alerts or counted devices found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The dashboard lists no alert licence, and the service prerequisites list a role, version and supported OS but no licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "You must have Microsoft Edge 115.0.1901.7 or greater installed. You must be a Microsoft Edge Administrator to access the experience in Microsoft 365 Admin Center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for security update alerts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge management service security update alerts licensing license pricing meter Microsoft 365; Edge management service monitoring license pricing. Read dashboard, service setup and licensing search results; no alert meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Creating an Intune-type configuration policy, unlike the described alert control, requires an Intune licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "Choose whether you would like to create an Intune type policy or Cloud (you must have an Intune license to be able to create an Intune policy).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
       "where": "Why it matters: first sentence",
       "type": "behaviour",
       "claim": "Edge handles untrusted content on every managed device.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Microsoft Edge browser untrusted content every managed device security risk. Read Microsoft Edge security for your business, Application Guard overview and legacy-app security excerpts; these describe browser risks but do not establish use on every managed device.",
+      "quote": "Searched: Microsoft Edge browser untrusted content every managed device security risk. Read Microsoft Edge security for your business, Application Guard overview and legacy-app security excerpts; none establishes that Edge handles content on every managed device.",
       "severity": "major",
-      "fix": "Replace the first sentence with: 'Browser sessions without the latest security updates might be at risk.' This is stated on https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard."
+      "fix": "Replace the first sentence with: 'Browser sessions without the latest security updates might be at risk.' The monitoring dashboard states this at https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard."
     },
     {
-      "n": 64,
-      "where": "Why it matters: first paragraph",
-      "type": "behaviour",
-      "claim": "Running browser sessions without the latest security updates can create security exposure.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-      "quote": "Browser sessions without the latest security updates might be at risk.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
+      "n": 55,
       "where": "rationale: impact",
-      "type": "record",
-      "claim": "Security update alerts are an administrator capability in the Edge management service.",
+      "type": "behaviour",
+      "claim": "The security update alerts experience is aimed at administrators using the Edge management service.",
       "status": "supported",
       "source": "Message Center post MC1458480",
       "quote": "Administrators can now choose a severity threshold and receive alerts when a new Edge update includes security fixes that meet or exceed that threshold, including zero-day fixes.",
@@ -743,7 +633,7 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 56,
       "where": "rationale: impact",
       "type": "absence",
       "claim": "End users are not mentioned in the roadmap item, Message Center post or Learn page.",
@@ -751,18 +641,29 @@
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
       "quote": "Recommend restart: This action sends a notification to the user to restart their browser to apply the latest update. No action will be taken on their behalf, and users may choose whether to act upon the notification.",
       "severity": "minor",
-      "fix": "Replace the impact rationale with: 'Low. Microsoft describes security update alerts as an administrator capability displayed in the monitoring dashboard.' The cited Learn page mentions users for separate restart actions, not automatic actions triggered by alerts."
+      "fix": "Replace the impact rationale with: 'Low. Microsoft describes security update alerts as an administrator capability displayed in the monitoring dashboard.' The same Learn page mentions users for separate restart actions, not automatic actions triggered by alerts."
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: no charge stated",
+      "type": "absence",
+      "claim": "Microsoft Learn does not publish an alert-specific charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge management service security update alerts licensing license pricing meter Microsoft 365; Edge management service monitoring license pricing. Read dashboard, service prerequisites and search results; no price for these alerts found.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-24T05:09:11.955Z",
+    "at": "2026-12-07T07:48:45.263Z",
     "summary": {
       "links": 5,
-      "unreachable": 3,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -773,18 +674,18 @@
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementenabled",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1458480",
@@ -798,43 +699,35 @@
         "side": "ui",
         "governs": "Access to the Edge management service in the admin centre",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Microsoft Edge"
         ],
-        "missing": [
-          "Settings",
-          "Microsoft Edge"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether browsers check in with the Edge management service",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementenabled",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Administrative Templates",
           "Microsoft Edge",
           "Manageability",
           "Microsoft Edge management enabled"
         ],
-        "missing": [
-          "Administrative Templates",
-          "Microsoft Edge",
-          "Manageability",
-          "Microsoft Edge management enabled"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether browsers check in with the Edge management service",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
-        "reachable": false,
+        "reachable": true,
         "token": "Set the",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -848,6 +741,12 @@
     },
     {
       "date": "2026-11-17",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

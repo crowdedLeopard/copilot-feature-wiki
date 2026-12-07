@@ -4,8 +4,8 @@ title: "Work IQ: how agents reach Microsoft 365 and business data, and what an a
 slug: "work-iq"
 summary: "Work IQ is Microsoft's workplace intelligence layer that lets agents and apps reason over Microsoft 365 and business data as the signed-in user. Admins use it to decide who can call it, what it may do and what it costs."
 created: "2026-11-16"
-updated: "2026-11-19"
-version: 5
+updated: "2026-12-07"
+version: 6
 tags: ["work-iq","mcp","a2a","agents","copilot-credits","spending-policies","admin-controls","licensing"]
 covers: []
 sources:
@@ -72,7 +72,7 @@ sources:
   - title: "Manage feature settings"
     url: "https://learn.microsoft.com/power-platform/admin/settings-features"
     kind: "learn"
-related: ["copilot-credits","mcp","managed-environments","agent-identity","work-iq-agent-policy-governance","work-iq-real-time-transcripts"]
+related: ["copilot-credits","mcp","managed-environments","agent-identity","work-iq-real-time-transcripts"]
 controls:
   - governs: "Work IQ API enablement for the organisation (service principal creation)"
     scope: "tenant"
@@ -108,7 +108,7 @@ controls:
       kind: "azure-cli"
       call: "az ad app permission admin-consent --id <app-id>"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/quickstart"
-    note: "Global Administrator, one-time tenant operation. The Foundry page is preview. Revocation stops new tokens; existing tokens stay valid until they expire."
+    note: "Global Administrator, one-time tenant operation. Revocation stops new tokens; existing tokens stay valid until they expire."
   - governs: "Spending policy and consumption for Work IQ API"
     scope: "tenant"
     ui:
@@ -119,7 +119,7 @@ controls:
       kind: "graph"
       call: "PATCH /beta/copilot/costManagement/spendingPolicies/{id}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview"
-    note: "Beta API, subject to change and not supported for production. The request body sets periodLimit and perUserLimit. Creating a policy needs Billing Administrator or Global Administrator."
+    note: "Beta API, subject to change and not supported for production. The request body sets periodLimit and perUserLimit. With delegated access, creating a spending policy requires Billing Administrator or Global Administrator."
   - governs: "Who can use Business Applications data in Work IQ through Microsoft 365 Copilot"
     scope: "tenant"
     ui:
@@ -156,7 +156,7 @@ controls:
     api: null
     note: "Maker-side only. Whole workloads only; does not override organisational permissions or policies."
 confidence: "medium"
-dependents: 30
+dependents: 66
 changes:
   - date: "2026-11-16"
     note: "First concept page on Work IQ: what it is, how it is billed, and where its tenant, environment and agent controls are."
@@ -184,18 +184,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 121 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 121 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-07"
+    note: "Corrected: the spending-policy role requirement now applies to delegated access only, and the blanket preview label on the Foundry consent row is removed."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 123 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 121
-  confirmed: 120
+  claims: 123
+  confirmed: 123
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "f4de22ae06730e4ed38b4b858823e77b"
+  contradicted: 0
+  attempts: 0
+  hash: "32b847ce94770ba37356a2538465707e"
 ---
 
 ## What it is
@@ -255,8 +259,8 @@ Microsoft publishes a Work IQ Tool API rate of 0.1 Copilot Credits per API call;
 <tr><td data-label="Control"><strong>Work IQ API enablement for the organisation (service principal creation)</strong><br><small>Tenant</small><br><small class="controls__note">One-time, Global Administrator. The request body sets appId to fdcc1f02-fc51-4226-8753-f668596af7f7. Learn also gives az ad sp create --id with the same value. Its admin-centre tab uses Graph Explorer.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/v1.0/servicePrincipals</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/enable-work-iq" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Work IQ MCP policy on or off for the tenant</strong><br><small>Tenant</small><br><small class="controls__note">The Policy tab appears when it is available. Changes can take up to 24 hours to apply.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether the Work IQ MCP server is available at all</strong><br><small>Tenant</small><br><small class="controls__note">Applies to the whole server. AI Administrator role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Block <a href="https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-ai-experience-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Admin consent for an app to ask Work IQ (WorkIQAgent.Ask)</strong><br><small>App</small><br><small class="controls__note">Global Administrator, one-time tenant operation. The Foundry page is preview. Revocation stops new tokens; existing tokens stay valid until they expire.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › App registrations › app › API permissions › Grant admin consent for [your tenant]; to revoke: Entra ID › App registrations › app › API permissions › WorkIQAgent.Ask › Revoke admin consent <a href="https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Azure CLI</strong><br><code>az ad app permission admin-consent --id &lt;app-id&gt;</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/quickstart" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Spending policy and consumption for Work IQ API</strong><br><small>Tenant</small><br><small class="controls__note">Beta API, subject to change and not supported for production. The request body sets periodLimit and perUserLimit. Creating a policy needs Billing Administrator or Global Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management <a href="https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Admin consent for an app to ask Work IQ (WorkIQAgent.Ask)</strong><br><small>App</small><br><small class="controls__note">Global Administrator, one-time tenant operation. Revocation stops new tokens; existing tokens stay valid until they expire.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › App registrations › app › API permissions › Grant admin consent for [your tenant]; to revoke: Entra ID › App registrations › app › API permissions › WorkIQAgent.Ask › Revoke admin consent <a href="https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Azure CLI</strong><br><code>az ad app permission admin-consent --id &lt;app-id&gt;</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/a2a/quickstart" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Spending policy and consumption for Work IQ API</strong><br><small>Tenant</small><br><small class="controls__note">Beta API, subject to change and not supported for production. The request body sets periodLimit and perUserLimit. With delegated access, creating a spending policy requires Billing Administrator or Global Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management <a href="https://learn.microsoft.com/microsoft-365/copilot/usage-based-billing-overview-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who can use Business Applications data in Work IQ through Microsoft 365 Copilot</strong><br><small>Tenant</small><br><small class="controls__note">Options: All users (the default), Specific groups, No users. Preview feature.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › Business Applications data in Work IQ available to Copilot <a href="https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Work IQ feature enablement for a Dataverse environment</strong><br><small>Environment</small><br><small class="controls__note">Preview. Does not prevent agentic access to environment data; use App Access Control for that.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › environment › Settings › Product › Features › Work IQ <a href="https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which applications may access data in an environment (App Access Control)</strong><br><small>Environment</small><br><small class="controls__note">Needs a Managed Environment. The Work IQ preview page gives a shorter procedure (Enable, then Save); the two Microsoft procedures differ. Power Platform Administrator role. The request body sets access to 0 (Allowed) or 1 (Blocked).</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Identity and access › App access control › environment › Set up app access control › Access control › Enabled › Dataverse application › Allow or Block › Save <a href="https://learn.microsoft.com/power-platform/admin/control-app-access-environment" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>PATCH /applications(applicationid)</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/application" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -264,7 +268,7 @@ Microsoft publishes a Work IQ Tool API rate of 0.1 Copilot Credits per API call;
 </tbody>
 </table>
 
-**Roles.** Microsoft documents Global Administrator for the one-time enablement and tenant-wide admin consent, AI Administrator for the Microsoft 365 admin center settings, Power Platform Administrator for App Access and environment settings, and Environment Maker or System Customizer for application-level participation. Creating a spending policy through the Cost Management API also requires Billing Administrator or Global Administrator.
+**Roles.** Microsoft documents Global Administrator for the one-time enablement and tenant-wide admin consent, AI Administrator for the Microsoft 365 admin center settings, Power Platform Administrator for App Access and environment settings, and Environment Maker or System Customizer for application-level participation. With delegated access, creating a spending policy through the Cost Management API requires Billing Administrator or Global Administrator.
 
 **How they interact.** For business data, three settings cascade: the tenant audience setting, the environment Work IQ setting and each app's maker setting. Turning off the tenant setting stops sharing between Microsoft 365 Copilot Chat and Dataverse even if an app is set to share. The Work IQ MCP Block applies to the whole server, separately from the audience settings and App Access. The environment row above covers the Work IQ features setting only. Microsoft documents environment data participation (which environments Work IQ may reason over and return data from) as a separate decision from enabling features. App Access needs a [Managed Environment](/concepts/managed-environments/).
 
@@ -289,12 +293,8 @@ Microsoft publishes a Work IQ Tool API rate of 0.1 Copilot Credits per API call;
 - Under which Microsoft Purview audit event names do Work IQ tool invocations appear?
 - Will Work IQ MCP policy gain per-user, per-app or per-agent scope? Microsoft says more granular controls might be added later.
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[4].note; Governance controls: Roles / role: Creating a spending policy through the Cost Management API requires Billing Administrator or Global Administrator. | Found: With delegated access, only Billing Administrators and Global Administrators can create spending policies. Application permissions also cover creating and updating spending policies and their service settings | Fix: Replace the role sentence in controls[4].note and Governance controls: Roles with: 'With delegated access, creating a spending policy through the Cost Management API requires Billing Administrator or Global Administrator.' The reference also supports application permissions; do not state the delegated directory-role requirement as universal. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is; Why it matters; Risks and limits; controls[5].note; controls[6].note / availability: Business Applications in Work IQ and its controls are described generally as preview. | Found: Some workloads, such as **Business apps (preview)**, are available in preview and require you to turn on preview workloads in the agent's settings. | Fix: Replace the blanket preview description with: 'The Copilot Studio page labels Business apps as preview; the Power Apps user guide says Business Applications access through Work IQ MCP and Microsoft Copilot Studio is generally available, while Cowork access is public preview.' Add https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq to sources. Retain preview qualifications for the specific features the general Features reference marks as preview. | Source: https://learn.microsoft.com/microsoft-copilot-studio/use-work-iq
-- [supported, minor] controls[3].note / availability: The Foundry page is described as preview. | Found: # Connect agents to Microsoft 365 with Work IQ (preview) Items marked preview in this article are currently in preview. The standard MCP integration is generally available | Fix: Replace 'The Foundry page is preview' with: 'The Foundry page marks the built-in A2A tool and retrieve as preview; the standard Work IQ MCP integration is generally available.' | Source: https://learn.microsoft.com/azure/foundry/agents/how-to/tools/work-iq
-- [supported, minor] Governance controls: Roles / role: The participation page documents Power Platform Administrator for managing environment settings. | Found: Power Platform Administrator role to manage settings and assign other roles. | Fix: Append: 'The general Features reference also requires the System Administrator security role or equivalent permissions to update feature settings; confirm the account has those environment permissions.' The already-cited https://learn.microsoft.com/power-platform/admin/settings-features states this requirement. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/manage-participation
+- [supported, minor] What it is; Risks and limits; controls[5].note; controls[6].note / availability: Business Applications data and controls are described as preview. | Found: Some workloads, such as Business apps (preview), are available in preview and require you to turn on preview workloads in the agent's settings. | Fix: Keep the cited preview wording but add: 'Microsoft's Use Business Applications in Work IQ page says access through Work IQ MCP and Microsoft Copilot Studio is generally available, while Cowork access is public preview; the pages disagree on preview status.' Add https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq to sources. | Source: https://learn.microsoft.com/microsoft-copilot-studio/use-work-iq
 -->

@@ -103,7 +103,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
   - date: "2026-12-07"
     note: "Corrected after the independent check: the spending-policy role now applies to delegated access, the Work IQ MCP policy note says what the Policy tab does, the summary says Work IQ API usage consumes Copilot Credits, and an unbacked checklist step was removed."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
 version: 4
+verification:
+  status: "verified-with-gaps"
+  date: "2026-12-07"
+  version: 4
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 81
+  confirmed: 80
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "c326ba87fc61a9b18a3803f19fb24455"
 ---
 
 ## What's changing
@@ -200,4 +214,11 @@ Both rows are controls for Work IQ and Copilot Credits that Learn documents toda
 risk: Medium. The roadmap describes agents discovering and using organisational knowledge, and the default state is not stated; the Work IQ controls Learn documents cover part of this, but none is confirmed for the new item.
 cost: Low. The known cost for this roadmap change is admin review time; licensing and metering for the release are not yet published. Existing Work IQ API usage separately consumes Copilot Credits.
 impact: Medium. Makers, developers and agent owners who build on Work IQ are most likely to notice; Microsoft has not said whether ordinary Microsoft 365 Copilot users see any change.
+-->
+
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: status; What's changing / record: The roadmap status is In development. | Found: "status": "In development", "statusKey": "in-development" | Fix: Keep the roadmap status and add: 'Separately, Microsoft's November 25, 2026 announcement describes Microsoft IQ Platform as Frontier public preview; it does not explicitly identify roadmap item 570870.' Cite https://learn.microsoft.com/partner-center/announcements/2026-november#ignite-recap-ai-business-solutions. Its wording is 'The Microsoft IQ Platform (Frontier public preview) gives apps and agents reusable business context across work, data, and enterprise knowledge.' The launch-blog link could not be opened, so do not assert that the platform is this roadmap release.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells administrators to set alerts, but the controls table has no row for configuring alerts. | Found: Set a spending limit and alerts for the services that draw on Copilot Credits before agents are widely used. / Table rows: Work IQ MCP tenant policy; Spending policies and consumption for Work IQ API usage, with periodLimit as the deciding property. | Fix: In Governance guidance > At rollout, change the bullet to 'Set a spending limit for the services that draw on Copilot Credits before agents are widely used.' This removes the checklist instruction lacking an alerts-control row; do not add a row.
 -->

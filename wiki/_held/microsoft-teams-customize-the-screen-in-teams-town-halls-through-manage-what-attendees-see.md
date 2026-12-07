@@ -1,0 +1,246 @@
+---
+title: "Microsoft Teams: town hall producers customise layouts, backgrounds and name tags in Manage what attendees see"
+slug: "microsoft-teams-customize-the-screen-in-teams-town-halls-through-manage-what-attendees-see"
+roadmapId: 503299
+topic: "modern-work"
+products: ["Microsoft Teams"]
+summary: "People who control production tools in Teams town halls can choose the stage layout, background and name tags attendees see. No admin switch is documented; check which organisers hold the licence the feature needs."
+status: "rolling-out"
+releasePhase: ["General Availability"]
+clouds: ["Worldwide (Standard Multi-Tenant)"]
+platforms: ["Desktop"]
+targetDate: "October CY2025"
+previewDate: null
+risk: "low"
+cost: "medium"
+impact: "low"
+defaultState: "user-opt-in"
+action: "prepare"
+licensing:
+  model: "mixed"
+  notes: "The roadmap item says the feature is for organisers with a Teams Premium licence. Since April 2026, Microsoft's Teams events licensing page lists Manage what attendees see among advanced event features in licences such as Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7, without listing the screen customisations separately."
+audiences: ["m365-admin","service-owner","change-adoption"]
+tags: ["teams","teams-events","teams-premium","licensing"]
+sources:
+  - title: "Microsoft 365 Roadmap 503299"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=503299"
+    kind: "roadmap"
+  - title: "Manage what attendees see in Microsoft Teams"
+    url: "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16"
+    kind: "docs"
+  - title: "Plan for Teams events"
+    url: "https://learn.microsoft.com/microsoftteams/plan-events"
+    kind: "learn"
+  - title: "Teams events licensing overview"
+    url: "https://learn.microsoft.com/microsoftteams/events-licensing"
+    kind: "learn"
+  - title: "Microsoft Teams Premium licensing"
+    url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams"
+    kind: "learn"
+  - title: "Manage who can schedule and attend events in Microsoft Teams"
+    url: "https://learn.microsoft.com/microsoftteams/set-up-events"
+    kind: "learn"
+  - title: "Set-CsTeamsEventsPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy"
+    kind: "learn"
+  - title: "IT Admins- Manage and create custom meeting backgrounds for Teams meetings"
+    url: "https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds"
+    kind: "learn"
+  - title: "Whether organisation-uploaded custom backgrounds are available to Teams Premium users with the policy (PowerShell)"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingbrandingpolicy"
+    kind: "learn"
+  - title: "Which users hold a Teams Premium licence (Microsoft 365 admin center)"
+    url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
+    kind: "learn"
+  - title: "Which users hold a Teams Premium licence (PowerShell)"
+    url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
+    kind: "learn"
+videos: []
+related: ["microsoft-teams-upload-custom-backgrounds-for-teams-events","microsoft-teams-expand-presenter-visibility-in-manage-what-attendees-see-for-teams-events","microsoft-teams-preloaded-video-for-teams-events-and-meetings","teams-premium","licensing"]
+controls:
+  - governs: "Admin switch for town hall screen customisation (layouts, backgrounds, name tags)"
+    scope: "tenant"
+    ui: null
+    api: null
+    note: "Plan for Teams events lists No control. for admins over Manage what attendees see in events optimised for large audiences."
+  - governs: "Whether users can create town halls (events optimised for a large audience)"
+    scope: "user"
+    ui:
+      surface: "Teams admin center"
+      path: "Meetings > Events policies > policy > Events optimized for a large audience"
+      docs: "https://learn.microsoft.com/microsoftteams/set-up-events"
+    api:
+      kind: "powershell"
+      call: "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled"
+      docs: "https://learn.microsoft.com/microsoftteams/set-up-events"
+    note: "Blunt fallback: stops all town hall creation for users with the policy, not only screen customisation. The cmdlet reference marks the policy as preview."
+  - governs: "Who can attend town halls created under a policy, and so who sees the customised stage"
+    scope: "user"
+    ui:
+      surface: "Teams admin center"
+      path: "Meetings > Events policies > policy > Who can attend events optimized for a large audience"
+      docs: "https://learn.microsoft.com/microsoftteams/set-up-events"
+    api:
+      kind: "powershell"
+      call: "Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests"
+      docs: "https://learn.microsoft.com/microsoftteams/set-up-events"
+    note: "Default is Everyone."
+  - governs: "Whether organisation-uploaded custom backgrounds are available to Teams Premium users with the policy"
+    scope: "user"
+    ui:
+      surface: "Teams admin center"
+      path: "Meetings > Customization policies > policy > Meeting backgrounds > Use background images from my organization"
+      docs: "https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds"
+    api:
+      kind: "powershell"
+      call: "Set-CsTeamsMeetingBrandingPolicy -Identity <policy name> -EnableMeetingBackgroundImages $false"
+      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingbrandingpolicy"
+    note: "Documented for presenters' video backgrounds; not stated to feed the town hall Customize screen background list. Images are uploaded only in the Teams admin center."
+  - governs: "Which users hold a Teams Premium licence"
+    scope: "user"
+    ui:
+      surface: "Microsoft 365 admin center"
+      path: "Billing > Licenses > product > Assign licenses"
+      docs: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
+    api:
+      kind: "powershell"
+      call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
+      docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
+    note: "The roadmap names Teams Premium; Microsoft's events licensing page lists Manage what attendees see under advanced event features instead."
+confidence: "medium"
+created: "2026-12-07"
+updated: "2026-12-07"
+roadmapModified: "2025-10-21T23:15:01"
+changes:
+  - date: "2026-12-07"
+    note: "New briefing: town hall screen layouts, backgrounds and name tags, with the licensing difference between the roadmap and Microsoft's April 2026 events licensing page."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 1
+verification:
+  status: "held"
+  date: "2026-12-07"
+  version: 1
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 67
+  confirmed: 65
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 1
+  hash: "98fc2fad62ed8279647cb17960c7af3c"
+---
+
+## What's changing
+
+In Teams town halls, the people who control production tools can now customise the stage that attendees see. Microsoft's support article [Manage what attendees see in Microsoft Teams](https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16) describes a **Customize screen** option in the event window: the producer chooses a layout, a background and name tag colour, each change applies as soon as it is selected, and Teams shows up to seven presenters at a time depending on the view. **Last updated by** shows who last changed the live screen.
+
+The options the article lists are:
+
+- **Speaker layouts**: Classic (the presenter's full camera view), Panelist (the presenter without their video background) and Dynamic (presenter videos arranged as presenters are added).
+- **Content layouts**: Speaker focus, Content focus and Content only.
+- **Backgrounds**: a Microsoft background, a background provided by your organisation, one the producer uploads, or none.
+- **Name tags**: on or off, with a custom colour picked from a colour wheel.
+
+The roadmap description also mentions theme colours. In a town hall, Manage what attendees see is **On** by default, and organisers can set it to **Off**, **On** or **On with preview** (which lets producers queue changes before attendees see them). The customisations are applied only when a producer selects them.
+
+The roadmap item is **Rolling out** (General Availability), with a target of October CY2025, for Desktop in the Worldwide (Standard Multi-Tenant) cloud. It states that the feature is available to organisers with a Teams Premium licence.
+
+## Why it matters
+
+This is a production feature, not a policy change, but it lets a small group of producers decide what may be thousands of attendees see. An uploaded background appears behind presenters for everyone watching, and the events policy's default attendee setting is **Everyone**, so a town hall can be open to people outside the organisation. Microsoft's [Plan for Teams events](https://learn.microsoft.com/microsoftteams/plan-events) lists **No control.** for admins over both Manage what attendees see and who has control of production tools, so governance runs through who can create town halls, who can attend them, which organisation backgrounds exist and who holds the licence.
+
+If nobody acts, producers in town halls whose organiser holds the required licence see the Customize screen option and can use it. The licensing is the harder question: the roadmap says Teams Premium, while the events licensing page updated for April 2026 moved Manage what attendees see to advanced event features in enterprise suites. Expect organisers to ask why they do or do not see the option.
+
+## Risk assessment
+
+**Data exposure**
+- A producer can upload their own background, which every attendee then sees. With **Who can attend events optimized for a large audience** at its default of **Everyone**, that audience can include people outside the organisation. Restrict attendance in the events policy where that matters. Microsoft has not stated where uploaded background images are stored.
+
+**Security & identity**
+- No change to who can act: the article says only people with control of production tools can customise the screen, and the organiser chooses those people. Plan for Teams events lists no admin control over that choice.
+
+**Autonomy & actions**
+- No change: each customisation is applied by a person when they select it.
+
+**Change & support**
+- Producers get new layout, background and name tag controls; brief them before high-profile events, since changes go live as soon as they are selected unless **On with preview** is used.
+- The support article says attendees joining from Firefox or Safari see only the standard Teams meeting experience for presenter view.
+- The roadmap and Microsoft's events licensing page describe the entitlement differently, which is likely to produce help-desk questions about who sees the option.
+
+## Cost and licensing
+
+**Licence.** The roadmap item says the feature is available to organisers with a Teams Premium licence. The [Microsoft Teams Premium licensing](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams) page says Teams Premium is licensed on a per-user subscription basis, that users need both a Teams licence and a Teams Premium licence, and that from April 1, 2026 Teams Premium continues to offer branding and personalisation.
+
+The [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) lists **Manage what attendees see** among advanced event features, which come with licences including Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7, and says event features previously in Teams Premium moved to Teams Enterprise in April 2026. That page does not list layouts, backgrounds or name tags separately, so whether the screen customisations follow Manage what attendees see or stay with Teams Premium is not yet published.
+
+**Organisation backgrounds.** The [custom meeting backgrounds](https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds) page says only Teams Premium licensed users assigned the policy can use the backgrounds an admin uploads.
+
+**Indirect costs.** Expect producer briefing time and admin time to upload and assign organisation backgrounds.
+
+## Scope
+
+- **Who uses it**: organisers, co-organisers and presenters who have control of production tools in a town hall. The roadmap says the feature is for organisers with a Teams Premium licence; see Cost and licensing for the events licensing page's different wording.
+- **Who sees it**: town hall attendees.
+- **Prerequisite**: the organiser's events policy must allow **Events optimized for a large audience**, which is **On** by default.
+- **Clouds**: Worldwide (Standard Multi-Tenant) on the roadmap item; GCC, GCC High and DoD are not listed.
+- **Platforms**: Desktop on the roadmap item.
+- **Rollout**: Rolling out, General Availability, target October CY2025.
+
+## Governance guidance
+
+### Before rollout
+- List the organisers who run town halls and check which hold Teams Premium or an advanced event features licence in the Microsoft 365 admin center (Billing > Licenses).
+- Decide with the communications team whether to upload organisation backgrounds in a customization policy (Teams admin center > Meetings > Customization policies) and assign it to town hall producers.
+- Check the events policy settings for who can create town halls and who can attend them (Teams admin center > Meetings > Events policies).
+
+### At rollout
+- Brief town hall producers on Customize screen, the layout options, name tags and **Last updated by**.
+- Agree who approves an uploaded background for town halls open to people outside the organisation.
+- Recommend **On with preview** for high-profile events so producers can check a layout before attendees see it.
+
+### After rollout
+- Ask producers whether they see the Customize screen option, and compare the answers with their licences.
+- Watch Message center and the Teams events licensing page for a statement on which licence covers the screen customisations.
+
+## Governance controls
+
+<p class="controls__lead">Where each control lives. The left column says what the setting decides and how far it reaches; the middle gives the admin centre and the exact path; the right gives the script, API or command that does the same. <em>Not yet documented</em> means Microsoft has not published a control for that surface, so there is nothing to configure yet.</p>
+
+<table class="controls">
+<thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
+<tbody>
+<tr><td data-label="Control"><strong>Admin switch for town hall screen customisation (layouts, backgrounds, name tags)</strong><br><small>Tenant</small><br><small class="controls__note">Plan for Teams events lists No control. for admins over Manage what attendees see in events optimised for large audiences.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create town halls (events optimised for a large audience)</strong><br><small>User</small><br><small class="controls__note">Blunt fallback: stops all town hall creation for users with the policy, not only screen customisation. The cmdlet reference marks the policy as preview.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowTownhalls Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who can attend town halls created under a policy, and so who sees the customised stage</strong><br><small>User</small><br><small class="controls__note">Default is Everyone.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Who can attend events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether organisation-uploaded custom backgrounds are available to Teams Premium users with the policy</strong><br><small>User</small><br><small class="controls__note">Documented for presenters' video backgrounds; not stated to feed the town hall Customize screen background list. Images are uploaded only in the Teams admin center.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Customization policies › policy › Meeting backgrounds › Use background images from my organization <a href="https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingBrandingPolicy -Identity &lt;policy name&gt; -EnableMeetingBackgroundImages $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingbrandingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users hold a Teams Premium licence</strong><br><small>User</small><br><small class="controls__note">The roadmap names Teams Premium; Microsoft's events licensing page lists Manage what attendees see under advanced event features instead.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+</tbody>
+</table>
+
+Plan for Teams events lists **No control.** for admins over Manage what attendees see and over who has control of production tools in events optimised for large audiences, so the first row has no path or command. The other rows govern the feature indirectly:
+
+- **Events optimized for a large audience** stops town hall creation altogether for users with the policy; the page says that if it is set to Off after an event is scheduled, the organiser cannot run or start it. The Set-CsTeamsEventsPolicy reference says the policy is still in preview.
+- Set-CsTeamsMeetingBrandingPolicy cannot upload images; the reference says to use the Teams admin center for that. The custom backgrounds page documents uploaded images for presenters' video feeds, and Microsoft has not stated whether the town hall background list draws on them.
+- For admins to manage Teams Premium features, the tenant needs at least one user with an active Teams Premium licence.
+
+## Open questions
+
+- After the April 2026 licensing change, do town hall screen customisations need Teams Premium, as the roadmap says, or an advanced event features licence such as Microsoft 365 E3? Watch the Teams events licensing page.
+- Does the "background provided by your organization" list in Customize screen come from the backgrounds uploaded in Teams admin center customization policies? Watch the custom meeting backgrounds page.
+- Where are backgrounds that producers upload to a town hall stored, and for how long?
+- Will Microsoft add an events policy setting to turn town hall screen customisation off? Watch the Set-CsTeamsEventsPolicy reference.
+- Will the feature reach Mac, the web and the US Government clouds, which the roadmap item does not list?
+
+<!-- rationale
+risk: Low. The feature changes how the town hall stage looks and is used only by people the organiser gives production tools; the main exposure is an uploaded background image shown to every attendee.
+cost: Medium. The roadmap ties the feature to a Teams Premium licence for organisers, a per-user add-on; Microsoft's events licensing page now lists Manage what attendees see under advanced event features in suites such as Microsoft 365 E3 and E5.
+impact: Low. Town hall organisers, co-organisers and presenters with production tools see new options; attendees see a different stage only when a producer chooses a customisation.
+-->
+
+<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Change & support; Governance guidance: At rollout / behaviour: Using On with preview also prevents the new layout, background and name tag customisations from going live immediately. | Found: Searched: 'Teams town hall preview customization layout background name tags Send live'; read Manage what attendees see and Control town hall production tools. Preview documents presenter videos and shared content, not deferred Customize screen selections. | Fix: Replace the Change & support bullet with 'Producers get new layout, background and name tag controls; brief them before high-profile events, since screen customisations apply automatically when selected.' Replace the preview recommendation with 'Recommend On with preview for high-profile events so producers can check presenter and shared-content arrangements before sending them live.'
+- [contradicted, blocker] Cost and licensing; Open questions; Governance guidance: After rollout / absence: Because layouts, backgrounds and name tags are not listed separately, their entitlement after April 2026 is not yet published. | Found: These licenses provide the full Teams events feature set. They include the foundational capabilities plus advanced features such as event workflows, customization, production controls, monitoring, insights, and higher engagement event capacity. | Fix: Replace the final sentence of the events-licensing paragraph with 'The roadmap names Teams Premium, while the current events licensing overview says Advanced event features licences provide the full Teams events feature set, including customization and production controls, and lists Manage what attendees see in that category.' Remove the open question asking whether entitlement is published and remove 'for a statement on which licence covers the screen customisations' from the after-rollout checklist. Do not infer an unpublished entitlement solely because the component options lack separate table rows. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
+-->

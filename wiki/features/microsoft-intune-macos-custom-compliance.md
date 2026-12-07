@@ -81,15 +81,17 @@ changes:
     note: "Corrected after the independent check: retirement needs an administrator's explicit action, the script-upload Graph call is withdrawn, risk lowered to low, and two checklist steps without table rows removed."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 85
+  claims: 75
+  confirmed: 74
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -198,9 +200,9 @@ cost: Low. The only licence Learn lists for compliance policies is a Microsoft I
 impact: Medium. Intune and security administrators build the policies, and users of the Macs they target notice when a rule marks a device noncompliant.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The create-policy page requires Microsoft Entra ID P1 or P2 only when Conditional Access is used. | Found: If you use Conditional Access, then you need Microsoft Entra ID P1 or P2 edition. ... Intune compliance doesn't require Microsoft Entra ID. | Fix: Keep the cited requirement, but add: 'The Intune planning guide separately lists Intune and Microsoft Entra ID P1 or P2 as the minimum for enforcing compliance or password rules.' Cite https://learn.microsoft.com/intune/fundamentals/planning-guide#step-3---determine-costs-and-licensing, which says 'You want to enforce the compliance or password rules you create in Intune. At a minimum, you need: Intune; Microsoft Entra ID P1 or P2.' | Source: https://learn.microsoft.com/intune/device-security/compliance/create-policy
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist tells administrators to review the Noncompliant devices and settings report, but the controls table has no reporting row. | Found: Review the Noncompliant devices and settings report in the admin centre, choosing the macOS platform ... Controls table: Which discovery script a macOS custom compliance policy can use; Whether a macOS compliance policy requires custom compliance, with its script and JSON rules file. | Fix: Remove the After rollout checklist bullet beginning 'Review the Noncompliant devices and settings report'. It names a reporting control with no controls-table row; retain the already supported report description in Risk assessment.
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The create-policy page requires Microsoft Entra ID P1 or P2 only if Conditional Access is used and says Intune compliance does not require Microsoft Entra ID. | Found: If you use Conditional Access, then you need Microsoft Entra ID P1 or P2 edition. ... Intune compliance doesn't require Microsoft Entra ID. | Fix: Retain the create-policy requirement but add: 'The Intune planning guide separately lists Intune and Microsoft Entra ID P1 or P2 as the minimum for enforcing compliance or password rules.' Cite https://learn.microsoft.com/intune/fundamentals/planning-guide#step-3---determine-costs-and-licensing, which states 'You want to enforce the compliance or password rules you create in Intune. At a minimum, you need: Intune; Microsoft Entra ID P1 or P2.' | Source: https://learn.microsoft.com/intune/device-security/compliance/create-policy
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks administrators to review the Noncompliant devices and settings report, but the controls table has no reporting row. | Found: Review the Noncompliant devices and settings report in the admin centre ... Controls: Which discovery script a macOS custom compliance policy can use; Whether a macOS compliance policy requires custom compliance, with its script and JSON rules file. | Fix: Remove the After rollout checklist bullet beginning 'Review the Noncompliant devices and settings report'. Retain the report description in Risk assessment.
 -->

@@ -77,15 +77,17 @@ changes:
     note: "Corrected after verification: removed an unsupported claim about how files stay shared, aligned the impact rationale with the body, extended the Anyone-link admin path, added the SharePoint and OneDrive licence statement, and removed a checklist bullet that pointed to the wrong table row."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
