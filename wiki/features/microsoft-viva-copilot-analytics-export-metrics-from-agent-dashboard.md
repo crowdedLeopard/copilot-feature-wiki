@@ -17,8 +17,8 @@ impact: "low"
 defaultState: "on"
 action: "act-now"
 licensing:
-  model: "unknown"
-  notes: "Not yet published as a separate price or licence for the export. Microsoft's notice requires at least 50 Microsoft 365 Copilot licenses; Learn's page for the Agent 365 view also requires an Agent 365 license."
+  model: "included"
+  notes: "Learn's Agent Dashboard page requires at least 50 Microsoft Copilot licenses assigned and agent activity for the Copilot Agent Dashboard; the notice requires at least 50 Microsoft 365 Copilot licenses. The Agent 365 export also needs an Agent 365 license. No separate export price is published."
 audiences: ["m365-admin","security","compliance","change-adoption"]
 tags: ["viva-insights","viva-feature-access-management","data-export","agents","usage-reports","adoption","privacy","copilot-control-system","m365-copilot"]
 sources:
@@ -40,6 +40,9 @@ sources:
   - title: "MC1288531: (Updated) Microsoft Viva - Copilot Analytics: Export agent data from the Agent Dashboard"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1288531"
     kind: "message-center"
+  - title: "Add-VivaModuleFeaturePolicy"
+    url: "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy"
+    kind: "learn"
   - title: "Whether the Agent Metrics Export feature is on, and for whom (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/viva/control-access-admin-center"
     kind: "learn"
@@ -53,7 +56,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting > Apply access settings to"
+      path: "Settings > Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting > Apply access settings to"
       docs: "https://learn.microsoft.com/viva/control-access-admin-center"
     api:
       kind: "powershell"
@@ -64,16 +67,16 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting > Apply access settings to"
+      path: "Settings > Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting > Apply access settings to"
       docs: "https://learn.microsoft.com/viva/control-access-admin-center"
     api:
       kind: "powershell"
       call: "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId <featureId> -Name <policyName> -IsFeatureEnabled $true -Everyone"
-      docs: "https://learn.microsoft.com/viva/manage-access-policies"
+      docs: "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy"
     note: "IdentifiableExport is documented for the Agent 365 export (preview), off by default. Enabling it is the opt-in; not stated whether it applies to the notice's Copilot agent export."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-17"
+updated: "2026-12-07"
 roadmapModified: "2026-10-20T23:00:34"
 changes:
   - date: "2026-11-17"
@@ -90,19 +93,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 94 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-07"
+    note: "Added Microsoft's 15 January 2027 end of the Copilot Agent Dashboard preview and its export, with a step to keep historical data; set licensing to included; qualified export ranges; corrected admin paths and a cmdlet reference link."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 98 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-07"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 93
+  claims: 98
+  confirmed: 98
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "573758ef331655ff4203f9ed7ac5bb03"
+  contradicted: 0
+  attempts: 0
+  hash: "6bf23718980de253d0ebe104afd1acc2"
 ---
 
 ## What's changing
@@ -111,9 +118,9 @@ Microsoft plans to add an export to the Agent Dashboard in the Viva Insights web
 
 Microsoft's notice MC1288531 says the export covers user-level Copilot agent metrics and agent attributes, aggregated by user and week, for up to the past six months. It lists several data tables: Copilot agent metadata (agent name, creator type and publishing source), usage metrics including the number of responses generated, Copilot agent credit usage and user retention metrics, and people metadata including organisation and function type. The notice names the eligible users as those with full company-level data access: senior leaders as identified in Microsoft Entra ID, admin-assigned company-level users, delegates with company-level access, and global analysts and admins. It says group managers with data access limited to their own teams will not have access, and that the feature is on by default for all eligible users.
 
-Microsoft Learn already has a page, "Export data from the Agent Dashboard (preview)", but it describes the export for the Agent 365 Dashboard view, not the Copilot agent data the notice describes. That page documents a .zip package of .csv files generated on demand, with week-level data for up to six months or day-level data for up to 28 days, and says you can export only from the Agent 365 Dashboard view. Microsoft has not said whether the notice's export and the Learn page's export are the same feature, so treat the Learn page as the closest documentation, not as a description of the roadmap feature.
+Microsoft Learn already has a page, "Export data from the Agent Dashboard (preview)", but it describes the export for the Agent 365 Dashboard view, not the Copilot agent data the notice describes. That page documents a .zip package of .csv files generated on demand, with week-level data for up to six months, subject to Agent 365 data availability, or day-level data for up to 28 days, subject to Agent 365 data availability, and says you can export only from the Agent 365 Dashboard view. Microsoft has not said whether the notice's export and the Learn page's export are the same feature, so treat the Learn page as the closest documentation, not as a description of the roadmap feature.
 
-The roadmap item is In development, with a preview target of May CY2026 and a general availability target of November CY2026, for Worldwide (Standard Multi-Tenant) on the web. MC1288531, updated 20 October 2026, gives public preview rollout from late May 2026 to early June 2026, and general availability rollout from mid-November 2026 (previously late October) to the end of November 2026 (previously early November). These are Microsoft's targets.
+The roadmap item is In development, with a preview target of May CY2026 and a general availability target of November CY2026, for Worldwide (Standard Multi-Tenant) on the web. MC1288531, updated 20 October 2026, gives public preview rollout from late May 2026 to early June 2026, and general availability rollout from mid-November 2026 (previously late October) to the end of November 2026 (previously early November). These are Microsoft's targets. The current Agent Dashboard Learn page says the Copilot Agent Dashboard public preview and its associated export will no longer be available after January 15, 2027; agent reporting will continue through the Agent 365 Dashboard.
 
 ## Why it matters
 
@@ -156,12 +163,13 @@ The notice says the export includes Copilot agent credit usage, so the data may 
 
 **Prerequisites.** At least 50 Microsoft 365 Copilot licenses (the notice). For the Agent 365 view, Learn also lists at least one Agent 365 license and at least one active agent.
 
-**Rollout.** On by default for eligible users. Microsoft targeted public preview rollout from late May 2026 to early June 2026, and general availability rollout is planned from mid-November 2026 to the end of November 2026, per MC1288531.
+**Rollout.** On by default for eligible users. Microsoft targeted public preview rollout from late May 2026 to early June 2026, and general availability rollout is planned from mid-November 2026 to the end of November 2026, per MC1288531. The current Agent Dashboard Learn page says the Copilot Agent Dashboard public preview and its associated export will no longer be available after January 15, 2027; agent reporting will continue through the Agent 365 Dashboard.
 
 ## Governance guidance
 
 ### Before rollout
 
+- Export historical Copilot Agent Dashboard data before January 15, 2027 if you need to retain it, as Microsoft instructs (https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard).
 - Decide whether the export should be on for everyone eligible, for specific groups only, or off, and record who owns the decision.
 - Check that the Viva Feature Access Management policy options in the controls table are available to your admins; Learn lists Global admin for Agent Metrics Export, and the Agent 365 export page also names AI admins.
 - Agree with your privacy owner how exported files may be stored and shared.
@@ -184,8 +192,8 @@ The notice says the export includes Copilot agent credit usage, so the data may 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the Agent Metrics Export feature is on, and for whom</strong><br><small>Tenant</small><br><small class="controls__note">Choose Viva Insights and Agent Metrics Export. Get the featureId with Get-VivaModuleFeature -ModuleId VivaInsights. Role: Global admin per the feature table; the export page also names AI admins.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Viva › Settings › Manage feature access › Create a policy › app and feature › Access setting › Apply access settings to <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &lt;featureId&gt; -Name &lt;policyName&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/manage-access-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether the export may include user identifiers (Agent 365 view)</strong><br><small>Tenant</small><br><small class="controls__note">IdentifiableExport is documented for the Agent 365 export (preview), off by default. Enabling it is the opt-in; not stated whether it applies to the notice's Copilot agent export.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Viva › Settings › Manage feature access › Create a policy › app and feature › Access setting › Apply access settings to <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &lt;featureId&gt; -Name &lt;policyName&gt; -IsFeatureEnabled $true -Everyone</code> <a href="https://learn.microsoft.com/viva/manage-access-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Agent Metrics Export feature is on, and for whom</strong><br><small>Tenant</small><br><small class="controls__note">Choose Viva Insights and Agent Metrics Export. Get the featureId with Get-VivaModuleFeature -ModuleId VivaInsights. Role: Global admin per the feature table; the export page also names AI admins.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › Create a policy › app and feature › Access setting › Apply access settings to <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &lt;featureId&gt; -Name &lt;policyName&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/manage-access-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the export may include user identifiers (Agent 365 view)</strong><br><small>Tenant</small><br><small class="controls__note">IdentifiableExport is documented for the Agent 365 export (preview), off by default. Enabling it is the opt-in; not stated whether it applies to the notice's Copilot agent export.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › Create a policy › app and feature › Access setting › Apply access settings to <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &lt;featureId&gt; -Name &lt;policyName&gt; -IsFeatureEnabled $true -Everyone</code> <a href="https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -207,17 +215,4 @@ The VFAM change logs in Microsoft Purview record policy creation, updates and de
 risk: Medium. The export is on by default for eligible users and gives them row-level, per-user agent data; Microsoft says identifiers are removed, and Viva Feature Access Management can disable it.
 cost: Low. No separate price for the export is published; the notice requires at least 50 Microsoft 365 Copilot licenses, so the cost known today is admin time to review access and brief users.
 impact: Low. Only users with full company-level Agent Dashboard access can export; Microsoft says group managers limited to their own teams will not have access.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Scope: Rollout; Governance guidance / availability: The Copilot agent export's availability is presented as an upcoming November rollout without the later documented end-of-availability qualification. | Found: The public preview of the Copilot Agent Dashboard view within the Agent Dashboard will end on January 15, 2027. After this date, this view and its associated export will no longer be available. To keep historical data, export it before January 15, 2027. | Fix: Keep the attributed roadmap and MC1288531 targets, but add to What's changing and Scope: 'The current Agent Dashboard Learn page says the Copilot Agent Dashboard public preview and its associated export will no longer be available after January 15, 2027; agent reporting will continue through the Agent 365 Dashboard.' Add as the first Before rollout instruction: 'Export historical Copilot Agent Dashboard data before January 15, 2027 if you need to retain it, as Microsoft instructs (https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard).' Do not apply this retirement to the Agent 365 Dashboard export. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: Licensing is classified as unknown, qualified as no separately published export licence. | Found: Copilot Agent Dashboard: Your organization must have at least 50 Microsoft Copilot licenses assigned and have agent activity. | Fix: Set licensing.model to 'included' for the Copilot agent capability under the published Copilot Agent Dashboard product requirement. Retain the notice's minimum of 50 Microsoft 365 Copilot licenses, the separately scoped Agent 365 export licence prerequisite, and the narrower statement that a separate export price is not published. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
-- [supported, minor] What's changing: Learn week-level data / behaviour: Learn documents week-level export data for up to six months. | Found: Up to the past six months, subject to Agent 365 data availability | Fix: Replace the Learn export description's 'week-level data for up to six months' with 'week-level data for up to six months, subject to Agent 365 data availability'. Leave the separately attributed notice's six-month statement unchanged. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/export-agent-data
-- [supported, minor] What's changing: Learn day-level data / behaviour: Learn documents day-level export data for up to 28 days. | Found: Up to the past 28 days of data, subject to Agent 365 data availability | Fix: Replace 'day-level data for up to 28 days' with 'day-level data for up to 28 days, subject to Agent 365 data availability'. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/export-agent-data
-- [supported, minor] controls[0].ui; Governance controls: first rendered row / admin-path: Agent Metrics Export policies use Microsoft 365 admin center > Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting > Apply access settings to. | Found: select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. ... select the app and feature ... Select the Access setting option ... under Apply access settings to. | Fix: Set controls[0].ui.path to 'Settings > Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting > Apply access settings to'. The initial Settings menu heading is omitted; the printed selectable steps are otherwise in the documented order. | Source: https://learn.microsoft.com/viva/control-access-admin-center
-- [supported, minor] controls[1].ui; Governance controls: second rendered row / admin-path: The Agent 365 identification policy uses the same documented generic VFAM policy-creation route. | Found: select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. ... select the app and feature ... Select the Access setting option ... under Apply access settings to. | Fix: Set controls[1].ui.path to 'Settings > Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting > Apply access settings to'. Add to its note: 'The identification overview also gives Settings > Viva > Feature access management, while its methods table gives Settings > Org settings > Viva feature access (https://learn.microsoft.com/viva/insights/identification-copilot-analytics).' | Source: https://learn.microsoft.com/viva/control-access-admin-center
-- [supported, minor] controls[1].api; Governance controls: second rendered row / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId <featureId> -Name <policyName> -IsFeatureEnabled $true -Everyone creates a tenant policy enabling the selected identification feature. | Found: The IsFeatureEnabled parameter specifies whether or not the feature is enabled by the policy. Valid values are: $true: The feature is enabled by the policy. ... The Everyone switch specifies that the policy applies to all users in the organization. | Fix: Set controls[1].api.docs to 'https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy' and add that cmdlet reference to sources. It explicitly documents $true and every printed parameter; keep the command unchanged. | Source: https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy
 -->

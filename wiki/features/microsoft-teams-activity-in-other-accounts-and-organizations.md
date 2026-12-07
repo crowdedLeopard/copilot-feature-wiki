@@ -4,7 +4,7 @@ slug: "microsoft-teams-activity-in-other-accounts-and-organizations"
 roadmapId: 534490
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Teams desktop users signed in to several tenants get a panel of missed activity from the others and can pin up to three tenants. No admin setting for the panel is documented, so admins should prepare users and the help desk."
+summary: "In Teams Public Preview, desktop users signed in to several tenants get a panel of missed activity and can pin up to three tenants. No admin setting for the panel is documented, so admins should prepare users and the help desk."
 status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "on"
+defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "included"
@@ -40,6 +40,9 @@ sources:
   - title: "Set-CsTeamsNotificationAndFeedsPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsnotificationandfeedspolicy"
     kind: "docs"
+  - title: "Microsoft Teams Public preview"
+    url: "https://learn.microsoft.com/microsoftteams/public-preview-doc-updates"
+    kind: "learn"
   - title: "Whether your users can be invited to external organisations for B2B collaboration (outbound default) (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update"
     kind: "learn"
@@ -83,19 +86,23 @@ changes:
     note: "Corrected the default state to on (Learn shows the entry point for users signed in to several organisations), reworded the autonomy bullet to the user actions Learn documents, and completed the Entra outbound path."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-07"
+    note: "Corrected the default state to Not stated (Microsoft has not given the general-availability default) and noted that the documented Public Preview is available according to Teams Update policies."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 50
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 2
-  hash: "57c3b8aabaee2817d9d3c0dac466c1f7"
+  claims: 53
+  confirmed: 53
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "0de7d869ba34fc7de5b4e783bfd903c3"
 ---
 
 ## What's changing
@@ -106,7 +113,7 @@ Microsoft Learn documents the panel as **Activity in other accounts and orgs**. 
 
 Users can pin up to three tenants to the left sidebar; pinned tenants keep their own unread badge, and their notifications no longer appear in the panel. Learn says guest accounts can be pinned only when the guest organisation and the account's home organisation are in the same cloud, and that this limit applies to pinning, not to the panel.
 
-The roadmap record lists the item as Rolling out, release phase General Availability, with a target of March CY2026, platform Desktop and the Worldwide (Standard Multi-Tenant) cloud. The Learn page is titled as a preview and states that the feature is in Public Preview, so the two sources differ on stage.
+The roadmap record lists the item as Rolling out, release phase General Availability, with a target of March CY2026, platform Desktop and the Worldwide (Standard Multi-Tenant) cloud. The Learn page is titled as a preview and states that the feature is in Public Preview, so the two sources differ on stage. Microsoft has not stated the general-availability default; Teams Public Preview availability is controlled by Teams Update policies.
 
 ## Why it matters
 
@@ -146,7 +153,7 @@ The cost the sources show is indirect: admin time to brief multi-tenant users an
 - **Platforms:** the roadmap record lists Desktop; Learn says the panel is available on Teams for desktop (Windows and MacOS) only.
 - **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant).
 - **Licence:** a Teams licence, as for any use of Teams.
-- **Rollout:** status Rolling out, target March CY2026. Microsoft has not described rollout mechanics. Learn documents the preview entry point appearing when a user is signed in to multiple accounts or organisations.
+- **Rollout:** status Rolling out, target March CY2026. Microsoft has not published a panel-specific rollout schedule; the documented Public Preview is available according to Teams Update policies. Learn documents the preview entry point appearing when a user is signed in to multiple accounts or organisations.
 
 ## Governance guidance
 
@@ -194,11 +201,8 @@ cost: Low. Each Teams user already needs a Teams licence; Microsoft publishes no
 impact: Low. Learn says the panel appears only for users signed in to multiple accounts or organisations, so consultants and staff who work across tenants notice it; most users do not.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; summary / default: The rolling-out change is on by default for desktop users signed in to several tenants. | Found: Searched: Teams activity other accounts orgs panel on by default general availability rollout 534490. Opened activity-in-other-accounts-orgs and public-preview-doc-updates: the former describes preview; the latter makes preview availability depend on Update policies. No GA default was stated. | Fix: Set defaultState to unknown. Replace the summary's first sentence with 'In Teams Public Preview, desktop users signed in to several tenants get a panel of missed activity and can pin up to three tenants.' Add 'Microsoft has not stated the general-availability default; Teams Public Preview availability is controlled by Teams Update policies' and cite https://learn.microsoft.com/microsoftteams/public-preview-doc-updates. Keep the documented preview entry-point behaviour, without treating it as proof of a general-availability default.
-- [contradicted, blocker] Scope: Rollout / absence: Microsoft has not described rollout mechanics. | Found: Public preview is enabled on a per-user basis, and the option to turn on Public preview is controlled in an admin policy. Update policies are used to manage Teams and Office Preview users who see pre-release or preview features in the Teams app. | Fix: Replace 'Microsoft has not described rollout mechanics' with 'Microsoft has not published a panel-specific rollout schedule; the documented Public Preview is available according to Teams Update policies.' Cite https://learn.microsoft.com/microsoftteams/public-preview-doc-updates. Do not imply that these preview mechanics establish the roadmap's general-availability default. | Source: https://learn.microsoft.com/microsoftteams/public-preview-doc-updates
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Governance controls / role: The Entra outbound setting requires at least Security Administrator. | Found: Sign in to the Microsoft Entra admin center as at least a Security Administrator. | Fix: Replace the row's role note and the matching prose with 'The admin-centre procedure requires at least Security Administrator; the documented delegated Graph operation also supports Teams Administrator.' The cited Graph reference https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationdefault-update lists both roles, so distinguish the two surfaces. | Source: https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration
+- [supported, minor] controls[2].note; Governance controls / role: Configuring outbound defaults requires at least Security Administrator. | Found: Sign in to the Microsoft Entra admin center as at least a Security Administrator. | Fix: Replace 'At least Security Administrator.' in controls[2].note with 'In the Microsoft Entra admin center, at least Security Administrator.' Qualify the same role statement in Governance controls with 'In the Microsoft Entra admin center'. The cited Graph update reference also supports Teams Administrator, excluding identity synchronization settings. | Source: https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-collaboration
 -->

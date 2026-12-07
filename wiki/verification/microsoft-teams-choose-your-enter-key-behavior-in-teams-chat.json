@@ -2,53 +2,55 @@
   "slug": "microsoft-teams-choose-your-enter-key-behavior-in-teams-chat",
   "roadmapId": 537279,
   "title": "Microsoft Teams: users choose whether Enter sends a chat message or starts a new line",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-07",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
-  "notes": [
-    "claim 36: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-07",
-    "reasons": [
-      "1 blocking finding (claim 34)",
-      "6 major findings"
-    ]
-  },
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 36,
-    "confirmed": 28,
-    "unconfirmed": 8,
+    "claims": 29,
+    "confirmed": 29,
+    "unconfirmed": 0,
     "contradicted": 0,
-    "blocker": 1,
-    "major": 6,
-    "minor": 2
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
   },
-  "summary": "Hold: the statement that no meter applies is not supported by Microsoft's published text and must be narrowed to an absence of documented metering. The roadmap facts, general Teams licensing and existing keyboard shortcuts check out, but the assurances about data access, permissions and identity also go beyond the available evidence.",
+  "summary": "The briefing passes: its roadmap facts, existing keyboard shortcuts and Teams chat licensing are supported. Independent searches confirmed the narrowly stated documentation gaps for the new preference, its initial behaviour and central administration.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope; Governance guidance",
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "Teams gives each user a choice of whether Enter sends a message or starts a new line.",
+      "claim": "The roadmap describes a Teams chat preference that lets Enter send a message.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft Teams now gives you control over how the Enter key works when composing messages. You can choose whether pressing Enter sends your message or starts a new line",
+      "quote": "You can choose whether pressing Enter sends your message or starts a new line",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes the choice as making longer messages easier to write without accidental sends.",
+      "claim": "The roadmap describes an alternative in which Enter starts a new line while composing a message.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can choose whether pressing Enter sends your message or starts a new line",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says the aim is easier composition of longer messages without accidental sends.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "making it easier to write longer messages without accidental sends.",
@@ -56,10 +58,32 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
+      "where": "summary; What's changing; Scope; Governance controls; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap presents the preference as a choice each user makes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams now gives you control over how the Enter key works when composing messages. You can choose whether pressing Enter sends your message or starts a new line",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; summary; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Mac as the platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Rolling out.",
+      "claim": "The roadmap status remains Rolling out.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
@@ -67,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 7,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is February CY2026, a month that has passed by the run date.",
+      "claim": "The roadmap target is February CY2026, a month already past on the run date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"February CY2026\"",
@@ -78,18 +102,7 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap has no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phases are General Availability and Targeted Release.",
@@ -100,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
       "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -111,18 +124,7 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: platforms; summary; Why it matters; Scope; Open questions",
-      "type": "record",
-      "claim": "The roadmap lists Desktop and Mac, and does not list Web, Android or iOS.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
+      "n": 10,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
       "claim": "The roadmap record was last modified on 5 March 2026.",
@@ -133,153 +135,54 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn and Microsoft Support do not yet describe this particular Enter key option.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams choose your Enter key behavior chat settings send new line default prerequisites'; opened Keyboard shortcuts for Microsoft Teams and Send and read messages in Microsoft Teams. Neither documents the roadmap's preference; shortcut customization is a different capability.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 11,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated where this option sits in the Teams client.",
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams choose your Enter key behavior chat settings send new line default prerequisites' and 'Teams Enter new line settings'; opened Keyboard shortcuts for Microsoft Teams and Send and read messages in Microsoft Teams. No location for this preference was found.",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing; Open questions; rationale: impact",
+      "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft has not stated the starting behaviour of this new option or that it changes behaviour for users who do not choose.",
+      "claim": "Microsoft Learn and Microsoft Support do not yet describe this new Enter key preference.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Teams choose your Enter key behavior chat settings send new line default prerequisites'; opened Keyboard shortcuts for Microsoft Teams and Send and read messages in Microsoft Teams. The roadmap and these pages give no default for the new preference.",
+      "quote": "Searched: '\"Teams\" \"Enter key\" \"537279\"'; '\"Teams\" \"Enter\" \"send\" \"new line\" \"preference\"'. Opened Keyboard shortcuts for Microsoft Teams and Send and read messages in Microsoft Teams; neither describes the new preference.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "Risk assessment: Change & support",
+      "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not documented which key sends when this new preference makes Enter start a new line.",
+      "claim": "Microsoft has not stated where the new option sits in the Teams client.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Teams choose your Enter key behavior chat settings send new line default prerequisites'; opened Keyboard shortcuts for Microsoft Teams and Send and read messages in Microsoft Teams. Expanded-compose shortcuts are documented, but not the new preference's send shortcut.",
+      "quote": "Searched: 'Teams \"Enter\" \"new line\" \"Settings\" keyboard'; '\"Teams\" \"Enter\" \"send\" \"new line\" \"preference\"'. Opened Keyboard shortcuts for Microsoft Teams and Send and read messages in Microsoft Teams; neither supplies a path to the new preference.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: defaultState",
-      "type": "default",
-      "claim": "The new choice is user-opt-in: each user chooses to use it, with no documented admin switch.",
+      "where": "What's changing; Open questions; rationale: impact",
+      "type": "absence",
+      "claim": "Microsoft has not stated the new preference's initial selection or that existing behaviour changes for users who do not choose.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "You can choose whether pressing Enter sends your message or starts a new line",
+      "source": null,
+      "quote": "Searched: 'Teams \"Enter\" \"new line\" \"Settings\" keyboard'; '\"Teams\" \"Enter\" \"send\" \"new line\" \"preference\"'. Read roadmap, Keyboard shortcuts for Microsoft Teams and Send and read messages in Microsoft Teams; none states the new preference's initial selection.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The Teams service description lists Chat as available across Teams Business, Teams Enterprise, GCC, GCC High, DoD and Education plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: licensing.model; Cost and licensing",
-      "type": "licensing",
-      "claim": "The licensing model is included, as an option inside Teams chat under the user's existing Teams plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "Nothing specific to this Enter key option is published in Teams licensing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams Enter key license meter' and 'Microsoft Teams chat Enter keyboard preference pricing billing license'; opened Microsoft Teams service description and read licensing search results. No feature-specific licence or meter was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[0].ui and controls[0].api; summary; Risk assessment; Scope: Admin roles; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no tenant admin UI or automation that sets or locks users' Enter key behaviour.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams Enter messaging policy keyboard' and 'Microsoft Teams Enter key behavior send new line setting default licensing admin policy PowerShell'; read messaging policies and the MessagingPolicy, MessagingConfiguration and ClientConfiguration cmdlet references. No setting found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "Teams admin center messaging policies list no Enter key setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams Enter messaging policy keyboard'; opened Manage messaging policies in Teams and read its complete Messaging policy settings list. No setting controls Enter, keyboard behaviour or the send/new-line preference.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[0].note; Governance controls",
-      "type": "absence",
-      "claim": "Set-CsTeamsMessagingPolicy documents no Enter key parameter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams Enter messaging policy keyboard'; fetched Set-CsTeamsMessagingPolicy and searched its full reference for Enter and keyboard (no matches). Read parameter names and compose matches; AllowSmartCompose and AllowPasteInternetImage do not set Enter behaviour.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The Teams PowerShell messaging configuration cmdlet lists no Enter key setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Teams Enter key behavior send new line setting default licensing admin policy PowerShell'; opened and read Set-CsTeamsMessagingConfiguration syntax and parameters. No parameter sets Enter or keyboard behaviour.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The Teams PowerShell client configuration cmdlet lists no Enter key setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Teams Enter key behavior send new line setting default licensing admin policy PowerShell'; opened and read Set-CsTeamsClientConfiguration syntax and parameters. No parameter sets Enter or keyboard behaviour.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The existing Windows Teams shortcut Shift+Enter starts a new line.",
+      "claim": "The existing Windows shortcut Shift+Enter starts a new line.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-for-microsoft-teams-2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
       "quote": "| Start new line. | Shift+Enter | Shift+Enter |",
@@ -287,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 16,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The existing Mac Teams shortcut Shift+Return starts a new line.",
+      "claim": "The existing Mac shortcut Shift+Return starts a new line.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-for-microsoft-teams-2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
       "quote": "| Start new line. | Shift+Return | Shift+Return |",
@@ -298,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 17,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The existing Windows Teams shortcut Ctrl+Enter sends from the expanded compose box.",
+      "claim": "Ctrl+Enter sends from the expanded compose box on Windows.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-for-microsoft-teams-2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
       "quote": "| Send (expanded compose box). | Ctrl+Enter | Ctrl+Enter |",
@@ -309,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 18,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The existing Mac Teams shortcut Command+Return sends from the expanded compose box.",
+      "claim": "Command+Return sends from the expanded compose box on Mac.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-for-microsoft-teams-2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
       "quote": "| Send (expanded compose box). | Command+Return | Command+Return |",
@@ -320,120 +223,131 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "The option reads no new data.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Teams Enter key preference reads shares data permissions identity autonomous actions'; read the roadmap, Keyboard shortcuts for Microsoft Teams, Send and read messages, and Teams permissions search results. None describes data access for this option.",
-      "severity": "major",
-      "fix": "Remove the claim that the option reads nothing new from Risk assessment and the risk rationale; retain the sourced description that it changes what Enter does when composing a message."
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "The option shares nothing new and changes no sharing boundary.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Teams Enter key preference reads shares data permissions identity autonomous actions'; read the roadmap, Keyboard shortcuts for Microsoft Teams, Send and read messages, and Teams permissions search results. No passage states the new option's sharing effects.",
-      "severity": "major",
-      "fix": "Remove 'shares nothing new' and 'changes no ... sharing ... boundary' from Risk assessment and the risk rationale; do not present the low-risk judgement as a documented guarantee about sharing."
-    },
-    {
-      "n": 29,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "behaviour",
-      "claim": "No new permissions are involved.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Teams Enter key preference reads shares data permissions identity autonomous actions'; read the roadmap, keyboard-shortcuts page and Teams permissions search results. None states the permissions required by this option.",
-      "severity": "major",
-      "fix": "Remove the assertion that no new permissions are involved from Risk assessment and the risk rationale."
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "No new sign-in is involved.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Teams Enter key preference reads shares data permissions identity autonomous actions'; read the roadmap, keyboard-shortcuts page and Teams identity search results. None describes sign-in requirements for this preference.",
-      "severity": "major",
-      "fix": "Remove the assertion that no new sign-in is involved."
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "No new identity is involved.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Teams Enter key preference reads shares data permissions identity autonomous actions'; read the roadmap, keyboard-shortcuts page and Teams identity search results. None documents the preference's identity or security-boundary effects.",
-      "severity": "major",
-      "fix": "Remove the assertion that no new identity is involved from Risk assessment."
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Nothing acts on the user's behalf.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Microsoft Teams Enter key preference reads shares data permissions identity autonomous actions'; read the roadmap and both Teams messaging support pages. They describe composing and sending, but do not state this blanket assurance about autonomous actions.",
-      "severity": "major",
-      "fix": "Remove 'No change: nothing acts on the user's behalf.' Retain the roadmap-supported point about reducing accidental sends."
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The Send button provides a way to send a composed Teams chat message.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/en-us/teams/chat/send-and-read-messages-in-microsoft-teams",
-      "quote": "When you're ready, select Send . Everyone who has access to the chat can see your message.",
-      "severity": "minor",
-      "fix": "Add 'Send and read messages in Microsoft Teams' at https://support.microsoft.com/en-us/teams/chat/send-and-read-messages-in-microsoft-teams to sources for the Send button statement."
-    },
-    {
-      "n": 34,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "No meter applies to a keyboard preference.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Teams Enter key license meter' and 'Microsoft Teams chat Enter keyboard preference pricing billing license'; opened Microsoft Teams service description and read licensing and billing results. No passage states that no meter applies to this option.",
-      "severity": "blocker",
-      "fix": "Replace 'No meter applies to a keyboard preference.' with 'No meter is documented for this Enter key option at the time of writing (December 2026).'"
-    },
-    {
-      "n": 35,
-      "where": "Scope: Prerequisites",
+      "n": 19,
+      "where": "controls[0] (both null); summary; Risk assessment; Scope: Admin roles; Governance controls",
       "type": "absence",
-      "claim": "No prerequisites specific to this choice are stated beyond access to Teams chat.",
+      "claim": "Microsoft documents no admin UI setting or Teams PowerShell operation to set or lock the Enter key preference.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Teams choose your Enter key behavior chat settings send new line default prerequisites'; read the roadmap, Keyboard shortcuts for Microsoft Teams, Send and read messages, and Microsoft Teams service description. No preference-specific prerequisite was found.",
+      "quote": "Searched: 'Teams Enter key behavior admin messaging policy PowerShell Set-CsTeamsClientConfiguration'. Opened Manage messaging policies in Teams, Set-CsTeamsMessagingPolicy, Set-CsTeamsMessagingConfiguration and Set-CsTeamsClientConfiguration; no Enter key control.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "rationale: risk",
-      "type": "behaviour",
-      "claim": "The preference changes no security boundary.",
-      "status": "unsupported",
+      "n": 20,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The feature is user-opt-in: each user chooses the preference, with no documented admin enablement switch.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: 'Microsoft Teams Enter key preference reads shares data permissions identity autonomous actions'; read the roadmap, keyboard-shortcuts page and Teams identity and permissions search results. None states the new preference's security-boundary effects.",
-      "severity": "minor",
-      "fix": "Remove the assertion that the preference changes no security boundary from the risk rationale."
+      "quote": "Searched: 'Teams Enter key behavior admin messaging policy PowerShell Set-CsTeamsClientConfiguration'. Opened messaging policy/configuration and client configuration references; no switch found. Roadmap: 'You can choose whether pressing Enter sends your message'.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description lists Chat in Teams Business, Teams Enterprise, GCC, GCC High, DoD and Education plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing model is included in the existing Teams entitlement for this option inside Teams chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has published no licence requirement specific to the Enter key option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Enter key keyboard preference license pricing meter prerequisites'. Opened Microsoft Teams service description; it documents Chat across the plan columns but no licence specific to the Enter preference.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is documented for the Enter key option as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Enter key keyboard preference license pricing meter prerequisites'. Opened Microsoft Teams service description; it names no Enter-option meter. Search results supplied no feature-specific billing documentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A user can send a composed chat message with the Send button.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/teams/chat/send-and-read-messages-in-microsoft-teams",
+      "quote": "When you're ready, select **Send**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "Microsoft has not documented which send shortcut applies specifically when the new Enter preference is set to start a new line.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"Enter\" \"send\" \"new line\" \"preference\"'. Opened Keyboard shortcuts for Microsoft Teams and Send and read messages in Microsoft Teams; shortcuts describe the expanded compose box, not the new preference.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description mentions no security or identity change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams now gives you control over how the Enter key works when composing messages. You can choose whether pressing Enter sends your message or starts a new line—making it easier to write longer messages without accidental sends.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "No prerequisite specific to this preference is stated beyond access to Teams chat.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Enter key keyboard preference license pricing meter prerequisites'. Read roadmap, Teams service description, Keyboard shortcuts for Microsoft Teams and Send and read messages in Microsoft Teams; none names a preference-specific prerequisite.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Scope; Open questions",
+      "type": "record",
+      "claim": "Web, Android and iOS are not listed in this roadmap item's platform scope.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T03:55:34.283Z",
+    "at": "2026-12-07T05:42:42.655Z",
     "summary": {
-      "links": 5,
+      "links": 6,
       "unreachable": 0,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
@@ -449,6 +363,11 @@
       },
       {
         "url": "https://support.microsoft.com/en-us/office/keyboard-shortcuts-for-microsoft-teams-2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/en-us/teams/chat/send-and-read-messages-in-microsoft-teams",
         "ok": true,
         "status": 200
       },
@@ -471,5 +390,12 @@
     "controlChecks": [],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-07",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

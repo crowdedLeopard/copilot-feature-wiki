@@ -105,7 +105,21 @@ roadmapModified: "2026-03-17T23:00:24"
 changes:
   - date: "2026-12-07"
     note: "New briefing: launched AI workflow templates in the Teams Workflows app, the Microsoft 365 environment that runs them, and the Workflows app and licence controls."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
+verification:
+  status: "held"
+  date: "2026-12-07"
+  version: 1
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 51
+  confirmed: 49
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 1
+  hash: "32b949a043178aa7f1a1c5620811f625"
 ---
 
 ## What's changing
@@ -202,4 +216,13 @@ Microsoft's release notes say access to AI Workflows is controlled through Teams
 risk: Medium. AI workflows run in a Microsoft-managed Power Platform environment whose fixed data policy your own tenant and environment data policies do not reach; the Workflows app's status in Teams is the documented gate.
 cost: Medium. Microsoft documents a Microsoft 365 Copilot licence as the requirement for users to be provisioned in the environment that runs Teams AI workflows; no separate meter for AI workflows is documented.
 impact: Medium. Copilot-licensed Teams users who open the Workflows app on desktop or Mac notice it; others, and administrators of the Power Platform admin centre, see a new environment appear.
+-->
+
+<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Why it matters; Governance guidance: Before rollout; Governance controls / applicability: The Teams admin center Workflows app settings and Copilot licence assignment are sufficient access controls, without qualifying app allowance by unified app management migration. | Found: If your organization isn't migrated to unified app management, allow apps and Copilot agents in Teams admin center and under the Integrated apps page in Microsoft 365 admin center. | Fix: Qualify the access guidance and the Workflows app control notes with: 'For tenants not migrated to unified app management, allow the Workflows app in both the Teams admin center and the Integrated apps page in the Microsoft 365 admin center. For migrated tenants, allowing it in either admin centre is sufficient.' Cite https://learn.microsoft.com/microsoftteams/app-centric-management. Keep the verified Teams paths and calls; do not add a control row. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] summary; What's changing; Risk assessment: Autonomy & actions; Governance guidance / behaviour: The release notes describe available Teams AI Workflows as Copilot-powered scheduled prompts that automate recurring work. | Found: AI Workflows are available in the Workflows app in Microsoft Teams. Users can use these Copilot-powered scheduled prompts to automate complex tasks and support day-to-day work. | Fix: Add to What's changing: 'The release notes describe AI Workflows as available, but the linked Microsoft Support page still marks the Workflows app experience as public preview.' Cite https://support.microsoft.com/topic/b7023604-c62a-44d3-a097-fddb68e41ff3?preview=true, which states that the app is available as part of the public preview program; do not change the roadmap's Launched status. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
+- [unsupported, minor] rationale: impact / behaviour: People other than Copilot-licensed Teams users, as well as Power Platform administrators, see a new environment appear. | Found: Searched: Microsoft 365 environment recurring Copilot prompts users visibility Power Platform admin center permissions. Read recurring-copilot-prompts and scheduled-prompts-environment excerpts: visibility is stated in the admin center, not for other users generally. | Fix: Replace the impact rationale's second clause with 'Power Platform administrators see a new Microsoft 365 environment appear in the Power Platform admin center.' Remove 'others'; https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts documents the admin-center appearance, not general user visibility.
 -->

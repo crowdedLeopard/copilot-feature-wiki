@@ -14,8 +14,8 @@ previewDate: "January CY2026"
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "on"
-action: "act-now"
+defaultState: "unknown"
+action: "review"
 licensing:
   model: "included"
   notes: "Included with the Microsoft 365 Copilot licence: the roadmap item and the Microsoft 365 Copilot release notes both state that the feature requires a Microsoft 365 Copilot licence. No separate meter or charge is named for it."
@@ -42,6 +42,12 @@ sources:
     kind: "learn"
   - title: "Configure Automatic Room Rebooking with Copilot"
     url: "https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook"
+    kind: "learn"
+  - title: "Microsoft Copilot reporting options for admins"
+    url: "https://learn.microsoft.com/copilot/manage/copilot-admin-reports"
+    kind: "learn"
+  - title: "Usage-Based Billing FAQ for Microsoft 365 Copilot Business"
+    url: "https://learn.microsoft.com/microsoft-365/commerce/usage-based-billing-faq-microsoft-365-copilot-business?view=o365-worldwide"
     kind: "learn"
   - title: "Which users hold the Microsoft 365 Copilot licence the feature requires (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
@@ -92,7 +98,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Audit > Activities – operation names"
+      path: "Solutions > Audit > Search > Activities – operation names"
       docs: "https://learn.microsoft.com/purview/audit-copilot"
     api:
       kind: "powershell"
@@ -108,19 +114,23 @@ changes:
     note: "New briefing: Copilot chat scheduling in classic Outlook for Windows, with licence, connected-experiences and audit controls."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected: default state is now Not stated and action moved to review; room rebooking text no longer says declined rooms need manual replacement; the Purview audit path is given in full."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 40
+  claims: 45
+  confirmed: 44
   unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "d15ac103d3b6a1ea79537d48311cd158"
+  contradicted: 0
+  attempts: 0
+  hash: "d80b87a1a5cabe179d557d56a1e9a224"
 ---
 
 ## What's changing
@@ -133,7 +143,7 @@ The feature is for users with a Microsoft 365 Copilot licence, and the release n
 
 ## Why it matters
 
-This moves Copilot from writing text to taking calendar actions on a user's behalf: choosing a slot, reserving a room and issuing invitations. It reaches licensed users without an administrator doing anything, so the first that facilities teams or attendees may hear of it is a room booking or an invite drafted by Copilot. Expect questions about wrong times, wrong rooms and agendas that pull in content from email.
+This moves Copilot from writing text to taking calendar actions on a user's behalf: choosing a slot, reserving a room and issuing invitations. Microsoft has not stated whether scheduling is enabled by default; the release notes describe phased availability for users with a Microsoft 365 Copilot licence. Where it is available, the first that facilities teams or attendees may hear of it is a room booking or an invite drafted by Copilot. Expect questions about wrong times, wrong rooms and agendas that pull in content from email.
 
 There is no switch for scheduling alone in the Copilot settings of the Microsoft 365 admin center, so governance comes down to who holds a Microsoft 365 Copilot licence, the Office privacy policy that turns off Copilot features in Outlook altogether, and the Copilot audit trail. For most tenants the right response is communication with users and room owners, not a block.
 
@@ -147,10 +157,10 @@ There is no switch for scheduling alone in the Copilot settings of the Microsoft
 
 **Autonomy & actions**
 - The roadmap says Copilot books rooms and sends invites; the release notes' steps end with the user reviewing and sending. Until Microsoft confirms which, assume an invite or room reservation can follow from a short prompt, and brief users to check attendees, time and room before sending.
-- Microsoft's room rebooking page lists classic Outlook for Windows as not currently supported for Copilot room rebooking, so a declined room is not replaced automatically from this client.
+- Microsoft's room rebooking page lists classic Outlook for Windows as not currently supported for Copilot room rebooking. The same page also says rooms added through Copilot scheduling trigger automatic rebooking; it does not resolve how that statement interacts with the classic-client limitation.
 
 **Change & support**
-- Licensed users get a new entry point and new behaviour without admin action. Expect help-desk questions about the **Schedule with Copilot** option and about rooms or times Copilot chose.
+- Microsoft has not stated whether scheduling is enabled by default; the release notes describe phased availability for users with a Microsoft 365 Copilot licence. Expect help-desk questions about the **Schedule with Copilot** option and about rooms or times Copilot chose.
 
 ## Cost and licensing
 
@@ -178,7 +188,7 @@ There is no switch for scheduling alone in the Copilot settings of the Microsoft
 
 ### At rollout
 - Brief licensed users on **Schedule with Copilot**: check attendees, time, room and agenda before an invite goes out.
-- Brief the help desk that room rebooking by Copilot is not supported in classic Outlook for Windows, so declined rooms need a manual replacement.
+- Brief the help desk that Microsoft lists Copilot room rebooking as not currently supported in classic Outlook for Windows.
 
 ### After rollout
 - Search the audit log in the Microsoft Purview portal for **CopilotInteraction** records with the **OutlookSidepane** app host to see Copilot use in classic Outlook.
@@ -194,7 +204,7 @@ There is no switch for scheduling alone in the Copilot settings of the Microsoft
 <tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot licence the feature requires</strong><br><small>User</small><br><small class="controls__note">Needs at least License Administrator or User Administrator. Governs all Microsoft 365 Copilot features for the user, not scheduling alone.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate on/off switch for Copilot scheduling in classic Outlook</strong><br><small>Tenant</small><br><small class="controls__note">Not listed among the Copilot settings in the Microsoft 365 admin center at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether Copilot features are available in Outlook and other Office apps on managed devices</strong><br><small>User</small><br><small class="controls__note">Turning this off removes Copilot features from Excel, OneNote, Outlook, PowerPoint and Word, not only scheduling. Can also be set through Cloud Policy.</small></td><td data-label="Admin UI"><strong>Group Policy Management</strong><br>User Configuration › Policies › Administrative Templates › Microsoft Office 2016 › Privacy › Trust Center › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value UserContentDisabled set to 2 (Disabled)</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Audit search for Copilot interactions in Outlook</strong><br><small>Tenant</small><br><small class="controls__note">Records carry an AppHost value; OutlookSidepane denotes the classic Outlook Copilot pane.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Activities – operation names <a href="https://learn.microsoft.com/purview/audit-copilot" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;date&gt; -EndDate &lt;date&gt; -Operations CopilotInteraction</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Audit search for Copilot interactions in Outlook</strong><br><small>Tenant</small><br><small class="controls__note">Records carry an AppHost value; OutlookSidepane denotes the classic Outlook Copilot pane.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Audit › Search › Activities – operation names <a href="https://learn.microsoft.com/purview/audit-copilot" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;date&gt; -EndDate &lt;date&gt; -Operations CopilotInteraction</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -213,12 +223,8 @@ cost: Low. Microsoft names the Microsoft 365 Copilot licence as the requirement 
 impact: Medium. Users with a Microsoft 365 Copilot licence who work in classic Outlook for Windows notice it, along with meeting attendees and whoever looks after meeting rooms.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters; Risk assessment: Change & support / default: Scheduling is on by default and reaches licensed users without administrator action. | Found: Searched: classic Outlook scheduling Copilot enabled by default automatically no admin action; "542185" "default". Read roadmap record, release notes, Copilot requirements, configure-copilot-admin-center and privacy controls; none states this feature's default or no-admin-action rollout. | Fix: Set defaultState to "unknown". Replace the no-admin-action assertions in Why it matters and Change & support with "Microsoft has not stated whether scheduling is enabled by default; the release notes describe phased availability for users with a Microsoft 365 Copilot licence."
-- [contradicted, blocker] Risk assessment: Autonomy & actions; Governance guidance: At rollout / behaviour: A declined room booked through this feature is not replaced automatically and needs manual replacement. | Found: Rebook declined rooms is enabled by default. If the original room was added from a supported client or through Copilot scheduling, Copilot will automatically try to book another room if that room declines the invitation. | Fix: Remove "so a declined room is not replaced automatically from this client" and "so declined rooms need a manual replacement". Retain the documented classic-client support limitation, and add: "The same page also says rooms added through Copilot scheduling trigger automatic rebooking; it does not resolve how that statement interacts with the classic-client limitation." | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/calendaring/configure-copilot-room-rebook
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: The scheduling capability is included with the Microsoft 365 Copilot licence rather than requiring a separate scheduling licence. | Found: Everyday AI experiences, such as chat and Copilot in Microsoft 365 apps, are included with your Microsoft 365 Copilot license. | Fix: Add https://learn.microsoft.com/microsoft-365/commerce/usage-based-billing-faq-microsoft-365-copilot-business?view=o365-worldwide to sources and cite its inclusion statement in Cost and licensing; the cited release notes establish the licence requirement, not explicitly inclusion. | Source: https://learn.microsoft.com/microsoft-365/commerce/usage-based-billing-faq-microsoft-365-copilot-business?view=o365-worldwide
-- [supported, minor] controls[3].ui; Governance controls table; Governance guidance: After rollout / admin-path: Copilot interactions can be searched in Microsoft Purview portal at Audit > Activities – operation names. | Found: Access Copilot audit logs by using the Microsoft Purview portal and selecting Audit. To search for specific Copilot or AI application scenarios, use the Activities – operation names field | Fix: The cited page supports the printed route, but https://learn.microsoft.com/copilot/manage/copilot-admin-reports#microsoft-purview-audit-logs gives Solutions > Audit and the Search section. Cite that page as well and expand the route to "Solutions > Audit > Search > Activities – operation names". | Source: https://learn.microsoft.com/purview/audit-copilot
+- [unsupported, major] Why it matters: first paragraph / behaviour: The scheduling feature's generated agendas pull in content from email. | Found: Searched: Copilot schedule meetings classic Outlook calendar mailbox file data agenda sources. Read release-notes and privacy material; agenda drafting is stated, but email-derived agendas are described for a neighbouring email-to-meeting feature, not this feature. | Fix: Replace 'Expect questions about wrong times, wrong rooms and agendas that pull in content from email.' with 'Expect questions about wrong times, wrong rooms and drafted agendas.'
 -->

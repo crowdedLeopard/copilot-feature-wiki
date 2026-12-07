@@ -43,6 +43,9 @@ sources:
   - title: "Footer text added to Teams meeting invitations (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration"
     kind: "learn"
+  - title: "Join a Teams meeting"
+    url: "https://learn.microsoft.com/azure/communication-services/concepts/join-teams-meeting"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-admin-setting-for-simpler-meeting-passcodes-numeric-only","outlook-teams-meeting-options"]
 controls:
@@ -71,19 +74,23 @@ changes:
     note: "New briefing: shorter Teams meeting join links, the Azure Communication Services SDK update they need, and the absence of a tenant setting for the format."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 34 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected: the roles line now says Microsoft documents no admin role for the link format, the autonomy line rests on the roadmap item, an unsupported open question was removed, and the Azure Communication Services join page was added as a source."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 35 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
-  confirmed: 31
-  unconfirmed: 3
-  contradicted: 0
-  attempts: 1
-  hash: "e10a795bd23f1775e5815585b680e8fd"
+  claims: 35
+  confirmed: 34
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "e2f13a156978559b28e7df8ef8c8b50a"
 ---
 
 ## What's changing
@@ -109,7 +116,7 @@ Microsoft has not stated what happens on arrival, or whether the format can be c
 - No change to sign-in or identity is documented. Phishing-awareness material that teaches users what a genuine Teams link looks like may show the long format and need updating.
 
 **Autonomy & actions**
-- No change: the feature takes no actions on its own.
+- No autonomous action is described in the roadmap item.
 
 **Change & support**
 - Apps built on Azure Communication Services need an updated SDK to use the short format, according to the service's release notes; an app on an older SDK is the likeliest source of "link not recognised" tickets.
@@ -126,7 +133,7 @@ Microsoft has not stated what happens on arrival, or whether the format can be c
 
 - **Users:** Teams meeting organisers and anyone they send a join link to. The roadmap item does not narrow this further.
 - **Licences:** the Teams plans that include Meetings, per the Teams service description.
-- **Roles:** no admin role is involved, as Microsoft documents no setting for the link format.
+- **Roles:** Microsoft has not documented an admin role for configuring the meeting link format at the time of writing (December 2026).
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the roadmap record lists them.
 - **Platforms:** Android, Desktop, iOS, Mac, Teams and Surface Devices, and Web.
 - **Release phase:** General Availability and Targeted Release; status Launched, target February CY2025.
@@ -168,7 +175,6 @@ Microsoft Learn documents no Teams admin center setting and no Teams PowerShell 
 - Does the short format apply to existing recurring meetings, or only to meetings scheduled after the change?
 - Which Azure Communication Services SDK versions are the first to accept short links? Watch the Azure Communication Services release notes.
 - Will Microsoft offer a tenant setting to keep the long format for organisations whose integrations depend on it?
-- Does the short link still carry the tenant and organiser details that the long link's context parameter held, for tools that read them?
 
 <!-- rationale
 risk: Low. The roadmap describes a change to the format of the join link only; the exposure is in-house integrations that parse the old long format, not data or access.
@@ -176,12 +182,8 @@ cost: Low. Teams meetings come with the Teams licence; the cost is developer and
 impact: Medium. Most users simply click the link; the people who notice are those who copy and share links, and the owners of apps and scripts that read Teams join links.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no actions on its own. | Found: Searched: Teams shorter meeting URL format admin role autonomous actions sign-in identity context Tid Oid. Read roadmap and ACS short URL release note; they describe shortening and SDK support, not an explicit absence of autonomous actions. | Fix: Replace 'No change: the feature takes no actions on its own.' with 'No autonomous action is described in the roadmap item.'
-- [unsupported, blocker] Scope: Roles / role: No admin role is involved because no setting for the link format is documented. | Found: Searched: Teams shorter meeting URL format admin role autonomous actions sign-in identity context Tid Oid. Read invitation settings, Set-CsTeamsMeetingConfiguration and Graph Get onlineMeeting. No source states that no admin role is involved; absence of a format setting does not establish that. | Fix: Replace the Roles bullet with '**Roles:** Microsoft has not documented an admin role for configuring the meeting link format at the time of writing (December 2026).' Do not conclude that no admin role is involved from the absence of a documented setting.
-- [unsupported, major] Open questions: context parameter / behaviour: The long link's context parameter held tenant and organiser details. | Found: Searched: Teams meeting join URL context Tid tenant Oid organizer; Teams meeting URL context parameter Tid Oid organizer tenant identifiers short format. Read Graph Get onlineMeeting examples and chat quickstart; examples show context keys, but no passage defines them as tenant and organiser details | Fix: Remove the final Open questions bullet about tenant and organiser details in the long link's context parameter; the cited pages do not state that premise.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Azure Communication Services explanation / behaviour: Azure Communication Services enables custom calling applications to join Teams meetings. | Found: Azure Communication Services can be used to build applications that enable users to join and participate in Teams meetings. | Fix: Add https://learn.microsoft.com/azure/communication-services/concepts/join-teams-meeting to sources for the explanation of Azure Communication Services. | Source: https://learn.microsoft.com/azure/communication-services/concepts/join-teams-meeting
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist asks administrators to check mail-flow, web-filter and link-scanning rules, but the controls table has no row for those controls. | Found: Check mail-flow, web-filter and link-scanning rules written for the long `teams.microsoft.com/l/meetup-join/` pattern and confirm the short format passes them. Controls table: Which format Teams uses for meeting join links; Footer text added to Teams meeting invitations. | Fix: Remove the Before rollout bullet beginning 'Check mail-flow, web-filter and link-scanning rules'; these checklist controls have no table row. Do not add control rows as part of this correction.
 -->

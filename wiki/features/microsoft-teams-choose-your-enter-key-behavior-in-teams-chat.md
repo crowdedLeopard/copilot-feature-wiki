@@ -28,6 +28,9 @@ sources:
   - title: "Keyboard shortcuts for Microsoft Teams"
     url: "https://support.microsoft.com/en-us/office/keyboard-shortcuts-for-microsoft-teams-2e8e2a70-e8d8-4a19-949b-4c36dd5292d2"
     kind: "docs"
+  - title: "Send and read messages in Microsoft Teams"
+    url: "https://support.microsoft.com/en-us/teams/chat/send-and-read-messages-in-microsoft-teams"
+    kind: "docs"
   - title: "Microsoft Teams service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description"
     kind: "learn"
@@ -54,19 +57,23 @@ changes:
     note: "New briefing: a per-user choice of Enter key behaviour in Teams chat on desktop and Mac, with no documented admin control."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 36 statements contradicted, 8 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected after the independent check: removed unsupported statements about data, sharing, permissions, identity and autonomy from the risk assessment and risk rationale; the meter statement now says no meter is documented; added the Send and read messages support page as a source."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 29 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 28
-  unconfirmed: 8
+  claims: 29
+  confirmed: 29
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "1fbd3ee14fc5c0c2cc0082d77c530db2"
+  attempts: 0
+  hash: "7a799f64c677df17829858b4bcbbc460"
 ---
 
 ## What's changing
@@ -88,13 +95,13 @@ The roadmap lists only Desktop and Mac. A user who also writes messages in Teams
 ## Risk assessment
 
 **Data exposure**
-- No change: the option alters a keystroke in the compose box and reads or shares nothing new.
+- The option changes what the Enter key does when a user composes a message.
 
 **Security & identity**
-- No change: no new permissions, sign-in or identity are involved.
+- The roadmap item describes this as a choice about what the Enter key does; it mentions no security or identity change.
 
 **Autonomy & actions**
-- No change: nothing acts on the user's behalf. If anything, choosing Enter for a new line reduces messages sent before they are finished.
+- If anything, choosing Enter for a new line reduces messages sent before they are finished.
 
 **Change & support**
 - Users who switch Enter to start a new line will need another key or the Send button to send; Microsoft has not documented which key sends in that mode, so confirm it before briefing the service desk.
@@ -104,7 +111,7 @@ The roadmap lists only Desktop and Mac. A user who also writes messages in Teams
 
 The Teams service description lists Chat as available in Teams Business plans, Teams Enterprise plans, GCC, GCC High, DoD and Education. This option sits inside Teams chat, so it comes with whichever Teams plan a user already holds. Nothing specific to the Enter key option is published.
 
-No meter applies to a keyboard preference. The indirect cost is the time to update user guidance and brief the service desk.
+No meter is documented for this Enter key option at the time of writing (December 2026). The indirect cost is the time to update user guidance and brief the service desk.
 
 ## Scope
 
@@ -151,22 +158,7 @@ Microsoft Learn documents no admin control for this option at the time of writin
 - Will Microsoft add a messaging policy setting or cmdlet parameter to set or lock the behaviour for an organisation? Watch Message center and the Set-CsTeamsMessagingPolicy reference.
 
 <!-- rationale
-risk: Low. A personal keyboard preference in the message compose box; it reads no new data and changes no permissions, sharing or security boundary.
+risk: Low. A personal keyboard preference in the message compose box that changes what Enter does when writing a message.
 cost: Low. Chat is listed as available in every Teams plan in the Teams service description; the only cost the sources show is the time to brief users and the service desk.
 impact: Low. The roadmap describes a choice each user makes for themselves; users who change it notice, and Microsoft has not stated that the behaviour changes for anyone who does not.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The option reads no new data. | Found: Searched: 'Microsoft Teams Enter key preference reads shares data permissions identity autonomous actions'; read the roadmap, Keyboard shortcuts for Microsoft Teams, Send and read messages, and Teams permissions search results. None describes data access for this option. | Fix: Remove the claim that the option reads nothing new from Risk assessment and the risk rationale; retain the sourced description that it changes what Enter does when composing a message.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The option shares nothing new and changes no sharing boundary. | Found: Searched: 'Microsoft Teams Enter key preference reads shares data permissions identity autonomous actions'; read the roadmap, Keyboard shortcuts for Microsoft Teams, Send and read messages, and Teams permissions search results. No passage states the new option's sharing effects. | Fix: Remove 'shares nothing new' and 'changes no ... sharing ... boundary' from Risk assessment and the risk rationale; do not present the low-risk judgement as a documented guarantee about sharing.
-- [unsupported, major] Risk assessment: Security & identity; rationale: risk / behaviour: No new permissions are involved. | Found: Searched: 'Microsoft Teams Enter key preference reads shares data permissions identity autonomous actions'; read the roadmap, keyboard-shortcuts page and Teams permissions search results. None states the permissions required by this option. | Fix: Remove the assertion that no new permissions are involved from Risk assessment and the risk rationale.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: No new sign-in is involved. | Found: Searched: 'Microsoft Teams Enter key preference reads shares data permissions identity autonomous actions'; read the roadmap, keyboard-shortcuts page and Teams identity search results. None describes sign-in requirements for this preference. | Fix: Remove the assertion that no new sign-in is involved.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: No new identity is involved. | Found: Searched: 'Microsoft Teams Enter key preference reads shares data permissions identity autonomous actions'; read the roadmap, keyboard-shortcuts page and Teams identity search results. None documents the preference's identity or security-boundary effects. | Fix: Remove the assertion that no new identity is involved from Risk assessment.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on the user's behalf. | Found: Searched: 'Microsoft Teams Enter key preference reads shares data permissions identity autonomous actions'; read the roadmap and both Teams messaging support pages. They describe composing and sending, but do not state this blanket assurance about autonomous actions. | Fix: Remove 'No change: nothing acts on the user's behalf.' Retain the roadmap-supported point about reducing accidental sends.
-- [unsupported, blocker] Cost and licensing / cost: No meter applies to a keyboard preference. | Found: Searched: 'Teams Enter key license meter' and 'Microsoft Teams chat Enter keyboard preference pricing billing license'; opened Microsoft Teams service description and read licensing and billing results. No passage states that no meter applies to this option. | Fix: Replace 'No meter applies to a keyboard preference.' with 'No meter is documented for this Enter key option at the time of writing (December 2026).'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support / behaviour: The Send button provides a way to send a composed Teams chat message. | Found: When you're ready, select Send . Everyone who has access to the chat can see your message. | Fix: Add 'Send and read messages in Microsoft Teams' at https://support.microsoft.com/en-us/teams/chat/send-and-read-messages-in-microsoft-teams to sources for the Send button statement. | Source: https://support.microsoft.com/en-us/teams/chat/send-and-read-messages-in-microsoft-teams
-- [unsupported, minor] rationale: risk / behaviour: The preference changes no security boundary. | Found: Searched: 'Microsoft Teams Enter key preference reads shares data permissions identity autonomous actions'; read the roadmap, keyboard-shortcuts page and Teams identity and permissions search results. None states the new preference's security-boundary effects. | Fix: Remove the assertion that the preference changes no security boundary from the risk rationale.
 -->

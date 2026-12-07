@@ -64,15 +64,17 @@ changes:
     note: "Corrected after the independent check: memory is not covered by Purview retention, the audit claim is narrowed, the opening of Why it matters no longer says what Copilot used before, and rollout completion is described as expected."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
   contradicted: 0
   attempts: 0

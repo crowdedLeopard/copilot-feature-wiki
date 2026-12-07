@@ -83,15 +83,17 @@ changes:
     note: "Corrected the Rollout paragraph in Scope to state, from Learn, that the agents are installed by Microsoft and appear for licensed users when Anthropic models are enabled."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 72
+  claims: 76
+  confirmed: 75
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -200,8 +202,9 @@ cost: Low. The Learn page names a paid Microsoft 365 Copilot licence as the requ
 impact: Medium. Learn says users with a paid Microsoft 365 Copilot licence see the agents in the Copilot app when Anthropic models are enabled; the roadmap also says users without that licence can use it.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to check sensitivity labels, but the controls table has no sensitivity-label row. | Found: Sample generated decks in users' OneDrive to confirm the sensitivity labels you rely on are applied. The controls table covers tenant Anthropic availability, provider user/group access, and organization-wide agent blocking. | Fix: Remove the After rollout bullet 'Sample generated decks in users' OneDrive to confirm the sensitivity labels you rely on are applied.' It checks a control absent from the table; do not add a new control row as part of this correction.
+- [supported, minor] Why it matters; Risk assessment: Data exposure; Scope: Clouds and regions / default: The cited Anthropic page says the EU/EFTA and UK provider setting defaults to No users. | Found: For these regions, the AI providers operating as Microsoft subprocessors setting for Claude models appears but the default is set to No users. These regions include the European Union (EU), the European Free Trade Association (EFTA), and the United Kingdom (UK). | Fix: Keep this attributed statement, but add and cite https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps: 'A separate Learn page says the apps-only Anthropic option is enabled by default for EU/EFTA and UK tenants created after March 25, 2026. Starting on December 9, 2026, apps-only and unset selections change to All users; an explicit No users selection remains unchanged.' This reports the other page's qualification without changing the present-day default for these agents. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to check sensitivity labels although the controls table has no corresponding row. | Found: Sample generated decks in users' OneDrive to confirm the sensitivity labels you rely on are applied. | Controls table: tenant Anthropic availability, provider user/group access, and organization-wide agent blocking. | Fix: Remove the After rollout bullet 'Sample generated decks in users' OneDrive to confirm the sensitivity labels you rely on are applied.' It names a control absent from the table; do not add a control row.
 -->

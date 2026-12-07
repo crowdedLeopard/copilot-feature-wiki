@@ -1,0 +1,606 @@
+{
+  "slug": "outlook-new-search-folder-types",
+  "roadmapId": 549287,
+  "title": "Outlook: new search folder types and folder filters, managed in Settings (GCC, GCC High, DoD)",
+  "status": "held",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "1 blocking finding (claim 4)"
+    ]
+  },
+  "counts": {
+    "claims": 43,
+    "confirmed": 42,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the statement that Microsoft Learn does not describe this change is out of date; Outlook release notes document new search-folder options and scoping to specific folders. The mailbox-policy commands, assignment path, default visibility and roadmap details are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Why it matters; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "Search folders move into Settings in new Outlook for Windows and Outlook on the web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Search folders are being moved to the Settings experience in the new Outlook for Windows and web",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "The expanded search folder types include mail with attachments, old mail and large mail, with additional types not named in the record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "we are expanding supported search folder types, including mail with attachments, old mail, and large mail and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "Users gain the ability to limit a search folder to specific folders.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will also gain the ability to filter search folders by specific folders",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing: first paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this change yet.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "January 23, 2026\n- **Search folders:** Added new options, including scoping to specific folders.",
+      "severity": "blocker",
+      "fix": "Replace the sentence with: 'Microsoft Learn release notes for January 23, 2026 document new search-folder options, including scoping to specific folders; the Settings move and named types are described in the roadmap item.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new."
+    },
+    {
+      "n": 5,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "A search folder is a persistent always-on search containing virtual copies of matching items rather than separate copies of mail.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/client-developer/exchange-web-services/how-to-work-with-search-folders-by-using-ews-in-exchange",
+      "quote": "A search folder represents a persistent \"always-on\" search in a user's mailbox. A search folder looks and acts like a regular mailbox folder. However, instead of containing items, it contains a \"virtual\" copy of items",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Search folders show matching items already in the user's mailbox, so the new search types and folder filters do not introduce another data source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/client-developer/exchange-web-services/how-to-work-with-search-folders-by-using-ews-in-exchange",
+      "quote": "instead of containing items, it contains a \"virtual\" copy of items from any folders in its search scope that match the search criteria set on the folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; controls[0].note",
+      "type": "default",
+      "claim": "Search Folders are visible by default unless a mailbox policy disables them, supporting defaultState on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "$true: Search Folders are visible in Outlook on the Web. This value is the default.\n$false: Search Folders aren't visible in Outlook on the Web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Roadmap item 549287 lists GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "Roadmap item 549287 is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Desktop and Web, described as new Outlook for Windows and web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]; \"Search folders are being moved to the Settings experience in the new Outlook for Windows and web\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: final paragraph",
+      "type": "record",
+      "claim": "Roadmap item 549286 describes the same search-folder change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "549286: \"Outlook: New search folder types\"; \"Search Folders are being moved to the Settings experience in the new Outlook for Web and Windows\"",
+      "severity": "minor",
+      "fix": "Add 'Microsoft 365 Roadmap item 549286' at https://www.microsoft.com/microsoft-365/roadmap?id=549286 to sources to support the Worldwide comparison."
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "Roadmap item 549286 covers Worldwide.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "549286: \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: final paragraph",
+      "type": "record",
+      "claim": "Roadmap item 549286 is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "549286: \"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: final paragraph",
+      "type": "record",
+      "claim": "Roadmap item 549286 has a February CY2026 target.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "549286: \"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Scope: Out of scope",
+      "type": "record",
+      "claim": "The change described in this record concerns new Outlook, not classic Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Search folders are being moved to the Settings experience in the new Outlook for Windows and web",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].api; Governance guidance; Governance controls; rendered table",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <MailboxPolicyIdParameter> -SearchFoldersEnabled $false changes a named policy to hide Search Folders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The Identity parameter specifies the Outlook on the web mailbox policy that you want to modify. ... Type: MailboxPolicyIdParameter ... $false: Search Folders aren't visible in Outlook on the Web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].governs; What's changing; Why it matters; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "SearchFoldersEnabled also governs Search Folders in new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook",
+      "quote": "Configures Search Folders and search options in Outlook. | Use the Set-OwaMailboxPolicy cmdlet together with the SearchFoldersEnabled parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "SearchFoldersEnabled is a Boolean visibility control for Search Folders as a whole.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The SearchFoldersEnabled parameter specifies whether Search Folders are available in Outlook on the web. Valid values are: ... $true: Search Folders are visible ... $false: Search Folders aren't visible",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Outlook on the web mailbox-policy changes might take up to 60 minutes to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].ui; Governance controls; rendered table",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no Exchange admin center checkbox for Search Folders as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SearchFoldersEnabled Exchange admin center checkbox search folders individual types policy; \"SearchFoldersEnabled\" \"admin center\". Read configure-outlook-web-app-mailbox-policy-properties, policy-management and Set-OwaMailboxPolicy; none documents that checkbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].ui; Governance guidance: At rollout; rendered table",
+      "type": "admin-path",
+      "claim": "Exchange admin center > Recipients > Mailboxes > mailbox > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy reaches policy assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "go to Recipients > Mailboxes. ... select Manage email apps settings under Email apps & mobile devices section. ... In the Outlook web app mailbox policy box, start typing the name of the policy, and then select it from the results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].api; Governance guidance: At rollout; rendered table",
+      "type": "command",
+      "claim": "Set-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy \"<Policy Name>\" assigns a mailbox policy to an individual mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "Individual mailboxes: Use the following syntax:\nSet-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy \"<Policy Name>\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note; Why it matters; Governance controls; rendered table",
+      "type": "applicability",
+      "claim": "The policy assigned to a mailbox controls that user's Outlook on the web and new Outlook for Windows experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "The Outlook on the web mailbox policy (formerly known as an Outlook Web App mailbox policy) that's assigned to a mailbox controls the Outlook on the web and new Outlook for Windows experience for the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included: this new option inside Outlook uses the licence the Outlook product needs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope: Users",
+      "type": "licensing",
+      "claim": "Using Outlook for Windows, classic or new, with an organisational address requires a plan including the desktop Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Business Basic provides the web and mobile versions of Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "The Business Basic plan provides access to productivity tools through the web and mobile versions of Outlook and Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: Licence; Scope: Users",
+      "type": "licensing",
+      "claim": "Microsoft 365 frontline licence holders are required to use Outlook's web and mobile versions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook? No. ... Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented for the new search-folder types.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook new search folder types licensing price meter charge. Read licensing-options and mailSearchFolder resource type; reviewed Outlook release notes for search folders. No feature-specific meter was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence specific to the new search-folder types as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook new search folder types licensing price meter charge; new Outlook licensing options organizational address Business Basic frontline. Read licensing-options, mailSearchFolder and Outlook release notes; no separate search-folder licence was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Not yet published; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge for the new search-folder types as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook new search folder types licensing price meter charge. Read licensing-options and mailSearchFolder; reviewed Outlook release notes for search folders. No separate charge for the new types was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Admin roles",
+      "type": "role",
+      "claim": "Microsoft directs administrators to the Outlook on the web mailbox policies entry in Feature permissions in Exchange Online for the required permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-OwaMailboxPolicy in Exchange Online PowerShell can be used to inspect mailbox-policy settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "This example retrieves detailed information for the policy named \"Executives\".\nGet-OwaMailboxPolicy -Identity Executives",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "OwaMailboxPolicy-Default is the default Outlook on the web mailbox policy in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "In Exchange Online, the default Outlook on the web mailbox policy is named OwaMailboxPolicy-Default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft's classic-to-new Outlook policy mapping names SearchFoldersEnabled as the new Outlook policy for Search Folders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook",
+      "quote": "Configures Search Folders and search options in Outlook. | Use the Set-OwaMailboxPolicy cmdlet together with the SearchFoldersEnabled parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Most mailbox policies apply to both clients; the shared Search Folders policy cannot be enabled for just one of them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Most of the mailbox policies apply to both Outlook on the web and new Outlook for Windows, so you can't enable them on one client but not the other.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new permissions, sharing or sign-in behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Search folders are being moved to the Settings experience ... we are expanding supported search folder types ... Users will also gain the ability to filter search folders by specific folders",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes no automatic action on mail.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will also gain the ability to filter search folders by specific folders, providing more precise control over how email is organized and surfaced.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Search folders are virtual views that end users can create and use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/client-developer/exchange-web-services/how-to-work-with-search-folders-by-using-ews-in-exchange",
+      "quote": "Both applications and end-users can use search folders. ... Or maybe you just want to give your users the ability to access and manage search folders in your client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Exchange developer documentation states that search folders created in online mode do not sync into cached mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/client-developer/exchange-web-services/how-to-work-with-search-folders-by-using-ews-in-exchange",
+      "quote": "This article applies only when using Outlook in online mode. Search folders do not sync; therefore, search folders created in online mode will not appear in cached mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].note; Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "The mailbox-policy reference documents no control over individual search-folder types or the folder filter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SearchFoldersEnabled Exchange admin center checkbox search folders individual types policy; \"search folders\" \"policy\" \"types\". Searched the fetched Set-OwaMailboxPolicy reference for SearchFoldersEnabled; only Boolean visibility is documented.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T05:42:45.980Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 7,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 2,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/client-developer/exchange-web-services/how-to-work-with-search-folders-by-using-ews-in-exchange",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=549287",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Search Folders are visible in Outlook on the web and new Outlook for Windows",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "reachable": false,
+        "token": "Set-OwaMailboxPolicy",
+        "found": false
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which Outlook on the web mailbox policy applies to a mailbox",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+        "reachable": false,
+        "segments": [
+          "Recipients",
+          "Mailboxes",
+          "mailbox",
+          "Email apps & mobile devices",
+          "Manage email apps settings",
+          "Outlook web app mailbox policy"
+        ],
+        "missing": [
+          "Recipients",
+          "Mailboxes",
+          "mailbox",
+          "Email apps & mobile devices",
+          "Manage email apps settings",
+          "Outlook web app mailbox policy"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which Outlook on the web mailbox policy applies to a mailbox",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+        "reachable": false,
+        "token": "Set-CasMailbox",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

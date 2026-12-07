@@ -34,6 +34,9 @@ sources:
   - title: "Manage access to agents in SharePoint"
     url: "https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint"
     kind: "learn"
+  - title: "Upgrade agents in SharePoint and OneDrive"
+    url: "https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents"
+    kind: "learn"
   - title: "Use agents with pay-as-you-go billing"
     url: "https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing"
     kind: "learn"
@@ -50,7 +53,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
     kind: "learn"
 videos: []
-related: ["microsoft-teams-enable-agents-for-existing-applications-in-your-organization","copilot-credits"]
+related: ["microsoft-teams-enable-agents-for-existing-applications-in-your-organization","copilot-credits","sharepoint-agents"]
 controls:
   - governs: "Whether a Teams agent or app is allowed or blocked for the organisation"
     scope: "tenant"
@@ -62,10 +65,10 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean>"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "General control: not confirmed for SharePoint agents in the in-context store. The Update-M365TeamsApp reference describes its -IsBlocked $true example as unblocking, so it is not reliable guidance for a blocking command."
+    note: "General control: Manage apps controls the availability of agents and apps listed there. The Update-M365TeamsApp reference describes its -IsBlocked $true example as unblocking, so it is not reliable guidance for a blocking command."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-18"
+updated: "2026-12-07"
 roadmapModified: "2026-10-01T23:00:07"
 changes:
   - date: "2026-11-17"
@@ -84,19 +87,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-07"
+    note: "Corrected after verification: pay-as-you-go messages, price and billing resource now apply to legacy .agent file agents, with upgraded agents on the Copilot app model; the Copilot Chat-only blocking limit is narrowed to .agent files."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 58
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 5
-  attempts: 1
-  hash: "22a81553a47fc4db6586e6166372c945"
+  contradicted: 0
+  attempts: 0
+  hash: "32507b10bf4b57a0202db169a0ac902c"
 ---
 
 ## What's changing
@@ -129,15 +136,15 @@ The decision for a service owner is who pays. Access depends on a Microsoft 365 
 
 **Change & support**
 - The feature is on by default, so users may meet it before helpdesk knows. Users without a Copilot licence or a pay-as-you-go billing policy may be unable to use agents they find; Microsoft's notice suggests briefing helpdesk.
-- Blocking an agent in the Microsoft 365 admin center currently affects only Copilot Chat, not Teams, according to the Learn page.
+- For legacy .agent file agents, blocking in the Microsoft 365 admin center affects Copilot Chat only, not Teams. This limitation does not describe upgraded agents.
 
 ## Cost and licensing
 
 Microsoft's notice asks administrators to ensure intended users have E3 or E5 (with Teams) licensing, and either a Microsoft 365 Copilot licence or pay-as-you-go set up separately for SharePoint agents on Mac. Learn's page on managing access to agents says you manage who can use agents through Copilot licence assignment or, for pay-as-you-go, through the security groups assigned to the billing policy.
 
-For pay-as-you-go, Learn's page on using agents with pay-as-you-go billing says each SharePoint agent interaction uses 12 messages (10 for tenant graph grounding and 2 for generative answers) to respond to a single complex prompt, and charges appear under the Copilot Studio meter on the invoice. It says interactive use by authenticated Microsoft Copilot users in Microsoft 365 apps and services is included at no extra cost. A budget can be created in Microsoft Cost Management under Monitoring > Budgets.
+For legacy .agent files, SharePoint-agent pay-as-you-go billing uses 12 messages (10 for tenant graph grounding and 2 for generative answers) to respond to a single complex prompt (Learn, Use agents with pay-as-you-go billing; Upgrade agents in SharePoint and OneDrive). The billing page says charges appear under the Copilot Studio meter on the invoice, and that interactive use by authenticated Microsoft Copilot users in Microsoft 365 apps and services is included at no extra cost. A budget can be created in Microsoft Cost Management under Monitoring > Budgets.
 
-The SharePoint-agent billing resource is used whenever a user without a Microsoft Copilot licence uses a SharePoint agent; Microsoft documents 12 messages for a single complex-prompt interaction. Microsoft publishes a pay-as-you-go price of USD $0.01 per message for agents in SharePoint (Learn, Microsoft 365 Pay-as-you-go services pricing with Azure subscription).
+The SharePoint-agent billing resource covers use of legacy .agent file agents by users without a Microsoft Copilot licence. Upgraded agents follow the Microsoft Copilot app licensing and billing model, so the legacy SharePoint-agent billing policy must be updated (Learn, Upgrade agents in SharePoint and OneDrive; Manage access to agents in SharePoint). For legacy .agent files, Microsoft documents 12 messages for a single complex-prompt interaction. For legacy .agent file agents, Microsoft publishes a SharePoint-agent pay-as-you-go price of USD $0.01 per message (Learn, Microsoft 365 Pay-as-you-go services pricing with Azure subscription).
 
 ## Scope
 
@@ -152,10 +159,9 @@ The record lists General Availability and Targeted Release. The notice gives the
 
 ### At rollout
 - Brief the helpdesk on the Add Agents and Bots option in the chat roster dropdown and on who is licensed to use agents, as Microsoft's notice suggests.
-- Check whether SharePoint agents appear in the Teams admin center Manage apps list, and once Microsoft confirms it applies, use Allow or Block there to control them.
+- Check whether SharePoint agents appear in the Teams admin center Manage apps list, and use Allow or Block there to control them.
 
 ### After rollout
-- Review pay-as-you-go consumption by Copilot Studio meter and SharePoint agents in Microsoft Cost Management.
 - Watch Message center and the Learn page for MC1193415 updates, since the timeline has already moved.
 
 ## Governance controls
@@ -165,13 +171,13 @@ The record lists General Availability and Targeted Release. The notice gives the
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether a Teams agent or app is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">General control: not confirmed for SharePoint agents in the in-context store. The Update-M365TeamsApp reference describes its -IsBlocked $true example as unblocking, so it is not reliable guidance for a blocking command.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a Teams agent or app is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">General control: Manage apps controls the availability of agents and apps listed there. The Update-M365TeamsApp reference describes its -IsBlocked $true example as unblocking, so it is not reliable guidance for a blocking command.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft's notice says no changes to admin controls are needed and that existing policies are respected, and names no switch for this feature. The row above is a general Teams control: Microsoft Learn does not confirm that SharePoint agents added through the in-context store appear in Manage apps or are governed by it, and Teams Administrator is the role Learn gives for the Teams admin center.
+Microsoft's notice says no changes to admin controls are needed and that existing policies are respected, and names no switch for this feature. The row above controls the availability of agents and apps listed on Manage apps. Teams Administrator is the role Learn gives for the Teams admin center.
 
-Other controls come from the SharePoint agents pages. Learn says admins can turn 'Microsoft Copilot for SharePoint' on or off per user under the service plans of the Copilot licence, but this also disables Copilot in OneDrive and SharePoint page authoring for that user. Under pay-as-you-go, only users in the security group assigned to the billing policy have access to agents. Restricted content discovery turns agent features off per site. Blocking an agent in the Microsoft 365 admin center currently covers Copilot Chat only.
+Other controls come from the SharePoint agents pages. Learn says admins can turn 'Microsoft Copilot for SharePoint' on or off per user under the service plans of the Copilot licence, but this also disables Copilot in OneDrive and SharePoint page authoring for that user. Under pay-as-you-go, only users in the security group assigned to the billing policy have access to agents. Restricted content discovery turns agent features off per site. For legacy .agent file agents, blocking in the Microsoft 365 admin center affects Copilot Chat only, not Teams. This limitation does not describe upgraded agents.
 
 ## Open questions
 
@@ -181,18 +187,12 @@ Other controls come from the SharePoint agents pages. Learn says admins can turn
 
 <!-- rationale
 risk: Medium. The feature is on by default for Teams users on Desktop and Mac and puts agents into shared chats, while Microsoft's notice says no admin control changes are needed and existing policies are respected.
-cost: Variable. Users need a Microsoft 365 Copilot licence or tenant pay-as-you-go billing for SharePoint agents, which Microsoft documents as 12 messages per interaction on the Copilot Studio meter.
+cost: Variable. Access uses a Microsoft 365 Copilot licence or pay-as-you-go billing. Legacy .agent file billing uses 12 messages per complex prompt on the Copilot Studio meter; upgraded agents follow the Microsoft Copilot app licensing and billing model.
 impact: High. Microsoft's notice MC1193415 says all Teams users on Desktop and Mac are affected, and the feature is enabled by default.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support; Governance controls / applicability: Blocking a SharePoint agent in the Microsoft 365 admin center currently affects only Copilot Chat, not Teams. | Found: Currently, blocking a .agent file agent only affects its availability in Copilot Chat. It doesn't apply to OneDrive, SharePoint, or Teams. Upgrade this agent to take advantage of the all the governance and lifecycle management capabilities | Fix: Replace both broad blocking statements with: 'For legacy .agent file agents, blocking in the Microsoft 365 admin center affects Copilot Chat only, not Teams. This limitation does not describe upgraded agents.' Cite https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint and https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents. | Source: https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint
-- [contradicted, blocker] Cost and licensing; rationale: cost / cost: SharePoint-agent pay-as-you-go interactions use 12 messages per complex prompt, including 10 for tenant graph grounding and 2 for generative answers. | Found: SharePoint Agents pay-as-you-go only applies to .agent files. The upgraded agents follow the capabilities and licensing model for agents in Microsoft Copilot app. | Fix: Start the billing paragraph with 'For legacy .agent files, SharePoint-agent pay-as-you-go billing uses 12 messages (10 for tenant graph grounding and 2 for generative answers) to respond to a single complex prompt.' In the final paragraph, likewise qualify the 12-message statement with 'For legacy .agent files'. Change the cost rationale to 'Variable. Access uses a Microsoft 365 Copilot licence or pay-as-you-go billing. Legacy .agent file billing uses 12 messages per complex prompt on the Copilot Studio meter; upgraded agents follow the Microsoft Copilot app licensing and billing model.' Cite https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents alongside the existing billing page. | Source: https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents
-- [contradicted, blocker] Cost and licensing / applicability: The SharePoint-agent billing resource is used whenever a user without a Microsoft Copilot licence uses a SharePoint agent. | Found: SharePoint Agents pay-as-you-go only applies to .agent files. The upgraded agents follow the capabilities and licensing model for agents in Microsoft Copilot app. | Fix: Replace the sentence with: 'The SharePoint-agent billing resource covers use of legacy .agent file agents by users without a Microsoft Copilot licence. Upgraded agents follow the Microsoft Copilot app licensing and billing model, so the legacy SharePoint-agent billing policy must be updated.' Cite https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents and https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint. | Source: https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents
-- [contradicted, blocker] Cost and licensing / cost: The SharePoint-agent pay-as-you-go price is USD $0.01 per message without distinguishing legacy and upgraded agents. | Found: SharePoint Agents pay-as-you-go only applies to .agent files. The upgraded agents follow the capabilities and licensing model for agents in Microsoft Copilot app. | Fix: Replace the price sentence with: 'For legacy .agent file agents, Microsoft publishes a SharePoint-agent pay-as-you-go price of USD $0.01 per message.' Keep https://learn.microsoft.com/sharepoint/microsoft-365-pay-as-you-go-pricing and add https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents. | Source: https://learn.microsoft.com/sharepoint/upgrade-sharepoint-agents
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls; Governance guidance: At rollout / applicability: The correctly documented general Teams allow/block control is described as not confirmed for SharePoint agents in the in-context store. | Found: The Manage apps page displays all the available agents and apps and the current org-level app status. You can allow or block specific agents and apps on either the Manage apps page or in the app details page. | Fix: Replace the row's first note sentence with 'General control: Manage apps controls the availability of agents and apps listed there.' Replace the prose sentence beginning 'The row above is a general Teams control' with 'The row above controls the availability of agents and apps listed on Manage apps.' Remove 'once Microsoft confirms it applies' from the At rollout bullet, retaining its instruction to check whether the SharePoint agents appear in the list. | Source: https://learn.microsoft.com/microsoftteams/manage-apps
-- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist's licence checks and consumption monitoring lack corresponding controls-table rows. | Found: Confirm that intended users have E3 or E5 (with Teams) licensing ... Review pay-as-you-go consumption ... The sole table row governs whether a Teams agent or app is allowed or blocked. | Fix: Remove the Before rollout bullet beginning 'Confirm that intended users have E3 or E5' and the After rollout bullet beginning 'Review pay-as-you-go consumption'. Retain the licensing and monitoring information in the body; do not add control rows.
+- [supported, minor] Scope / role: The SharePoint-agent billing page lists SharePoint administrator as a setup prerequisite. | Found: To set up SharePoint agents as a resource in Azure, you need to have at least the following permissions as: - A SharePoint administrator | Fix: After the setup-role sentence, add: 'The linked Copilot-node setup guide instead requires Billing Administrator, AI Administrator or Global Administrator for its tasks; it also requires Azure Owner or Contributor rights.' Cite https://learn.microsoft.com/microsoft-365/services/pay-as-you-go-setup-copilot. | Source: https://learn.microsoft.com/sharepoint/sharepoint-agents-azure-billing
 -->

@@ -15,10 +15,10 @@ risk: "medium"
 cost: "low"
 impact: "medium"
 defaultState: "on"
-action: "prepare"
+action: "act-now"
 licensing:
   model: "included"
-  notes: "Microsoft's Copilot Dashboard licensing table lists Agent Dashboard as included with at least 50 Copilot licences or at least 50 Viva Insights licences; the Agent Dashboard page specifies at least 50 Copilot licences and agent activity. The Agent 365 view also needs Agent 365 licensing."
+  notes: "Microsoft's Copilot Dashboard licensing table lists Agent Dashboard as included with at least 50 Copilot licences or at least 50 Viva Insights licences; the Agent Dashboard page specifies at least 50 Copilot licences and agent activity, and gives the Agent 365 Dashboard view the same requirement."
 audiences: ["m365-admin","finops","compliance","change-adoption"]
 tags: ["viva-insights","adoption","analytics","agents","m365-copilot","copilot-credits","viva-feature-access-management","privacy","copilot-control-system"]
 sources:
@@ -47,13 +47,13 @@ sources:
     url: "https://learn.microsoft.com/viva/feature-access-management"
     kind: "learn"
 videos: []
-related: ["microsoft-viva-copilot-analytics-export-metrics-from-agent-dashboard","copilot-credits","m365-admin-center-copilot-credits-usage-report"]
+related: ["copilot-credits"]
 controls:
   - governs: "Whether the Agent Dashboard is available to everyone, selected groups or selected users"
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Microsoft Viva > Viva Insights > Set up and management > Access Management > Turn Advanced Insights on or off > Agent Dashboard > Add policy"
+      path: "Settings > Microsoft Viva > Viva Insights > Set up and management > Access Management > Turn Advanced Insights on or off > Feature access management > Agent Dashboard > Add policy"
       docs: "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard"
     api:
       kind: "powershell"
@@ -64,7 +64,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard"
+      path: "Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users or Groups > user or group > Add"
       docs: "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard"
     api:
       kind: "powershell"
@@ -73,7 +73,7 @@ controls:
     note: "Turning it off disables the whole app, not only the Agent Dashboard. The UI path adds or removes users and groups; the AI Administrator does not get automatic access."
 confidence: "high"
 created: "2026-11-17"
-updated: "2026-11-17"
+updated: "2026-12-07"
 roadmapModified: "2026-10-05T23:03:05"
 changes:
   - date: "2026-11-17"
@@ -94,26 +94,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 104 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-07"
+    note: "Corrected: the Agent 365 view now carries Learn's licensing (the same 50 Copilot licence requirement); added the 15 January 2027 end of the Copilot Agent Dashboard preview and export, with action moved to act-now; completed two admin paths."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 101 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-07"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 104
+  claims: 101
   confirmed: 101
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "756af128c82fcc9001070f66c27bb6ab"
+  contradicted: 0
+  attempts: 0
+  hash: "1a4ef91fe0beb36575cbb51ff2e02a73"
 ---
 
 ## What's changing
 
 Viva Insights is adding an Agent Dashboard to Copilot Analytics. The roadmap item describes it as a central place for leaders, delegates and analysts to understand how the organisation is adopting agents. Microsoft's notice MC1166852 says it shows agent adoption trends and associated Copilot Credit usage for agents used within Microsoft 365 Copilot, whether built in Copilot Studio, SharePoint or the Microsoft 365 Agents Toolkit, and whether built by employees, the organisation, Microsoft or partners. It also adds agent insights and entry points to the Adoption tab of the Copilot Dashboard.
 
-Microsoft Learn already documents the dashboard as a preview page. It describes two views: a Copilot Agent Dashboard (previous six months of history; Copilot Credit usage) and an Agent 365 Dashboard (all supported agents across Microsoft 365 apps), switched with an **All agents** toggle that appears only if the organisation also has Agent 365 licensing. Data covers the previous 28 days with up to a six-day delay, and agent names and group metrics are hidden for groups below the minimum group size.
+Microsoft Learn already documents the dashboard as a preview page. It describes two views: a Copilot Agent Dashboard (previous six months of history; Copilot Credit usage) and an Agent 365 Dashboard (all supported agents across Microsoft 365 apps), switched with an **All agents** toggle. The **All agents** toggle does not appear unless the organisation has at least 50 Microsoft Copilot licences assigned and agent activity. The Copilot Agent Dashboard preview and its associated export end on 15 January 2027. Export historical data before 15 January 2027 to keep it; agent reporting continues through the Agent 365 Dashboard. Data covers the previous 28 days with up to a six-day delay, and agent names and group metrics are hidden for groups below the minimum group size.
 
 The roadmap record shows status In development, with release phases General Availability and Preview, a preview date of February CY2026 and a target date of February CY2027; the cloud is Worldwide (Standard Multi-Tenant) and the platform is Web. Notice MC1166852 (last updated 2 October 2026, end date 31 March 2027, no act-by date) gives different rollout dates: public preview rolling out from early February 2026 to mid-February 2026 and general availability in February 2026. Those dates are already past and disagree with the roadmap's February CY2027 target, so treat the timing as unsettled until Microsoft reconciles them.
 
@@ -142,9 +146,9 @@ In the Copilot Agent Dashboard view, and under the conditions set out in Cost an
 
 ## Cost and licensing
 
-Licence: the Learn page states that the Copilot Agent Dashboard needs at least 50 Microsoft Copilot licences assigned and agent activity. The Agent 365 view needs the same, plus Agent 365 licensing, and the **All agents** toggle does not appear without it. Notice MC1166852 likewise says tenants with at least 50 Microsoft 365 Copilot licences are affected.
+Licence: the Learn page states that the Copilot Agent Dashboard needs at least 50 Microsoft Copilot licences assigned and agent activity. The current Agent Dashboard page gives the Agent 365 Dashboard view the same requirement: at least 50 Microsoft Copilot licences assigned and agent activity. The **All agents** toggle does not appear unless the organisation has at least 50 Microsoft Copilot licences assigned and agent activity. Notice MC1166852 likewise says tenants with at least 50 Microsoft 365 Copilot licences are affected.
 
-Microsoft's Copilot Dashboard licensing table lists Agent Dashboard as included for tenants with at least 50 Copilot licences or at least 50 Viva Insights licences; the Agent Dashboard page instead specifies at least 50 Copilot licences and agent activity. The Agent 365 view additionally requires Agent 365 licensing (Copilot Dashboard page, feature availability based on licenses).
+Microsoft's Copilot Dashboard licensing table lists Agent Dashboard as included for tenants with at least 50 Copilot licences or at least 50 Viva Insights licences; the Agent Dashboard page instead specifies at least 50 Copilot licences and agent activity.
 
 Meter: in the Copilot Agent Dashboard view, Copilot Credits and Active users using Copilot Credits are visible only with License set to Copilot Chat, a filter that appears only when the tenant has Copilot Chat reporting enabled, and when the organisation has enabled Pay-As-You-Go and used Copilot Credits; neither metric appears in the Agent 365 Dashboard view (see [Copilot Credits](/concepts/copilot-credits/)). Learn does not describe the dashboard itself as a meter, and the Agent Dashboard page gives no separate price for it.
 
@@ -165,7 +169,7 @@ Indirect costs: admin time to set access policies and the minimum group size, an
 ### Before rollout
 - Confirm who will see the dashboard: review the automatic-access criteria on Learn against your organisation chart, and note that Privileged Identity Management tenants must add Global administrators explicitly.
 - Decide whether to keep the Agent Dashboard on for everyone, or restrict it by group or user with the Agent Dashboard VFAM policy (first row of the controls table).
-- Check licence counts against the stated requirement of at least 50 Microsoft Copilot licences, and whether Agent 365 licensing applies to the **All agents** view.
+- If historical Copilot Agent Dashboard data must be retained, export it before 15 January 2027; the preview view and its export end on that date.
 
 ### At rollout
 - Add an Agent Dashboard policy in the Microsoft 365 admin center, or run Add-VivaModuleFeaturePolicy, to limit access to the groups that should see it.
@@ -184,8 +188,8 @@ Indirect costs: admin time to set access policies and the minimum group size, an
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the Agent Dashboard is available to everyone, selected groups or selected users</strong><br><small>Tenant</small><br><small class="controls__note">AI Administrator or Global Administrator. Policies can target the tenant, groups or users. The Learn page is marked preview.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Viva › Viva Insights › Set up and management › Access Management › Turn Advanced Insights on or off › Agent Dashboard › Add policy <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AgentDashboard -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether the Viva Insights web app, which hosts the dashboard, is available</strong><br><small>Tenant</small><br><small class="controls__note">Turning it off disables the whole app, not only the Agent Dashboard. The UI path adds or removes users and groups; the AI Administrator does not get automatic access.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Viva › Viva Insights › Set up and management › Microsoft Copilot Dashboard › Manage access settings for Microsoft Copilot Dashboard <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &quot;Viva Insights web app&quot; -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Agent Dashboard is available to everyone, selected groups or selected users</strong><br><small>Tenant</small><br><small class="controls__note">AI Administrator or Global Administrator. Policies can target the tenant, groups or users. The Learn page is marked preview.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Viva › Viva Insights › Set up and management › Access Management › Turn Advanced Insights on or off › Feature access management › Agent Dashboard › Add policy <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AgentDashboard -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Viva Insights web app, which hosts the dashboard, is available</strong><br><small>Tenant</small><br><small class="controls__note">Turning it off disables the whole app, not only the Agent Dashboard. The UI path adds or removes users and groups; the AI Administrator does not get automatic access.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Viva › Viva Insights › Set up and management › Microsoft Copilot Dashboard › Manage access settings for Microsoft Copilot Dashboard › Users or Groups › user or group › Add <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &quot;Viva Insights web app&quot; -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -205,16 +209,4 @@ Other settings documented on the same Learn page, with no row because only part 
 risk: Medium. Microsoft Learn says the Agent Dashboard is on by default as part of the Viva Insights web app and reports agent activity by agent and by group, so leaders see usage data unless an admin sets a policy.
 cost: Low. The Learn page lists at least 50 Microsoft Copilot licences as the requirement and states no price for the dashboard itself; the known cost is admin and communication time. The dashboard reports Copilot Credit usage but is not itself described as a meter.
 impact: Medium. Leaders, delegates, analysts and Global administrators are the audience, and people with agent activity are counted in the group and agent figures they see.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; What's changing; Cost and licensing; Governance guidance: Before rollout / licensing: The Agent 365 Dashboard view additionally requires Agent 365 licensing. | Found: Copilot Agent Dashboard: Your organization must have at least 50 Microsoft Copilot licenses assigned and have agent activity. Agent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view. | Fix: Replace the additional-license requirement in licensing.notes, What's changing and both Cost and licensing paragraphs with: 'The current Agent Dashboard page gives the Agent 365 Dashboard view the same requirement: at least 50 Microsoft Copilot licenses assigned and agent activity.' Remove 'and whether Agent 365 licensing applies to the All agents view' from the Before rollout license-count checklist bullet. Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
-- [contradicted, blocker] What's changing; Cost and licensing / licensing: The All agents toggle appears only when the organisation also has Agent 365 licensing. | Found: Agent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view. If your organization doesn't meet this requirement, the All agents toggle won't appear in the dashboard. | Fix: Replace the toggle's additional-license condition in What's changing and Cost and licensing with: 'The All agents toggle does not appear unless the organisation has at least 50 Microsoft Copilot licenses assigned and agent activity.' Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment; Open questions / availability: Microsoft Learn currently documents the Agent Dashboard as a preview with two views. | Found: The public preview of the Copilot Agent Dashboard view within the Agent Dashboard will end on January 15, 2027. After this date, this view and its associated export will no longer be available. To keep historical data, export it before January 15, 2027. | Fix: Qualify the preview description in What's changing: 'The Copilot Agent Dashboard preview and its associated export end on January 15, 2027. Export historical data before January 15, 2027 to keep it; agent reporting continues through the Agent 365 Dashboard.' This is a published end date, not part of the unresolved roadmap/notice rollout discrepancy. Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: Agent Dashboard policies are reached through Microsoft 365 admin center > Settings > Microsoft Viva > Viva Insights > Set up and management > Access Management > Turn Advanced Insights on or off > Agent Dashboard > Add policy. | Found: Under Access Management, select Turn Advanced Insights on or off. ... On the Feature access management page, select Agent Dashboard and Add policy. | Fix: Set controls[0].ui.path and the rendered first-row path to 'Settings > Microsoft Viva > Viva Insights > Set up and management > Access Management > Turn Advanced Insights on or off > Feature access management > Agent Dashboard > Add policy'. The omitted page heading requires no extra selection. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: Web-app access assignments are managed under Microsoft 365 admin center > Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard. | Found: Under Microsoft Copilot Dashboard, select Manage access settings for Microsoft Copilot Dashboard. ... At the top, select Users. ... At the bottom, select Add. | Fix: Complete controls[1].ui.path and its rendered path for adding access as 'Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users or Groups > user or group > Add'. For removal, the route ends 'Users or Groups > existing user or group > Remove selected users or Remove selected groups'. The printed path currently stops on the correct page. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [contradicted, minor] front matter: action; Governance guidance / consistency: The prepare action rating and rollout-oriented checklist understate the current urgency to preserve historical data before the preview ends. | Found: action: "prepare"; checklist: "Re-read the Learn page when the roadmap status changes". Current Learn: "To keep historical data, export it before January 15, 2027." | Fix: Set action to 'act-now'. Replace the Before rollout license-count bullet with: 'If historical Copilot Agent Dashboard data must be retained, export it before January 15, 2027; the preview view and its export end on that date.' The published deadline is 39 days after this run. Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard.
 -->

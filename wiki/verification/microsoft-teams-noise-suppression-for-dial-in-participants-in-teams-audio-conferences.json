@@ -2,39 +2,33 @@
   "slug": "microsoft-teams-noise-suppression-for-dial-in-participants-in-teams-audio-conferences",
   "roadmapId": 496150,
   "title": "Microsoft Teams: noise suppression for dial-in (PSTN) meeting participants",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-07",
-  "version": 3,
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 3,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-06",
-    "reasons": [
-      "1 blocking finding (claim 13)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 36,
+    "claims": 35,
     "confirmed": 35,
-    "unconfirmed": 1,
+    "unconfirmed": 0,
     "contradicted": 0,
-    "blocker": 1,
+    "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "Hold: the control's Learn link does not document the final setting in the printed admin path, although the roadmap names that setting. The roadmap facts, PowerShell control and Audio Conferencing licensing statements are supported; the feature's default and separate pricing remain unstated.",
+  "summary": "The roadmap details, PowerShell control and Audio Conferencing licensing prerequisites are supported. The admin route reaches the correct section but stops before the setting named in the roadmap; this is a minor completeness issue, not a blocking error.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope; rationale: risk",
+      "where": "summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "This Teams feature filters background noise from participants who join meetings by phone over the PSTN.",
+      "claim": "This Microsoft Teams feature filters background noise, including traffic and typing, from meeting participants joining by phone over PSTN.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature automatically filters out background noise (e.g., traffic, typing) for users who join meetings via phone (PSTN).",
@@ -43,12 +37,12 @@
     },
     {
       "n": 2,
-      "where": "What's changing",
+      "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "Traffic and typing are examples of the background noise the feature filters.",
+      "claim": "When enabled, the filtering is automatic.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This feature automatically filters out background noise (e.g., traffic, typing)",
+      "quote": "This feature automatically filters out background noise (e.g., traffic, typing) for users who join meetings via phone (PSTN).",
       "severity": null,
       "fix": null
     },
@@ -65,9 +59,9 @@
     },
     {
       "n": 4,
-      "where": "What's changing; controls[0].note; Governance controls",
+      "where": "What's changing; Governance controls",
       "type": "record",
-      "claim": "The roadmap names a Teams admin center meeting policy setting, Noise suppression for dial-in participants, under Audio & video.",
+      "claim": "The roadmap names Noise suppression for dial-in participants in the Audio & video section of a Teams admin center meeting policy as the setting to enable.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "via the Teams Admin Center:\n1. Go to Meeting policy 2. Navigate to the Audio & video section 3. Set Noise suppression for dial-in participants to Enabled",
@@ -76,12 +70,12 @@
     },
     {
       "n": 5,
-      "where": "What's changing",
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The roadmap also describes enabling the feature through MicrosoftTeams PowerShell and the NoiseSuppressionForDialInParticipants meeting policy setting.",
+      "claim": "The roadmap offers setting NoiseSuppressionForDialInParticipants to Enabled through MicrosoftTeamsPowerShell as an alternative to waiting for gradual rollout.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "programmatically with MicrosoftTeamsPowerShell by setting NoiseSuppressionForDialInParticipants setting inside of CsTeamsMeetingPolicy to \"Enabled\".",
+      "quote": "if you'd like to enable it yourself ... programmatically with MicrosoftTeamsPowerShell by setting NoiseSuppressionForDialInParticipants setting inside of CsTeamsMeetingPolicy to \"Enabled\".",
       "severity": null,
       "fix": null
     },
@@ -111,7 +105,7 @@
       "n": 8,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap publishes no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -120,17 +114,6 @@
     },
     {
       "n": 9,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The release phases are General Availability and Targeted Release.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -141,13 +124,24 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 10,
       "where": "front matter: platforms; Scope",
       "type": "record",
       "claim": "The roadmap lists Android, Desktop, Developer, iOS, Mac, Teams and Surface Devices, and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"Desktop\", \"Developer\", \"iOS\", \"Mac\", \"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
       "severity": null,
       "fix": null
     },
@@ -166,21 +160,21 @@
       "n": 13,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The linked Learn page documents Teams admin center > Meetings > Meeting policies > policy > Audio & video > Noise suppression for dial-in participants.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Teams noise suppression dial in participants meeting policy admin center. Opened meeting-policies-audio-and-video and meeting-policies-overview: the route reaches Audio & video, but neither documents the final setting. Its name is supported by the roadmap, not by this docs link.",
-      "severity": "blocker",
-      "fix": "Set controls[0].ui.path to 'Meetings > Meeting policies > policy > Audio & video', retaining its current docs URL and note attributing the final setting label to the roadmap. Update the rendered table to match. The cited Learn page documents this route, but not the final setting."
+      "claim": "The Teams admin center route is Meetings > Meeting policies > policy > Audio & video.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select an existing policy or create a new one. Go to the Audio & video section",
+      "severity": "minor",
+      "fix": "Extend the path in front matter and the table to 'Meetings > Meeting policies > policy > Audio & video > Noise suppression for dial-in participants'. Retain the note distinguishing the Learn-documented section from the setting named by https://www.microsoft.com/microsoft-365/roadmap?id=496150."
     },
     {
       "n": 14,
-      "where": "controls[0].api; Governance controls table",
+      "where": "controls[0].api; Risk assessment; Governance guidance; rationale: risk",
       "type": "command",
-      "claim": "MicrosoftTeams PowerShell supports Set-CsTeamsMeetingPolicy -Identity <policy name> -NoiseSuppressionForDialInParticipants Disabled.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -NoiseSuppressionForDialInParticipants Disabled is the MicrosoftTeams PowerShell call to disable suppression in the selected policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Set-CsTeamsMeetingPolicy\n    [[-Identity] <XdsIdentity>]\n    [-NoiseSuppressionForDialInParticipants <String>]\nControl Noises Suppression Feature for PSTN legs joining a meeting.\nPossible Values:\n- MicrosoftDefault\n- Enabled\n- Disabled",
+      "quote": "Set-CsTeamsMeetingPolicy; -Identity: Specify the name of the policy being created. -NoiseSuppressionForDialInParticipants: Control Noises Suppression Feature for PSTN legs joining a meeting. Possible Values: MicrosoftDefault, Enabled, Disabled",
       "severity": null,
       "fix": null
     },
@@ -198,11 +192,11 @@
     {
       "n": 16,
       "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "absence",
-      "claim": "Microsoft has not stated what this feature does on arrival when an administrator leaves the policy unchanged.",
+      "type": "default",
+      "claim": "Microsoft has not stated what happens on arrival if administrators leave the policy unchanged, so the default state is unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: NoiseSuppressionForDialInParticipants MicrosoftDefault; \"noise suppression\" \"dial-in\" \"MicrosoftDefault\" default. Read roadmap and Set/New-CsTeamsMeetingPolicy parameter sections and audio/video policy page; no feature default is stated. Parameter default None does not state service behaviour.",
+      "quote": "Searched: Teams NoiseSuppressionForDialInParticipants default MicrosoftDefault organizer policy noise suppression dial-in participants. Read roadmap, Set/New-CsTeamsMeetingPolicy parameter sections and meeting-policies-audio-and-video; no arrival default stated.",
       "severity": null,
       "fix": null
     },
@@ -210,62 +204,40 @@
       "n": 17,
       "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft Learn does not describe this dial-in feature's behaviour beyond its meeting policy cmdlet parameter.",
+      "claim": "Microsoft Learn describes this feature through its cmdlet parameter rather than a fuller account of its behaviour.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams noise suppression dial in participants meeting policy admin center; \"NoiseSuppressionForDialInParticipants\" organizer policy. Read Set/New-CsTeamsMeetingPolicy and audio/video policies; results about Teams app, Teams Rooms and ACS describe other audio processing, not this feature.",
+      "quote": "Searched: Microsoft Teams Noise Suppression for Dial-In Participants in Teams Audio Conferences; NoiseSuppressionForDialInParticipants. Read Set/New parameter sections and Audio & video page; found parameter and release-note references, not a fuller feature description.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "Why it matters; Risk assessment; Governance guidance",
-      "type": "record",
-      "claim": "The roadmap describes no suppression switch for the participant on the phone.",
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The reference lists MicrosoftDefault without explaining its behaviour.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "if you'd like to enable it yourself, you will be able to do so via the Teams Admin Center",
+      "source": null,
+      "quote": "Searched: NoiseSuppressionForDialInParticipants MicrosoftDefault; Teams NoiseSuppressionForDialInParticipants default MicrosoftDefault organizer policy noise suppression dial-in participants. Read Set/New parameter sections: MicrosoftDefault is listed but not explained.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "Why it matters; Risk assessment; Governance guidance: At rollout",
       "type": "record",
-      "claim": "When enabled, the filtering is automatic.",
+      "claim": "The roadmap describes no way for the person joining by phone to switch suppression off.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This feature automatically filters out background noise",
+      "quote": "if you'd like to enable it yourself, you will be able to do so via the Teams Admin Center ... or programmatically with MicrosoftTeamsPowerShell",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "Risk assessment: Change & support; rationale: risk",
-      "type": "command",
-      "claim": "Setting NoiseSuppressionForDialInParticipants to Disabled turns suppression off through the meeting policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Control Noises Suppression Feature for PSTN legs joining a meeting.\nPossible Values:\n- MicrosoftDefault\n- Enabled\n- Disabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Lobby settings govern admission of people dialing in by phone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby",
-      "quote": "People dialing in can bypass the lobby ... This setting controls whether people who dial in by phone join the meeting directly or wait in the lobby.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Risk assessment: Security & identity; Cost and licensing; Scope",
+      "where": "Cost and licensing; Scope",
       "type": "behaviour",
-      "claim": "Audio Conferencing provides phone dial-in to Teams meetings.",
+      "claim": "Audio Conferencing enables joining Teams meetings by phone using PSTN.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
       "quote": "Audio Conferencing allows users to join a Teams meeting from a phone using a Public Switched Telephone Network (PSTN) phone number.",
@@ -273,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "front matter: licensing.model and notes",
+      "n": 21,
+      "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The briefing's add-on licensing model refers to the Audio Conferencing entitlement needed for dial-in meetings.",
+      "claim": "The published prerequisite entitlement is the Audio Conferencing add-on, with nothing specific to noise suppression claimed as published.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing",
       "quote": "Audio Conferencing is an add-on license to Teams that enables people in your organization to use a phone instead of their computer to call in to a Teams meeting.",
@@ -284,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 22,
       "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "The Plan Audio Conferencing page requires an extra Teams add-on licence for each person scheduling or hosting an Audio Conferencing meeting.",
+      "claim": "Each person scheduling or hosting an Audio Conferencing meeting needs an Audio Conferencing licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
       "quote": "Audio Conferencing requires an extra Teams add-on license for each person in your organization who is going to schedule/host an Audio Conferencing meeting.",
@@ -295,18 +267,7 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Meeting attendees who dial in need no extra licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
-      "quote": "Meeting attendees who dial in don't need any extra licenses assigned to them.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
+      "n": 23,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "An Audio Conferencing licence is included in E5 subscriptions.",
@@ -317,43 +278,65 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No licence specific to dial-in noise suppression is published.",
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Meeting attendees who dial in do not need extra licences.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams noise suppression PSTN participants licensing Audio Conferencing; \"noise suppression\" \"dial-in\" licensing price meter. Read roadmap, Set/New-CsTeamsMeetingPolicy, Plan Audio Conferencing and Teams add-on licensing. They name no noise-suppression-specific licence.",
+      "source": "https://learn.microsoft.com/microsoftteams/audio-conferencing-in-office-365",
+      "quote": "Meeting attendees who dial in don't need any extra licenses assigned to them.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a licence requirement specific to noise suppression for dial-in participants.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams noise suppression dial-in participants licensing price meter Audio Conferencing; noise suppression dial-in license. Read roadmap, Audio Conferencing plan, Teams add-on licensing and Set/New parameter sections; no suppression-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
       "claim": "A charge specific to dial-in noise suppression is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"noise suppression\" \"dial-in\" licensing price meter; Teams noise suppression PSTN participants licensing Audio Conferencing. Read roadmap, Plan Audio Conferencing and Teams add-on licensing; they describe conferencing charges, not a separate suppression charge.",
+      "quote": "Searched: Teams noise suppression dial-in participants licensing price meter Audio Conferencing. Read roadmap, Audio Conferencing plan, Teams add-on licensing and Set-CsTeamsMeetingPolicy; no suppression-specific charge found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft documents no meter specifically for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams noise suppression dial-in participants licensing price meter Audio Conferencing. Read Audio Conferencing plan including Communications Credits, Teams add-on licensing and Set-CsTeamsMeetingPolicy; no suppression-specific meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Audio Conferencing and lobby settings govern dial-in meeting admission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby",
+      "quote": "People dialing in can bypass the lobby ... This setting controls whether people who dial in by phone join the meeting directly or wait in the lobby.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft documents no meter for this noise suppression feature as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"noise suppression\" \"dial-in\" licensing price meter; Teams noise suppression PSTN participants licensing Audio Conferencing. Read Audio Conferencing planning and add-on licensing; conferencing minute charges are documented, but no suppression-specific meter is named.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
       "where": "controls[0].scope; Scope; Governance controls",
       "type": "applicability",
-      "claim": "Teams meeting policies can be assigned to particular users.",
+      "claim": "The suppression setting belongs to meeting policies that can be assigned to users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
       "quote": "The Set-CsTeamsMeetingPolicy cmdlet allows administrators to update existing meeting policies that can be assigned to particular users to control Teams features related to meetings.",
@@ -361,21 +344,43 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Scope: Control",
+      "n": 30,
+      "where": "Scope; Open questions; Governance guidance: After rollout",
       "type": "absence",
-      "claim": "Microsoft has not said whose policy determines suppression for a given meeting.",
+      "claim": "Microsoft has not specified whose meeting policy decides suppression for a given meeting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"NoiseSuppressionForDialInParticipants\" organizer policy; Teams noise suppression dial in participants meeting policy admin center. Read Set/New-CsTeamsMeetingPolicy, audio/video policies and meeting policy overview. None assigns this setting a per-organizer or per-participant implementation.",
+      "quote": "Searched: Teams NoiseSuppressionForDialInParticipants default MicrosoftDefault organizer policy noise suppression dial-in participants; noise suppression dial-in organizer. Read Set/New references, meeting-policies-overview and Audio & video page; no setting-specific precedence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "The MicrosoftTeams PowerShell module can return meeting policy settings for inspection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsmeetingpolicy",
+      "quote": "Module: MicrosoftTeams PowerShell module ... The Get-CsTeamsMeetingPolicy cmdlet enables you to return information about all the meeting policies that have been configured for use in your organization.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "A new meeting policy can be created with NoiseSuppressionForDialInParticipants set to Disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamsmeetingpolicy",
+      "quote": "The New-CsTeamsMeetingPolicy cmdlet allows administrators to define new meeting policies ... -NoiseSuppressionForDialInParticipants: Control Noise Suppression Feature for PSTN legs joining a meeting. Possible Values: MicrosoftDefault, Enabled, Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Governance controls",
       "type": "role",
-      "claim": "Administrators can manage meeting policies through the Teams admin center or MicrosoftTeams PowerShell.",
+      "claim": "An administrator with meeting-policy editing permission can manage the setting in Teams admin center or MicrosoftTeams PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-overview",
       "quote": "As an admin, you can use meeting and events policies to control the features that are available to organizers and participants ... Depending on the feature, you can manage meeting policies in the Microsoft Teams admin center or through PowerShell.",
@@ -383,57 +388,35 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "MicrosoftTeams PowerShell can return current meeting policy settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsmeetingpolicy",
-      "quote": "The Get-CsTeamsMeetingPolicy cmdlet enables you to return information about all the meeting policies that have been configured for use in your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 34,
-      "where": "Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "An administrator can create a meeting policy with NoiseSuppressionForDialInParticipants set to Disabled.",
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The cited Audio & video meeting policy settings page does not list Noise suppression for dial-in participants.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamsmeetingpolicy",
-      "quote": "The New-CsTeamsMeetingPolicy cmdlet allows administrators to define new meeting policies ...\n### -NoiseSuppressionForDialInParticipants\nControl Noise Suppression Feature for PSTN legs joining a meeting.\nPossible Values:\n- MicrosoftDefault\n- Enabled\n- Disabled",
+      "source": null,
+      "quote": "Searched: Teams dial in participants noise suppression turn off during meeting phone participants Audio video; Microsoft Teams Noise Suppression for Dial-In Participants in Teams Audio Conferences. Read the full meeting-policies-audio-and-video page; no such setting listed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Governance guidance: At rollout",
+      "where": "Scope; rationale: impact",
       "type": "record",
-      "claim": "The roadmap says administrators can enable the feature themselves rather than wait for gradual rollout.",
+      "claim": "The change targets phone participants' audio while benefiting the meeting participants who listen, rather than targeting audio submitted through the Teams app.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "The feature will be rolled out gradually. However, if you'd like to enable it yourself, you will be able to do so via the Teams Admin Center",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The reference lists MicrosoftDefault without explaining what that value does.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: NoiseSuppressionForDialInParticipants MicrosoftDefault. Read the full matching parameter sections in Set/New-CsTeamsMeetingPolicy: MicrosoftDefault is listed among possible values but not explained. The audio/video policy page does not list this setting.",
+      "quote": "This feature automatically filters out background noise (e.g., traffic, typing) for users who join meetings via phone (PSTN). It enhances clarity and reduces distractions for all meeting participants.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T03:55:35.008Z",
+    "at": "2026-12-07T05:42:43.846Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -495,12 +478,9 @@
         "segments": [
           "Meetings",
           "Meeting policies",
-          "Audio & video",
-          "Noise suppression for dial-in participants"
+          "Audio & video"
         ],
-        "missing": [
-          "Noise suppression for dial-in participants"
-        ]
+        "missing": []
       },
       {
         "index": 0,
@@ -525,6 +505,12 @@
       "date": "2026-12-07",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
+      "status": "held",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

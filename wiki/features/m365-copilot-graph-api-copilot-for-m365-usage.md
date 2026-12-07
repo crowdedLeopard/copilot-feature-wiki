@@ -96,15 +96,17 @@ changes:
     note: "Corrected after the independent check: per-user fields of the user detail and by-date functions, by-date beta status, licence wording, report path and the consent step."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 79
+  claims: 77
+  confirmed: 76
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -206,9 +208,9 @@ cost: Low. Microsoft's Copilot APIs overview lists the usage reports API and req
 impact: Low. Only administrators, analysts and developers who build Copilot adoption reports notice it; end users see no change.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist tells administrators to grant Reports.Read.All consent, but neither control row covers that consent operation. | Found: Register the reporting app and ask a tenant administrator to grant consent for Reports.Read.All. Application consent is a separate access requirement; the controls table covers delegated user roles and report concealment, not the consent procedure. | Fix: Remove the first At rollout checklist bullet. Keep the existing prose in Why it matters and Governance controls that explains administrator consent; no new control row is requested.
 - [supported, minor] Risk assessment: Autonomy & actions / command: The user-count trend function uses a read-only GET request. | Found: GET https://graph.microsoft.com/v1.0/copilot/reports/getMicrosoft365CopilotUserCountTrend(period={period}, version={version}) | Fix: Add https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercounttrend to sources as the reference for the trend function's GET behavior. | Source: https://learn.microsoft.com/microsoft-365-copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusercounttrend
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The consent operation prescribed in the rollout checklist has no corresponding controls-table row. | Found: Register the reporting app and ask a tenant administrator to grant consent for Reports.Read.All. Application consent is a separate access requirement; the controls table covers delegated user roles and report concealment, not the consent procedure. | Fix: Remove the first At rollout checklist bullet. Keep the existing prose in Why it matters and Governance controls explaining administrator consent; no new control row is requested.
 -->

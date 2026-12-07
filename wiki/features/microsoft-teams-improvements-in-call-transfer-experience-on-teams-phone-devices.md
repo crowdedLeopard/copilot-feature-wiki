@@ -18,7 +18,7 @@ defaultState: "on"
 action: "none"
 licensing:
   model: "included"
-  notes: "Microsoft's Teams Calling features page lists call transfer with the Microsoft Teams Enterprise licence; a Teams Phone licence is needed to transfer to PSTN numbers. Nothing specific to the new transfer flow is published."
+  notes: "Microsoft's Teams Calling features page lists call transfer with the Microsoft Teams Enterprise licence; transfers to PSTN numbers require a Teams Phone licence, a PSTN connection and a phone number, and the PSTN solution is separate from the Teams Phone licence. Nothing specific to the new transfer flow is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["teams","teams-phone","android","pro-management-portal","user-experience","gcc","gcc-high","dod"]
 sources:
@@ -58,7 +58,7 @@ controls:
       path: "Updates > Update management > Android updates > Pause updates"
       docs: "https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp"
     api: null
-    note: "Pauses auto-update rollouts for all Android devices for two weeks, then updates resume. Needs 'Global - Grant all'; logged as TenantUpdatesPaused."
+    note: "Pauses auto-update rollouts for all Android devices for two weeks, then updates resume. Mandatory updates to the minimum Admin Agent version are not pausable. Needs 'Global - Grant all'; logged as TenantUpdatesPaused."
   - governs: "When a specific phone receives the Teams app version with the new flow (manual update)"
     scope: "other"
     ui:
@@ -79,19 +79,23 @@ changes:
     note: "New briefing: redesigned call transfer flow on Teams phones, launched with the November 4, 2025 app version, and the update controls that decide when phones get it."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 48 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected: Admin Agent updates cannot be paused; PSTN transfers also need a PSTN connection and number; Teams admin center auto-updates stopped except for the Admin Agent; no-meter claim narrowed; audit-log step removed."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 43
-  unconfirmed: 1
-  contradicted: 4
-  attempts: 1
-  hash: "541e0718da0e788389e3efa531fa02e6"
+  claims: 59
+  confirmed: 59
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "f4624838d42d88ae570b94aea9004522"
 ---
 
 ## What's changing
@@ -116,20 +120,20 @@ The administrator's only lever is the update itself: which ring or phase a phone
 - No change: Microsoft describes the update as a reworked transfer flow and documents no new data that the phone reads or sends.
 
 **Security & identity**
-- No change: who may transfer calls, and to PSTN numbers, is still decided by licensing (a Teams Phone licence for PSTN transfers, per the Teams Calling features page), not by this update.
+- No change: who may transfer calls, and to PSTN numbers, is still decided by licensing (transfers to PSTN numbers require a Teams Phone licence, a PSTN connection and a phone number, per the Teams Calling features page), not by this update.
 
 **Autonomy & actions**
 - No change: transfers are still started by the person on the call. Safe Transfer, added in a later app version, rings that person back if the transfer is not answered; it is a per-call toggle in the transfer flow.
 
 **Change & support**
-- Users meet new transfer steps when their phone takes the app update, with no admin opt-in. Pausing Android updates in the Teams Rooms Pro Management portal holds the rollout for two weeks, after which updates resume automatically.
+- Users meet new transfer steps when their phone takes the app update, with no admin opt-in. Pausing Android updates in the Teams Rooms Pro Management portal holds the rollout for two weeks, after which updates resume automatically. Mandatory updates to the minimum Admin Agent version are not pausable.
 - Learn documents no setting to revert to the earlier flow, so support has to coach users through the new one.
 
 ## Cost and licensing
 
-Microsoft's [Teams Calling features](https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system) page lists call transfer with the Microsoft Teams Enterprise licence. Users do not need a Teams Phone licence to receive transferred calls from another user, but they do need one to transfer to PSTN numbers. That page publishes no separate charge for the transfer flow, and the release notes name no licence for it.
+Microsoft's [Teams Calling features](https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system) page lists call transfer with the Microsoft Teams Enterprise licence. Users do not need a Teams Phone licence to receive transferred calls from another user. Transfers to PSTN numbers require a Teams Phone licence, a PSTN connection and a phone number; the PSTN solution is separate from the Teams Phone licence. That page publishes no separate charge for the transfer flow, and the release notes name no licence for it.
 
-There is no meter. The indirect cost is user communication and service desk time while users learn the new steps.
+Microsoft documents no separate meter for the redesigned transfer flow at the time of writing (December 2026). The indirect cost is user communication and service desk time while users learn the new steps.
 
 ## Scope
 
@@ -147,11 +151,10 @@ There is no meter. The indirect cost is user communication and service desk time
 - Confirm where your Android phone updates are managed now: Microsoft is moving update management from the Teams admin center to the Teams Rooms Pro Management portal.
 
 ### At rollout
-- Pause Android updates for the tenant in the Pro Management portal (Updates > Update management > Android updates > Pause updates) if the new flow causes a problem, knowing updates resume automatically after two weeks.
+- Pause Android updates for the tenant in the Pro Management portal (Updates > Update management > Android updates > Pause updates) if the new flow causes a problem, knowing updates resume automatically after two weeks and mandatory updates to the minimum Admin Agent version are not pausable.
 - Update phones in GCC High and DoD by hand from the Teams admin center, as automatic updates there are not available.
 
 ### After rollout
-- Review the Pro Management portal audit log for TenantUpdatesPaused entries so a forgotten pause does not hold other fixes back.
 - Tell users about the Safe Transfer toggle once their phones reach the March 24, 2026 app version.
 
 ## Governance controls
@@ -162,14 +165,14 @@ There is no meter. The indirect cost is user communication and service desk time
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the new transfer flow is available, or the earlier flow kept, for a tenant or user</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for the transfer flow at the time of writing (December 2026); the flow arrives with the Teams app update.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether automatic Android updates, which carry the new flow, roll out across the tenant for now</strong><br><small>Tenant</small><br><small class="controls__note">Pauses auto-update rollouts for all Android devices for two weeks, then updates resume. Needs 'Global - Grant all'; logged as TenantUpdatesPaused.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Updates › Update management › Android updates › Pause updates <a href="https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether automatic Android updates, which carry the new flow, roll out across the tenant for now</strong><br><small>Tenant</small><br><small class="controls__note">Pauses auto-update rollouts for all Android devices for two weeks, then updates resume. Mandatory updates to the minimum Admin Agent version are not pausable. Needs 'Global - Grant all'; logged as TenantUpdatesPaused.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Updates › Update management › Android updates › Pause updates <a href="https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>When a specific phone receives the Teams app version with the new flow (manual update)</strong><br><small class="controls__note">Global admin, Teams Service admin or Teams Device admin. The Graph beta teamworkDevice APIs were to be deprecated by November 2025 and unsupported after that date.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams devices › Phones › device › Update › Manual updates <a href="https://learn.microsoft.com/microsoftteams/phones/remote-update-teams-phones" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/teamwork/devices/{teamworkDeviceId}/updateSoftware</code> <a href="https://learn.microsoft.com/graph/api/teamworkdevice-updatesoftware?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 No admin setting for the transfer flow itself is documented: the Teams calling policy reference (Set-CsTeamsCallingPolicy) has no transfer parameter at the time of writing (December 2026), and the release notes describe the flow as available to all users. The only control is over when the app update reaches a phone.
 
-The two update pages disagree. The Teams admin center page still describes automatic update phases and a pause there; the Pro Management portal page says auto-updates through the Teams admin center have stopped, pauses must be set in the portal, and manual updates through the Teams admin center still work until that experience is retired. Confirming the move to portal update rings is irreversible.
+The two update pages disagree. The Teams admin center page still describes automatic update phases and a pause there; the Pro Management portal page says automatic app and firmware updates have moved to PMP, except that updates to the minimum required Admin Agent can still be delivered through Teams admin center, pauses must be set in the portal, and manual updates through the Teams admin center still work until that experience is retired. Confirming the move to portal update rings is irreversible.
 
 The Microsoft Graph teamworkDevice device-management beta APIs, including the software update call, were to be deprecated by November 2025 and no longer supported after that date, so do not build new automation on them. Since November 19, 2026 admins can also assign a call transfer line key from the Pro Management portal ([release notes](https://learn.microsoft.com/microsoftteams/devices/devices-release-notes)).
 
@@ -181,19 +184,13 @@ The Microsoft Graph teamworkDevice device-management beta APIs, including the so
 
 <!-- rationale
 risk: Low. The change reworks the on-screen steps for transferring a call on Teams phones; Microsoft describes no new data access, and who can transfer, and to where, is unchanged.
-cost: Low. Microsoft lists call transfer with the Microsoft Teams Enterprise licence (a Teams Phone licence for transfers to PSTN numbers) and publishes no charge for the new flow; the cost is user familiarisation.
+cost: Low. Microsoft lists call transfer with the Microsoft Teams Enterprise licence (transfers to PSTN numbers need a Teams Phone licence, a PSTN connection and a phone number) and publishes no charge for the new flow; the cost is user familiarisation.
 impact: Medium. Everyone who transfers calls on a Teams desk phone notices, with receptionists and front-desk staff affected most.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; Risk assessment: Change & support; Governance guidance: At rollout / applicability: The tenant pause holds all Android automatic update rollouts for two weeks, after which updates resume automatically. | Found: These Admin Agent updates to minimum required Admin Agent for successfully managing their devices PMP are NOT PAUSABLE and are mandatory to manage your devices in PMP successfully. | Fix: Add to controls[1].note and the pause advice: 'Mandatory updates to the minimum Admin Agent version are not pausable.' Retain the two-week duration and automatic resumption for pausable rollouts, as documented at https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp. | Source: https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Risk assessment; rationale: cost / licensing: A Teams Phone licence is the stated prerequisite for transferring to PSTN numbers. | Found: For features where a Teams Phone license is required, a connection with the Public Switched Telephone Network (PSTN) and phone number is also required. | Fix: Qualify the PSTN requirement in licensing.notes and Cost and licensing with: 'Transfers to PSTN numbers require a Teams Phone licence, a PSTN connection and a phone number; the PSTN solution is separate from the Teams Phone licence.' Source: https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system. | Source: https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system
-- [unsupported, blocker] Cost and licensing / cost: There is no meter. | Found: Searched: Teams Phone new call transfer flow licensing price meter November 2025; "Teams" "transfer" "meter" "license"; "Teams phones" "call transfer flow" "licensing" "charge". Read Teams Calling features and devices-release-notes; neither states that this flow has no meter. | Fix: Replace 'There is no meter.' with 'Microsoft documents no separate meter for the redesigned transfer flow at the time of writing (December 2026).'
-- [contradicted, blocker] Governance controls / behaviour: Automatic updates through Teams admin center have stopped. | Found: However, Auto-updates are disabled via TAC (except for minimum required Admin Agent which is essential for PMP connectivity). Auto-updates are happening only via PMP. | Fix: Replace 'auto-updates through the Teams admin center have stopped' with 'automatic app and firmware updates have moved to PMP, except that updates to the minimum required Admin Agent can still be delivered through Teams admin center'. Source: https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp. | Source: https://learn.microsoft.com/microsoftteams/rooms/androidupdatemanagementinpmp
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; rendered controls table / admin-path: A manual phone update is reached at Teams admin center > Teams devices > Phones > device > Update > Manual updates. | Found: Navigate to Teams Devices and then select Phones. Select one or more devices and then select Update. Under Manual updates, select Schedule if you want to schedule the update | Fix: Complete controls[2].ui.path as 'Teams devices > Phones > device > Update > Manual updates > update type > Update'. The cited page says to select the available update type(s) and then Update for a single device. | Source: https://learn.microsoft.com/microsoftteams/phones/remote-update-teams-phones
-- [supported, minor] controls[2].api; rendered controls table / command: POST /beta/teamwork/devices/{teamworkDeviceId}/updateSoftware updates software on a Teams device. | Found: POST https://graph.microsoft.com/beta/teamwork/devices/0f3ce432-e432-0f3c-32e4-3c0f32e43c0f/updateSoftware "softwareType": "teamsClient", "softwareVersion": "1.0.96.22" | Fix: Keep the method and path, and add to controls[2].note: 'The request body sets softwareType to teamsClient and softwareVersion to the available Teams app version.' Keep the existing beta deprecation warning. | Source: https://learn.microsoft.com/graph/api/teamworkdevice-updatesoftware?view=graph-rest-beta
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to review the PMP audit log, but the controls table has no audit-log access row. | Found: Review the Pro Management portal audit log for TenantUpdatesPaused entries The controls table contains transfer-flow availability, tenant update pause and manual phone update rows only. | Fix: Remove the checklist bullet 'Review the Pro Management portal audit log for TenantUpdatesPaused entries so a forgotten pause does not hold other fixes back.' The controls[1] note can retain the verified event name; do not add a control row.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The manual-update path is Teams admin center > Teams devices > Phones > device > Update > Manual updates. | Found: Navigate to **Teams Devices** and then select **Phones**. 3. Select one or more devices and then select **Update**. 4. Under **Manual updates**, select **Schedule** if you want to schedule the update | Fix: The path reaches the right pane but stops at its Manual updates section. Extend it to 'Teams devices > Phones > device > Update > Manual updates > update type > Update', following https://learn.microsoft.com/microsoftteams/phones/remote-update-teams-phones; keep the existing qualification that manual TAC updates work until that experience is retired. | Source: https://learn.microsoft.com/microsoftteams/phones/remote-update-teams-phones
+- [supported, minor] controls[2].api; Governance controls table / command: POST /beta/teamwork/devices/{teamworkDeviceId}/updateSoftware updates software on a selected Teams device. | Found: POST https://graph.microsoft.com/beta/teamwork/devices/0f3ce432-e432-0f3c-32e4-3c0f32e43c0f/updateSoftware Content-Type: application/json Content-length: 64 { "softwareType": "teamsClient", "softwareVersion": "1.0.96.22" } | Fix: Keep the call unchanged and add to controls[2].note: 'The request body sets softwareType to teamsClient and softwareVersion to the available Teams app version to install.' These properties are documented at https://learn.microsoft.com/graph/api/teamworkdevice-updatesoftware?view=graph-rest-beta. | Source: https://learn.microsoft.com/graph/api/teamworkdevice-updatesoftware?view=graph-rest-beta
 -->

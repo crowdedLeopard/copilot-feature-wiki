@@ -116,15 +116,17 @@ changes:
     note: "Correction: tenant-wide exposure wording now cites profile visibility controls and information barriers; unmatched accounts are described as ignored; deletion path now starts at Copilot; licensing model set to included for connector grounding; create call shown without a body detail."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 70
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0

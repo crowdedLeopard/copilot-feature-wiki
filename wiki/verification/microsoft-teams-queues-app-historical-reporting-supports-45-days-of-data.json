@@ -1,0 +1,796 @@
+{
+  "slug": "microsoft-teams-queues-app-historical-reporting-supports-45-days-of-data",
+  "roadmapId": 547825,
+  "title": "Microsoft Teams: Queues app historical reporting covers up to 45 days",
+  "status": "held",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-07",
+    "reasons": [
+      "5 blocking findings (claims 36, 40, 42, 44, 53)"
+    ]
+  },
+  "counts": {
+    "claims": 58,
+    "confirmed": 52,
+    "unconfirmed": 0,
+    "contradicted": 6,
+    "blocker": 5,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold for corrections to the administration guidance: all three policy-setting paths omit the required Edit step, and Grant-CsTeamsVoiceApplicationsPolicy assigns policies rather than tightening their settings. The access prerequisites also omit Microsoft's requirement that Queues app users be in at least one call queue.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; changes; rationale: risk",
+      "type": "record",
+      "claim": "Queues app historical reporting now supports up to 45 days of history.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Historical reporting within Queues app will now support 45 days of historical data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "The historical report defaults to a 7-day reporting range.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The report will default a 7-day range with ability to customize the reporting range with up to 45 days of history.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Users can customise the historical reporting range up to 45 days.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The report will default a 7-day range with ability to customize the reporting range with up to 45 days of history.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), not GCC, GCC High or DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-02-19T00:15:25.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-19T00:15:25\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: opening description",
+      "type": "behaviour",
+      "claim": "Queues app is used by supervisors and queue members to work with Teams Phone call queues and auto attendants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "Your users, both queue members and leads, can find information on using the Queues app with Use the Queues app for Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Change & support; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Historical metrics are reported in UTC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "Historical metrics report up to the past 45 days and are reported in the UTC time zone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: historical view",
+      "type": "behaviour",
+      "claim": "Historical reporting covers call queues, auto attendants and agent queue actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "View historical metrics for call queues, and auto attendants, and agent queue actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: historical metrics",
+      "type": "behaviour",
+      "claim": "Historical call queue metrics include call volume.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calling/get-real-time-and-historical-analytics-in-the-queues-app-for-microsoft-teams",
+      "quote": "Total call volume | The total number of calls received by the queue during the selected period.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: historical metrics",
+      "type": "behaviour",
+      "claim": "Historical call queue metrics include wait times.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calling/get-real-time-and-historical-analytics-in-the-queues-app-for-microsoft-teams",
+      "quote": "Average wait time before answered | The average time callers waited before their call was answered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: historical metrics",
+      "type": "behaviour",
+      "claim": "Historical call queue metrics include call results.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calling/get-real-time-and-historical-analytics-in-the-queues-app-for-microsoft-teams",
+      "quote": "Call results | A breakdown of call outcomes, such as answered, abandoned, timed out, overflow, or no agents available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Historical agent metrics include each agent's answered call count.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calling/get-real-time-and-historical-analytics-in-the-queues-app-for-microsoft-teams",
+      "quote": "Calls answered | The total number of calls answered by the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Historical agent metrics include total answered-call duration.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calling/get-real-time-and-historical-analytics-in-the-queues-app-for-microsoft-teams",
+      "quote": "Total call duration | The total amount of time the agent spent on answered calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Historical agent metrics include average answered-call duration.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calling/get-real-time-and-historical-analytics-in-the-queues-app-for-microsoft-teams",
+      "quote": "Average answered call duration | The average duration of calls answered by the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "In Queues app, Analytics > Historical opens the historical view where users choose a date range.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calling/get-real-time-and-historical-analytics-in-the-queues-app-for-microsoft-teams",
+      "quote": "In the Queues app, select Analytics.\nSelect Real-time or Historical.\nIf you selected Historical, choose a date range, and then select Apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters: reporting comparison",
+      "type": "behaviour",
+      "claim": "The Teams admin center Call Queue Usage report does not support more than 28 days of reporting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-reporting",
+      "quote": "These reports also don't support the following: ... More than 28 days of reporting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters: reporting comparison",
+      "type": "behaviour",
+      "claim": "Microsoft's reporting guidance points to Power BI and Queues app historical reports for up to 45 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-reporting",
+      "quote": "Use the Teams Phone Agent, Auto Attendant and Call Queue historical reports in Power BI and in Queues App to get up to 45 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Risk assessment: Data exposure; controls[0].governs",
+      "type": "applicability",
+      "claim": "Historical agent metrics set to All gives the policy's user historical metrics for all agents in all call queues in the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy",
+      "quote": "When set to `All`, users affected by the policy will receive historical metrics for all agents in all call queues in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; controls[0]",
+      "type": "applicability",
+      "claim": "AuthorizedOnly restricts historical agent metrics to agents in call queues the user is authorised for.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy",
+      "quote": "When set to `AuthorizedOnly`, users affected by the policy will receive historical metrics for agents who are members in the call queues they are authorized for.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure; controls[0].note; Governance controls; rationale: risk",
+      "type": "default",
+      "claim": "HistoricalAgentMetricsPermission defaults to Disabled, which prevents receipt of historical agent metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy",
+      "quote": "When set to `Disabled` (the default value), users affected by the policy won't receive historical metrics for agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "role",
+      "claim": "The reporting-policy permissions require the user to be an authorised user of at least one voice application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "A user must be an authorized user to at least one voice application, and must have a voice applications policy assigned, to perform the actions described in Voice applications policy settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "The user must have a voice applications policy assigned for its reporting permissions to apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "A user must be an authorized user to at least one voice application, and must have a voice applications policy assigned, to perform the actions described in Voice applications policy settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Real-time analytics use the device's local time.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calling/get-real-time-and-historical-analytics-in-the-queues-app-for-microsoft-teams",
+      "quote": "Real-time analytics are reported in your device's local time, and historical analytics are reported in UTC time zone (Coordinated Universal Time).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The change described by the roadmap and analytics help is a reporting view, not a new operation on calls or queues.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/calling/get-real-time-and-historical-analytics-in-the-queues-app-for-microsoft-teams",
+      "quote": "Historical analytics, which summarize activity over a selected time range.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature is included within Queues app, whose users require Teams Phone and Teams Premium licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "Users must have a Teams Phone and a Teams Premium license to use Queues app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Queues app can take up to 48 hours to appear after Teams Premium licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "Once a user is licensed for Teams Premium, it can take up to 48 hours for Queues app to be available in the Teams client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing; Cost and licensing; controls[0].note",
+      "type": "licensing",
+      "claim": "The policies page requires Teams Premium for authorised users accessing historical metrics in Queues app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "The authorized user requires a Teams Premium license and Queues App to access this functionality.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Licence; Governance guidance: After rollout",
+      "type": "licensing",
+      "claim": "The policies page lists historical metrics in Power BI as generally available without Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "Historical call queue metrics | This setting allows authorized users to access historical call queue metrics in Power BI and Queues App. | HistoricalQueueMetricsPermission | Power BI - No, Generally AvailableQueues App - Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licensing requirement, price or meter specific to the 45-day range is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Queues app historical reporting 45 days licensing price meter Teams Premium; \"Queues app\" \"historical\" \"price\". Opened Manage Queues app, voice applications policies and Teams Premium licensing; no separate range-specific licence, price or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope: Who sees it",
+      "type": "role",
+      "claim": "Queues app users must be voice enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "Queues app is enabled by default for all Teams users in your organization who are assigned both a Teams Premium and Teams Phone license and who are voice enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Who sees it",
+      "type": "role",
+      "claim": "The stated access prerequisites allow a licensed, voice-enabled user authorised only for an auto attendant to use the reporting without a call queue assignment.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "In order to use Queues app, your users must be in at least one Call queue.",
+      "severity": "blocker",
+      "fix": "Add the qualification 'and are in at least one call queue' to Scope's Who sees it sentence, retaining its existing licensing, voice-enablement, authorisation and reporting-policy conditions. Cite https://learn.microsoft.com/microsoftteams/manage-queues-app."
+    },
+    {
+      "n": 37,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "Queues app on Teams phones does not support real-time analytics or historical reporting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/phones/queues-app",
+      "quote": "Queues app on Teams phone devices doesn't support real-time analytics and historical reporting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "Queues app is not supported on web clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "It's not supported on web clients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope: Configuration",
+      "type": "behaviour",
+      "claim": "Voice applications policies can be managed in Teams admin center or with MicrosoftTeams PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "You can manage voice applications policies by using the Teams admin center or with PowerShell to create and assign custom policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The path to Historical agent metrics is Voice > Voice applications policies > policy > Historical agent metrics.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "Select the option to the left of the policy name, and then select Edit.",
+      "severity": "blocker",
+      "fix": "Set controls[0].ui.path and the corresponding rendered path to 'Voice > Voice applications policies > policy > Edit > Historical agent metrics'. The cited page requires Edit after selecting the policy."
+    },
+    {
+      "n": 41,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsVoiceApplicationsPolicy -Identity <policy name> -HistoricalAgentMetricsPermission AuthorizedOnly sets the historical agent reporting scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy",
+      "quote": "### -HistoricalAgentMetricsPermission\nSupported values: Disabled | AuthorizedOnly | All\nWhen set to `AuthorizedOnly`, users affected by the policy will receive historical metrics for agents who are members in the call queues they are authorized for.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The path to Historical call queue metrics is Voice > Voice applications policies > policy > Historical call queue metrics.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "Select the option to the left of the policy name, and then select Edit.",
+      "severity": "blocker",
+      "fix": "Set controls[1].ui.path and the corresponding rendered path to 'Voice > Voice applications policies > policy > Edit > Historical call queue metrics'. The cited page requires Edit after selecting the policy."
+    },
+    {
+      "n": 43,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsVoiceApplicationsPolicy -Identity <policy name> -HistoricalCallQueueMetricsPermission AuthorizedOnly sets the historical call queue reporting scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy",
+      "quote": "### -HistoricalCallQueueMetricsPermission\nSupported values: Disabled | AuthorizedOnly | All\nWhen set to `AuthorizedOnly`, users affected by the policy will receive historical metrics for call queues they are authorized for.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The path to Historical auto attendant metrics is Voice > Voice applications policies > policy > Historical auto attendant metrics.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "Select the option to the left of the policy name, and then select Edit.",
+      "severity": "blocker",
+      "fix": "Set controls[2].ui.path and the corresponding rendered path to 'Voice > Voice applications policies > policy > Edit > Historical auto attendant metrics'. The cited page requires Edit after selecting the policy."
+    },
+    {
+      "n": 45,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsVoiceApplicationsPolicy -Identity <policy name> -HistoricalAutoAttendantMetricsPermission AuthorizedOnly sets the historical auto attendant reporting scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy",
+      "quote": "### -HistoricalAutoAttendantMetricsPermission\nSupported values: Disabled | AuthorizedOnly | All\nWhen set to `AuthorizedOnly`, users affected by the policy will receive historical metrics for auto attendants they are authorized for.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].note; Governance controls; rationale: risk",
+      "type": "default",
+      "claim": "Historical call queue metrics accept Disabled, AuthorizedOnly and All, with Disabled as the default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy",
+      "quote": "Supported values: Disabled | AuthorizedOnly | All\nWhen set to `Disabled` (the default value), users affected by the policy won't receive historical metrics for call queues.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].note; Governance controls; rationale: risk",
+      "type": "default",
+      "claim": "Historical auto attendant metrics accept Disabled, AuthorizedOnly and All, with Disabled as the default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy",
+      "quote": "Supported values: Disabled | AuthorizedOnly | All\nWhen set to `Disabled` (the default value), users affected by the policy won't receive historical metrics for auto attendants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Historical agent metrics accept Disabled, AuthorizedOnly and All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy",
+      "quote": "### -HistoricalAgentMetricsPermission\nSupported values: Disabled | AuthorizedOnly | All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[3].ui; controls[3].api; controls[3].note; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant admin UI or API to shorten the maximum historical reporting window.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Queues app historical reporting 45 days date range retention admin setting policy PowerShell. Read Manage Queues app, voice applications policy tables and Set-CsTeamsVoiceApplicationsPolicy syntax; found access permissions, not a tenant window-length setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].note; Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "The policies page uses HistoricalQueueMetricsPermission, whereas the cmdlet reference uses HistoricalCallQueueMetricsPermission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "Historical call queue metrics | This setting allows authorized users to access historical call queue metrics in Power BI and Queues App. | HistoricalQueueMetricsPermission",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls: reporting values",
+      "type": "behaviour",
+      "claim": "The policies page calls the no-access reporting value None, while the cmdlet reference calls it Disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "None - no access to any metrics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls: policy assignment; Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Grant-CsTeamsVoiceApplicationsPolicy -Identity <user> -PolicyName <policy name> assigns a voice applications policy to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsvoiceapplicationspolicy",
+      "quote": "Grant-CsTeamsVoiceApplicationsPolicy -Identity \"Ken Myer\" -PolicyName \"SDA-Allow-All\"\nThe command shown in Example 1 assigns the per-user Teams voice applications policy SDA-Allow-All to the user with the display name \"Ken Myer\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: After rollout, first bullet",
+      "type": "command",
+      "claim": "Grant-CsTeamsVoiceApplicationsPolicy can tighten the settings of voice applications policies.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "Set-CsTeamsVoiceApplicationsPolicy: Update Teams voice applications policy settings.\nGrant-CsTeamsVoiceApplicationsPolicy: Assign a Teams voice applications policy to one or more users.",
+      "severity": "blocker",
+      "fix": "Replace 'Reassign or tighten voice applications policies with Grant-CsTeamsVoiceApplicationsPolicy when supervisors change roles' with 'Reassign voice applications policies with Grant-CsTeamsVoiceApplicationsPolicy when supervisors change roles'. Grant changes the assignment, not the policy settings."
+    },
+    {
+      "n": 54,
+      "where": "Governance controls: app-disable path",
+      "type": "admin-path",
+      "claim": "The Manage Queues app page documents Teams apps > Manage apps > Actions > Org-wide app settings > Microsoft apps as the app-disable control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "Navigate to Teams apps > Manage apps. Select Actions > Org-wide app settings > Microsoft apps. Select Off and Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls: app-disable side effects",
+      "type": "applicability",
+      "claim": "The documented Microsoft apps switch also disables other Microsoft apps such as Insights and Tasks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: defaultState; Why it matters: no admin step",
+      "type": "default",
+      "claim": "The longer range is on for the existing reporting audience without a separate administrator enablement step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "Historical metrics report up to the past 45 days and are reported in the UTC time zone.\nQueues app is enabled by default for all Teams users in your organization who are assigned both a Teams Premium and Teams Phone license and who are voice enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "summary; Why it matters; rationale: risk; rationale: impact",
+      "type": "applicability",
+      "claim": "Historical reporting in Queues app remains governed by the reporting permissions in the user's voice applications policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "In addition, they also control which real-time and historical reports authorized users have access to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance guidance: After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The governance checklist's policy-reassignment control is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Reassign or tighten voice applications policies with Grant-CsTeamsVoiceApplicationsPolicy'. The table contains three reporting-permission settings and the reporting-window gap, but no policy-assignment control.",
+      "severity": "minor",
+      "fix": "The After rollout policy-reassignment step has no corresponding controls-table row. Remove that checklist bullet; the separately documented assignment command in Governance controls can remain."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T05:42:44.223Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=547825",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/teams/grant-csteamsvoiceapplicationspolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-reporting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/phones/queues-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/teams/calling/get-real-time-and-historical-analytics-in-the-queues-app-for-microsoft-teams",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which agents' historical metrics an authorised user sees in the Queues app",
+        "docs": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+        "reachable": true,
+        "segments": [
+          "Voice",
+          "Voice applications policies",
+          "Historical agent metrics"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which agents' historical metrics an authorised user sees in the Queues app",
+        "docs": "https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsVoiceApplicationsPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which call queues' historical metrics an authorised user sees in the Queues app",
+        "docs": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+        "reachable": true,
+        "segments": [
+          "Voice",
+          "Voice applications policies",
+          "Historical call queue metrics"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which call queues' historical metrics an authorised user sees in the Queues app",
+        "docs": "https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsVoiceApplicationsPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which auto attendants' historical metrics an authorised user sees in the Queues app",
+        "docs": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+        "reachable": true,
+        "segments": [
+          "Voice",
+          "Voice applications policies",
+          "Historical auto attendant metrics"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which auto attendants' historical metrics an authorised user sees in the Queues app",
+        "docs": "https://learn.microsoft.com/powershell/module/teams/set-csteamsvoiceapplicationspolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsVoiceApplicationsPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

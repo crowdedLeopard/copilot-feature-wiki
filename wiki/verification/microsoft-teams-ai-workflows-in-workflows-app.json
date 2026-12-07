@@ -5,27 +5,739 @@
   "status": "held",
   "date": "2026-12-07",
   "version": 1,
-  "model": "none",
-  "engine": "manual",
-  "attempts": 0,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 50: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
   "hold": {
-    "reason": "unverified",
+    "reason": "failed",
     "since": "2026-12-07",
     "reasons": [
-      "Written but not yet checked against Microsoft Learn."
+      "1 blocking finding (claim 51)"
     ]
   },
   "counts": {
-    "claims": 0,
-    "confirmed": 0,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
+    "claims": 51,
+    "confirmed": 49,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
     "major": 0,
-    "minor": 0
+    "minor": 2
   },
-  "summary": "Written but not yet checked against Microsoft Learn.",
-  "claims": [],
-  "precheck": null,
-  "history": []
+  "summary": "Hold: the access guidance omits Microsoft's requirement to allow the app in both admin centres for tenants not migrated to unified app management. The roadmap facts, documented environment behaviour, licence requirement and printed control paths and commands are supported. The impact rationale also overstates who sees the new environment.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft Teams AI Workflows provide AI-powered templates in the Workflows app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With AI Workflows in the Workflows app, you will have access to custom AI-powered templates to automate complex tasks and streamline daily operations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is September CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-03-17T23:00:24.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-17T23:00:24\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "The release notes describe available Teams AI Workflows as Copilot-powered scheduled prompts that automate recurring work.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "AI Workflows are available in the Workflows app in Microsoft Teams. Users can use these Copilot-powered scheduled prompts to automate complex tasks and support day-to-day work.",
+      "severity": "minor",
+      "fix": "Add to What's changing: 'The release notes describe AI Workflows as available, but the linked Microsoft Support page still marks the Workflows app experience as public preview.' Cite https://support.microsoft.com/topic/b7023604-c62a-44d3-a097-fddb68e41ff3?preview=true, which states that the app is available as part of the public preview program; do not change the roadmap's Launched status."
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The release notes describing this feature are dated November 4, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "November 4, 2026\nUpdates released between October 28, 2026 and November 3, 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Teams Workflows app was formerly called Power Automate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/install-teams-app",
+      "quote": "The Power Automate app in Teams is now called Workflows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; summary; What's changing; controls[0].note",
+      "type": "default",
+      "claim": "AI Workflows are off by default unless the Workflows app is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Admins control access through Teams app management settings, and AI Workflows are off by default unless the Workflows app is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Teams app management settings control access to AI Workflows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Admins control access through Teams app management settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Power Platform automatically creates the environment on the first use of a recurring Copilot feature by a Copilot-licensed user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "The Microsoft 365 environment is automatically created when a user with a Copilot license uses a recurring Copilot feature for the first time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Microsoft 365 environment is a Power Platform production environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "A Microsoft 365 environment that is a Power Platform production environment is automatically created when users in your tenant first use a recurring Copilot feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The environment appears as Microsoft 365 in the Power Platform admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "its name appears as Microsoft 365 in the Power Platform admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Only one Microsoft 365 environment is created per tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "Only one environment is created per tenant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The environment is created in the region closest to the Microsoft Entra tenant's default region.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "The environment is created in the region closest to the default region of the Microsoft Entra tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Cost and licensing; controls[2].note",
+      "type": "applicability",
+      "claim": "The Microsoft 365 environment supports Teams AI workflow templates and Microsoft 365 Copilot scheduled prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "This environment supports runtime operations required by features like scheduled prompts, Teams AI workflows, and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The Microsoft 365 Copilot Actions Access security role is assigned to the default team to provide users with feature permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "A security role, Microsoft 365 Copilot Actions Access, is created in the environment and is assigned to the default team, which provides users with the permissions to use the feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Users do not receive Environment Maker permissions by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "By default, users aren't given Environment Maker permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Users have no direct access to create, execute or share connections in this environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "Users don't have direct access to:\n- Create, execute, or share Connections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Users have no direct access to create apps, flows, custom connectors or bots in this environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "Users don't have direct access to:\n- Create apps, flows, custom connectors, dataflows, or bots.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risk assessment: Data exposure; controls[4].note; rationale: risk",
+      "type": "behaviour",
+      "claim": "The environment's fixed data policy blocks connectors other than Microsoft 365 Copilot actions, Microsoft Teams and Office 365 Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "The Microsoft 365 environment has a fixed DLP policy: All connectors are blocked, except for a set of connectors used by recurring Copilot prompts. This includes:\n- Microsoft 365 Copilot actions\n- Microsoft Teams\n- Outlook (Office 365 Outlook)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; controls[4].note",
+      "type": "applicability",
+      "claim": "Tenant-level data policies do not apply to the Microsoft 365 environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "Tenant-level and environment-level DLP policies don't apply to the Microsoft 365 environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Risk assessment: Data exposure; controls[4].note; Governance controls",
+      "type": "applicability",
+      "claim": "Environment-level data policies do not apply to the Microsoft 365 environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "Tenant-level and environment-level DLP policies don't apply to the Microsoft 365 environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[4].note; Governance controls",
+      "type": "applicability",
+      "claim": "Customers cannot apply custom data policies to the Microsoft 365 environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "Can I apply custom DLP policies to this environment?\nNo. This environment is governed by a fixed DLP policy, and tenant or environment-level policies don't apply to this environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Cost and licensing",
+      "type": "cost",
+      "claim": "Environment storage is excluded from the tenant's capacity calculations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "Storage used by this environment is excluded from your tenant's capacity calculations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The environment's storage does not appear on capacity pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "Storage used by this environment is excluded from your tenant's capacity calculations and doesn't appear on capacity pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Admins can delete the Microsoft 365 environment through the Power Platform admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "Yes. Admins can delete the Microsoft 365 environment through the Power Platform admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Deleting the environment does not permanently stop the feature because subsequent use automatically recreates it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "If the environment is deleted and the feature is used again, it's automatically recreated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.model; summary; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Entitlement is per user: provisioning in the environment requires an assigned Microsoft 365 Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "The user must be assigned a Microsoft 365 Copilot license with the Microsoft Copilot with graph-grounded chat app for the user to be provisioned in the environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; controls[2]",
+      "type": "licensing",
+      "claim": "The assigned licence must include the Microsoft Copilot with graph-grounded chat app for environment provisioning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+      "quote": "The user must be assigned a Microsoft 365 Copilot license with the Microsoft Copilot with graph-grounded chat app for the user to be provisioned in the environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter, Copilot Credits rate or price specific to Teams AI Workflows is published as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams AI Workflows pricing; Teams AI workflow templates Microsoft 365 Copilot license pricing Copilot Credits meter. Read recurring-copilot-prompts, release-notes, Support Workflows page and billing search excerpts; no Teams AI Workflows-specific meter or rate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Not yet published; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published whether users without a Microsoft 365 Copilot licence see Teams AI workflow templates.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams AI workflows license templates; Teams AI workflow templates Microsoft 365 Copilot license pricing Copilot Credits meter users without license. Read recurring-copilot-prompts, release-notes and linked Support page; provisioning is stated, unlicensed template visibility is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The Workflows app is not available in Microsoft 365 Government tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/teams/install-teams-app",
+      "quote": "The Workflows app isn't available in Microsoft 365 Government tenants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The app allow/block control is at Teams admin center > Teams apps > Manage apps > app > Allow or Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps.\nSelect the app on the Manage apps page and select Allow or Block option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> changes an app's tenant state in MicrosoftTeams PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Module: MicrosoftTeams PowerShell module\nUpdate-M365TeamsApp\n    -Id <String>\n    [-IsBlocked <Boolean>]\n-IsBlocked\nThe state of the app in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "App availability is set through Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "Select the Users and groups tab.\nUnder Select to manage who this app is installed for or available to in your organization, select Availability.\nSelect Edit availability.\nSelect the required option from Available to menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone makes the app available to everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -AppAssignmentType Everyone\nUpdates the availability value for Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b) to Everyone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].governs; controls[1].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "App assignment supports Everyone, Specific users or groups and No one, corresponding to the reference's Everyone, UsersandGroups and Noone values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "-AppAssignmentType\nApp availability type.\nParameter sets\n(Everyone\nUsersandGroups\nNoone)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "App availability changes normally take up to 24 hours to apply.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "It takes up to 24 hours for the availability changes to take effect. In rare cases, it might take up to six days for the changes to reflect in the client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "In rare cases, app availability changes take up to six days to reach clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "In rare cases, it might take up to six days for the changes to reflect in the client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Licence assignment is at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page.\nSelect a product.\nOn the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence through Microsoft Graph PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[3].ui; controls[3].api; controls[3].note; Open questions",
+      "type": "absence",
+      "claim": "No tenant-wide UI or API switch specific to AI Workflows, separate from Workflows app access, is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams AI Workflows Workflows app separate enable disable setting PowerShell policy; AI Workflows separate Teams; AI Workflows Update-M365TeamsApp policy. Read release-notes, manage-apps, app-centric-management and Update-M365TeamsApp; no separate Teams AI Workflows tenant switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[4].ui; controls[4].api",
+      "type": "absence",
+      "claim": "No customer UI or API control applies a custom connector data policy to AI Workflows in the Microsoft 365 environment.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 environment recurring Copilot prompts custom DLP data policy Power Platform API. Read recurring-copilot-prompts, including 'Can I apply custom DLP policies to this environment? No.' No customer policy surface is documented for this environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "The Update-M365TeamsApp reference calls IsBlocked the tenant app state but describes its $true examples as unblocking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "-IsBlocked\nThe state of the app in the tenant.\nExample 3\nUpdate-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\nUnblocks Bookings app",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Open questions: connected experiences",
+      "type": "applicability",
+      "claim": "The Allow the use of connected experiences in Office setting governs legacy scheduled prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+      "quote": "The following information applies only to Power Platform scheduled prompts until they retire on December 31, 2026.\nIf you don't want this feature available to your organization, use Cloud Policy to set the Allow the use of connected experiences in Office policy setting to Disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "People other than Copilot-licensed Teams users, as well as Power Platform administrators, see a new environment appear.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 environment recurring Copilot prompts users visibility Power Platform admin center permissions. Read recurring-copilot-prompts and scheduled-prompts-environment excerpts: visibility is stated in the admin center, not for other users generally.",
+      "severity": "minor",
+      "fix": "Replace the impact rationale's second clause with 'Power Platform administrators see a new Microsoft 365 environment appear in the Power Platform admin center.' Remove 'others'; https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts documents the admin-center appearance, not general user visibility."
+    },
+    {
+      "n": 51,
+      "where": "Why it matters; Governance guidance: Before rollout; Governance controls",
+      "type": "applicability",
+      "claim": "The Teams admin center Workflows app settings and Copilot licence assignment are sufficient access controls, without qualifying app allowance by unified app management migration.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "If your organization isn't migrated to unified app management, allow apps and Copilot agents in Teams admin center and under the Integrated apps page in Microsoft 365 admin center.",
+      "severity": "blocker",
+      "fix": "Qualify the access guidance and the Workflows app control notes with: 'For tenants not migrated to unified app management, allow the Workflows app in both the Teams admin center and the Integrated apps page in the Microsoft 365 admin center. For migrated tenants, allowing it in either admin centre is sufficient.' Cite https://learn.microsoft.com/microsoftteams/app-centric-management. Keep the verified Teams paths and calls; do not add a control row."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T05:42:38.172Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=500379",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/teams/install-teams-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/scheduled-prompts",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether the Workflows app, and so AI workflows, is allowed or blocked for the organisation",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Allow or Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether the Workflows app, and so AI workflows, is allowed or blocked for the organisation",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one)",
+        "docs": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Users and groups",
+          "Select to manage who this app is installed for or available to in your organization",
+          "Availability",
+          "Edit availability",
+          "Available to"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users hold a Microsoft 365 Copilot licence, required to be provisioned in the environment that runs AI workflows",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which users hold a Microsoft 365 Copilot licence, required to be provisioned in the environment that runs AI workflows",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": [
+    {
+      "date": "2026-12-07",
+      "status": "held",
+      "version": 1,
+      "model": "none"
+    }
+  ]
 }

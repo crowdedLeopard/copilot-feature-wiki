@@ -3,7 +3,7 @@
   "roadmapId": 561326,
   "title": "Microsoft 365 Copilot connectors: people data with source-system access controls",
   "status": "verified",
-  "date": "2026-11-24",
+  "date": "2026-12-07",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 70,
-    "confirmed": 70,
+    "claims": 68,
+    "confirmed": 68,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its roadmap targets, existing connector controls and licensing statements are supported. It distinguishes the planned people-data permissions from today's everyone-access requirement and correctly leaves the new control's default and migration process unresolved.",
+  "summary": "The briefing correctly distinguishes the planned people-data access controls from today's everyone-access requirement. Its roadmap details, existing connector controls and licensing statements are supported; the previously rate-limited Microsoft references opened successfully.",
   "claims": [
     {
       "n": 1,
-      "where": "title; front matter: products",
+      "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "This roadmap change concerns Microsoft Copilot (Microsoft 365) people connectors.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Microsoft Copilot (Microsoft 365): Copilot People Connectors introduces people data ingestions with differentiated access control",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "Microsoft plans to import external people data together with its access control lists.",
+      "claim": "Microsoft plans to import people data together with source-system access control lists.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This release enables organizations to bring people data from external systems into Microsoft 365 along with associated access control lists (ACLs)",
@@ -47,54 +36,32 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "What's changing; Why it matters",
+      "n": 2,
+      "where": "summary; What's changing; controls[0].governs",
       "type": "record",
-      "claim": "The planned capability makes Copilot respect the permissions defined in the source system.",
+      "claim": "The planned capability can scope imported people data to specific individuals and groups.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "ensuring Copilot respects existing permissions defined in source systems.",
+      "quote": "The imported data can be scoped to specific individuals and groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says Copilot will reason over imported people data while respecting source permissions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "ensuring Copilot respects existing permissions defined in source systems. The imported data can be scoped to specific individuals and groups, allowing Copilot to reason over people data while honoring access restrictions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "Imported people data can be scoped to specific individuals under the planned capability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The imported data can be scoped to specific individuals and groups",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "Imported people data can be scoped to specific groups under the planned capability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "The imported data can be scoped to specific individuals and groups",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; rationale: risk",
-      "type": "record",
-      "claim": "Copilot will be able to reason over imported people data while honouring access restrictions.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "allowing Copilot to reason over people data while honoring access restrictions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap status is In development, so this ACL change is presented as a plan rather than shipped behaviour.",
+      "claim": "The roadmap status is In development, not Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -102,7 +69,18 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: targetDate; summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is June CY2027.",
@@ -113,40 +91,29 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The listed release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [ \"General Availability\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), with no US Government cloud listed.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Developer.",
+      "claim": "The roadmap lists the Developer platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [ \"Developer\" ]",
+      "quote": "\"platforms\": [\"Developer\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 9,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -157,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 10,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap supplies no more-info link.",
@@ -168,21 +135,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "Scope",
-      "type": "record",
-      "claim": "The record lists no US Government cloud, without asserting that those clouds are excluded.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "summary; What's changing; Risk assessment; controls[0].note; rationale: risk",
-      "type": "default",
-      "claim": "Today's people connector data is visible to all tenant users by default.",
+      "n": 11,
+      "where": "summary; What's changing; Risk assessment: Data exposure; controls[0].note; rationale: risk",
+      "type": "behaviour",
+      "claim": "Current people connector data is visible to all tenant users by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "By default, people data provided via a Copilot connector is visible to all users in the tenant.",
@@ -190,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Why it matters; Risk assessment; controls[0].note",
+      "n": 12,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; controls[0].note",
       "type": "behaviour",
-      "claim": "Today's build guide requires an everyone ACL on ingested people items.",
+      "claim": "The current build guide requires ingested people items to have an ACL granting access to everyone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
       "quote": "You must set the access control list (ACL) on items ingested by the connector to grant access to everyone.",
@@ -201,13 +157,57 @@
       "fix": null
     },
     {
+      "n": 13,
+      "where": "controls[0].ui; controls[0].api; What's changing; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft has not documented an admin UI, PowerShell command or API for differentiated people-data ACLs.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"people\" \"connectors\" \"ACL\"; \"people\" \"connectors\" \"differentiated\". Opened graph/peopleconnectors, the people-data build guide and externalConnection references (v1.0 and beta); the guide still requires everyone ACLs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The default state of the planned differentiated ACL capability is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"people connectors\" \"migration\" \"default\"; \"people\" \"connectors\" \"differentiated\". Read the roadmap, graph/peopleconnectors and the people-data build guide; none specifies the planned ACL control's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether existing people connections change automatically when ACL support arrives.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"people connectors\" \"migration\" \"default\"; \"people connectors\" \"ACL\" \"migration\". Opened graph/peopleconnectors, the people-data build guide and manage-access-permissions; none describes automatic conversion to people ACLs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Why it matters; Cost and licensing; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "A migration process for existing everyone-visible people connections to differentiated ACLs is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"people connectors\" \"ACL\" \"migration\". Opened graph/peopleconnectors, the people-data build guide and connectors/manage-access-permissions. The latter gives general delete-and-recreate guidance, not a future people-ACL migration process.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 17,
       "where": "What's changing",
       "type": "absence",
-      "claim": "The current people connector guides do not describe differentiated people ACLs, and no Learn page for this roadmap feature was found.",
+      "claim": "No Learn page describing the planned differentiated people-ACL feature was found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot people connectors access control ACL differentiated permissions licensing default; people data connectors differentiated ACL permissions default migration 561326. Opened graph/peopleconnectors and the build-connectors-with-people-data guide; both retain everyone access.",
+      "quote": "Searched: \"people\" \"connectors\" \"differentiated\"; \"people\" \"connectors\" \"ACL\". Opened graph/peopleconnectors and the people-data build guide. Results describe today's people connectors and general connector ACLs, not the planned differentiated feature.",
       "severity": null,
       "fix": null
     },
@@ -225,17 +225,17 @@
     {
       "n": 19,
       "where": "What's changing; controls[3].note",
-      "type": "command",
-      "claim": "The value people is documented for contentCategory in the v1.0 externalConnection resource.",
+      "type": "behaviour",
+      "claim": "People-data connections must set contentCategory to people.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-1.0",
-      "quote": "Possible values are: uncategorized, knowledgeBase, wikis, fileRepository, qna, crm, dashboard, people, media, email, messaging, meetingTranscripts, taskManagement, learningManagement, unknownFutureValue.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
+      "quote": "Copilot connectors that contain people data must have the value `people` in the `contentCategory` property of the `externalConnections` API.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing; Risk assessment",
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "People connector data is stored in the user's Microsoft 365 profile.",
       "status": "supported",
@@ -246,9 +246,9 @@
     },
     {
       "n": 21,
-      "where": "What's changing; Risk assessment",
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "People connector data is stored in the user's Exchange Online mailbox.",
+      "claim": "Uploaded people attributes are stored in the user's Exchange Online mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "When you upload people data, each user's data attributes are scoped to their Microsoft 365 user profile and stored in the user's Exchange Online mailbox.",
@@ -257,42 +257,20 @@
     },
     {
       "n": 22,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "absence",
-      "claim": "Microsoft has not stated the planned ACL control's default state.",
+      "where": "summary; Why it matters",
+      "type": "behaviour",
+      "claim": "People connectors can import data from HR, recruiting and talent systems.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot people connectors access control ACL differentiated permissions licensing default; people connectors ACL default migration rollout permissions. Read the roadmap, graph/peopleconnectors and the build guide; their defaults concern today's people data, not the new ACL control.",
+      "source": "https://learn.microsoft.com/graph/peopleconnectors",
+      "quote": "Use people data connectors to bring authoritative people information from external systems such as HR, recruiting, talent, and people platforms into Microsoft 365.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether existing people connections change automatically when ACL support arrives.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: people connectors ACL default migration rollout permissions; people data connectors differentiated ACL permissions default migration 561326. Read the roadmap, graph/peopleconnectors and the build guide; no automatic conversion of existing connections is described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Why it matters; Cost and licensing; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "A migration process for existing everyone-ACL people connections to the planned differentiated ACLs is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: people connectors ACL default migration rollout permissions; people data connectors differentiated ACL permissions default migration 561326. Opened graph/peopleconnectors, the build guide and manage-access-permissions; only general delete-and-recreate guidance is present.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Why it matters; controls[1].note; Governance controls; Open questions",
+      "where": "controls[1].note; Why it matters; Governance controls; Open questions",
       "type": "behaviour",
-      "claim": "General connector documentation says updating access permissions after connection creation is not currently supported.",
+      "claim": "The general access-permissions documentation says permissions cannot currently be updated after connection creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
       "quote": "Updating access permissions after you create the connection isn't currently supported.",
@@ -300,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 24,
       "where": "Why it matters; Governance guidance; Governance controls",
       "type": "behaviour",
-      "claim": "The general access-permissions guide describes deleting and recreating a connection to change its visibility model, not migration of future people ACLs.",
+      "claim": "Current general connector guidance describes deleting and recreating a connection to change its access-permission model.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
       "quote": "In the connector pane, choose Delete to delete the existing connection. Recreate the connection using the Custom setup flow and explicitly configure access permissions.",
@@ -311,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 25,
       "where": "Risk assessment: Data exposure",
       "type": "applicability",
-      "claim": "Existing Microsoft 365 profile visibility and access controls apply to people connector data.",
+      "claim": "Imported people data remains subject to existing Microsoft 365 profile visibility and access controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "Within your organization, this data is treated as organizational content and is subject to existing Microsoft 365 profile visibility and access controls.",
@@ -322,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 26,
       "where": "Risk assessment: Data exposure; Security & identity",
       "type": "applicability",
-      "claim": "People connectors respect Microsoft Purview Information Barriers.",
+      "claim": "People connectors comply with Microsoft Purview information barriers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "Microsoft 365 Copilot connectors for people data comply with information barriers (IB) to ensure compliance across various platforms.",
@@ -333,51 +311,40 @@
       "fix": null
     },
     {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft has not described how information barriers will interact with the planned per-person ACLs.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"people connectors\" \"ACL\" \"profile cards\" \"barriers\". Opened graph/peopleconnectors and the people-data build guide. They document existing information-barrier compliance and everyone ACLs, not interaction with planned differentiated ACLs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The scope of future differentiated ACL enforcement across profile cards, Org Explorer and search is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"people connectors\" \"ACL\" \"profile cards\" \"barriers\"; \"people\" \"connectors\" \"differentiated\". Read graph/peopleconnectors, the people-data build guide and profile-card search excerpts; none describes future ACL enforcement across these surfaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 29,
-      "where": "Risk assessment: Data exposure",
+      "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Today's people connector data can be surfaced by Copilot and people search.",
+      "claim": "Microsoft Graph ignores people records whose accounts do not match a Microsoft Entra user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
-      "quote": "Adding people data to Microsoft Graph makes it available to Microsoft 365 Copilot and people experiences such as the profile card and people search.",
+      "quote": "personAccount ... Indicates the Microsoft Entra ID user the item targets. ... Nonmatched user accounts (`userPrincipalName` or `externalDirectoryObjectId`) are ignored.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "How the planned scoped ACLs apply across profile cards, Org Explorer and search is not documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: people data connectors differentiated ACL permissions default migration profile cards Org Explorer licensing price meter June 2027 561326. Read graph/peopleconnectors and the build guide; current people experiences are described, but future ACL enforcement across them is not.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Microsoft has not described how information barriers interact with the planned per-person ACLs.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot people connectors access control ACL differentiated permissions licensing default; people connectors ACL scoping admin setting PowerShell Microsoft Graph individuals groups. Read graph/peopleconnectors and the build guide; no new ACL/information-barrier interaction is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Microsoft Graph ignores accounts that do not match a Microsoft Entra user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
-      "quote": "Nonmatched user accounts (userPrincipalName or externalDirectoryObjectId) are ignored.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
       "where": "Risk assessment: Security & identity; Scope",
       "type": "behaviour",
       "claim": "Microsoft Graph ignores accounts without an Exchange Online mailbox.",
@@ -388,21 +355,21 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 31,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "The sources describe ingestion and grounding, not a new autonomous write-action capability.",
+      "claim": "The feature's sources document ingestion and grounding, not new write actions.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot people connectors access control ACL differentiated permissions licensing default; people data connectors differentiated ACL permissions 561326. Read the roadmap, graph/peopleconnectors and the build guide; no autonomous write-action change is described.",
+      "quote": "Searched: \"people\" \"connectors\" \"differentiated\"; \"people\" \"connectors\" \"ACL\". Read the roadmap, graph/peopleconnectors and the people-data build guide. They describe importing profile information and answering questions, not new write actions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Risk assessment: Change & support; Governance guidance",
+      "n": 32,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "People data connections do not support staged connections, so that route cannot be used for a pilot.",
+      "claim": "Connections containing people data do not support staged connections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
       "quote": "Connections with people data don't support staged connections.",
@@ -410,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 33,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft separately advises piloting people connectors with a limited audience.",
+      "claim": "Microsoft separately recommends piloting people connectors with a limited audience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "Before rollout, confirm governance, privacy, and admin requirements for your connector and pilot with a limited audience.",
@@ -421,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 34,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Users cannot edit the connector-ingested properties themselves.",
+      "claim": "Connector-ingested people properties are read-only to users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "All properties ingested via the people connectors are read-only.",
@@ -432,10 +399,10 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 35,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft recommends disabling user editing of overlapping properties to avoid edits not appearing on profile cards.",
+      "claim": "Microsoft recommends disabling user editing of overlapping properties to avoid user edits not appearing on profile cards.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "We recommend that you disable user editing of any properties that are also ingested via people connectors to avoid scenarios where user edits aren't displayed on the profile card due to the precedence model.",
@@ -443,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 36,
       "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Connector grounding in Copilot is included with Microsoft 365 Copilot licences.",
@@ -454,7 +421,7 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 37,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "cost",
       "claim": "Indexing synced connector data incurs no extra cost for tenants with Microsoft 365 licences.",
@@ -465,24 +432,57 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 38,
       "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "An entitlement or user-licensing requirement specific to the planned people-data ACL option is not published.",
+      "claim": "An entitlement specific to the planned differentiated people-data ACL option has not been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: people data connectors differentiated ACL permissions licensing price meter June 2027 561326; people connectors ACL licensing price meter spending cap. Read connector prerequisites, graph/peopleconnectors and the build guide; general licences are stated, not an ACL-specific entitlement.",
+      "quote": "Searched: \"people connectors\" \"licensing\"; \"people connectors\" \"ACL\" \"price\" \"meter\". Opened connectors/prerequisites, graph/peopleconnectors and the people-data build guide. These give general licensing, not a separate entitlement or price for the planned ACL option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "No meter specific to the planned people-data ACL capability was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"people connectors\" \"ACL\" \"price\" \"meter\"; \"Copilot connectors\" \"ACL\" \"billing\". Read connectors/prerequisites, the people-data build guide and usage-based-billing-overview-copilot-credits search text. None names a meter for this ACL capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No credit rate specific to the planned people-data ACL capability was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"people connectors\" \"ACL\" \"price\" \"meter\"; \"Copilot connectors\" \"ACL\" \"billing\". Read connectors/prerequisites and the usage-based billing search excerpt; neither names an ACL-specific credit rate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No spending cap specific to the planned people-data ACL capability was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot connectors\" \"ACL\" \"billing\"; \"people connectors\" \"ACL\" \"price\" \"meter\". Read connectors/prerequisites, people-data documentation and the usage-based billing search excerpt; no spending cap for the planned ACL option is documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "A price specific to the planned people-data ACL option is not published.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The general prerequisites table supports synced connector grounding and agents with Microsoft 365 plus the Microsoft 365 Copilot add-on.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: people connectors ACL licensing price meter spending cap; people data connectors differentiated ACL permissions licensing price meter June 2027 561326. Read connector prerequisites, graph/peopleconnectors and the build guide; no ACL-specific price is stated.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
+      "quote": "| Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅ |",
       "severity": null,
       "fix": null
     },
@@ -490,10 +490,10 @@
       "n": 43,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The general prerequisites table supports synced connector grounding and agents with Microsoft 365 plus the Microsoft 365 Copilot add-on.",
+      "claim": "The general prerequisites table also supports synced connector grounding and agents with Microsoft 365 E7.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 + Microsoft 365 Copilot add-on | ✅ | ✅ | ✅",
+      "quote": "| Microsoft 365 E7 | ✅ | ✅ | ✅ |",
       "severity": null,
       "fix": null
     },
@@ -501,62 +501,29 @@
       "n": 44,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The general prerequisites table also supports synced connector grounding and agents with Microsoft 365 E7.",
+      "claim": "A Microsoft 365 licence alone supports Microsoft Search, not synced connector Copilot grounding or agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 E7 | ✅ | ✅ | ✅",
+      "quote": "| Microsoft 365 (any plan) | ✅ | ❌ | ❌ |",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
       "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "In the general connector licensing table, Microsoft 365 alone supports Microsoft Search but not synced Copilot grounding and agents.",
+      "type": "behaviour",
+      "claim": "The general connectors prerequisites page does not mention people connectors specifically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-      "quote": "Microsoft 365 (any plan) | ✅ | ❌ | ❌",
+      "quote": "This article covers the prerequisites that apply to synced and federated connectors.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "No meter specific to the planned ACL capability is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: people connectors ACL licensing price meter spending cap; people data connectors differentiated ACL permissions licensing price meter June 2027 561326. Read connector prerequisites, graph/peopleconnectors and the build guide; no ACL-specific billing meter is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No credit rate specific to the planned ACL capability is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: people connectors ACL licensing price meter spending cap; people data connectors differentiated ACL permissions licensing price meter June 2027 561326. Read connector prerequisites, graph/peopleconnectors and the build guide; no ACL-specific credit rate is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No spending cap specific to the planned ACL capability is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: people connectors ACL licensing price meter spending cap; people data connectors differentiated ACL permissions licensing price meter June 2027 561326. Read connector prerequisites, graph/peopleconnectors and the build guide; no ACL-specific spending cap is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
       "where": "Scope: Users and licences",
       "type": "behaviour",
-      "claim": "People data persists while the user remains active with a valid Microsoft 365 licence, subject to deletion.",
+      "claim": "Learn describes people data as persisting while the user is active and has a valid Microsoft 365 licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "People data is stored as long as the end user is active and has a valid Microsoft 365 license, provided no deletion request was made by the admin.",
@@ -564,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Scope: Roles; controls[3].note; Governance controls; Open questions",
+      "n": 47,
+      "where": "controls[3].note; Scope: Roles; Governance controls; Open questions",
       "type": "role",
-      "claim": "The people connectors page names Global Administrator and Copilot Administrator roles for configuring people connectors.",
+      "claim": "The people-connectors page names Global Administrator and Copilot Administrator roles for configuring people connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "Only users with Global Administrator and Copilot Administrator roles can configure people connectors.",
@@ -575,10 +542,10 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Scope: Roles; controls[2].note; Governance controls; Open questions",
+      "n": 48,
+      "where": "controls[2].note; Scope: Roles; Governance controls; Open questions",
       "type": "role",
-      "claim": "The connector management page instead names AI administrator for accessing and managing Copilot connectors.",
+      "claim": "The connector-management page instead requires an AI administrator to access and manage Copilot connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "To access and manage your Microsoft 365 Copilot connectors, you must be an AI administrator for your organization.",
@@ -586,7 +553,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 49,
       "where": "Scope: Prerequisites documented today",
       "type": "behaviour",
       "claim": "OAuth 2.0 authentication is required to set up people connectors.",
@@ -597,142 +564,120 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 50,
       "where": "Scope: Rollout",
       "type": "absence",
-      "claim": "No release channel or rollout mechanics are published for the planned differentiated ACL capability.",
+      "claim": "No release channel or detailed rollout mechanics for the planned differentiated ACL capability are published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: people connectors ACL default migration rollout permissions; people data connectors differentiated ACL permissions default migration 561326. Read the roadmap, graph/peopleconnectors and the build guide; only the GA target is given for this change.",
+      "quote": "Searched: \"people connectors\" \"rollout\" \"ACL\"; \"people\" \"connectors\" \"differentiated\". Read the roadmap, graph/peopleconnectors and the people-data build guide; no release channel or differentiated-ACL rollout procedure is given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].ui; Governance guidance: After rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "Connector permissions can be reviewed in Microsoft 365 admin center > Copilot > Connectors > Your Connections > select the connector > Permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "go to Copilot > Connectors > Your Connections. ... Select the connector you want to review to open the details pane. ... Under Permissions, you can view the permissions set for the connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "An API equivalent of the connector-level Permissions model view is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft Graph externalConnection permissions Copilot visibility API people connector custom creation admin center\"; \"externalConnection\" \"permissions\" \"visibility\" \"beta\". Read manage-access-permissions and externalConnection v1.0/beta; no equivalent model field is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Partner connector visibility is controlled in Microsoft 365 admin center > Copilot > Connectors > Your Connections > select the connection > Copilot Visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
+      "quote": "Go to Copilot > Connectors > Your Connections. ... Select the connection that you want to modify. ... Under Copilot Visibility, select the toggle to turn the connector on or off",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "controls[0].ui and api; Governance controls",
+      "where": "controls[2].note; Governance controls",
       "type": "absence",
-      "claim": "Microsoft documents no admin UI, PowerShell cmdlet or API for the planned scoping of imported people data to specific individuals and groups.",
+      "claim": "The Copilot Visibility documentation explicitly covers partner connectors but does not confirm people-connector applicability.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: people connectors ACL scoping admin setting PowerShell Microsoft Graph individuals groups; externalConnection Permissions Copilot Visibility API beta. Read the build guide, peopleconnectors and externalConnection reference; generic item ACL APIs do not override the people everyone requirement.",
+      "quote": "Searched: \"externalConnection\" \"Copilot\" \"visibility\"; \"Copilot Visibility\" \"API\". Opened manage-connector, graph/peopleconnectors and the people-data build guide. The toggle is described for partner connectors, with no explicit people-data scope.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "controls[1].ui; Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Connector permissions can be viewed at Microsoft 365 admin center > Copilot > Connectors > Your Connections > select the connector > Permissions.",
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "An API equivalent of the Copilot Visibility toggle is not documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-      "quote": "go to Copilot > Connectors > Your Connections. Select the connector you want to review to open the details pane. Under Permissions, you can view the permissions set for the connector.",
+      "source": null,
+      "quote": "Searched: \"Copilot Visibility\" \"API\"; \"externalConnection\" \"permissions\" \"visibility\" \"beta\". Opened manage-connector, externalConnection v1.0/beta and beta Update connection. No operation is documented as controlling this Copilot Search and Chat toggle.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "controls[1].api",
+      "where": "controls[3].ui; controls[3].note",
       "type": "absence",
-      "claim": "No API equivalent is documented for the connector-level Permissions view's source-ACL or everyone visibility model.",
+      "claim": "Admin UI creation of custom people-data connections is not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Graph external connection Copilot Visibility toggle API enabledContentExperiences Permissions view; externalConnection Permissions Copilot Visibility API beta. Read manage-access-permissions and the v1.0 externalConnection reference; no connector-level permission-model operation found.",
+      "quote": "Searched: \"people connectors\" \"admin center\" \"custom\" \"create\". Opened graph/peopleconnectors, the people-data build guide and manage-connector. Found prebuilt people connectors and custom federated setup, but no UI for custom people-profile connection creation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The Permissions view is documented for each Microsoft 365 Copilot connector and distinguishes source ACLs from visibility to everyone.",
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/v1.0/external/connections creates the connection, with contentCategory set to people for a people-data connection.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-      "quote": "You can review and validate access permissions for each Microsoft 365 Copilot connector from the connection details pane in the Microsoft 365 admin center.",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-external-post-connections",
+      "quote": "POST https://graph.microsoft.com/v1.0/external/connections ... In the request body, supply a JSON representation of the externalConnection object.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "controls[2].ui",
+      "where": "controls[4].ui",
       "type": "admin-path",
-      "claim": "The general Copilot Visibility toggle is at Microsoft 365 admin center > Copilot > Connectors > Your Connections > select the connection > Copilot Visibility.",
+      "claim": "A connector can be deleted in Microsoft 365 admin center > Copilot > Connectors > Your Connections > select the connector > Delete.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-      "quote": "Go to Copilot > Connectors > Your Connections. Select the connection that you want to modify. Under Copilot Visibility, select the toggle to turn the connector on or off, and choose Save.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "go to Copilot > Connectors > Your Connections. ... Select the connector you want to review to open the details pane. ... In the connector pane, choose Delete to delete the existing connection.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "controls[2].api",
-      "type": "absence",
-      "claim": "An automation operation equivalent to the Copilot Visibility toggle is not documented.",
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "DELETE https://graph.microsoft.com/v1.0/external/connections/{connectionId} deletes a connection.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph external connection Copilot Visibility toggle API enabledContentExperiences Permissions view; externalConnection Permissions Copilot Visibility API beta. Read manage-connector, externalConnection reference and connection-management guide; no equivalent toggle property found.",
+      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete",
+      "quote": "Deletes an externalConnection object. ... DELETE /external/connections/{connectionsId} ... DELETE https://graph.microsoft.com/v1.0/external/connections/contosohr",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "controls[2].note; Governance controls",
-      "type": "absence",
-      "claim": "The visibility guide describes partner connectors without specifically confirming the toggle for people connectors.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph externalConnection Permissions Copilot Visibility API PowerShell people connector custom creation admin center. Read manage-connector and peopleconnectors; the toggle's stated scope is partner connectors, not all people connectors.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[3].ui; controls[3].note",
-      "type": "absence",
-      "claim": "The cited people connector guides do not document admin UI creation of custom people connections.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: custom people connectors admin center create connection. Read peopleconnectors, the people build guide and custom SDK publication search excerpt; generic SDK and federated creation routes do not document a people-specific connection configuration route.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[3].api",
-      "type": "command",
-      "claim": "POST https://graph.microsoft.com/v1.0/external/connections creates an external connection used by a people connector.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-external-post-connections",
-      "quote": "Create a new externalConnection object. POST https://graph.microsoft.com/v1.0/external/connections",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "controls[4].ui",
-      "type": "admin-path",
-      "claim": "A connector can be deleted at Microsoft 365 admin center > Copilot > Connectors > Your Connections > select the connector > Delete.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-      "quote": "go to Copilot > Connectors > Your Connections. Select the connector you want to review to open the details pane. In the connector pane, choose Delete to delete the existing connection.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "controls[4].api",
-      "type": "command",
-      "claim": "DELETE https://graph.microsoft.com/v1.0/external/connections/{connectionId} deletes the external connection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete",
-      "quote": "Deletes an externalConnection object. DELETE /external/connections/{connectionsId}. DELETE https://graph.microsoft.com/v1.0/external/connections/contosohr",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
       "where": "controls[4].governs and note",
       "type": "behaviour",
-      "claim": "Deleting a people connector removes it and its connected data from Microsoft 365 instances, with delays possible.",
+      "claim": "Deleting a people connector removes its connected data from Microsoft 365 instances, but removal can be delayed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/peopleconnectors",
       "quote": "If a connector is deleted, it's removed from all instances, but delays can be expected.",
@@ -740,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 61,
       "where": "Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Existing connections can be inventoried at Microsoft 365 admin center > Copilot > Connectors > Your Connections.",
+      "claim": "The Microsoft 365 admin center connector inventory is at Copilot > Connectors > Your Connections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
       "quote": "In the Microsoft 365 Admin Center, go to Copilot > Connectors > Your Connections.",
@@ -751,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 62,
       "where": "Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "The Graph connection-management article uses the alternative navigation label Copilot > Agents and connectors.",
+      "claim": "The Graph connection-management article uses the alternative Microsoft 365 admin center navigation label Copilot > Agents and connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
       "quote": "A search admin can view and manage all the connections in the tenant via the Copilot > Agents and connectors section of the Microsoft 365 admin center.",
@@ -762,21 +707,43 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 63,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Skills, positions, addresses and phones are examples of supported people attributes that administrators can plan to map.",
+      "claim": "People connector mappings can include skills, positions, addresses and phones.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
-      "quote": "personCurrentPosition | string | workPosition; personAddresses | stringCollection | itemAddress; personPhones | stringCollection | itemPhone; personSkills | stringCollection | skillProficiency",
+      "quote": "personCurrentPosition ... Describes the current position of the person. ... personAddresses ... Adds addresses to the user. ... personPhones ... Adds phone numbers to the user. ... personSkills ... Describes skills the user is proficient in.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
+      "n": 64,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Current people connector data can surface in Copilot and people search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
+      "quote": "Adding people data to Microsoft Graph makes it available to Microsoft 365 Copilot and people experiences such as the profile card and people search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[3].note; controls[3].api",
+      "type": "command",
+      "claim": "The v1.0 externalConnection reference documents contentCategory and accepts people as a value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-1.0",
+      "quote": "contentCategory ... Possible values are: `uncategorized`, `knowledgeBase`, `wikis`, `fileRepository`, `qna`, `crm`, `dashboard`, `people`, `media`, `email`, `messaging`, `meetingTranscripts`, `taskManagement`, `learningManagement`, `unknownFutureValue`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
       "where": "controls[2].governs",
       "type": "behaviour",
-      "claim": "The documented general Copilot Visibility toggle controls inclusion of connector data in Copilot Search and Copilot Chat.",
+      "claim": "Turning off the documented partner connector visibility toggle excludes its content from Copilot Search and Copilot Chat results and responses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
       "quote": "When the visibility is off, the connector is excluded from all Copilot Search and Copilot Chat results and responses.",
@@ -784,26 +751,37 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "What's changing; controls[3].note",
-      "type": "command",
-      "claim": "A connector containing people data must set contentCategory to people.",
+      "n": 67,
+      "where": "controls[1].governs and note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Permissions view is documented for each connector and distinguishes source ACL access from visibility to everyone.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
-      "quote": "Copilot connectors that contain people data must have the value people in the contentCategory property of the externalConnections API.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
+      "quote": "You can review and validate access permissions for each Microsoft 365 Copilot connector ... Only people with access to this data source: The connector respects source system access control lists (ACLs). ... Visible to everyone: The connector grants access to all users in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "A price specific to the planned differentiated people-data ACL option has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"people connectors\" \"licensing\"; \"people connectors\" \"ACL\" \"price\" \"meter\"; \"Copilot connectors\" \"ACL\" \"billing\". Read connectors/prerequisites, the people-data build guide and usage-based billing search text; none gives a price for this planned ACL option.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-24T02:35:54.458Z",
+    "at": "2026-12-07T05:42:48.541Z",
     "summary": {
       "links": 10,
-      "unreachable": 0,
+      "unreachable": 9,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -814,48 +792,48 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/peopleconnectors",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/build-connectors-with-people-data",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/connectors/prerequisites",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/externalconnectors-external-post-connections",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/externalconnectors-externalconnection?view=graph-rest-1.0",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/connecting-external-content-manage-connections",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -864,7 +842,7 @@
         "side": "ui",
         "governs": "Permission model shown for a connector (source ACLs or visible to everyone)",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Connectors",
@@ -872,14 +850,20 @@
           "select the connector",
           "Permissions"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "select the connector",
+          "Permissions"
+        ]
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether a connector's data is visible in Copilot Search and Copilot Chat",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-connector",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Connectors",
@@ -887,23 +871,29 @@
           "select the connection",
           "Copilot Visibility"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "select the connection",
+          "Copilot Visibility"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Creating a connection that carries people data",
         "docs": "https://learn.microsoft.com/graph/api/externalconnectors-external-post-connections",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/external/connections",
-        "found": true
+        "found": false
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Removing a people connector and its data from Microsoft 365",
         "docs": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-access-permissions",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Copilot",
           "Connectors",
@@ -911,16 +901,22 @@
           "select the connector",
           "Delete"
         ],
-        "missing": []
+        "missing": [
+          "Copilot",
+          "Connectors",
+          "Your Connections",
+          "select the connector",
+          "Delete"
+        ]
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Removing a people connector and its data from Microsoft 365",
         "docs": "https://learn.microsoft.com/graph/api/externalconnectors-externalconnection-delete",
-        "reachable": true,
+        "reachable": false,
         "token": "/v1.0/external/connections",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -948,6 +944,12 @@
       "date": "2026-11-24",
       "status": "held",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
+      "status": "verified",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

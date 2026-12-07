@@ -14,18 +14,21 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "medium"
-defaultState: "unknown"
+defaultState: "on"
 action: "none"
 licensing:
   model: "included"
-  notes: "Comes with the Outlook apps it changes. New Outlook for Windows needs a plan that includes the desktop Microsoft 365 apps; Business Basic gives web and mobile Outlook. Nothing specific to this feature is published."
+  notes: "Comes with the Outlook apps it changes. For single-account use with a Microsoft 365 organisational email address, new Outlook for Windows requires a plan that includes the desktop Microsoft 365 apps; once such an account is added, secondary Business Basic or E1 accounts can also be added. Business Basic gives web and mobile Outlook. Nothing specific to this feature is published."
 audiences: ["m365-admin","change-adoption","end-user"]
 tags: ["outlook","new-outlook","user-experience","gcc","gcc-high","dod"]
 sources:
   - title: "Microsoft 365 Roadmap: Outlook: Expand and collapse folders when moving emails"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=497418"
     kind: "roadmap"
-  - title: "Understand licensing in new Outlook for Windows"
+  - title: "Release notes for Outlook for Windows (new) Targeted Release"
+    url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted"
+    kind: "learn"
+  - title: "Licensing in new Outlook for Windows"
     url: "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options"
     kind: "learn"
   - title: "Policy Management in new Outlook for Windows"
@@ -53,7 +56,7 @@ controls:
       call: "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled $false"
       docs: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook"
     note: "Decides access to mailboxes in new Outlook for Windows as a whole; it is not a control over this dialog."
-confidence: "low"
+confidence: "medium"
 created: "2026-12-07"
 updated: "2026-12-07"
 roadmapModified: "2026-04-10T21:45:06"
@@ -66,32 +69,36 @@ changes:
     note: "Corrected: the item is marked Launched, with a roadmap target of November CY2025; default state is now Not stated; removed unsupported statements on dialog behaviour, prerequisites and the cost rationale."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 32 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-07"
+    note: "Corrected: cited the new Outlook Targeted Release notes (listed 23 January 2026, rolls out automatically; default now On); qualified licensing for single- and multiple-account use; November CY2025 is a roadmap target, not a confirmed launch date."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-07"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 32
-  confirmed: 28
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 2
-  hash: "f2a734f90139a000b2cb0ecf3ca2956a"
+  claims: 44
+  confirmed: 44
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "8364d8ef4b5b0db70291e26fdbe78df8"
 ---
 
 ## What's changing
 
 The dialog Outlook opens when a user moves or copies an email now shows the mailbox's folders as a tree that the user can expand and collapse. The roadmap item says this makes it easier to navigate large folder structures and find the destination folder faster during email triage.
 
-Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. The item is tagged for new Outlook for Windows and lists Desktop and Web as platforms. It says users "can now" expand and collapse folder trees in the dialog and describes no setting that an administrator or user turns on first.
+Microsoft Learn's new Outlook Targeted Release notes list 'Expand and collapse folders when moving emails' under 23 January 2026; the roadmap separately marks the item Launched with a target of November CY2025. The item is tagged for new Outlook for Windows and lists Desktop and Web as platforms. It says users "can now" expand and collapse folder trees in the dialog and describes no setting that an administrator or user turns on first.
 
 The roadmap item is marked **Launched**, in General Availability, with a target date of November CY2025. It lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.
 
 ## Why it matters
 
-This is a usability change in a dialog that users who file mail by hand open many times a day. The roadmap describes a change to how folders are shown, not to what can be moved or where. Microsoft has not stated the arrival default for this dialog change. The work this creates for a service owner is to make sure helpdesk staff and any training material show the dialog as it now looks.
+This is a usability change in a dialog that users who file mail by hand open many times a day. The roadmap describes a change to how folders are shown, not to what can be moved or where. Microsoft's new Outlook Targeted Release notes state that features in those notes roll out to all versions automatically; this feature is listed under 23 January 2026. The work this creates for a service owner is to make sure helpdesk staff and any training material show the dialog as it now looks.
 
 Users with deep folder hierarchies are the ones most likely to notice. The roadmap item is tagged for new Outlook for Windows and does not mention classic Outlook for Windows.
 
@@ -111,7 +118,7 @@ Users with deep folder hierarchies are the ones most likely to notice. The roadm
 
 ## Cost and licensing
 
-**Licence.** The feature is part of the Outlook apps it changes. According to *Understand licensing in new Outlook for Windows*, using the Outlook for Windows desktop app (classic or new) with a Microsoft 365 work email address needs a plan that includes the desktop versions of the Microsoft 365 apps; the page gives Business Standard and Business Premium as examples. The same page says Business Basic gives access through the web and mobile versions of Outlook, and that users with Frontline licences are required to use the web and mobile versions.
+**Licence.** The feature is part of the Outlook apps it changes. According to *Licensing in new Outlook for Windows*, for single-account use with a Microsoft 365 organisational email address, new Outlook for Windows requires a plan that includes the desktop Microsoft 365 apps; the page gives Business Standard and Business Premium as examples. For multiple-account use, once an account with a qualifying desktop-app licence is added, secondary accounts with Business Basic or E1 licences can also be added. The same page says Business Basic gives access through the web and mobile versions of Outlook, and that users with Frontline licences are required to use the web and mobile versions.
 
 **Meter.** No meter is published for this feature, and the roadmap item names no licence or charge of its own.
 
@@ -161,13 +168,4 @@ Microsoft Learn documents no setting for this dialog behaviour in new Outlook fo
 risk: Low. The change is to how folders are shown in an existing dialog; the roadmap describes no new data access, sharing or automated action.
 cost: Low. Plan for updating training material and briefing the helpdesk. The feature takes Outlook app entitlement; no meter specific to this dialog change is published.
 impact: Medium. Users who file mail through the move/copy dialog in new Outlook or Outlook on the web see a different folder list; the roadmap item is tagged for new Outlook for Windows and does not mention classic Outlook.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing / absence: Microsoft Learn does not describe this feature yet. | Found: ## January 23, 2026 - **Rules:** Improvements to user experience of the progress bar while rules are running. - When you share a folder, there's now a check to verify if the recipient has or needs access to the parent folder. - Expand and collapse folders when moving emails. | Fix: Replace the documentation-absence sentence with: "Microsoft Learn's new Outlook Targeted Release notes list 'Expand and collapse folders when moving emails' under 23 January 2026; the roadmap separately marks the item Launched with a target of November CY2025." Add https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted to sources. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted
-- [contradicted, blocker] front matter: defaultState; Why it matters / default: The arrival default is unknown because Microsoft has not stated it. | Found: Features in these notes roll out to all versions automatically. Release notes for Targeted Release ring will only be updated when a feature rolls out to Targeted Release and not Standard Release | Fix: Set defaultState to "on". Replace "Microsoft has not stated the arrival default for this dialog change" with "Microsoft's new Outlook Targeted Release notes state that features in those notes roll out to all versions automatically; this feature is listed under 23 January 2026." Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted. Do not extrapolate that Targeted Release date to all clouds or to Outlook on the web. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; Scope: Users / licensing: Using new Outlook for Windows with a Microsoft 365 work email address requires a plan including desktop Microsoft 365 apps, without a multiple-account qualification. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Qualify the desktop-app requirement in licensing.notes and Cost and licensing as "For single-account use with a Microsoft 365 organisational email address, new Outlook for Windows requires a plan that includes the desktop Microsoft 365 apps." Add: "For multiple-account use, once an account with a qualifying desktop-app licence is added, secondary accounts with Business Basic or E1 licences can also be added." Retain the separate Frontline restriction. Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
-- [unsupported, blocker] front matter: changes[0].note / date: The feature launched in November CY2025. | Found: Searched: 'Outlook 497418 expand collapse move copy dialog launched November 2025 release date'; read roadmap record, release-notes-outlook-new-targeted and searched release-notes-outlook-new. November CY2025 is a roadmap target, not a stated actual launch date. | Fix: Replace changes[0].note with "New briefing: folder trees that expand and collapse in the move/copy email dialog; marked Launched on the roadmap, with a target of November CY2025."
 -->

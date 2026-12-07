@@ -1,0 +1,671 @@
+{
+  "slug": "microsoft-edge-v-145-add-summarize-and-explain-copilot-actions-in-pdf-reader",
+  "roadmapId": 498641,
+  "title": "Microsoft Edge: Summarize and Explain Copilot actions in the built-in PDF reader",
+  "status": "verified-with-gaps",
+  "date": "2026-12-07",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 48,
+    "confirmed": 47,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "The release status, licensing and documented controls are supported, and no separate switch for the PDF actions was found. Remove the unsupported description of the previous workflow and add two missing reference citations.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "record",
+      "claim": "The built-in Edge PDF reader adds Summarize and Explain alongside the existing Ask Copilot integration.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Edge will expand its existing “Ask Copilot” integration in the built-in PDF reader by introducing two new actions — “Summarize” and “Explain.”",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "Selecting Summarize generates an overview of the PDF.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Open a PDF in Microsoft Edge and select Summarize to get a quick overview of the document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Selecting Explain simplifies a selected paragraph or section.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Select a paragraph or section and choose Explain to simplify complex language or concepts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Governance controls; rationale: risk",
+      "type": "record",
+      "claim": "The actions follow the existing enterprise controls and policies for Copilot in Edge.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The new actions build on the existing “Ask Copilot” integration and follow the same enterprise controls and policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), not GCC, GCC High or DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap title identifies Edge version 145.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Edge: v.145 - Add “Summarize” and “Explain” Copilot actions in PDF reader",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The March 2026 Microsoft 365 Copilot release notes describe the actions as live.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#march-24,-2026",
+      "quote": "March 24, 2026\nTwo new Copilot actions-Summarize and Explain-are now available in the Microsoft Edge PDF reader to help users understand content faster.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "The release notes list the PDF actions under Microsoft 365 Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#march-24,-2026",
+      "quote": "### Microsoft 365 Copilot Chat\n- **Summarize and Explain actions in PDF reader** [Web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The actions arrive within the existing PDF Ask Copilot experience under existing Copilot controls, without a new administrator enablement step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "The existing Ask Copilot experience in the Microsoft Edge PDF reader now includes two additional actions-Summarize and Explain",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot Chat (Basic) is included with eligible Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "A Microsoft Copilot license is not required for Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "A Microsoft Copilot license isn't required for Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Copilot Chat in Edge is an entry point for Basic and can summarise website content and supported document types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat in Edge (select the Copilot icon in the upper-right corner of the Edge browser). Use Copilot Chat to summarize website content and some document types displayed in Edge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Some Copilot Chat features are subject to fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Some features are subject to fair use limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licence specific to the PDF Summarize and Explain actions is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Edge PDF Summarize Explain Copilot license meter charge pricing'; opened Copilot overview, Microsoft Copilot requirements and Copilot release notes. They give general Chat entitlement, not an action-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter or charge specific to these PDF actions is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Edge PDF Summarize Explain Copilot license meter charge pricing'; opened Copilot overview, Microsoft Copilot requirements and Copilot release notes, and read the roadmap. No PDF-action-specific meter or charge is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The direct-cost rating is none because the described Copilot Chat in Edge experience is included with eligible licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].ui; Governance guidance",
+      "type": "admin-path",
+      "claim": "The setting is at Microsoft 365 admin center > Settings > Microsoft Edge > Copilot > Access to browser context.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "In the main left navigation bar, go to Settings > Microsoft Edge.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/deployedge/microsoft-edge-management-service to sources for Settings > Microsoft Edge. Retain the existing control docs URL, which supplies the remaining Copilot > Access to browser context steps."
+    },
+    {
+      "n": 23,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "EdgeEntraCopilotPageContext is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: EdgeEntraCopilotPageContext\nValue type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "summary; What's changing; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "The page-content control covers Copilot's PDF contextual grounding in the Edge side pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results",
+      "quote": "PDFs | Copilot access to page content is supported\nPlease use our EdgeEntraCopilotPageContext group policy to block Copilot’s access to page content in your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope",
+      "type": "applicability",
+      "claim": "The page-context policy applies to Entra-signed-in Edge users using Copilot in the side pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "This policy applies only to users who are signed in to Microsoft Edge with a Microsoft Entra account and are using Copilot in the side pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "applicability",
+      "claim": "The page-context policy does not apply to Microsoft-account profiles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note; Why it matters; Scope; Governance guidance",
+      "type": "default",
+      "claim": "Unconfigured page-context access is enabled by default outside the EU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "If you don't configure this policy:\nAccess is enabled by default in non-EU regions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Why it matters; Scope; Governance guidance",
+      "type": "default",
+      "claim": "Unconfigured page-context access is disabled by default in the EU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "If you don't configure this policy:\nAccess is disabled by default in EU regions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; Why it matters; Governance guidance",
+      "type": "default",
+      "claim": "Users can turn page-context access on or off when the policy is unconfigured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "If you don't configure this policy:\nUsers can turn this setting on or off in Microsoft Edge settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Explicitly enabling or disabling EdgeEntraCopilotPageContext governs page-content access rather than leaving it to the unconfigured regional/user default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "If you enable this policy, Copilot can access page content, browsing history, and video transcript when users initiate contextual queries in the side pane or from Edge.\nIf you disable this policy, Copilot can't access page content, browsing history, or video transcript.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "applicability",
+      "claim": "DLP-protected pages block Copilot page-content access even when the page-context policy is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "Copilot can't access page content on pages protected by data loss prevention (DLP) policies, even if this policy is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Purview Endpoint DLP sensitive service domain group settings, including Copy set to Block or override, can block Copilot page-content access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results",
+      "quote": "The table below outlines all the policies and their setting value for which Copilot will be BLOCKED from accessing page content.\nMicrosoft Purview Endpoint DLP Sensitive service domain groups | Copy | Block or override",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Intune MAM has settings that block Copilot page-content access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results",
+      "quote": "Intune MAM | Clipboard | Block\nPrint | Block\nUpload | Block\nDownload | Block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Purview DLP managed-app interaction settings can block Copilot page-content access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results",
+      "quote": "Microsoft Purview DLP Policies for Managed App interactions | Download | Block\nCopy | Block\nPrint | Block\nDev tools | Block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "EdgeEntraCopilotPageContext is supported on Windows from version 130.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "Windows: ≥ 130",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "EdgeEntraCopilotPageContext is supported on macOS from version 130.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "macOS: ≥ 130",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "EdgeEntraCopilotPageContext is not supported on Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "Android: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "EdgeEntraCopilotPageContext is not supported on iOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+      "quote": "iOS: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The Group Policy setting is Administrative Templates > Microsoft Edge > Always open PDF files externally.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
+      "quote": "GP name: Always open PDF files externally\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "AlwaysOpenPdfExternally is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: AlwaysOpenPdfExternally\nValue type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Scope: Prerequisite; Governance controls",
+      "type": "behaviour",
+      "claim": "AlwaysOpenPdfExternally disables the internal PDF viewer rather than selectively disabling Copilot actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
+      "quote": "Disables the internal PDF viewer in Microsoft Edge.\nIf you enable this policy Microsoft Edge treats PDF files as downloads and lets users open them with the default application.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "If Edge is the default PDF reader, PDFs continue opening in Edge despite AlwaysOpenPdfExternally.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
+      "quote": "If Microsoft Edge is the default PDF reader, PDF files aren't downloaded and continue to open in Microsoft Edge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2]; summary; What's changing; rationale: risk and impact",
+      "type": "absence",
+      "claim": "No separate policy or admin-centre setting for just the PDF Summarize and Explain actions is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Edge Summarize Explain PDF actions disabled EdgeEntraCopilotPageContext hidden buttons policy admin setting'; opened Edge policy index, Copilot Features configuration, admin-center settings and release notes; no action-specific UI or policy found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Change & support; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document whether disabling page-context access hides the PDF actions or leaves them visible and failing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Edge Summarize Explain PDF actions disabled EdgeEntraCopilotPageContext hidden buttons policy admin setting'; opened EdgeEntraCopilotPageContext, Copilot Features and release notes. These describe access blocking, not PDF-button visibility or error behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Summarize and Explain are user-selected actions rather than autonomous operations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Open a PDF in Microsoft Edge and select Summarize to get a quick overview of the document.\nSelect a paragraph or section and choose Explain to simplify complex language or concepts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Previously, users had to open the side pane and ask to obtain PDF summaries or explanations.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge PDF Ask Copilot before Summarize Explain open sidebar type prompt existing integration'; read release notes, page-content guidance and search excerpts. Existing Ask Copilot is documented, but the claimed mandatory previous workflow is not.",
+      "severity": "major",
+      "fix": "Replace the first sentence with: 'The actions put Copilot one click away inside the PDFs users read in Edge, so more PDF content is likely to reach Copilot Chat.'"
+    },
+    {
+      "n": 47,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Administrators can inspect active device policies at edge://policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoft-edge/experience/copilot-icon-missing-sidebar",
+      "quote": "To view all active policies, open Microsoft Edge, and go to edge://policy.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/troubleshoot/microsoft-edge/experience/copilot-icon-missing-sidebar to sources to support the edge://policy check."
+    },
+    {
+      "n": 48,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The PDF action release description refers to existing enterprise controls without naming EdgeEntraCopilotPageContext specifically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "These actions follow the same enterprise controls and policies already applied to Copilot in Edge.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-07T05:42:40.642Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=498641",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Copilot in Edge can read page content, browsing history and video transcripts",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Microsoft Edge",
+          "Copilot",
+          "Access to browser context"
+        ],
+        "missing": [
+          "Settings"
+        ]
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Copilot in Edge can read page content, browsing history and video transcripts",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Edge opens PDF files in its built-in reader",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Always open PDF files externally"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether Edge opens PDF files in its built-in reader",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

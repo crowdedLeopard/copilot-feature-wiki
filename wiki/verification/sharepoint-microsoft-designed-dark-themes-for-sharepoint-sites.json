@@ -2,36 +2,27 @@
   "slug": "sharepoint-microsoft-designed-dark-themes-for-sharepoint-sites",
   "roadmapId": 526788,
   "title": "SharePoint: two Microsoft-designed dark themes for sites",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-07",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
-  "notes": [
-    "claim 36: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-07",
-    "reasons": [
-      "2 blocking findings (claims 27, 28)",
-      "3 major findings"
-    ]
-  },
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 47,
-    "confirmed": 41,
-    "unconfirmed": 6,
+    "claims": 56,
+    "confirmed": 56,
+    "unconfirmed": 0,
     "contradicted": 0,
-    "blocker": 2,
-    "major": 3,
-    "minor": 2
+    "blocker": 0,
+    "major": 0,
+    "minor": 3
   },
-  "summary": "Hold: the assurance that the themes cost nothing extra goes beyond Microsoft's published licensing and pricing text. The documented theme picker, PowerShell setting and REST call are correct, but the categorical claim that selectively hiding dark themes is impossible should be narrowed to what Microsoft documents.",
+  "summary": "The briefing passes: the roadmap facts, theme selection path, PowerShell control and REST operation are supported. Minor corrections should add supporting permissions and hub-owner references and acknowledge Microsoft's inconsistent published theme counts.",
   "claims": [
     {
       "n": 1,
@@ -48,15 +39,37 @@
       "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes improved visual comfort and accessibility in low-light environments and compliance with Microsoft design standards.",
+      "claim": "The roadmap describes improved visual comfort and user experience in low-light environments.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "delivering a modern, elegant look with improved visual comfort and accessibility. These themes provide consistent branding options and enhance user experience in low-light environments while maintaining compliance with Microsoft design standards.",
+      "quote": "delivering a modern, elegant look with improved visual comfort and accessibility. These themes provide consistent branding options and enhance user experience in low-light environments",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes improved accessibility.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "delivering a modern, elegant look with improved visual comfort and accessibility",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes compliance with Microsoft design standards.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "while maintaining compliance with Microsoft design standards.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -67,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is January CY2026.",
@@ -78,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phases are General Availability and Targeted Release.",
+      "claim": "General Availability is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -89,21 +102,21 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope",
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "claim": "Targeted Release is a listed release phase.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "Web is the listed platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -111,7 +124,51 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap gives no preview date.",
@@ -122,140 +179,118 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; Risk assessment: Change & support",
+      "n": 15,
+      "where": "summary; Risk assessment: Data exposure; rationale: risk and impact",
       "type": "behaviour",
-      "claim": "Microsoft Learn lists ten default themes, consisting of eight light themes and two dark themes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
-      "quote": "A simplified set of default themes, with eight light themes and two dark themes presently available.",
-      "severity": "minor",
-      "fix": "Add: 'The site theming overview lists eight light themes and two dark themes; the separate Branding scenario guidance still lists six light themes and two dark themes.' Cite https://learn.microsoft.com/sharepoint/dev/scenario-guidance/branding#modern-themes for the differing count."
-    },
-    {
-      "n": 10,
-      "where": "What's changing; Governance guidance; changes; rationale: impact",
-      "type": "behaviour",
-      "claim": "Dark Teal and Dark Blue are the last two themes in Microsoft's default theme list.",
+      "claim": "A site theme applies site colours, changing the site's visual appearance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/site-theme",
-      "quote": "Default themes from Microsoft\n- Teal\n- Blue\n- Orange\n- Red\n- Purple\n- Green\n- Periwinkle\n- Cobalt\n- Dark Teal\n- Dark Blue",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The site theming overview identifies Dark Teal and Dark Blue as inverted themes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
-      "quote": "Dark Teal (inverted theme)\nDark Blue (inverted theme)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Neither the Site theme page nor the site theming overview explicitly associates its dark themes with this roadmap item.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint dark themes tenant admin enable switch available default 526788. Opened Site theme and SharePoint site theming overview in full; neither names 526788 or identifies its list as this roadmap release.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[2].ui; What's changing; Governance guidance",
-      "type": "admin-path",
-      "claim": "On a SharePoint site, gear icon > Change the look > theme reaches the theme picker.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
-      "quote": "To select from the available themes for a SharePoint site, choose the gear icon (⚙️) in the top right corner of the screen, select Change the look, then select theme.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Choosing a theme immediately previews its colours on the page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
-      "quote": "When you choose a theme in the list, those color settings are instantly applied to the page so that you can see what the selected theme will look like.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The owner can save the selected theme or cancel to revert.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
-      "quote": "After you've found a theme that you want to use, choose Save to save your selection, or choose Cancel to revert to your current theme.",
+      "quote": "Theme colors are applied across key areas of the SharePoint site:",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "controls[0].note; What's changing; Why it matters",
-      "type": "default",
-      "claim": "HideDefaultThemes defaults to $false, allowing default themes in the picker unless they have been hidden.",
+      "where": "summary; controls[2].note; What's changing; Risk assessment; Scope; rationale: risk",
+      "type": "role",
+      "claim": "SharePoint site owners can choose and apply site themes.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
-      "quote": "Specify the setting as either $true to hide the default themes, or $false (the default setting) to allow use of the default themes.",
+      "source": "https://learn.microsoft.com/sharepoint/site-theme",
+      "quote": "The theme is a powerful tool that allows SharePoint site owners and Viva Connections operators to apply cohesive and visually appealing colors to their web spaces.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: defaultState; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The dark themes are user-opt-in choices in the existing theme picker.",
+      "where": "summary; licensing.notes; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge for these dark themes.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
-      "quote": "The following predefined themes are available by default: ... Dark Teal (inverted theme) ... Dark Blue (inverted theme). ... After you've found a theme that you want to use, choose Save to save your selection",
+      "source": null,
+      "quote": "Searched: SharePoint Dark Teal Dark Blue site themes licensing price meter charge; SharePoint dark default themes licensing additional license price. Opened Site theme, site theming overview, PowerShell, REST and SharePoint service description; no separate dark-theme charge found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "controls[0].api; Governance guidance; Governance controls",
-      "type": "command",
-      "claim": "Set-SPOHideDefaultThemes -HideDefaultThemes $true in Microsoft.Online.SharePoint.PowerShell hides Microsoft's default themes.",
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included: dark themes are an option within licensed SharePoint.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
-      "quote": "Module: Microsoft.Online.SharePoint.PowerShell Module\nSet-SPOHideDefaultThemes\n    [-HideDefaultThemes] <Boolean>\nSpecify the setting as either $true to hide the default themes",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "Unless otherwise noted, the following table lists the major features available across all plans ... [Themes (Change the look)]",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "controls[0].note; controls[1].note; summary; Why it matters; Governance controls",
-      "type": "behaviour",
-      "claim": "Set-SPOHideDefaultThemes hides or shows all default themes together, rather than particular themes.",
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Users in the organization need an assigned licence that includes SharePoint to access SharePoint.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
-      "quote": "Allows you to hide or show ALL default themes, no any particular ones.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "controls[0].note; Scope; Governance controls",
-      "type": "applicability",
-      "claim": "The default-theme hiding cmdlet governs modern sites.",
+      "where": "licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "A licence statement specific to the two dark themes is not yet published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
-      "quote": "This cmdlet hides the default themes on Modern Sites.",
+      "source": null,
+      "quote": "Searched: SharePoint Dark Teal Dark Blue site themes licensing price meter charge; SharePoint dark default themes licensing additional license price. Opened Site theme, site theming overview and SharePoint service description; only the general SharePoint entitlement was documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "Scope",
+      "where": "controls[0].ui; Governance controls: final bullet",
+      "type": "absence",
+      "claim": "No SharePoint admin center or Microsoft 365 admin center UI for hiding default themes is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint admin center Microsoft 365 admin center hide default themes UI setting. Opened Site theme, theming overview, PowerShell, Set-SPOHideDefaultThemes and REST; results document PowerShell and CSOM, not an admin-center hiding path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOHideDefaultThemes -HideDefaultThemes $true hides default themes using Microsoft.Online.SharePoint.PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
+      "quote": "Set-SPOHideDefaultThemes\n    [-HideDefaultThemes] <Boolean>\n    [<CommonParameters>]\nSpecify the setting as either `$true` to hide the default themes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "summary; controls[0].note; controls[1].note; Why it matters; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Set-SPOHideDefaultThemes hides or shows all default themes together, not individual themes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
+      "quote": "Allows you to hide or show **ALL** default themes, no any particular ones.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "The default-theme hiding cmdlet applies to modern sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
+      "quote": "This cmdlet hides the default themes on **Modern Sites**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Scope: Who can hide it",
       "type": "applicability",
       "claim": "The cmdlet reference says default themes cannot be hidden on classic sites.",
       "status": "supported",
@@ -265,252 +300,65 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "controls[0].note; Governance guidance",
-      "type": "command",
-      "claim": "Get-SPOHideDefaultThemes reads the current default-theme visibility setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-powershell",
-      "quote": "Get-SPOHideDefaultThemes – Queries the current SPOHideDefaultThemes setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Scope; Governance controls",
-      "type": "role",
-      "claim": "SharePoint tenant administrators manage default-theme availability through the theme-management PowerShell cmdlets.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-powershell",
-      "quote": "SharePoint tenant administrators can use PowerShell cmdlets to create, retrieve, and remove site themes. ... Set-SPOHideDefaultThemes – Specifies whether the default themes should be available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Governance controls",
-      "type": "command",
-      "claim": "Running the theme-management cmdlets requires the SharePoint Online Management Shell and a connection to the tenant.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-powershell",
-      "quote": "Download and install the SharePoint Online Management Shell. ... Follow the instructions at Connect to SharePoint Online PowerShell to connect to your SharePoint tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[0].ui; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no SharePoint admin center or Microsoft 365 admin center UI setting for hiding default site themes.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint hide only dark default themes admin center setting HideDefaultThemes dark themes enable disable. Read site-theme, site-theming-overview, site-theming-powershell, site-theming-rest-api and Set-SPOHideDefaultThemes; no admin-center UI setting found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 26,
-      "where": "controls[1].ui; controls[1].api; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented a UI or API control that hides only the dark default themes while retaining the light ones.",
+      "where": "controls[0].note; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The default hiding setting is $false, so default themes are available unless hidden by the tenant administrator.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint hide only dark default themes admin center setting HideDefaultThemes dark themes enable disable. Read Set-SPOHideDefaultThemes and the site theming overview, PowerShell and REST references; none documents selective hiding.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
+      "quote": "Specify the setting as either `$true` to hide the default themes, or `$false` (the default setting) to allow use of the default themes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Hiding the two dark themes alone is not possible.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: SharePoint hide only dark default themes admin center setting HideDefaultThemes dark themes enable disable. The cmdlet reference rules out selecting particular themes with that cmdlet; the overview and REST reference do not establish impossibility by every route.",
-      "severity": "blocker",
-      "fix": "Replace 'The only documented control hides all of Microsoft's default themes or none of them. Hiding the two dark themes alone is not possible.' with 'Set-SPOHideDefaultThemes hides or shows all default themes together. Microsoft Learn documents no control for hiding only the two dark default themes at the time of writing (December 2026).'"
+      "where": "controls[0].note; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-SPOHideDefaultThemes reads the current default-theme hiding setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-powershell",
+      "quote": "Get-SPOHideDefaultThemes ... Queries the current SPOHideDefaultThemes setting.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 28,
-      "where": "summary; rationale: cost",
-      "type": "cost",
-      "claim": "The dark themes cost nothing extra and their only cost is administration and communications time.",
-      "status": "unsupported",
+      "where": "controls[1].ui and controls[1].api; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "No UI or automation control for hiding only the dark default themes while retaining the light ones is documented.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint Dark Teal Dark Blue site themes licensing price meter charge. Read Site theme, the site theming overview and the SharePoint service description licensing passage; none states no additional charge or that indirect costs are the only costs.",
-      "severity": "blocker",
-      "fix": "Replace 'It is cosmetic and costs nothing extra.' in the summary with 'It changes site colours; Microsoft publishes no separate charge for the themes.' Replace 'The only cost is admin and comms time if you have a brand policy.' in the cost rationale with 'Plan for admin and comms time if you have a brand policy.'"
+      "quote": "Searched: SharePoint hide only dark default themes admin center setting HideDefaultThemes existing sites keep theme; SharePoint dark default themes hide only light themes. Opened Set-SPOHideDefaultThemes, theming overview, PowerShell and REST; only all-default hiding documented.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 29,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Users accessing SharePoint need an assigned licence that includes SharePoint.",
+      "where": "controls[2].ui; What's changing; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The SharePoint site theme selection path is gear icon > Change the look > theme.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-      "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
+      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
+      "quote": "choose the **gear icon (⚙️)** in the top right corner of the screen, select **Change the look**, then select **theme**.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included because the themes are an option within the SharePoint product's existing licence requirement.",
+      "where": "controls[2].api; Governance controls",
+      "type": "command",
+      "claim": "POST /_api/thememanager/ApplyTheme applies a theme to the addressed SharePoint site.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-      "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
+      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-rest-api",
+      "quote": "req.open(\"POST\",webBasedUrl,true);\nRestRequest(\"/_api/thememanager/ApplyTheme\", {name:\"Sounders Rave Green\", themeJson: JSON.stringify(themeJson)});",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence statement specific to these two dark themes.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint Dark Teal Dark Blue site themes licensing price meter charge. Read Site theme, site theming overview and SharePoint service description; the licence requirement is for SharePoint generally, with no dark-theme-specific statement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate meter or charge for site themes on the site theme or site theming pages.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint Dark Teal Dark Blue site themes licensing price meter charge. Opened Site theme, site theming overview, PowerShell and REST pages; none names a theme-specific meter or charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "summary; Why it matters; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "A site theme is a cosmetic configuration of site colours.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/site-theme",
-      "quote": "The theme is a powerful tool that allows SharePoint site owners and Viva Connections operators to apply cohesive and visually appealing colors to their web spaces.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Data exposure; Security & identity; rationale: risk",
-      "type": "behaviour",
-      "claim": "Applying a theme changes no permissions and grants no new access.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: SharePoint dark site themes change colors permissions content data access automatic apply owner site designer. Read Site theme, theming overview, branding guidance and search excerpts; these describe visual changes, not an explicit guarantee about access or permissions.",
-      "severity": "major",
-      "fix": "Remove 'It does not change who can open the site' and 'No change to permissions.' Replace the risk rationale with 'Low. Microsoft describes site themes as a way to apply site colours, and site owners choose a theme in the theme picker.'"
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Applying a theme does not change what the site contains.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: SharePoint dark site themes change colors permissions content data access automatic apply owner site designer. Read Site theme, theming overview and branding guidance; none expressly states that applying a theme cannot change site contents.",
-      "severity": "major",
-      "fix": "Replace the Data exposure bullet with 'A theme sets a site's colours.'"
-    },
-    {
-      "n": 36,
-      "where": "rationale: risk",
-      "type": "behaviour",
-      "claim": "Applying a theme reads no new data.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: SharePoint dark site themes change colors permissions content data access automatic apply owner site designer. Read Site theme, theming overview and REST ApplyTheme documentation; none states what data is or is not read when applying a theme.",
-      "severity": "minor",
-      "fix": "Remove 'it reads no new data' from the risk rationale; use 'Low. Microsoft describes site themes as a way to apply site colours, and site owners choose a theme in the theme picker.'"
-    },
-    {
-      "n": 37,
-      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: impact",
-      "type": "behaviour",
-      "claim": "Nothing runs automatically and a dark theme comes into play only when a site owner applies it.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: SharePoint dark site themes change colors permissions content data access automatic apply owner site designer. Read overview, branding and REST references; they document owner selection, hub branding and scripted application, not an exclusive owner-only mechanism.",
-      "severity": "major",
-      "fix": "Replace 'it comes into play only when a site owner applies it' with 'site owners can choose it in the theme picker'. Replace 'No change. Nothing runs automatically. A site owner picks the theme.' with 'A site owner can pick the theme in Change the look.' Replace 'Visitors notice only on sites whose owners apply a dark theme.' with 'Visitors notice on sites where a dark theme is applied.'"
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "behaviour",
-      "claim": "Hub site branding, including its theme, can be applied to sites associated with the hub.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/branding-sharepoint-online-sites-modern-experience",
-      "quote": "When you brand a SharePoint hub site, you can set it so the site branding is applied to any sites that associate with it. This includes any site theme or site template used by the hub site.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Change & support; Governance guidance; Open questions",
-      "type": "behaviour",
-      "claim": "Dark themes with isInverted=True are not applied to the SharePoint app in Teams mobile experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/edit-sharepoint-app-in-teams",
-      "quote": "Dark themes (has the property isInverted=True), won’t be applied to the mobile experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Change & support; Why it matters",
-      "type": "behaviour",
-      "claim": "When a dark theme is selected, mobile retains the user's chosen light or dark mode and default colours.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/homesites/edit-sharepoint-app-in-teams",
-      "quote": "If the dark theme is selected, mobile will continue showing the SharePoint app in Teams with the user’s selected mode (light or dark) and the default colors.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Risk assessment: Change & support; Governance guidance",
-      "type": "behaviour",
-      "claim": "Hiding default themes removes the light defaults as well as the dark defaults, leaving custom themes in the picker.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
-      "quote": "After creating the \"Custom Cyan\" theme, hiding the default themes leaves only the one custom theme in the themes list under Change the look. ... Allows you to hide or show ALL default themes, no any particular ones.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn does not state what hiding default themes does to sites already using one.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint Set-SPOHideDefaultThemes existing sites already applied theme affected hidden. Read Set-SPOHideDefaultThemes, site theming overview and returned PowerShell excerpts; they describe picker visibility, not effects on already-applied themes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[2].api; Governance controls",
-      "type": "command",
-      "claim": "POST /_api/thememanager/ApplyTheme applies a theme to the targeted SharePoint site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-rest-api",
-      "quote": "ApplyTheme – apply tenant theme to site\nhttp://<site url>/_api/thememanager/ApplyTheme\nreq.open(\"POST\",webBasedUrl,true);\nRestRequest(\"/_api/thememanager/ApplyTheme\", {name:\"Sounders Rave Green\", themeJson: JSON.stringify(themeJson)});",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
       "where": "controls[2].note",
       "type": "command",
-      "claim": "The ApplyTheme REST request body contains name and themeJson.",
+      "claim": "The ApplyTheme request body carries the name property.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-rest-api",
       "quote": "RestRequest(\"/_api/thememanager/ApplyTheme\", {name:\"Sounders Rave Green\", themeJson: JSON.stringify(themeJson)});",
@@ -518,21 +366,131 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[2].note; Scope; Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "Site owners and users with site designer permissions or above can apply site branding themes.",
+      "n": 32,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "The ApplyTheme request body carries the themeJson property.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/branding-sharepoint-online-sites-modern-experience",
-      "quote": "Who in your organization can brand a site? You'll need to make sure that they have site designer permissions or above to make these changes.",
+      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-rest-api",
+      "quote": "RestRequest(\"/_api/thememanager/ApplyTheme\", {name:\"Sounders Rave Green\", themeJson: JSON.stringify(themeJson)});",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Scope",
+      "n": 33,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The cited theme documentation lists ten default themes: eight light and two dark.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
+      "quote": "A simplified set of default themes, with eight light themes and two dark themes presently available.",
+      "severity": "minor",
+      "fix": "Keep the count supported by the cited overview. Add: 'Microsoft's separate Branding guidance lists six light themes and two dark themes, unlike the eight light themes and two dark themes in the site theming overview.' Cite https://learn.microsoft.com/sharepoint/dev/scenario-guidance/branding#modern-themes."
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "Dark Teal is one of Microsoft's listed default themes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-theme",
+      "quote": "## Default themes from Microsoft\n... Dark Teal\n- Dark Blue",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "Dark Blue is one of Microsoft's listed default themes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/site-theme",
+      "quote": "## Default themes from Microsoft\n... Dark Teal\n- Dark Blue",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The site theming overview identifies Dark Teal as an inverted theme.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
+      "quote": "**Dark Teal** (inverted theme)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The site theming overview identifies Dark Blue as an inverted theme.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
+      "quote": "**Dark Blue** (inverted theme)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Neither the Site theme page nor the site theming overview explicitly identifies the dark themes with this roadmap item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint site-theme Dark Teal Dark Blue default themes. Opened and read Site theme and the complete site theming overview; neither mentions roadmap item 526788 or explicitly links the listed themes to it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Choosing a theme immediately previews its colour settings on the page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
+      "quote": "When you choose a theme in the list, those color settings are instantly applied to the page so that you can see what the selected theme will look like.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Save persists the selected theme.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
+      "quote": "choose **Save** to save your selection",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Cancel reverts to the current theme.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
+      "quote": "choose **Cancel** to revert to your current theme.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity; Scope: Who can apply it",
       "type": "role",
-      "claim": "The Site theme page names Viva Connections operators as people who apply themes to their experiences.",
+      "claim": "People with site designer permissions or above can apply site themes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/understanding-permission-levels",
+      "quote": "| Design | Create lists and document libraries, edit pages, and apply themes, borders, and style sheets on the site.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/sharepoint/understanding-permission-levels to sources and cite it for the Design permission claim; it documents permission levels generally, whereas the cited branding page puts its designer-permission advice under considerations for classic sites."
+    },
+    {
+      "n": 43,
+      "where": "Scope: Who can apply it",
+      "type": "role",
+      "claim": "The Site theme page also names Viva Connections operators as people who apply themes to their experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/site-theme",
       "quote": "These themes are available in the Change the Look experience for site owners and Viva Connections operators to apply to their sites and experiences.",
@@ -540,26 +498,158 @@
       "fix": null
     },
     {
+      "n": 44,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Hub branding can apply the hub's theme to associated sites, so a dark default theme can affect multiple sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/branding-sharepoint-online-sites-modern-experience",
+      "quote": "When you brand a SharePoint hub site, you can set it so the site branding is applied to any sites that associate with it. This includes any site theme or site template used by the hub site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "role",
+      "claim": "The hub site owner controls the shared hub theme experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/planning-hub-sites#getting-started",
+      "quote": "**Hub site owner** defines the shared experiences for hub navigation and theme.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/sharepoint/planning-hub-sites to sources and cite its Getting started table for the hub-owner role."
+    },
+    {
+      "n": 46,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Dark themes with isInverted=True are not applied to the SharePoint app in Teams mobile experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/edit-sharepoint-app-in-teams",
+      "quote": "Dark themes (has the property `isInverted=True`), won’t be applied to the mobile experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 47,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "When a dark theme is selected, mobile retains the user's chosen light or dark mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/edit-sharepoint-app-in-teams",
+      "quote": "If the dark theme is selected, mobile will continue showing the SharePoint app in Teams with the user’s selected mode (light or dark) and the default colors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "When a dark theme is selected, the mobile SharePoint app in Teams uses default colours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/edit-sharepoint-app-in-teams",
+      "quote": "If the dark theme is selected, mobile will continue showing the SharePoint app in Teams with the user’s selected mode (light or dark) and the default colors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Hiding default themes leaves only custom themes in the modern theme picker.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
+      "quote": "After creating the `\"Custom Cyan\"` theme, hiding the default themes leaves only the one custom theme in the themes list under **Change the look**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls: first bullet",
+      "type": "command",
+      "claim": "Running the theme-management PowerShell cmdlets requires the SharePoint Online Management Shell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-powershell",
+      "quote": "To run the PowerShell cmdlets for theme management, you must do the following:\n1. Download and install the SharePoint Online Management Shell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Who can hide it; Governance controls: first bullet",
+      "type": "role",
+      "claim": "SharePoint tenant administrators use theme-management PowerShell after connecting to their SharePoint tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-powershell",
+      "quote": "SharePoint tenant administrators can use PowerShell cmdlets to create, retrieve, and remove site themes.\nFollow the instructions at Connect to SharePoint Online PowerShell to connect to your SharePoint tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls: second bullet; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not state what hiding default themes does to sites already using those themes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint HideDefaultThemes hide default themes existing applied site theme unchanged. Opened Set-SPOHideDefaultThemes, theme overview, PowerShell and REST; search also returned CSOM HideDefaultThemes. These describe picker availability, not existing-site theme retention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified on 2026-03-17T23:00:24.",
+      "claim": "The roadmap record was modified at 2026-03-17T23:00:24.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-03-17T23:00:24\"",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The site theme and site theming pages publish no meter or charge for site themes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Dark Teal Dark Blue site themes licensing price meter charge. Read Site theme, site theming overview, site theming PowerShell and site theming REST API in full; none states a meter or charge for site themes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "front matter: defaultState; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The capability is user-opt-in: default themes are available, and a site owner chooses whether to apply one.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
+      "quote": "The following predefined themes are available by default:\n... **Dark Teal** (inverted theme)\n... **Dark Blue** (inverted theme)\nAfter you've found a theme that you want to use, choose **Save** to save your selection",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Using Set-SPOHideDefaultThemes to hide the dark themes also hides the eight listed light default themes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
+      "quote": "Allows you to hide or show **ALL** default themes, no any particular ones.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T03:55:40.510Z",
+    "at": "2026-12-07T05:42:46.660Z",
     "summary": {
       "links": 9,
-      "unreachable": 0,
+      "unreachable": 8,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -570,43 +660,43 @@
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/site-theme",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-powershell",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-rest-api",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/branding-sharepoint-online-sites-modern-experience",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/sharepoint/homesites/edit-sharepoint-app-in-teams",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -615,34 +705,45 @@
         "side": "api",
         "governs": "Whether Microsoft's default themes, including the dark themes, appear in the theme picker",
         "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spohidedefaultthemes",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-SPOHideDefaultThemes",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Which theme a site uses",
         "docs": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "gear icon",
           "Change the look",
           "theme"
         ],
-        "missing": []
+        "missing": [
+          "gear icon",
+          "Change the look",
+          "theme"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which theme a site uses",
         "docs": "https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-rest-api",
-        "reachable": true,
+        "reachable": false,
         "token": "POST /_api/thememanager/ApplyTheme",
         "found": false
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-07",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

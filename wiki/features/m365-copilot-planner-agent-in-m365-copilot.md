@@ -78,10 +78,12 @@ changes:
     note: "Corrected how a security group ID and AllowPlannerCopilot interact, and removed the audit log checklist bullet that had no control row."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -183,8 +185,9 @@ cost: Low. Learn says users with a Microsoft Copilot licence get Planner Agent a
 impact: Medium. Microsoft Copilot licensed users who work in Planner plans are the people who see it; unlicensed users are not named as users of it on the pages read.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope / availability: The turn-off page documents Planner Agent in both basic and premium plans. | Found: the Planner Agent experience for task execution and status reporting in both basic and premium plans | Fix: Add to the Scope sentence: 'The Planner admin overview now calls basic plans unified plans.' Cite https://learn.microsoft.com/planner/planner-for-admins, which states 'Basic plans are now unified plans.' Keep the turn-off page's documented basic/premium scope. | Source: https://learn.microsoft.com/planner/turn-off-planner-agent
+- [supported, minor] Scope: Users / availability: The turn-off page documents Planner Agent in both basic and premium plans. | Found: the Planner Agent experience for task execution and status reporting in both basic and premium plans | Fix: After the Scope sentence about basic and premium plans, add: 'The Planner admin overview now calls basic plans unified plans.' Cite https://learn.microsoft.com/planner/planner-for-admins, which states 'Basic plans are now unified plans.' Keep the turn-off page's attributed basic/premium scope. | Source: https://learn.microsoft.com/planner/turn-off-planner-agent
+- [supported, minor] Scope: Users / availability: The same turn-off page documents Planner Agent chat for premium plans only. | Found: the Planner Agent chat in premium plans only. | Fix: Keep the attribution to the turn-off page and append: 'However, the December 1, 2026 Microsoft 365 Copilot release notes say Planner now includes integrated Agent chat in basic plans.' Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes#december-01,-2026, which states 'Planner now includes an integrated Agent chat feature in basic plans'. Add that URL to sources. | Source: https://learn.microsoft.com/planner/turn-off-planner-agent
 -->

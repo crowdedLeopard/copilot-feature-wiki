@@ -67,15 +67,17 @@ changes:
     note: "Corrected: added the Microsoft Agent 365 licence requirement for the Graph List packages call, and removed the role-assignment checklist step."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -172,8 +174,10 @@ cost: Low. Learn says viewing the agent inventory needs no specific licence, onl
 impact: Low. Only administrators and auditors who run the export notice the change; makers and end users see nothing.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / absence: Microsoft Learn documents no switch enabling or disabling the registry export. | Found: Searched: Microsoft 365 admin center agent inventory export disable enable setting select exported columns; read registry overview and search results. Viva Agent Dashboard export switches concern a different export, not the registry inventory. | Fix: Remove the sentence 'Microsoft Learn describes no admin setting that turns the export on or off, and no setting that selects its columns, at the time of writing (November 2026).' The standard requires absent controls named in prose to have null-sided table rows; removing this sentence avoids adding rows.
+- [supported, minor] controls[0].ui / admin-path: Agents > All agents > Registry > Export is the Microsoft 365 admin center route to exporting the inventory. | Found: In the left navigation pane, select Agents > All Agents > Registry. ... Export | Exports agents to a CSV file. | Fix: Keep the route supported by the registry overview. Add to sources https://learn.microsoft.com/microsoft-agent-365/builder/agent-registry and add: 'Copilot Studio integration guidance instead describes Microsoft 365 admin center > Agent 365 > Agent registry; Microsoft's pages differ on the navigation.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview
+- [supported, minor] Governance controls: absent export switch / absence: Microsoft Learn documents no admin setting to turn the inventory export on or off. | Found: Searched: Microsoft 365 admin center agent registry export disable enable customize view export columns setting. Read registry overview and results including agent-settings; no inventory-export switch. Other products' exports are different controls. | Fix: Remove the sentence 'Microsoft Learn describes no admin setting that turns the export on or off, and no setting that selects its columns, at the time of writing (November 2026).' The schema requires prose-only absent controls to have null-sided rows; removing this sentence avoids adding rows.
+- [supported, minor] Governance controls: absent column setting / absence: Microsoft Learn documents no admin setting that selects the exported columns. | Found: Searched: Microsoft 365 admin center agent registry export disable enable customize view export columns setting. Read registry overview's Customize view and export sections and search results; view-column selection is described, but no exported-column setting is specified. | Fix: Remove the same sentence identified for the absent export switch: 'Microsoft Learn describes no admin setting that turns the export on or off, and no setting that selects its columns, at the time of writing (November 2026).' Do not add a control row.
 -->

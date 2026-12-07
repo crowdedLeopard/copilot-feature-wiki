@@ -89,15 +89,17 @@ changes:
     note: "Corrected after verification: the Repair path now starts at Inventory, the Inventory setup path is Inventory > Get started, and licensing is set to included on the Inventory plan requirement."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 83 statements not yet confirmed"
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 91 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-07"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 82
+  claims: 91
+  confirmed: 90
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -200,8 +202,8 @@ cost: Low. The Update Repair page names no separate licence or meter; the costs 
 impact: Low. Admins use the report; users notice only on devices an admin repairs, where Office apps close and reinstall.
 -->
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Cost and licensing: indirect costs / behaviour: Each repaired device downloads the full build from the CDN. | Found: Searched: Microsoft 365 Apps Click-to-Run Online Repair downloads full installation build. Read https://learn.microsoft.com/microsoft-365-apps/admin-center/update-repair. It states downloading the latest available build but does not specify the full download payload for every repair. | Fix: Replace 'a download of the full build from the CDN for each repaired device' with 'a download of the latest available build from the CDN for each repaired device', as documented at https://learn.microsoft.com/microsoft-365-apps/admin-center/update-repair.
+- [unsupported, major] Cost and licensing: indirect costs / behaviour: Each repaired device downloads the full build from the CDN. | Found: Searched: Microsoft 365 Apps Click-to-Run Online Repair downloads full installation build. Opened https://learn.microsoft.com/microsoft-365-apps/admin-center/update-repair; it specifies the latest available build, not a full download payload for every repair. | Fix: Replace 'a download of the full build from the CDN for each repaired device' with 'a download of the latest available build from the CDN for each repaired device', as documented at https://learn.microsoft.com/microsoft-365-apps/admin-center/update-repair.
 -->

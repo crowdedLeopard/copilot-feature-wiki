@@ -4,7 +4,7 @@ slug: "sharepoint-microsoft-designed-dark-themes-for-sharepoint-sites"
 roadmapId: 526788
 topic: "modern-work"
 products: ["SharePoint"]
-summary: "SharePoint site owners can pick from two Microsoft-designed dark themes. It is cosmetic and costs nothing extra. Admins need to act only if they want to hide Microsoft's default themes, which can be done for all of them or none."
+summary: "SharePoint site owners can pick from two Microsoft-designed dark themes. It changes site colours; Microsoft publishes no separate charge. Admins need to act only if they want to hide Microsoft's default themes, which can be done for all of them or none."
 status: "launched"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -85,19 +85,23 @@ changes:
     note: "New briefing: Microsoft's Dark Teal and Dark Blue site themes, and the all-or-nothing PowerShell setting that hides default themes."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 47 statements contradicted, 6 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected after the independent check: narrowed statements about charges, permissions, site content and owner-only application to what Microsoft documents, and reworded the dark-theme hiding gap."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 41
-  unconfirmed: 6
+  claims: 56
+  confirmed: 56
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "4f0ef1316fc4ba648bcf54455ef8f693"
+  attempts: 0
+  hash: "26fe262148ad1bd3383ae2ae9550757a"
 ---
 
 ## What's changing
@@ -110,20 +114,20 @@ The roadmap record lists the item as **Launched**, with a January CY2026 target,
 
 ## Why it matters
 
-This is a cosmetic option, and it comes into play only when a site owner applies it. For a service owner the questions are brand consistency and readability. Organisations with a strict brand palette may not want Microsoft's dark themes on intranet sites. The only documented control hides all of Microsoft's default themes or none of them. Hiding the two dark themes alone is not possible.
+This is a cosmetic option, and site owners can choose it in the theme picker. For a service owner the questions are brand consistency and readability. Organisations with a strict brand palette may not want Microsoft's dark themes on intranet sites. Set-SPOHideDefaultThemes hides or shows all default themes together. Microsoft Learn documents no control for hiding only the two dark default themes at the time of writing (December 2026).
 
 If nobody acts, the two dark themes stay in the theme picker beside the light ones, and each site owner decides whether to use them. Expect a few support questions where a dark site theme does not carry through to the SharePoint app in Teams on mobile (see Risk assessment).
 
 ## Risk assessment
 
 **Data exposure**
-- No change. A theme sets a site's colours. It does not change who can open the site or what it contains.
+- A theme sets a site's colours.
 
 **Security & identity**
-- No change to permissions. The [branding guidance](https://learn.microsoft.com/sharepoint/branding-sharepoint-online-sites-modern-experience) says people who brand a site need site designer permissions or above.
+- The [branding guidance](https://learn.microsoft.com/sharepoint/branding-sharepoint-online-sites-modern-experience) says people who brand a site need site designer permissions or above.
 
 **Autonomy & actions**
-- No change. Nothing runs automatically. A site owner picks the theme.
+- A site owner can pick the theme in Change the look.
 - On a hub site, the owner can choose to apply its branding, including the theme, to every site associated with the hub. A dark theme on a hub can therefore reach many sites at once.
 
 **Change & support**
@@ -186,20 +190,15 @@ If nobody acts, the two dark themes stay in the theme picker beside the light on
 - Will dark themes be applied to the SharePoint app in Teams on mobile in future? Watch the SharePoint app in Teams page.
 
 <!-- rationale
-risk: Low. A theme changes a site's colours only; it reads no new data and grants no new access, and a site owner chooses whether to apply it.
-cost: Low. The themes are part of SharePoint, which needs a licence that includes SharePoint; Microsoft publishes no separate charge for them. The only cost is admin and comms time if you have a brand policy.
-impact: Low. Site owners see two more choices in the theme picker. Visitors notice only on sites whose owners apply a dark theme.
+risk: Low. Microsoft describes site themes as a way to apply site colours, and site owners choose a theme in the theme picker.
+cost: Low. The themes are part of SharePoint, which needs a licence that includes SharePoint; Microsoft publishes no separate charge for them. Plan for admin and comms time if you have a brand policy.
+impact: Low. Site owners see two more choices in the theme picker. Visitors notice on sites where a dark theme is applied.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters / applicability: Hiding the two dark themes alone is not possible. | Found: Searched: SharePoint hide only dark default themes admin center setting HideDefaultThemes dark themes enable disable. The cmdlet reference rules out selecting particular themes with that cmdlet; the overview and REST reference do not establish impossibility by every route. | Fix: Replace 'The only documented control hides all of Microsoft's default themes or none of them. Hiding the two dark themes alone is not possible.' with 'Set-SPOHideDefaultThemes hides or shows all default themes together. Microsoft Learn documents no control for hiding only the two dark default themes at the time of writing (December 2026).'
-- [unsupported, blocker] summary; rationale: cost / cost: The dark themes cost nothing extra and their only cost is administration and communications time. | Found: Searched: SharePoint Dark Teal Dark Blue site themes licensing price meter charge. Read Site theme, the site theming overview and the SharePoint service description licensing passage; none states no additional charge or that indirect costs are the only costs. | Fix: Replace 'It is cosmetic and costs nothing extra.' in the summary with 'It changes site colours; Microsoft publishes no separate charge for the themes.' Replace 'The only cost is admin and comms time if you have a brand policy.' in the cost rationale with 'Plan for admin and comms time if you have a brand policy.'
-- [unsupported, major] Risk assessment: Data exposure; Security & identity; rationale: risk / behaviour: Applying a theme changes no permissions and grants no new access. | Found: Searched: SharePoint dark site themes change colors permissions content data access automatic apply owner site designer. Read Site theme, theming overview, branding guidance and search excerpts; these describe visual changes, not an explicit guarantee about access or permissions. | Fix: Remove 'It does not change who can open the site' and 'No change to permissions.' Replace the risk rationale with 'Low. Microsoft describes site themes as a way to apply site colours, and site owners choose a theme in the theme picker.'
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Applying a theme does not change what the site contains. | Found: Searched: SharePoint dark site themes change colors permissions content data access automatic apply owner site designer. Read Site theme, theming overview and branding guidance; none expressly states that applying a theme cannot change site contents. | Fix: Replace the Data exposure bullet with 'A theme sets a site's colours.'
-- [unsupported, major] Why it matters; Risk assessment: Autonomy & actions; rationale: impact / behaviour: Nothing runs automatically and a dark theme comes into play only when a site owner applies it. | Found: Searched: SharePoint dark site themes change colors permissions content data access automatic apply owner site designer. Read overview, branding and REST references; they document owner selection, hub branding and scripted application, not an exclusive owner-only mechanism. | Fix: Replace 'it comes into play only when a site owner applies it' with 'site owners can choose it in the theme picker'. Replace 'No change. Nothing runs automatically. A site owner picks the theme.' with 'A site owner can pick the theme in Change the look.' Replace 'Visitors notice only on sites whose owners apply a dark theme.' with 'Visitors notice on sites where a dark theme is applied.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Change & support / behaviour: Microsoft Learn lists ten default themes, consisting of eight light themes and two dark themes. | Found: A simplified set of default themes, with eight light themes and two dark themes presently available. | Fix: Add: 'The site theming overview lists eight light themes and two dark themes; the separate Branding scenario guidance still lists six light themes and two dark themes.' Cite https://learn.microsoft.com/sharepoint/dev/scenario-guidance/branding#modern-themes for the differing count. | Source: https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview
-- [unsupported, minor] rationale: risk / behaviour: Applying a theme reads no new data. | Found: Searched: SharePoint dark site themes change colors permissions content data access automatic apply owner site designer. Read Site theme, theming overview and REST ApplyTheme documentation; none states what data is or is not read when applying a theme. | Fix: Remove 'it reads no new data' from the risk rationale; use 'Low. Microsoft describes site themes as a way to apply site colours, and site owners choose a theme in the theme picker.'
+- [supported, minor] What's changing; Risk assessment: Change & support / behaviour: The cited theme documentation lists ten default themes: eight light and two dark. | Found: A simplified set of default themes, with eight light themes and two dark themes presently available. | Fix: Keep the count supported by the cited overview. Add: 'Microsoft's separate Branding guidance lists six light themes and two dark themes, unlike the eight light themes and two dark themes in the site theming overview.' Cite https://learn.microsoft.com/sharepoint/dev/scenario-guidance/branding#modern-themes. | Source: https://learn.microsoft.com/sharepoint/dev/declarative-customization/site-theming/sharepoint-site-theming-overview
+- [supported, minor] Risk assessment: Security & identity; Scope: Who can apply it / role: People with site designer permissions or above can apply site themes. | Found: | Design | Create lists and document libraries, edit pages, and apply themes, borders, and style sheets on the site. | Fix: Add https://learn.microsoft.com/sharepoint/understanding-permission-levels to sources and cite it for the Design permission claim; it documents permission levels generally, whereas the cited branding page puts its designer-permission advice under considerations for classic sites. | Source: https://learn.microsoft.com/sharepoint/understanding-permission-levels
+- [supported, minor] Risk assessment: Autonomy & actions / role: The hub site owner controls the shared hub theme experience. | Found: **Hub site owner** defines the shared experiences for hub navigation and theme. | Fix: Add https://learn.microsoft.com/sharepoint/planning-hub-sites to sources and cite its Getting started table for the hub-owner role. | Source: https://learn.microsoft.com/sharepoint/planning-hub-sites#getting-started
 -->

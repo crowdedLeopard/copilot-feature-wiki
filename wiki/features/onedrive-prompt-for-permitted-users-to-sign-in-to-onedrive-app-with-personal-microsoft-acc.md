@@ -71,19 +71,23 @@ changes:
     note: "New briefing: the personal-account sign-in prompt in the OneDrive app on Windows, with the two OneDrive policies that hide it or block personal sync."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 47 statements contradicted, 4 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-07"
+    note: "Corrected the description of the prompt to what the policy page states (an invitation to sign in and sync Consumer files), and removed unsupported statements about what accepting it does and about organisational control of personal files."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
+  claims: 44
   confirmed: 43
-  unconfirmed: 4
+  unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "33ed91f09e8cbe91e90243ad3366a48e"
+  attempts: 0
+  hash: "eea71a66cf9e46592f72a12421af0621"
 ---
 
 ## What's changing
@@ -96,20 +100,20 @@ The roadmap item states that organisations that have already disabled personal O
 
 ## Why it matters
 
-Personal OneDrive sync on corporate devices is allowed by default, and this prompt invites users to take it up. Once a personal OneDrive is syncing on a work PC, a file copied from a work folder into the personal OneDrive folder syncs to the user's personal OneDrive, outside the organisation's control. Organisations that have never set a policy on personal accounts should expect more users to start syncing a personal OneDrive after this change.
+Personal OneDrive sync on corporate devices is allowed by default, and this prompt invites users to take it up. Once a personal OneDrive is syncing on a work PC, a file copied from a work folder into the personal OneDrive folder syncs to the user's personal OneDrive. Organisations that have never set a policy on personal accounts should expect more users to start syncing a personal OneDrive after this change.
 
 If nobody acts, users with a personal Microsoft account on the device see the prompt. The decision is whether personal sync is acceptable on corporate devices at all (block it with DisablePersonalSync) or acceptable but not to be encouraged (hide the prompt with DisableNewAccountDetection).
 
 ## Risk assessment
 
 **Data exposure**
-- Accepting the prompt sets up sync with the user's personal OneDrive, so work files can be copied into a folder that uploads to a personal account. **Prevent users from syncing personal OneDrive accounts** stops new personal sync relationships and stops existing ones; files already synced to the computer stay on the computer.
+- The prompt invites users to sign in with their personal Microsoft account and sync their Consumer files, so work files can be copied into a folder that uploads to a personal account. **Prevent users from syncing personal OneDrive accounts** stops new personal sync relationships and stops existing ones; files already synced to the computer stay on the computer.
 
 **Security & identity**
 - If a user accepts, a personal account is added to the OneDrive app on a managed device alongside the work account. Hiding the prompt does not remove that option: the policy page says users can still manually configure their Consumer accounts to sync.
 
 **Autonomy & actions**
-- No change: the prompt asks the user to sign in; it does not add the account or start sync on its own.
+- The prompt asks users to sign in with their personal Microsoft account.
 
 **Change & support**
 - Users who see the prompt may ask whether personal sync is allowed at work. Blocking personal sync after users have started it ends their sync with a message that syncing has stopped, which needs communicating first.
@@ -171,14 +175,10 @@ cost: Low. The prompt is part of the OneDrive sync app; the cost is admin time t
 impact: Medium. Only users who already have a personal Microsoft account signed in on a corporate Windows device see the prompt, unless an admin has hidden it or blocked personal sync.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Accepting the prompt sets up sync with the user's personal OneDrive. | Found: Searched: OneDrive personal account prompt accept; OneDrive DisableNewAccountDetection notification accept prompt sign in manually start sync. Read use-group-policy and searched sync-release-notes; these describe an invitation to sign in and sync, not the outcome of accepting the prompt. | Fix: Replace 'Accepting the prompt sets up sync with the user's personal OneDrive' with 'The prompt invites users to sign in with their personal Microsoft account and sync their Consumer files', as documented at https://learn.microsoft.com/sharepoint/use-group-policy.
-- [unsupported, major] Why it matters / behaviour: Work files uploaded to a personal OneDrive are outside the organisation's control. | Found: Searched: OneDrive personal organization control; OneDrive personal outside organization control. Read use-group-policy, plan-file-sync, OneDrive for personal and OneDrive for work or school; none states the unqualified absence of organisational control over these files. | Fix: Remove ', outside the organisation's control' from the file-copy sentence. The preceding description of personal-account sync already supplies the factual premise for the risk analysis.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The prompt does not add the personal account on its own. | Found: Searched: DisableNewAccountDetection automatically sync; OneDrive DisableNewAccountDetection notification accept prompt sign in manually start sync. Read use-group-policy and searched sync-release-notes; no passage states this automatic-account-addition guarantee. | Fix: Replace the Autonomy & actions bullet with 'The prompt asks users to sign in with their personal Microsoft account.' The roadmap description supports that statement without asserting an undocumented account-addition guarantee.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The prompt does not start sync on its own. | Found: Searched: DisableNewAccountDetection automatically sync; OneDrive DisableNewAccountDetection notification accept prompt sign in manually start sync. Read use-group-policy and searched sync-release-notes; neither states that this prompt cannot start sync itself. | Fix: Replace the Autonomy & actions bullet with 'The prompt asks users to sign in with their personal Microsoft account.' Remove the unsupported guarantee about automatic sync.
+- [unsupported, major] Risk assessment: Security & identity / behaviour: If a user accepts the prompt, a personal account is added to the OneDrive app alongside the work account. | Found: Searched: OneDrive DisableNewAccountDetection prompt accept sign in account; "DisableNewAccountDetection" "prompt" "accept". Read use-group-policy and Microsoft's Sync your computer's files and folders with OneDrive; neither states the outcome of accepting this particular prompt. | Fix: Replace 'If a user accepts, a personal account is added to the OneDrive app on a managed device alongside the work account.' with 'The prompt invites users to sign in with their personal Microsoft account and sync their Consumer files.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Security & identity / behaviour: The OneDrive app can hold a personal account alongside a work account. | Found: Select the Settings icon, then Settings > Account > Add an account. ... Go through the short tutorial, and then select Open my OneDrive folder. If you also use the personal version of OneDrive, you'll see it here. | Fix: Add https://learn.microsoft.com/microsoft-365/admin/setup/files-to-onedrive?view=o365-worldwide to sources to support personal and work accounts coexisting in the app. | Source: https://learn.microsoft.com/microsoft-365/admin/setup/files-to-onedrive?view=o365-worldwide
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Files copied into a syncing OneDrive folder are uploaded to its cloud account. | Found: In File Explorer, go to the files you want to copy. Select the files, and then drag and drop them into your OneDrive folder. Blue circular arrows beside your files mean that they're syncing to the cloud. | Fix: Add https://learn.microsoft.com/microsoft-365/admin/setup/files-to-onedrive?view=o365-worldwide to sources to support the described file-copy and cloud-sync behaviour. | Source: https://learn.microsoft.com/microsoft-365/admin/setup/files-to-onedrive?view=o365-worldwide
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Adding a work file to a syncing personal OneDrive folder uploads it to the personal OneDrive. | Found: If you add, change, or delete a file or folder in your OneDrive folder, the file or folder is added, changed, or deleted on the OneDrive website and vice versa. | Fix: Add https://support.microsoft.com/en-us/office/sync-files-with-onedrive-in-windows-615391c4-2bd3-4aae-a42a-858262e42a49 to sources, titled 'Sync your computer's files and folders with OneDrive', to support the description of personal-folder uploads. | Source: https://support.microsoft.com/en-us/office/sync-files-with-onedrive-in-windows-615391c4-2bd3-4aae-a42a-858262e42a49
 -->

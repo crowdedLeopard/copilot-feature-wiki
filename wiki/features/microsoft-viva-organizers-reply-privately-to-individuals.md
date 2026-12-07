@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Microsoft's Viva Engage setup page splits Engage into core experiences (Viva Engage Core service plan, which comes with Microsoft 365) and premium experiences (Viva Suite or Viva Employee Communications and Communities). Which tier covers private replies in events is not yet published."
+  model: "included"
+  notes: "Viva Engage Core comes with Microsoft 365; when Engage licensing is enforced, each user needs a Microsoft 365 licence and the Viva Engage Core service plan. Premium experiences require Microsoft Viva Suite or Microsoft Viva Employee Communications and Communities. Which tier includes private event replies is not yet published."
 audiences: ["m365-admin","service-owner","compliance","change-adoption"]
 tags: ["viva-engage","engage-events","content-moderation"]
 sources:
@@ -34,6 +34,9 @@ sources:
   - title: "Private content mode"
     url: "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/monitor-private-content"
     kind: "learn"
+  - title: "Supervisor Mode - Yammer"
+    url: "https://learn.microsoft.com/rest/api/yammer/api-requests"
+    kind: "learn"
   - title: "Use the Microsoft Graph API to work with Viva Engage"
     url: "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0"
     kind: "learn"
@@ -48,14 +51,17 @@ controls:
     ui: null
     api: null
     note: "No admin setting for this feature is documented at the time of writing (December 2026)."
-  - governs: "Admin access to private Engage communities and private messages (Private content mode)"
+  - governs: "Access to private Engage communities and private messages (UI Private content mode / REST Supervisor Mode)"
     scope: "user"
     ui:
       surface: "Viva Engage admin center"
       path: "Governance & Compliance > Data Management > Private content mode"
       docs: "https://learn.microsoft.com/viva/engage/manage-security-and-compliance/monitor-private-content"
-    api: null
-    note: "Verified admin or Engage admin; each admin enables it for themselves. Documented for private communities and private messages; the page does not mention private replies in events."
+    api:
+      kind: "rest"
+      call: "POST https://www.yammer.com/api/v1/supervisor_mode/toggle"
+      docs: "https://learn.microsoft.com/rest/api/yammer/api-requests"
+    note: "UI: Verified admin or Engage admin, each for themselves. REST Supervisor Mode needs a Verified Admin access token; the request body sets enabled to true. Neither page mentions private replies in events."
 confidence: "low"
 created: "2026-12-07"
 updated: "2026-12-07"
@@ -69,19 +75,23 @@ changes:
     note: "Corrected after the independent check: Why it matters and the risk wording now rest on the roadmap and Microsoft's FAQ, and the page cites Microsoft's documented retention and eDiscovery for Viva Engage messages."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-07"
+    note: "Corrected after the independent check: the private content row now gives the Yammer REST Supervisor Mode call, and the licensing model is set to included with Viva Engage Core's published requirements."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-07"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "37828c4be5a931aa4de0fc758489f162"
+  contradicted: 0
+  attempts: 0
+  hash: "f39edc3a8a5dd30acf9484784249460e"
 ---
 
 ## What's changing
@@ -150,7 +160,7 @@ Which of these tiers covers private replies in events is not yet published. No m
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether organisers can reply privately in Engage events (tenant or community switch)</strong><br><small>Tenant</small><br><small class="controls__note">No admin setting for this feature is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Admin access to private Engage communities and private messages (Private content mode)</strong><br><small>User</small><br><small class="controls__note">Verified admin or Engage admin; each admin enables it for themselves. Documented for private communities and private messages; the page does not mention private replies in events.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Governance &amp; Compliance › Data Management › Private content mode <a href="https://learn.microsoft.com/viva/engage/manage-security-and-compliance/monitor-private-content" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Access to private Engage communities and private messages (UI Private content mode / REST Supervisor Mode)</strong><br><small>User</small><br><small class="controls__note">UI: Verified admin or Engage admin, each for themselves. REST Supervisor Mode needs a Verified Admin access token; the request body sets enabled to true. Neither page mentions private replies in events.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Governance &amp; Compliance › Data Management › Private content mode <a href="https://learn.microsoft.com/viva/engage/manage-security-and-compliance/monitor-private-content" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST https://www.yammer.com/api/v1/supervisor_mode/toggle</code> <a href="https://learn.microsoft.com/rest/api/yammer/api-requests" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -168,12 +178,4 @@ Microsoft Learn documents no tenant setting and no API for private replies in En
 risk: Low. The roadmap says the reply is not displayed to other participants. Microsoft documents retention and eDiscovery for Viva Engage user and community messages; confirm which retention location contains private event replies.
 cost: Low. The only cost shown is admin and organiser time; which Viva Engage licence tier covers this feature is not yet published.
 impact: Medium. Event organisers gain a new way to answer, and the attendees they answer privately notice; other attendees see nothing new.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].api; Governance controls table / absence: No API or automation is documented for the row's control over access to private Engage communities and messages. | Found: Supervisor Mode allows your application to access private content from the Yammer REST API. Private content includes: Private messages; Private groups. Note: You must use a Verified Admin access token to enable Supervisor Mode and access private content. | Fix: Replace controls[1].api with kind rest, call 'POST https://www.yammer.com/api/v1/supervisor_mode/toggle', docs 'https://learn.microsoft.com/rest/api/yammer/api-requests'. Qualify the row label as 'Access to private Engage communities and private messages (UI Private content mode / REST Supervisor Mode)'. Add to its note: 'REST Supervisor Mode grants the application access to private content; it requires a Verified Admin access token and the request-body property enabled set to true. This is API access, not a documented way to toggle the admin UI mode; access to private event replies remains unconfirmed.' Add the reference to sources. | Source: https://learn.microsoft.com/rest/api/yammer/api-requests
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown despite the published general Viva Engage licensing requirements. | Found: If you do enforce Viva Engage licensing, users access the Viva Engage Core experience, but each user must have the following: a Microsoft 365 license. a Viva Engage Core Service Plan. | Fix: Set licensing.model to included and retain the published product-level requirements in the notes: 'Viva Engage Core comes with Microsoft 365; when Engage licensing is enforced, each user needs a Microsoft 365 licence and the Viva Engage Core service plan. Premium experiences require Microsoft Viva Suite or Microsoft Viva Employee Communications and Communities. Which tier includes private event replies is not yet published.' Source: https://learn.microsoft.com/viva/engage/setup. | Source: https://learn.microsoft.com/viva/engage/setup
 -->

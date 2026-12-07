@@ -56,7 +56,7 @@ controls:
     scope: "user"
     ui:
       surface: "Teams admin center"
-      path: "Meetings > Meeting policies > policy > Audio & video > Noise suppression for dial-in participants"
+      path: "Meetings > Meeting policies > policy > Audio & video"
       docs: "https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video"
     api:
       kind: "powershell"
@@ -80,19 +80,23 @@ changes:
     note: "Corrected after the independent check: the After rollout step no longer assumes the organiser's policy decides suppression, and the admin path now ends at the roadmap's setting label."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 36 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-07"
+    note: "Corrected after the independent check: the admin path in the controls table now ends at Audio & video, the last step the Learn page documents; the setting's name there comes from the roadmap item."
+  - date: "2026-12-07"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 35 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-07"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
+  claims: 35
   confirmed: 35
-  unconfirmed: 1
+  unconfirmed: 0
   contradicted: 0
-  attempts: 3
-  hash: "7e35728d7ec6d9d5c3c8dc69900d17c9"
+  attempts: 0
+  hash: "e3218fe94f418353c26b03af5ee5da44"
 ---
 
 ## What's changing
@@ -160,7 +164,7 @@ A licence or charge specific to noise suppression for dial-in participants is no
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether noise suppression applies to dial-in (PSTN) participants</strong><br><small>User</small><br><small class="controls__note">Values: MicrosoftDefault, Enabled, Disabled. The Learn page documents the route to Audio &amp; video only; the roadmap names Noise suppression for dial-in participants as the setting there.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Audio &amp; video › Noise suppression for dial-in participants <a href="https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -NoiseSuppressionForDialInParticipants Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether noise suppression applies to dial-in (PSTN) participants</strong><br><small>User</small><br><small class="controls__note">Values: MicrosoftDefault, Enabled, Disabled. The Learn page documents the route to Audio &amp; video only; the roadmap names Noise suppression for dial-in participants as the setting there.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Audio &amp; video <a href="https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -NoiseSuppressionForDialInParticipants Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -181,8 +185,8 @@ cost: Low. Microsoft publishes no separate licence or charge for this feature; d
 impact: Medium. Everyone in meetings with phone participants hears the change, but users who join through the Teams app are not the ones whose audio is filtered.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].ui; Governance controls table / admin-path: The linked Learn page documents Teams admin center > Meetings > Meeting policies > policy > Audio & video > Noise suppression for dial-in participants. | Found: Searched: Teams noise suppression dial in participants meeting policy admin center. Opened meeting-policies-audio-and-video and meeting-policies-overview: the route reaches Audio & video, but neither documents the final setting. Its name is supported by the roadmap, not by this docs link. | Fix: Set controls[0].ui.path to 'Meetings > Meeting policies > policy > Audio & video', retaining its current docs URL and note attributing the final setting label to the roadmap. Update the rendered table to match. The cited Learn page documents this route, but not the final setting.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Teams admin center route is Meetings > Meeting policies > policy > Audio & video. | Found: In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select an existing policy or create a new one. Go to the Audio & video section | Fix: Extend the path in front matter and the table to 'Meetings > Meeting policies > policy > Audio & video > Noise suppression for dial-in participants'. Retain the note distinguishing the Learn-documented section from the setting named by https://www.microsoft.com/microsoft-365/roadmap?id=496150. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video
 -->
